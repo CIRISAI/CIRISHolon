@@ -1791,20 +1791,21 @@ The triples' own pull stands on the field's own answer (S4f, `engine/kernel/S4F_
 with no stake (`engine/kernel/briefs/OWN.md`). Four parts of what the field makes three bent waters answer join S4m's
 columns, formed on 1,770 solved triples. By 644 fresh draws the form misses 0.001 ± 0.037 kJ/mol a molecule of ice at
 240 K and −0.026 ± 0.041 of the liquid at 300 K. Over every water of 32 slabs the level is −2.835 ± 0.010 and −1.851 ±
-0.011, and one line leaves 0.030 and −0.036 of it. The words of law 7's rows on it stand in `s4f_runs/words4f.json`
-for the next law's tier, and no walk takes them. The tier's first edition stands on the branch `claude/water-runs-46`.
+0.011, and one line leaves 0.030 and −0.036 of it. The words of law 7's rows on it stand in `s4f_runs/words4f.json`,
+and the final law's tier lays them by a line of its own. The tier's first edition stands on the branch
+`claude/water-runs-46`.
 The kernel solves a pair of waters with all twenty electrons, and with light's first order in the same solve (S4i,
 `engine/kernel/S4I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/INNER.md`). The inner
 electrons and the light together hold −0.100 kJ/mol in a hydrogen bond at 2.92 Å, and −0.259 ± 0.009 a molecule of the
 walked liquid by 600 solved pairs. Two numbers carry the word to the pairs left, and on trial they read −0.2432 ±
-0.0008 on law 7's kept places at 300 K. A lone water's rest moves by −0.0008 Å and +0.05°. No walk of this commit
-takes the word. It is for the next law's pairs.
+0.0008 on law 7's kept places at 300 K. A lone water's rest moves by −0.0008 Å and +0.05°. The final law's pairs hold
+the word.
 Law 7 with a trial's words of the arms is walked beside law 7 and real water (`engine/kernel/TRIAL_WALKS_RESULTS.md`).
-S4s's own line takes the trial's place in the next law, and no walk stands on it. The trial's liquid stands within
-about 0.6% of real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³,
-law 7's 0.8959 ± 0.0005 and real ice 0.9213. Ice and liquid are bound some 4% too weakly, the heat capacity is 6 to
-12% low, and the faces of hot water pull too weakly. No module of the tree holds the trial's record, and the file
-names the commits that hold the logs.
+The final law's line is another, and none of these walks stands on it. The trial's liquid stands within about 0.6% of
+real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³, law 7's 0.8959 ±
+0.0005 and real ice 0.9213. Ice and liquid are bound some 4% too weakly, the heat capacity is 6 to 12% low, and the
+faces of hot water pull too weakly. No module of the tree holds the trial's record, and the file names the commits
+that hold the logs.
 The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
 `engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
 the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a
@@ -1835,6 +1836,20 @@ names for that they meet it, at 0.99%. 35 of the 102 heard rows of law 7's pass 
 5.2%, and a smooth function restates the other 67. On trial the counted liquid then stands at 0.994 ± 0.001 g/cm³ at
 300 K and one atmosphere and boils at 366.8 ± 0.6 K, where the sheet has 0.992 and 365.8. No number of the cube or of
 the page moves by this build.
+The final law has its tier (`engine/kernel/S5A_RESULTS.md`), built from its brief with no stake
+(`engine/kernel/briefs/EIGHT.md`, part 8): S5g's walk on a record whose rows hold each part of the answer apart. Its
+files bear the name S5a, as the older tier of rigid water does. A pair has the solve, its limit, its step, the arms'
+answer, the inner electrons with the light, and the lag. A triple has its third, the arms' answer and what stands past
+second order. Staged with law 7's numbers it is `kernel_s5g.wasm` byte for byte. The arms' words are S4f's by a line
+of three free numbers with no constant, 0.8621, 1.3256 and 1.4992, held on 32 whole slabs of ice and liquid. The word
+past second order is formed on 1,230 solves: the field's own third is 2.88% less than by second order, C9 stands at
+0.744 of law 7's, and whole groups left out are missed by 0.0079 kJ/mol. 10,874 fresh triples by second order, never
+formed on, are missed by no more than 1.19 of what the folds leave out. One test of 17 is red, the walk's cost: two
+whole runs of three miss its bar of 1.05, at 1.056 and 1.065, and the third reads 1.025. The stopwatch scatters by the
+bar's whole margin when a module is set beside itself, and by the means of readings in turn a step costs 3.0 ± 1.6%
+more on one machine and 1.6 ± 0.4% more on another. The bar is not moved. The other 16 tests are green, and 26 of 26
+planted faults are caught. The record's digest is `0xaa5b41eeeec36cc5`. No walk of ice or of the liquid on it is in
+the tree. **Owed**: those walks, and what a wider space adds to the far third.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K

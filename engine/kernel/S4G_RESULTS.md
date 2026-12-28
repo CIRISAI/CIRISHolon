@@ -184,7 +184,8 @@ lists the pins, the module and the fragments. `run4g.mjs`, `walk4g.mjs` and `hea
 
 ## What this tier owes upward
 
-- **To the law**: the form of `form.json` as a term of the nuclei's tier, weighed by one over the hydrogen's mass.
+- **To the law**: the form of `form.json` as a term of the nuclei's tier, weighed by one over the hydrogen's mass. The
+  final law lays it on its pairs, over the masses that its head declares (S5a, `S5A_RESULTS.md`).
 - **The lag past the mean field.** The states here are single determinants.
 - **The far part past 7.4 Å**, by the charges the form found. The shell from 5 to 7.4 Å gives −0.002 kJ/mol.
 - **The turnings in the form.** What the folds leave under 3.4 Å is 0.0044 kJ/mol a pair, 8% of a pair's part.

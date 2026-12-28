@@ -3,8 +3,8 @@
 The law called "the trial" is law 7 with other words of the arms. It takes 0.5747 of the pairs' words, 1.5876 of the
 triples' words of two pulls and 1.4266 of the triples' own, and −0.1425 kJ/mol a molecule that acts on no place. A
 program on trial read that line from solves at 24 molecules, before S4s stood in the kernel. S4s's own line differs
-from it (`engine/kernel/S4S_RESULTS.md`): 0.5395, 1.6222, 1.5394 and −0.2483 kJ/mol a molecule. It takes the trial's
-place in the next law, and no walk of this file stands on it.
+from it (`engine/kernel/S4S_RESULTS.md`): 0.5395, 1.6222, 1.5394 and −0.2483 kJ/mol a molecule. The final law's is
+another, held on whole slabs with no constant (`engine/kernel/S5A_RESULTS.md`). No walk of this file stands on either.
 
 The walks are S5g's: `walk5g.mjs` on its fourth edition, `kernel_s5g.wasm`, sha256 315221ec…, with the trial's record,
 digest 860ce97211cd4618, in the place of law 7's. They keep each molecule's spread, drawn by coins, at a step of 5 fs.

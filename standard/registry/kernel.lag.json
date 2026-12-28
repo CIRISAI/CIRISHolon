@@ -411,7 +411,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "120 of 120 records, 22 fields a record"
         },
@@ -437,7 +437,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "92 functions with f shells: overlaps and `det` within `2^-40`, 9.1e-13 | 4.4e-16 and 4.2e-13; two orbitals exchanged give −0.977452"
         },
@@ -463,7 +463,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "2.191937591 against 2.191937592, 3.4e-10 of it"
         },
@@ -489,7 +489,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "| G4 the step | halved, it moves a water's lag by under 0.5% | 0.32% |"
         },
@@ -515,7 +515,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "| G5 the masses | the gate's own sum by bits; twice the mass halves a term by bits | by bits |"
         },
@@ -541,7 +541,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "| G6 moved and turned | moved whole within `2^-20`; turned whole within G4's difference | 2.3e-11; 0.002% |"
         },
@@ -567,7 +567,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "| G7 the sides | a hydrogen pair 200 bohr off adds under `2^-20` of a water's lag | 9.3e-10 |"
         },
@@ -587,7 +587,7 @@
           "path": "engine/kernel/S4G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+            "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
           },
           "quote": "**Every planted fault is caught**: 18 of 18, the text without a fault green."
         }
@@ -679,12 +679,11 @@
   "not_claimed": [
     "The lag past the mean field: every state is one determinant.",
     "A limit of spaces: the two spaces differ by 1% of the mean over 24 pairs.",
-    "A term of law 7: the lag is read on the law's walked places, and no walk holds it.",
+    "A term of law 7: the lag is read on the law's walked places. The final law's rows hold the form, and no walk of ice or of the liquid on it is in the tree.",
     "The lag of pairs past 7.4 angstrom.",
     "Any constant of measured water."
   ],
   "owed": [
-    "The form as a term of the law's nuclei's tier, weighed by one over the hydrogen's mass.",
     "The lag past the mean field.",
     "The turnings in the form: what the folds leave under 3.4 angstrom is 0.0044 kJ/mol a pair, 8% of a pair's part."
   ]

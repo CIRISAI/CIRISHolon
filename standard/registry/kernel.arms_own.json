@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.arms_own",
   "name": "what a neighbour adds to another neighbour's pull on a water's arms, with the field's own answer of the three solved in the kernel",
-  "plain": "Two neighbours together pull a water's arms by more than each does alone. S4m forms that own pull from 482 solved triples. S4f solves what the field alone makes three bent waters answer, puts four parts of it beside S4m's columns, and forms the numbers again on 1,770 solved triples. Ten folds leave 0.231 kJ/mol a bohr rms of the closest triples and 0.007 of the farthest, where S4m's numbers leave 0.440 and 0.028 on trial. Through a molecule's level the form misses 0.001 ± 0.037 kJ/mol a molecule of ice at 240 K and −0.026 ± 0.041 of the liquid at 300 K by 644 fresh draws. Summed over every water of 32 slabs the level is −2.835 ± 0.010 in ice and −1.851 ± 0.011 in the liquid. One line of a constant and three numbers lays it on the words of pairs and triples. No walk takes these words.",
+  "plain": "Two neighbours together pull a water's arms by more than each does alone. S4m forms that own pull from 482 solved triples. S4f solves what the field alone makes three bent waters answer, puts four parts of it beside S4m's columns, and forms the numbers again on 1,770 solved triples. Ten folds leave 0.231 kJ/mol a bohr rms of the closest triples and 0.007 of the farthest, where S4m's numbers leave 0.440 and 0.028 on trial. Through a molecule's level the form misses 0.001 ± 0.037 kJ/mol a molecule of ice at 240 K and −0.026 ± 0.041 of the liquid at 300 K by 644 fresh draws. Summed over every water of 32 slabs the level is −2.835 ± 0.010 in ice and −1.851 ± 0.011 in the liquid. One line of a constant and three numbers lays it on the words of pairs and triples. The final law's rows hold these words (kernel.water_final), and no walk of ice or of the liquid on it is in the tree.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -42,7 +42,7 @@
     },
     {
       "path": "engine/kernel/S4F_RESULTS.md",
-      "quote": "No walk takes these words, and law 7's rows hold S4r's."
+      "quote": "A walk of ice and of the liquid on the final law, whose rows hold these words. Law 7's rows hold S4r's."
     }
   ],
   "views": [
@@ -343,7 +343,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "22 rows are the referee's by bits; Q0 green with the older records"
         },
@@ -369,7 +369,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "200 triples: the parts are 1.2e-13 of their largest off the gate's own lines at the most"
         },
@@ -395,7 +395,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "the own pull with its neighbours exchanged moves by 2.6e-16"
         },
@@ -421,7 +421,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "5,310 rows: 1.2e-8 off the trial's at the most"
         },
@@ -447,7 +447,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "0.0577 kJ/mol rms is left of the 48 places and 0.0004 of a phase's mean; F at either end moves a mean by 0.0178"
         },
@@ -473,7 +473,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "2,300 rows of 24 waters: 1.5e-12 kJ/mol off the line on their molecules"
         },
@@ -493,7 +493,7 @@
           "path": "engine/kernel/S4F_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+            "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
           },
           "quote": "**Planted faults**, `node plants4f.mjs`: 12 of 12 caught."
         }
@@ -551,13 +551,13 @@
     }
   },
   "not_claimed": [
-    "A term of law 7: its rows hold S4r's words, and no walk takes these.",
+    "A term of law 7: its rows hold S4r's words. The final law's rows hold these by a line of their own, and no walk of ice or of the liquid on it is in the tree.",
     "The level of either phase from one line: over whole slabs the line leaves 0.030 kJ/mol a molecule in the mean of ice and −0.036 in the liquid's.",
     "The trial's level of whole slabs, an answer on ten states of the arms: with the same rest this one, on twenty, stands 0.040 kJ/mol a molecule under it in ice and 0.026 in the liquid.",
-    "What stands past second order in a triple.",
+    "What stands past second order in a triple. The final law holds it apart, as a word of its own.",
     "A planted fault in the hosts' own lines: every fault is in the module's text."
   ],
   "owed": [
-    "A walk of the next law with these words, ice at 240 K and the liquid at 300 K."
+    "A walk of the final law, whose rows hold these words, ice at 240 K and the liquid at 300 K."
   ]
 }

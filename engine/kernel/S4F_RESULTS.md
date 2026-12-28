@@ -60,8 +60,9 @@ slabs, at 0.024 kJ/mol a molecule and 0.15 of slope a slab, the three numbers ar
 1.2445 ± 0.0541 of the triples' of two pulls and 1.4023 ± 0.0119 of their own. That line leaves 0.005 kJ/mol a
 molecule and 0.06 of slope in ice, −0.006 and −0.06 in the liquid. Formed through the law's own map on
 `s4f_runs/slabs4f.json`, by plain least squares, the line reads 0.8643 ± 0.0139, 1.3304 ± 0.0500 and 1.4986 ± 0.0118,
-and a constant left free comes to −0.003 ± 0.079 kJ/mol a molecule. That line is on trial, and the law's tier, S5a's
-second edition, forms it. The module's record holds the lists' line.
+and a constant left free comes to −0.003 ± 0.079 kJ/mol a molecule. That line is on trial. The final law's tier, S5a,
+forms its own on the same slabs with no constant, 0.8621 ± 0.0139, 1.3256 ± 0.0500 and 1.4992 ± 0.0118
+(`S5A_RESULTS.md`). The module's record holds the lists' line.
 
 **The moved rest**, S4i's −0.00145 bohr an arm and +0.00087 of the angle, raises the level. With S4r's rest in the
 same module the line is the trial's to every digit printed, −0.2556, 0.5000, 1.5132, 1.5711. On 768 reads of the slabs
@@ -130,14 +131,14 @@ on what it drew and of 0.008 on its level of the liquid. This build reads all 60
 
 The words of law 7's rows stand in `s4f_runs/words4f.json`, the three words apart, and in `words5f.json` with the line
 laid on them. The arms' word moves by 0.213 kJ/mol rms over 7,837 pairs and by 0.168 over 28,085 triples from law 7's.
-705 pairs keep law 7's word: 614 are solved past 30 kJ/mol and 91 stand past 14 bohr. Both files are bound to the same
-rows in `map5a.json` of the next law's tier, on the branch `claude/water-runs-31`. The slabs' sums stand in
-`s4f_runs/slabs4f.json`.
+705 pairs keep law 7's word: 614 are solved past 30 kJ/mol and 91 stand past 14 bohr. Both files are bound to the rows
+of `map5a.json`, the final law's, whose tier lays the three words of `words4f.json` by its own line. The slabs' sums
+stand in `s4f_runs/slabs4f.json`.
 
 ## What is not done
 
 - One line for each phase, and a cause for the 0.066 kJ/mol that one line leaves between the two levels.
-- No walk takes these words, and law 7's rows hold S4r's.
-- What stands past second order in a triple.
+- A walk of ice and of the liquid on the final law, whose rows hold these words. Law 7's rows hold S4r's.
+- What stands past second order in a triple. S5a forms it apart, as a word of its own.
 - S4s's 3,792 solves of longer arms are taken as they stand, at S4m's lengths of the arms.
 - The hosts' own lines have no planted fault: every fault is in the module's text.

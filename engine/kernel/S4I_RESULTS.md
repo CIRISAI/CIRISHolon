@@ -156,12 +156,12 @@ bond, and `water_1of1.jsonl` the lone water.
 
 ## What this tier owes upward
 
-- **To the law's map**, the word of these 600 pairs and the two numbers for the rest.
-- **To the arms' answer**, the lone water's rest with both moves. S4r's forming runs again at it.
-- **To the next law's brief**, a map and a record that hold both. On trial they stand outside the tree.
+- **To the law's map**, the word of these 600 pairs and the two numbers for the rest. The final law's rows hold them.
+- **To the arms' answer**, the lone water's rest with both moves. S4f's records hold it (`S4F_RESULTS.md`).
+- **To the next law's brief**, a map and a record that hold both. They are the final law's (S5a, `S5A_RESULTS.md`).
 
 ## What is not claimed
 
 The inner part past this space and past second order, up to 4% of itself on trial. The light past its first order, and
-what the speeds of two electrons do to each other. A triple's word. The electrons' lag behind the nuclei. A law with
-the word in it, and a walk of one: the density's reading is first order on places that law 7 walked.
+what the speeds of two electrons do to each other. A triple's word. The electrons' lag behind the nuclei. A walk of a
+law with the word in it: the density's reading is first order on places that law 7 walked.

@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.inner_light",
   "name": "a pair of waters with all twenty electrons and light's first order, in the kernel",
-  "plain": "Law 7's pairs leave each oxygen's two inner electrons out of second order, and no electron in them weighs more for its speed. S4i solves both on a pair by second order, in the pair's functions, 77 functions a water. One solve gives two sums, and their difference is the inner electrons' part. The light joins the solve by a share of its matrix, and the slope of the energy in the share is its part. In a hydrogen bond at 2.92 angstrom the inner electrons bind by 0.145 kJ/mol and the light takes 0.046 of it away. Over 600 pairs of a walked liquid a molecule is bound 0.259 ± 0.009 kJ/mol harder by the two. Two numbers, one of a pair's four contacts and one of its oxygens, carry the word to a pair that is not solved and leave 0.0102 kJ/mol rms of the bonded pairs' 0.1448. A lone water's rest moves by −0.0008 angstrom and +0.05 degrees. No walk takes the word.",
+  "plain": "Law 7's pairs leave each oxygen's two inner electrons out of second order, and no electron in them weighs more for its speed. S4i solves both on a pair by second order, in the pair's functions, 77 functions a water. One solve gives two sums, and their difference is the inner electrons' part. The light joins the solve by a share of its matrix, and the slope of the energy in the share is its part. In a hydrogen bond at 2.92 angstrom the inner electrons bind by 0.145 kJ/mol and the light takes 0.046 of it away. Over 600 pairs of a walked liquid a molecule is bound 0.259 ± 0.009 kJ/mol harder by the two. Two numbers, one of a pair's four contacts and one of its oxygens, carry the word to a pair that is not solved and leave 0.0102 kJ/mol rms of the bonded pairs' 0.1448. A lone water's rest moves by −0.0008 angstrom and +0.05 degrees. The final law's rows hold the word (kernel.water_final), and no walk of ice or of the liquid on it is in the tree.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -351,7 +351,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "the module is its pins, 91 fields a record, 169 records of 5 scripts"
         },
@@ -377,7 +377,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "the field within 8.5e-7 hartree, the outer sum 6.3e-7, the whole sum 6.6e-7, the mass 2.2e-8, the contact 7.9e-9"
         },
@@ -403,7 +403,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "the outer sum is second order of `kernel_s4h.wasm` in aug-cc-pVDZ, 0.0 hartree off for a lone water and for the five solves of two waters and of a water beside H2"
         },
@@ -429,7 +429,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "the light's slope of the field less its mean: a lone water 7.4e-7 hartree, two waters 4.2e-10, a water beside H2 4.2e-11"
         },
@@ -455,7 +455,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "turned, the word is 3.4e-8 kJ/mol off for two waters and 3.0e-7 for a water beside H2, the bar 0.002"
         },
@@ -481,7 +481,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "200 bohr apart it is 3.5e-7 and 1.4e-10, and no part is over 1.3e-6, the bar 1e-4"
         },
@@ -501,7 +501,7 @@
           "path": "engine/kernel/S4I_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+            "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
           },
           "quote": "**Every planted fault is caught**: 15 of 15, the text without a fault green."
         }
@@ -570,11 +570,10 @@
     "The inner electrons' part past this space and past second order.",
     "The light past its first order, and what the speeds of two electrons do to each other.",
     "A triple's word, and the electrons' lag behind the nuclei.",
-    "A law with the word in it, and a walk of one.",
+    "A walk of a law with the word in it. The final law's rows hold it.",
     "Any constant of liquid water or of ice."
   ],
   "owed": [
-    "The word of these pairs and the two numbers in the map of the next law.",
-    "The lone water's rest with both moves in the arms' record, formed again there."
+    "A walk of the final law, whose rows hold the word, ice at 240 K and the liquid at 300 K."
   ]
 }

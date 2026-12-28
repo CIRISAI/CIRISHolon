@@ -1,0 +1,2 @@
+600 waters, law 7 on law8.wasm, spread, 300 K, side 29.5, 5.0 fs, coins, seed 3005, widths own over 200 steps, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps, beside law8o.wasm
+   2.5 ps  0.9229 g/cm3  -39.203 kJ/mol  303.0 K  places at 293.5 K  heats 300.8 301.9 301.3 302.1 K  gap 2.3388 kJ/mol  widths 0.0272 0.1373 0.0831 0.1015  springs 0.1270 kJ/mol  sides -121.96 MPa  thick 22.340 A  pull 136.26 mN/m  at twice the strain 135.83 mN/m  other -0.0349 kJ/mol  170 s

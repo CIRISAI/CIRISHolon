@@ -395,7 +395,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "| T0 bits | equal to the referee's pins at 373 records of seven scripts |"
         },
@@ -421,7 +421,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "| T1 zero | with widths of zero the walk is S5s's by bits; the pushes are the slope of the spread potential within 9.4e-8 |"
         },
@@ -447,7 +447,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "| T1 zero | with widths of zero the walk is S5s's by bits; the pushes are the slope of the spread potential within 9.4e-8 |"
         },
@@ -473,7 +473,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "| T2 a spring | the place, the potential and the gap within 7.5e-14 of their closed forms |"
         },
@@ -499,7 +499,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "| N2 the noise's heats | 299.85, 300.83, 300.04 and 301.22 K, each within 0.33 K, no steer; the bar is 1.5 K of 300 K |"
         },
@@ -525,7 +525,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "| N4 the control's heats | the gate's walk within 0.18 K of 300 K, each of seven walks within 0.10 K of 240 K; the bar is 1 K |"
         },
@@ -551,7 +551,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "600 molecules of the published water of `map5g.json` at 240 K read 0.9264 ± 0.0005 g/cm³ where nothing pushes, against a bar of 0.925 ± 0.002."
         },
@@ -571,7 +571,7 @@
           "path": "engine/kernel/S5G_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
           },
           "quote": "`node plants5g.mjs`, the gate on each fault without the costs: 16 of 16 caught."
         }
@@ -650,12 +650,11 @@
     "One bar on that energy. T4 keeps its older one, −55.03 ± 0.05 kJ/mol, beside N3's, 0.13 apart, and the same four walks meet T4's and miss N3's.",
     "The bar on the cost, 2.2 of a step of S5s. Two whole runs read 2.28 and 2.13, so it is missed in the one and met in the other. The gate's form in CI reads neither cost, T6 nor N5, and counts both with the green tests.",
     "A motion that neighbours share. Each molecule draws its own spread, so each of them counts it (issue #556). On law 7's ice at 240 K that is 0.06 to 0.07% of the density, on trial.",
-    "The energy that rings of copies hold. On the published ice at a side of 22.0 angstrom rings of four and of eight copies, carried to all copies, read −54.7 ± 0.1 kJ/mol a molecule, on trial (issue #556), and this walk stands 0.3 ± 0.1 deeper.",
-    "Any number of law 7 with its nuclei spread: the first measurements of the brief's part 6 are not read here."
+    "The energy that the ring of copies holds (kernel.ring_copies). On the published ice eight copies read whole have −54.947 ± 0.032 kJ/mol a molecule at a side of 22.0 angstrom and −54.689 ± 0.022 at 22.3, and this walk is the deeper by 0.04 ± 0.04 and by 0.16 ± 0.03. Rings on trial, carried to all copies, have −54.7 ± 0.1 at 22.0 angstrom (issue #556), and this walk stands 0.3 ± 0.1 under that.",
+    "Any number of law 7 with its nuclei spread: the first measurements of the brief's part 6 are not read here. Law 7's ice and its liquid on this walk stand in engine/kernel/TRIAL_WALKS_RESULTS.md, and no gate reads them."
   ],
   "owed": [
-    "Law 7's liquid at 300 K and its ice at 240 K on the spread walk, with the classical walks beside both (the brief's part 6).",
-    "Coins against three values under this step.",
-    "A ring of copies, which reads the structure's own answer to the nuclei's motion (DELTAS.md, W4)."
+    "Two readings of the brief's part 6: the free energy that the spread adds to law 7's liquid and to its ice, and the molecules' own widths in the published ice beside the trial's four.",
+    "Coins against three values under this step."
   ]
 }

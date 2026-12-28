@@ -1098,6 +1098,23 @@ cargo run -q --release -p holon-kernel-ref --example pin5i 2>/dev/null >/dev/nul
   && ok "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)" \
   || no "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5i; cd kernel; sha256sum -c pins5i.sha256; node gate5i.mjs --no-cost)"
 
+# S5c (2026-12-28, build mode; kernel/briefs/STEP.md): the count of the nuclei's motion with the walk's step in its
+# weight. A walk of step t swings a spring at another frequency than its own and holds it too hot; S5n's count takes
+# both as heard, and this one puts both right. A build, with no stake (kernel/S5C_RESULTS.md;
+# standard/registry/kernel.count_step.json): S5n's module, sources and pins stand byte for byte, and no number of the
+# cube or of the page moves. The referee's G0 is in the holon-kernel-ref tests above. pin5c writes pins5c.json again;
+# pins5c.sha256 holds it, the two fragments and the module, kernel_s5c.wasm, which kernel/build_s5c.sh builds from
+# S5y's fragments and its own: 295,414 bytes, 1,613 pages. gate5c.mjs reads G3 to G6. G1 and G2 walk law 7 for 41
+# minutes and are run by hand (--walk MODULE), and s5c_runs/heard120.json keeps what they heard; the cost is a
+# quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5c 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5c.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { r_out=$(cd kernel && node gate5c.mjs --no-walk --no-cost 2>/dev/null || true); \
+            grep -q '^S5c kernel gates: 4/4 (791 records)$' <<<"$r_out"; }; } \
+  && ok "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)" \
+  || no "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5c; cd kernel; sha256sum -c pins5c.sha256; node gate5c.mjs --no-walk --no-cost)"
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

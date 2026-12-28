@@ -84,6 +84,9 @@ pub mod poly5;
 // S5n (kernel/briefs/COUNT.md): the walk's own motions heard and counted. A child module, as the bench is. It writes
 // none of the fields below but its own.
 pub mod count5;
+// S5c (kernel/briefs/STEP.md): the count with the walk's step in its weight. A child module beside count5, which it
+// calls and leaves as it is.
+pub mod count5c;
 // S5v (kernel/briefs/SHEET.md, B2): the book of the push along z after each of the bench's steps. A child module, as
 // the bench is.
 pub mod press;

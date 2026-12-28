@@ -107,12 +107,15 @@ module's step, and the two costs, T6 and N5.
 
 Nothing of real water. The control is a published rigid water's formula, in our own arithmetic, and each bar on it is
 the trial's own reading of that water, not a measured value. Part 6 of the brief, the first measurements under law 7,
-is not read here. Coins against three values under this step is not read.
+is not read here. Law 7's ice and its liquid on this walk stand in `TRIAL_WALKS_RESULTS.md`. Coins against three
+values under this step is not read.
 
 **Each molecule draws its own spread.** A motion that neighbours share is counted by each of them (issue #556). On law
 7's ice at 240 K that is 0.06 to 0.07% of the density, on trial.
 
-**The energy stands under the rings of copies.** On the published ice at a side of 22.0 Å, rings of four and of eight
-copies read −55.939 ± 0.041 and −55.060 ± 0.041 kJ/mol a molecule, and carried to all copies −54.7 ± 0.1, on trial
-(issue #556). This walk's −54.991 ± 0.017 is 0.3 ± 0.1 deeper. The bars above are the trial's own readings of the same
-walk, so none of them sees this gap.
+**The energy stands a little under the ring's.** On the published ice the kernel's ring of eight copies, read whole
+(`S5I_RESULTS.md`), has −54.947 ± 0.032 kJ/mol a molecule at a side of 22.0 Å and −54.689 ± 0.022 at 22.3 Å. This walk
+has −54.991 ± 0.017 and, by one seed, −54.852 ± 0.024. So it is the deeper by 0.04 ± 0.04 and by 0.16 ± 0.03. Rings on
+trial at 22.0 Å read −55.939 ± 0.041 with four copies and −55.060 ± 0.041 with eight, −54.7 ± 0.1 carried to all
+copies (issue #556), and this walk stands 0.3 ± 0.1 under that. The bars above are the trial's own readings of the
+same walk, so none of them sees this gap.

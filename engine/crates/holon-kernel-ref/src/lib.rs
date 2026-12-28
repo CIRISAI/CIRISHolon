@@ -49,6 +49,9 @@ pub mod water5y;
 // S5n's scripts on the count of the walk's own motions, water5::count5 (kernel/briefs/COUNT.md, B9).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5n;
+// S5c's scripts on the count with the walk's step right, water5::count5c (kernel/briefs/STEP.md, B7).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water5c;
 // S5i's ring of copies, its script and its pins (kernel/briefs/RING.md, B11).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod ring5i;

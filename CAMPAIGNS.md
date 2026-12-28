@@ -1827,6 +1827,14 @@ stand 0.0041 ± 0.0010 under the spread walk there. Law 7 is walked by four copi
 ± 0.0006 beside the spread walk's 0.9046 ± 0.0004, each in a slab of 600, and its liquid at 300 K has an error of 0.9%
 and settles nothing. Four of six numbers foretold are missed. No number of law 7, of its sheet or of the page moves by
 this build.
+The count of the nuclei's motion has the walk's step in its weight (S5c, `engine/kernel/S5C_RESULTS.md`), built from
+its brief with no stake (`engine/kernel/briefs/STEP.md`). A walk of 5 fs swings a spring at another frequency than its
+own and holds it too hot. S5n takes both as heard, and its free energy stands 4.2% over the count of finer steps. S5c
+stands 1.0% under. On 60 ps a step the three counts missed their bar of 1%, at 1.17%. On the 120 ps that the brief
+names for that they meet it, at 0.99%. 35 of the 102 heard rows of law 7's pass are heard again and fall by 2.4 to
+5.2%, and a smooth function restates the other 67. On trial the counted liquid then stands at 0.994 ± 0.001 g/cm³ at
+300 K and one atmosphere and boils at 366.8 ± 0.6 K, where the sheet has 0.992 and 365.8. No number of the cube or of
+the page moves by this build.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K

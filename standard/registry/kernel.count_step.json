@@ -1,0 +1,615 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.count_step",
+  "name": "the count of the nuclei's motion with the walk's step in its weight",
+  "plain": "S5n hears a walk of rigid waters and counts its motions, and it takes each heard frequency for the spring's own. A walk that goes in steps swings a spring at a higher frequency than its own and holds it hotter than the soft motions. S5c puts both right in the weight, from the walk's own step, and a step of zero gives S5n's reading by bits. 240 waters of law 7 are walked 120 ps at each of three steps. At 5 fs S5n's free energy stands 4.2% over the count of finer steps, and S5c's 1.0% under it. No two of S5c's three counts stand more than 0.99% apart, and the bar is 1%. On 60 ps a step that bar was missed, at 1.17%, and the brief names the longer walk for a miss. Law 7's pass walks at 5 fs. 35 of its 102 heard rows are heard again by both counts, and their free energy falls by 2.4 to 5.2%; a smooth function restates the other 67, on trial. The tier changes no number of the counted sheet or of the page.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters, and the ring of the last 256 readings of their six motions; S5n's sums and shares at 1,024 frequencies, the walk's step, the heats of the four motions and the first order that the pushes show",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5c.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.motion_count",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.sheet_counted",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "**At a step of 5 fs S5n's count reads 4.2% too much, and S5c's stands 1.0% under the count of finer steps.**"
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "**It counts each spring at its own frequency**, `ω` where S5n's weight has `W`."
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "Each heard share is multiplied by `y·cos y/sin y`, and each motion is made whole again: travel 3, a turning 1."
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "**G2 misses its bar on 60 ps a step, and meets it on 120 ps.**"
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "The brief names 120 ps a step for that before any run (FS3), and the gate walks it."
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "35 of its 102 heard rows are heard again by both counts on one walk, and each walk is the pass's by bits."
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "The other 67 rows are restated by a smooth function laid on those factors."
+    },
+    {
+      "path": "engine/kernel/S5C_RESULTS.md",
+      "quote": "**No number of the cube or of the page moves by this build.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, the digest of the count's words, the shares and the reads a motion hands up, at 395 records of four scripts"
+    },
+    {
+      "id": "older",
+      "reads": "the same words with the walk's step set to zero, at the 396 records of S5n's own five scripts"
+    },
+    {
+      "id": "push",
+      "reads": "the first order of the count that the walk's own pushes show, for travel and for each turning, on 10 ps of 240 waters of law 7 at a step of 5 fs"
+    },
+    {
+      "id": "steps",
+      "reads": "the free energy that the count adds to a molecule on walks of 5, 2.5 and 1.25 fs, 120 ps each, 240 waters of law 7 under a bath of 300 K"
+    },
+    {
+      "id": "two",
+      "reads": "every read, the widths and the heats counted on a ring whose motions have two frequencies of unlike heat"
+    },
+    {
+      "id": "refused",
+      "reads": "what `u_step` gives in nine calls that it refuses, and the bytes of the state after each"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "the module equals `pins5c.json` at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count's sums, shares, heats and results and the digest of its words, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5c.json, by holon-kernel-ref's examples/pin5c.rs)",
+            "over": "every record of four scripts: 395 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "older/older_count",
+      "readers": [
+        {
+          "id": "older_count",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "every record of `pins5n.json` is S5c's by bits, its digests with it"
+          },
+          "budget": {
+            "quantity": "S5n's own records, given by this module with its step at zero, against S5n's pins",
+            "agrees_with": "engine/kernel/pins5n.json, the pins of S5n's module",
+            "over": "every record of S5n's five scripts: 396 records"
+          },
+          "reads": [
+            "older"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "push/pushes",
+      "readers": [
+        {
+          "id": "pushes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "read 5 stands within 1.5% of the pushes for travel and for each turning"
+          },
+          "budget": {
+            "quantity": "the first order by the heard shares less the same by the walk's forces and torques, over the latter: the largest of travel and three turnings",
+            "bound": 0.015,
+            "unit": "relative"
+          },
+          "reads": [
+            "push"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "steps/finer_steps",
+      "readers": [
+        {
+          "id": "finer_steps",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "the counts at 5, 2.5 and 1.25 fs stand within 1% of each other, every pair"
+          },
+          "budget": {
+            "quantity": "the free energy counted on a walk of one step less the same on a walk of another, over the latter: the largest of three pairs",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "steps"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "two/closed_form",
+      "readers": [
+        {
+          "id": "closed_form",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "a ring's sums of two cosines a motion read the gate's own closed forms within 0.5%"
+          },
+          "budget": {
+            "quantity": "a number the count reads on a ring of two cosines a motion less its closed form, over the closed form: the largest over the reads, at 250 K under steps of 5, 2.5 and 1.25 fs",
+            "bound": 0.005,
+            "unit": "relative"
+          },
+          "reads": [
+            "two"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "refused/refusals",
+      "readers": [
+        {
+          "id": "refusals",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "`u_step`'s refusals move nothing; no imports; memory; S5n's files by their digests; part 6's cost"
+          },
+          "budget": {
+            "quantity": "the code that `u_step` gives for a call that it refuses, and the bytes of the state after it against those before",
+            "agrees_with": "the brief's codes: 5 before a start, and 10 for a step under zero, over the time between two readings, or no number",
+            "over": "nine calls of u_step"
+          },
+          "reads": [
+            "refused"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "the module equals `pins5c.json` at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count's sums, shares, heats and results and the digest of its words, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5c.json, by holon-kernel-ref's examples/pin5c.rs)",
+            "over": "every record of four scripts: 395 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "older_count",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "every record of `pins5n.json` is S5c's by bits, its digests with it"
+          },
+          "budget": {
+            "quantity": "S5n's own records, given by this module with its step at zero, against S5n's pins",
+            "agrees_with": "engine/kernel/pins5n.json, the pins of S5n's module",
+            "over": "every record of S5n's five scripts: 396 records"
+          },
+          "reads": [
+            "older"
+          ]
+        },
+        {
+          "id": "pushes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "read 5 stands within 1.5% of the pushes for travel and for each turning"
+          },
+          "budget": {
+            "quantity": "the first order by the heard shares less the same by the walk's forces and torques, over the latter: the largest of travel and three turnings",
+            "bound": 0.015,
+            "unit": "relative"
+          },
+          "reads": [
+            "push"
+          ]
+        },
+        {
+          "id": "finer_steps",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "the counts at 5, 2.5 and 1.25 fs stand within 1% of each other, every pair"
+          },
+          "budget": {
+            "quantity": "the free energy counted on a walk of one step less the same on a walk of another, over the latter: the largest of three pairs",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "steps"
+          ]
+        },
+        {
+          "id": "closed_form",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "a ring's sums of two cosines a motion read the gate's own closed forms within 0.5%"
+          },
+          "budget": {
+            "quantity": "a number the count reads on a ring of two cosines a motion less its closed form, over the closed form: the largest over the reads, at 250 K under steps of 5, 2.5 and 1.25 fs",
+            "bound": 0.005,
+            "unit": "relative"
+          },
+          "reads": [
+            "two"
+          ]
+        },
+        {
+          "id": "refusals",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STEP.md",
+            "quote": "`u_step`'s refusals move nothing; no imports; memory; S5n's files by their digests; part 6's cost"
+          },
+          "budget": {
+            "quantity": "the code that `u_step` gives for a call that it refuses, and the bytes of the state after it against those before",
+            "agrees_with": "the brief's codes: 5 before a start, and 10 for a step under zero, over the time between two readings, or no number",
+            "over": "nine calls of u_step"
+          },
+          "reads": [
+            "refused"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5c on S5y's module: S5n's count with the walk's step in its weight; rigid water; readings 5 fs apart, 256 of them; frequencies up to 3,335 cm⁻¹ in 1,024 shares; one spring a frequency, stepped by the leapfrog, and one step for every part of the push; the walks of 240 waters of law 7 under a bath of 300 K, whose soft motions' places stand at 295 K; the count on a spectrum exact at first order in the square of the unit of action and that of springs past it; the walk's places, front and flows classical; the arms held; binary64, one operation at a time; the brief's four scripts; the runs of 2026-12-27 and 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "equal to the referee's pins at 395 records of 4 scripts"
+        },
+        {
+          "gate": "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "older/older_count",
+        "of": "reader",
+        "reader": "older_count"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "396 records of the 5 scripts of `pins5n.json` are this module's by bits"
+        },
+        {
+          "gate": "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "push/pushes",
+        "of": "reader",
+        "reader": "pushes"
+      },
+      "bound": {
+        "value": 0.0103,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "read 5 stands +1.03%, −0.44%, +0.12% and −0.26% from the pushes for travel and the turnings about x, y and z; the bar is 1.5%"
+        },
+        {
+          "gate": "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "steps/finer_steps",
+        "of": "reader",
+        "reader": "finer_steps"
+      },
+      "bound": {
+        "value": 0.0099,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "the count adds 2.5693 ± 0.0064 kJ/mol at 5 fs, 2.5940 ± 0.0044 at 2.5 fs and 2.5950 ± 0.0071 at 1.25 fs; the pairs stand 0.95%, 0.99% and 0.04% apart; the bar is 1%"
+        },
+        {
+          "gate": "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "two/closed_form",
+        "of": "reader",
+        "reader": "closed_form"
+      },
+      "bound": {
+        "value": 0.0009,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "at 250 K under steps of 5, 2.5 and 1.25 fs every read, the widths, the heats and read 5 stand within 0.09% of the closed forms; the bar is 0.5%"
+        },
+        {
+          "gate": "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "refused/refusals",
+        "of": "reader",
+        "reader": "refusals"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "9 calls of `u_step` are refused by their codes and move no byte"
+        },
+        {
+          "gate": "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5c.mjs: 3 in the step, 3 in the weigh, 2 at a step of zero and 1 in u_step; a fault is caught when any test is red, and with the kept walks each of the six tests is red by two faults at the least",
+      "planted": 9,
+      "caught": 9,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+          },
+          "quote": "`node plants5c.mjs`: 9 of 9 caught, the module with no fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "added_at_5_fs": {
+      "value": 2.5693,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "| 5 fs | 2.7034 ± 0.0068 | 2.5693 ± 0.0064 |"
+      }
+    },
+    "added_at_5_fs_by_the_older_count": {
+      "value": 2.7034,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "| 5 fs | 2.7034 ± 0.0068 | 2.5693 ± 0.0064 |"
+      }
+    },
+    "added_at_2_5_fs": {
+      "value": 2.594,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "| 2.5 fs | 2.6249 ± 0.0045 | 2.5940 ± 0.0044 |"
+      }
+    },
+    "added_at_1_25_fs": {
+      "value": 2.595,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "| 1.25 fs | 2.6026 ± 0.0071 | 2.5950 ± 0.0071 |"
+      }
+    },
+    "the_older_count_over_finer_steps_at_5_fs": {
+      "value": 0.042,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "**At a step of 5 fs S5n's count reads 4.2% too much, and S5c's stands 1.0% under the count of finer steps.**"
+      }
+    },
+    "under_finer_steps_at_5_fs": {
+      "value": 0.01,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "**At a step of 5 fs S5n's count reads 4.2% too much, and S5c's stands 1.0% under the count of finer steps.**"
+      }
+    },
+    "apart_on_60_ps_a_step": {
+      "value": 0.0117,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "On 60 ps the three counts read 2.5668 ± 0.0058, 2.5836 ± 0.0056 and 2.5971 ± 0.0125 kJ/mol, 1.17% apart at the most"
+      }
+    },
+    "rows_of_the_pass_heard_again": {
+      "value": 35,
+      "unit": "rows of 102",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "35 of its 102 heard rows are heard again by both counts on one walk, and each walk is the pass's by bits."
+      }
+    },
+    "counted_liquid_under_the_classical_at_300_k_on_trial": {
+      "value": 0.0173,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "On trial the sheet laid on all 102 has the counted liquid 1.73 ± 0.14% under the classical one at 300 K and one atmosphere, where S5n's rows have 2.00 ± 0.13%."
+      }
+    },
+    "a_count": {
+      "value": 1.16,
+      "unit": "ms",
+      "source": {
+        "path": "engine/kernel/S5C_RESULTS.md",
+        "quote": "A count under the walk's step is 1.16 ms on 1,200 waters and a take 0.69 ms, the medians of five processes."
+      }
+    }
+  },
+  "not_claimed": [
+    "Anything of real water. No measured value enters a test.",
+    "That the count at 5 fs is the count of finer steps. It stands 0.95 and 0.99% under the two of them, beside a bar of 1%. The errors are the scatter of the walks' parts and hold no slow drift, and the second 60 ps alone read −1.25% and −0.81%.",
+    "The bar on the three steps at the span that the gate walked first. On 60 ps a step it was missed, 1.17% beside 1%, and it is not moved. The brief names 120 ps for a miss before any run.",
+    "Two of the numbers foretold. The counts at 2.5 and 1.25 fs stand 0.004 and 0.005 kJ/mol past their range, and the first order of travel 0.03% past its own.",
+    "The counted sheet with the step right. 35 of its 102 heard rows are heard again and 67 stand by a function of those, on trial, and the sheet of the tree is S5n's.",
+    "The size of what a spring's weight leaves in ice and in steam: it is read in the liquid at 300 K alone.",
+    "The whole gap between the bath's reading and the soft motions' places. `u_heat` holds the springs' part of it, and the part of the sites' chords, 0.36% at 5 fs, is left out.",
+    "The structure's own answer to the count. The spread walk and the ring of copies hold that (kernel.spread_walk, kernel.ring_copies)."
+  ],
+  "owed": [
+    "A reading of three steps in ice and in steam.",
+    "The weight of a beat of several steps, whose parts carry two steps."
+  ]
+}

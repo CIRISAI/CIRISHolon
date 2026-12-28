@@ -91,7 +91,7 @@ S6's box is one walk at the older rate of the bath; what the build learned of th
 **The bars on the pass itself** (·): S7 on every row within 0.05; each kind's heat within 1 K; the thinnest box on its
 own second virial within three joint errors; the errors of the slopes, the melting and the conductivities.
 
-**Did the liquid stand still** (·): `final/out/settled.txt`. Read so far, 12 of 13 rows of the boxes from 0.03 to 0.65
+**Did the liquid stand still** (·): `final/out/settled.txt`. Read so far, 15 of 16 rows of the boxes from 0.03 to 0.65
 g/cm³. The miss is 0.22 g/cm³ at 700 K: the outer half's share of the molecules moves from 0.415 to 0.494 between the
 reading's halves, 3.5 joint errors. Its walls and molecules read 33.0 ± 1.4 and 32.0 ± 1.1 MPa.
 

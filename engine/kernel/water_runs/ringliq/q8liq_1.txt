@@ -1,0 +1,2 @@
+q8liq_1: 600 molecules, law q, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 21, hbar 0.0635077992885752 kJ/mol ps
+   1 ps  0.9853 g/cm3  U -48.530  K 9.248 (springs 24.840) kJ/mol  speeds 214.7 K  push -44.3 MPa  46 s  the H's spread 0.1133 A

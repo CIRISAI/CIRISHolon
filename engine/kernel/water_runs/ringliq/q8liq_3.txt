@@ -1,0 +1,1 @@
+q8liq_3: 600 molecules, law q, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 23, hbar 0.0635077992885752 kJ/mol ps

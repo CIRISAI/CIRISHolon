@@ -254,16 +254,16 @@ A liquid of 360 molecules walked under the law starts the view (`own-liquid.bin`
 **Pace.** 0.16 to 0.19 picoseconds a second in Chromium here, for 360 molecules, beside a picture drawn on the same
 processors; 1.00 is asked. The page prints the pace it reaches and says that it is the visitor's device's.
 
-**@STATES@ states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page shows.
+**22 states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page shows.
 
 | read | bar | reading |
 |---|---|---|
 | heat against the cell's | 1% | within 0.4% |
 | weight, ice | 3% | 1.4 to 2.5% heavy |
-| weight, liquid to 450 K; over it | 4.5%; 6% | @LIQUID@ |
+| weight, liquid to 450 K; over it | 4.5%; 6% | -1.7 to 4.2%; 2.5 to 4.8% |
 | weight, steam | the box's own | equal |
-| energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a fifth of what the motion alone swings | @DRIFT@ |
-| ice keeps its crystal, 15 ps | under a sixth of the oxygens off | 0 to 3 of 360 |
+| energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a fifth of what the motion alone swings | -12 to 17 J/mol a molecule; 27 to 136 J/mol |
+| ice keeps its crystal, 15 ps | under a sixth of the oxygens off | 0 to 2 of 360 |
 
 **Five things were set after a first reading, and all are said here.** The liquid's bar was 3% and was missed at 414 K,
 at 3.5%. It had left out how much a mean over 4 ps of so few molecules swings; with that it is 4.5%. And the energy was
@@ -281,11 +281,14 @@ liquid is slow. The lightest hot liquid the page shows was 5% under the sheet's 
 lighter than its own line.
 
 **What falls to the model.** The module stops where its box passes about 68 angstrom a side, so the page keeps to 65:
-steam from 13.1 kg/m³ up. The own steam at 1 atm weighs about 0.6 kg/m³ and is shown by the model, with the reason. No run of
+steam from 13.1 kg/m³ up. The own steam at 1 atm weighs about 0.6 kg/m³ and is shown by the model, with the reason. The box's top
+is 5% over the sheet's steam beside its liquid at 640 K, 149 kg/m³ for law 7: the boil scene makes steam of 115 kg/m³,
+and a first run of the whole ended there in the page's refusal, for the runs had stopped at 100. No run of
 the model stood at the own steam's weights, and the zoom would have shown nothing there; 8 states along its line were
 run, and it stays a gas (`model_steam.mjs`, `model_steam.txt`).
 
-**Dives in Chromium**, own water: the liquid (phone and wide), ice (wide), steam by the model (phone). All green, ledgers
+**Dives in Chromium**, own water: the liquid (phone and wide), ice, the boil scene's steam by the kernel, air. On a phone the words of a refusal were covered by
+the size panel; they have the room to themselves now, and `dive.cjs` is red when anything covers them. All green, ledgers
 0, no errors. `shots/dive_phone_own.png`, `shots/dive_wide_own.png`.
 
 ## 8. The page's words (task 4)
@@ -316,7 +319,7 @@ air is not in them, and water among the air stays the published model.
 
 ## 10. The faults planted, and the run of the whole
 
-`plants.mjs`: @PLANTS@ caught. `t_smoke_plants.mjs`: @OLD@. `smoke.mjs`: @SMOKE@ lines hold. `lay.sh` on law 7's readings with
+`plants.mjs`: 38 of 38 caught. `t_smoke_plants.mjs`: @OLD@. `smoke.mjs`: 115 lines hold. `lay.sh` on law 7's readings with
 `--law`: start to end, exit 0.
 
 ## For the research lead

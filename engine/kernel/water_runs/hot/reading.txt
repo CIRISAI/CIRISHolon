@@ -1,0 +1,18 @@
+W2:590: the halves of the whole read stand 0.6 joint errors apart in the liquid, 1.1 in the steam
+W2:610: the halves of the whole read stand 0.4 joint errors apart in the liquid, 0.6 in the steam
+W2:625: the halves of the whole read stand 2.0 joint errors apart in the liquid, 4.7 in the steam
+W2:635: the halves of the whole read stand 1.8 joint errors apart in the liquid, 0.2 in the steam
+the first 60 ps are left out for the hot slabs
+W2:530 530 K (the looks' 530.3), 120 ps in 5 parts, 0 no slab: liquid 0.7911 ± 0.0039, steam 0.0168 ± 0.0018 g/cm³; the walls 3.08 ± 0.47, the molecules 3.04 ± 0.89 MPa; skin 3.59 ± 0.14, slab 44.9 ± 0.2 Å
+W2:570 570 K (the looks' 570.4), 120 ps in 5 parts, 0 no slab: liquid 0.7262 ± 0.0059, steam 0.0538 ± 0.0057 g/cm³; the walls 7.40 ± 0.53, the molecules 7.15 ± 0.80 MPa; skin 4.57 ± 0.28, slab 47.0 ± 0.5 Å
+W2:590 590 K (the looks' 590.4), 240 ps in 4 parts, 0 no slab: liquid 0.6753 ± 0.0071, steam 0.0586 ± 0.0013 g/cm³; the walls 10.94 ± 0.16, the molecules 10.73 ± 0.67 MPa; skin 5.44 ± 0.33, slab 47.6 ± 0.7 Å
+W2:610 610 K (the looks' 610.4), 240 ps in 4 parts, 0 no slab: liquid 0.6312 ± 0.0097, steam 0.0967 ± 0.0092 g/cm³; the walls 14.09 ± 0.38, the molecules 14.28 ± 0.56 MPa; skin 7.26 ± 0.72, slab 47.0 ± 1.3 Å
+W2:625 625 K (the looks' 625.5), 240 ps in 4 parts, 0 no slab: liquid 0.4250 ± 0.0684, steam 0.1609 ± 0.0269 g/cm³; the walls 18.69 ± 0.56, the molecules 17.69 ± 0.15 MPa; skin 4.02 ± 1.98, slab 78.8 ± 11.8 Å
+W2:635 635 K (the looks' 635.7), 240 ps in 4 parts, 0 no slab: liquid 0.5624 ± 0.0059, steam 0.1498 ± 0.0138 g/cm³; the walls 19.75 ± 0.90, the molecules 20.16 ± 0.35 MPa; skin 7.39 ± 0.49, slab 46.3 ± 1.5 Å
+W2:625: 3 of 4 parts hold two bodies of liquid: it joins no law
+the hot slabs of one body (590, 610, 635 K): Tc 653.2 ± 3.0 K, 352.7 ± 9.8 kg/m³, 24.00 ± 1.47 MPa; chi2 a degree 0.54, 0.05, 0.33
+with the sheet's two (530, 570, 590, 610, 635 K): Tc 651.5 ± 2.0 K, 341.5 ± 7.1 kg/m³, 24.81 ± 1.58 MPa; chi2 a degree 0.56, 2.07, 1.81
+the hot slabs of one body, no part of the read left out (590, 610, 635 K): Tc 650.2 ± 2.2 K, 347.9 ± 8.0 kg/m³, 23.63 ± 0.93 MPa; chi2 a degree 0.00, 0.36, 0.01
+with the sheet's two, the same (530, 570, 590, 610, 635 K): Tc 650.5 ± 1.6 K, 343.0 ± 4.6 kg/m³, 24.32 ± 0.81 MPa; chi2 a degree 0.22, 1.23, 1.05
+by the rules as first written, all four (590, 610, 625, 635 K): Tc 648.5 ± 9.4 K, 351.6 ± 11.6 kg/m³, 24.25 ± 3.10 MPa; chi2 a degree 14.89, 1.62, 2.10
+the same with the sheet's two (530, 570, 590, 610, 625, 635 K): Tc 648.0 ± 4.8 K, 342.5 ± 7.5 kg/m³, 24.67 ± 1.86 MPa; chi2 a degree 7.51, 2.26, 1.84

@@ -259,7 +259,7 @@ impl Mirror {
     }
 
     /// The scene is not one of rigid waters of type 0 whose two arms and two hydrogens are alike.
-    fn no_water(&self) -> bool {
+    pub(super) fn no_water(&self) -> bool {
         let w = |o: usize| get_i32(&self.moltype, o);
         let d = |c: usize| get_f64(&self.moltype, MT_CONS + 16 * c + 8);
         let pair = |c: usize| (w(MT_CONS + 16 * c), w(MT_CONS + 16 * c + 4));

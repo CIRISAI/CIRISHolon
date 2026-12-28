@@ -1785,8 +1785,16 @@ The kernel reads the electrons' lag behind the moving nuclei from the mean field
 the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a
 molecule in a bath at 300 K and ice by 0.147 ± 0.004 at 240 K, and deuterium halves it. No term of law 7 takes it.
 The line's trials and its report stand on the branch `claude/water-runs-11`.
-`engine/kernel/DELTAS.md` lists each difference of that water from real water, with the wire that closes it. The six
-constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
+The kernel walks one copy of each water with its nuclei's spread kept (S5g, `engine/kernel/S5G_RESULTS.md`), built
+from its brief with no stake (`engine/kernel/briefs/SPREAD.md`). Each step lays each water to both sides of its place
+and moves it under the mean of the two pushes, and the baths draw their noise in the middle of the move. A published
+ice at 240 K reads 0.9264 ± 0.0005 g/cm³ where nothing pushes, against 0.925 ± 0.002, and at a side of 22.0 Å steps of
+5 and 2.5 fs agree. Its energy misses its bar, −54.991 ± 0.017 kJ/mol a molecule against −54.90 ± 0.05. The bar is
+not moved, and the tier ships with that test red, 13 of 14. Its cost stands at its bar's edge, met in one whole run
+and missed in the other. No number of law 7, of its sheet or of the page moves by this build. The line's trials and
+its older editions stand on the branch `claude/water-runs-32`.
+`engine/kernel/DELTAS.md` lists each difference of law 7's water from real water, with the wire that closes it. The
+six constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its
 heat of melting is 7.62 ± 0.13 kJ/mol.
 Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the

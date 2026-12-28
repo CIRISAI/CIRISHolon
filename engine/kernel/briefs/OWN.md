@@ -86,14 +86,15 @@ Bohr and hartree inside, kJ/mol where a sum is told. The order of every operatio
   free. `folds` takes ten folds of whole draws, a draw's volumes whole in one fold.
 - **B8, the calls**: `n_parts(i)`, the address of the 24 numbers of the triple in row i, water 0 the answering one;
   `n_pull(i)`, the address of its whole own pull, six words; `n_number(i)`; `n_hash()`. Every call of S4m's and S4s's
-  that reads an own pull reads the new one. A call with the same 27 coordinates as the one before takes the parts that
-  stand.
+  that reads an own pull reads the new one. The parts are solved again at every call: they take 0.014 ms
+  a triple, and nothing is kept from one call to the next but the row's address.
 - **B9, the lists and the line** by S4s's hosts' own functions: `level a/b`, the level's list of the spread walk's
-  frames and the 48 places' own sums, to `s4f_runs/`; `line --lay`; `words --file MAP.json --out FILE`. A pair whose
-  word in the file is not S4r's keeps the file's.
+  frames and the 48 places' own sums, to `s4f_runs/`; `script`, the gate's scripts; `line --lay`; `words --out FILE`,
+  bound to the rows of `--bind MAP.json`, and with `--apart` the three words before the line's numbers. A pair solved
+  past 30 kJ/mol or past 14 bohr takes its word whole, which is law 7's: 705 pairs, listed as `kept`.
 - **B10, the slabs**, `node run4f.mjs slabs a/b`: frames f with f mod 4 under 2 of `s4s_runs/frames_ice240q.json` and
   `frames_liq300q.json`, every one of their 600 waters, at ln(side) −0.005 and +0.005, every water carried whole. A
-  unit is 25 waters of a slab at a volume, 1,536 units of some 25 s; a share takes every b-th and goes on where it
+  unit is 25 waters of a slab at a volume, 1,536 units of some 2 s; a share takes every b-th and goes on where it
   stood. A line holds the waters' levels and three words. `sums` adds them: a line a slab and volume, and each phase's
   mean and slope in ln V with its error over the slabs.
 - **B11, the referee** is `water5/own4.rs`; `examples/pin4f.rs` writes `pins4f.json`; `tests/kernel4f_ref.rs` are its

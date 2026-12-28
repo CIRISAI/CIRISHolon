@@ -22,7 +22,7 @@ by 3.5 ± 0.4%, and real water by 2.9%. At 360 K it is 1.1% too light, 0.9568 ±
 2.8%.
 
 **Its waters hold each other too weakly.** Ice and liquid are bound some 4% too weakly, and the liquid's heat capacity
-is some 6% low. The faces of hot water pull too weakly: 51.9 ± 2.7 mN/m at 340 K, beside 65.1. The nearest oxygens at
+is 6 to 12% low. The faces of hot water pull too weakly: 51.9 ± 2.7 mN/m at 340 K, beside 65.1. The nearest oxygens at
 300 K stand at 2.819 to 2.821 Å, beside 2.80 ± 0.01.
 
 ## The table
@@ -34,7 +34,7 @@ Densities are in g/cm³. An empty cell holds no number of this set.
 | ice at 240 K, no faces | 0.9213 | 0.8959 ± 0.0005 | 0.9068 ± 0.0006 |
 | ice at 240 K, a slab of 1,200 | | 0.9004 ± 0.0002 | 0.9108 ± 0.0002 |
 | ice at 240 K, a slab of 600 | | 0.9046 ± 0.0004 | 0.9148 ± 0.0004 |
-| ice at 200 K, a slab of 600 | 0.9262 | | 0.9188 ± 0.0004 |
+| ice at 200 K, a slab of 600 | 0.9261 | | 0.9188 ± 0.0004 |
 | ice at 260 K, a slab of 600 | 0.9186 | 0.9026 ± 0.0004 | 0.9128 ± 0.0005 |
 | the liquid at 260 K | 0.9971 | | 0.9989 ± 0.0024 |
 | the liquid at 280 K | 0.9999 | | 0.9987 ± 0.0027 |
@@ -47,8 +47,8 @@ Densities are in g/cm³. An empty cell holds no number of this set.
 | the heat of leaving the liquid at 360 K, no faces, kJ/mol | 41.27 | | 39.73 ± 0.10 |
 | the liquid's heat capacity, 300 to 360 K, no faces, J/(kg K) | 4,181 to 4,202 | not read | 3,931 ± 110 |
 | the pull of a face at 260 K, mN/m | 77.5 | | 73.7 ± 4.8 |
-| the pull of a face at 280 K, mN/m | 74.8 | | 66.6 ± 5.2 |
-| the pull of a face at 300 K, mN/m | 71.8 | 70.4 ± 2.6 | 70.8 ± 1.5 (8 walks) |
+| the pull of a face at 280 K, mN/m | 74.7 | | 66.6 ± 5.2 |
+| the pull of a face at 300 K, mN/m | 71.8 | 70.4 ± 2.6 | 70.9 ± 1.5 (8 walks) |
 | the pull of a face at 320 K, mN/m | 68.6 | | 59.3 ± 5.5 |
 | the pull of a face at 340 K, mN/m | 65.1 | | 51.9 ± 2.7 |
 | the pull of a face at 360 K, mN/m | 61.4 | 64.3 ± 6.3 | 55.6 ± 4.2 |
@@ -68,8 +68,10 @@ sets of four walks, weighed by their errors.
 
 **A number with no faces** is twice the thick slab's less the thin one's. By that rule law 7's two rows of ice as
 printed give 0.8962, inside the error of the 0.8959 told here. The trial's thick slab at 360 K still grows denser when
-its 60 ps end. The heat of leaving at 360 K and the heat capacity stand on that slab. The trial's constant of −0.1425
-kJ/mol stands in its heats of leaving.
+its 60 ps end, and the heat of leaving at 360 K and the heat capacity stand on it. By that slab's 30 to 40, 40 to 50
+and 50 to 60 ps the heat of leaving is 39.14 ± 0.31, 39.53 ± 0.14 and 39.97 ± 0.10 kJ/mol. On the last 10 ps alone the
+heat capacity is 3,702 J/(kg K), beside the table's 3,931 ± 110. The table's errors of the two leave this drift out.
+The trial's constant of −0.1425 kJ/mol stands in its heats of leaving.
 
 ## What the faces do to ice
 
@@ -86,9 +88,9 @@ liquid law 7 would stand 2.4 ± 1.0% less dense, by first-order weighing.
 
 So ice's gap is not in the law at rest. In the liquid the arms' own quantum motion draws the molecules together by 1.1
 ± 0.8% on the same frames, and with the law's push the two leave 1.3 ± 1.3%. The reading settles neither that two
-errors cancel in the liquid's density nor that they do not. The frames are from
-`github.com/paesanilab/Quantum-phase-diagram-of-water` and `github.com/AMLS-PRG/hybrid-ab-initio-empirical`. No commit
-named below holds this reading.
+errors cancel in the liquid's density nor that they do not. The frames, of ice and of the liquid alike, are of
+`github.com/paesanilab/Quantum-phase-diagram-of-water`, in its folder `Model/TrainingSet/test`. No commit named below
+holds this reading.
 
 ## What is not done
 

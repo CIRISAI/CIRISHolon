@@ -40,8 +40,8 @@ S.spread(m, { kind: 1, seed, widths: 'own', kelvin, keep: 200, hold: 1, every: 2
 const n = X.m_n(), file = join(out, `${name}.txt`), rows = [];
 mkdirSync(out, { recursive: true });
 writeFileSync(file, `${n} waters, law 7 on kernel_s5g.wasm, ${mode}, ${kelvin} K, side ${side}, 5.0 fs, coins, seed `
-  + `${seed}, widths own over 200 steps, four baths held over 1 ps, noise ${bath.join(" and ")} a ps, the count heard at every step in parts of `
-  + `${PART} takes\n`);
+  + `${seed}, widths own over 200 steps, four baths held over 1 ps, noise ${bath.join(" and ")} a ps, the count heard at `
+  + `every step in parts of ${PART} takes\n`);
 for (let part = 1; part <= Math.round(ps / (PART * tau)); part++) {
   const z = Array.from({ length: n }, (_, q) => m.d.getFloat64(S.R5 + (72 * q) + 16, true));
   const sorted = [...z].sort((a, b) => a - b), lo = sorted[Math.floor(n / 5)], hi = sorted[Math.floor((4 * n) / 5)];

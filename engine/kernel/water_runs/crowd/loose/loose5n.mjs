@@ -31,6 +31,7 @@ export function laidBack(r, n, side) {
     });
     const face = Math.max(...near.map((j) => s * r[(9 * j) + 2])), dz = (s * (face + 2.9)) - r[(9 * i) + 2];
     for (const a of [2, 5, 8]) r[(9 * i) + a] += dz;
+    slab.push(i);
   }
   return loose.length;
 }

@@ -1,0 +1,5 @@
+# 360 K, thick slabs of 1,200 waters, the loose waters laid back
+coins K360_1 360 100 10 8209 --clean --count 1200
+coins K360_2 360 100 11 8210 --clean --count 1200
+coins K360_3 360 100 12 8211 --clean --count 1200
+coins K360_4 360 100 13 8212 --clean --count 1200

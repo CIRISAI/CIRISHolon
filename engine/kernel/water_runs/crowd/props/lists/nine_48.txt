@@ -1,0 +1,4 @@
+nine j240w2220_1 240 80 10 --ice --side 22.20 --count 1200 --seed 6001 --from 20
+nine j240w2220_2 240 80 11 --ice --side 22.20 --count 1200 --seed 6002 --from 20
+nine j240w2235_1 240 80 12 --ice --side 22.35 --count 1200 --seed 6003 --from 20
+nine j240w2235_2 240 80 13 --ice --side 22.35 --count 1200 --seed 6004 --from 20

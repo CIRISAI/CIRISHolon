@@ -1,0 +1,4 @@
+ten t300_5 300 110 10 --count 1200 --seed 7405 --from 40
+ten t300_6 300 110 11 --count 1200 --seed 7406 --from 40
+ten t300_7 300 110 12 --count 1200 --seed 7407 --from 40
+ten t300_8 300 110 13 --count 1200 --seed 7408 --from 40

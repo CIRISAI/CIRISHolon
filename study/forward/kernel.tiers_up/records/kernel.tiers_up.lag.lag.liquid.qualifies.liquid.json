@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.lag.lag.liquid.qualifies.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.lag.liquid"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.fine.liquid"
+ },
+ "because": "Law 7's electrons are solved with the nuclei standing still, and the lag that it leaves out binds its liquid harder."
+}

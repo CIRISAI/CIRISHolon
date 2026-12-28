@@ -4,9 +4,9 @@
 // in the law of the step, a clock for each part of the force, one, two and three waters in a wider space and at that
 // space's limit, what their arms give back to a neighbour, the law that joins that space, the law in which the whole
 // liquid answers, three waters at their own space's limit and past second order, what pulls a water's arm, what a
-// water answers to all of its neighbours at once, the law that sees a neighbour finer, the nuclei's motion held in
-// counts, the chain that lays the cube's sheet from a walk, that sheet in counts, and the row of the cube's clock read
-// from the walk of its molecules. Two groups more hold the trials
+// water answers to all of its neighbours at once, the electrons' lag behind the moving nuclei, the law that sees a
+// neighbour finer, the nuclei's motion held in counts, the chain that lays the cube's sheet from a walk, that sheet
+// in counts, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials
 // a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned
 // results file or from a run's or a trial's log, and none is typed here.
 //
@@ -14,7 +14,7 @@
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
-//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, fine, motion, sheet,
+//                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, lag, fine, motion, sheet,
 //                   counted, cells, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
@@ -62,6 +62,7 @@ const TIER = {
   next: { make: nextSpace, module: "kernel_s4h.wasm", tag: "4h", results: "S4H_RESULTS.md" },
   pulls: { make: pulls, module: "kernel_s4r.wasm", tag: "4r", results: "S4R_RESULTS.md" },
   summed: { make: summed, module: "kernel_s4m.wasm", tag: "4m", results: "S4M_RESULTS.md" },
+  lag: { make: lag, module: "kernel_s4g.wasm", tag: "4g", results: "S4G_RESULTS.md" },
   fine: { make: fine, module: "kernel_s5s.wasm", tag: "5s", results: "S5S_RESULTS.md" },
   motion: { make: motion, module: "kernel_s5n.wasm", tag: "5n", results: "S5N_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
@@ -1454,6 +1455,216 @@ function summed(mod) {
     "what they miss is read.", "summed");
   link("summed.ice", "qualifies", "fine.ice", "Law 7 holds the arms' answer of its ice in the words of pairs and triples, and a water that answers all of its neighbours " +
     "at once gains more than those words hold.", "summed");
+}
+
+// ============================================================ the electrons' lag behind the nuclei: kernel_s4g.wasm
+// The numbers are S4G_RESULTS.md's, which run4g.mjs, hear4g.mjs and gate4g.mjs print from the lines and frames in
+// s4g_runs.
+function lag(mod) {
+  const whose = TIER.lag.results, told = results("lag").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
+  checks("lag", found);
+  const res = file("run", kernel(whose), "the record of the solves and of the hearing");
+  const wasm = file("run", mod, "the module that solved them"), control = own("control", "lag.bits");
+  const gate = file("run", kernel("gate4g.mjs"), "the gate that reads it");
+  const host = file("run", kernel("run4g.mjs"), "the program that solves and fits the pairs and the triples");
+  const kept = (name, how) => file("run", kernel(`s4g_runs/${name}`), how);
+  const pairs = kept("pairs_1.jsonl", "a line a pair, with each nucleus's squares");
+  const form = kept("form.json", "the form of a pair's part, with what its folds leave out");
+  const bare = (x) => x.replace("-", ""), words = (...parts) => new RegExp(parts.join(""));
+  const N = "([\\d.]+)", M = "(-[\\d.]+)", E = `${M} ± ${N}`;
+  const HOW = "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both " +
+    "places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and " +
+    "16 u. No lag past the mean field is in it.";
+
+  const [sum, twice, off] = pick(told, /\| (\d\.\d+) against (\d\.\d+), ([\d.]+e-\d+) of it \|/, whose);
+  statement("lag.known", { found, what: "instrument",
+    about: "the kernel's solve of the electrons' lag, on an exact answer",
+    says: "Moved whole, a pair of hydrogen nuclei has the lag that its electrons' kinetic energy gives. Its three " +
+      `axes sum to ${sum} in atomic units, and twice the kinetic energy is ${twice}.`,
+    when: "The mean field in aug-cc-pVDZ, declared. Two electrons in one orbital have no cross term, so the " +
+      "slopes' squares sum to twice their kinetic energy. The steps 2^-6, 2^-7 and 2^-8 bohr are carried to no " +
+      "step, and the bar is 2^-20 of the answer.",
+    grounds: [res, gate, wasm, control],
+    wrong_if: "gate4g.mjs, run again on these bytes, reads a sum further off than its bar.",
+    numbers: [num("the three axes", sum, "atomic units"), num("twice the kinetic energy", twice, "atomic units"),
+      num("their difference, as the results tell it", plain(Number(off)), "of the answer")],
+    native: { id: "LAG.md, G3", label: "the exact answer" },
+    use: { f12: ["premise", "What shows that the overlap of two places gives the square of the electrons' " +
+      "slope."] } });
+
+  const [gates, lone, gatesHeavy, heavy] = pick(told, words(`A lone water costs ${N} kJ/mol at the gate's shape `,
+    `and ${N} at the liquid's, and ${N} and ${N} with deuterium\\.`), whose);
+  const [arm, angle] = pick(told, words(`has the liquid's shape, arms of ${N} Å at ${N}°`), whose);
+  const [gatesArm, gatesAngle] = pick(told, words(`has S4e's shape, arms of ${N} Å at ${N}°`), whose);
+  const [half] = pick(told, words(`\\| G4 the step \\| halved, it moves a water's lag by under ${N}% `,
+    `\\| ${N}% \\|`), whose).slice(1);
+  const [trial] = pick(told, words(`\\| FG1 the lone water, aug-cc-pVDZ \\| ${N} kJ/mol, the trial's \\|`), whose);
+  statement("lag.lone", { found,
+    about: "what the electrons of one water cost by their lag behind its moving nuclei",
+    says: `The electrons of one water lag behind its moving nuclei, and that costs ${lone} kJ/mol. With deuterium ` +
+      `in the place of hydrogen it costs ${heavy}.`,
+    when: `${HOW} The water has the liquid's shape, arms of ${arm} Å at ${angle}°. With arms of ${gatesArm} Å at ` +
+      `${gatesAngle}° it costs ${gates}, and halving the step moves that by ${half}%. An outside program on trial ` +
+      `read ${trial}, with the measured masses, a step of 0.01 bohr and a shape that is not on record.`,
+    grounds: [res, host, gate, wasm, control, own("rests_on", "lag.known", "the same solve on an exact answer"),
+      own("rests_on", "nucleus.mass", "the masses are the count's")],
+    wrong_if: "run4g.mjs show, run again on these bytes, reads another cost, or another program's mean field of " +
+      "the same water in the same space reads one off by over 1%.",
+    numbers: [num("the lone water", lone, "kJ/mol"), num("with deuterium", heavy, "kJ/mol"),
+      num("at the gate's shape", gates, "kJ/mol"),
+      num("at the gate's shape, with deuterium", gatesHeavy, "kJ/mol"),
+      num("the step halved moves it by", half, "%"), num("the trial's", trial, "kJ/mol")],
+    native: { id: "LAG.md, FG1", label: "the lone water" },
+    use: { f12: ["premise", "The lag that a molecule of the cube's water has alone, which its pairs change."] } });
+
+  const [count, low, high] = pick(told, words(`(\\d+) pairs of S4h's liquid list, the oxygens ${N} to ${N} Å apart`),
+    whose);
+  const row = (what) => pick(told, words(`\\| ${what} \\| ${M} \\| ${M} \\|`), whose);
+  const mean = row(`the mean of the ${count}, aug-cc-pVDZ`), wide = row(`the mean of the ${count}, aug-cc-pVTZ`);
+  const near = row(`at ${low} Å, the nearest`);
+  const [loose, part] = pick(told, words(`\\| at ${N} Å, with no bond between the two \\| ${M} \\|`), whose);
+  statement("lag.pair", { found, about: "what a second water near by takes off the electrons' lag",
+    says: `Two waters near each other cost less by their electrons' lag than two alone. Over ${count} pairs of the ` +
+      `kernel's liquid, their oxygens ${low} to ${high} Å apart, that binds a pair by ${bare(mean[0])} kJ/mol in ` +
+      `the mean, and by ${bare(mean[1])} with deuterium.`,
+    when: `${HOW} Each water is solved in the pair's functions. In aug-cc-pVTZ, 92 functions a water, the mean is ` +
+      `${bare(wide[0])}. The turnings move a pair's part more than the distance does: it is ${bare(near[0])} at ` +
+      `${low} Å, and ${bare(part)} at ${loose} Å where no bond stands between the two.`,
+    grounds: [res, host, pairs, kept("pairs_2.jsonl", "the same pairs in the wider space"),
+      file("source", kernel("s4h_runs/pairs_liquid.jsonl"), "the places of the pairs"), wasm, control,
+      own("rests_on", "lag.lone", "the same solve of one water")],
+    wrong_if: "run4g.mjs read, run again on the kept lines, reads another mean, or the same pairs in a still wider " +
+      "space move it by a tenth.",
+    numbers: [num("the pair's part, mean", mean[0], "kJ/mol", count),
+      num("with deuterium, mean", mean[1], "kJ/mol", count),
+      num("in the wider space, mean", wide[0], "kJ/mol", count), num("the nearest pair", near[0], "kJ/mol"),
+      num("its oxygens apart", low, "Å"), num("a pair with no bond", part, "kJ/mol"),
+      num("its oxygens apart, no bond", loose, "Å")],
+    native: { id: "LAG.md, FG3", label: "the pair's part" },
+    use: { f12: ["premise", "The lag that the nearness of the cube's waters changes, which a law of clamped nuclei " +
+      "leaves out."] } });
+
+  const [most, nine] = pick(told, words("\\*\\*Pairs hold the lag within 10%: the three's own part is ",
+    `${N}% of the pairs' sum at the most, and under ${N}% on nine of the ten\\.\\*\\*`), whose);
+  const [size] = pick(told, words(`\\| the most of the ten \\| ${N} \\|`), whose);
+  statement("lag.three", { found, about: "what three waters add to the electrons' lag of their pairs",
+    says: `Pairs hold the electrons' lag of three waters. What the three add is ${most}% of their pairs' sum at ` +
+      `the most over ten triples, and under ${nine}% on nine of the ten.`,
+    when: `${HOW} Four of the triples are rings and six are bonded chains, and each part is solved in the three's ` +
+      `functions. The most that the three add is ${size} kJ/mol.`,
+    grounds: [res, host, kept("triples_1.jsonl", "a line a triple, with each part's squares"),
+      file("source", kernel("s4w_runs/wide_1of1.jsonl"), "the places of the triples"), wasm, control,
+      own("rests_on", "lag.pair", "the pairs' part")],
+    wrong_if: "run4g.mjs read, run again on the kept lines, reads another share, or other bonded triples solved " +
+      "the same way hold a tenth of their pairs' sum.",
+    numbers: [num("what three add, the most", most, "% of the pairs' sum"),
+      num("on nine of the ten, under", nine, "% of the pairs' sum"), num("the most in energy", size, "kJ/mol")],
+    native: { id: "LAG.md, FG4", label: "three waters" },
+    use: { f12: ["premise", "Why a term of pairs is enough for the lag of the cube's water."] } });
+
+  const [formed, from, to] = pick(told, words(`from (\\d+) pairs of the same list, ${N} to ${N} Å, aug-cc-pVDZ\\.`),
+    whose);
+  const [rule] = pick(told, words(`Their three strengths stand as 4 to -2 to 1 within ${N}%, which is an oxygen of `,
+    "-2 beside two hydrogens of \\+1"), whose);
+  const [oo, oh, hh, folds, size2] = pick(told, words("\\| the hydrogens' squares \\|[^|]*\\|[^|]*\\| ",
+    `${N}, ${M}, ${N} \\| ${N} of ${N} \\|`), whose);
+  statement("lag.form", { found, about: "how the electrons' lag of two waters falls with the distance",
+    says: "Far apart, the lag of two waters comes out as that of charges, an oxygen of −2 beside two hydrogens of " +
+      `+1, within ${rule}%. Nothing in the forming asks for that.`,
+    when: `${HOW} The form is a sum over the nine pairs of sites, a falling term and a far term for each kind. It ` +
+      `is formed on ${formed} pairs of the kernel's liquid, their oxygens ${from} to ${to} Å apart. Ten folds ` +
+      `leave ${folds} kJ/mol rms of ${size2}.`,
+    grounds: [res, host, form, pairs, wasm, control,
+      own("rests_on", "lag.pair", "the same solves on the nearest pairs")],
+    wrong_if: "run4g.mjs fit, run again on the kept lines, forms other strengths, or pairs solved past this reach " +
+      "fall in another way.",
+    numbers: [num("far strength, oxygen with oxygen", oo, "kJ/mol Å"),
+      num("oxygen with hydrogen", oh, "kJ/mol Å"), num("hydrogen with hydrogen", hh, "kJ/mol Å"),
+      num("off the charges' rule, the most", rule, "%"), num("left by the folds, rms", folds, "kJ/mol", formed),
+      num("the hydrogens' squares, rms", size2, "kJ/mol", formed)],
+    native: { id: "LAG.md, B7", label: "the fit" },
+    use: { f12: ["premise", "How the lag of solved pairs is carried to every pair of the cube's water."] } });
+
+  const [liquidRho, ...liquid] = pick(told, words(`\\| the liquid, a bath of 300 K, ${N} g/cm³ where nothing pushes `,
+    `\\| ${E} \\| ${E} \\|`), whose);
+  const [iceRho, ...ice] = pick(told, words(`\\| ice, a bath of 240 K, ${N} g/cm³ \\| ${E} \\| ${E} \\|`), whose);
+  const [over] = pick(told, words(`\\| ice over the liquid \\| ${N} \\|`), whose);
+  const [reach] = pick(told, words(`gives a molecule half of each of its pairs' parts under ${N} Å`), whose);
+  const [ps] = pick(told, /keeps a frame a ps of (\d+) ps, after \d+ ps at the bath/, whose);
+  const [waters] = pick(told, /own filled box of ([\d,]+) waters/, whose);
+  const [column] = pick(told, /Ice is a column of (\d+) with free ends at three sides/, whose);
+  const listen = file("run", kernel("hear4g.mjs"), "the program that hears the form on the kept frames");
+  const walk = [file("run", kernel("walk4g.mjs"), "the program that walked them"),
+    file("run", kernel("kernel_s5s.wasm"), "the law that walked them")];
+  const said = kept("heard.json", "what was heard, walk by walk");
+  const book = (name) => kept(`walk_${name}.json`, "a walk's frames, with their densities");
+  const places = (name) => kept(`walk_${name}.f32`, "the places in its frames");
+  const stands = [own("rests_on", "lag.form", "the form that is heard"),
+    own("rests_on", "lag.three", "why pairs are enough"),
+    own("rests_on", "fine.fit", "the law of the walked places")];
+  const HEARD = `${HOW} A molecule takes half of the part of each of its pairs under ${reach} Å, by the form of ` +
+    `${formed} solved pairs.`;
+  const LAW = "the seventh law, whose electrons are solved with the nuclei standing still";
+  const TELLS = "The error is the form's doubt. What three waters add to their pairs is left out.";
+  const HEARS = "hear4g.mjs, run again on the kept frames, reads another number, or frames of another walk of the " +
+    "same law read one off by three of these errors.";
+  const numbersOf = (v) => [num("the lag a molecule", v[0], "kJ/mol a molecule"),
+    num("its error", v[1], "kJ/mol a molecule"), num("with deuterium", v[2], "kJ/mol a molecule"),
+    num("its error, deuterium", v[3], "kJ/mol a molecule")];
+  statement("lag.liquid", { found, about: "the electrons' lag in the kernel's own liquid at 300 K",
+    says: `In the kernel's own liquid in a bath at 300 K the electrons' lag binds a molecule by ${bare(liquid[0])} ` +
+      `± ${liquid[1]} kJ/mol. With deuterium in the place of hydrogen it binds it by ${bare(liquid[2])} ± ` +
+      `${liquid[3]}.`,
+    when: `${HEARD} The places are ${ps} frames of ${waters} waters at ${liquidRho} g/cm³, walked by ${LAW}. ` +
+      TELLS,
+    grounds: [res, listen, said, form, book("liquid_0.88"), places("liquid_0.88"), ...walk, wasm, control, ...stands],
+    wrong_if: HEARS,
+    numbers: [...numbersOf(liquid), num("density of the places", liquidRho, "g/cm³")],
+    native: { id: "LAG.md, FG5", label: "the liquid" },
+    use: { f12: ["premise", "A part of the bond of the cube's liquid that its law of clamped nuclei leaves " +
+      "out."] } });
+  statement("lag.ice", { found, about: "the electrons' lag in the kernel's own ice at 240 K",
+    says: `In the kernel's own ice in a bath at 240 K the electrons' lag binds a molecule by ${bare(ice[0])} ± ` +
+      `${ice[1]} kJ/mol, ${over} times what it does in the liquid at 300 K. With deuterium it binds it by ` +
+      `${bare(ice[2])} ± ${ice[3]}.`,
+    when: `${HEARD} The places are ${ps} frames of a column of ${column} waters with free ends, at ${iceRho} ` +
+      `g/cm³, walked by ${LAW}. ${TELLS}`,
+    grounds: [res, listen, said, form, book("ice_21.9"), places("ice_21.9"), ...walk, wasm, control, ...stands,
+      own("rests_on", "lag.liquid", "the liquid's number")],
+    wrong_if: HEARS,
+    numbers: [...numbersOf(ice), num("ice over the liquid", over, "ratio"),
+      num("density of the places", iceRho, "g/cm³")],
+    native: { id: "LAG.md, FG6", label: "ice" },
+    use: { f12: ["premise", "A part of the bond of the cube's ice that its law of clamped nuclei leaves out."] } });
+
+  const push = pick(told, words(`\\| the liquid's push, MPa, toward a denser liquid \\| ${E} \\| ${E} \\|`), whose);
+  const [icePush, icePushOff] = pick(told, words(`\\| ice's push, MPa \\| ${E} \\|`), whose);
+  const [middle] = pick(told, words("and the push is the density in molecules times it, -[\\d.]+ ± [\\d.]+ MPa at ",
+    `${N} g/cm³`), whose);
+  const boxes = [...told.matchAll(/\| (?:the liquid, )?the box of ([\d.]+)[^|]*\| ([\d.]+) \|/g)];
+  if (boxes.length !== 5) throw new Error(`${whose} tells ${boxes.length} boxes of the liquid, not five`);
+  const dense = boxes.map((m) => m[2]).sort((a, b) => a - b);
+  statement("lag.push", { found, about: "how the electrons' lag pushes the kernel's own liquid at 300 K",
+    says: `The electrons' lag pulls the kernel's own liquid together by ${bare(push[0])} ± ${push[1]} MPa in a ` +
+      `bath at 300 K, and by ${bare(push[2])} ± ${push[3]} MPa with deuterium.`,
+    when: `${HEARD} The push is the slope of the lag in the logarithm of the density, a line through five walks ` +
+      `from ${dense[0]} to ${dense[4]} g/cm³, times the density in molecules at ${middle}. The walks hold no lag, ` +
+      "so no density that it moves is read. Three widths of ice read " +
+      `${icePush.replace("-", "−")} ± ${icePushOff} MPa.`,
+    grounds: [res, listen, said, form, ...boxes.map((m) => book(`liquid_${m[1]}`)), ...walk, wasm, control,
+      own("rests_on", "lag.liquid", "the lag at one of the densities"), own("rests_on", "lag.form")],
+    wrong_if: "hear4g.mjs, run again on the kept frames, reads another push, or walks at other densities read one " +
+      "off by three of these errors.",
+    numbers: [num("the push", push[0], "MPa"), num("its error", push[1], "MPa"),
+      num("with deuterium", push[2], "MPa"), num("its error, deuterium", push[3], "MPa"),
+      num("the density it is read at", middle, "g/cm³"), num("ice's push", icePush, "MPa"),
+      num("its error, ice", icePushOff, "MPa")],
+    native: { id: "LAG.md, FG5", label: "the push" },
+    use: { f12: ["background", "Which way the lag moves the density of the cube's liquid."] } });
+  link("lag.liquid", "qualifies", "fine.liquid", "Law 7's electrons are solved with the nuclei standing still, and " +
+    "the lag that it leaves out binds its liquid harder.", "lag");
+  link("lag.ice", "qualifies", "fine.ice", "Law 7 leaves the electrons' lag out of its ice as well, and the lag " +
+    "binds ice harder than the liquid.", "lag");
 }
 
 // ================================================================ the fine law: kernel_s5s.wasm

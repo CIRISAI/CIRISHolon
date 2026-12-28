@@ -2,8 +2,8 @@
 //! S4f test. A test that reads a formula also breaks it, and the broken one stands past the bar.
 //!
 //! (a) `pins4f.json` is what this referee computes; (b) bent seats far apart answer each by itself, and two on a line
-//! have the closed answer; (c) the parts do not know which neighbour is which, and turn with the room; (d) without the
-//! field's numbers the own pull is S4m's by bits; (e) a refused call answers nothing and says its code.
+//! have the closed answer; (c) the parts do not know which neighbour is which, and turn with the room; (d) without
+//! the field's numbers the own pull is S4m's by bits; (e) a refused call answers nothing and says its code.
 //!
 //! ```text
 //! cargo test --release -p holon-kernel-ref --test kernel4f_ref -- --nocapture --test-threads=1

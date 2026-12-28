@@ -1,0 +1,13 @@
+CAUGHT own_without_its_sign: red N0,N1,N3
+CAUGHT first_with_one_neighbour: red N0,N1,N2
+CAUGHT bending_unturned: red N0,N1,N2
+CAUGHT a_pair_not_taken_off: red N0,N1,N2,N3
+CAUGHT own_and_first_left_in_rest: red N0,N1,N3
+CAUGHT near_without_its_fall: red N0,N1,N2
+CAUGHT room_left_out_of_a_charge: red N0,N1
+CAUGHT room_left_out_of_a_dipole: red N1
+CAUGHT bending_at_rest: red N0,N1
+CAUGHT odd_with_the_evens_sign: red N0,N3
+CAUGHT joined_twice: red N0,N3
+CAUGHT row_not_renewed: red N0,N3,N8
+S4f plants: 12/12

@@ -1,14 +1,14 @@
 // The runs of the triples' own pull on the field's own answer (briefs/OWN.md, B3, B7, B9 and B10).
-// usage: node run4f.mjs triple [q]      the demo: a solved triple of ice, its q-th by its middle side, 3 where none is
-//                                       named: what the field's four parts pull, the whole own pull, the solve
+// usage: node run4f.mjs triple [q]      the demo: a solved triple of ice, its q-th by its middle side, 3 where none
+//                                       is named: what the field's four parts pull, the whole own pull, the solve
 //        node run4f.mjs field           the constants, and the moved rest in S4r's record and S4m's: three texts of
 //                                       src_s4f/; build_s4f.sh follows
 //        node run4f.mjs form            the numbers formed on all the solved triples: the same two texts and
 //                                       s4f_runs/form4f.json; build_s4f.sh follows
 //        node run4f.mjs folds [a/b]     what ten folds of whole draws leave out, slice a of b of the ten, to
 //                                       s4f_runs/folds_aofb.json; without a slice the table of what stands there
-//        node run4f.mjs slabs a/b       the level and the three words of every water of whole slabs (B10): share a of b
-//                                       of 1,536 units, a line a unit to s4f_runs/slabs_aofb.jsonl. --most n stops
+//        node run4f.mjs slabs a/b       the level and the three words of every water of whole slabs (B10): a of b
+//                                       shares of 1,536 units, a line a unit to s4f_runs/slabs_aofb.jsonl. --most n stops
 //                                       after n units
 //        node run4f.mjs sums            the slabs' sums of the lines that stand: s4f_runs/slabs4f.json and each
 //                                       phase's mean and slope
@@ -36,13 +36,16 @@ const slice = () => { const v = /^(\d+)\/(\d+)$/.exec(argv[1] ?? '')?.slice(1).m
 const lay = (which, bytes, what) => writeFileSync(join(F.WAT, F.FILES[which]), F.segment(bytes, F.AT[which][0],
   what));
 const TEXT = {
-  pulls: ['written by run4f.mjs field: $RNUM4, the record of src_s4r/9n_pulls4.wat with the lone water\'s rest moved by',
+  pulls: ['written by run4f.mjs field: $RNUM4, the record of src_s4r/9n_pulls4.wat with the lone water\'s rest '
+    + 'moved by',
     'S4i\'s two moves, words 28 to 30, and sealed again (briefs/OWN.md B2).'],
-  summed: ['written by run4f.mjs field and form: $MNUM4, the record of the summed pull (briefs/SUMMED.md B2) with the',
+  summed: ['written by run4f.mjs field and form: $MNUM4, the record of the summed pull (briefs/SUMMED.md B2) with '
+    + 'the',
     'moved rest and the own pull\'s numbers as briefs/OWN.md B7 forms them beside the field\'s.'],
   own: ['written by run4f.mjs field and form: $NNUM4, the record of the field\'s own answer (briefs/OWN.md B2): what',
     'stands, 159 constants, 80 numbers, the digest.'],
-  shared: ['written by run4f.mjs line --lay: $TNUM4, the record of the shared answer (briefs/SHARED.md B7) as the four',
+  shared: ['written by run4f.mjs line --lay: $TNUM4, the record of the shared answer (briefs/SHARED.md B7) as the '
+    + 'four',
     'lists are read on the new own pull and the moved rest (briefs/OWN.md B9).'],
 };
 
@@ -84,7 +87,8 @@ function form() {
   triples: rows.length / 3, ridges: F.RIDGES, arms: F.armsBy(rows, left), parts: got.map((g) => g.parts),
   digests: [summed, own].map((b, i) => R.hexOf(W.fnv(b.subarray(0, [W.DIGEST, F.DIGEST][i])))) }, null, 1)}\n`);
   console.log(`what the numbers leave of their own rows' arms, kJ/mol a bohr: ${f3(F.armsBy(rows, left))}`);
-  got.forEach((g) => console.log(`target ${g.t}, a line a part: ${upTo(4, (p) => g.parts.slice(p * (g.parts.length / 4),
+  got.forEach((g) => console.log(`target ${g.t}, a line a part: `
+    + `${upTo(4, (p) => g.parts.slice(p * (g.parts.length / 4),
     (p + 1) * (g.parts.length / 4)).map((x) => x.toFixed(4)).join(' ')).join(' | ')}`));
 }
 // ten folds of whole draws: the numbers of the rows outside a fold say the fold's own rows
@@ -99,7 +103,8 @@ function folds() {
       const inn = [], held = [], made = new Map(); rows.forEach((r, i) => (r.group % 10 === f ? held : inn).push(i));
       for (const t of F.OF[parity]) {
         const { L, alpha } = F.alphas(J, rows, t, inn, made.get(F.RIDGES[t])); made.set(F.RIDGES[t], L);
-        for (const i of held) { let s = 0.0; for (let k = 0; k < inn.length; k++) s += J.K[(i * n) + inn[k]] * alpha[k];
+        for (const i of held) { let s = 0.0; for (let k = 0; k < inn.length;
+          k++) s += J.K[(i * n) + inn[k]] * alpha[k];
           (out[i] ??= [])[t] = rows[i].y[t] - (s / J.w[i]); }
       }
       console.log(`${parity}, fold ${f}: ${held.length} rows are held out, ${cpu().toFixed(0)} s`);
@@ -122,7 +127,8 @@ function foldsTold() {
     + '2.9, 3.2, 3.6, 4.0, 4.6, 5.6 angstrom and past it');
   console.log(`  this form         ${f3(arms)}\n  on trial          ${f3(TRIAL.form)}\n  S4m's, on trial   `
     + f3(TRIAL.s4m));
-  const some = (ok) => { const at = rows.flatMap((r, i) => (ok(r) ? [i] : [])); return f3(F.armsBy(at.map((i) => rows[i]),
+  const some = (ok) => { const at = rows.flatMap((r, i) => (ok(r) ? [i] : []));
+    return f3(F.armsBy(at.map((i) => rows[i]),
     at.map((i) => miss[i]))); };
   for (const [n, p] of Object.entries(levelMiss(rows, { miss }))) console.log(`  through the level, ${n}, ${p.draws} `
     + `draws: ${p.mean.toFixed(3)} ± ${p.error.toFixed(3)} kJ/mol a molecule, slope in ln V ${p.slope.toFixed(2)} ± `
@@ -188,7 +194,8 @@ const slabsOf = (name) => framesOf(name).frames.flatMap((_, f) => (f % 4 < 2 ? [
 export const unitsOf = () => SLABS.frames.flatMap((name) => slabsOf(name).flatMap((f) => SLABS.ln.flatMap((ln) => (
   upTo(SLABS.waters / SLABS.each, (k) => ({ name, f, ln, from: k * SLABS.each }))))));
 const keyOf = (u) => `${u.name} ${u.f} ${u.ln} ${u.from}`;
-export const slabLines = (by) => { const at = new Map(); for (const l of V.linesOf(F.RUNS, 'slabs')) if (l.by === by) {
+export const slabLines = (by) => { const at = new Map(); for (const l of V.linesOf(F.RUNS,
+  'slabs')) if (l.by === by) {
   if (!at.has(keyOf(l))) at.set(keyOf(l), l); } return at; };
 function slabs() {
   const [a, b] = slice(), m = F.opened(), by = readBy(m), frames = {}, most = Number(flag('--most', Infinity));
@@ -231,10 +238,12 @@ export function phasesOf(rows, y) {
 function sums() {
   const m = F.opened(), by = readBy(m), rows = sumsOf(by), stand = slabLines(by).size, N = upTo(4, (k) => (
     m.X.t_number(1 + k)));
-  console.log(`${stand} of ${unitsOf().length} units stand, ${rows.length} of 64 sums are whole; kJ/mol a molecule, the `
+  console.log(`${stand} of ${unitsOf().length} units stand, ${rows.length} of 64 sums are whole; kJ/mol a `
+    + `molecule, the `
     + 'slope in ln V');
   const pm = (a, b) => `${a.toFixed(3)} ± ${(b ?? NaN).toFixed(3)}`;
-  const tell = (what, y) => { const p = phasesOf(rows, y); console.log(`  ${what.padEnd(28)}${SLABS.frames.filter((n) => (
+  const tell = (what, y) => { const p = phasesOf(rows, y);
+    console.log(`  ${what.padEnd(28)}${SLABS.frames.filter((n) => (
     p[n].slabs)).map((n) => `${n}: ${pm(p[n].mean, p[n].error)}, slope ${pm(p[n].slope, p[n].slopeError)}`)
     .join('; ')}`); };
   tell('the level', (r) => r.level); tell('the pairs\' words', (r) => r.pairs);
@@ -253,7 +262,8 @@ function sums() {
     wanted: two(name, f, (r) => wantedOf(T, r)) })));
   writeFileSync(join(F.RUNS, 'slabs4f.json'), `${JSON.stringify({ what: 'the words of the arms and the level by the '
     + 'kernel\'s own calls on every one of the 600 waters of 16 slabs a phase, each [kJ/mol a molecule, its slope in '
-    + 'ln V]; wanted is the level with what the shared answer, the turning and the spread ask for by their own lines on '
+    + 'ln V]; wanted is the level with what the shared answer, the turning and the spread ask for by their own '
+    + 'lines on '
     + 'the slab\'s words; by run4f.mjs slabs and sums', by, lists_line: [KJ * T[0], ...T.slice(1, 4)], slabs: list },
   null, 1).replace(/\[\s+(-?[\d.e-]+),\s+(-?[\d.e-]+)\s+\]/g, '[$1, $2]')}\n`);
   console.log('slabs4f.json is written');
@@ -311,7 +321,8 @@ export const SCRIPT = join(F.RUNS, 'script4f.bin'), TRIPLES = join(F.RUNS, 'trip
 function script() {
   const m = F.opened(), { list, own } = lists(readBy(m)), places = V.placesOf(), words = [];
   const units = V.solvesOf(V.linesOf(V.RUNS, 'solve')), old = V.readScript();
-  need(own.every(Boolean) && list.length === 1824, `${own.filter(Boolean).length} places and ${list.length} rows stand: `
+  need(own.every(Boolean) && list.length === 1824,
+    `${own.filter(Boolean).length} places and ${list.length} rows stand: `
     + 'run4f.mjs level');
   words.push(V.SPREAD.r2, V.SPREAD.r3, V.SPREAD.v, places.length);
   places.forEach((place, p) => {
@@ -333,7 +344,8 @@ function script() {
 }
 function line() {
   const m = F.opened(), at = V.readScript(SCRIPT), got = lined(m, at), N = got.line, places = V.placesOf();
-  const four = (o) => `${(KJ * N[o]).toFixed(4)} kJ/mol, ${N.slice(o + 1, o + 4).map((x) => x.toFixed(4)).join(', ')}`;
+  const four = (o) => `${(KJ * N[o]).toFixed(4)} kJ/mol, `
+    + `${N.slice(o + 1, o + 4).map((x) => x.toFixed(4)).join(', ')}`;
   console.log('the constant, and the numbers of the pairs\' words, the triples\' of two pulls, their own');
   ['the line', 'the level', 'the shared answer', 'the turning', 'the spread'].forEach((w, i) => console.log(
     `  ${w.padEnd(18)} ${four(4 * i)}`));
@@ -381,7 +393,8 @@ async function words() {
     const n = file.counts[which], list = upTo(n, (i) => M.rowOf(file, which, i)), moved = [];
     for (let i = 0; i < n; i += R.ROOM) {
       const some = list.slice(i, i + R.ROOM), at = (k, w) => KJ * m.d.getFloat64(m.X.s_room() + (R.ROW * k) + (8 * w),
-        true), rows = some.map((p) => ({ x: p.c, words: { 27: which === 'pairs' ? (p.solve + p.limit) / KJ : 0.0 } }));
+        true), rows = some.map((p) => ({ x: p.c,
+          words: { 27: which === 'pairs' ? (p.solve + p.limit) / KJ : 0.0 } }));
       R.layRows(m, rows);
       need(m.X.t_words(rows.length, 0) === 0, `t_words is refused, code ${m.X.s_reason()}`);
       some.forEach((p, k) => {
@@ -394,19 +407,25 @@ async function words() {
     }
     const by = M.SHELLS[which].map(() => []);
     moved.forEach(({ x, by: d }) => by[R.shellOf(x)].push(d));
-    console.log(`${n} ${which}: the arms' word moves by ${rms(moved.map((x) => x.by)).toFixed(4)} kJ/mol rms, a shell `
+    console.log(`${n} ${which}: the arms' word moves by ${rms(moved.map((x) => x.by)).toFixed(4)} kJ/mol rms, a `
+      + `shell `
       + `${by.map((v) => rms(v).toFixed(3)).join(' ')}${which === 'pairs' ? `; ${kept.length} take theirs `
       + 'whole' : ''}`);
   }
   need(m.X.s_refused() === 0, 'a word is refused');
   const { sha256 } = file.json, record = R.recordOf(m), N = upTo(4, (k) => m.X.t_number(1 + k));
   writeFileSync(to, `${JSON.stringify({ rows: bind ? JSON.parse(readFileSync(bind, 'utf8')).bound : sha256,
-    by: `kernel_s4f.wasm on the records ${readBy(m)}${apart ? '' : `, the digest ${R.hexOf(m.X.t_hash())} of its line`}`,
-    head: { q: record.word(33), bend: [34, 35, 36].map((i) => record.word(i)) }, ...(apart ? { what: 'the words before '
-      + 'the line\'s numbers, kJ/mol: a row\'s word is the number of its kind times its word. A pair of `kept` takes its '
-      + 'word whole, by no number: it is solved past 30 kJ/mol and its word is 0, or it stands past 14 bohr', lists_line: [KJ * N[0], ...N.slice(1)],
+    by: `kernel_s4f.wasm on the records `
+      + `${readBy(m)}${apart ? '' : `, the digest ${R.hexOf(m.X.t_hash())} of its line`}`,
+    head: { q: record.word(33), bend: [34, 35, 36].map((i) => record.word(i)) },
+      ...(apart ? { what: 'the words before '
+      + 'the line\'s numbers, kJ/mol: a row\'s word is the number of its kind times its word. A pair of `kept` '
+      + 'takes its '
+      + 'word whole, by no number: it is solved past 30 kJ/mol and its word is 0, or it stands past 14 bohr',
+        lists_line: [KJ * N[0], ...N.slice(1)],
     kept } : {}), ...out })}\n`);
-  console.log(`the constant, a molecule's, is ${(KJ * N[0]).toFixed(4)} kJ/mol and stands in no word; the words are in `
+  console.log(`the constant, a molecule's, is ${(KJ * N[0]).toFixed(4)} kJ/mol and stands in no word; the words `
+    + `are in `
     + `${basename(to)}; ${(cpu() - t0).toFixed(0)} s`);
 }
 
@@ -416,7 +435,8 @@ function triple() {
   const list = F.triplesOf().filter((r) => r.fresh >= 0).sort((a, b) => R.middle(a.x) - R.middle(b.x));
   const r = list[q]; need(r, `${argv[1]} is no triple of ${list.length}`);
   R.layRows(m, [{ x: r.x }]);
-  const p = F.partsOf(m, 0), o = F.pullOf(m, 0), two = (v) => v.slice(0, 2).map((x) => (KJ * x).toFixed(3)).join(' and ');
+  const p = F.partsOf(m, 0), o = F.pullOf(m, 0), two = (v) => v.slice(0,
+    2).map((x) => (KJ * x).toFixed(3)).join(' and ');
   console.log(`three waters, the oxygens ${[[0, 1], [0, 2], [1, 2]].map(([a, b]) => (R.oxygens(r.x, a, b)
     * V.BOHR).toFixed(2)).join(', ')} angstrom apart; what they pull on the first one's arms past each pair's, `
     + 'kJ/mol a bohr');

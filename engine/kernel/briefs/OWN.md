@@ -117,17 +117,18 @@ Bohr and hartree inside, kJ/mol where a sum is told. The order of every operatio
 A planted fault stands for each of: own without its sign, first with one neighbour, a neighbour's bending unturned, a
 pair of seats not taken off, own and first left in rest, near without its fall, the seat's room left out of b1 and of
 b2, a shape's bending at rest, an odd target with the even's sign, the field's part added twice, the kept row not
-renewed. A plant is caught when a test past N0 or N0 itself is red.
+renewed. A plant is caught when a test past N0 or N0 itself is red. The "size" of a part in N1 is its largest number
+over the 200 triples.
 
 ## 6. First measurements
 | number | on trial | as the build reads it |
 |---|---|---|
-| FN1 the level's change on S4s's 608 molecules, ice and the liquid; slopes in ln V | −0.156 ± 0.007, −0.108 ± 0.007; 0.49 ± 0.03, 0.43 ± 0.04 | |
-| FN2 the line: 1, pairs, triples of two pulls, own | −0.2556, 0.5000, 1.5132, 1.5711 | |
-| FN3 the level of whole slabs, ice; slope | −2.886 ± 0.006; 6.63 ± 0.03 | |
-| FN4 the same of the liquid | −1.892 ± 0.008; 4.02 ± 0.04 | |
-| FN5 what the line leaves of the slabs, ice and the liquid; slopes | 0.066 ± 0.007, −0.023 ± 0.007; −0.33 ± 0.04, −0.02 ± 0.04 | |
-| FN6 one water's read, s of a processor | 0.9 | |
+| FN1 the level's change on S4s's 608 molecules, ice and the liquid; slopes in ln V | −0.156 ± 0.007, −0.108 ± 0.007; 0.49 ± 0.03, 0.43 ± 0.04 | −0.060 ± 0.007, −0.036 ± 0.007; 0.36 ± 0.03, 0.35 ± 0.04; the trial's on S4r's rest |
+| FN2 the line: 1, pairs, triples of two pulls, own | −0.2556, 0.5000, 1.5132, 1.5711 | −0.2509, 0.4874, 1.5132, 1.5809; the trial's on S4r's rest |
+| FN3 the level of whole slabs, ice; slope | −2.886 ± 0.006; 6.63 ± 0.03 | −2.835 ± 0.010; 6.77 ± 0.03: not the trial's, and no cause is known |
+| FN4 the same of the liquid | −1.892 ± 0.008; 4.02 ± 0.04 | −1.851 ± 0.011; 4.08 ± 0.03: the same |
+| FN5 what the line leaves of the slabs, ice and the liquid; slopes | 0.066 ± 0.007, −0.023 ± 0.007; −0.33 ± 0.04, −0.02 ± 0.04 | 0.030 ± 0.001, −0.036 ± 0.002; −0.09 ± 0.01, 0.11 ± 0.01 |
+| FN6 one water's read, s of a processor | 0.9 | 0.10 |
 
 A missed row of part 6 is told as a miss, and no bar of part 5 moves after it is read.
 

@@ -1,9 +1,9 @@
 // The gate of the triples' own pull on the field's own answer (briefs/OWN.md, part 5): N0 to N9.
 // usage: node gate4f.mjs [kernel_s4f.wasm] [--no-older] [--no-runs]
 //   the module is the first argument that is no flag
-//   --no-older leaves S4s's Q0 on this module's text out of N0; --no-runs leaves out N5 and N6, which read files and no
-//   fault of the text
-//   N0 bits         the pins on 40 triples and on S4s's script by this tier's records; S4s's own pins by the older ones
+//   --no-older leaves S4s's Q0 on this module's text out of N0; --no-runs leaves out N5 and N6, which read files and
+//   no fault of the text
+//   N0 bits         the pins on 40 triples and on S4s's script by this tier's records; S4s's own pins by older ones
 //   N1 the field    the four parts, the bent seats' energy and the constants against this file's own lines
 //   N2 exchanged    the own pull with the two neighbours exchanged
 //   N3 far          the field's parts by themselves against the solves of far triples, beside S4m's numbers
@@ -59,7 +59,8 @@ function lay(m, { S, units, d }, spread = at.spread) {
 // By other ways than the module's: a potential's slopes in the room's axes, no turned matrix, and the bent seats by
 // passes until they stand still
 const dot = R.inner ?? ((a, b) => a.reduce((s, x, k) => s + (x * b[k]), 0.0));
-const K = keep('K', () => { const m = fresh(), g = (i) => m.X.n_number(i); return { q0: g(1), d: g(2), AL: [g(3), g(4),
+const K = keep('K', () => { const m = fresh(), g = (i) => m.X.n_number(i); return { q0: g(1), d: g(2), AL: [g(3),
+  g(4),
   g(5)], RS: g(6), arm: g(7), s: g(8), c: g(9), h: g(10), ht: g(11), near: g(12), shape: upTo(7, (n) => upTo(21,
   (k) => g(13 + (21 * n) + k))) }; });
 // a unit charge's field over its way, and the slope of that by the way's square
@@ -88,19 +89,23 @@ function ownParts(x) {
   const still = [[K.AL[0], 0, 0], [0, K.AL[1], 0], [0, 0, K.AL[2]]], b1 = bend(1, still), b2 = bend(2, still);
   const solve = (who, by, E) => { let mu = who.map((q, i) => by[i](E[i])), step = 1.0, n = 0;
     while (step > 1e-19 && n < 400) { const next = who.map((q, i) => by[i](who.reduce((t, p, j) => (j === i ? t
-      : plus(t, ofDipole(seat[q], seat[p], mu[j]))), E[i]))); step = most(next.flat().map((v, k) => v - mu.flat()[k]));
+      : plus(t, ofDipole(seat[q], seat[p], mu[j]))), E[i]))); step = most(next.flat().map((v,
+        k) => v - mu.flat()[k]));
     mu = next; n += 1; }
     return -0.5 * dot(E.flat(), mu.flat()); };
   const e1_ = fieldAt(seat[0], rest(1)), e2 = fieldAt(seat[0], rest(2)), f1 = fieldAt(seat[1], rest(2));
   const f2 = fieldAt(seat[2], rest(1)), m1 = b1(f1), m2 = b2(f2);
   const all = K.shape.map((g) => { const b0_ = bend(0, [g.slice(12, 15), g.slice(15, 18), g.slice(18, 21)]);
-    const sites = upTo(3, (i) => [g[i], upTo(3, (k) => dot(axes[0].map((a) => a[k]), g.slice(3 + (3 * i), 6 + (3 * i))))]);
+    const sites = upTo(3, (i) => [g[i], upTo(3, (k) => dot(axes[0].map((a) => a[k]), g.slice(3 + (3 * i),
+      6 + (3 * i))))]);
     const g1 = fieldAt(seat[1], sites), g2 = fieldAt(seat[2], sites);
     return [-dot(e1_, b0_(e2)), -dot(g1, m1), -dot(g2, m2), solve([0, 1, 2], [b0_, b1, b2], [plus(e1_, e2), plus(g1,
       f1), plus(g2, f2)]) - solve([0, 1], [b0_, b1], [e1_, g1]) - solve([0, 2], [b0_, b2], [e2, g2])]; });
-  const pulls = (k) => { const e = all.map((v) => v[k]); return R.pullOf([K.h, K.ht], upTo(6, (i) => e[1 + i] - e[0])); };
+  const pulls = (k) => { const e = all.map((v) => v[k]); return R.pullOf([K.h, K.ht], upTo(6,
+    (i) => e[1 + i] - e[0])); };
   const [o, a, b, f] = upTo(4, pulls), n = [1, 2].map((q) => Math.exp(K.near - Math.hypot(...w[q][0])));
-  return { all: all.map((v) => v[3]), parts: [o, plus(a, b), f.map((v, k) => v - o[k] - a[k] - b[k]), a.map((v, k) => (
+  return { all: all.map((v) => v[3]), parts: [o, plus(a, b), f.map((v, k) => v - o[k] - a[k] - b[k]), a.map((v,
+    k) => (
     v * n[0]) + (b[k] * n[1]))] };
 }
 
@@ -152,7 +157,8 @@ const GATES = [
       // this module's text with the records of the tiers below, and the field's mark at 0
       const dir = join(here, 'build', `older4f_${process.pid}`), wasm = `${dir}.wasm`, O = F.olderRecords();
       cpSync(join(here, 'src_s4f'), dir, { recursive: true });
-      for (const [k, name] of Object.entries(F.FILES)) writeFileSync(join(dir, name), F.segment(O[k], F.AT[k][0], []));
+      for (const [k, name] of Object.entries(F.FILES)) writeFileSync(join(dir, name), F.segment(O[k], F.AT[k][0],
+        []));
       const b = spawnSync('bash', [join(here, 'build_s4f.sh'), wasm, dir], { encoding: 'utf8' });
       const g = b.status ? {} : spawnSync(process.execPath, [join(here, 'gate4s.mjs'), wasm, '--no-cost',
         '--no-solves'], { encoding: 'utf8', cwd: here });
@@ -162,7 +168,8 @@ const GATES = [
       if (!/: PASS/.test(q0)) bad.push(`S4s's own bits on this text with its records: ${q0}`);
       say = 'with the older records S4s\'s Q0 is green on this text';
     }
-    return { ok: !bad.length, say: bad.length ? bad.slice(0, 8).join('; ') : `the four records, ${some.length} triples' `
+    return { ok: !bad.length, say: bad.length ? bad.slice(0,
+      8).join('; ') : `the four records, ${some.length} triples' `
       + `parts and pulls, ${P.states.length} states, ${at.places.length} places twice, the line, a molecule of `
       + `${out.length} calls and ${at.rows.length} rows by both forms are the pins'; ${say}` };
   }],
@@ -170,7 +177,8 @@ const GATES = [
     // 180 of the solved triples and 20 with a neighbour's seat inside the room RS
     const list = upTo(200, (i) => { const x = Array.from(triples()[(i * 8) + 3].x); if (i % 10) return x;
       const r = R.oxygens(x), s = (3.0 + (0.004 * i)) / r; // the second water carried whole along its way
-      const by = upTo(3, (k) => (s - 1.0) * (x[9 + k] - x[k])); return x.map((v, k) => (k >= 9 && k < 18 ? v + by[k % 3]
+      const by = upTo(3, (k) => (s - 1.0) * (x[9 + k] - x[k])); return x.map((v,
+        k) => (k >= 9 && k < 18 ? v + by[k % 3]
         : v)); });
     const m = fresh(), off = upTo(4, () => []), size = [0.0, 0.0, 0.0, 0.0]; let energy = 0.0;
     for (const x of list) {
@@ -178,13 +186,16 @@ const GATES = [
       const p = F.partsOf(m, 0), mine = ownParts(x);
       p.forEach((v, k) => { off[k].push(...v.map((y, j) => y - mine.parts[k][j]));
         size[k] = Math.max(size[k], most(mine.parts[k])); });
-      energy = Math.max(energy, most(mine.all.map((v, n) => v - m.d.getFloat64(F.NWRK4 + 0xA80 + (8 * (21 + n)), true))));
+      energy = Math.max(energy, most(mine.all.map((v, n) => v - m.d.getFloat64(F.NWRK4 + 0xA80 + (8 * (21 + n)),
+        true))));
     }
     const by = off.map((v, k) => most(v) / size[k]), T = JSON.parse(readFileSync(field4, 'utf8'));
     const trial = [T.q0, T.d, ...T.AL, T.RS, T.arm, T.s, T.c, T.h, T.ht, 5.3, ...upTo(7, (n) => [...T.CH[n],
       ...T.PL[n].flat(), ...T.BE[n].flat()]).flat()], K0 = most(trial.map((v, k) => v - m.X.n_number(1 + k)));
-    return { ok: Math.max(...by) < 1e-12 && energy < 1e-12 && K0 < 1e-12, say: `200 triples: own, first, rest and near `
-      + `miss this file's lines by ${by.map(e1).join(', ')} of each part's largest, bar 1e-12; the bent seats' energy `
+    return { ok: Math.max(...by) < 1e-12 && energy < 1e-12 && K0 < 1e-12,
+      say: `200 triples: own, first, rest and near `
+      + `miss this file's lines by ${by.map(e1).join(', ')} of each part's largest, bar 1e-12; the bent seats' `
+      + `energy `
       + `misses the passes' by ${e1(energy)} hartree, bar 1e-12; the trial's constants by ${e1(K0)}, bar 1e-12` };
   }],
   ['N2', 'exchanged', () => {
@@ -194,7 +205,8 @@ const GATES = [
       const [a, b, c] = [0, 1, 2].map((i) => F.pullOf(m, i));
       off = Math.max(off, most(a.map((v, k) => v - b[k]))); moved = Math.max(moved, most(a.map((v, k) => v - c[k])));
     }
-    return { ok: off < 1e-12 && moved > 1e-6, say: `the own pull with its two neighbours exchanged moves by ${e1(off)} `
+    return { ok: off < 1e-12 && moved > 1e-6,
+      say: `the own pull with its two neighbours exchanged moves by ${e1(off)} `
       + `hartree a bohr at the most, bar 1e-12; with another water first it moves by ${e1(moved)}` };
   }],
   ['N3', 'far', () => {
@@ -211,22 +223,28 @@ const GATES = [
         if (!k) all.push(KJ * s[0], KJ * s[1]); }); });
     }
     const [a, b] = miss.map(rms);
-    return { ok: n > 0 && a < b, say: `${n} triples with every side over 12 bohr: the four parts by themselves miss the `
-      + `solves' arms by ${a.toExponential(2)} kJ/mol a bohr rms of ${rms(all).toExponential(2)}, and S4m's numbers by `
+    return { ok: n > 0 && a < b, say: `${n} triples with every side over 12 bohr: the four parts by themselves `
+      + `miss the `
+      + `solves' arms by ${a.toExponential(2)} kJ/mol a bohr rms of ${rms(all).toExponential(2)}, and S4m's `
+      + `numbers by `
       + `${b.toExponential(2)}` };
   }],
   ['N4', 'the forming', () => {
-    const N = JSON.parse(readFileSync(join(F.OWN_RUNS, 'trial46', 'own9b.json'), 'utf8')), rows = rowsNow(), m = fresh();
+    const N = JSON.parse(readFileSync(join(F.OWN_RUNS, 'trial46', 'own9b.json'), 'utf8')), rows = rowsNow(),
+      m = fresh();
     const by = upTo(6, (t) => {
-      const w = W.WIDTH[W.parityOf(t)], of = F.OF[W.parityOf(t)], from = F.NUMBERS + (t < 4 ? 16 * t : 64 + (8 * (t - 4)));
+      const w = W.WIDTH[W.parityOf(t)], of = F.OF[W.parityOf(t)],
+        from = F.NUMBERS + (t < 4 ? 16 * t : 64 + (8 * (t - 4)));
       const mine = { t, numbers: Float64Array.from({ length: w }, (_, j) => m.X.a_number(W.fromOf(t) + j)),
         parts: upTo(4 * of.length, (k) => m.X.n_number(from + k)) };
-      const trial = { t, numbers: N.numbers[t], parts: F.PARTS.flatMap((p) => of.map((u) => N.parts[t].find(([q, v]) => (
+      const trial = { t, numbers: N.numbers[t], parts: F.PARTS.flatMap((p) => of.map((u) => N.parts[t].find(([q,
+        v]) => (
         q === p && v === u))[2])) };
       const size = rms(rows.map((r) => r.y[t]));
       return most(rows.map((r) => F.saidBy(mine, r) - F.saidBy(trial, r))) / size;
     });
-    return { ok: rows.length === 5310 && Math.max(...by) < 1e-6, say: `on ${rows.length} rows the six targets are the `
+    return { ok: rows.length === 5310 && Math.max(...by) < 1e-6,
+      say: `on ${rows.length} rows the six targets are the `
       + `trial's within ${by.map(e1).join(', ')} of their sizes, bar 1e-6` };
   }],
   ['N5', 'the folds', () => {
@@ -254,10 +272,13 @@ const GATES = [
     // the script's places are this module's own reading of the 48 molecules
     const { own } = lists(readBy(m)), stands = own.every((l, i) => l && l.sum.every((v, k) => Object.is(v,
       at.places[i].S[k])));
-    const ok = rms(left) < 0.06 && V.FRAMES.every((n) => Math.abs(mean[n].mean) < 0.02) && most(moves) < 0.02 && stands;
+    const ok = rms(left) < 0.06 && V.FRAMES.every((n) => Math.abs(mean[n].mean) < 0.02)
+      && most(moves) < 0.02 && stands;
     return { ok, say: `what the 48 places have past the line is ${rms(left).toFixed(4)} kJ/mol rms, bar 0.06, and `
-      + `${V.FRAMES.map((n) => `${mean[n].mean.toFixed(4)} in the mean of ${V.PHASE[n]}`).join(' and ')}, bar 0.02; F at `
-      + `${Object.values(V.ENDS).join(' and ')} moves a phase's mean by ${most(moves).toFixed(4)} at the most, bar 0.02; `
+      + `${V.FRAMES.map((n) => `${mean[n].mean.toFixed(4)} in the mean of ${V.PHASE[n]}`).join(' and ')}, bar `
+      + `0.02; F at `
+      + `${Object.values(V.ENDS).join(' and ')} moves a phase's mean by ${most(moves).toFixed(4)} at the most, `
+      + `bar 0.02; `
       + `the script's places ${stands ? 'are' : 'are not'} read by these records` };
   }],
   ['N8', 'the words', () => {
@@ -274,7 +295,8 @@ const GATES = [
     let laid = 0.0, by = 0.0, own = 0.0, sum = 0.0;
     for (let i = 0; i < rows.length; i += R.ROOM) { const k = R.layRows(m, rows.slice(i, i + R.ROOM));
       need(m.X.t_words(k, 0) === 0, 't_words');
-      for (let q = 0; q < k; q++) { const { x } = rows[i + q]; if (x.length === 27 || far(x) < V.NEAR) laid += word(m, q,
+      for (let q = 0; q < k; q++) { const { x } = rows[i + q];
+        if (x.length === 27 || far(x) < V.NEAR) laid += word(m, q,
         28); } }
     for (let w = 0; w < n; w++) {
       const mol = of(w);
@@ -291,8 +313,10 @@ const GATES = [
         own = most(v.map((x, k) => (S[k] - two[k]) - x)); sum = most(v); }
     }
     const off = KJ * Math.abs(laid - by);
-    return { ok: off < 1e-9 && own < 1e-12 && sum > 1e-6, say: `a body of ${n} waters, ${rows.length} rows: their sum, `
-      + `${(KJ * laid).toFixed(4)} kJ/mol, misses the line on its molecules by ${e1(off)} kJ/mol, bar 1e-9; a molecule's `
+    return { ok: off < 1e-9 && own < 1e-12 && sum > 1e-6,
+      say: `a body of ${n} waters, ${rows.length} rows: their sum, `
+      + `${(KJ * laid).toFixed(4)} kJ/mol, misses the line on its molecules by ${e1(off)} kJ/mol, bar 1e-9; a `
+      + `molecule's `
       + `sum misses its triples' own pulls by ${e1(own)} hartree a bohr, bar 1e-12` };
   }],
   ['N9', 'the rest', () => {
@@ -318,7 +342,8 @@ const GATES = [
       if (bits(a) !== answer || m.X.s_refused() !== count || m.X.s_reason() !== code) {
         bad.push(`${name}: ${a}, ${m.X.s_refused()} refused, code ${m.X.s_reason()}`); }
     }
-    return { ok: !bad.length, say: bad.length ? bad.join('; ') : `${pins.refused.length} calls answer as the pins have `
+    return { ok: !bad.length, say: bad.length ? bad.join('; ') : `${pins.refused.length} calls answer as the pins `
+      + `have `
       + `them, refused with their codes; no import; ${F.PAGES} pages, the least and the most` };
   }],
 ];

@@ -111,7 +111,8 @@ export function setsOf({ x }) {
 // ---- the molecules' lines (B9, level) -----------------------------------------------------------------------------
 // a line of s4s_runs/level_*.jsonl: { name, frame, w, ln, at, near, triples, words: [pairs, two, own], formed, level,
 // sum: six }; `at` the place's number or -1; `formed` a third of S4r's own form over the triples
-export const levelsOf = (dir = RUNS) => linesOf(dir, 'level');
+// levelq_*.jsonl holds the same of the spread walk's frames, frames_*q.json
+export const levelsOf = (dir = RUNS, spread = false) => linesOf(dir, spread ? 'levelq' : 'level');
 export const keyOf = (l) => `${l.name} ${l.frame} ${l.w} ${l.ln}`;
 // the means of two volumes and the slope in the volume's logarithm, each with its error over the molecules
 export const sem = (v) => { const a = mean(v); return Math.sqrt(sum(v.map((x) => (x - a) ** 2)) / (v.length

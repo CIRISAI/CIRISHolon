@@ -74,8 +74,11 @@ Bohr and hartree inside, kJ/mol where a line is told. The order of every operati
   about its mean with the mean square v = 0.131² = 0.017161 bohr², and the energy's curve in a neighbour's arm
   answers to that too. `t_spread(r2, r3, v, d)` lays its shares, s2 = r2 v/d of the pairs' slopes and s3 = r3 v/d of
   the triples' slopes and curves, d the mean growth of the sixteen neighbours' arms in the place's solves, 0.044 to
-  0.059 bohr. The pull B that they make does not grow with d. r2 and r3 come from solves of eight places. Until
-  those stand both are 0, and with 0 every number is by bits what it is with no spread.
+  0.059 bohr. The pull B that they make does not grow with d. r2 and r3 come from solves with the neighbours' arms
+  0.131 bohr either way of their mean, `s4s_runs/spread4s.mjs`, read by `run4s.mjs spread`: r2 is d/v times what the
+  mean over the signs adds to a place's pairs, as a share of their added slopes; r3 the same of the triples, as a
+  share of what their added slopes and curves give at the place's state. Until those stand both are 0, and with 0
+  every number is by bits what it is with no spread.
 - **B4, the state**, `t_state(g, c)`: S4m's `A20` with its lowest vector, by the same ten sweeps with the turns kept;
   the mean growth of each arm and the mean of its square, from the record's `X` and `XX` and the rest's move.
 - **B5, the shared answer**, `t_gain`: with S the sum of S4m, the spread's own part is `A20(S + B) − A20(S) − ½ (B_g
@@ -131,6 +134,13 @@ their 276 pairs and 2,024 triples, in the place of a whole frame of 600, which t
 the 48 places are what the two lists of 48 hold; the level's own list is 1,248 molecules, and what the line leaves of
 it is told beside. This was settled before the line was read.
 
+The level's line moves to other frames, by a change that came after the line was read on the first ones. Law 7 is walked
+by the spread walk, whose waters stand as far as their quiver takes them, and the first frames are a classical walk's.
+On 96 molecules of ice of the spread walk the line of the classical frames reads 0.11 ± 0.02 kJ/mol a molecule too low,
+and its slope in ln V is 0.6 ± 0.1 kJ/mol too steep. The level's list is so formed on the spread walk's own frames,
+`s4s_runs/frames_*q.json`, `level --spread`, the same molecules a frame and the same three volumes. The classical
+frames are a check that is told and moves nothing. No bar moves. The other three lists stay on the 48 places.
+
 **Planted faults**, one edit each: the half left on; the half taken twice; the square's part without its half; the
 state's second lowest vector; the turns not kept; the rest's move left out of a growth; the ratio with the signs
 exchanged; the turning's pull inward; the turning's own free part left in; a line's constant left out; the triples'
@@ -143,7 +153,7 @@ two words exchanged; the added pull at rest not taken off; the half of the sprea
 | FQ2 the turning's | −0.240, −0.173; 0.42, 0.24 | −0.277 ± 0.009, −0.180 ± 0.017; 0.50, 0.24; ice misses by 0.037 |
 | FQ3 the line: 1, pairs, triples of two pulls, own | −0.21, 0.572, 1.538, 1.515 | −0.179, 0.563, 1.621, 1.558, the spread at 0 |
 | FQ4 the rms change of the arms' word, pairs and triples of law 7's file | none | 0.179 and 0.182 kJ/mol rms |
-| FQ5 a unit of one and of two neighbours, s of a processor | 12.8, 36.3 |
+| FQ5 a unit of one and of two neighbours, s of a processor | 12.5, 37 | 12.8, 36.3 |
 
 A missed row of part 6 is told as a miss, and no bar of part 5 moves after it is read.
 

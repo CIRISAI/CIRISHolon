@@ -5,6 +5,8 @@
 //        node run4s.mjs level a/b     S4m's reading of the kept frames s4s_runs/frames_*.json, its words in three
 //                                     parts, at three volumes: a line a molecule, and the places' own, to
 //                                     s4s_runs/level_<a>of<b>.jsonl
+//                                     --spread reads the spread walk's frames, frames_*q.json, to levelq_*.jsonl
+//        node run4s.mjs spread        the two numbers of the neighbours' own spread, from s4s_runs/spread_*.jsonl
 //        node run4s.mjs tell          what of the solves stands, and what the shared answer and the turning are in
 //                                     each phase, by both ways to cut a triple's part
 //        node run4s.mjs script        s4s_runs/script4s.bin, the file that the pins are read of
@@ -102,8 +104,8 @@ function solve([a, b], { places, runs, most }) {
 }
 
 // ---- the level's reading (B9) -------------------------------------------------------------------------------------
-const { KJ } = V, cpu = R.cpu, framesOf = (name) => JSON.parse(readFileSync(join(V.RUNS, `frames_${name}.json`),
-  'utf8'));
+const { KJ } = V, cpu = R.cpu, framesOf = (name, spread = false) => JSON.parse(readFileSync(join(V.RUNS,
+  `frames_${name}${spread ? 'q' : ''}.json`), 'utf8'));
 // the molecules that are read of a frame: S4m's (run4m.mjs inside), ten of ice and nine of the liquid
 function inside(r, n, ice) {
   let list;
@@ -143,18 +145,19 @@ function levelOf(m, { pairs, triples }) {
     level: m.X.t_state(...S), sum: S };
 }
 function level([a, b]) {
-  const places = V.placesOf(), jobs = [], m = V.opened();
+  const places = V.placesOf(), jobs = [], m = V.opened(), q = argv.includes('--spread');
   for (const name of V.FRAMES) {
-    const { side, n, ice, frames } = framesOf(name);
+    const { side, n, ice, frames } = framesOf(name, q);
     frames.forEach((f, frame) => { for (const ln of V.SPREADS) {
       const picks = inside(Float64Array.from(f.r, (x) => x / V.BOHR), n, ice).map((w) => ({ w, at: -1 }));
       places.forEach((p, at) => {
-        if (p.name === name && p.frame === frame && p.ln === ln) picks.push({ w: p.w, at });
+        if (!q && p.name === name && p.frame === frame && p.ln === ln) picks.push({ w: p.w, at });
       });
       jobs.push({ name, frame, ln, side, r: f.r, picks });
     } });
   }
-  const to = join(V.RUNS, `level_${a}of${b}.jsonl`), done = new Set(V.levelsOf().map((l) => `${V.keyOf(l)} ${l.at}`));
+  const to = join(V.RUNS, `level${q ? 'q' : ''}_${a}of${b}.jsonl`);
+  const done = new Set(V.levelsOf(V.RUNS, q).map((l) => `${V.keyOf(l)} ${l.at}`));
   jobs.filter((_, i) => i % b === a - 1).forEach(({ name, frame, ln, side, r, picks }) => {
     const x = Float64Array.from(r, (v) => v / V.BOHR), s = Math.exp(ln), of = listsOf(ln ? spread(x, s) : x,
       (side * s) / V.BOHR), t0 = cpu();
@@ -168,12 +171,16 @@ function level([a, b]) {
 }
 
 // ---- the places' answers (B3 to B6) -------------------------------------------------------------------------------
-// The level's list in one order whatever slice wrote it, and the places' own lines
+// The level's list in one order whatever slice wrote it, of the spread walk's frames where they are read; the
+// classical walk's; and the places' own lines
 function lists() {
-  const all = V.levelsOf(), seen = new Set(), list = all.filter((l) => l.at < 0).filter((l) => !seen.has(V.keyOf(l))
+  const all = V.levelsOf(), sorted = (rows) => { const seen = new Set(); return rows.filter((l) => l.at < 0)
+    .filter((l) => !seen.has(V.keyOf(l))
     && seen.add(V.keyOf(l))).sort((p, q) => (p.name < q.name ? -1 : p.name > q.name ? 1 : (p.frame - q.frame)
-    || (p.w - q.w) || (p.ln - q.ln)));
-  return { list, own: V.placesOf().map((_, p) => all.find((l) => l.at === p)) };
+    || (p.w - q.w) || (p.ln - q.ln))); };
+  const classic = sorted(all), spread = sorted(V.levelsOf(V.RUNS, true));
+  return { list: spread.length ? spread : classic, classic,
+    own: V.placesOf().map((_, p) => all.find((l) => l.at === p)) };
 }
 // what the module says of a place, d its neighbours' growth: the added pull, the shared answer, the spread's part,
 // the turning, and the arms' two growths alone and shared
@@ -231,6 +238,46 @@ function tell() {
     say2('the level', (x) => x.level); say2('the pairs\' words', (x) => x.words[0]);
     say2('the triples\' of two pulls', (x) => x.words[1]); say2('the triples\' own', (x) => x.words[2]);
     say2('a third of S4r\'s own form', (x) => x.formed); }
+}
+
+// ---- the neighbours' own spread (B3)
+// ------------------------------------------------------------------------------- What a neighbour's arms add at
+// SIGMA either way of their mean growth, past what they add at the mean, on the units of spread4s.mjs: a pair's share
+// of its added slopes; a triple's of what its added slopes and curves give at the place's state. A share times d over
+// v is the place's number, and the mean over the places is the record's
+async function quiver() {
+  const { UNITS } = await import('./s4s_runs/spread4s.mjs'), { d: D, X } = V.opened(), h = STEP, got = new Map();
+  const units = V.solvesOf(V.linesOf(V.RUNS, 'solve')), places = V.placesOf(), { own } = lists(), read = [];
+  for (const l of V.linesOf(V.RUNS, 'spread')) got.set(JSON.stringify([l.p, l.set, l.by]), l.e);
+  const at = (u) => got.get(JSON.stringify([u.p, u.set, u.by]));
+  console.log(`${UNITS.filter(at).length} of ${UNITS.length} units stand`);
+  const pull = (e) => [1, 3].flatMap((k) => [
+    (e[k + 1] - e[k]) / (2.0 * h), ((e[k + 1] + e[k]) - (2.0 * e[0])) / (h * h)]);
+  for (const p of new Set(UNITS.map((u) => u.p))) {
+    const mine = UNITS.filter((u) => u.p === p), d = V.grownOf(places[p]);
+    if (!mine.every(at)) { console.log(`place ${p} is not whole`); continue; }
+    // slope 1, curve 1, slope 2, curve 2 of a kind of set: what the mean growth adds and what the spread adds past it
+    const sums = [1, 2].map((n) => { const D0 = [0, 0, 0, 0], B0 = [0, 0, 0, 0];
+      for (const s of new Set(mine.filter((u) => u.set.length === n).map((u) => u.set.join()))) {
+        const ten = V.tenOf(units.get(p), s.split(',').map(Number));
+        const signs = mine.filter((u) => u.set.join() === s).map(at);
+        const mean = upTo(5, (k) => R.mean(signs.map((e) => e[k])));
+        pull(upTo(5, (k) => ten[5 + k] - ten[k])).forEach((v, k) => { D0[k] += v; });
+        pull(upTo(5, (k) => mean[k] - ten[5 + k])).forEach((v, k) => { B0[k] += v; });
+      }
+      return [D0, B0]; });
+    X.t_state(...own[p].sum);
+    const g = [X.t_said(1), 0.5 * X.t_said(4), X.t_said(2), 0.5 * X.t_said(5)];
+    const give = (v) => R.sum(v.map((x, k) => x * g[k]));
+    const slopes = ([a, b]) => (b[0] + b[2]) / (a[0] + a[2]), curves = ([a, b]) => (b[1] + b[3]) / (a[1] + a[3]);
+    const s2 = slopes(sums[0]), s3 = give(sums[1][1]) / give(sums[1][0]), to = d / V.SPREAD.v;
+    read.push([s2 * to, s3 * to]);
+    console.log(`place ${p}, ${places[p].name}, d ${d.toFixed(4)} bohr: of the pairs' slopes ${f3(s2)}, of their `
+      + `curves ${f3(curves(sums[0]))}; of the triples' slopes ${f3(slopes(sums[1]))}, curves ${f3(curves(sums[1]))}, `
+      + `both ${f3(s3)}; r2 ${f3(s2 * to)}, r3 ${f3(s3 * to)}`);
+  }
+  ['r2', 'r3'].forEach((n, k) => { const v = read.map((x) => x[k]); if (v.length > 1) console.log(`${n} = `
+    + `${R.mean(v).toFixed(4)} ± ${V.sem(v).toFixed(4)} a bohr, ${v.length} places`); });
 }
 
 // ---- the script and the line (B7) ---------------------------------------------------------------------------------
@@ -300,9 +347,12 @@ function line() {
   tellIt('the two, with the spread', left((p) => (p.G + p.turn + p.still) - on(8, p.words) - on(12, p.words)
     - on(16, p.words)));
   tellIt('all with the level', left((p) => (p.level + p.G + p.turn + p.still) - on(0, p.words)));
-  const l = at.level.map(([y, ...w]) => KJ * (y - on(4, w))), { list } = lists();
-  console.log(`  of the level's own list, ${l.length} rows: ${R.rms(l).toFixed(4)} kJ/mol rms; the means `
-    + V.FRAMES.map((n) => `${n} ${R.mean(l.filter((_, i) => list[i].name === n)).toFixed(4)}`).join(', '));
+  const { list, classic } = lists(), check = (what, rows) => {
+    const l = rows.map((x) => KJ * (x.level - on(4, x.words)));
+    console.log(`  ${what}, ${l.length} rows: ${R.rms(l).toFixed(4)} kJ/mol rms; the means `
+      + V.FRAMES.map((n) => `${n} ${R.mean(l.filter((_, i) => rows[i].name === n)).toFixed(4)}`).join(', ')); };
+  check('of the level\'s own list', list);
+  if (list !== classic) check('of the classical walk\'s, on which it does not stand', classic);
   if (!argv.includes('--lay')) return;
   const b = V.recordOf(m);
   writeFileSync(V.RECORD_FILE, b);
@@ -372,8 +422,8 @@ if (process.argv[1]?.endsWith('run4s.mjs')) {
   if (argv[0] === 'solve') {
     solve(slice(), { places: flag('--places'), runs: flag('--runs'), most: Number(flag('--most', Infinity)) });
   } else {
-    const verb = { level: () => level(slice()), tell, script, line, words, molecule }[argv[0]];
-    V.need(verb, 'one of molecule, level, tell, script, line, words and solve is asked');
+    const verb = { level: () => level(slice()), spread: quiver, tell, script, line, words, molecule }[argv[0]];
+    V.need(verb, 'one of molecule, level, spread, tell, script, line, words and solve is asked');
     await verb();
   }
 }

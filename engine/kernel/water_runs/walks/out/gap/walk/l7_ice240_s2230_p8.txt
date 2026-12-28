@@ -4,3 +4,15 @@
    3.0 ps  0.9120 g/cm3  U -48.810  K 9.349 kJ/mol  speeds 236.6 K  the H's spread 0.0834 A, the centre's 0.02988  push - MPa  142 s
    4.0 ps  0.9098 g/cm3  U -48.798  K 9.563 kJ/mol  speeds 235.5 K  the H's spread 0.0834 A, the centre's 0.02969  push - MPa  186 s
    5.0 ps  0.9121 g/cm3  U -48.780  K 9.240 kJ/mol  speeds 236.2 K  the H's spread 0.0841 A, the centre's 0.02989  push - MPa  236 s
+   6.0 ps  0.9108 g/cm3  U -48.841  K 9.426 kJ/mol  speeds 236.7 K  the H's spread 0.0838 A, the centre's 0.02974  push - MPa  285 s
+   7.0 ps  0.9058 g/cm3  U -48.678  K 8.911 kJ/mol  speeds 238.0 K  the H's spread 0.0840 A, the centre's 0.02979  push - MPa  334 s
+   8.0 ps  0.9124 g/cm3  U -48.791  K 8.942 kJ/mol  speeds 237.0 K  the H's spread 0.0837 A, the centre's 0.02995  push - MPa  380 s
+   9.0 ps  0.9099 g/cm3  U -48.974  K 9.091 kJ/mol  speeds 237.2 K  the H's spread 0.0833 A, the centre's 0.03010  push - MPa  431 s
+  10.0 ps  0.9065 g/cm3  U -48.799  K 9.025 kJ/mol  speeds 238.3 K  the H's spread 0.0836 A, the centre's 0.02988  push - MPa  476 s
+  11.0 ps  0.9048 g/cm3  U -48.625  K 8.823 kJ/mol  speeds 239.9 K  the H's spread 0.0842 A, the centre's 0.03004  push -1.4 MPa  528 s
+  12.0 ps  0.9061 g/cm3  U -48.631  K 9.027 kJ/mol  speeds 236.7 K  the H's spread 0.0844 A, the centre's 0.02991  push -8.3 MPa  578 s
+  13.0 ps  0.9052 g/cm3  U -48.818  K 9.269 kJ/mol  speeds 237.9 K  the H's spread 0.0839 A, the centre's 0.02968  push -6.1 MPa  628 s
+  14.0 ps  0.9035 g/cm3  U -48.787  K 9.116 kJ/mol  speeds 236.8 K  the H's spread 0.0837 A, the centre's 0.02999  push -33.5 MPa  679 s
+  15.0 ps  0.9054 g/cm3  U -49.027  K 9.558 kJ/mol  speeds 235.4 K  the H's spread 0.0832 A, the centre's 0.02964  push -22.0 MPa  728 s
+  16.0 ps  0.9092 g/cm3  U -48.767  K 9.260 kJ/mol  speeds 235.7 K  the H's spread 0.0832 A, the centre's 0.02982  push 11.0 MPa  779 s
+  17.0 ps  0.9096 g/cm3  U -48.673  K 9.290 kJ/mol  speeds 237.3 K  the H's spread 0.0838 A, the centre's 0.02986  push 22.2 MPa  837 s

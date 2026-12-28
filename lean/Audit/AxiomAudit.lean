@@ -764,6 +764,28 @@ assert_standard_axioms CIRISHolon.Spread.count_no_table
 assert_no_sorry CIRISHolon.Spread.ring_three
 assert_standard_axioms CIRISHolon.Spread.ring_three
 
+-- The bath's draw in the middle of the move: the moments of a spring's walker that a step keeps
+-- with the draw there, and with the draw at the step's end (CIRISHolon.Bath). Its nine theorems;
+-- the sweep above holds every name.
+assert_no_sorry CIRISHolon.Bath.draw_keeps
+assert_standard_axioms CIRISHolon.Bath.draw_keeps
+assert_no_sorry CIRISHolon.Bath.mid_keeps
+assert_standard_axioms CIRISHolon.Bath.mid_keeps
+assert_no_sorry CIRISHolon.Bath.mid_place
+assert_standard_axioms CIRISHolon.Bath.mid_place
+assert_no_sorry CIRISHolon.Bath.mid_speed
+assert_standard_axioms CIRISHolon.Bath.mid_speed
+assert_no_sorry CIRISHolon.Bath.free_keeps
+assert_standard_axioms CIRISHolon.Bath.free_keeps
+assert_no_sorry CIRISHolon.Bath.end_moves
+assert_standard_axioms CIRISHolon.Bath.end_moves
+assert_no_sorry CIRISHolon.Bath.end_place
+assert_standard_axioms CIRISHolon.Bath.end_place
+assert_no_sorry CIRISHolon.Bath.end_place_iff
+assert_standard_axioms CIRISHolon.Bath.end_place_iff
+assert_no_sorry CIRISHolon.Bath.end_misses
+assert_standard_axioms CIRISHolon.Bath.end_misses
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

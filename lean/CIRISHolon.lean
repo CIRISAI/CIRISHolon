@@ -205,3 +205,4 @@ import CIRISHolon.Sheet
 import CIRISHolon.Count
 import CIRISHolon.Mean
 import CIRISHolon.Spread
+import CIRISHolon.Bath

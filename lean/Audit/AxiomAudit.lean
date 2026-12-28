@@ -857,6 +857,24 @@ assert_standard_axioms CIRISHolon.SharedThree.allowed_iff
 assert_no_sorry CIRISHolon.SharedThree.walk_is_fourth
 assert_standard_axioms CIRISHolon.SharedThree.walk_is_fourth
 
+-- Answers that pull on each other, taken all together: the one joint answer, how near each pass
+-- stands to it, that no answers have a lower energy, and what a law of pairs and triples carries
+-- of it (CIRISHolon.JointArms). Its seven theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.JointArms.one_answer
+assert_standard_axioms CIRISHolon.JointArms.one_answer
+assert_no_sorry CIRISHolon.JointArms.passes_close
+assert_standard_axioms CIRISHolon.JointArms.passes_close
+assert_no_sorry CIRISHolon.JointArms.rest_close
+assert_standard_axioms CIRISHolon.JointArms.rest_close
+assert_no_sorry CIRISHolon.JointArms.binds_more
+assert_standard_axioms CIRISHolon.JointArms.binds_more
+assert_no_sorry CIRISHolon.JointArms.binds_more_rest
+assert_standard_axioms CIRISHolon.JointArms.binds_more_rest
+assert_no_sorry CIRISHolon.JointArms.carried
+assert_standard_axioms CIRISHolon.JointArms.carried
+assert_no_sorry CIRISHolon.JointArms.carried_misses
+assert_standard_axioms CIRISHolon.JointArms.carried_misses
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

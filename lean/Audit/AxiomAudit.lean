@@ -786,6 +786,77 @@ assert_standard_axioms CIRISHolon.Bath.end_place_iff
 assert_no_sorry CIRISHolon.Bath.end_misses
 assert_standard_axioms CIRISHolon.Bath.end_misses
 
+-- One bit that several places hold together, counted once: the parity, the cuts, the counts by
+-- pairs, by triples and by sets of up to n places, and the fourth, the whole's own word
+-- (CIRISHolon.SharedBit). Its twenty-six theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.SharedBit.change
+assert_standard_axioms CIRISHolon.SharedBit.change
+assert_no_sorry CIRISHolon.SharedBit.change_sign
+assert_standard_axioms CIRISHolon.SharedBit.change_sign
+assert_no_sorry CIRISHolon.SharedBit.even_square
+assert_standard_axioms CIRISHolon.SharedBit.even_square
+assert_no_sorry CIRISHolon.SharedBit.odd_square
+assert_standard_axioms CIRISHolon.SharedBit.odd_square
+assert_no_sorry CIRISHolon.SharedBit.blind
+assert_standard_axioms CIRISHolon.SharedBit.blind
+assert_no_sorry CIRISHolon.SharedBit.whole_sees
+assert_standard_axioms CIRISHolon.SharedBit.whole_sees
+assert_no_sorry CIRISHolon.SharedBit.remainder_parted
+assert_standard_axioms CIRISHolon.SharedBit.remainder_parted
+assert_no_sorry CIRISHolon.SharedBit.remainder_shared
+assert_standard_axioms CIRISHolon.SharedBit.remainder_shared
+assert_no_sorry CIRISHolon.SharedBit.odd_fixed
+assert_standard_axioms CIRISHolon.SharedBit.odd_fixed
+assert_no_sorry CIRISHolon.SharedBit.three_half
+assert_standard_axioms CIRISHolon.SharedBit.three_half
+assert_no_sorry CIRISHolon.SharedBit.four_new
+assert_standard_axioms CIRISHolon.SharedBit.four_new
+assert_no_sorry CIRISHolon.SharedBit.pairs_count
+assert_standard_axioms CIRISHolon.SharedBit.pairs_count
+assert_no_sorry CIRISHolon.SharedBit.triples_count
+assert_standard_axioms CIRISHolon.SharedBit.triples_count
+assert_no_sorry CIRISHolon.SharedBit.four_nothing
+assert_standard_axioms CIRISHolon.SharedBit.four_nothing
+assert_no_sorry CIRISHolon.SharedBit.past_four
+assert_standard_axioms CIRISHolon.SharedBit.past_four
+assert_no_sorry CIRISHolon.SharedBit.one_against
+assert_standard_axioms CIRISHolon.SharedBit.one_against
+assert_no_sorry CIRISHolon.SharedBit.no_order_short
+assert_standard_axioms CIRISHolon.SharedBit.no_order_short
+assert_no_sorry CIRISHolon.SharedBit.whole_of_fourth
+assert_standard_axioms CIRISHolon.SharedBit.whole_of_fourth
+assert_no_sorry CIRISHolon.SharedBit.fourth_eq
+assert_standard_axioms CIRISHolon.SharedBit.fourth_eq
+assert_no_sorry CIRISHolon.SharedBit.fourth_none
+assert_standard_axioms CIRISHolon.SharedBit.fourth_none
+assert_no_sorry CIRISHolon.SharedBit.fourth_lent
+assert_standard_axioms CIRISHolon.SharedBit.fourth_lent
+assert_no_sorry CIRISHolon.SharedBit.lent_once
+assert_standard_axioms CIRISHolon.SharedBit.lent_once
+assert_no_sorry CIRISHolon.SharedBit.fourth_parted
+assert_standard_axioms CIRISHolon.SharedBit.fourth_parted
+assert_no_sorry CIRISHolon.SharedBit.levels_once
+assert_standard_axioms CIRISHolon.SharedBit.levels_once
+assert_no_sorry CIRISHolon.SharedBit.joint
+assert_standard_axioms CIRISHolon.SharedBit.joint
+assert_no_sorry CIRISHolon.SharedBit.line_three
+assert_standard_axioms CIRISHolon.SharedBit.line_three
+
+-- Theorem 2.30's two states and the walk's allowed words as that one bit
+-- (CIRISHolon.SharedThree). Its six theorems.
+assert_no_sorry CIRISHolon.SharedThree.even_mixture
+assert_standard_axioms CIRISHolon.SharedThree.even_mixture
+assert_no_sorry CIRISHolon.SharedThree.odd_mixture
+assert_standard_axioms CIRISHolon.SharedThree.odd_mixture
+assert_no_sorry CIRISHolon.SharedThree.one_label
+assert_standard_axioms CIRISHolon.SharedThree.one_label
+assert_no_sorry CIRISHolon.SharedThree.sign_at_one
+assert_standard_axioms CIRISHolon.SharedThree.sign_at_one
+assert_no_sorry CIRISHolon.SharedThree.allowed_iff
+assert_standard_axioms CIRISHolon.SharedThree.allowed_iff
+assert_no_sorry CIRISHolon.SharedThree.walk_is_fourth
+assert_standard_axioms CIRISHolon.SharedThree.walk_is_fourth
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

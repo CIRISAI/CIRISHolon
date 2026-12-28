@@ -206,3 +206,5 @@ import CIRISHolon.Count
 import CIRISHolon.Mean
 import CIRISHolon.Spread
 import CIRISHolon.Bath
+import CIRISHolon.SharedBit
+import CIRISHolon.SharedThree

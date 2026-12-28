@@ -4484,12 +4484,14 @@ async function trial(res) {
   const [gap] = pick(text, /less than half of its gap of ([\d.]+)%/, whose), [thin] = pick(text, /from a thin slab alone is too high by some ([\d.]+)%/, whose);
   const [weak] = pick(text, /Ice and liquid are bound some (\d+)% too weakly/, whose);
   const [latticeOff, denseOff, denseError] = pick(text, /in ice the two laws' push agrees within ([\d.]+)% of the volume, and in the liquid law 7 would stand ([\d.]+) ± ([\d.]+)% less dense/, whose);
+  const [drawn, drawnError, leave, leaveError] = pick(text, /In the liquid the arms' own quantum motion draws the molecules together by ([\d.]+) ± ([\d.]+)% on the same frames, and with the law's push the two leave ([\d.]+) ± ([\d.]+)%/, whose);
   const [holdsLow, holdsHigh] = pick(table.get(HOLDS)[0], /^([\d,]+) to ([\d,]+)$/, `the row "${HOLDS}" of ${whose}`);
   if (Number(least) !== WALKED[0] || Number(most) !== WALKED.at(-1) || !WALKED.every((k) => Number(share(liquid(k).trial, liquid(k).real).toFixed(1)) <= Number(within))) {
     throw new Error(`${whose} says ${within}% from ${least} to ${most} K, and a row of its table stands further off`);
   }
   for (const [what, printed, value] of [["the liquid at 360 K", hotOff, share(liquid(360).trial, liquid(360).real)], ["the trial's ice", iceOff, share(ice.trial, ice.real)],
     ["law 7's ice", gap, share(ice.seven, ice.real)], ["a thin slab of ice", thin, share(iceOf(600).trial, ice.trial)]]) agree(`${what}, in %`, value, printed);
+  agree("what the liquid's two parts leave", denseOff - drawn, leave); agree("the error of what they leave", Math.hypot(denseError, drawnError), leaveError);
   if (!(share(ice.trial, ice.seven) < Number(gap) / 2)) throw new Error(`${whose} says that the trial closes less than half of the gap, and its table does not`);
 
   // where the logs of some slabs stand: a place a commit, with the walks' folders and names
@@ -4513,8 +4515,9 @@ async function trial(res) {
       `where law 7 reads ${liquid(300).seven.said} and real water has ${liquid(300).real.said}.`,
     when: `${LAW} ${WALK} A slab has 600 molecules. Four walks stand behind a temperature, twelve behind 300 K, and eight behind law 7's number. ${REFERENCE} The trial's slabs read ` +
       `${each(OTHERS, (k) => liquid(k).trial.said)} g/cm³ at ${each(OTHERS, String)} K, where real water has ${each(OTHERS, (k) => liquid(k).real.said)}. A slab of 1,200 at 300 K reads ${thick.trial.said}, and law 7's reads ` +
-      `${thick.seven.said}. At 360 K the trial's liquid is ${hotOff}% too light, ${liquid(360).trial.said} beside ${liquid(360).real.said}. The results tell that a part of this density cancels: beside frames of a published law of many ` +
-      `bodies, law 7 with its arms as classical points stands ${denseOff} ± ${denseError}% less dense. ${UNHELD}`,
+      `${thick.seven.said}. At 360 K the trial's liquid is ${hotOff}% too light, ${liquid(360).trial.said} beside ${liquid(360).real.said}. Beside frames of a published law of many bodies, the results tell, ` +
+      `law 7 with its arms as classical points stands ${denseOff} ± ${denseError}% less dense, and the arms' own quantum motion draws it together by ${drawn} ± ${drawnError}%. The two leave ${leave} ± ${leaveError}%. That settles neither ` +
+      `that two errors cancel in this density nor that they do not. ${UNHELD}`,
     grounds: [...run, ...logsOf(slabsOf(([law, n, kelvin]) => kelvin !== 360 || (law === "trial" && n === 600))), ...stands],
     wrong_if: `${AGAIN}further walks of this law read one off by three of these errors.`,
     numbers: [...WALKED.flatMap((k) => [num(`the trial's liquid at ${k} K`, liquid(k).trial.value, "g/cm³"), num(`its error at ${k} K`, liquid(k).trial.error, "g/cm³"), num(`real water at ${k} K`, liquid(k).real.value, "g/cm³")]),

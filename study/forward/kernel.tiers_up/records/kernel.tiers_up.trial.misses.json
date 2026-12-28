@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T09:18:39+00:00",
+ "found": "2026-12-28T09:26:54+00:00",
  "says": "Law 7 with a trial's words of the arms holds its liquid too weakly. A molecule leaves it at 300 K for 41.97 ± 0.06 kJ/mol, and real water for 43.91. From 300 to 360 K it takes 3,931 ± 110 J/(kg K), where real water takes 4,181 to 4,202. At 340 K its face pulls by 51.9 ± 2.7 mN/m, where real water's pulls by 65.1.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "c7c4846a1b85ecc0d4cc9b5261f7bee667554a1ba63ea16c5dc6a987ed6b4b83"
+     "value": "53b4089cad8a5dcb1541aa31eff4073f4e30672485acf25daa11cb1fc9c7d2d4"
     },
-    "at": "CIRISAI/CIRISHolon 2133310ed548fc4d9554b0a8fac0a2fa51929a46 engine/kernel/TRIAL_WALKS_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 23eed722285ad045576e08ca2e10f44a7070f55a engine/kernel/TRIAL_WALKS_RESULTS.md"
    },
    "how": "the table beside law 7 and real water"
   },
@@ -31,7 +31,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "9a67ae3fdf913cd05bab31458eaad80a29c29cc88917c78a7f0bb3f9ccf413a7"
+     "value": "2cdf14788ea4fc8d6fbe64d2e255a5176a11aaa4e0137d3bc2db09598f7ff416"
     },
     "at": "study/forward/kernel.tiers_up/evidence/trial_read.json"
    },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
     },
-    "at": "CIRISAI/CIRISHolon 2133310ed548fc4d9554b0a8fac0a2fa51929a46 engine/kernel/walk5g.mjs"
+    "at": "CIRISAI/CIRISHolon 23eed722285ad045576e08ca2e10f44a7070f55a engine/kernel/walk5g.mjs"
    },
    "how": "the walk's program, and its reader of the logs"
   },

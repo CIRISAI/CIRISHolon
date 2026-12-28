@@ -1,0 +1,2 @@
+fin360_6: 600 molecules, law 7, 8 copies at 360 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 72, hbar 0.0635077992885752 kJ/mol ps
+   1 ps  1.0312 g/cm3  U -39.460  K 10.220 (springs 32.213) kJ/mol  speeds 277.3 K  push 38.8 MPa  61 s  the H's spread 0.1058 A

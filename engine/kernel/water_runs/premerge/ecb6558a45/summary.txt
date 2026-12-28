@@ -5,3 +5,7 @@ the referee crate: 50 test programs good, 0 not; the kernel's blocks: 40 good, 0
 end_smoke: exit 0, end_smoke: 101 checks pass, 0 fail
 claims_audit: self-test exit 0, exit 0, claims audit: ADMITTED (0 failures)
 holonc with the ladder: exit 0, 24 rungs; registry: 121 declarations; 106 hold, 15 pending, 0 fail; the engine's 24 rungs checked against it vectors: 167 files; 88 of 88 reasons expected; 15 with more than one fault; 0 failure(s) row vectors: 12 files; 0 failure(s) 
+rest: 72 pass, 71 skip, 0 fail
+holon-unify: exit 0, 319 pass, 0 fail in 22 programs
+light: 73 pass, 110 skip, 0 fail
+ended after 100 min on ecb6558a4540d29f7f8b6574593a5a2d320c9582; files changed in the tree: 0

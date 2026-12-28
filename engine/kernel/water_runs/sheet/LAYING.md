@@ -38,13 +38,13 @@ The gate's whole run is 12 minutes on a quiet machine, so the block chooses its 
 # is read from such walks alone. A build, with no stake (kernel/S5E_RESULTS.md; standard/registry/kernel.kept_sheet.json):
 # S5g's module, sources and pins stand byte for byte, and with the referee's flag clear its file is S5g's by bits. The
 # referee's own test is in the holon-kernel-ref tests above. pin5e writes pins5e.json again; pins5e.sha256 holds it, the
-# three texts of kernel/src_s5e and the modules. gate5e.mjs reads eighteen tests; S8, the cost, is a quiet-machine run.
+# three texts of kernel/src_s5e and the modules. gate5e.mjs reads nineteen tests; S8, the cost, is a quiet-machine run.
 # The pass is 54 processor hours on many machines and is not walked here: its records stand in
 # kernel/water_runs/sheet/final, and settled5e.mjs reads whether the liquid stood still in them.
 cargo run -q --release -p holon-kernel-ref --example pin5e 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5e.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
-       || { e_out=$(cd kernel && node gate5e.mjs --only E0,S4g,H1,N1,N2,N3,N4,N5,N6,N7 --no-cost 2>/dev/null || true); \
+       || { e_out=$(cd kernel && node gate5e.mjs --only E0,S4g,H1,N1,N2,N3,N4,N5,N6,N7,N8 --no-cost 2>/dev/null || true); \
             grep -q '^gate5e: green$' <<<"$e_out"; }; } \
   && ok "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; the gate's lines without the springs' walks, the full box and the cost)" \
   || no "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5e; cd kernel; sha256sum -c pins5e.sha256; node gate5e.mjs --no-cost)"

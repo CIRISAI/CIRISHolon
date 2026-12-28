@@ -215,7 +215,7 @@ function cost() {
     + `is ${(b / a).toFixed(2)} of kernel_s5s.wasm's, ${a.toFixed(1)} ms, at most 2.2; the median of five processes each`);
 }
 
-// ---- N1 to N7: another law's numbers, its folder and its list (KEPT.md, part 8) ---------------------------------------
+// ---- N1 to N8: another law's numbers, its folder and its list (KEPT.md, part 8) ---------------------------------------
 const node = (args, env = {}) => { const g = spawnSync(process.execPath, args, { encoding: 'utf8', env: { ...process.env, ...env } }); return { code: g.status, text: g.stdout + g.stderr }; };
 const TRIED = join(SHEET, 'rehearsal'), LAWS = resolve(flag('--law5e', join(here, 'law5e.mjs'))), PASSES = resolve(flag('--pass5e', join(here, 'pass5e.mjs')));
 function numbers() {
@@ -292,6 +292,13 @@ function handed() {
   const j = JSON.parse(fs.readFileSync(f, 'utf8')), boxes = j.W1.filter((x) => 'e' in x).length, columns = j.R3.filter((x) => Number.isFinite(x.e?.[0])).length;
   say(j.W1.length === 37 && boxes === 0 && columns === 6, 'N7 the energies', `of ${j.W1.length} rows of the boxes ${boxes} hand an energy to the builder, none asked; the columns hand ${columns} of 6`);
 }
+// the factor of the sheet's errors, by hand from planted pushes, and the numbers that it takes
+async function widening() {
+  const Q = await import(pathToFileURL(resolve(flag('--settled5e', join(here, 'settled5e.mjs')))).href);
+  const names = ['the liquid boils at 1 atm', 'liquid at 300 K and 1 atm: density', 'ice melts at 1 atm', "ice's heat", 'flow kLiq'];
+  const wide = Q.widened([1, -3, 3, 1], names), whole = Q.widened([0.5, -0.5], names);
+  say(wide.widen === 2.24 && whole.widen === 1 && wide.of.join() === names.slice(0, 2).join(), 'N8 the errors', `pushes of 1, -3, 3 and 1 joint errors widen by ${wide.widen}, by hand 2.24; of a half by ${whole.widen}, for errors are never narrowed; ${wide.of.length} of 5 names are the liquid's, 2 by hand`);
+}
 async function melted() {
   const M5 = await import(pathToFileURL(resolve(flag('--melt5e', join(here, 'melt5e.mjs')))).href), P5 = await import('./pass5e.mjs'), at = join(scratch, 'melt'), root = join(scratch, 'root'), err = 0.01;
   for (const d of [at, root]) fs.mkdirSync(d, { recursive: true });
@@ -331,6 +338,7 @@ if (wanted('N4')) { try { await hears(await program()); } catch (e) { say(false,
 if (wanted('N5')) await melted();
 if (wanted('N6')) await settling();
 if (wanted('N7')) handed();
+if (wanted('N8')) await widening();
 if (wanted('S8') && !argv.includes('--no-cost')) cost();
 fs.rmSync(scratch, { recursive: true, force: true });
 console.log(bad ? `gate5e: ${bad} lines fail` : 'gate5e: green');

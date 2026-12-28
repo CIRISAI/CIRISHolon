@@ -56,6 +56,7 @@ each in its own spring, 240 K, a step of 1 fs, 5 ps unread and 40 ps read.
 | N5 the melting | by hand within 1e-6 K, from planted ends | 277.4397 K | met |
 | N6 the settling | five planted boxes told rightly; the steps before a spread; the records that stand | 5 of 5; 80 of 80; as asked | met |
 | N7 the energies | no box hands its energy to the builder; the columns do at six temperatures | 0 of 37; 6 of 6 | met |
+| N8 the errors | the factor by hand from planted pushes, never under 1 | 2.24 and 1 | met |
 
 One whole run in a single call on a quiet machine is green, 12 minutes: S6's full box reads 82.8 ± 8.5 and 88.6 ± 8.3 MPa
 there, and S8 73.1 against 39.4 ms, 1.86. The table's readings of those two lines are of an earlier run in parts.
@@ -90,8 +91,9 @@ there, and S8 73.1 against 39.4 ms, 1.86. The table's readings of those two line
 | the liquid does not settle first | `row5e.mjs` | N6 |
 | a record of the first bath stands | `pass5e.mjs` | N6 |
 | a box's energy goes to the builder | `readings5e.mjs` | N7 |
+| the errors are never widened | `settled5e.mjs` | N8 |
 
-All 24 are caught. `N1` itself tries one byte left as law 7's in three ways, and each is felt. The classical `B` handed
+All 25 are caught. `N1` itself tries one byte left as law 7's in three ways, and each is felt. The classical `B` handed
 with a spread pass cannot be handed any more: the readings take `B` from the folder's own unit.
 
 ## 4. The pass of another law

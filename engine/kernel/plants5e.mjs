@@ -51,6 +51,7 @@ const PLANTS = [
   ['settled', 'a box that fills is taken', ' && Math.abs(fill) <= JOINT', '', 'N6'],
   ['row', 'the liquid does not settle first', 'own && SETTLE > 0 ? SETTLE * SCALE', 'own && SETTLE < 0 ? SETTLE * SCALE', 'N6'],
   ['pass', 'a record of the first bath stands', ' && j.kept.noise[0] === rateOf(j.unit)', '', 'N6'],
+  ['settled', 'the errors are never widened', 'Math.sqrt(Math.max(1.0, square))', 'Math.sqrt(Math.min(1.0, square))', 'N8'],
   ['readings', "a box's energy goes to the builder", 'W1.push({ T: k.t, rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err] });',
     'W1.push({ T: k.t, rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err], e: [e, r.e.err / j.n] });', 'N7'],
 ];

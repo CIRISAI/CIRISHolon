@@ -29,4 +29,6 @@ echo "== 5. the sheet's gate, and a pool of the cube on it"
 nice -n 19 node sheetgate5v.mjs --water "$OUT" > "$OUT/gate.txt" 2>&1 && ok=0 || ok=$?
 grep -E '^(PASS|FAIL|ok|not)|green|RED' "$OUT/gate.txt" | cut -c1-220 || tail -5 "$OUT/gate.txt"
 [ "$ok" = 0 ] || { echo "the sheet's gate is RED: $OUT/gate.txt"; exit 1; }
+echo "== 6. how far the errors of the liquid are widened"
+node settled5e.mjs "$PASS" --widen "$OUT"
 echo "$OUT is what the page takes: bash engine/kernel/water_runs/page/lay.sh <this folder>"

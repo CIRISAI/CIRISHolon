@@ -42,6 +42,8 @@ the critical point and of melting's heat are widened by 1.38. In the dense boxes
 part by that much more than their errors tell: the root of a mean square of 1.91 over 23 rows. In a second sheet the
 ten
 dense boxes are walked at 0.1 a ps. It takes this one's place if they meet the test better (the brief, part 9).
+`sheet5v.json` holds the function's own
+errors, and `widen.json` beside it the factor and the names of the numbers that it widens.
 
 The classical column is `S5V_RESULTS.md`'s and the counted one `COUNTED_RESULTS.md`'s. Both are law 7. This sheet has
 another law and another way of giving the nuclei their width, so a difference between its column and theirs has two
@@ -96,8 +98,9 @@ whole run in a single call on a quiet machine, 12 minutes.
 | N5 the melting | by hand within 1e-6 K from planted ends | 277.4397 K |
 | N6 the settling | five planted boxes told rightly; the steps before a spread; the records that stand | 5 of 5; 80 of 80; as asked |
 | N7 the energies | no box hands its energy to the builder; the columns do at six temperatures | 0 of 37; 6 of 6 |
+| N8 the errors | the factor by hand from planted pushes, never under 1 | 2.24 and 1 |
 
-N7 came after that run, with the fault that it holds, and is green by itself. S6's box is 4 ps at a travel's rate of
+N7 and N8 came after that run and are green by themselves. S6's box is 4 ps at a travel's rate of
 10 a ps. An earlier run of the line read 112.8 ± 8.8 and 112.3 ± 5.2 MPa there.
 So the two gauges agree in each run, and the runs part by more than their errors. What that rate does stands below.
 
@@ -126,11 +129,13 @@ temperatures do; tall and short columns agree within 0.011 g/cm³ where 0.02 is 
 **Does the sheet hold its readings**: 5 of 67 lie over 3 errors from the function, and one left out is missed by 2.18
 errors; law 7's classical sheet has 3 of 67 and 2.13. At 350 K the boxes ask some 0.6% more density than the columns.
 The heat of boiling at 493 K is 29.9 kJ/mol by Clapeyron's rule from the slabs and 34.1 by the function, where law 7's
-sheet has 35.0 and 36.8.
+sheet has 35.0 and 36.8. The slabs' two pushes carried through the rule give theirs an error of 2.6, so the two stand
+1.6 errors apart. The slab at 530 K stood still: its steam is 0.0165 ± 0.0019 g/cm³, the same in both halves, and its
+walls and molecules read 3.08 ± 0.34 and 3.04 ± 1.18 MPa. The function's line stands 2.8 errors over it, at 4.02 MPa.
 
 ## The planted faults
 
-`node plants5e.mjs`: 24 of 24 caught, by several runs.
+`node plants5e.mjs`: 25 of 25 caught, by several runs.
 
 | fault | red |
 |---|---|
@@ -158,6 +163,7 @@ sheet has 35.0 and 36.8.
 | the liquid does not settle first | N6 |
 | a record of the first bath stands | N6 |
 | a box's energy goes to the builder | N7 |
+| the errors are never widened | N8 |
 
 S4, S6, S7 and the cost S8 have no fault of their own in this list.
 

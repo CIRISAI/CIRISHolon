@@ -1,0 +1,2 @@
+R5 100 ps: in 37.37, out -35.40, not kept -0.143 ± 0.056 kJ/mol a ps; I 36.382 ± 1.977; slope -0.8043 ± 0.0142 K/Å at 192.8 K
+R5: 30000 steps of 5 fs, 79.76 ms of processor a step

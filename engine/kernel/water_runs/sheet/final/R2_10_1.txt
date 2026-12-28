@@ -1,0 +1,5 @@
+R2:10:1 200 K: -42.5270 ± 0.0112 kJ/mol a molecule at 199.5 K; four neighbours 0.990
+R2:10:1 220 K: -41.9068 ± 0.0164 kJ/mol a molecule at 219.4 K; four neighbours 0.987
+R2:10:1 240 K: -41.2580 ± 0.0190 kJ/mol a molecule at 239.2 K; four neighbours 0.978
+R2:10:1 260 K: -40.4576 ± 0.0191 kJ/mol a molecule at 259.7 K; four neighbours 0.975
+R2:10:1: 16800 steps of 5 fs, 138.98 ms of processor a step

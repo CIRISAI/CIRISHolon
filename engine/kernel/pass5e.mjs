@@ -35,8 +35,11 @@ export function mayWalk(folder, { unit, digest, edition, scale }) {
 // draws at 1 a ps for travel, where the others' draws at 10. A record of one that was made otherwise does not stand
 export const SETTLES = { W1: 40.0, W2: 60.0, R3: 20.0 }, FLOWS = /^(W1:|W2:|R3:)/, GENTLE = 1;
 export const settleOf = (unit) => (/^W1:(0\.9|1\.)/.test(unit) ? 0.5 : 1.0) * (FLOWS.test(unit) ? SETTLES[unit.slice(0, 2)] : 0);
-export const bathOf = (unit, noise) => (FLOWS.test(unit) ? [GENTLE, noise[1]] : noise);
-export const settled = (j) => !FLOWS.test(j.unit) || j.scale !== 1 || (j.kept?.settle > 0 && j.kept.noise[0] === GENTLE);
+// A box's own sound rings, and averages out, where the travel's rate is under twice its frequency, 4 pi c / L. Over it
+// the wave creeps through a whole reading. The boxes up to 0.50 g/cm3 have 0.12 to 0.86 a ps there: they take SLOW
+export const THIN = /^W1:0\.([0-4]|50)/, SLOW = 0.1, rateOf = (unit) => (THIN.test(unit) ? SLOW : GENTLE);
+export const bathOf = (unit, noise) => (FLOWS.test(unit) ? [rateOf(unit), noise[1]] : noise);
+export const settled = (j) => !FLOWS.test(j.unit) || j.scale !== 1 || (j.kept?.settle > 0 && j.kept.noise[0] === rateOf(j.unit));
 
 // ---- the ice's sides ----------------------------------------------------------------------------------------------
 // R1w's five sides about the side where nothing pushes, by steps of 0.3 angstrom, none under the least column's

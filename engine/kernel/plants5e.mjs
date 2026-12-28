@@ -50,7 +50,7 @@ const PLANTS = [
   ['settled', 'the walls and the molecules are not compared', 'Math.abs(push) <= JOINT && ', '', 'N6'],
   ['settled', 'a box that fills is taken', ' && Math.abs(fill) <= JOINT', '', 'N6'],
   ['row', 'the liquid does not settle first', 'own && SETTLE > 0 ? SETTLE * SCALE', 'own && SETTLE < 0 ? SETTLE * SCALE', 'N6'],
-  ['pass', 'a record of the first bath stands', ' && j.kept.noise[0] === GENTLE', '', 'N6'],
+  ['pass', 'a record of the first bath stands', ' && j.kept.noise[0] === rateOf(j.unit)', '', 'N6'],
 ];
 const FILES = { kernel: join(here, 'src_s5e', '9z_spread5.wat'), kept: join(here, 'kept5e.mjs'),
   row: join(here, 'row5e.mjs'), law: join(here, 'law5e.mjs'), pass: join(here, 'pass5e.mjs'), melt: join(here, 'melt5e.mjs'), settled: join(here, 'settled5e.mjs') };

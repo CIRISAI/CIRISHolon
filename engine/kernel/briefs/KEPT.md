@@ -263,6 +263,12 @@ travel, and the waits were the classical pass's, which drags on nothing. At 0.35
 - **The bath.** These units' travel is drawn at 1 a ps; the turnings' stay at 40. The places hold the bath's heat at any
   rate (`Bath.lean`). Ice at 1 a ps keeps its energy: at 200 K -42.492 ± 0.050 against -42.514 ± 0.011 kJ/mol, and at
   220, 240 and 260 K it stands 0.2, 1.2 and 2.0 joint errors lower.
+- **The thin boxes' rate.** A box's own sound rings and averages out where the rate is under twice its frequency,
+  4 pi c / L; over it the wave creeps for 100 ps and more. By law 7's slope of the pressure that bound is 0.12 to 0.44 a
+  ps from 0.03 to 0.35 g/cm3, 0.86 at 0.50 and 1.3 and more from 0.65 up. At 1 a ps W1:0.10 read 21.3 ± 1.8 MPa by the
+  walls and 25.8 ± 0.6 by the molecules at 750 K, and W1:0.22's outer share crept from 0.48 to 0.58 through the unit.
+  At 0.1 a ps the same row of W1:0.10 reads 26.9 ± 1.5 and 25.8 ± 0.2, and its four heats stay at 750 K. The boxes up to
+  0.50 take 0.1 (`THIN`, `SLOW`); `thin.list` has them but W1:0.10, whose test is its record.
 - **The test**, `settled5e.mjs`, written before the walks: at each temperature the walls and the molecules stand within
   2.5 joint errors, and the outer half's share of the molecules is the same in the reading's two halves within 2.5
   joint errors. Law 7's classical pass meets it in 39 of 41 rows, the first pass in 13 of 19.

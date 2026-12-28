@@ -1793,6 +1793,14 @@ ice at 240 K reads 0.9264 ± 0.0005 g/cm³ where nothing pushes, against 0.925 �
 not moved, and the tier ships with that test red, 13 of 14. Its cost stands at its bar's edge, met in one whole run
 and missed in the other. No number of law 7, of its sheet or of the page moves by this build. The line's trials and
 its older editions stand on the branch `claude/water-runs-32`.
+Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
+hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
+program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K
+stands at 0.784 of ordinary steam's pressure, where 0.866 is measured. Heavy water boils 3.05 K higher and melts 6.7 K
+higher, where 1.4 and 3.82 K are measured. The predictions are not blind. The rule of issue #550 refutes the nuclei's
+part under 0.78. Three of the six readings of the walk stand there, and the ruling is open and the research lead's.
+The next test is the same turn of the mass in the spread walk. No module of this work is in the tree. Its report and
+its tables stand on the branch `claude/water-runs-5`.
 `engine/kernel/DELTAS.md` lists each difference of law 7's water from real water, with the wire that closes it. The
 six constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its

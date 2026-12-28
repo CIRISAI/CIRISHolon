@@ -380,7 +380,7 @@ page shows no one fluid for this water. The nearest to a bar is the thin liquid 
 3. `t_smoke_plants.mjs`: 85 of 85, on the page with the first sheet.
 
 **Pictures kept**, JPEG, `shots/`: `whole_phone`, `whole_wide`, `words_phone`, `boil_phone`, `desk_own_boil`, `dive_phone_own`,
-`dive_wide_own`, `dive_wide_own_mid`, `dive_wide_own_freeze`, `dive_wide_own_boil`, `dive_phone_own_air`, `dive_wide_real`.
+`dive_wide_own`, `dive_wide_own_freeze`, `dive_wide_own_boil`, `dive_phone_own_air`.
 
 ## Shown before anything goes on the site
 

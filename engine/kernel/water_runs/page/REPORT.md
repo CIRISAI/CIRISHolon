@@ -344,7 +344,11 @@ would have called it law 0. The page prints the errors times `widen.json`'s fact
 state typed for law 7 in the smoke test, steam of 0.6 kg/m³ at 370 K, which this water does not have; the test takes the
 laid water's own steam where it boils.
 
-@FINAL@
+**The run.** `lay.sh` with `--law` walked the states and stopped at the smoke test, on that one line. After the mend it was
+run without `--law`: `smoke.mjs` 117 lines hold, `check.mjs` green, `plants.mjs` 40 of 40, the page from a server green;
+then red on the page as one file, "lawWords is not defined": `build_live.mjs` listed by hand the names it takes from
+`own-scenes.js`. It reads them from the page's import now. The one file, the 12 dives and the pictures were run after
+that: all green. So every step is green on the final files, in three runs and not in one.
 
 ## For the research lead
 

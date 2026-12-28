@@ -1,6 +1,7 @@
 #!/bin/bash
 # Every check of "Before a merge" on one commit, in a clean worktree of its own; the logs and summary.txt go to PREMERGE/out.
 # usage: all.sh COMMIT [AT_ONCE [PART ...]]     parts: build kernel final rest unify light (all of them by default)
+# SHARE=a/b before it takes every b-th of the kernel's test programs and blocks, so that b machines share them
 set -u
 C=${1:?commit}; N=${2:-4}; shift; [ $# -gt 0 ] && shift; PARTS=${*:-build kernel final rest unify light}
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(git -C "$HERE" rev-parse --show-toplevel); X=${PREMERGE:-/tmp/premerge}
@@ -22,8 +23,8 @@ kernel(){
   local first="kernel5q_ref kernel5m_ref kernel5w_ref" last="s5m s5w" t b
   t=$(cd crates/holon-kernel-ref/tests && ls *.rs | sed 's/\.rs$//' | grep -v -x -e kernel5q_ref -e kernel5m_ref -e kernel5w_ref)
   b=$(cd "$P/b" && ls *.sh | sed 's/\.sh$//' | grep -v -x -e rest -e s5m -e s5w)
-  { for x in $first lib $t; do echo "t:$x"; done; for x in $b $last; do echo "b:$x"; done; } | xargs -P "$N" -n 1 bash "$HERE/one.sh"
-  say "the referee crate: $(grep -c '^0 ' "$P/tests.log") test programs good, $(grep -vc '^0 ' "$P/tests.log") not; the kernel's blocks: $(grep -c '^exit 0' "$P/blocks.log") good, $(grep -vc '^exit 0' "$P/blocks.log") not"
+  { for x in $first lib $t; do echo "t:$x"; done; for x in $b $last; do echo "b:$x"; done; } | awk -v s="${SHARE:-1/1}" 'BEGIN{split(s,a,"/")} (NR-1)%a[2]==a[1]-1' | xargs -P "$N" -n 1 bash "$HERE/one.sh"
+  say "share ${SHARE:-1/1} of the referee crate: $(grep -c '^0 ' "$P/tests.log") test programs good, $(grep -vc '^0 ' "$P/tests.log") not; the kernel's blocks: $(grep -c '^exit 0' "$P/blocks.log") good, $(grep -vc '^exit 0' "$P/blocks.log") not"
   grep -v '^0 ' "$P/tests.log"; grep -v '^exit 0' "$P/blocks.log"
 }
 final(){

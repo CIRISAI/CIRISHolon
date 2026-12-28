@@ -22,3 +22,5 @@
   52.5 ps  0.9350 g/cm3  -53.794 kJ/mol  239.8 K  places at 234.3 K  parts -3.031 -18.604 0.474 -55.288  push 8 MPa  419 s
   55.0 ps  0.9348 g/cm3  -53.784 kJ/mol  240.0 K  places at 234.3 K  parts -3.034 -18.554 0.473 -55.257  push 8 MPa  434 s
   57.5 ps  0.9355 g/cm3  -53.778 kJ/mol  240.6 K  places at 234.9 K  parts -3.030 -18.589 0.474 -55.251  push 3 MPa  448 s
+  60.0 ps  0.9349 g/cm3  -53.747 kJ/mol  240.1 K  places at 234.6 K  parts -3.014 -18.539 0.473 -55.171  push 0 MPa  463 s
+ended

@@ -35,13 +35,16 @@ export function columns(records) {
     .map(([T, v]) => { const [short, tall] = [mean(v.short), mean(v.tall)]; return { T, short, tall, of: [v.short.length, v.tall.length], ok: Math.abs(tall - short) <= COLUMN }; });
 }
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [dir, ...only] = process.argv.slice(2); let bad = 0, all = 0;
+  const [dir, ...only] = process.argv.slice(2); let bad = 0, all = 0, short = 0;
   for (const f of fs.readdirSync(resolve(dir)).filter((x) => /^W[12]_[\d.]+\.json$/.test(x)).sort()) {
     const j = JSON.parse(fs.readFileSync(join(dir, f), 'utf8'));
     if (only.length && !only.includes(j.unit)) continue;
+    // a trial's reading of under six blocks has no halves to compare; a whole pass's would be a miss
+    if (j.scale !== 1 && j.rows.some((r) => r.blocks.length < 6)) { short += j.rows.length; continue; }
     for (const r of j.rows) { const q = still(r); all++; if (!q.ok) bad++; console.log(`${q.ok ? 'still    ' : 'NOT STILL'} ${j.unit.padEnd(9)} ${String(r.T).padStart(4)} K: the push ${q.push.toFixed(1)} joint errors apart, the outer share ${q.a.toFixed(3)} and ${q.b.toFixed(3)}, ${q.fill.toFixed(1)}`); }
   }
   const names = fs.readdirSync(resolve(dir)), load = (f) => JSON.parse(fs.readFileSync(join(dir, f), 'utf8'));
+  if (short) console.log(`${short} rows of a trial are too short to tell`);
   if (!only.length) {
     for (const c of columns(names.filter((x) => /^R3_\d+_\d+(_[ab])?\.json$/.test(x)).map(load))) {
       all++; if (!c.ok) bad++;

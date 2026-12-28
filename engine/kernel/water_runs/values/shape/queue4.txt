@@ -1,0 +1,24 @@
+# the spread walks on the second edition, factor baths, 120 ps: coins (s) and three values (t); a walk's first
+# 60 ps are its row of 60 ps
+shape liquid s300L_1 300 120 10 --mode spread --kind 1 --widths own --seed 1001 --windows 10:60,60:120
+shape liquid s300L_2 300 120 11 --mode spread --kind 1 --widths own --seed 1002 --windows 10:60,60:120
+shape liquid s300L_3 300 120 12 --mode spread --kind 1 --widths own --seed 1003 --windows 10:60,60:120
+shape liquid s300L_4 300 120 13 --mode spread --kind 1 --widths own --seed 1004 --windows 10:60,60:120
+shape ice240 s240w22316L_1 240 120 10 --ice --side 22.316 --mode spread --kind 1 --widths own --seed 1001 --windows 10:60,60:120
+shape ice240 s240w22316L_2 240 120 11 --ice --side 22.316 --mode spread --kind 1 --widths own --seed 1002 --windows 10:60,60:120
+shape ice240 s240w22316L_3 240 120 12 --ice --side 22.316 --mode spread --kind 1 --widths own --seed 1003 --windows 10:60,60:120
+shape ice240 s240w22316L_4 240 120 13 --ice --side 22.316 --mode spread --kind 1 --widths own --seed 1004 --windows 10:60,60:120
+walk5g iceT s200w221L_1 200 120 10 --ice --side 22.1 --mode spread --kind 1 --widths own
+walk5g iceT s200w223L_1 200 120 10 --ice --side 22.3 --mode spread --kind 1 --widths own
+walk5g iceT s220w221L_1 220 120 10 --ice --side 22.1 --mode spread --kind 1 --widths own
+walk5g iceT s220w223L_1 220 120 10 --ice --side 22.3 --mode spread --kind 1 --widths own
+walk5g iceT s260w221L_1 260 120 10 --ice --side 22.1 --mode spread --kind 1 --widths own
+walk5g iceT s260w223L_1 260 120 10 --ice --side 22.3 --mode spread --kind 1 --widths own
+shape liquid t300L_1 300 120 10 --mode spread --kind 2 --widths own --seed 1001 --windows 10:60,60:120
+shape liquid t300L_2 300 120 11 --mode spread --kind 2 --widths own --seed 1002 --windows 10:60,60:120
+shape liquid t300L_3 300 120 12 --mode spread --kind 2 --widths own --seed 1003 --windows 10:60,60:120
+shape liquid t300L_4 300 120 13 --mode spread --kind 2 --widths own --seed 1004 --windows 10:60,60:120
+shape ice240 t240w22316L_1 240 120 10 --ice --side 22.316 --mode spread --kind 2 --widths own --seed 1001 --windows 10:60,60:120
+shape ice240 t240w22316L_2 240 120 11 --ice --side 22.316 --mode spread --kind 2 --widths own --seed 1002 --windows 10:60,60:120
+shape ice240 t240w22316L_3 240 120 12 --ice --side 22.316 --mode spread --kind 2 --widths own --seed 1003 --windows 10:60,60:120
+shape ice240 t240w22316L_4 240 120 13 --ice --side 22.316 --mode spread --kind 2 --widths own --seed 1004 --windows 10:60,60:120

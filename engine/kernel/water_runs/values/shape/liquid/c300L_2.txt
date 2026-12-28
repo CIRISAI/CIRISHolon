@@ -1,0 +1,1 @@
+600 waters, law 7 on kernel_s5g.wasm, classical, 300 K, side 29.5, 5.0 fs, coins, seed 1002, widths own over 200 steps, four baths held over 1 ps, the gap every 20 steps

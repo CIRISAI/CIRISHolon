@@ -1,0 +1,15 @@
+# the classical walks again, twice as long: the walks of 60 ps are not at rest by the note's test
+shape liquid c300L_1 300 120 10 --mode classical --kind 1 --widths own --seed 1001 --windows 60:120
+shape liquid c300L_2 300 120 11 --mode classical --kind 1 --widths own --seed 1002 --windows 60:120
+shape liquid c300L_3 300 120 12 --mode classical --kind 1 --widths own --seed 1003 --windows 60:120
+shape liquid c300L_4 300 120 13 --mode classical --kind 1 --widths own --seed 1004 --windows 60:120
+shape ice240 c240w2210L_1 240 120 10 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1001 --windows 60:120
+shape ice240 c240w2210L_2 240 120 11 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1002 --windows 60:120
+shape ice240 c240w2210L_3 240 120 12 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1003 --windows 60:120
+shape ice240 c240w2210L_4 240 120 13 --ice --side 22.100 --mode classical --kind 1 --widths own --seed 1004 --windows 60:120
+walk5g iceT c200w221L_1 200 120 10 --ice --side 22.1 --mode classical --kind 1 --widths own
+walk5g iceT c200w223L_1 200 120 10 --ice --side 22.3 --mode classical --kind 1 --widths own
+walk5g iceT c220w221L_1 220 120 10 --ice --side 22.1 --mode classical --kind 1 --widths own
+walk5g iceT c220w223L_1 220 120 10 --ice --side 22.3 --mode classical --kind 1 --widths own
+walk5g iceT c260w221L_1 260 120 10 --ice --side 22.1 --mode classical --kind 1 --widths own
+walk5g iceT c260w223L_1 260 120 10 --ice --side 22.3 --mode classical --kind 1 --widths own

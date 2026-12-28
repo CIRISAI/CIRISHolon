@@ -2,9 +2,11 @@
 // and beside them the three counts of neighbours at a distance, between molecules only: oxygen to oxygen, oxygen to
 // hydrogen, hydrogen to hydrogen (water_runs/notes/VALUES.md, shape 1 and 2). No file of the tier is changed: this
 // host imports the tier's modules, and its walk is walk5g.mjs's walk call for call but the frames it keeps.
-// usage: node shape5g.mjs NAME KELVIN PS HOT [walk5g.mjs's flags] [--from ps] [--frame ps] --out DIR
+// usage: node shape5g.mjs NAME KELVIN PS HOT [walk5g.mjs's flags] [--from ps] [--frame ps] [--windows a:b,c:d]
+//          --out DIR
 //   The lines go to DIR/NAME.txt, and `node walk5g.mjs read --out DIR` pools them. The counts go to DIR/NAME.g.json.
-//   A frame is kept every --frame ps, 0.25, past --from ps, 10. Under --mode classical a frame holds the molecules'
+//   A frame is kept every --frame ps, 0.25, past --from ps, 10. --windows names parts of the walk in its stead, each
+//   from a ps to b ps, and the counts of a part go to DIR/NAME.ga-b.json: one walk tells its first part and its last. Under --mode classical a frame holds the molecules'
 //   own places. Under --mode spread it holds the two sides' places as the walk lays them at the step that stands,
 //   g_side(1, 1) and g_side(-1, 1), and the middles' places beside them.
 //   A count of a kind a to b at a distance r: over the frames, each site a of a molecule whose oxygen stands in the
@@ -131,6 +133,7 @@ function walk(name, kelvin, ps, hot) {
   const hold = Number(flag('--hold', 1)), gap = Number(flag('--gap', 20));
   const seed = Number(flag('--seed', 1000 + Number(/_(\d+)$/.exec(name)?.[1] ?? 0)));
   const past = Number(flag('--from', 10)), each = Number(flag('--frame', 0.25));
+  const wins = flag('--windows', `${past}:${ps}`).split(',').map((w) => w.split(':').map(Number));
   S.need(['spread', 'classical'].includes(mode), `--mode ${mode}`);
   G.column(m, cells, side, up);
   const bathed = (t, time, { tau: step, m: beat, j }) => {
@@ -164,7 +167,7 @@ function walk(name, kelvin, ps, hot) {
     S.need(X.g_side(sg, 1.0) === n, 'g_side', m);
     return new Float64Array(m.u8.slice(base + S.SIDE, base + S.SIDE + (72 * n)).buffer);
   };
-  const kept = { own: [], plus: [], minus: [], middles: [] }, often = Math.round(each / step);
+  const parts = wins.map(() => ({ own: [], plus: [], minus: [], middles: [] })), often = Math.round(each / step);
   const law = map ? `law 6 of ${basename(mapFile)}` : 'law 7';
   writeFileSync(file, `${n} waters, ${law} on ${basename(wasm)}, ${mode}, ${kelvin} K, side ${side}, `
     + `${(1000 * tau).toFixed(1)} fs, ${kind === 1 ? 'coins' : 'three values'}, seed ${seed}, widths `
@@ -177,13 +180,16 @@ function walk(name, kelvin, ps, hot) {
       const f = G.frameOf(m), rho = ice ? G.crystal(f, cells) : G.middle(f);
       at.push([rho, X.m_e_pot() / n, X.m_temp(), drawn()]);
       if (ice && i % 5 === 0) push.push(pushOf(rho));
-      if (i % often === 0 && ((q - 1) * every) + (i * step) > past + 1e-9) {
+      const now = ((q - 1) * every) + (i * step), inside = wins.map(([a, b]) => now > a + 1e-9 && now <= b + 1e-9);
+      if (i % often === 0 && inside.some(Boolean)) {
         const one = { side: f.side, mid: f.r, rho: ice ? 120 / (f.side * f.side * G.cellOf(f, cells)) : null };
-        if (mode === 'classical') kept.own.push({ ...one, r: f.r });
-        else {
-          kept.plus.push({ ...one, r: sideOf(1) }); kept.minus.push({ ...one, r: sideOf(-1) });
+        const [plus, minus] = mode === 'classical' ? [null, null] : [sideOf(1), sideOf(-1)];
+        parts.forEach((kept, w) => {
+          if (!inside[w]) return;
+          if (mode === 'classical') { kept.own.push({ ...one, r: f.r }); return; }
+          kept.plus.push({ ...one, r: plus }); kept.minus.push({ ...one, r: minus });
           kept.middles.push({ ...one, r: f.r });
-        }
+        });
       }
     }
     const [rho, e, t, own] = at[0].map((_, c) => mean(at.map((x) => x[c]))), heats = S.heats(m, from);
@@ -196,10 +202,13 @@ function walk(name, kelvin, ps, hot) {
       + `${cpu().toFixed(0)} s\n`);
   }
   // the counts: the two sides are two sets of frames of one count
-  const sets = mode === 'classical' ? { own: countsOf(kept.own) }
-    : { sides: countsOf([...kept.plus, ...kept.minus]), middles: countsOf(kept.middles) };
-  writeFileSync(join(out, `${name}.g.json`), `${JSON.stringify({ name, mode, kelvin, ice, side, kind, seed,
-    from: past, frame: each, bin: BIN, sets })}\n`);
+  parts.forEach((kept, w) => {
+    const sets = mode === 'classical' ? { own: countsOf(kept.own) }
+      : { sides: countsOf([...kept.plus, ...kept.minus]), middles: countsOf(kept.middles) };
+    const tag = argv.includes('--windows') ? `${wins[w][0]}-${wins[w][1]}` : '';
+    writeFileSync(join(out, `${name}.g${tag}.json`), `${JSON.stringify({ name, mode, kelvin, ice, side, kind, seed,
+      from: wins[w][0], to: wins[w][1], frame: each, bin: BIN, sets })}\n`);
+  });
   appendFileSync(file, 'ended\n');
 }
 const me = fileURLToPath(import.meta.url);

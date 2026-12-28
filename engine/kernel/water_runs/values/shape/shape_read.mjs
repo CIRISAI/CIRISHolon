@@ -8,7 +8,7 @@
 //   shell over 0.3; the low the lowest in the 1.2 angstrom past the peak; the second peak the highest in the 1.6
 //   angstrom past the low. The neighbours are a walk's plain count at the group's own low, by a line between shells.
 //   A number's error is the spread of the walks' own numbers over the root of their count.
-//   --table writes the group's mean counts, a line a shell.
+//   --table writes the group's mean counts, a line a shell. --md prints the rows as a table for the report.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,8 +56,8 @@ export function within(n, bin, r) {
 // the groups of a folder: name -> the walks' records
 export function groupsOf(dir) {
   const groups = new Map();
-  for (const f of readdirSync(dir).filter((x) => /_\d+\.g\.json$/.test(x)).sort()) {
-    const name = f.replace(/_\d+\.g\.json$/, '');
+  for (const f of readdirSync(dir).filter((x) => /_\d+\.g[\d-]*\.json$/.test(x)).sort()) {
+    const [, base, part] = /^(.*)_\d+\.g([\d-]*)\.json$/.exec(f), name = part ? `${base} ${part} ps` : base;
     groups.set(name, [...(groups.get(name) ?? []), JSON.parse(readFileSync(join(dir, f), 'utf8'))]);
   }
   return groups;
@@ -80,11 +80,19 @@ export function rowsOf(walks) {
 }
 function main(argv) {
   const dir = argv[0], table = argv.includes('--table') ? argv[argv.indexOf('--table') + 1] : null;
-  const say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`, lines = [];
+  const say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`, lines = [], md = argv.includes('--md');
+  if (md) console.log('| walks | places | count | first peak, A | its height | first low, A | its depth | neighbours inside the low | second peak, A | its height |\n|---|---|---|---|---|---|---|---|---|---|');
   for (const [name, walks] of groupsOf(dir)) {
     const w = walks[0], rows = rowsOf(walks);
+    if (md) {
+      for (const r of rows) console.log(`| ${name}, ${walks.length} | ${r.set} | ${r.kind} | ${say(r.peak[0], 3)} | ${say(r.peak[1], 3)} | `
+        + `${say(r.lowAt[0], 3)} | ${say(r.lowAt[1], 3)} | ${say(r.near, 3)} inside ${r.low.toFixed(3)} A | ${say(r.second[0], 3)} | `
+        + `${say(r.second[1], 3)} |`);
+      for (const r of rows) lines.push([name, r.set, r.kind, ...r.pooled.map((x) => x.toFixed(4))].join('\t'));
+      continue;
+    }
     console.log(`${name}: ${walks.length} walks, ${w.mode}, ${w.kelvin} K${w.ice ? `, ice at a side of ${w.side}` : ''}`
-      + `, ${w.kind === 1 ? 'coins' : 'three values'}, a frame every ${w.frame} ps past ${w.from} ps`);
+      + `, ${w.kind === 1 ? 'coins' : 'three values'}, a frame every ${w.frame} ps past ${w.from} ps${w.to ? ` to ${w.to} ps` : ''}`);
     for (const r of rows) {
       if (r.kind === 'OO') console.log(`  ${r.set}: ${r.frames} frames a walk, divided by ${say(r.density, 4)} g/cm3 in `
         + 'the middle third');

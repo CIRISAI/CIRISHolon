@@ -17,3 +17,10 @@
   40.0 ps  0.9185 g/cm3  -49.793 kJ/mol  240.0 K  places at 231.4 K  heats 240.5 241.4 239.2 240.1 K  gap 3.9759 kJ/mol  widths 0.0302 0.1445 0.0882 0.1061  springs 0.4164 kJ/mol  push -65 MPa  other 0.0338 kJ/mol  814 s
   42.5 ps  0.9108 g/cm3  -49.793 kJ/mol  240.1 K  places at 231.7 K  heats 240.3 239.8 241.8 239.6 K  gap 3.9681 kJ/mol  widths 0.0302 0.1444 0.0883 0.1061  springs 0.4160 kJ/mol  push -70 MPa  other 0.0334 kJ/mol  849 s
   45.0 ps  0.9133 g/cm3  -49.849 kJ/mol  238.4 K  places at 230.0 K  heats 239.0 240.1 238.9 239.5 K  gap 3.9638 kJ/mol  widths 0.0302 0.1445 0.0883 0.1062  springs 0.4142 kJ/mol  push -99 MPa  other 0.0331 kJ/mol  892 s
+  47.5 ps  0.9140 g/cm3  -49.804 kJ/mol  239.1 K  places at 230.6 K  heats 241.3 240.3 239.9 240.0 K  gap 3.9839 kJ/mol  widths 0.0302 0.1444 0.0883 0.1061  springs 0.4170 kJ/mol  push -72 MPa  other 0.0332 kJ/mol  939 s
+  50.0 ps  0.9142 g/cm3  -49.834 kJ/mol  240.3 K  places at 231.7 K  heats 238.8 240.1 240.0 239.4 K  gap 3.9622 kJ/mol  widths 0.0302 0.1444 0.0882 0.1061  springs 0.4185 kJ/mol  push -82 MPa  other 0.0331 kJ/mol  987 s
+  52.5 ps  0.9150 g/cm3  -49.834 kJ/mol  239.9 K  places at 231.3 K  heats 240.9 239.8 240.7 240.6 K  gap 3.9718 kJ/mol  widths 0.0302 0.1445 0.0882 0.1062  springs 0.4163 kJ/mol  push -64 MPa  other 0.0334 kJ/mol  1037 s
+  55.0 ps  0.9107 g/cm3  -49.710 kJ/mol  238.4 K  places at 230.0 K  heats 238.7 239.4 239.8 239.2 K  gap 3.9304 kJ/mol  widths 0.0302 0.1445 0.0883 0.1062  springs 0.4118 kJ/mol  push -101 MPa  other 0.0333 kJ/mol  1091 s
+  57.5 ps  0.9156 g/cm3  -49.878 kJ/mol  240.1 K  places at 231.4 K  heats 240.4 239.8 239.2 240.5 K  gap 3.9898 kJ/mol  widths 0.0302 0.1443 0.0882 0.1061  springs 0.4205 kJ/mol  push -65 MPa  other 0.0338 kJ/mol  1144 s
+  60.0 ps  0.9166 g/cm3  -49.745 kJ/mol  239.8 K  places at 231.1 K  heats 239.3 240.9 240.8 240.1 K  gap 3.9498 kJ/mol  widths 0.0302 0.1445 0.0883 0.1061  springs 0.4157 kJ/mol  push -93 MPa  other 0.0335 kJ/mol  1181 s
+ended

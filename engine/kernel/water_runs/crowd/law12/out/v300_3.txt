@@ -1,0 +1,1 @@
+1200 waters, law 7 on law12.wasm, spread, 300 K, side 29.5, 5.0 fs, coins, seed 7703, widths own over 200 steps, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps, beside law10.wasm

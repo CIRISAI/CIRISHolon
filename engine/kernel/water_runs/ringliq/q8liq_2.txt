@@ -1,2 +1,11 @@
 q8liq_2: 600 molecules, law q, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 22, hbar 0.0635077992885752 kJ/mol ps
    1 ps  0.9755 g/cm3  U -48.634  K 9.266 (springs 24.989) kJ/mol  speeds 213.1 K  push -65.8 MPa  46 s  the H's spread 0.1141 A
+   2 ps  0.9809 g/cm3  U -47.755  K 9.700 (springs 15.833) kJ/mol  speeds 267.7 K  push -83.3 MPa  92 s  the H's spread 0.1289 A
+   3 ps  0.9629 g/cm3  U -47.623  K 9.842 (springs 12.577) kJ/mol  speeds 284.8 K  push -76.0 MPa  138 s  the H's spread 0.1334 A
+   4 ps  0.9405 g/cm3  U -47.560  K 9.901 (springs 10.894) kJ/mol  speeds 293.1 K  push -95.5 MPa  185 s  the H's spread 0.1357 A
+   5 ps  0.9642 g/cm3  U -47.217  K 9.880 (springs 10.153) kJ/mol  speeds 296.9 K  push -135.5 MPa  230 s  the H's spread 0.1362 A
+   6 ps  0.9764 g/cm3  U -47.397  K 9.950 (springs 9.935) kJ/mol  speeds 299.1 K  push -87.0 MPa  281 s  the H's spread 0.1365 A
+   7 ps  0.9851 g/cm3  U -47.597  K 9.991 (springs 9.764) kJ/mol  speeds 299.4 K  push -50.5 MPa  328 s  the H's spread 0.1370 A
+   8 ps  0.9920 g/cm3  U -47.386  K 9.941 (springs 9.740) kJ/mol  speeds 298.9 K  push -114.8 MPa  384 s  the H's spread 0.1365 A
+   9 ps  0.9992 g/cm3  U -47.414  K 9.917 (springs 9.973) kJ/mol  speeds 297.8 K  push -78.8 MPa  431 s  the H's spread 0.1364 A
+  10 ps  1.0209 g/cm3  U -47.511  K 9.960 (springs 9.669) kJ/mol  speeds 300.1 K  push -52.2 MPa  488 s  the H's spread 0.1366 A

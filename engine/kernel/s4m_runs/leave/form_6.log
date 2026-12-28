@@ -1,0 +1,20 @@
+482 triples with nineteen places, 1302 rows; the shells end at 2.9, 3.2, 3.6, 4.0, 4.6, 5.6 angstrom of the middle side and past it; rows a shell 285 294 93 102 123 180 225
+the arms' slopes, half their sum: the ridge 0.01
+  its size 2.660 1.536 0.769 0.404 0.291 0.155 0.096
+  left out 0.212 0.201 0.107 0.092 0.053 0.021 0.011
+the angle's slope: the ridge 0.001
+  its size 1.284 0.880 0.528 0.384 0.276 0.122 0.075
+  left out 0.601 0.581 0.320 0.209 0.128 0.039 0.028
+the arms' curves, half their sum: the ridge 0.03
+  its size 4.622 2.690 1.317 0.689 0.492 0.260 0.156
+  left out 0.475 0.457 0.255 0.193 0.106 0.046 0.024
+the angle's curve: the ridge 0.1
+  its size 1.964 1.061 0.639 0.289 0.192 0.109 0.059
+  left out 0.547 0.353 0.223 0.158 0.091 0.037 0.024
+the arms' slopes, half their difference: the ridge 0.3
+  its size 2.587 1.514 0.796 0.396 0.289 0.153 0.089
+  left out 0.375 0.319 0.191 0.151 0.089 0.060 0.026
+the arms' curves, half their difference: the ridge 0.1
+  its size 4.283 2.582 1.338 0.688 0.494 0.260 0.154
+  left out 0.626 0.565 0.303 0.233 0.155 0.090 0.031
+81 s of a processor

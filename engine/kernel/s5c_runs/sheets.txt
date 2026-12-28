@@ -1,0 +1,45 @@
+The rows of COUNTED_RESULTS.md's table on nine sheets (briefs/STEP.md, B9). Each is law 7's pass laid by one and the
+same chain. The classical column is the same in all, and the counted column comes from the heard rows as named. The
+first is the counted sheet of s5s_runs, and the other eight are on trial.
+
+  counted      the counted sheet of COUNTED_RESULTS.md, S5n's weight
+  restated     the 102 rows restated, on trial: 35 by their own factor and 67 by the function, with its error added
+  lifted       the same with every factor lifted by 0.97%, what the weight leaves in the liquid at 5 fs
+               (S5C_RESULTS.md, G2)
+  function     every row by the function alone
+  up           every factor of the function one of its errors up
+  down         the same down
+  bare         the factors with no error of their own
+  thermometer  the restated rows with the rows' own thermometers in rule 1's place
+  left         the 67 rows that are not heard again left as the pass has them; this sheet does not hold
+
+                                               classical          counted            restated           lifted             function           up                 down               bare               thermometer        left               real water
+the liquid at 280 K and one atmosphere, g/cm³  1.0146 ± 0.0016    0.9964 ± 0.0017    0.9998 ± 0.0018    0.9996 ± 0.0018    0.9997 ± 0.0018    1.0000 ± 0.0018    0.9997 ± 0.0018    0.9994 ± 0.0018    1.0002 ± 0.0018    1.0108 ± 0.0023    0.9999
+at 300 K                                       1.0119 ± 0.0011    0.9916 ± 0.0013    0.9944 ± 0.0014    0.9942 ± 0.0014    0.9944 ± 0.0014    0.9945 ± 0.0014    0.9943 ± 0.0014    0.9941 ± 0.0014    0.9946 ± 0.0014    0.9988 ± 0.0022    0.9966
+at 350 K                                       0.98883 ± 0.00054  0.96452 ± 0.00090  0.96683 ± 0.00089  0.96657 ± 0.00090  0.96681 ± 0.00089  0.96687 ± 0.00089  0.96679 ± 0.00089  0.96659 ± 0.00089  0.96710 ± 0.00089  0.96415 ± 0.00163  0.97373
+at 300 K and 600 atm                           1.0369 ± 0.0008    1.0244 ± 0.0010    1.0266 ± 0.0010    1.0264 ± 0.0010    1.0265 ± 0.0010    1.0267 ± 0.0010    1.0265 ± 0.0010    1.0262 ± 0.0010    1.0267 ± 0.0010    1.0315 ± 0.0011    1.0222
+it boils at one atmosphere, K                  383.95 ± 0.67      365.82 ± 0.61      366.82 ± 0.59      366.64 ± 0.59      366.82 ± 0.59      366.82 ± 0.59      366.83 ± 0.59      366.83 ± 0.59      367.61 ± 0.59      365.95 ± 0.64      373.12
+its heat of boiling at 300 K, kJ/mol           49.151 ± 0.042     41.032 ± 0.044     41.436 ± 0.041     41.360 ± 0.041     41.436 ± 0.041     41.434 ± 0.041     41.438 ± 0.041     41.435 ± 0.041     41.454 ± 0.041     41.170 ± 0.045     43.908
+the same where it boils at one atmosphere      43.710 ± 0.056     38.705 ± 0.038     38.977 ± 0.038     38.927 ± 0.038     38.978 ± 0.038     38.975 ± 0.038     38.979 ± 0.038     38.979 ± 0.038     38.978 ± 0.038     38.766 ± 0.040     40.651
+its steam at 300 K, kPa                        1.666 ± 0.041      5.533 ± 0.118      5.208 ± 0.105      5.266 ± 0.106      5.207 ± 0.104      5.209 ± 0.105      5.206 ± 0.104      5.207 ± 0.104      5.059 ± 0.102      5.465 ± 0.123      3.537
+its heat at 300 K, J/kg/K                      5566.9 ± 51.0      3486.0 ± 52.9      3583.0 ± 52.0      3563.3 ± 52.0      3581.9 ± 52.0      3582.6 ± 51.9      3583.5 ± 52.0      3576.2 ± 52.0      3576.1 ± 51.4      3482.8 ± 46.3      4180.6
+its expansion at 300 K, 1e-4 a K               2.56 ± 0.30        3.67 ± 0.25        3.85 ± 0.25        3.85 ± 0.25        3.83 ± 0.25        3.87 ± 0.25        3.83 ± 0.25        3.81 ± 0.25        3.88 ± 0.25        6.32 ± 0.20        2.75
+its stiffness at 300 K, GPa                    2.328 ± 0.102      1.692 ± 0.093      1.735 ± 0.099      1.728 ± 0.098      1.733 ± 0.098      1.736 ± 0.099      1.733 ± 0.098      1.734 ± 0.098      1.739 ± 0.100      1.707 ± 0.153      2.220
+the critical point, K                          690.8 ± 14.3       680.2 ± 13.4       680.8 ± 12.9       680.7 ± 12.9       680.7 ± 12.9       680.8 ± 12.9       680.8 ± 12.9       680.8 ± 12.9       685.0 ± 12.8       685.8 ± 13.6       647.1
+its pressure, MPa                              30.29 ± 3.44       30.09 ± 3.06       30.04 ± 2.99       30.06 ± 2.99       30.02 ± 2.99       30.04 ± 2.99       30.04 ± 2.99       30.05 ± 2.98       30.42 ± 2.97       31.02 ± 3.15       22.06
+ice melts, K                                   284.0 ± 4.2        252.6 ± 4.2        253.6 ± 4.2        253.4 ± 4.2        253.6 ± 4.2        253.6 ± 4.2        253.6 ± 4.2        253.6 ± 4.2        253.7 ± 4.2        251.0 ± 4.2        273.2
+the heat of melting, kJ/mol                    7.140 ± 0.209      5.580 ± 0.177      5.636 ± 0.152      5.631 ± 0.155      5.635 ± 0.154      5.640 ± 0.151      5.631 ± 0.154      5.652 ± 0.152      5.657 ± 0.163      6.218 ± 0.115      6.007
+ice where it melts, g/cm³                      0.9187 ± 0.0020    0.8860 ± 0.0037    0.8892 ± 0.0037    0.8889 ± 0.0037    0.8893 ± 0.0037    0.8892 ± 0.0037    0.8892 ± 0.0037    0.8892 ± 0.0036    0.8860 ± 0.0038    0.8914 ± 0.0038    0.9167
+ice's heat, 157 to 216 K, J/kg/K               3067.5 ± 14.2      2049.9 ± 72.1      2014.1 ± 69.3      2005.0 ± 70.0      2012.2 ± 69.3      2010.6 ± 69.3      2017.5 ± 69.3      2006.3 ± 67.9      1949.2 ± 67.9      1468.0 ± 74.2      1476.1
+ice's expansion, 99 to 265 K, 1e-4 a K         2.385 ± 0.022      1.623 ± 0.068      1.678 ± 0.066      1.671 ± 0.066      1.693 ± 0.066      1.678 ± 0.066      1.678 ± 0.066      1.678 ± 0.065      1.857 ± 0.083      1.711 ± 0.068      0.985
+
+What the count moves on each sheet, by count5v.mjs (briefs/COUNTED.md, FD1 to FD5), and its tests on it with no walk:
+counted     FD1 2.985 ± 0.002 kJ/mol; FD2 −2.00 ± 0.13%; FD3 −8.12 ± 0.04 kJ/mol; FD4 −31.4 ± 4.2 K; FD5 −0.0375 ± 0.0010 kJ/mol/K; the chain's tests 6 of 6
+restated    FD1 2.835 ± 0.002 kJ/mol; FD2 −1.73 ± 0.14%; FD3 −7.71 ± 0.04 kJ/mol; FD4 −30.4 ± 4.2 K; FD5 −0.0357 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+lifted      FD1 2.863 ± 0.002 kJ/mol; FD2 −1.75 ± 0.14%; FD3 −7.79 ± 0.04 kJ/mol; FD4 −30.6 ± 4.2 K; FD5 −0.0361 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+function    FD1 2.835 ± 0.002 kJ/mol; FD2 −1.73 ± 0.14%; FD3 −7.72 ± 0.04 kJ/mol; FD4 −30.4 ± 4.2 K; FD5 −0.0358 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+up          FD1 2.836 ± 0.002 kJ/mol; FD2 −1.71 ± 0.14%; FD3 −7.72 ± 0.04 kJ/mol; FD4 −30.4 ± 4.2 K; FD5 −0.0357 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+down        FD1 2.834 ± 0.002 kJ/mol; FD2 −1.74 ± 0.14%; FD3 −7.71 ± 0.04 kJ/mol; FD4 −30.4 ± 4.2 K; FD5 −0.0357 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+bare        FD1 2.834 ± 0.002 kJ/mol; FD2 −1.76 ± 0.14%; FD3 −7.72 ± 0.04 kJ/mol; FD4 −30.4 ± 4.2 K; FD5 −0.0359 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+thermometer FD1 2.835 ± 0.002 kJ/mol; FD2 −1.71 ± 0.14%; FD3 −7.69 ± 0.04 kJ/mol; FD4 −30.3 ± 4.2 K; FD5 −0.0355 ± 0.0009 kJ/mol/K; the chain's tests 6 of 6
+left        FD1 2.957 ± 0.001 kJ/mol; FD2 −1.30 ± 0.22%; FD3 −7.98 ± 0.04 kJ/mol; FD4 −33.0 ± 4.2 K; FD5 −0.0375 ± 0.0008 kJ/mol/K; the chain's tests 5 of 6

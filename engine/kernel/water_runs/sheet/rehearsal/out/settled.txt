@@ -1,0 +1,56 @@
+NOT STILL W1:0.03    750 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.03    660 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.03    580 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.10    750 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.10    690 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.10    640 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.22    750 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.22    700 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.22    670 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.35    750 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.35    700 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.35    670 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.50    750 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.50    680 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.65    700 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.65    620 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.78    580 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.78    535 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.88    530 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.88    455 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.96    440 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.96    400 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.96    365 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.98    350 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.98    300 K: the push Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.981   350 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:0.981   300 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.00    350 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.00    300 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.00    270 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.04    350 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.04    300 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.04    260 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.07    350 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.07    300 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.071   350 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W1:1.071   300 K: the push -Infinity joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W2:420     420 K: the push 8.6 joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W2:480     480 K: the push 18.2 joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W2:530     530 K: the push 0.6 joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL W2:570     570 K: the push -5.3 joint errors apart, the outer share NaN and NaN, NaN
+NOT STILL R3        500 K: 0.771 g/cm3 in 2 tall columns, 0.907 in 2 short
+NOT STILL R3        440 K: 0.776 g/cm3 in 2 tall columns, 0.889 in 2 short
+NOT STILL R3        380 K: 0.787 g/cm3 in 2 tall columns, 0.913 in 2 short
+NOT STILL R3        320 K: 0.770 g/cm3 in 2 tall columns, 0.970 in 2 short
+NOT STILL R3        280 K: 0.776 g/cm3 in 2 tall columns, 0.990 in 2 short
+NOT STILL R3        250 K: 0.791 g/cm3 in 2 tall columns, 0.999 in 2 short
+told      L:ice:250:7: the second half stands 0.006 kJ/mol over the first, NaN joint errors
+told      L:ice:250:n: the second half stands -0.011 kJ/mol over the first, NaN joint errors
+told      L:ice:270:7: the second half stands 0.008 kJ/mol over the first, NaN joint errors
+told      L:ice:270:n: the second half stands -0.021 kJ/mol over the first, NaN joint errors
+told      L:liq:250:7: the second half stands -0.035 kJ/mol over the first, NaN joint errors
+told      L:liq:250:n: the second half stands 0.089 kJ/mol over the first, NaN joint errors
+told      L:liq:270:7: the second half stands -0.054 kJ/mol over the first, NaN joint errors
+told      L:liq:270:n: the second half stands 0.069 kJ/mol over the first, NaN joint errors
+0 of 47 stood still

@@ -509,7 +509,7 @@ if (COST) test('T6', () => {
 });
 else read('T6', 'not read (--no-cost)');
 
-// ---- N0 to N5: the baths' noise (water_runs/notes/BATHS.md, B8') ---------------------------------------------------
+// ---- N0 to N5: the baths' noise (water_runs/notes/BATHS.md, B8') --------------------------------------------------
 // N0: the second edition's six scripts, by the digest of their calls and records, and this module on them
 const SECOND = 'bf995d56d453ddbb753b3483a0569cecf3054d19b8dc9e760ad9b3f03aea2f25', SIX = 288;
 if (!S.pins) want('N0', false, 'pins5g.json is absent');

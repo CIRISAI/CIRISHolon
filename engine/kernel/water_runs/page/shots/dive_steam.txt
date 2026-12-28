@@ -1,0 +1,17 @@
+green phone, the kernel's own water: the dive into the steam of the scene boil ends in the page's own refusal, at level 2.13
+      z-size: 58.5 m wide
+      z-eng: The cube's own engine · cells 105 m wide
+      z-what: The picture shows a part of the cube 58.5 m wide and 78.0 m tall, around the steam (column 8, row 8, layer 1 of 15 from the floor). It is the cube's own engine, drawn closer. The cube's clock stands still.
+      m-what: Getting the molecules…
+      mol-card: The zoom stops at 58 m hereCloser in, the kernel's heat clock and then molecules draw the picture. The page goes on only where a run has checked the molecules. No molecules are shown for this steam. The molecule model was checked for steam from 208 K to 640 K. At this temperature it was checked up to 91.8 kg/m³. This cell's steam is at 625.9 K and weighs 115 kg/m³. That is outside what was checked, so the page does not show it.
+      mol-say: You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back.
+green phone, own: the cube's ledgers 0 0 0 0 0; 0 errors 
+green wide, the kernel's own water: the dive into the steam of the scene boil ends in the page's own refusal, at level 2.13
+      z-size: 58.5 m wide
+      z-eng: The cube's own engine · cells 105 m wide
+      z-what: The picture shows a part of the cube 58.5 m wide and 78.0 m tall, around the steam (column 8, row 8, layer 5 of 15 from the floor). It is the cube's own engine, drawn closer. The cube's clock stands still.
+      m-what: Getting the molecules…
+      mol-card: The zoom stops at 58 m hereCloser in, the kernel's heat clock and then molecules draw the picture. The page goes on only where a run has checked the molecules. No molecules are shown for this steam. The molecule model was checked for steam from 208 K to 640 K. At this temperature it was checked up to 99.5 kg/m³. This cell's steam is at 623.5 K and weighs 111 kg/m³. That is outside what was checked, so the page does not show it.
+      mol-say: You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back.
+green wide, own: the cube's ledgers 0 0 0 0 0; 0 errors 
+all green

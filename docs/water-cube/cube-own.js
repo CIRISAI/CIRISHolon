@@ -30,7 +30,7 @@ export const OWN_KERNEL = { file: "kernel_s5g.wasm", size: 1819241, sha256: "315
 // --law writes this line.
 export const LAW = { file: "own-law.bin", size: 25376, at: 0xAF60000, digest: "0x7f9d1a3a6df4f7e3", of: "law 7 of the module 05f5b9df2ec3, in counts" };
 // what the sheet weighs, [K, kg/m3] (waters.js, own.states, whose words are in live5h/waters.mjs). set_law.mjs writes it.
-export const SHEET = {"ice":[[205,892.7],[230,889.2],[252.3,886]],"heavy":899.4,"water":[[250,987.8],[300,991.6],[414,914],[450,879.4],[473,854.7],[523,790.9],[565,716.4]],"pressed":[[260,1044.6],[300,1028.9],[450,918]]};
+export const SHEET = {"ice":[[205,892.7],[230,889.2],[252.3,886]],"heavy":899.4,"water":[[250,987.8],[300,991.6],[414,914],[450,879.4],[473,854.7],[523,790.9],[565,716.4]],"pressed":[[260,1044.6],[300,1028.9],[450,918]],"dense":141.4};
 export const OWN_LIQUID = "own-liquid.bin";
 export const OWN_DT = 0.005, LMOST = 65, SIDE_WATER = 21.0, OWN_SETTLE = { ice: 200, water: 400, steam: 400 };
 const K_R = 0x1E90000, K_V = 0x1EAA000, K_TYPE = 0x1E8F900, K_ICE = 0x49B2000, K_FLOOR = 656, K_CEIL = 664;
@@ -44,7 +44,7 @@ export const gapOf = (T, rho) => Math.max(0.3, 1.5 + 0.034 * Math.max(0, T - 300
 // The states that were run: ordinary ice, the liquid and the steam, K and kg/m3. The corners lie a little outside what
 // the sheet weighs, for a cell holds its own weight and a mean of phases.
 const iceEnd = SHEET.ice[2], last = SHEET.water[SHEET.water.length - 1];
-export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) }, water: { tLo: SHEET.water[0][0], tHi: last[0], rhoLo: Math.floor(0.98 * last[1]), rhoHi: Math.ceil(SHEET.pressed[0][1] + 10) }, steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: 100 } };
+export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) }, water: { tLo: SHEET.water[0][0], tHi: last[0], rhoLo: Math.floor(0.98 * last[1]), rhoHi: Math.ceil(SHEET.pressed[0][1] + 10) }, steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: Math.ceil(1.05 * SHEET.dense) } };
 export function ownRange(part, p) {
   const R = OWN_RANGES[part]; if (!R) return { why: "The kernel's module holds molecules of water and nothing else." };
   if (part === "ice" && p.kind !== 2) return { why: "The kernel's module lays ordinary ice and no other crystal." };

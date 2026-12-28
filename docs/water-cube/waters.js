@@ -163,6 +163,7 @@ export default {
      918
     ]
    ],
+   "dense": 141.4,
    "steam": [
     [
      250,

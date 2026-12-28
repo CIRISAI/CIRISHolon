@@ -41,6 +41,10 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     const words = await p.evaluate(() => ['z-size', 'z-eng', 'z-what', 'm-what', 'm-num', 'm-clock', 'mol-card', 'mol-say'].map((id) => { const e = document.getElementById(id); return e && e.textContent.trim() ? `${id}: ${e.textContent.trim().replace(/\s+/g, ' ')}` : null; }).filter(Boolean).join('\n      '));
     const led = await p.evaluate((k) => window.__walks[k].num.ledgers.join(' '), water);
     const ends = s.ready && s.n > 0 ? `in ${s.n} atoms' worth of molecules, moved by ${s.own ? "the kernel's module" : 'the page\'s model'}` : s.stage === 'refused' ? "in the page's own refusal" : `nowhere (stage ${s.stage}${s.failed ? ', ' + s.failed : ''})`;
+    if (s.stage === 'refused') {
+      const hid = await p.evaluate(() => { const r = (id) => { const e = document.getElementById(id), b = e.getBoundingClientRect(); return e.offsetParent === null && getComputedStyle(e).display === 'none' ? null : b; }, c = r('mol-card'); if (!c) return ['the card itself']; const over = (b) => b && b.left < c.right && b.right > c.left && b.top < c.bottom && b.bottom > c.top; return ['z-card', 'zoom-strip', 'hud-dock', 'phase-badge'].filter((id) => over(r(id))).concat(c.top < 0 || c.left < 0 || c.right > innerWidth || c.bottom > innerHeight ? ['the edge of the window'] : []); });
+      say(hid.length === 0, `${size}: the words that say why the zoom stops can be read${hid.length ? ` (covered by ${hid.join(', ')})` : ''}`);
+    }
     say((s.ready && s.n > 0) || s.stage === 'refused', `${size}, ${water === 'own' ? "the kernel's own water" : 'real water'}: the dive into the ${part}${scene ? ' of the scene ' + scene : ''} ends ${ends}, at level ${s.lam.toFixed(2)}`);
     console.log('      ' + words);
     say(led === '0 0 0 0 0' && !bad.length, `${size}, ${water}: the cube's ledgers ${led}; ${bad.length} errors`, bad.slice(0, 3).join(' ; '));

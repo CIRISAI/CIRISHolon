@@ -1,5 +1,5 @@
 ok    the page's files are here (index.html, cube-draw.js, cube-engine.js, cube-scenes.js, cube-molecules.js, cube-atoms.js, water300.bin, cube-zoom.js, walk-engine.js, sheet5.bin, kernel_s5t.wasm, kernel_s5f.wasm)
-ok    every element the page's script asks for is in the page (70 ids)
+ok    every element the page's script asks for is in the page (73 ids)
 ok    the page imports ./cube-draw.js
 ok    the page imports ./beat-side.js
 ok    the page imports ./own-scenes.js
@@ -27,7 +27,7 @@ ok    every face held at 305 K under 12,000 atm, 40 s: the engine names a cell o
 ok    under 12,000 atm: the kernel's five ledgers read 0, 0, 0, 0, 0, 100.00% of the water is kept, 0 reads left the sheet and 0 amounts were refused
 ok    the floor held at 640 K, 60 s: the engine names a cell of air over the water (a cell with no water in it; the water under it is at 363.5 K, and 70 of every 100 molecules of that air are water vapour)
 ok    at 80 s it names a cell of steam (389.0 K, 1.71 atm, 1.003 kg/m3, 100% of the cell's room)
-ok    the top face at 213 K, then from 120 s the floor at 640 K: the kernel's digest at 30, 60, 90, 120, 150, 180 and 210 s is the referee's pin of freeze9 at each (the last is 91a0ba36fabc8a17; 42 pictures went out on the way)
+ok    the top face at 213 K, then from 120 s the floor at 640 K: the kernel's digest at 30, 60, 90, 120, 150, 180 and 210 s is the referee's pin of freeze9 at each (the last is 91a0ba36fabc8a17; 43 pictures went out on the way)
 ok    the floor at 640 K: the kernel's digest at 90, 120 and 150 s is the referee's pin of boil9 at each (the last is c724cc586aae811c)
 ok    over a run that moves the pressure, the tilt, the gravity, the faces and the cube, with a fresh pool on the way, the engine made 3,759 calls that change the water; the same calls on a fresh module give the same digest (9101be50930bf895, and 9101be50930bf895): the engine changes the water by those calls alone
 ok    the triple point's scene by its steps: the top face made 15.7% of the water ice by 11 s (the step waits for 15%); 60 s after every face went to 273.16 K under 0.006 atm, 11.7% is ice (over half of what was made), and ice, water and steam are together in 97 cells, at 272.99 K to 274.18 K
@@ -47,7 +47,7 @@ ok    the water beside the ice VI (314.1 K): 360 molecules; their box holds 1261
 ok    ice VII, as the Ice VII scene holds it (440.0 K): 432 molecules; their box holds 1595.0 kg/m3 (the cell's 1595.0); at the start every molecule gives two hydrogen bonds and takes two (2.00 given a molecule), and after 100 steps 432 of 432 oxygens are on their sites; every held distance is the model's to 1.6e-14 angstroms
 ok    supercritical water, from the hot, pressed scene (665.3 K): 360 molecules; their box holds 438.38 kg/m3 (the cell's 438.38); after 100 steps they are neither one piece nor a gas: 33 pieces, the largest with 65% of them; every held distance is the model's to 3.9e-14 angstroms
 ok    steam, from the cell over the held floor (389.0 K): 512 molecules; their box holds 1.0025 kg/m3 (the cell's 1.0025); after 100 steps the largest clump holds 1 of them; every held distance is the model's to 7.9e-14 angstroms
-ok    air, from the cell over the water (363.5 K): 512 molecules; an ideal gas of them presses 1.000 atm (the air's 1.000); 120 nitrogen, 32 oxygen, 1 argon and 359 water (the engine gives the vapour 70.2% of the molecules); after 100 steps the largest clump holds 2 of them; every held distance is the model's to 8.7e-14 angstroms
+ok    air, from the cell over the water (363.5 K): 512 molecules; an ideal gas of them presses 1.000 atm (the air's 1.000); 120 nitrogen, 32 oxygen, 1 argon and 359 water (the engine gives the vapour 70.2% of the molecules); after 100 steps the largest clump holds 1 of them; every held distance is the model's to 8.8e-14 angstroms
 ok    the forces on the 1080 atoms of a box of water add up to 1.9e-17 of their sizes' sum; the charges' pair force is the slope of their pair energy to 4.5e-9 from 1.5 to 8.5 angstroms, and both are nothing at the cut (9 angstroms)
 ok    the page shows no molecules for an ice, water, steam, fluid or air that is hotter, colder, heavier or lighter than was checked, for ices II, III and V, or where the cube has none of that part; and shows them at each end of what was checked
 ok    the runs behind the molecules: every start of the lists has a finished log, begun as its list says: 72 runs
@@ -84,9 +84,10 @@ ok    W2 every call the engine makes of the kernel is one of that module's expor
 ok    W3 waters.js is what waters.mjs writes from the sheets and the builder's sheet5v.json (law 7 of the module 05f5b9df2ec3, in counts; its sheet 2684244 bytes, sha256 865d6fa0a6b13249c1be223dcc75f2b0f7e821dfd796c9efd3f70e958ee0ac03)
 ok    W3 each water's sheet has the size and the digest that waters.js names
 ok    W4 the page's words on the own water are written from waters.js, and their two places are empty in the file
-ok    W4 where the own water's zoom ends in molecules, the page says that they are TIP4P/2005, a published model of real water, and not the kernel's own
+ok    W4 where the own water's zoom ends in molecules, the page says whose they are: the kernel's own water moved by the kernel, or TIP4P/2005, a published model of real water, with the reason
 ok    W4 the page shows no molecules of the one fluid for the own water: at 660 K it refuses the own water and shows real water, at 300 K it shows both, and the page asks the model's verdict in that one place (the own water's slider ends at 640 K; the model's fluid begins at 650 K)
 ok    W4 the page has the switch's two buttons, real water and the kernel's own
+ok    W4 the side by side has 8 rows, each from waters.js, and what each is off by is the own water's less real water's (Ice weighs, where it melts 917 kg/m³, 886 kg/m³, −3.3%; Water weighs, at 300 K 997 kg/m³, 992 kg/m³, −0.5%; Ice melts at 273 K, 253 K, −20 K; Water boils at 373 K, 366 K, −7 K; Water and steam are one above 647 K, 680 K, +33 K; and above 218 atm, 297 atm, +36.4%; Heat that boils 1 kg away 2,256 kJ, 2,150 kJ, −4.7%; Heat that warms 1 kg by 1 K 4.18 kJ, 3.49 kJ, −16.6%)
 ok    W5 real water plays cube-scenes.js as it stands, and the own water has a scene for each of its 7
 ok    W5 every step of the own water's scenes is inside its sliders, 205 to 640 K and 0.001 to 691 atm
 ok    W5 every step has its words, with no number missing, and every step but a scene's last has its end
@@ -94,6 +95,23 @@ ok    W6a real water under a cold top, 30.00 s: the engine on beats ends 0.118 K
 ok    W6b the own water at 1 atm: the engine reads its melting at 252.543 K and its boiling at 365.866 K from the sheet, -0.000 and 0.048 K from the builder's 252.543 and 365.818 (bar 0.5)
 ok    W6c the own water, the first step of each scene for 20 s: water clean; freeze clean, ice 11.57%; boil clean; triple clean; ice6 clean; ice7 clean; sc clean
 ok    W6d the own water's top at 205 K for 400 s, under the cold guard's 208 K: the guard acts 349272 times, the coldest cell is at 207.91 K, 0 reads leave the sheet
+ok    W7a kernel_s5g.wasm is engine/kernel/kernel_s5g.wasm (1819241 bytes, sha256 315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b), and cube-own.js names that digest
+ok    W7a own-law.bin holds the law 0x7f9d1a3a6df4f7e3, which cube-own.js names, and it goes with the sheet of waters.js (law 7 of the module 05f5b9df2ec3, in counts)
+ok    W7a the molecules' boxes are laid by the weights of the page's own sheet (7 of the liquid, 11 of the steam)
+ok    W7a own_runs.txt: 21 states run under that law, and each held
+ok    W7b water 300: 360 molecules, 22.1 by 22.1 by 23.6 angstrom, 1 ps; heat 299.7 K of 300; weight 1038.6 kg/m3 of 991.6 (4.7%); energy with the bath off drifts -6.9 J/mol a molecule in 0.75 ps and swings 71, of 7483; largest piece 100%; 3.5 s of processor a picosecond
+ok    W7b steam 500: 120 molecules, 63.5 by 63.5 by 63.5 angstrom, 1 ps; heat 500.6 K of 500; weight 14.000 kg/m3 of 14 (0.0%); energy with the bath off drifts -3.5 J/mol a molecule in 0.75 ps and swings 31, of 12472; largest piece 2%; 0.6 s of processor a picosecond
+ok    W7c steam of 0.6 kg/m3 is too thin for the module's box and falls to the model (the page says: This steam weighs 0.60 kg/m³. The kernel's module holds a box of at most 6.5 nm a side, and in it steam of 13.1 kg/m³ and more.); the own liquid at 300 K is the kernel's; real water's is the model's
+ok    W7c every corner of the states the page shows is a box the module takes
+ok    W8 the page says whose the air is: The air is nitrogen, oxygen and argon. How two of them push each other was solved from their electrons, by the kernel's method, in an outside program, pyscf. These numbers are on trial, and no part of the kernel solves them yet. They leave out what water vapour does to air: water among the air still goes by a published model of Martin-Calvo and co-workers.
+ok    W8 the air's law at the 72 places that came with it: the page's function within 3.6e-12 kJ/mol (bar 1e-9), the engine's tables within 4.2e-8 (bar 0.00001)
+ok    W8 N2 N2: the second virial by the page's own function, -11.67 at 273.15 K (sent -11.67), -5.77 at 300 K (sent -5.76), 5.39 at 373.15 K (sent 5.39) cm³/mol; at most 0.005 apart (bar 0.05)
+ok    W8 N2 O2: the second virial by the page's own function, -16.51 at 273.15 K (sent -16.51), -10.48 at 300 K (sent -10.48), 0.89 at 373.15 K (sent 0.90) cm³/mol; at most 0.003 apart (bar 0.05)
+ok    W8 O2 O2: the second virial by the page's own function, -17.62 at 273.15 K (sent -17.62), -11.71 at 300 K (sent -11.70), -0.57 at 373.15 K (sent -0.57) cm³/mol; at most 0.001 apart (bar 0.05)
+ok    W8 N2 Ar: the second virial by the page's own function, -16.25 at 273.15 K (sent -16.24), -10.32 at 300 K (sent -10.32), 0.87 at 373.15 K (sent 0.87) cm³/mol; at most 0.003 apart (bar 0.05)
+ok    W8 O2 Ar: the second virial by the page's own function, -21.15 at 273.15 K (sent -21.15), -15.02 at 300 K (sent -15.02), -3.45 at 373.15 K (sent -3.45) cm³/mol; at most 0.003 apart (bar 0.05)
+ok    W8 Ar Ar: the second virial by the page's own function, -20.80 at 273.15 K (sent -20.80), -14.77 at 300 K (sent -14.77), -3.40 at 373.15 K (sent -3.40) cm³/mol; at most 0.002 apart (bar 0.05)
+ok    W8 dry air at 100 atm and 300 K with its bath off, 2 ps: its energy moves by 0.054 J/mol a molecule (bar 2); a push is the energy's slope within 2.1e-7 kJ/mol/angstrom (bar 0.00001)
 smoke-waters: all ok
-ok    the two waters of the page: smoke-waters.mjs holds on 17 of 17 lines
+ok    the two waters of the page: smoke-waters.mjs holds on 35 of 35 lines
 water cube page: all lines hold

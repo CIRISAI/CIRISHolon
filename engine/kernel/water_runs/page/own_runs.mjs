@@ -37,7 +37,7 @@ const G = O.OWN_RANGES, H = Object.fromEntries(O.SHEET.pressed), state = (phase)
 export const RUNS = [
   ...O.SHEET.ice.map(([T, rho], i) => ice(i === 2 ? 'ice melting' : `ice ${T}`, T, rho, 15)), ice('ice light', G.ice.tHi, G.ice.rhoLo), ice('ice heavy', G.ice.tLo, G.ice.rhoHi),
   ...O.SHEET.water.map(([T, rho], i) => water(i ? `water ${T}` : 'water cold', T, rho)), water('water cold pressed', 260, G.water.rhoHi), water('water 300 pressed', 300, H[300]), water('water 450 pressed', 450, H[450]), water('water 565 thin', G.water.tHi, G.water.rhoLo),
-  steam('steam 400 thin', 400, 13.1), steam('steam 500', 500, 14), steam('steam 565', 565, 50), steam('steam 640', 640, 60), steam('steam 640 heavy', 640, 100),
+  steam('steam 400 thin', 400, 13.1), steam('steam 500', 500, 14), steam('steam 565', 565, 50), steam('steam 640', 640, 60), steam('steam 600', 600, 80), steam('steam 640 heavy', 640, G.steam.rhoHi),
 ];
 export const engine = (law = readFileSync(at(O.LAW.file))) => new O.OwnKernel(new WebAssembly.Module(readFileSync(at(O.OWN_KERNEL.file))), law);
 // one state's reads. plant: a fault put in by name (plants.mjs)

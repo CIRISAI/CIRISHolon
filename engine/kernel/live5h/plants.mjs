@@ -59,7 +59,7 @@ const PLANTS = [
   ["the boxes are laid by another sheet's weight of the liquid", () => { const p = path.join(tmp, D, 'cube-own.js'), s = fs.readFileSync(p, 'utf8'); fs.writeFileSync(p, s.replace(/("water":\[\[\d+,)[\d.]+/, '$1985.5')); }, 7],
   ["the box's energy takes the motion half a step late", () => edit(`${D}/cube-own.js`, 'return this.K.X.o_level();', 'return this.K.X.m_energy();'), 7],
   ["the page does not say whose the air is", () => edit(`${D}/index.html`, 'under it. ${airSays}`;', 'under it.`;'), 7],
-  ["the page shows states wider than the module's box", () => edit(`${D}/cube-own.js`, 'rhoLo: 13.1, rhoHi: 100', 'rhoLo: 8, rhoHi: 100'), 7],
+  ["the page shows states wider than the module's box", () => edit(`${D}/cube-own.js`, 'rhoLo: 13.1,', 'rhoLo: 8,'), 7],
 ];
 let bad = 0;
 const line = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${text}`); if (!ok) bad++; };

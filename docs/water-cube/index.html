@@ -133,6 +133,8 @@
     #mol-seg button.none { color: #7f97a8; }
     #mol-say { font-size: 12px; color: #b9cedb; margin: 2px 0 6px; line-height: 1.4; }
     #mol-card { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(430px, calc(100vw - 36px)); padding: 14px 16px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: #d6e6f0; z-index: 2; display: none; text-align: center; pointer-events: none; }
+    /* on a phone the card that says why the zoom stops has the room to itself */
+    @media (max-width: 760px) { body.refused #mol-card { top: 52px; transform: translate(-50%, 0); font-size: 12.5px; } body.refused #z-card { display: none; } }
     #mol-card b { display: block; margin-bottom: 4px; color: var(--ink); }
     body:not(.mol) .mol-only { display: none; }
 
@@ -908,7 +910,7 @@
     try { molDrawer = createMoleculeDrawer(gl); } catch (e) { fail("The molecules' picture did not start: " + e.message); throw e; }
     const molView = new Float32Array(16);
     const card = (title, text) => {
-      const el = $("mol-card"); if (!title) { el.style.display = "none"; return; }
+      const el = $("mol-card"); document.body.classList.toggle("refused", !!title && zoom.stage === "refused"); if (!title) { el.style.display = "none"; return; }
       el.textContent = ""; const b = document.createElement("b"); b.textContent = title; el.appendChild(b); el.appendChild(document.createTextNode(text)); el.style.display = "block";
     };
     // The kernel's clock: the module the repository's gates check. Its size is checked here, and where the browser

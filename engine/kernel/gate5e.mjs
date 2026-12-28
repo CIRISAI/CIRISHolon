@@ -134,11 +134,12 @@ function zero() {
 }
 function fork() {
   const G5 = join(here, 'kernel_s5g.wasm'), same = [];
-  for (const widths of [[0.000908, 0.02083, 0.00776, 0.01161], 'own']) {
-    const sp = { kind: 1, seed: 7, widths, kelvin: 300.0, keep: 200, hold: 0.25, every: 3, mode: 1 };
+  for (const widths of [[0.000908, 0.02083, 0.00776, 0.01161], 'own', 'noise']) {
+    const sp = { kind: 1, seed: 7, widths: widths === 'noise' ? 'own' : widths, kelvin: 300.0, keep: 200, hold: 0.25,
+      every: 3, mode: 1, bath: widths === 'noise' ? [10, 40] : [0, 0] };
     same.push(lawSeven(G5, sp) === lawSeven(KERNEL, sp));
   }
-  say(same.every(Boolean), 'S4g the fork', `with widths given and with the molecules' own, 40 steps: the places, the `
+  say(same.every(Boolean), 'S4g the fork', `with widths given, with the molecules' own, and with baths that draw noise, 40 steps: the places, the `
     + `pushes and the energies are kernel_s5g.wasm's by bits (${same.join(', ')})`);
 }
 // a unit under --spread zero writes the file of the unit with no spread, but for its calls

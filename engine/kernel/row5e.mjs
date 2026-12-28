@@ -21,7 +21,8 @@
 //   --keep N       the steps a molecule's own sums are kept over; 200
 //   --hold PS      the four baths' hold; 1
 //   --bath g0,g1   the rates a ps at which the four baths draw noise, travel's and the turnings' (g_noise, the
-//                  tier's fourth edition); 10,40. A module without the call takes 0,0 alone
+//                  tier's third edition on); 10,40. A module without the call takes 0,0 alone
+//   --edition NAME the edition of the spread walk that the module is built on; a unit's record keeps the name
 // No number of this file is read from water.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -43,13 +44,15 @@ export const MODE = flag('--spread', 'own'), KEEP = Number(flag('--keep', 200)),
 // the bath's time under the spread, ps; the coldest bath at which the spread begins, K; the looks before the walk's
 // own temperature is taken from the walk
 export const NOISE = flag('--bath', '10,40').split(',').map(Number);
+// the edition of the spread walk that the module is built on, as the pass's list names it
+export const EDITION = flag('--edition', null);
 export const BATH = 0.05, COLDEST = 200.0, LOOKS_FIRST = 25;
 // a column that has taken no step walks START ps as it stood under its first bath before the spread begins: a
 // lattice heated at once to 750 K under the spread falls at its 44th step
 export const START = 4.0;
 const SHEET = 'water_runs/sheet';
 const VALUED = ['--out', '--scale', '--wasm', '--layings', '--fronts', '--press', '--places', '--nice', '--workers',
-  '--only', '--row', '--module', '--law', '--spread', '--keep', '--hold', '--bath', '--t0', '--join', '--block', '--steps'];
+  '--only', '--row', '--module', '--law', '--spread', '--keep', '--hold', '--bath', '--edition', '--folder', '--kernel', '--t0', '--join', '--block', '--steps'];
 export const UNIT = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1])) ?? '';
 // the planted faults name a planted copy of the arithmetic by KEPT5E
 const E = await import(process.env.KEPT5E ?? './kept5e.mjs');
@@ -163,7 +166,7 @@ Own.prototype.seal = function seal() {
     throw new Error(`${UNIT}: ${passes} passes of the spread over ${s.steps} steps`);
   }
   return { ...its, kept: { spread: MODE, seed: s.seed, keep: KEEP, hold: HOLD, bath: MODE === 'zero' ? 0.5 : BATH,
-    noise: MODE === 'zero' ? [0, 0] : NOISE,
+    noise: MODE === 'zero' ? [0, 0] : NOISE, edition: EDITION,
     every: ASK.every, mode: s.mode, passes, steps: s.steps, g_digest: S5.hex64(this.X.g_digest()),
     mass: s.body.mass, hbar: s.body.hbar, segments: s.segments.map(({ T, own, looks, sum, blocks }) => ({ T, own,
       ratio: looks ? sum / looks : null, blocks })) } };
@@ -323,12 +326,15 @@ export function units(P) {
 if (isMe) {
   const VERBS = { read, fold: () => fold(resolve(argv[argv.indexOf('fold') + 1])), R1w: wetLattice,
     // a line a unit, its command whole, from engine/kernel; the record is water_runs/sheet/pass/<unit>.json
-    list: () => units(JSON.parse(fs.readFileSync(resolve(flag('--places', join(RUNS, 'places5e.json'))), 'utf8')))
-      .forEach((u) => console.log(u.startsWith('W') ? `nice -n 19 node press5v.mjs ${u} --module ${SHEET}/`
-        + `kernel_row5e.wasm --law row5e.mjs --row ${SHEET}/pass --places ${SHEET}/places5e.json --out ${SHEET}/pass `
-        + `--bath ${NOISE.join(',')}`
-        : `nice -n 19 node row5e.mjs ${u} --out ${SHEET}/pass --wasm ${SHEET}/kernel_row5e.wasm `
-        + `--bath ${NOISE.join(',')}`)) };
+    // --folder names the records' folder under water_runs/sheet and --kernel the module's file there
+    list: () => {
+      const dir = `${SHEET}/${flag('--folder', 'pass')}`, mod = `${SHEET}/${flag('--kernel', 'kernel_row5e.wasm')}`;
+      const tail = `--bath ${NOISE.join(',')}${EDITION ? ` --edition ${EDITION}` : ''}`;
+      units(JSON.parse(fs.readFileSync(resolve(flag('--places', join(RUNS, 'places5e.json'))), 'utf8')))
+        .forEach((u) => console.log(u.startsWith('W') ? `nice -n 19 node press5v.mjs ${u} --module ${mod} --law `
+          + `row5e.mjs --row ${dir} --places ${SHEET}/places5e.json --out ${dir} ${tail}`
+          : `nice -n 19 node row5e.mjs ${u} --out ${dir} --wasm ${mod} ${tail}`));
+    } };
   if (VERBS[UNIT]) await VERBS[UNIT]();
   else if (UNIT.startsWith('R1w:')) await wet(UNIT.slice(4));
   else if (UNIT.startsWith('F:')) free(UNIT.slice(2));

@@ -15,6 +15,9 @@
 //   a part whose fit is no slab (read5h.mjs) is counted and enters no mean
 //   (written after the first four were read) a part whose skin is narrower than a bin holds two bodies of liquid and
 //   not one: a slab with such a part is told by its blocks and joins no law. The law on all four is told beside it
+//   (written while the second walks ran, before any was read) the rule on two bodies is asked of every part of every
+//   walk, first and second; the point is formed of all the parts that pass, of both walks together; the first 60 ps
+//   are left out of the second walks as of the first
 //   the push is the walls' gauge; the temperature is the bath's, which the places of this walk hold
 import fs from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -57,7 +60,14 @@ export function slab(j, early = 0, ps = 50) {
   const all = gauges([0, 1, 2, 3, 4].map((i) => B.reduce((s, b) => s + b.s[i], 0.0)), B.length * j.block_steps, j.side, j.height);
   return { unit: j.unit, T: r.T, t: mean(B.map((b) => b.t)), ps: B.length * tps, early, parts: fits.length, none: fits.length - good.length, two: good.filter((f) => f.w < j.height / r.blocks[0].n.length).length,
     rhoL: col('rhoL'), rhoV: col('rhoV'), w: col('w'), thick: col('thick'), halves, walls: { ...over(push.map((g) => g.walls)), mean: all.walls },
-    molecules: { ...over(push.map((g) => g.molecules)), mean: all.molecules }, each: fits.map((f) => [f.rhoL, f.rhoV, f.w, f.thick]) };
+    molecules: { ...over(push.map((g) => g.molecules)), mean: all.molecules }, each: fits.map((f) => [f.rhoL, f.rhoV, f.w, f.thick]),
+    pass: fits.map((f, i) => ({ ...f, walls: push[i].walls, molecules: push[i].molecules })).filter((f) => isSlab(f) && f.w >= j.height / r.blocks[0].n.length) };
+}
+// the walks of one temperature as one row: every part that passes, a mean and its error of each number
+export function joined(walks) {
+  const p = walks.flatMap((s) => s.pass), col = (k) => over(p.map((f) => f[k])), n = walks.reduce((a, s) => a + s.parts, 0);
+  return { unit: walks[0].unit, T: walks[0].T, t: mean(walks.map((s) => s.t)), ps: walks.reduce((a, s) => a + s.ps, 0), parts: n, passed: p.length, by: walks.map((s) => s.pass.length),
+    ...Object.fromEntries(['rhoL', 'rhoV', 'w', 'thick', 'walls', 'molecules'].map((k) => [k, col(k)])) };
 }
 const rowsOf = (S) => S.map((s) => ({ T: s.T, rhoL: [1000 * s.rhoL.mean, 1000 * s.rhoL.err], rhoV: [1000 * s.rhoV.mean, 1000 * s.rhoV.err], p: [s.walls.mean, s.walls.err] }));
 
@@ -95,6 +105,27 @@ function main() {
   law('hot_one', 'the hot slabs of one body', one(H)); law('all_one', "with the sheet's two", [...S, ...one(H)]);
   law('hot_one_whole', 'the hot slabs of one body, no part of the read left out', one(whole)); law('all_one_whole', "with the sheet's two, the same", [...S, ...one(whole)]);
   law('four', 'by the rules as first written, all four', H); law('six', "the same with the sheet's two", [...S, ...H]);
+  const second = HOT.map((T) => join(HERE, 'final_b', `W2_${T}.0.json`)).filter((f) => fs.existsSync(f)).map(get);
+  if (second.length === HOT.length) {
+    for (const j of second) if (j.law.hash !== '0xaa5b41eeeec36cc5' || j.scale !== 1 || j.kept.settle !== 60) throw new Error(`${j.unit} is of another law, scale or settling`);
+    out.second_whole = second.map((j) => slab(j)); out.second = second.map((j) => slab(j, EARLY));
+    console.log('the second walks'); out.second.forEach(tell);
+    out.second_whole.forEach((s) => console.log(`${s.unit}: the halves of the whole read stand ${fx(s.halves.rhoL.apart, 1)} joint errors apart in the liquid, ${fx(s.halves.rhoV.apart, 1)} in the steam`));
+    out.second.filter((s) => s.two).forEach((s) => console.log(`${s.unit}: ${s.two} of ${s.parts} parts hold two bodies of liquid`));
+    console.log('both walks, every part that passes');
+    out.both = HOT.map((T) => joined([...hot.map((j) => slab(j, EARLY)), ...out.second].filter((s) => s.T === T)));
+    out.both.forEach((s) => console.log(`${s.T} K, ${s.passed} of ${s.parts} parts (${s.by.join(' and ')}): liquid ${pm(s.rhoL, 4)}, steam ${pm(s.rhoV, 4)} g/cm³; the walls ${pm(s.walls, 2)}, the molecules ${pm(s.molecules, 2)} MPa; skin ${pm(s.w, 2)} Å`));
+    law('both_hot', 'both walks, the hot slabs', out.both); law('both_all', "both walks, with the sheet's two: THE POINT", [...S, ...out.both]);
+    // written after the second walks were read: three rows that show how the point moves, and no rule
+    out.second_pass = out.second.map((s) => joined([s])); console.log('the second walks alone, the parts that pass');
+    out.second_pass.forEach((s) => console.log(`${s.T} K, ${s.passed} of ${s.parts} parts: liquid ${pm(s.rhoL, 4)}, steam ${pm(s.rhoV, 4)} g/cm³; the walls ${pm(s.walls, 2)}, the molecules ${pm(s.molecules, 2)} MPa; skin ${pm(s.w, 2)} Å`));
+    law('second_hot', 'the second walks alone', out.second_pass); law('second_all', "the second walks alone, with the sheet's two", [...S, ...out.second_pass]);
+    const kept = HOT.map((T) => joined([...whole, ...out.second_whole].filter((s) => s.T === T)));
+    law('both_all_whole', "both walks, with the sheet's two, the first 60 ps kept", [...S, ...kept]);
+    const less = HOT.map((T) => joined([...hot.map((j) => slab(j, EARLY)), ...out.second].filter((s) => s.T === T).map((s) => (s.unit === 'W2:625.0' ? { ...s, pass: s.pass.slice(0, -1) } : s))));
+    law('both_all_less', "both walks, with the sheet's two, the last 50 ps of the second walk of 625 K left out", [...S, ...less]);
+    const six = [...S, ...out.both]; six.forEach((x) => law(`without_${x.T}`, `THE POINT without ${x.T} K`, six.filter((s) => s !== x)));
+  }
   fs.writeFileSync(join(HERE, 'reading.json'), `${JSON.stringify(out, null, 1)}\n`);
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { if (process.argv[2] === 'test') test(); else main(); }

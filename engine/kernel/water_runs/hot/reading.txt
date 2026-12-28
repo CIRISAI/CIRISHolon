@@ -16,3 +16,34 @@ the hot slabs of one body, no part of the read left out (590, 610, 635 K): Tc 65
 with the sheet's two, the same (530, 570, 590, 610, 635 K): Tc 650.5 ± 1.6 K, 343.0 ± 4.6 kg/m³, 24.32 ± 0.81 MPa; chi2 a degree 0.22, 1.23, 1.05
 by the rules as first written, all four (590, 610, 625, 635 K): Tc 648.5 ± 9.4 K, 351.6 ± 11.6 kg/m³, 24.25 ± 3.10 MPa; chi2 a degree 14.89, 1.62, 2.10
 the same with the sheet's two (530, 570, 590, 610, 625, 635 K): Tc 648.0 ± 4.8 K, 342.5 ± 7.5 kg/m³, 24.67 ± 1.86 MPa; chi2 a degree 7.51, 2.26, 1.84
+the second walks
+W2:590.0 590 K (the looks' 590.3), 240 ps in 4 parts, 0 no slab: liquid 0.6871 ± 0.0019, steam 0.0535 ± 0.0041 g/cm³; the walls 10.40 ± 0.36, the molecules 10.93 ± 0.43 MPa; skin 5.78 ± 0.35, slab 47.2 ± 0.4 Å
+W2:610.0 610 K (the looks' 610.4), 240 ps in 4 parts, 0 no slab: liquid 0.6351 ± 0.0053, steam 0.0918 ± 0.0076 g/cm³; the walls 14.71 ± 0.54, the molecules 14.82 ± 0.49 MPa; skin 6.46 ± 0.34, slab 46.7 ± 0.8 Å
+W2:625.0 625 K (the looks' 625.2), 240 ps in 4 parts, 0 no slab: liquid 0.5580 ± 0.0219, steam 0.1231 ± 0.0059 g/cm³; the walls 16.85 ± 1.03, the molecules 17.42 ± 0.26 MPa; skin 7.76 ± 0.41, slab 51.5 ± 2.9 Å
+W2:635.0 635 K (the looks' 635.8), 240 ps in 4 parts, 1 no slab: liquid 0.5335 ± 0.0154, steam 0.1815 ± 0.0173 g/cm³; the walls 18.81 ± 0.91, the molecules 18.94 ± 0.29 MPa; skin 6.44 ± 0.26, slab 44.8 ± 3.5 Å
+W2:590.0: the halves of the whole read stand 0.2 joint errors apart in the liquid, 1.7 in the steam
+W2:610.0: the halves of the whole read stand 0.5 joint errors apart in the liquid, 0.8 in the steam
+W2:625.0: the halves of the whole read stand 0.2 joint errors apart in the liquid, 0.2 in the steam
+W2:635.0: the halves of the whole read stand 0.3 joint errors apart in the liquid, 2.2 in the steam
+both walks, every part that passes
+590 K, 8 of 8 parts (4 and 4): liquid 0.6812 ± 0.0041, steam 0.0560 ± 0.0022 g/cm³; the walls 10.36 ± 0.22, the molecules 10.71 ± 0.37 MPa; skin 5.61 ± 0.23 Å
+610 K, 8 of 8 parts (4 and 4): liquid 0.6331 ± 0.0052, steam 0.0943 ± 0.0056 g/cm³; the walls 14.56 ± 0.32, the molecules 14.62 ± 0.37 MPa; skin 6.86 ± 0.40 Å
+625 K, 5 of 8 parts (1 and 4): liquid 0.5724 ± 0.0223, steam 0.1209 ± 0.0051 g/cm³; the walls 16.63 ± 0.82, the molecules 17.27 ± 0.23 MPa; skin 8.20 ± 0.54 Å
+635 K, 7 of 8 parts (4 and 3): liquid 0.5500 ± 0.0088, steam 0.1634 ± 0.0118 g/cm³; the walls 19.62 ± 0.53, the molecules 19.52 ± 0.26 MPa; skin 6.98 ± 0.34 Å
+both walks, the hot slabs (590, 610, 625, 635 K): Tc 647.7 ± 1.9 K, 351.0 ± 7.0 kg/m³, 23.39 ± 1.08 MPa; chi2 a degree 0.34, 0.56, 1.75
+both walks, with the sheet's two: THE POINT (530, 570, 590, 610, 625, 635 K): Tc 649.6 ± 1.5 K, 340.6 ± 4.8 kg/m³, 24.32 ± 0.91 MPa; chi2 a degree 0.88, 1.86, 1.28
+the second walks alone, the parts that pass
+590 K, 4 of 4 parts: liquid 0.6871 ± 0.0019, steam 0.0535 ± 0.0041 g/cm³; the walls 10.05 ± 0.36, the molecules 10.62 ± 0.43 MPa; skin 5.78 ± 0.35 Å
+610 K, 4 of 4 parts: liquid 0.6351 ± 0.0053, steam 0.0918 ± 0.0076 g/cm³; the walls 14.80 ± 0.54, the molecules 14.96 ± 0.49 MPa; skin 6.46 ± 0.34 Å
+625 K, 4 of 4 parts: liquid 0.5580 ± 0.0219, steam 0.1231 ± 0.0059 g/cm³; the walls 16.41 ± 1.03, the molecules 17.17 ± 0.26 MPa; skin 7.76 ± 0.41 Å
+635 K, 3 of 4 parts: liquid 0.5335 ± 0.0154, steam 0.1815 ± 0.0173 g/cm³; the walls 19.66 ± 0.58, the molecules 19.11 ± 0.30 MPa; skin 6.44 ± 0.26 Å
+the second walks alone (590, 610, 625, 635 K): Tc 643.3 ± 1.8 K, 347.1 ± 8.7 kg/m³, 22.14 ± 1.14 MPa; chi2 a degree 0.19, 1.07, 1.95
+the second walks alone, with the sheet's two (530, 570, 590, 610, 625, 635 K): Tc 648.8 ± 3.3 K, 340.5 ± 4.9 kg/m³, 24.09 ± 1.36 MPa; chi2 a degree 4.07, 1.47, 1.19
+both walks, with the sheet's two, the first 60 ps kept (530, 570, 590, 610, 625, 635 K): Tc 649.3 ± 1.3 K, 340.7 ± 3.5 kg/m³, 23.55 ± 0.65 MPa; chi2 a degree 1.53, 1.38, 1.58
+both walks, with the sheet's two, the last 50 ps of the second walk of 625 K left out (530, 570, 590, 610, 625, 635 K): Tc 650.2 ± 1.4 K, 341.1 ± 4.6 kg/m³, 24.46 ± 0.97 MPa; chi2 a degree 0.86, 1.78, 1.47
+THE POINT without 530 K (570, 590, 610, 625, 635 K): Tc 648.8 ± 1.8 K, 340.7 ± 9.4 kg/m³, 23.79 ± 0.95 MPa; chi2 a degree 0.99, 2.48, 1.23
+THE POINT without 570 K (530, 590, 610, 625, 635 K): Tc 649.6 ± 1.5 K, 339.7 ± 4.1 kg/m³, 24.26 ± 1.03 MPa; chi2 a degree 0.88, 1.33, 1.69
+THE POINT without 590 K (530, 570, 610, 625, 635 K): Tc 649.0 ± 1.5 K, 346.5 ± 4.4 kg/m³, 24.04 ± 1.03 MPa; chi2 a degree 0.15, 1.00, 1.68
+THE POINT without 610 K (530, 570, 590, 625, 635 K): Tc 649.9 ± 1.7 K, 339.0 ± 6.4 kg/m³, 23.89 ± 0.91 MPa; chi2 a degree 1.13, 2.34, 0.60
+THE POINT without 625 K (530, 570, 590, 610, 635 K): Tc 649.9 ± 1.6 K, 341.0 ± 5.5 kg/m³, 24.65 ± 1.00 MPa; chi2 a degree 1.07, 2.36, 1.34
+THE POINT without 635 K (530, 570, 590, 610, 625 K): Tc 650.4 ± 2.3 K, 338.3 ± 5.5 kg/m³, 25.70 ± 1.52 MPa; chi2 a degree 1.10, 1.97, 1.18

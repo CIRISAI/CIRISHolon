@@ -13,8 +13,9 @@
 // the wells' exact states (wells5g.mjs), a published water's formula (map5g.mjs), and the walks' logs in
 // s5g_runs/walks (walk5g.mjs). A test that traps is red and the tests after it still run.
 // N0 holds the second edition's records at rates of zero. N1 repeats the script of the noise and forms the baths'
-// draws again in whole numbers. N2 reads the heats and the velocities' fourth moments under the noise in this
-// file's own arithmetic. N3 and N4 read the control's walks in s5g_runs/. N5 times a step under the noise.
+// draws again in whole numbers. N2 reads the heats and the velocities' fourth moments under the noise from
+// heats5g.mjs, in that file's own arithmetic. N3 and N4 read the control's walks in s5g_runs/.
+// N5 times a step under the noise.
 // N6 reads one spring under the step's linear map, with no module.
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -571,45 +572,16 @@ else test('N1', () => {
   read('N1', `${recs.length} records of the script noise by bits; 2,160 of the baths' draws are their keys' in `
     + `whole numbers, travel's sum to ${sci(drift)} where the drift is held, and no draw of the sides moves`);
 });
-// a molecule's travel and its turnings about its own axes from its sites' places and velocities, in this file's
-// arithmetic: [Vx, Vy, Vz, wx, wy, wz]
-const motionOf = (p, v, w, inertia) => {
-  const c = centre(p, w), vc = centre(v, w), unit = (a) => a.map((x) => x / size(a));
-  const ex = unit(less(p[1], p[2])), ez = unit(less(p[1].map((x, i) => 0.5 * (x + p[2][i])), p[0]));
-  const own = [ex, over(ez, ex), ez], l = [0, 0, 0];
-  for (let a = 0; a < 3; a++) over(less(p[a], c), less(v[a], vc)).forEach((x, i) => { l[i] += w[a] * x; });
-  return [...vc, ...own.map((e, k) => dot(l, e) / inertia[k])];
-};
-// N2: 120 waters of law 7 at 300 K under the noise alone: widths of zero and no steer
+// N2: 120 waters of law 7 at 300 K under the noise alone, widths of zero and no steer: heats5g.mjs's four walks
 test('N2', () => {
-  const m = liquid(mod), { X } = m, TAU = 0.005, n = X.m_n(), BLOCKS = 10, EACH = 40, GAP = 10;
-  S.need(X.o_beat(TAU, 1, 1) === 0 && X.k_steps(200) === 0, 'the start', m);
-  S.spread(m, { kind: 1, seed: 9, widths: [0, 0, 0, 0], hold: 0.0, every: 0, mode: 1, bath: C.RATES });
-  S.need(X.k_steps(Math.round(2.0 / TAU)) === 0, 'k_steps', m);
-  const from = S.marks(m), w = masses(m), inertia = S.READ.moments.map((k) => X.g_read(k));
-  const ratios = [[], [], [], []];
-  for (let b = 0; b < BLOCKS; b++) {
-    const s2 = [0, 0, 0, 0], s4 = [0, 0, 0, 0], count = [0, 0, 0, 0];
-    for (let i = 0; i < EACH; i++) {
-      S.need(X.k_steps(GAP) === 0, 'k_steps', m);
-      const [r, v] = [S.nine(m, S.R5), S.nine(m, S.V5)];
-      for (let q = 0; q < n; q++) {
-        motionOf(sites(r, q), sites(v, q), w, inertia).forEach((x, j) => {
-          const k = j < 3 ? 0 : j - 2;
-          s2[k] += x * x; s4[k] += x ** 4; count[k]++;
-        });
-      }
-    }
-    ratios.forEach((list, k) => list.push((s4[k] / count[k]) / ((s2[k] / count[k]) ** 2)));
-  }
-  const heats = S.heats(m, from), sem = (v) => Math.sqrt(sum(v.map((x) => (x - mean(v)) ** 2)) / (v.length
-    * (v.length - 1)));
-  const fourth = ratios.map((v) => [mean(v), sem(v)]);
-  const told = `120 waters of law 7 at 300 K, widths of zero, rates of ${C.RATES.join(' and ')} a ps, no steer, 20 `
-    + `ps past 2 at a step of 5 fs: the heats ${heats.map((h) => h.toFixed(2)).join(', ')} K (the bar 1.5 K of 300 `
-    + `K); the fourth moments over the squared seconds ${fourth.map(([x, e]) => `${x.toFixed(3)} ± ${e.toFixed(3)}`)
-      .join(', ')} (the bar 3 within 3 errors, by ten blocks of 2 ps)`;
-  want('N2', heats.every((h) => Math.abs(h - 300.0) <= 1.5) && fourth.every(([x, e]) => Math.abs(x - 3.0)
+  const l = spawnSync(process.execPath, [join(here, 'heats5g.mjs'), wasmPath], { encoding: 'utf8' });
+  if (l.status !== 0) throw new Error(String(l.stderr).trim().split('\n').findLast((x) => /Error/.test(x)));
+  const { heats, fourth } = JSON.parse(l.stdout), say = (v, k) => v.map(([x, e]) => `${x.toFixed(k)} ± `
+    + e.toFixed(k)).join(', ');
+  const told = `120 waters of law 7 at 300 K, widths of zero, rates of ${C.RATES.join(' and ')} a ps, no steer, four `
+    + `seeds of 70 ps past 2 at a step of 5 fs: the heats ${say(heats, 2)} K (the bar 1.5 K of 300 K); the fourth `
+    + `moments over the squared seconds ${say(fourth, 3)} (the bar 3 within 3 errors, by 56 blocks of 5 ps)`;
+  want('N2', heats.every(([h]) => Math.abs(h - 300.0) <= 1.5) && fourth.every(([x, e]) => Math.abs(x - 3.0)
     <= 3.0 * e), told);
   read('N2', told);
 });

@@ -186,7 +186,7 @@ ice at 240 K, 600 molecules, coins, the trial's four widths. T4's walks are N3's
 |---|---|---|
 | N0 the second edition | the second edition's 288 records on this module, the rates at zero | by bits, every record |
 | N1 the noise by bits | the script `noise`, 120 waters, 40 steps, rates of 10 and 40 a ps; the baths' draws by their keys in the gate's whole numbers; the sides' draws beside a walk with rates of zero | by bits |
-| N2 the noise's heats | 120 waters of law 7 at 300 K, widths of zero, rates of 10 and 40, no steer, 20 ps past 2 ps | each kind's mean heat within 1.5 K of 300 K; each kind's fourth moment of velocity over its squared second within 3 errors of 3 |
+| N2 the noise's heats | 120 waters of law 7 at 300 K, widths of zero, rates of 10 and 40, no steer, four seeds of 70 ps past 2 ps | each kind's mean heat within 1.5 K of 300 K; each kind's fourth moment of velocity over its squared second within 3 errors of 3 |
 | N3 the control | sides of 22.0 and 22.3 Å, 60 ps past 10 ps hot, read from 10 ps: at 5 fs, at 2.5 fs, and at 5 fs with rates of 20 and 80 | at 5 fs 0.925 ± 0.002 g/cm³ where nothing pushes, and 0.9301 ± 0.0020 g/cm³ and −54.90 ± 0.05 kJ/mol at 22.0 Å; at 22.0 Å the three agree within two joint errors in both, pair by pair |
 | N4 the control's heats | the gate's own walk of T5 under the noise, and T5 on every walk of N3 | each kind's mean heat within 1 K of the bath |
 | N5 the noise's cost | a step of 600 waters under the noise over a step of the second edition's, the median of five processes | at most 1.10 |
@@ -254,3 +254,5 @@ Each line is a change of this text made while the kernel was built, with its rea
    `water_runs/notes/BATHS2.md`, which gives the reason and moves N3's bars openly, before any walk of this step. The
    kind's heat is again the mean of the heats before the draw and after it. N5's bar is 1.10, for the second SHAKE.
    N6 and two faults are added, sixteen in all.
+14. **N2 walks four seeds of 70 ps**, changed after its first reading and with its bar as it was. One seed of 20 ps has
+   an error of 1.4 K on a turning's heat beside a bar of 1.5 K, and read 303.03 K on one of the four.

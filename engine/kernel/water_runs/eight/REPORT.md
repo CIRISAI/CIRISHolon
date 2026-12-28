@@ -56,6 +56,7 @@ these places make it lighter. So the rows read so far do not hold the gap.
 `node ../ice/rows.mjs`, then `node form.mjs trial1`. The places are held out by choice 8: a place is a twin with its
 place at rest, or a row alone. All it prints stands in `trial1.txt`, its record in `trial1.record.bin`.
 `node form.mjs trial1 --wasm OUT` writes its module: law 7's bytes with that record in its numbers' place.
+`build_s5a.sh` on the same record's text writes the same module, sha256 `50c2d1af…`.
 
 | number | before any run | its bar | reading |
 |---|---|---|---|

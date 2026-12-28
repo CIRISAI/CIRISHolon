@@ -43,8 +43,9 @@ const cpu = () => { const q = process.cpuUsage(); return (q.user + q.system) / 1
 const drawn = () => (X.m_temp() * (2.0 + ((X.m_e_test() - X.m_e_pot()) / X.m_e_kin()))) / 3.0;
 const { head } = S.lawOf(m);
 writeFileSync(file, `${n} waters, law 7 of ${basename(resolve(flag('--by')))} ${sha(bytes[0])}, `
-  + `C6 ${head.c6.toFixed(2)}, C9 ${head.c9.toFixed(1)}, ${KELVIN} K, side ${side}, ${(1000 * m.clock.tau).toFixed(1)} fs x 1, j ${m.clock.j}, `
-  + `the density by its cells, hot ${hot}, beside ${sha(bytes[1])}\n`);
+  + `C6 ${head.c6.toFixed(2)}, C9 ${head.c9.toFixed(1)}, ${KELVIN} K, side ${side}, `
+  + `${(1000 * m.clock.tau).toFixed(1)} fs x 1, j ${m.clock.j}, the density by its cells, `
+  + `hot ${hot}, beside ${sha(bytes[1])}\n`);
 for (let q = 1; q <= Math.round(ps / EVERY); q++) {
   const at = [], push = [];
   for (let i = 1; i <= Math.round(EVERY / STEP); i++) {

@@ -7,6 +7,7 @@
 ;;   each step this fragment lays every molecule twice: shifted and turned one way by a width times a draw, and the
 ;;   other way by as much. The law looks at both. The mean of the two pushes moves the molecule, and the mean of the
 ;;   two potentials is its potential. Four baths hold the heats of travel and of the three turnings, each its own.
+;;   A bath is a factor on its kind's heat, or under g_noise a step of its own that draws noise (B8', third edition).
 ;;
 ;; WHY IT EXISTS.
 ;;   Law 7's nuclei are classical bodies in every walk, and the count after the walk takes too much
@@ -21,10 +22,10 @@
 ;;   CIRISHolon/Count.lean, the bounds of the count's energy: h coth h - 1 lies between 0 and h^2 / 3, so a spring's
 ;;   width is at most the free one.
 ;;
-;; SPEC.    engine/kernel/briefs/SPREAD.md, B1 to B11.
+;; SPEC.    engine/kernel/briefs/SPREAD.md, B1 to B11, and B8' (water_runs/notes/BATHS.md).
 ;; REFEREE. engine/crates/holon-kernel-ref/src/water5/spread5g.rs, on `Mirror`: `g_pass`, `g_bath`, `g_start`,
-;;          `g_mode`, `g_widths`, `g_own`, `g_baths`, `g_every`, `g_spring`, `g_fill`, `g_draw`, `g_wide`, `g_width`,
-;;          `g_side`, `g_read`, `g_digest`, `g_refusals`, `g_why`. Bit for bit.
+;;          `g_mode`, `g_widths`, `g_own`, `g_baths`, `g_noise`, `g_every`, `g_spring`, `g_fill`, `g_draw`, `g_wide`,
+;;          `g_width`, `g_side`, `g_read`, `g_digest`, `g_refusals`, `g_why`. Bit for bit.
 ;;
 ;; MEMORY IT OWNS. One address, the global $GW5 of 00_memory.wat; the globals below are it plus an offset.
 ;;   0x0       512 bytes, the words: refusals i32 @0, why i32 @4, mode i32 @8 (0 the walk as it stood, 1 the spread
@@ -36,7 +37,8 @@
 ;;             @200, one less one over keep @208, the spring @216 (kJ/mol/angstrom^2), the masses of the oxygen
 ;;             @224, of a hydrogen @232 and of the molecule @240, one over the last @248, the moments about x, y, z
 ;;             @256 (amu angstrom^2), one over them @280, the unit of action @304 (kJ/mol ps), a hydrogen's mass over
-;;             the molecule's @312, started i32 @320, the hold @328 (ps) and the four baths' shifts @336 (K)
+;;             the molecule's @312, started i32 @320, the hold @328 (ps), the four baths' shifts @336 (K), and the
+;;             rates of the baths' noise @368, travel's, and @376, the three turnings' (a ps)
 ;;   0x400     work of one molecule: its frame (x, y, z, the centre, the three arms from it, the two arms from the
 ;;             oxygen), two sets of shifts, the widths it is laid by, two sets of pushes sent back, and vectors
 ;;   0x10000   103,680 bytes: the places kept while the sides stand in $R5
@@ -44,6 +46,7 @@
 ;;   0x90000   69,120 bytes: the draws, six f64 a molecule
 ;;   0xB0000   92,160 bytes: a molecule's own sums, four of c (P- - P+) / 2w and four of c^2
 ;;   0xD0000   34,560 bytes: the homes of the spring, a centre a molecule
+;;   0xE0000   69,120 bytes: the baths' draws, six f64 a molecule: travel's along x, y, z, then the three turnings'
 ;;   Read but owned by others: S5's header, $V5, $MTYPE5, row 0 of $MOLTYPE5, llaw of $LW5, the records of $LBANK5,
 ;;   khold of $KB5, split and the weights of $OW5. Written but owned by others: $R5 while a side stands, and back;
 ;;   $F5 and epot5 at a pass; $V5 and ekin5 at the baths.
@@ -51,14 +54,15 @@
 ;; CALLS.     $m_pass0, $m_copy, $m_zero, $m_ekin (99_water5.wat), $l_exp (9k_law5.wat), $u_no_water
 ;;            (9v_count5.wat); globals $m_KB, $m_ACCEL, $u_ME.
 ;; CALLED BY. 99_water5.wat: every pass is $m_forces, and $m_step calls $g_bath.
-;; EXPORTS.   g_start, g_mode, g_widths, g_own, g_baths, g_every, g_spring, g_fill, g_draw, g_wide, g_width, g_side,
-;;            g_read, g_digest, g_base, g_refusals, g_why.
+;; EXPORTS.   g_start, g_mode, g_widths, g_own, g_baths, g_noise, g_every, g_spring, g_fill, g_draw, g_wide,
+;;            g_width, g_side, g_read, g_digest, g_base, g_refusals, g_why.
 ;; CERTIFIED. pins5g.json, gate5g.mjs, plants5g.mjs.
 ;;
 ;; THE CONTRACT A REVIEWER MUST NOT BREAK.
 ;;   The gate compares bits. Every line has the referee's grouping: one operation of its text is one nesting level.
 ;;   A sum runs over the sites O, H1, H2 and over the molecules ascending, each from 0.0. With widths of zero a side
-;;   is the place by bits, and the pass is $m_pass0's by bits. A draw is a function of its key alone.
+;;   is the place by bits, and the pass is $m_pass0's by bits. A draw is a function of its key alone. With both
+;;   rates of the noise at 0.0 the baths are the second edition's by bits, and no draw of a side moves at any rate.
 ;;
 ;; CONSTANTS.
 ;;   0xBF58476D1CE4E5B9, 0x94D049BB133111EB; 30, 27, 31   the mixer's two factors and three shifts (SPREAD.md B2).
@@ -67,7 +71,9 @@
 ;;   9 terms down to 1; 2k (2k + 1) and (2k + 1) (2k + 2)   the turn's two series (B4). 0.5 of the second.
 ;;   12.0, 2.0, 15.0, 21.0, 0.03125   the width's numbers (B7).  1.0, 0.0   a heat's floor, K, and a factor's.
 ;;   1.0 and 1/9 = 0x1.c71c71c71c71cp-4   the bounds of a travel's square, angstrom^2, and of the turnings' sum.
-;;   0.01 and 1000.0   the bounds of a hold, ps.
+;;   0.01 and 1000.0   the bounds of a hold, ps.  0.0 and 1000.0   the bounds of a rate of the noise, a ps.
+;;   0x100000000   the baths' plane of keys: bit 32 of a key's number, which no side's key has (B8').
+;;   7 = 6 + 1   a bath's motions are 6 to 11, and a key's number is 6 m + motion + 1.
 ;; =====================================================================================================
 
 (global $g_FR   i32 (i32.const 0x13C20400))
@@ -88,6 +94,13 @@
 (global $g_SUM  i32 (i32.const 0x13C20840))
 (global $g_NUM  i32 (i32.const 0x13C20890))
 (global $g_DEN  i32 (i32.const 0x13C208B0))
+(global $g_KEEP i32 (i32.const 0x13C20900))
+(global $g_AMP  i32 (i32.const 0x13C20920))
+(global $g_BEF  i32 (i32.const 0x13C20940))
+(global $g_AFT  i32 (i32.const 0x13C20960))
+(global $g_DV   i32 (i32.const 0x13C20980))
+(global $g_DOM  i32 (i32.const 0x13C20998))
+(global $g_TO   i32 (i32.const 0x13C209B0))
 (global $g_KEPT  i32 (i32.const 0x13C30000))
 (global $g_PLUS  i32 (i32.const 0x13C50000))
 (global $g_MINUS i32 (i32.const 0x13C70000))
@@ -95,6 +108,7 @@
 (global $g_DRAW  i32 (i32.const 0x13CB0000))
 (global $g_OWN   i32 (i32.const 0x13CD0000))
 (global $g_HOME  i32 (i32.const 0x13CF0000))
+(global $g_NOISE i32 (i32.const 0x13D00000))
 
 ;; ---------------------------------------------------------------------------------------------
 ;; small helpers: vectors of three f64 at an address
@@ -714,20 +728,90 @@
     (f64.mul (call $g_dot (global.get $g_T1) (i32.add (local.get $fr) (i32.const 48)))
       (f64.load offset=296 (global.get $GW5)))))
 
-;; $g_bath(dt) -> i32: THE FOUR BATHS in the place of the step's one (B8; referee `Mirror::g_bath`). The heats of
-;; travel and of the three turnings from the half-step velocities; each kind's factor is the step's own lambda on its
-;; own heat, with the bath at the step's bath plus the kind's shift; a site's velocity gains
-;; (lambda_0 - 1) V + sum (lambda_k - 1) omega_k (e_k x arm). Under a hold a kind's shift gains
-;; (dt / hold) (bath - heat), so that the kind's mean heat is the bath's.
+;; $g_rate(q) -> f64: the rate of the noise of kind q, a ps: travel's, or the turnings' (B8'; referee
+;; `Mirror::g_rate`).
+(func $g_rate (param $q i32) (result f64)
+  (f64.load offset=368 (i32.add (global.get $GW5) (i32.shl (i32.ne (local.get $q) (i32.const 0)) (i32.const 3)))))
+
+;; $g_noises(held): THE BATHS' DRAWS of the step that stands, into the noise's region (B8'; referee
+;; `Mirror::g_noises` and `bath_word`): six a molecule, motions 6 to 11, each one of three values by its word modulo
+;; 6; where held, travel's draws less their mean over the molecules, axis by axis.
+;; Reads seed, steps5, n5. Writes the noise's region.
+;; Must not break: a bath's key has bit 32 of its number set, so it is no side's key at any step; the kind of the
+;; sides' draw is not read here.
+(func $g_noises (param $held i32)
+  (local $of i64) (local $n i32) (local $m i32) (local $q i32) (local $p i32) (local $r i64) (local $c i32)
+  (local $s f64) (local $mean f64)
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  (local.set $of (call $g_step_word (i64.load offset=672 (global.get $HEAD0))))  ;; steps5
+  (local.set $p (global.get $g_NOISE))
+  (block $d
+    (loop $l
+      (br_if $d (i32.ge_u (local.get $m) (local.get $n)))
+      (local.set $q (i32.const 0))
+      (loop $six
+        (local.set $r
+          (i64.rem_u
+            (call $g_mix
+              (i64.xor (local.get $of)
+                (i64.mul (i64.const 0xD1B54A32D192ED03)
+                  (i64.or (i64.const 0x100000000)
+                    (i64.extend_i32_u
+                      (i32.add (i32.mul (local.get $m) (i32.const 6)) (i32.add (local.get $q) (i32.const 7))))))))
+            (i64.const 6)))
+        (f64.store (local.get $p)
+          (select (f64.const -0x1.bb67ae8584caap+0)
+            (select (f64.const 0x1.bb67ae8584caap+0) (f64.const 0.0) (i64.eq (local.get $r) (i64.const 1)))
+            (i64.eqz (local.get $r))))
+        (local.set $p (i32.add (local.get $p) (i32.const 8)))
+        (br_if $six (i32.lt_u (local.tee $q (i32.add (local.get $q) (i32.const 1))) (i32.const 6))))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $l)))
+  (if (i32.eqz (local.get $held)) (then (return)))
+  (loop $axes
+    (local.set $s (f64.const 0.0))
+    (local.set $p (i32.add (global.get $g_NOISE) (i32.shl (local.get $c) (i32.const 3))))
+    (local.set $m (i32.const 0))
+    (block $d
+      (loop $l
+        (br_if $d (i32.ge_u (local.get $m) (local.get $n)))
+        (local.set $s
+          (f64.add (local.get $s) (f64.load (i32.add (local.get $p) (i32.mul (local.get $m) (i32.const 48))))))
+        (local.set $m (i32.add (local.get $m) (i32.const 1)))
+        (br $l)))
+    (local.set $mean (f64.div (local.get $s) (f64.convert_i32_s (local.get $n))))
+    (local.set $m (i32.const 0))
+    (block $d
+      (loop $l
+        (br_if $d (i32.ge_u (local.get $m) (local.get $n)))
+        (f64.store (i32.add (local.get $p) (i32.mul (local.get $m) (i32.const 48)))
+          (f64.sub (f64.load (i32.add (local.get $p) (i32.mul (local.get $m) (i32.const 48)))) (local.get $mean)))
+        (local.set $m (i32.add (local.get $m) (i32.const 1)))
+        (br $l)))
+    (br_if $axes (i32.lt_u (local.tee $c (i32.add (local.get $c) (i32.const 1))) (i32.const 3)))))
+
+;; $g_bath(dt) -> i32: THE FOUR BATHS in the place of the step's one (B8 and B8'; referee `Mirror::g_bath`). The
+;; heats of travel and of the three turnings from the half-step velocities. A kind's bath stands at the step's bath
+;; plus the kind's shift.
+;;   A kind whose rate of noise is 0.0 has its factor, the step's own lambda on its own heat, and its motion gains
+;;   (lambda - 1) times itself. Under a hold its shift gains (dt / hold) (bath - heat).
+;;   A kind whose rate is over 0.0 has a step of the bath's own: v' = e v + a xi, e = exp(-rate dt),
+;;   a = sqrt((1 - e^2) kB T_k ACCEL / m), T_k at 0.0 where it is under 0.0, xi the bath's draw. Its heat is
+;;   m <v (v + v') / 2> a degree, the velocity before the step times the mean of before and after: half the sum of
+;;   the heat before and of the same sum formed on v v'. The bath stands after the drift and before a whole kick, and
+;;   in that place this is the heat of a spring's places at any step and rate. Under a hold the shift gains from it.
+;;   A site's velocity gains (V' - V) + sum (omega_k' - omega_k) (e_k x arm).
 ;;   dt: the step, ps. Result: 1 where the four have run, 0 where they do not stand, and nothing is written.
-;; Reads baths, bath_on5, bath_t0, bath_tau, khold, the hold, $R5, $V5. Writes $V5, ekin5, the heats, their sums and
-;; count, the shifts.
-;; Must not break: travel has three degrees fewer where the bench holds the drift; a shift takes the heat before the
-;; factor, the same heat that the factor is formed on.
+;; Reads baths, bath_on5, bath_t0, bath_tau, khold, the hold, the rates, $R5, $V5. Writes $V5, ekin5, the heats,
+;; their sums and count, the shifts, the noise's region.
+;; Must not break: travel has three degrees fewer where the bench holds the drift; a factor's shift takes the heat
+;; before the factor, the same heat that the factor is formed on; with both rates at 0.0 no draw is made and every
+;; bit is the second edition's.
 (func $g_bath (param $dt f64) (result i32)
   (local $n i32) (local $m i32) (local $q i32) (local $a i32) (local $i i32) (local $deg i32) (local $pv i32)
   (local $heat f64) (local $t f64) (local $arg f64) (local $unit f64) (local $l0 f64) (local $g i32)
-  (local $hold f64) (local $shift f64) (local $tb f64)
+  (local $hold f64) (local $shift f64) (local $tb f64) (local $e f64) (local $to f64) (local $z i32)
+  (local $r0 f64) (local $r1 f64)
   (local.set $g (global.get $GW5))
   (local.set $hold (f64.load offset=328 (local.get $g)))
   (if (i32.eqz
@@ -737,6 +821,8 @@
           (call $g_started)))
     (then (return (i32.const 0))))
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  (local.set $r0 (call $g_rate (i32.const 0)))
+  (local.set $r1 (call $g_rate (i32.const 1)))
   (call $m_zero (global.get $g_SUM) (i32.const 32))
   (block $d
     (loop $l
@@ -768,28 +854,45 @@
         (f64.mul (call $g_mass_of (local.get $q))
           (f64.load (i32.add (global.get $g_SUM) (i32.shl (local.get $q) (i32.const 3)))))
         (f64.mul (local.get $unit) (f64.convert_i32_s (local.get $deg)))))
-    (local.set $t (select (local.get $heat) (f64.const 1.0) (f64.gt (local.get $heat) (f64.const 1.0))))
     (local.set $shift (f64.load offset=336 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))))
     (local.set $tb (f64.add (f64.load offset=736 (global.get $HEAD0)) (local.get $shift)))  ;; bath_t0
-    (local.set $tb (select (local.get $tb) (f64.const 1.0) (f64.gt (local.get $tb) (f64.const 1.0))))
-    (local.set $arg
-      (f64.add (f64.const 1.0)
-        (f64.mul (f64.div (local.get $dt) (f64.load offset=744 (global.get $HEAD0)))  ;; bath_tau
-          (f64.sub (f64.div (local.get $tb) (local.get $t)) (f64.const 1.0)))))
-    (f64.store (i32.add (global.get $g_LAM) (i32.shl (local.get $q) (i32.const 3)))
-      (f64.sqrt (select (local.get $arg) (f64.const 0.0) (f64.gt (local.get $arg) (f64.const 0.0)))))
-    (f64.store offset=88 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))) (local.get $heat))
-    (f64.store offset=120 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))
-      (f64.add (f64.load offset=120 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))))
-        (local.get $heat)))
-    (if (f64.gt (local.get $hold) (f64.const 0.0))
+    (if (f64.gt (call $g_rate (local.get $q)) (f64.const 0.0))
       (then
-        (f64.store offset=336 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))
-          (f64.add (local.get $shift)
-            (f64.mul (f64.div (local.get $dt) (local.get $hold))
-              (f64.sub (f64.load offset=736 (global.get $HEAD0)) (local.get $heat)))))))  ;; bath_t0
+        ;; the bath's own step: what it keeps of the motion, and the size of its draw
+        (local.set $tb (select (local.get $tb) (f64.const 0.0) (f64.gt (local.get $tb) (f64.const 0.0))))
+        (local.set $e (call $l_exp (f64.neg (f64.mul (call $g_rate (local.get $q)) (local.get $dt)))))
+        (f64.store (i32.add (global.get $g_KEEP) (i32.shl (local.get $q) (i32.const 3))) (local.get $e))
+        (f64.store (i32.add (global.get $g_AMP) (i32.shl (local.get $q) (i32.const 3)))
+          (f64.sqrt
+            (f64.div
+              (f64.mul (f64.sub (f64.const 1.0) (f64.mul (local.get $e) (local.get $e)))
+                (f64.mul (local.get $unit) (local.get $tb)))
+              (call $g_mass_of (local.get $q)))))
+        (f64.store (i32.add (global.get $g_BEF) (i32.shl (local.get $q) (i32.const 3))) (local.get $heat)))
+      (else
+        (local.set $t (select (local.get $heat) (f64.const 1.0) (f64.gt (local.get $heat) (f64.const 1.0))))
+        (local.set $tb (select (local.get $tb) (f64.const 1.0) (f64.gt (local.get $tb) (f64.const 1.0))))
+        (local.set $arg
+          (f64.add (f64.const 1.0)
+            (f64.mul (f64.div (local.get $dt) (f64.load offset=744 (global.get $HEAD0)))  ;; bath_tau
+              (f64.sub (f64.div (local.get $tb) (local.get $t)) (f64.const 1.0)))))
+        (f64.store (i32.add (global.get $g_LAM) (i32.shl (local.get $q) (i32.const 3)))
+          (f64.sqrt (select (local.get $arg) (f64.const 0.0) (f64.gt (local.get $arg) (f64.const 0.0)))))
+        (f64.store offset=88 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))) (local.get $heat))
+        (f64.store offset=120 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))
+          (f64.add (f64.load offset=120 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))))
+            (local.get $heat)))
+        (if (f64.gt (local.get $hold) (f64.const 0.0))
+          (then
+            (f64.store offset=336 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))
+              (f64.add (local.get $shift)
+                (f64.mul (f64.div (local.get $dt) (local.get $hold))
+                  (f64.sub (f64.load offset=736 (global.get $HEAD0)) (local.get $heat)))))))))  ;; bath_t0
     (br_if $kinds (i32.lt_u (local.tee $q (i32.add (local.get $q) (i32.const 1))) (i32.const 4))))
   (i64.store offset=152 (local.get $g) (i64.add (i64.load offset=152 (local.get $g)) (i64.const 1)))  ;; the count
+  (if (i32.or (f64.gt (local.get $r0) (f64.const 0.0)) (f64.gt (local.get $r1) (f64.const 0.0)))
+    (then (call $g_noises (i32.load offset=8 (global.get $KB5)))))  ;; khold
+  (call $m_zero (global.get $g_AFT) (i32.const 32))
   (local.set $l0 (f64.sub (f64.load offset=0 (global.get $g_LAM)) (f64.const 1.0)))
   (local.set $m (i32.const 0))
   (block $d
@@ -797,13 +900,57 @@
       (br_if $d (i32.ge_u (local.get $m) (local.get $n)))
       (call $g_frame (i32.add (global.get $R5) (i32.mul (local.get $m) (i32.const 72))))
       (call $g_motion (local.get $m))
-      (call $g_along (global.get $g_T2)
-        (f64.mul (f64.sub (f64.load offset=8 (global.get $g_LAM)) (f64.const 1.0))
-          (f64.load offset=0 (global.get $g_OM)))
-        (f64.mul (f64.sub (f64.load offset=16 (global.get $g_LAM)) (f64.const 1.0))
-          (f64.load offset=8 (global.get $g_OM)))
-        (f64.mul (f64.sub (f64.load offset=24 (global.get $g_LAM)) (f64.const 1.0))
-          (f64.load offset=16 (global.get $g_OM))))
+      (local.set $z (i32.add (global.get $g_NOISE) (i32.mul (local.get $m) (i32.const 48))))
+      ;; travel's gain in $g_DV
+      (local.set $i (i32.const 0))
+      (if (f64.gt (local.get $r0) (f64.const 0.0))
+        (then
+          (loop $axes
+            (local.set $to
+              (f64.add
+                (f64.mul (f64.load offset=0 (global.get $g_KEEP))
+                  (f64.load (i32.add (global.get $g_VC) (local.get $i))))
+                (f64.mul (f64.load offset=0 (global.get $g_AMP)) (f64.load (i32.add (local.get $z) (local.get $i))))))
+            (f64.store (i32.add (global.get $g_TO) (local.get $i)) (local.get $to))
+            (f64.store (i32.add (global.get $g_DV) (local.get $i))
+              (f64.sub (local.get $to) (f64.load (i32.add (global.get $g_VC) (local.get $i)))))
+            (br_if $axes (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 8))) (i32.const 24))))
+          (f64.store offset=0 (global.get $g_AFT)
+            (f64.add (f64.load offset=0 (global.get $g_AFT)) (call $g_dot (global.get $g_VC) (global.get $g_TO)))))
+        (else
+          (loop $axes
+            (f64.store (i32.add (global.get $g_DV) (local.get $i))
+              (f64.mul (local.get $l0) (f64.load (i32.add (global.get $g_VC) (local.get $i)))))
+            (br_if $axes (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 8))) (i32.const 24))))))
+      ;; the turnings' gains in $g_DOM
+      (if (f64.gt (local.get $r1) (f64.const 0.0))
+        (then
+          (local.set $i (i32.const 0))
+          (loop $turns
+            (local.set $to
+              (f64.add
+                (f64.mul (f64.load offset=8 (i32.add (global.get $g_KEEP) (local.get $i)))
+                  (f64.load (i32.add (global.get $g_OM) (local.get $i))))
+                (f64.mul (f64.load offset=8 (i32.add (global.get $g_AMP) (local.get $i)))
+                  (f64.load offset=24 (i32.add (local.get $z) (local.get $i))))))
+            (f64.store (i32.add (global.get $g_DOM) (local.get $i))
+              (f64.sub (local.get $to) (f64.load (i32.add (global.get $g_OM) (local.get $i)))))
+            (f64.store offset=8 (i32.add (global.get $g_AFT) (local.get $i))
+              (f64.add (f64.load offset=8 (i32.add (global.get $g_AFT) (local.get $i)))
+                (f64.mul (local.get $to) (f64.load (i32.add (global.get $g_OM) (local.get $i))))))
+            (br_if $turns (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 8))) (i32.const 24)))))
+        (else
+          (f64.store offset=0 (global.get $g_DOM)
+            (f64.mul (f64.sub (f64.load offset=8 (global.get $g_LAM)) (f64.const 1.0))
+              (f64.load offset=0 (global.get $g_OM))))
+          (f64.store offset=8 (global.get $g_DOM)
+            (f64.mul (f64.sub (f64.load offset=16 (global.get $g_LAM)) (f64.const 1.0))
+              (f64.load offset=8 (global.get $g_OM))))
+          (f64.store offset=16 (global.get $g_DOM)
+            (f64.mul (f64.sub (f64.load offset=24 (global.get $g_LAM)) (f64.const 1.0))
+              (f64.load offset=16 (global.get $g_OM))))))
+      (call $g_along (global.get $g_T2) (f64.load offset=0 (global.get $g_DOM))
+        (f64.load offset=8 (global.get $g_DOM)) (f64.load offset=16 (global.get $g_DOM)))
       (local.set $a (i32.const 0))
       (loop $sites
         (call $g_cross (global.get $g_T1) (global.get $g_T2)
@@ -815,12 +962,41 @@
         (loop $axes
           (f64.store (i32.add (local.get $pv) (local.get $i))
             (f64.add (f64.load (i32.add (local.get $pv) (local.get $i)))
-              (f64.add (f64.mul (local.get $l0) (f64.load (i32.add (global.get $g_VC) (local.get $i))))
+              (f64.add (f64.load (i32.add (global.get $g_DV) (local.get $i)))
                 (f64.load (i32.add (global.get $g_T1) (local.get $i))))))
           (br_if $axes (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 8))) (i32.const 24))))
         (br_if $sites (i32.lt_u (local.tee $a (i32.add (local.get $a) (i32.const 1))) (i32.const 3))))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
       (br $l)))
+  ;; a bath with noise: its heat is half the sum of the heat before its step and of the sum on v v', and the steer's
+  (local.set $q (i32.const 0))
+  (loop $kinds
+    (if (f64.gt (call $g_rate (local.get $q)) (f64.const 0.0))
+      (then
+        (local.set $deg (local.get $n))
+        (if (i32.eqz (local.get $q))
+          (then
+            (local.set $deg
+              (i32.sub (i32.mul (local.get $n) (i32.const 3))
+                (select (i32.const 3) (i32.const 0) (i32.load offset=8 (global.get $KB5)))))))  ;; khold
+        (local.set $heat
+          (f64.mul (f64.const 0.5)
+            (f64.add (f64.load (i32.add (global.get $g_BEF) (i32.shl (local.get $q) (i32.const 3))))
+              (f64.div
+                (f64.mul (call $g_mass_of (local.get $q))
+                  (f64.load (i32.add (global.get $g_AFT) (i32.shl (local.get $q) (i32.const 3)))))
+                (f64.mul (local.get $unit) (f64.convert_i32_s (local.get $deg)))))))
+        (f64.store offset=88 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))) (local.get $heat))
+        (f64.store offset=120 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))
+          (f64.add (f64.load offset=120 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))))
+            (local.get $heat)))
+        (if (f64.gt (local.get $hold) (f64.const 0.0))
+          (then
+            (f64.store offset=336 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3)))
+              (f64.add (f64.load offset=336 (i32.add (local.get $g) (i32.shl (local.get $q) (i32.const 3))))
+                (f64.mul (f64.div (local.get $dt) (local.get $hold))
+                  (f64.sub (f64.load offset=736 (global.get $HEAD0)) (local.get $heat)))))))))  ;; bath_t0
+    (br_if $kinds (i32.lt_u (local.tee $q (i32.add (local.get $q) (i32.const 1))) (i32.const 4))))
   (f64.store offset=760 (global.get $HEAD0) (call $m_ekin))  ;; ekin5
   (i32.const 1))
 
@@ -888,6 +1064,7 @@
   (call $m_zero (global.get $g_DRAW) (i32.mul (local.get $n) (i32.const 48)))
   (call $m_zero (global.get $g_OWN) (i32.mul (local.get $n) (i32.const 64)))
   (call $m_zero (global.get $g_HOME) (i32.mul (local.get $n) (i32.const 24)))
+  (call $m_zero (global.get $g_NOISE) (i32.mul (local.get $n) (i32.const 48)))
   (local.get $n))
 
 ;; $g_mode(mode) -> i32 (export "g_mode"): 0 the walk as it stood, 1 the spread walk, 2 the classical walk with the
@@ -964,6 +1141,21 @@
   (i32.store offset=16 (global.get $GW5) (i32.ne (local.get $on) (i32.const 0)))
   (f64.store offset=328 (global.get $GW5) (local.get $hold))
   (call $m_zero (i32.add (global.get $GW5) (i32.const 336)) (i32.const 32))
+  (i32.const 0))
+
+;; $g_noise(g0, g1) -> i32 (export "g_noise"): THE RATES OF THE BATHS' NOISE, a ps: g0 travel's, g1 the three
+;; turnings' (B8'; referee `Mirror::g_noise`). A kind whose rate is over 0.0 has a bath that draws its own noise in
+;; the place of its factor; with both at 0.0 the baths are the factors alone. A start sets both to 0.0.
+;; Result: 0; -1 when refused, code 3, or 4 where a rate is not from 0.0 to 1,000 a ps.
+(func $g_noise (export "g_noise") (param $g0 f64) (param $g1 f64) (result i32)
+  (if (i32.eqz (call $g_started)) (then (return (call $g_refuse (i32.const 3)))))
+  (if (i32.eqz
+        (i32.and
+          (i32.and (f64.ge (local.get $g0) (f64.const 0.0)) (f64.le (local.get $g0) (f64.const 1000.0)))
+          (i32.and (f64.ge (local.get $g1) (f64.const 0.0)) (f64.le (local.get $g1) (f64.const 1000.0)))))
+    (then (return (call $g_refuse (i32.const 4)))))
+  (f64.store offset=368 (global.get $GW5) (local.get $g0))
+  (f64.store offset=376 (global.get $GW5) (local.get $g1))
   (i32.const 0))
 
 ;; $g_every(k) -> i32 (export "g_every"): a third look at every k-th step, none at 0 (B6; referee
@@ -1072,8 +1264,8 @@
 
 ;; $g_read(k) -> f64 (export "g_read"): 0 the looks; 1 and 2 the gap's sum and its squares'; 3 and 4 the last V_s
 ;; and V; 5 to 8 the four heats; 9 to 12 their sums; 13 their count; 14 to 17 the widths given; 18 the unit of
-;; action; 19 to 21 the moments; 22 the molecule's mass; 23 to 26 the four baths' shifts, K; 27 the hold, ps; 0.0
-;; elsewhere (referee `Mirror::g_read`).
+;; action; 19 to 21 the moments; 22 the molecule's mass; 23 to 26 the four baths' shifts, K; 27 the hold, ps; 28
+;; and 29 the rates of the noise, a ps; 0.0 elsewhere (referee `Mirror::g_read`).
 (func $g_read (export "g_read") (param $k i32) (result f64)
   (local $g i32)
   (local.set $g (global.get $GW5))
@@ -1095,6 +1287,8 @@
   (if (i32.le_u (i32.sub (local.get $k) (i32.const 23)) (i32.const 3))  ;; 23 to 26, from @336
     (then (return (f64.load offset=152 (i32.add (local.get $g) (i32.shl (local.get $k) (i32.const 3)))))))
   (if (i32.eq (local.get $k) (i32.const 27)) (then (return (f64.load offset=328 (local.get $g)))))
+  (if (i32.le_u (i32.sub (local.get $k) (i32.const 28)) (i32.const 1))  ;; 28 and 29, from @368
+    (then (return (f64.load offset=144 (i32.add (local.get $g) (i32.shl (local.get $k) (i32.const 3)))))))
   (f64.const 0.0))
 
 ;; $g_eat(h, p, words) -> i64: FNV-1a 64 over whole words of 64 bits from p on.
@@ -1110,7 +1304,8 @@
   (local.get $h))
 
 ;; $g_digest() -> i64 (export "g_digest"): FNV-1a 64 over whole words: the 63 words past the refusals, then, where
-;; a start stands, the draws, the own sums and $F5 of the scene's molecules (referee `Mirror::g_digest`).
+;; a start stands, the draws, the own sums and $F5 of the scene's molecules, and where a rate of the noise is over
+;; 0.0 the baths' draws (referee `Mirror::g_digest`).
 (func $g_digest (export "g_digest") (result i64)
   (local $h i64) (local $n i32)
   (local.set $h (call $g_eat (i64.const 0xcbf29ce484222325) (i32.add (global.get $GW5) (i32.const 8)) (i32.const 63)))
@@ -1119,7 +1314,11 @@
       (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
       (local.set $h (call $g_eat (local.get $h) (global.get $g_DRAW) (i32.mul (local.get $n) (i32.const 6))))
       (local.set $h (call $g_eat (local.get $h) (global.get $g_OWN) (i32.shl (local.get $n) (i32.const 3))))
-      (local.set $h (call $g_eat (local.get $h) (global.get $F5) (i32.mul (local.get $n) (i32.const 9))))))
+      (local.set $h (call $g_eat (local.get $h) (global.get $F5) (i32.mul (local.get $n) (i32.const 9))))
+      (if (i32.or (f64.gt (f64.load offset=368 (global.get $GW5)) (f64.const 0.0))
+            (f64.gt (f64.load offset=376 (global.get $GW5)) (f64.const 0.0)))
+        (then
+          (local.set $h (call $g_eat (local.get $h) (global.get $g_NOISE) (i32.mul (local.get $n) (i32.const 6))))))))
   (local.get $h))
 
 ;; $g_base() -> i32 (export "g_base"): the spread's one address, for a host that reads its regions.

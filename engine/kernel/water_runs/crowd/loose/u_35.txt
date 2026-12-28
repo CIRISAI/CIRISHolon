@@ -1,0 +1,5 @@
+# the first four of the twelve old walks at 300 K, the same bits, now counted
+coins old_1 300 100 11 7457
+coins old_2 300 100 12 7458
+coins old_3 300 100 13 7459
+coins old_4 300 100 14 7460

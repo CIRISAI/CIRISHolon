@@ -1,0 +1,5 @@
+# 300 K, the loose waters laid back
+coins k300_1 300 100 11 8191 --clean
+coins k300_2 300 100 12 8192 --clean
+coins k300_3 300 100 13 8193 --clean
+coins k300_4 300 100 14 8194 --clean

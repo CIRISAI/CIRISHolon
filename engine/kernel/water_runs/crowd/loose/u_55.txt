@@ -1,0 +1,5 @@
+# 280 K, the loose waters laid back
+coins k280_1 280 100 11 8195 --clean
+coins k280_2 280 100 12 8196 --clean
+coins k280_3 280 100 13 8197 --clean
+coins k280_4 280 100 14 8198 --clean

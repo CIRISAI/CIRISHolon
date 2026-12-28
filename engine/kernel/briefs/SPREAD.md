@@ -11,7 +11,7 @@ trial" was computed outside the tree, and the build reads none. Tier S5g, export
 - **It asks twice.** The law's pass runs on each side. The mean push and the mean turning moment go back on the
   molecule's own place, and the mean of the two potentials is the walk's potential.
 - **It holds four heats.** Travel and the three turnings each have a bath, and each holds its own half-step heat
-  at the bath's temperature. A bath is a factor, or under `g_noise` a step of its own that draws noise (B8'). Each
+  at the bath's temperature. A bath is a factor, or under `g_noise` a step of its own that draws noise (B8', B8''). Each
   bath is steered, so that the kind's mean heat is the bath's.
 - **It reads its own gap.** At every k-th step a third look at the middle reads `V_s − V`, on the spread walk and on
   the classical one, for the free energy by the mean of two ends.
@@ -131,19 +131,22 @@ of the bath's own in the place of its factor, in this order. `e = exp(−g dt)` 
 plus the kind's shift, and 0.0 where that is under 0.0. `a = √(((1 − e²)(ACCEL k_B T_k))/m)`, `m` the molecule's mass
 or the moment. The draws: `ξ` is −√3, +√3 or 0 by the word modulo 6, as B2's three values, whatever the sides' kind.
 Its word is B2's with the key's number `2³² + 6 molecule + motion + 1`, the motions 6 to 8 travel along x, y, z and 9
-to 11 the turnings: bit 32 stands in no side's key, so no bath's draw is a side's. The step is `steps5` as the bath
-finds it. Where the bench holds the drift, travel's draws lose their mean over the molecules, axis by axis: the sum
+to 11 the turnings: bit 32 stands in no side's key, so no bath's draw is a side's. The step is the
+one under way, `steps5 + 1` in the middle of the move. Where the bench holds the drift, travel's draws lose their mean over the molecules, axis by axis: the sum
 from 0.0 over the molecules ascending, over `n`. Then for each molecule `V' = (e V) + (a ξ)` on each axis and
 `ω_k' = (e ω_k) + (a_k ξ_k)`, and a site's velocity gains `(V' − V) + Σ (ω_k' − ω_k)(e_k × d_a)`. The kind's heat is
-half the sum of its heat before the step and of the same form on `Σ V·V'` and `Σ ω_k ω_k'`: `m⟨v (v + v')/2⟩` a
-degree. That heat is what `g_read` gives and what the steer takes. `g_start` sets both rates to 0.0. The draws stand
+half the sum of its heats before the draw and after it. That heat is what `g_read` gives and what the steer takes. `g_start` sets both rates to 0.0. The draws stand
 in a region of their own, six a molecule, and `g_digest` takes them where a rate is over 0.0.
 
-Why that heat. The bath stands after the drift, and the kick that follows is whole. For a spring of frequency `ω`
-that order gives, at any step and rate: the half-step heat before the bath `V = T_k/(1 − s)`,
-`s = (ω dt)²/(2 (1 + e))`; the places' heat `m ω²⟨x²⟩ = V (1 + e)/2`; and so the places' heat is `m⟨v (v + v')/2⟩`.
-A steer on the mean of the heats before and after leaves the places cold by about `(1 − e)/2`: 2.4% for travel and
-9% for the turnings at 5 fs and rates of 10 and 40 a ps. At a rate of 0.0 the form is B8's heat.
+**B8''. The draw stands in the middle of the move.** Where the four baths stand and a rate is over 0.0, the step after
+its kick is: a travel of `dt/2` (`p = old + v (dt/2)`, SHAKE, `v = (p − old)/(dt/2)`); the four baths by B8 and B8',
+on the places and the velocities there, with `e = exp(−g dt)` of the whole step; a travel of `dt/2` from the new
+velocities; then `steps5 + 1`, the forces and the rest. No bath runs at the step's end. A kind whose rate is 0.0 beside
+one whose rate is not has its factor in the middle too. The step's sum `bsum_step` goes on over the two travels and
+`bsum5` takes it over `dt/2`. Where the bench holds the drift, `k_steps` takes the travel's mean off after the step, as
+it did. With both rates at 0.0 the travel is one, the baths stand at the step's end, and every bit is B8's. For a
+spring this step gives the places the bath's heat at every step and rate, and the velocity in the middle has it before
+the draw and after it (`lean/CIRISHolon/Bath.lean`, `mid_keeps`, `mid_place`).
 
 **B9. The sides for the push.** `g_side(σ, sx)` writes the sites of side σ, or of the middle at 0, each molecule
 moved whole by `(sx − 1)` times its middle's centre along x and y.
@@ -176,7 +179,7 @@ the moments and the mass, the four shifts, the hold and the two rates. The refer
 A reading meets a bar `x ± y` where it stands within `y` of `x`. T4's walks and the long walks' T5 are read from
 their logs in `s5g_runs/`.
 
-**The baths' noise**, each bar written in `water_runs/notes/BATHS.md` before its run. The control is the published
+**The baths' noise**, each bar written in `water_runs/notes/BATHS.md` or `BATHS2.md` before its run. The control is the published
 ice at 240 K, 600 molecules, coins, the trial's four widths. T4's walks are N3's at 5 fs.
 
 | test | what | the bar |
@@ -184,15 +187,17 @@ ice at 240 K, 600 molecules, coins, the trial's four widths. T4's walks are N3's
 | N0 the second edition | the second edition's 288 records on this module, the rates at zero | by bits, every record |
 | N1 the noise by bits | the script `noise`, 120 waters, 40 steps, rates of 10 and 40 a ps; the baths' draws by their keys in the gate's whole numbers; the sides' draws beside a walk with rates of zero | by bits |
 | N2 the noise's heats | 120 waters of law 7 at 300 K, widths of zero, rates of 10 and 40, no steer, 20 ps past 2 ps | each kind's mean heat within 1.5 K of 300 K; each kind's fourth moment of velocity over its squared second within 3 errors of 3 |
-| N3 the control | sides of 22.0 and 22.3 Å, 60 ps past 10 ps hot, read from 10 ps: at 5 fs, at 2.5 fs, and at 5 fs with rates of 20 and 80 | 0.925 ± 0.002 g/cm³ where nothing pushes at 5 fs; the three agree within two joint errors, pair by pair; −55.03 ± 0.05 kJ/mol at 22.0 Å |
+| N3 the control | sides of 22.0 and 22.3 Å, 60 ps past 10 ps hot, read from 10 ps: at 5 fs, at 2.5 fs, and at 5 fs with rates of 20 and 80 | at 5 fs 0.925 ± 0.002 g/cm³ where nothing pushes, and 0.9301 ± 0.0020 g/cm³ and −54.90 ± 0.05 kJ/mol at 22.0 Å; at 22.0 Å the three agree within two joint errors in both, pair by pair |
 | N4 the control's heats | the gate's own walk of T5 under the noise, and T5 on every walk of N3 | each kind's mean heat within 1 K of the bath |
-| N5 the noise's cost | a step of 600 waters under the noise over a step of the second edition's, the median of five processes | at most 1.05 |
+| N5 the noise's cost | a step of 600 waters under the noise over a step of the second edition's, the median of five processes | at most 1.10 |
+| N6 the noise's spring | one spring under the step's linear map, no module, at `ω τ` of 0.28, 0.56 and 0.85 and `g τ` of 0.05, 0.2 and 0.8 | `m⟨x²⟩ω²/kT = 1` within 1e-9 |
 
 **Planted faults**, each an edit of texts of one match: one side only; the moment not sent back; the turns about two
 axes with their widths changed over; the free width for all; the classical walk's own springs not read; one bath for
 all (the turnings take travel's factor); a draw's key used twice; the push with the spread stretched; the gap read at
 every pass. For the noise: a rate of zero that still draws; the turnings' draws keyed as travel's; the factor kept
-beside the noise; rates of zero, where the control's reading stands under the bar; a steer with the sign turned.
+beside the noise; the draw at the step's end, on the module and in N6's spring; rates of zero, where the control's
+reading stands under the bar; a steer with the sign turned.
 
 ## 6. First measurements
 | reading | estimate | bar | built if missed |
@@ -243,4 +248,9 @@ Each line is a change of this text made while the kernel was built, with its rea
 12. **A noisy kind's heat is `m⟨v (v + v')/2⟩`** (B8'), where `BATHS.md` writes the mean of the heats before and
    after. Under the mean the control reads −55.436 ± 0.011 kJ/mol at 22.0 Å, 0.41 under N3's bar, and 120 free waters
    in springs have places at 0.909 of the bath at 40 a ps. Under this heat the springs' places read 0.998 to 1.002
-   of the bath, and the control −55.072 ± 0.016 kJ/mol. `water_runs/baths/REPORT.md` holds both.
+   of the bath, and the control −55.072 ± 0.016 kJ/mol. `water_runs/baths/REPORT.md` holds both. Line 13 takes this
+   line back.
+13. **The draw stands in the middle of the move** (B8''), by the leading session's word in
+   `water_runs/notes/BATHS2.md`, which gives the reason and moves N3's bars openly, before any walk of this step. The
+   kind's heat is again the mean of the heats before the draw and after it. N5's bar is 1.10, for the second SHAKE.
+   N6 and two faults are added, sixteen in all.

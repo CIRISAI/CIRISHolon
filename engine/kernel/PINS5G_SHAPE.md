@@ -31,7 +31,7 @@ a new mirror of this tier's module (the spread in `water5::spread5g`). The contr
 | `own` | each molecule's own widths, kept over 50 steps and over 2, their widths read; then the classical walk reading its own springs |
 | `spring` | 120 waters that push on nothing, each centre in a spring of 1,600 kJ/mol/Å², a given width and the molecule's own |
 | `refuse` | every refusal, codes 1, 2, 3, 4, 5, 6 and 8; numbers that are no numbers; a scene of another size |
-| `noise` | the third edition (B8'): coins, the trial's four widths, the baths' noise at 10 and 40 a ps over 40 steps; one kind's rate at 0; the classical walk; the drift free; the rates' bounds, code 4, and no start, code 3 |
+| `noise` | the fourth edition (B8', B8''): coins, the trial's four widths, the baths' noise at 10 and 40 a ps over 40 steps; one kind's rate at 0; the classical walk; the drift free; the rates' bounds, code 4, and no start, code 3 |
 
 ## A step
 

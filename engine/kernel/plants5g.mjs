@@ -1,11 +1,13 @@
-// The planted faults of the spread walk (briefs/SPREAD.md, part 5), fourteen: the sides, 3; the widths, 2; the
-// baths, 1; the draw, 1; the readings, 2; the baths' noise, 5 (water_runs/notes/BATHS.md, N0 to N4). A fault is an
+// The planted faults of the spread walk (briefs/SPREAD.md, part 5), sixteen: the sides, 3; the widths, 2; the
+// baths, 1; the draw, 1; the readings, 2; the baths' noise, 7
+// (water_runs/notes/BATHS.md and BATHS2.md, N0 to N4 and N6). A fault is an
 // edit of a copy of src_s5g/, each text of it of one match. The module is built under its own name and gate5g.mjs is
 // run on it, without the cost and the long walks. A fault is caught when any test is red. A plant that nothing
 // catches is a missing test. The module with no fault is built and read first. Where it reads a test red
 // (water_runs/baths/REPORT.md), a fault is caught by a test that the module with no fault reads green, or by a red
 // test whose words are not the words that the module with no fault leaves there.
-// The fault of N3 edits no text: the gate reads N3's walks at 5 fs from s5g_runs/n3_zero, the same walks with rates
+// The fault of N6 edits no text: the gate forms the spring's map with the draw at the step's end. The fault of N3
+// edits none: the gate reads N3's walks at 5 fs from s5g_runs/n3_zero, the same walks with rates
 // of zero.
 // usage: node plants5g.mjs [name ...]
 // A row is the fault's name, the brief's words, the file, and the edit: each text as it stands and the text in its
@@ -74,6 +76,13 @@ const PLANTS = [
     '(f64.add (f64.sub (local.get $to) (f64.load (i32.add (global.get $g_VC) (local.get $i)))) '
     + '(f64.mul (f64.sub (f64.load offset=0 (global.get $g_LAM)) (f64.const 1.0)) '
     + '(f64.load (i32.add (global.get $g_VC) (local.get $i)))))'],
+  // the four baths run after both halves of the move
+  ['draw_at_end', 'the draw at the step\'s end', '99_water5.wat',
+    '      (drop (call $g_bath (local.get $dt)))\n'
+    + '      (local.set $bsum (call $m_drift (local.get $h) (local.get $rule) (local.get $bsum)))))',
+    '      (local.set $bsum (call $m_drift (local.get $h) (local.get $rule) (local.get $bsum)))\n'
+    + '      (drop (call $g_bath (local.get $dt)))))'],
+  ['spring_at_end', 'the spring\'s draw at the step\'s end', null, { gate: ['--draw', 'end'] }],
   ['rates_zero', 'rates of zero: the reading stands under the bar', null,
     { gate: ['--logs', '--walks5', join(here, 's5g_runs', 'n3_zero')] }],
   // under the noise a kind's shift loses what it gains

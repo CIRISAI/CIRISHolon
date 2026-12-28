@@ -3090,6 +3090,45 @@ impl Mirror {
         p
     }
 
+    /// The drift and SHAKE of a step (SPEC section 3, step 3) over `dt` ps: `p = old + v dt`, SHAKE,
+    /// `v = (p - old) / dt`. Returns `bsum` with this drift's terms added.
+    fn drift(&mut self, dt: f64, ruled: bool, bsum: f64) -> f64 {
+        let n = self.n5;
+        let mut bsum_step = bsum;
+        // a molecule's sites are those below its nsites; under rules 1 and 2 a coarse molecule has no SHAKE and no
+        // velocity rewrite
+        for m in 0..n {
+            let ns = self.nsites(m);
+            if ruled && self.mol[m].coarse != 0 {
+                if self.rule5 == 1 {
+                    for k in 0..ns {
+                        for c in 0..3 {
+                            self.r5[3 * m + k][c] = self.r5[3 * m + k][c] + (self.v5[3 * m + k][c] * dt);
+                        }
+                    }
+                }
+                continue;
+            }
+            let old = [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+            let mut p = old;
+            for k in 0..ns {
+                for c in 0..3 {
+                    p[k][c] = p[k][c] + (self.v5[3 * m + k][c] * dt);
+                }
+            }
+            let (cons, mass) = self.shake_row(m);
+            shake(&mut p, &old, &cons, &mass, &mut self.report);
+            for k in 0..ns {
+                for c in 0..3 {
+                    self.v5[3 * m + k][c] = (p[k][c] - old[k][c]) / dt;
+                }
+                self.r5[3 * m + k] = p[k];
+                bsum_step = bsum_step + (mass[k] * ((p[k][0].abs() + p[k][1].abs()) + p[k][2].abs()));
+            }
+        }
+        bsum_step
+    }
+
     /// `$m_step(dt)` (`tip3p.rs:397`, SPEC section 3, with the frame).
     fn step(&mut self, dt: f64) {
         let n = self.n5;
@@ -3105,7 +3144,6 @@ impl Mirror {
             self.vb5[s] = self.v5[s];
         }
         self.kb5 = self.ekin();
-        let mut bsum_step = 0.0f64;
         // rule 3's rest (Amendment 21 item 8): the sites coarse before the step, by bits
         let rest: Vec<(usize, [f64; 3], [f64; 3])> = if ruled && self.rule5 == 3 {
             (0..n)
@@ -3164,36 +3202,14 @@ impl Mirror {
                 }
             }
         }
-        // 3. the drift and SHAKE, a molecule's sites those below its nsites; under rules 1 and 2 a coarse molecule
-        // has no SHAKE and no velocity rewrite
-        for m in 0..n {
-            let ns = self.nsites(m);
-            if ruled && self.mol[m].coarse != 0 {
-                if self.rule5 == 1 {
-                    for k in 0..ns {
-                        for c in 0..3 {
-                            self.r5[3 * m + k][c] = self.r5[3 * m + k][c] + (self.v5[3 * m + k][c] * dt);
-                        }
-                    }
-                }
-                continue;
-            }
-            let old = [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
-            let mut p = old;
-            for k in 0..ns {
-                for c in 0..3 {
-                    p[k][c] = p[k][c] + (self.v5[3 * m + k][c] * dt);
-                }
-            }
-            let (cons, mass) = self.shake_row(m);
-            shake(&mut p, &old, &cons, &mass, &mut self.report);
-            for k in 0..ns {
-                for c in 0..3 {
-                    self.v5[3 * m + k][c] = (p[k][c] - old[k][c]) / dt;
-                }
-                self.r5[3 * m + k] = p[k];
-                bsum_step = bsum_step + (mass[k] * ((p[k][0].abs() + p[k][1].abs()) + p[k][2].abs()));
-            }
+        // 3. the drift and SHAKE; where the spread's baths draw noise (S5g's fourth edition) the move goes in two
+        // halves, and the baths stand between them
+        let mid = self.g_mid();
+        let h = if mid { 0.5 * dt } else { dt };
+        let mut bsum_step = self.drift(h, ruled, 0.0);
+        if mid {
+            self.g_bath(dt);
+            bsum_step = self.drift(h, ruled, bsum_step);
         }
         // 4.
         self.steps5 += 1;
@@ -3215,11 +3231,11 @@ impl Mirror {
         self.reads_level(common);
         self.etest5 = self.epot5 + self.ekmean5;
         self.elf5 = self.epot5 + (0.5 * (self.kb5 + self.ekin5));
-        self.bsum5 = self.bsum5 + (bsum_step / dt);
+        self.bsum5 = self.bsum5 + (bsum_step / h);
         let w = ((self.elf5 - self.work5) - self.l0_5).abs();
         self.wander5 = fmax(self.wander5, w, &mut self.report);
-        // 5. the bath
-        if self.bath_on5 != 0 && !self.g_bath(dt) {
+        // 5. the bath, where the four with noise have not run in the middle of the move
+        if self.bath_on5 != 0 && !mid && !self.g_bath(dt) {
             let t = fmax(self.temp(), 1.0, &mut self.report);
             let arg = 1.0 + ((dt / self.bath_tau) * ((self.bath_t0 / t) - 1.0));
             let lambda = fmax(arg, 0.0, &mut self.report).sqrt();

@@ -7,7 +7,8 @@
 ;;   each step this fragment lays every molecule twice: shifted and turned one way by a width times a draw, and the
 ;;   other way by as much. The law looks at both. The mean of the two pushes moves the molecule, and the mean of the
 ;;   two potentials is its potential. Four baths hold the heats of travel and of the three turnings, each its own.
-;;   A bath is a factor on its kind's heat, or under g_noise a step of its own that draws noise (B8', third edition).
+;;   A bath is a factor on its kind's heat, or under g_noise a step of its own that draws noise in the middle of the
+;;   move (B8'', fourth edition).
 ;;
 ;; WHY IT EXISTS.
 ;;   Law 7's nuclei are classical bodies in every walk, and the count after the walk takes too much
@@ -22,7 +23,7 @@
 ;;   CIRISHolon/Count.lean, the bounds of the count's energy: h coth h - 1 lies between 0 and h^2 / 3, so a spring's
 ;;   width is at most the free one.
 ;;
-;; SPEC.    engine/kernel/briefs/SPREAD.md, B1 to B11, and B8' (water_runs/notes/BATHS.md).
+;; SPEC.    engine/kernel/briefs/SPREAD.md, B1 to B11, and B8'' (water_runs/notes/BATHS2.md).
 ;; REFEREE. engine/crates/holon-kernel-ref/src/water5/spread5g.rs, on `Mirror`: `g_pass`, `g_bath`, `g_start`,
 ;;          `g_mode`, `g_widths`, `g_own`, `g_baths`, `g_noise`, `g_every`, `g_spring`, `g_fill`, `g_draw`, `g_wide`,
 ;;          `g_width`, `g_side`, `g_read`, `g_digest`, `g_refusals`, `g_why`. Bit for bit.
@@ -733,8 +734,8 @@
 (func $g_rate (param $q i32) (result f64)
   (f64.load offset=368 (i32.add (global.get $GW5) (i32.shl (i32.ne (local.get $q) (i32.const 0)) (i32.const 3)))))
 
-;; $g_noises(held): THE BATHS' DRAWS of the step that stands, into the noise's region (B8'; referee
-;; `Mirror::g_noises` and `bath_word`): six a molecule, motions 6 to 11, each one of three values by its word modulo
+;; $g_noises(held): THE BATHS' DRAWS of the step under way, steps5 + 1 until its forces, into the noise's region (B8';
+;; referee `Mirror::g_noises` and `bath_word`): six a molecule, motions 6 to 11, each one of three values by its word modulo
 ;; 6; where held, travel's draws less their mean over the molecules, axis by axis.
 ;; Reads seed, steps5, n5. Writes the noise's region.
 ;; Must not break: a bath's key has bit 32 of its number set, so it is no side's key at any step; the kind of the
@@ -743,7 +744,7 @@
   (local $of i64) (local $n i32) (local $m i32) (local $q i32) (local $p i32) (local $r i64) (local $c i32)
   (local $s f64) (local $mean f64)
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
-  (local.set $of (call $g_step_word (i64.load offset=672 (global.get $HEAD0))))  ;; steps5
+  (local.set $of (call $g_step_word (i64.add (i64.load offset=672 (global.get $HEAD0)) (i64.const 1))))  ;; steps5
   (local.set $p (global.get $g_NOISE))
   (block $d
     (loop $l
@@ -790,16 +791,28 @@
         (br $l)))
     (br_if $axes (i32.lt_u (local.tee $c (i32.add (local.get $c) (i32.const 1))) (i32.const 3)))))
 
+;; $g_mid() -> i32: 1 where the four baths stand and a rate of the noise is over 0.0: the step's travel goes in two
+;; halves with $g_bath between them (B8''; referee `Mirror::g_mid`).
+(func $g_mid (result i32)
+  (i32.and
+    (i32.and
+      (i32.and (i32.ne (i32.load offset=16 (global.get $GW5)) (i32.const 0))  ;; baths
+        (i32.ne (i32.load offset=728 (global.get $HEAD0)) (i32.const 0)))  ;; bath_on5
+      (call $g_started))
+    (i32.or (f64.gt (call $g_rate (i32.const 0)) (f64.const 0.0))
+      (f64.gt (call $g_rate (i32.const 1)) (f64.const 0.0)))))
+
 ;; $g_bath(dt) -> i32: THE FOUR BATHS in the place of the step's one (B8 and B8'; referee `Mirror::g_bath`). The
 ;; heats of travel and of the three turnings from the half-step velocities. A kind's bath stands at the step's bath
 ;; plus the kind's shift.
 ;;   A kind whose rate of noise is 0.0 has its factor, the step's own lambda on its own heat, and its motion gains
 ;;   (lambda - 1) times itself. Under a hold its shift gains (dt / hold) (bath - heat).
 ;;   A kind whose rate is over 0.0 has a step of the bath's own: v' = e v + a xi, e = exp(-rate dt),
-;;   a = sqrt((1 - e^2) kB T_k ACCEL / m), T_k at 0.0 where it is under 0.0, xi the bath's draw. Its heat is
-;;   m <v (v + v') / 2> a degree, the velocity before the step times the mean of before and after: half the sum of
-;;   the heat before and of the same sum formed on v v'. The bath stands after the drift and before a whole kick, and
-;;   in that place this is the heat of a spring's places at any step and rate. Under a hold the shift gains from it.
+;;   a = sqrt((1 - e^2) kB T_k ACCEL / m), T_k at 0.0 where it is under 0.0, xi the bath's draw. Its heat is half
+;;   the sum of the heats before the draw and after it, and under a hold its shift gains from that heat.
+;;   With a rate over 0.0 the four stand between the two halves of the step's travel ($g_mid), where a spring's
+;;   velocity holds the bath's heat before the draw and after it (lean/CIRISHolon/Bath.lean). With both rates at 0.0
+;;   they stand at the step's end.
 ;;   A site's velocity gains (V' - V) + sum (omega_k' - omega_k) (e_k x arm).
 ;;   dt: the step, ps. Result: 1 where the four have run, 0 where they do not stand, and nothing is written.
 ;; Reads baths, bath_on5, bath_t0, bath_tau, khold, the hold, the rates, $R5, $V5. Writes $V5, ekin5, the heats,
@@ -916,7 +929,7 @@
               (f64.sub (local.get $to) (f64.load (i32.add (global.get $g_VC) (local.get $i)))))
             (br_if $axes (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 8))) (i32.const 24))))
           (f64.store offset=0 (global.get $g_AFT)
-            (f64.add (f64.load offset=0 (global.get $g_AFT)) (call $g_dot (global.get $g_VC) (global.get $g_TO)))))
+            (f64.add (f64.load offset=0 (global.get $g_AFT)) (call $g_dot (global.get $g_TO) (global.get $g_TO)))))
         (else
           (loop $axes
             (f64.store (i32.add (global.get $g_DV) (local.get $i))
@@ -937,7 +950,7 @@
               (f64.sub (local.get $to) (f64.load (i32.add (global.get $g_OM) (local.get $i)))))
             (f64.store offset=8 (i32.add (global.get $g_AFT) (local.get $i))
               (f64.add (f64.load offset=8 (i32.add (global.get $g_AFT) (local.get $i)))
-                (f64.mul (local.get $to) (f64.load (i32.add (global.get $g_OM) (local.get $i))))))
+                (f64.mul (local.get $to) (local.get $to))))
             (br_if $turns (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 8))) (i32.const 24)))))
         (else
           (f64.store offset=0 (global.get $g_DOM)
@@ -968,7 +981,7 @@
         (br_if $sites (i32.lt_u (local.tee $a (i32.add (local.get $a) (i32.const 1))) (i32.const 3))))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
       (br $l)))
-  ;; a bath with noise: its heat is half the sum of the heat before its step and of the sum on v v', and the steer's
+  ;; a bath with noise: its heat is half the sum of the heats before its draw and after it, and the steer's
   (local.set $q (i32.const 0))
   (loop $kinds
     (if (f64.gt (call $g_rate (local.get $q)) (f64.const 0.0))

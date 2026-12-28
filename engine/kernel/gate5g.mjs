@@ -1,11 +1,12 @@
-// The gate of the spread walk (briefs/SPREAD.md, part 5, T0 to T6, and N0 to N5 of the baths' noise).
+// The gate of the spread walk (briefs/SPREAD.md, part 5, T0 to T6, and N0 to N6 of the baths' noise).
 // usage: node gate5g.mjs [kernel_s5g.wasm] [--no-cost] [--no-walks] [--older kernel_s5s.wasm] [--second FILE]
-//          [--logs] [--walks5 DIR]
+//          [--logs] [--walks5 DIR] [--draw middle|end]
 //   --no-cost leaves T6 and N5 unread; --no-walks leaves T3's walks and the long walks' logs unread, and T3 reads
 //   its sums alone (the planted faults' runs); --older names the module whose walk T1 and T6 hold this one to.
 //   --second names a module of the second edition, which N5 times beside this one at rates of zero. --logs reads
 //   N3 and N4 from the long walks' logs under --no-walks too. --walks5 names the folder of N3's walks at 5 fs in the
-//   place of s5g_runs/walks (the planted fault of N3).
+//   place of s5g_runs/walks (the planted fault of N3). --draw end has N6 read the spring with the draw at the
+//   step's end (the planted fault of N6).
 // The referee's own test comes first (cargo test --release -p holon-kernel-ref --test kernel5g_ref).
 // T0 repeats the pins' calls (scripts5g.mjs) and forms the draws again in whole numbers. T1 to T5 hold the module to
 // this file's own arithmetic: the older module's walk, the slope of the spread potential, a spring's closed forms,
@@ -14,6 +15,7 @@
 // N0 holds the second edition's records at rates of zero. N1 repeats the script of the noise and forms the baths'
 // draws again in whole numbers. N2 reads the heats and the velocities' fourth moments under the noise in this
 // file's own arithmetic. N3 and N4 read the control's walks in s5g_runs/. N5 times a step under the noise.
+// N6 reads one spring under the step's linear map, with no module.
 import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -28,14 +30,14 @@ import * as W from './wells5g.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), t0 = performance.now();
 const oi = args.indexOf('--older'), olderPath = resolve(oi < 0 ? join(here, 'kernel_s5s.wasm') : args[oi + 1]);
 const wasmPath = resolve(args.find((a, i) => !a.startsWith('--')
-  && !['--older', '--second', '--walks5'].includes(args[i - 1]))
+  && !['--older', '--second', '--walks5', '--draw'].includes(args[i - 1]))
   ?? join(here, 'kernel_s5g.wasm'));
 const COST = !args.includes('--no-cost'), WALKS = !args.includes('--no-walks');
 const LOGS = WALKS || args.includes('--logs'), named = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
 const secondPath = named('--second'), walks5 = resolve(named('--walks5') ?? join(here, 's5g_runs', 'walks'));
 const NAMES = { T0: 'bits', T1: 'zero', T2: 'a spring', T3: 'the wells', T4: 'a published ice', T5: 'the heats',
   T6: 'the cost', N0: 'the second edition', N1: 'the noise by bits', N2: 'the noise\'s heats',
-  N3: 'the control', N4: 'the control\'s heats', N5: 'the noise\'s cost' };
+  N3: 'the control', N4: 'the control\'s heats', N5: 'the noise\'s cost', N6: 'the noise\'s spring' };
 const GATES = Object.keys(NAMES), fails = {}, reads = {};
 const want = (g, ok, msg) => { if (!ok && !(g in fails)) fails[g] = msg; return ok; };
 const read = (g, msg) => { (reads[g] ??= []).push(msg); };
@@ -509,7 +511,7 @@ if (COST) test('T6', () => {
 });
 else read('T6', 'not read (--no-cost)');
 
-// ---- N0 to N5: the baths' noise (water_runs/notes/BATHS.md, B8') --------------------------------------------------
+// ---- N0 to N6: the baths' noise (water_runs/notes/BATHS2.md, B8'') ------------------------------------------------
 // N0: the second edition's six scripts, by the digest of their calls and records, and this module on them
 const SECOND = 'bf995d56d453ddbb753b3483a0569cecf3054d19b8dc9e760ad9b3f03aea2f25', SIX = 288;
 if (!S.pins) want('N0', false, 'pins5g.json is absent');
@@ -626,22 +628,29 @@ const control = () => N3.map(([what, dir, fs]) => {
 if (LOGS) test('N3', () => {
   const sets = control(), say = (v, k) => `${v[0].toFixed(k)} ± ${v[1].toFixed(k)}`;
   for (const s of sets) {
-    want('N3', s.ice.length >= 2 && s.steps, `${s.dir} holds ${s.ice.length} sides of the control ${s.what}`);
+    want('N3', s.ice.length >= (s === sets[0] ? 2 : 1) && s.ice.some((g) => g.side === 22.0) && s.steps,
+      `${s.dir} holds ${s.ice.length} sides of the control ${s.what}`);
   }
   if ('N3' in fails) return;
-  const rest = sets.map((s) => K.atRest(s.ice)), e = sets.map((s) => K.told(s.ice.find((g) => g.side === 22.0), 2));
-  want('N3', Math.abs(rest[0].rho[0] - 0.925) <= 0.002, `the control reads ${say(rest[0].rho, 4)} g/cm3 where `
-    + 'nothing pushes at 5 fs, the bar 0.925 ± 0.002');
+  const rest = K.atRest(sets[0].ice), at = sets.map((s) => s.ice.find((g) => g.side === 22.0));
+  const [rho, e] = [1, 2].map((c) => at.map((g) => K.told(g, c)));
+  want('N3', Math.abs(rest.rho[0] - 0.925) <= 0.002, `the control reads ${say(rest.rho, 4)} g/cm3 where nothing `
+    + 'pushes at 5 fs, the bar 0.925 ± 0.002');
+  want('N3', Math.abs(rho[0][0] - 0.9301) <= 0.0020, `at 22.0 angstrom the control reads ${say(rho[0], 4)} g/cm3 at `
+    + '5 fs, the bar 0.9301 ± 0.0020');
+  want('N3', Math.abs(e[0][0] + 54.90) <= 0.05, `at 22.0 angstrom the control reads ${say(e[0], 3)} kJ/mol at 5 fs, `
+    + 'the bar -54.90 ± 0.05');
   for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) {
-    const [d, joint] = [rest[i].rho[0] - rest[j].rho[0], Math.hypot(rest[i].rho[1], rest[j].rho[1])];
-    want('N3', Math.abs(d) <= 2.0 * joint, `the control ${sets[i].what} and ${sets[j].what} stand `
-      + `${d.toFixed(4)} g/cm3 apart, ${(Math.abs(d) / joint).toFixed(1)} joint errors, the bar 2`);
+    for (const [v, unit, k] of [[rho, 'g/cm3', 4], [e, 'kJ/mol', 3]]) {
+      const [d, joint] = [v[i][0] - v[j][0], Math.hypot(v[i][1], v[j][1])];
+      want('N3', Math.abs(d) <= 2.0 * joint, `the control ${sets[i].what} and ${sets[j].what} stand `
+        + `${d.toFixed(k)} ${unit} apart, ${(Math.abs(d) / joint).toFixed(1)} joint errors, the bar 2`);
+    }
   }
-  want('N3', Math.abs(e[0][0] + 55.03) <= 0.05, `at 22.0 angstrom the control reads ${say(e[0], 3)} kJ/mol at 5 fs, `
-    + 'the bar -55.03 ± 0.05');
-  read('N3', sets.map((s, i) => `${s.what} (the noise ${s.rates} a ps) ${say(rest[i].rho, 4)} g/cm3 where nothing `
-    + `pushes, at a side of ${say(rest[i].side, 3)} angstrom, and ${say(e[i], 3)} kJ/mol at 22.0 angstrom`)
-    .join('; ') + '; the bars 0.925 ± 0.002 g/cm3 at 5 fs, two joint errors pair by pair, and -55.03 ± 0.05 kJ/mol');
+  read('N3', `${say(rest.rho, 4)} g/cm3 where nothing pushes at 5 fs, at a side of ${say(rest.side, 3)} angstrom; at `
+    + `22.0 angstrom ${sets.map((s, i) => `${s.what} (the noise ${s.rates} a ps) ${say(rho[i], 4)} g/cm3 and `
+      + `${say(e[i], 3)} kJ/mol`).join('; ')}; the bars 0.925 ± 0.002 and 0.9301 ± 0.0020 g/cm3 and -54.90 ± 0.05 `
+    + 'kJ/mol at 5 fs, and two joint errors pair by pair');
 });
 else read('N3', 'not read (--no-walks)');
 // N4: the heats under the noise and the steer: the gate's own walk, and every walk of N3
@@ -683,6 +692,37 @@ if (COST) test('N5', () => {
     : 'this module\'s at rates of zero'}, 600 molecules, the median of five processes`);
 });
 else read('N5', 'not read (--no-cost)');
+// N6: one spring under the step, exactly: the walk (x, v) goes by a map of 2 by 2 and a draw of the bath, and the
+// second moments that the map leaves as they are give m <x^2> omega^2 / kT of the places at the step. Units of
+// omega = 1 and kT / m = 1. end: the draw after the whole move, as the third edition had it
+const springHeat = (wt, gt, end) => {
+  const times = (a, b) => a.map((r) => b[0].map((_, j) => r.reduce((s, x, k) => s + (x * b[k][j]), 0.0)));
+  const turned = (a) => a[0].map((_, j) => a.map((r) => r[j])), keep = Math.exp(-gt);
+  const kick = [[1, 0], [-wt, 1]], move = (t) => [[1, t], [0, 1]], bath = [[1, 0], [0, keep]];
+  const [first, last] = end ? [wt, 0.0] : [0.5 * wt, 0.5 * wt];
+  let map = times(move(last), times(bath, times(move(first), kick)));
+  // the draws' part of a step, then of 2, 4, 8 ... steps
+  let s = times(times(move(last), [[0, 0], [0, 1.0 - (keep * keep)]]), turned(move(last)));
+  for (let i = 0; i < 40; i++) {
+    const more = times(times(map, s), turned(map));
+    s = s.map((r, a) => r.map((x, b) => x + more[a][b]));
+    map = times(map, map);
+  }
+  return s[0][0];
+};
+test('N6', () => {
+  const WT = [0.28, 0.56, 0.85], GT = [0.05, 0.2, 0.8], atEnd = named('--draw') === 'end';
+  // the note's table of the draw at the step's end, a row a rate
+  const TOLD = [[0.9956, 1.0609, 1.1973], [0.9294, 0.9952, 1.1348], [0.7448, 0.8126, 0.9653]];
+  const of = (end) => GT.map((g) => WT.map((w) => springHeat(w, g, end)));
+  const say = (t) => t.map((r) => r.map((x) => x.toFixed(4)).join(', ')).join('; ');
+  const is = of(atEnd), was = of(true), most = Math.max(...is.flat().map((x) => Math.abs(x - 1.0)));
+  want('N6', most <= 1e-9, `the places' heat over the bath's reads ${say(is)}, the bar 1 within 1e-9`);
+  want('N6', was.every((r, i) => r.every((x, j) => Math.abs(x - TOLD[i][j]) <= 5.1e-5)), `the draw at the step's end `
+    + `reads ${say(was)}, the note's table ${say(TOLD)}`);
+  read('N6', `the places of a spring stand at the bath's heat within ${sci(most)} at omega tau ${WT.join(', ')} and `
+    + `g tau ${GT.join(', ')}; with the draw at the step's end they read ${say(was)}`);
+});
 
 for (const g of GATES) {
   console.log(`${g} ${NAMES[g]}: ${g in fails ? `FAIL (${fails[g]})` : `PASS (${(reads[g] ?? []).join('; ')})`}`);

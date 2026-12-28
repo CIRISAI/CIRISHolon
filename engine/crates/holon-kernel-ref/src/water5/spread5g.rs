@@ -12,7 +12,8 @@
 //! the way back          dN = sum d x f,  alpha = sum e_k (e_k.dN) / I_k,  a site takes f + m (alpha x arm)
 //! a spring's width      (kT / k) (f coth f - 1),  f = hbar omega / 2kT;  hbar^2 / (12 m kT) where k is not over 0
 //! a bath with noise     v' = e v + sqrt((1 - e^2) kB T ACCEL / m) xi,  e = exp(-rate dt),  xi one of three values
-//! its heat              m <v (v + v') / 2> a degree: for a spring the heat of its places, at any step and rate
+//! where it stands       between the two halves of the move: a half and SHAKE, the four baths, a half and SHAKE
+//! its heat              the mean of its heats before the draw and after it
 //! ```
 
 use super::law::{Record, LBANK_HEAD, LREC_BYTES};
@@ -422,11 +423,12 @@ impl Mirror {
         self.spread.f(NOISE + 8 * (q != 0) as usize)
     }
 
-    /// The baths' draws of the step that stands (B8'), into the noise's region: six a molecule, each one of three
-    /// values; where `held`, travel's draws less their mean over the molecules, axis by axis.
+    /// The baths' draws of the step under way (B8'), whose number is `steps5 + 1` until its forces, into the noise's
+    /// region: six a molecule, each one of three values; where `held`, travel's draws less their mean over the
+    /// molecules, axis by axis.
     fn g_noises(&mut self, held: bool) {
         let n = self.n5;
-        let of_step = step_word(self.spread.long(SEED) as u64, self.steps5);
+        let of_step = step_word(self.spread.long(SEED) as u64, self.steps5 + 1);
         let z = &mut self.spread.noise;
         for m in 0..n {
             for q in 0..6 {
@@ -729,12 +731,20 @@ impl Mirror {
         (v, [dot(l, fr.x) * g.f(INV), dot(l, fr.y) * g.f(INV + 8), dot(l, fr.z) * g.f(INV + 16)])
     }
 
-    /// `$g_bath(dt) -> i32` (B8, B8'): the four baths in the place of the step's one; false where they do not stand.
+    /// The four baths stand, and a rate of the noise is over 0.0: the step's move goes in two halves with
+    /// [`Mirror::g_bath`] between them (B8'').
+    pub(super) fn g_mid(&self) -> bool {
+        let draws = self.g_rate(0) > 0.0 || self.g_rate(1) > 0.0;
+        self.spread.i(BATHS) != 0 && self.bath_on5 != 0 && self.g_started() && draws
+    }
+
+    /// `$g_bath(dt) -> i32` (B8, B8', B8''): the four baths in the place of the step's one, at the step's end, or in
+    /// the middle of its move where [`Mirror::g_mid`] holds; false where they do not stand.
     /// A kind's bath stands at the step's bath plus the kind's shift. A kind whose rate of noise is 0.0 has its
     /// factor, and its shift gains `(dt / hold) (T - heat)` from the heat that the factor is formed on. A kind whose
     /// rate is over 0.0 has `v' = e v + a xi`: `e = exp(-rate dt)`, `a = sqrt((1 - e^2) kB T_k ACCEL / m)` with
-    /// `T_k` at 0.0 where it is under 0.0. Its heat is `m <v (v + v') / 2>` a degree, the velocity before the step
-    /// times the mean of before and after, which for a spring is the heat of its places; its shift gains from that.
+    /// `T_k` at 0.0 where it is under 0.0. Its heat is the mean of its heats before the draw and after it, and its
+    /// shift gains from that.
     pub(super) fn g_bath(&mut self, dt: f64) -> bool {
         if self.spread.i(BATHS) == 0 || self.bath_on5 == 0 || !self.g_started() {
             return false;
@@ -797,7 +807,7 @@ impl Mirror {
                     to[c] = (keep[0] * v[c]) + (amp[0] * self.spread.noise[6 * m + c]);
                     dv[c] = to[c] - v[c];
                 }
-                after[0] = after[0] + dot(v, to);
+                after[0] = after[0] + dot(to, to);
             } else {
                 for c in 0..3 {
                     dv[c] = (lam[0] - 1.0) * v[c];
@@ -807,7 +817,7 @@ impl Mirror {
                 if rate[1 + k] > 0.0 {
                     let to = (keep[1 + k] * om[k]) + (amp[1 + k] * self.spread.noise[6 * m + 3 + k]);
                     dom[k] = to - om[k];
-                    after[1 + k] = after[1 + k] + (to * om[k]);
+                    after[1 + k] = after[1 + k] + (to * to);
                 } else {
                     dom[k] = (lam[1 + k] - 1.0) * om[k];
                 }

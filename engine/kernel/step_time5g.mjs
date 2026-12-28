@@ -23,8 +23,8 @@ const median = (v) => [...v].sort((a, b) => a - b)[v.length >> 1];
 const cpu = () => { const t = process.cpuUsage(); return (t.user + t.system) / 1e6; };
 // T6's bar: a step of the spread walk over a step of the older module's
 export const BAR = 2.2, STEPS = 20, TURNS = 4, TAU = 0.005;
-// N5's bar: a step under the baths' noise over a step of the second edition's
-export const BAR_NOISE = 1.05, RATES = [10, 40];
+// N5's bar: a step under the baths' noise over a step of the second edition's (BATHS2.md, for the second SHAKE)
+export const BAR_NOISE = 1.10, RATES = [10, 40];
 
 function one(wasm, older, kind, bath, second) {
   const slabs = [older, wasm].map((file) => {

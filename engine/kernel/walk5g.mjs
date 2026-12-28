@@ -10,7 +10,7 @@
 //   whole, the step --tau, 5 fs. HOT and --seed set the walks of a group apart.
 //   --mode spread walks under the two sides' mean. --mode classical walks as it stood and reads the two sides at the
 //   gap's steps. Both stand in the four baths, each steered over --hold ps, 1.
-//   --bath gives the rates of the baths' noise, a ps: travel's, then the three turnings' (BATHS.md, B8'). A kind
+//   --bath gives the rates of the baths' noise, a ps: travel's, then the three turnings' (BATHS2.md, B8''). A kind
 //   whose rate is over 0 has a bath that draws its own noise in the place of its factor. Where the flag is not
 //   given the spread walk has 10,40 and the classical walk 0,0, the factors alone.
 //   --widths own keeps each molecule's own four widths, from its own springs over --keep steps, 200; four numbers

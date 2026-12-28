@@ -3601,108 +3601,19 @@
             (f64.mul (f64.mul (f64.const 2.0) (global.get $m_OH)) (f64.load offset=0 (global.get $CONST5))))))))
   (local.get $ok))
 
-;; $m_step(dt): one leapfrog step with SHAKE, with the frame (SPEC_S5 section 3, `$m_step`; record
-;; `step`, tip3p.rs:397).
-;;   dt: the step, ps.
-;; 1. framed: the refresh; VB5 <- V5; kb5 <- ekin. 2. THE KICK: a fine site v = v + ((f a) dt),
-;; a = ACCEL / mass[k]; a coarse element as one object. 3. THE TRAVEL: per molecule the old sites held
-;; in locals, p = old + (v dt) in R5, SHAKE, v = (p - old) / dt; bsum_step. 4. steps5 + 1, the forces,
-;; asum5, ekin5, ekmean5, etest5, elf5, bsum5, wander5. 5. the bath. 6. the momentum peak.
-;; Rule 3 (Amendment 21 item 4) goes as rule 2 with $m_rest in the object's place: the coarse set takes no
-;; kick and no move, and its force is summed into the ground's impulse jg5.
-;; Under a frame with rule5 1 or 2 (SPEC_S5 Amendment 18 item 2): no refresh in 1; in 2, rule 2's coarse set is
-;; kicked and moved as one object before the pass; in 3 a coarse molecule has no SHAKE and no rewrite (rule 1
-;; glides it on its element's velocity) and gives bsum_step no term; in 4, after steps5 + 1, THE HAND-OVER:
-;; ekin5 <- ekin, the refresh, kb5 + the refresh's kinetic change, and then the forces.
-;; A molecule's sites are those below its type row's nsites, its masses and constraints the row's
-;; (SPEC_S5 section 10 item 1); a site slot at or above nsites is never written.
-;; Reads and writes the S5 state. Must not break: the order above; old positions held in locals
-;; across the SHAKE; the forces after steps5 + 1; the two-molecule travel only for two molecules of row 0
-;; while row 0 holds water's constants.
-(func $m_step (param $dt f64)
-  (local $two i32) (local $wat i32) (local $row i32) (local $ty i32) (local $last i32)
-  (local $n i32) (local $m i32) (local $k i32) (local $s i32) (local $p i32) (local $pv i32) (local $pf i32)
-  (local $ns i32) (local $w0 f64) (local $w1 f64) (local $w2 f64)
-  (local $a f64) (local $bsum f64) (local $asum f64) (local $t f64) (local $lam f64)
-  (local $qx f64) (local $qy f64) (local $qz f64)
+;; $m_drift(dt, rule, bsum) -> f64: THE TRAVEL of $m_step's step 3 over dt ps, every molecule's.
+;;   dt: the time, ps, a step or half of one. rule: rule5 under a frame, else 0. bsum: the sum it goes on from.
+;; Result: bsum with this travel's terms. Reads and writes $R5 and $V5. Referee `Mirror::drift`.
+;; Must not break: old positions held in locals across the SHAKE; the two-molecule travel only for two molecules of
+;; row 0 while row 0 holds water's constants.
+(func $m_drift (param $dt f64) (param $rule i32) (param $bsum f64) (result f64)
+  (local $two i32) (local $wat i32) (local $row i32) (local $n i32) (local $m i32) (local $p i32) (local $pv i32)
+  (local $ns i32) (local $mm i32) (local $m2 i32) (local $p2 i32) (local $pv2 i32)
   (local $q0x f64) (local $q0y f64) (local $q0z f64)
   (local $q1x f64) (local $q1y f64) (local $q1z f64)
   (local $q2x f64) (local $q2y f64) (local $q2z f64)
-  (local $rule i32) (local $kpre f64) (local $mm i32) (local $m2 i32) (local $p2 i32) (local $pv2 i32)
-  (local $left i32)
   (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
-  ;; 1. the refresh when framed; VB5 <- V5 (72 n bytes, bit for bit); kb5 <- ekin; bsum_step from 0.0
-  ;; rule: rule5 under a frame, else 0. Under rule 1 or 2 the hand-over stands in step 4 and not here
-  (if (i32.load offset=688 (global.get $HEAD0))  ;; framed5
-    (then
-      (local.set $rule (i32.load offset=928 (global.get $HEAD0)))  ;; rule5
-      (if (i32.eqz (local.get $rule))
-        (then (call $m_refresh)))))
-  (call $m_copy (global.get $VB5) (global.get $V5) (i32.mul (local.get $n) (i32.const 72)))
-  ;; a step that leaves a common look holds its potential (briefs/LOOKS.md B4)
-  (local.set $left (i32.eqz (i32.load offset=16 (global.get $OW5))))  ;; s
-  (if (local.get $left)
-    (then (f64.store offset=64 (global.get $OW5) (f64.load offset=752 (global.get $HEAD0)))))  ;; pot, epot5
-  (f64.store offset=832 (global.get $HEAD0) (call $m_ekin))  ;; kb5
-  ;; 2. THE KICK. one pass: molecule m, fine (its sites below nsites) or the lowest member of a coarse element;
-  ;; ns, w0, w1, w2 hold a fine molecule's row's count and masses while the type does not change.
-  ;; Under rule 2 the coarse set is one object, kicked and moved before the pass, which then passes over it
-  (if (i32.eq (local.get $rule) (i32.const 2))
-    (then (call $m_object (local.get $dt))))
-  ;; under rule 3 the coarse set is at rest on the ground (Amendment 21 item 4): its force goes to the
-  ;; ground's impulse, and the pass below kicks no coarse site
-  (if (i32.eq (local.get $rule) (i32.const 3))
-    (then (call $m_rest (local.get $dt))))
-  (local.set $last (i32.const -1))
-  (block $kd
-    (loop $kl
-      (br_if $kd (i32.ge_u (local.get $m) (local.get $n)))
-      (if (i32.eqz (i32.load offset=0 (call $m_mol (local.get $m))))  ;; coarse
-        (then
-          (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
-          (if (i32.ne (local.get $ty) (local.get $last))
-            (then
-              (local.set $last (local.get $ty))
-              (call $m_rowc (local.get $m))
-              (drop)
-              (local.set $w2)
-              (local.set $w1)
-              (local.set $w0)
-              (local.set $ns)))
-          (local.set $k (i32.const 0))
-          ;; one pass: site k at 72 m + 24 k in V5 and in F5, its mass w0, w1 or w2 by k
-          (block $fd
-            (loop $fl
-              (br_if $fd (i32.ge_u (local.get $k) (local.get $ns)))
-              (local.set $s (i32.add (i32.mul (local.get $m) (i32.const 72)) (i32.mul (local.get $k) (i32.const 24))))
-              (local.set $pv (i32.add (global.get $V5) (local.get $s)))
-              (local.set $pf (i32.add (global.get $F5) (local.get $s)))
-              (local.set $a
-                (f64.div (global.get $m_ACCEL)
-                  (select (local.get $w0)
-                    (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
-                    (i32.eqz (local.get $k)))))
-              (f64.store offset=0 (local.get $pv)
-                (f64.add (f64.load offset=0 (local.get $pv))
-                  (f64.mul (f64.mul (f64.load offset=0 (local.get $pf)) (local.get $a)) (local.get $dt))))
-              (f64.store offset=8 (local.get $pv)
-                (f64.add (f64.load offset=8 (local.get $pv))
-                  (f64.mul (f64.mul (f64.load offset=8 (local.get $pf)) (local.get $a)) (local.get $dt))))
-              (f64.store offset=16 (local.get $pv)
-                (f64.add (f64.load offset=16 (local.get $pv))
-                  (f64.mul (f64.mul (f64.load offset=16 (local.get $pf)) (local.get $a)) (local.get $dt))))
-              (local.set $k (i32.add (local.get $k) (i32.const 1)))
-              (br $fl))))
-        (else
-          (if (i32.ne (local.get $rule) (i32.const 2))
-            (then
-              (if (i32.ne (local.get $rule) (i32.const 3))
-                (then
-                  (if (call $m_lowest (local.get $m))
-                    (then (call $m_kick_elem (local.get $m) (local.get $dt))))))))))
-      (local.set $m (i32.add (local.get $m) (i32.const 1)))
-      (br $kl)))
-  ;; 3. THE TRAVEL. one pass: molecule m's old sites held in locals q0x to q2z; p = old + (v dt) per
+  ;; one pass: molecule m's old sites held in locals q0x to q2z; p = old + (v dt) per
   ;; site and axis, written into R5; SHAKE against the old; v = (p - old) / dt; bsum_step gains
   ;; mass[k] ((|p_x| + |p_y|) + |p_z|) per site
   ;; wat: row 0 holds water's constants bit for bit, tested once a step (Amendment 13 item 3)
@@ -3870,6 +3781,115 @@
                       (f64.abs (f64.load offset=64 (local.get $p)))))))))))
       (local.set $m (i32.add (local.get $m) (i32.const 1)))
       (br $dl)))
+  (local.get $bsum))
+
+;; $m_step(dt): one leapfrog step with SHAKE, with the frame (SPEC_S5 section 3, `$m_step`; record
+;; `step`, tip3p.rs:397).
+;;   dt: the step, ps.
+;; 1. framed: the refresh; VB5 <- V5; kb5 <- ekin. 2. THE KICK: a fine site v = v + ((f a) dt),
+;; a = ACCEL / mass[k]; a coarse element as one object. 3. THE TRAVEL: per molecule the old sites held
+;; in locals, p = old + (v dt) in R5, SHAKE, v = (p - old) / dt; bsum_step; two halves about the noisy baths. 4. steps5 + 1, the forces,
+;; asum5, ekin5, ekmean5, etest5, elf5, bsum5, wander5. 5. the bath. 6. the momentum peak.
+;; Rule 3 (Amendment 21 item 4) goes as rule 2 with $m_rest in the object's place: the coarse set takes no
+;; kick and no move, and its force is summed into the ground's impulse jg5.
+;; Under a frame with rule5 1 or 2 (SPEC_S5 Amendment 18 item 2): no refresh in 1; in 2, rule 2's coarse set is
+;; kicked and moved as one object before the pass; in 3 a coarse molecule has no SHAKE and no rewrite (rule 1
+;; glides it on its element's velocity) and gives bsum_step no term; in 4, after steps5 + 1, THE HAND-OVER:
+;; ekin5 <- ekin, the refresh, kb5 + the refresh's kinetic change, and then the forces.
+;; A molecule's sites are those below its type row's nsites, its masses and constraints the row's
+;; (SPEC_S5 section 10 item 1); a site slot at or above nsites is never written.
+;; Reads and writes the S5 state. Must not break: the order above; old positions held in locals
+;; across the SHAKE; the forces after steps5 + 1; the two-molecule travel only for two molecules of row 0
+;; while row 0 holds water's constants.
+(func $m_step (param $dt f64)
+  (local $ty i32) (local $last i32) (local $mid i32) (local $h f64)
+  (local $n i32) (local $m i32) (local $k i32) (local $s i32) (local $pv i32) (local $pf i32)
+  (local $ns i32) (local $w0 f64) (local $w1 f64) (local $w2 f64)
+  (local $a f64) (local $bsum f64) (local $asum f64) (local $t f64) (local $lam f64)
+  (local $qx f64) (local $qy f64) (local $qz f64)
+  (local $rule i32) (local $kpre f64)
+  (local $left i32)
+  (local.set $n (i32.load offset=640 (global.get $HEAD0)))  ;; n5
+  ;; 1. the refresh when framed; VB5 <- V5 (72 n bytes, bit for bit); kb5 <- ekin; bsum_step from 0.0
+  ;; rule: rule5 under a frame, else 0. Under rule 1 or 2 the hand-over stands in step 4 and not here
+  (if (i32.load offset=688 (global.get $HEAD0))  ;; framed5
+    (then
+      (local.set $rule (i32.load offset=928 (global.get $HEAD0)))  ;; rule5
+      (if (i32.eqz (local.get $rule))
+        (then (call $m_refresh)))))
+  (call $m_copy (global.get $VB5) (global.get $V5) (i32.mul (local.get $n) (i32.const 72)))
+  ;; a step that leaves a common look holds its potential (briefs/LOOKS.md B4)
+  (local.set $left (i32.eqz (i32.load offset=16 (global.get $OW5))))  ;; s
+  (if (local.get $left)
+    (then (f64.store offset=64 (global.get $OW5) (f64.load offset=752 (global.get $HEAD0)))))  ;; pot, epot5
+  (f64.store offset=832 (global.get $HEAD0) (call $m_ekin))  ;; kb5
+  ;; 2. THE KICK. one pass: molecule m, fine (its sites below nsites) or the lowest member of a coarse element;
+  ;; ns, w0, w1, w2 hold a fine molecule's row's count and masses while the type does not change.
+  ;; Under rule 2 the coarse set is one object, kicked and moved before the pass, which then passes over it
+  (if (i32.eq (local.get $rule) (i32.const 2))
+    (then (call $m_object (local.get $dt))))
+  ;; under rule 3 the coarse set is at rest on the ground (Amendment 21 item 4): its force goes to the
+  ;; ground's impulse, and the pass below kicks no coarse site
+  (if (i32.eq (local.get $rule) (i32.const 3))
+    (then (call $m_rest (local.get $dt))))
+  (local.set $last (i32.const -1))
+  (block $kd
+    (loop $kl
+      (br_if $kd (i32.ge_u (local.get $m) (local.get $n)))
+      (if (i32.eqz (i32.load offset=0 (call $m_mol (local.get $m))))  ;; coarse
+        (then
+          (local.set $ty (i32.load (i32.add (global.get $MTYPE5) (i32.shl (local.get $m) (i32.const 2)))))  ;; MTYPE5[m]
+          (if (i32.ne (local.get $ty) (local.get $last))
+            (then
+              (local.set $last (local.get $ty))
+              (call $m_rowc (local.get $m))
+              (drop)
+              (local.set $w2)
+              (local.set $w1)
+              (local.set $w0)
+              (local.set $ns)))
+          (local.set $k (i32.const 0))
+          ;; one pass: site k at 72 m + 24 k in V5 and in F5, its mass w0, w1 or w2 by k
+          (block $fd
+            (loop $fl
+              (br_if $fd (i32.ge_u (local.get $k) (local.get $ns)))
+              (local.set $s (i32.add (i32.mul (local.get $m) (i32.const 72)) (i32.mul (local.get $k) (i32.const 24))))
+              (local.set $pv (i32.add (global.get $V5) (local.get $s)))
+              (local.set $pf (i32.add (global.get $F5) (local.get $s)))
+              (local.set $a
+                (f64.div (global.get $m_ACCEL)
+                  (select (local.get $w0)
+                    (select (local.get $w1) (local.get $w2) (i32.eq (local.get $k) (i32.const 1)))
+                    (i32.eqz (local.get $k)))))
+              (f64.store offset=0 (local.get $pv)
+                (f64.add (f64.load offset=0 (local.get $pv))
+                  (f64.mul (f64.mul (f64.load offset=0 (local.get $pf)) (local.get $a)) (local.get $dt))))
+              (f64.store offset=8 (local.get $pv)
+                (f64.add (f64.load offset=8 (local.get $pv))
+                  (f64.mul (f64.mul (f64.load offset=8 (local.get $pf)) (local.get $a)) (local.get $dt))))
+              (f64.store offset=16 (local.get $pv)
+                (f64.add (f64.load offset=16 (local.get $pv))
+                  (f64.mul (f64.mul (f64.load offset=16 (local.get $pf)) (local.get $a)) (local.get $dt))))
+              (local.set $k (i32.add (local.get $k) (i32.const 1)))
+              (br $fl))))
+        (else
+          (if (i32.ne (local.get $rule) (i32.const 2))
+            (then
+              (if (i32.ne (local.get $rule) (i32.const 3))
+                (then
+                  (if (call $m_lowest (local.get $m))
+                    (then (call $m_kick_elem (local.get $m) (local.get $dt))))))))))
+      (local.set $m (i32.add (local.get $m) (i32.const 1)))
+      (br $kl)))
+  ;; 3. THE TRAVEL. Where the spread's baths draw noise it goes in two halves with the four baths between them
+  ;; (water_runs/notes/BATHS2.md, B8''); elsewhere it is one
+  (local.set $mid (call $g_mid))
+  (local.set $h (select (f64.mul (f64.const 0.5) (local.get $dt)) (local.get $dt) (local.get $mid)))
+  (local.set $bsum (call $m_drift (local.get $h) (local.get $rule) (f64.const 0.0)))
+  (if (local.get $mid)
+    (then
+      (drop (call $g_bath (local.get $dt)))
+      (local.set $bsum (call $m_drift (local.get $h) (local.get $rule) (local.get $bsum)))))
   ;; 4. steps5 + 1, then the forces (their ledger row carries the new steps5)
   (i64.store offset=672 (global.get $HEAD0)
     (i64.add (i64.load offset=672 (global.get $HEAD0)) (i64.const 1)))  ;; steps5
@@ -3905,7 +3925,7 @@
       (f64.mul (f64.const 0.5)
         (f64.add (f64.load offset=832 (global.get $HEAD0)) (f64.load offset=760 (global.get $HEAD0))))))  ;; elf5
   (f64.store offset=904 (global.get $HEAD0)
-    (f64.add (f64.load offset=904 (global.get $HEAD0)) (f64.div (local.get $bsum) (local.get $dt))))  ;; bsum5
+    (f64.add (f64.load offset=904 (global.get $HEAD0)) (f64.div (local.get $bsum) (local.get $h))))  ;; bsum5
   (f64.store offset=912 (global.get $HEAD0)
     (f64.max (f64.load offset=912 (global.get $HEAD0))
       (f64.abs
@@ -3913,9 +3933,12 @@
           (f64.sub (f64.load offset=840 (global.get $HEAD0)) (f64.load offset=768 (global.get $HEAD0)))
           (f64.load offset=776 (global.get $HEAD0))))))  ;; wander5
   ;; 5. the bath when on: t = max(temperature, 1.0);
-  ;; lambda = sqrt(max(1.0 + ((dt / tau) ((t0 / t) - 1.0)), 0.0)); every velocity component times lambda
+  ;; lambda = sqrt(max(1.0 + ((dt / tau) ((t0 / t) - 1.0)), 0.0)); every velocity component times lambda.
+  ;; Where the four baths have run in the middle of the move none runs here
   (if (i32.and (i32.ne (i32.load offset=728 (global.get $HEAD0)) (i32.const 0))  ;; bath_on5
-        (i32.eqz (call $g_bath (local.get $dt))))
+        (if (result i32) (local.get $mid)
+          (then (i32.const 0))
+          (else (i32.eqz (call $g_bath (local.get $dt))))))
     (then
       (local.set $t (f64.max (call $m_temp) (f64.const 1.0)))
       (local.set $lam

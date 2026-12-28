@@ -176,7 +176,7 @@ pub fn script(name: &str) -> Vec<Step> {
             reads(&mut v, 5..9);
         }
         "refuse" => refuse(&mut v),
-        // the third edition (water_runs/notes/BATHS.md, B8'): the four baths draw noise, 40 steps at rates of 10 and
+        // the fourth edition (water_runs/notes/BATHS2.md, B8''): the four baths draw noise, 40 steps at rates of 10 and
         // 40 a ps; then one kind's rate at 0.0, the classical walk, the drift free, and the rates' bounds
         "noise" => {
             v.push(noise(10.0, 40.0));

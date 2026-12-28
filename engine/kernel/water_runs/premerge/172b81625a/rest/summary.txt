@@ -1,3 +1,5 @@
 light: 71 pass, 111 skip, 2 fail
   FAIL  the kernel's stakes: each frozen file of kernel/stakes is its freeze commit's text byte for byte (cd engine/kernel/stakes; bash check.sh; a shallow clone needs git fetch --unshallow)
   FAIL  end pages: every declaration digest, number and link on them resolves
+rest: 72 pass, 71 skip, 0 fail
+ended after 53 min on 172b81625a67d4e018c3d9129ef67c56bbd7ac20; files changed in the tree: 0

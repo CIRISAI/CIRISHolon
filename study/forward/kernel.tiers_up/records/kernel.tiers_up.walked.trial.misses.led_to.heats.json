@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.walked.trial.misses.led_to.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.trial.misses"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.walked.heats"
+ },
+ "because": "The trial's waters hold each other 4.4% too weakly at 300 K, with a constant in their law. The final law's have none and are 1.2% too weak."
+}

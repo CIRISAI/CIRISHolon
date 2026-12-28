@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T16:18:46+00:00",
+ "found": "2026-12-28T17:27:18+00:00",
  "says": "The gate of kernel_s5a.wasm catches 26 of the 26 faults planted in the tier.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "7d980c981efb9803986a1f24a32da528953a03856f9a22b6387496ad54fad080"
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S5A_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "791015e8960758c288f0f439a64d9c5a80fa9a6cbcfff5b5dcf513b42e43e76c"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/plants5a.mjs"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/plants5a.mjs"
    },
    "how": "the faults, one a run"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "2970ac5cb04b14bfac2a1331e183e02ad5b3937c32ef499647b0d3e61836174c"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/gate5a.mjs"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/gate5a.mjs"
    },
    "how": "the gate that reads it"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s5a.wasm"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
    },
    "how": "the module that holds the law"
   }

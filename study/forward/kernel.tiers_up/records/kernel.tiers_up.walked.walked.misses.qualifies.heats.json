@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.walked.walked.misses.qualifies.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.walked.misses"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.walked.heats"
+ },
+ "because": "The waters that hold each other nearly as hard as real ones stand too close in the liquid."
+}

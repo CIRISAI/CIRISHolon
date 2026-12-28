@@ -9,18 +9,19 @@
 // electrons' lag behind the moving nuclei, the law that sees a neighbour finer, the nuclei's motion held in counts,
 // the walk that keeps each molecule's spread, the ring of copies that referees that motion, the chain that lays the
 // cube's sheet from a walk, that sheet in counts, that count with the walk's step right, heavy water beside ordinary
-// water, a trial law's walks beside real water, the final law with each part of its answer apart, and the row of the
-// cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on: one
-// pair of molecules solved from end to end, and the fit of the law's numbers. Code only. Each number is read from a
-// module's exports, from a pinned results file or from a run's or a trial's log, and none is typed here.
+// water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
+// beside real water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the
+// trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers.
+// Code only. Each number is read from a module's exports, from a pinned results file or from a run's or a trial's
+// log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
-//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, cells, row, pair_trial and
-//                   crossing_trial
+//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, cells, row,
+//                   pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -81,6 +82,7 @@ const TIER = {
   heavy: { make: heavy, trial: "HEAVY_RESULTS.md", results: "HEAVY_RESULTS.md" },
   trial: { make: trial, trial: "TRIAL_WALKS_RESULTS.md", results: "TRIAL_WALKS_RESULTS.md" },
   final: { make: finalLaw, module: "kernel_s5a.wasm", tag: "5a", results: "S5A_RESULTS.md" },
+  walked: { make: walked, trial: "FINAL_WALKS_RESULTS.md", results: "FINAL_WALKS_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
@@ -1716,7 +1718,7 @@ async function fields(mod) {
     says: `Over every water of ${slabs} slabs a phase the arms' answer to all neighbours holds ${minus(level[0])} ± ${level[1]} kJ/mol a molecule in the kernel's ice at 240 K and ${minus(level[2])} ± ${level[3]} in its liquid at 300 K. In the logarithm of the volume it rises by ${rise[0]} ± ${rise[1]} and ${rise[2]} ± ${rise[3]}.`,
     when: `The slabs are frames of ${WALK}, ${waters} waters each, read at lengths times e^−${lengths} and e^+${lengths}, ${reads} reads in all, and an error is that of the mean over the slabs. A water answers the sum of its neighbours' pulls and its triples' own by the lowest of twenty states, and the neighbours' arms stand at rest. ` +
       `The lone water rests where the inner electrons and light move it, an arm ${shorter} bohr shorter and the angle ${wider} wider. On ${some} reads that adds ${rest[0]} ± ${rest[1]} to ice's level and ${rest[2]} ± ${rest[3]} to the liquid's. A trial before the build had ${minus(onTrial[0])} ± ${onTrial[1]} and ${minus(onTrial[2])} ± ${onTrial[3]}. It had no move of the rest, and it answered on ten states, ` +
-      `which stand above twenty by ${above[0][1]} in ice and ${above[1][1]} in the liquid on ${E.ten_states_less_twenty.molecules} molecules. The final law's rows hold the words of this answer, and no walk of ice or of the liquid on that law is in the tree.`,
+      `which stand above twenty by ${above[0][1]} in ice and ${above[1][1]} in the liquid on ${E.ten_states_less_twenty.molecules} molecules. The final law's rows hold the words of this answer with its others, and that law's walks of ice and of the liquid are told in FINAL_WALKS_RESULTS.md.`,
     grounds: [res, host, file("run", SUMS, "a line a slab, the level and the words with their slopes"), ...[1, 2, 3, 4].map((k) => file("run", kernel(`s4f_runs/slabs_${k}of4.jsonl`), "every water's level and words, a quarter of the reads")), file("run", LIST, "the summed pulls that ten states and twenty answer"),
       wasm, seen, control, own("rests_on", "fields.fresh", "the triples' own pull that the level sums"), own("rests_on", "pulls.pair", "what one neighbour pulls"), file("source", kernel("S4I_RESULTS.md"), "how the inner electrons and light move the lone water's rest"), own("mentions", "spread.walk", "the walk whose frames are read")],
     wrong_if: "run4f.mjs sums, run again on the kept lines, tells another level, or run4f.mjs slabs, run again on the kept frames and these bytes, writes other lines.",
@@ -1860,7 +1862,7 @@ async function inner(mod) {
     when: `${HOW} Light is taken to first order, with the fine-structure number declared. The first number, ${minus(contact)} kJ/mol, stands before the sum of exp(−${V.RATE}(r − ${V.CONTACT})) over the four ways from an oxygen to a ` +
       `hydrogen of the other water, r long. The second, ${minus(oxygens)}, stands before exp(−${V.RATE}(R − ${V.OXYGENS})), R from oxygen to oxygen. Both lengths are in Å, and the form is ` +
       `declared. Each pair is read with the two formed on the other nine tenths, and a pair's two spreads stay together. A pair is bonded where one of the four is under ${BONDED} Å. ` +
-      `On trial the two read ${minus(kept)} ± ${keptOff} kJ/mol a molecule on the kept places of law 7's walk at ${density} g/cm³. The final law's rows hold the word, and no walk of ice or of the liquid on that law is in the tree.`,
+      `On trial the two read ${minus(kept)} ± ${keptOff} kJ/mol a molecule on the kept places of law 7's walk at ${density} g/cm³. The final law's rows hold the word with its others, and that law's walks of ice and of the liquid are told in FINAL_WALKS_RESULTS.md.`,
     grounds: [res, host, file("run", RULE, "the two numbers"), liquid, many, wasm, seen, control, own("rests_on", "inner.liquid", "the word that they carry")],
     wrong_if: "run4i.mjs rule, run again on other pairs of the liquid, leaves twice this.",
     numbers: [num("a contact's number", contact, "kJ/mol"), num("the oxygens' number", oxygens, "kJ/mol"), num("left of the bonded pairs, rms", left, "kJ/mol", bonded),
@@ -5231,7 +5233,7 @@ async function trial(res) {
 // The numbers are S5A_RESULTS.md's, which gate5a.mjs, words5a.mjs and past5a.mjs tell. The line of the arms' three words
 // is solved here again from the kept sums of the slabs, by the normal equations of this file, and a number that the
 // results print otherwise stops the group. The tier has no referee of its own: its text is the spread walk's, and law
-// 7's pins are read on it with law 7's numbers staged. No walk of ice or of the liquid on its record is in the tree.
+// 7's pins are read on it with law 7's numbers staged. The walks on its record are the group `walked`.
 function finalLaw(mod) {
   const whose = TIER.final.results, told = results("final").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
   const minus = (x) => x.replace("-", "−"), bare = (x) => x.replace("-", ""), count = (x) => x.replace(/,/g, ""), A = "(-?[\\d.]+) ± ([\\d.]+)";
@@ -5277,7 +5279,7 @@ function finalLaw(mod) {
 
   const res = file("run", kernel(whose), "the record of the readings"), wasm = file("run", mod, "the module that holds the law"), gate = file("run", kernel("gate5a.mjs"), "the gate that reads it");
   const seen = file("run", reading, "this maker's own solve of the line from the kept sums"), brief = (how) => file("source", kernel("briefs/EIGHT.md"), how), map = file("run", kernel("map5a.json"), "the rows, and who read each word");
-  const planted = counted("final", "plants"), green = counted("final", "gates"), NOWALK = "No walk of ice or of the liquid on this record is in the tree.";
+  const planted = counted("final", "plants"), green = counted("final", "gates"), WALKS = "The walks of ice and of the liquid on this record are told in FINAL_WALKS_RESULTS.md.";
   const AT = `The law's record has the digest ${digest}.`;
 
   statement("final.plants", { found, what: "instrument", about: `the planted faults of ${TIER.final.module}, its rows' host and its words' two hosts`,
@@ -5313,19 +5315,19 @@ function finalLaw(mod) {
     says: `The final law of the kernel's water holds each part of the answer apart. Three numbers with no constant lay the arms' answer of a whole crowd on its pairs and its triples: ${line[0]} ± ${line[1]} of the pairs' word, ${line[2]} ± ${line[3]} of the triples' word of two pulls and ${line[4]} ± ${line[5]} of the triples' own.`,
     when: `${AT} Its rows are law 7's ${pairs} pairs and ${thirds} triples. A pair's line is the sum of six words: the solve, its limit, its step, the arms' answer, the inner electrons with light, and the electrons' lag. A triple's is the sum of three: its third, the arms' answer and what stands past second order. ` +
       `${lagless} pairs of the wall or of far waters have no lag, and ${kept} keep law 7's word of the arms. The three numbers are the least squares over ${ofIce} slabs of ice at 240 K and ${ofLiquid} of the liquid at 300 K, 600 waters each, that stand still. Each slab asks for an energy and for its slope in the logarithm of the volume, at declared widths of ${width} and ${slopeWidth} kJ/mol a molecule, and the errors are by these widths. The line leaves ${leaves} of ${asked}. ` +
-      `That it has no constant is chosen, for a law of waters is nothing where the waters stand apart. The slabs bear that out and do not prove it: a constant left free comes to ${minus(free)} ± ${freeOff} kJ/mol a molecule, and the first number's error is then ${loose}. The line is one for two phases at one temperature each. ${NOWALK}`,
+      `That it has no constant is chosen, for a law of waters is nothing where the waters stand apart. The slabs bear that out and do not prove it: a constant left free comes to ${minus(free)} ± ${freeOff} kJ/mol a molecule, and the first number's error is then ${loose}. The line is one for two phases at one temperature each. ${WALKS}`,
     grounds: [res, HOST, SUMS, seen, file("run", kernel("s4f_runs/words4f.json"), "the three words of every row"), map, wasm, control, brief("choices 9 to 13, the words and the line"), own("rests_on", "fields.slabs", "what a whole slab asks for"), own("rests_on", "inner.rule", "the inner electrons' word"), own("rests_on", "lag.form", "the lag's word"),
       own("rests_on", "fine.fit", "the rows"), own("rests_on", "third.carried", "why a line on every water's words is the same line on the pairs and the triples")],
     wrong_if: "words5a.mjs --hold, run again on the kept words and these bytes, solves another line, or slabs of a third state of water ask for a constant past its error.",
     numbers: [num("of the pairs' word", line[0], "ratio"), num("its error", line[1], "ratio"), num("of the triples' word of two pulls", line[2], "ratio"), num("its error, two pulls", line[3], "ratio"), num("of the triples' own word", line[4], "ratio"), num("its error, own", line[5], "ratio"),
       num("a constant left free", free, "kJ/mol a molecule"), num("its error, the constant", freeOff, "kJ/mol a molecule"), num("the squares that the line leaves", leaves, "of their widths", asked), num("slabs", ofIce + ofLiquid, "slabs")],
     native: { id: "EIGHT.md, choices 11 to 13", label: "the line" },
-    use: { f12: ["premise", "The law that the cube's water is to be walked on next, and how the answer of a whole crowd's arms enters its pairs and triples."] } });
+    use: { f12: ["premise", "The law that the cube's water is walked on, and how the answer of a whole crowd's arms enters its pairs and triples."] } });
 
   statement("final.slabs", { found, about: "what the final law leaves of the energy and of the slope that whole slabs of the kernel's ice and its liquid ask for",
     says: `Formed on ${ofIce + ofLiquid} whole slabs, the final law gives them back what their arms ask for within half an error. It is off by ${minus(off[0])} ± ${off[1]} kJ/mol a molecule in ice at 240 K and by ${minus(off[4])} ± ${off[5]} in the liquid at 300 K.`,
     when: `The line is formed on these same slabs. So this says that three numbers are enough for both phases, and it foretells nothing. ${AT} The law is formed with its words and heard on ${ofIce} slabs a phase of 600 waters that stand still, and an error is the scatter of the ${ofIce} over the root of ${ofIce}. ` +
-      `In the logarithm of the volume it is off by ${minus(off[2])} ± ${off[3]} kJ/mol a molecule in ice and by ${minus(off[6])} ± ${off[7]} in the liquid. The bar is twice the error. What a slab asks for is the kernel's own level of the arms and no measured number. ${NOWALK}`,
+      `In the logarithm of the volume it is off by ${minus(off[2])} ± ${off[3]} kJ/mol a molecule in ice and by ${minus(off[6])} ± ${off[7]} in the liquid. The bar is twice the error. What a slab asks for is the kernel's own level of the arms and no measured number. ${WALKS}`,
     grounds: [res, gate, SUMS, wasm, control, own("rests_on", "final.line", "the line, formed on these slabs"), own("rests_on", "fields.slabs", "what a whole slab asks for")],
     wrong_if: "gate5a.mjs, run again on these bytes, reads L9 red, or fresh slabs of the same two phases ask for more than twice these errors.",
     numbers: [num("off in energy, ice", off[0], "kJ/mol a molecule", ofIce), num("its error, ice", off[1], "kJ/mol a molecule"), num("off in slope, ice", off[2], "kJ/mol a molecule", ofIce), num("the slope's error, ice", off[3], "kJ/mol a molecule"),
@@ -5338,7 +5340,7 @@ function finalLaw(mod) {
     says: `What three waters hold past second order is two strengths and a small rest. The field's own third is ${less}% less than by second order. The far pull's third, C9, stands at ${c9} of law 7's, ${hartrees} hartree bohr⁹. Whole groups of triples that are left out of the forming are missed by ${missed} kJ/mol rms of ${of}.`,
     when: `${fresh} fresh triples of waters are ${SOLVED}, and ${rowsDeep} of law 7's own rows stand beside them. The field's own third is what the charges and the bending of three waters hold less their pairs'. The two strengths and the near third's ${near} numbers are formed together, and the rows hold the near third's. ` +
       `${groups} whole groups are left out in ten folds, and over the folds the field's third runs from ${percent(over[1])} to ${percent(over[0])}% less and C9 from ${over[2]} to ${over[3]} of law 7's. The form leaves ${formed} of the solves that it is formed on. By the results the word binds a molecule of the slabs by ${bare(binds[0])} ± ${binds[1]} kJ/mol harder in ice at 240 K and by ` +
-      `${bare(binds[4])} ± ${binds[5]} in the liquid at 300 K. Those errors are the slabs' scatter alone, the word's own is not in them, and no test of the gate reads the two. The solves are of one space, and what a wider one adds to the far third is not in the word. ${NOWALK}`,
+      `${bare(binds[4])} ± ${binds[5]} in the liquid at 300 K. Those errors are the slabs' scatter alone, the word's own is not in them, and no test of the gate reads the two. The solves are of one space, and what a wider one adds to the far third is not in the word. ${WALKS}`,
     grounds: [res, file("run", kernel("past5a.mjs"), "the program that forms the word"), file("run", kernel("past_runs/solves.jsonl"), "the fresh solves"), file("run", kernel("past_runs/list.json"), "their places"), file("run", PAST, "the word of every triple, and the two strengths"), wasm, control,
       brief("choices 16 to 19, the word past second order"), own("rests_on", "deep.far", "the far pull's third in what CCSD(T) adds"), own("rests_on", "fine.fit", "the rows, and the strength that C9 is told by")],
     wrong_if: "past5a.mjs, run again on the kept solves, forms other strengths, or solves of other triples are missed by twice what the folds leave out.",
@@ -5369,6 +5371,172 @@ function finalLaw(mod) {
   link("deep.push", "led_to", "final.past", "The law's far third is read there as too strong past second order, and here its strength is formed on 1,230 solves.".replace("1,230", big(E.past.solves)), "final");
   link("final.past", "qualifies", "fine.fit", `Law 7 reads the strength of its far third from ${rowsDeep} triples alone. With ${fresh} fresh ones beside them it stands at ${c9} of that.`);
   link("final.line", "qualifies", "trial.misses", `The heats of leaving there add a constant of ${bare(trials)} kJ/mol a molecule that acts on no place. The final law's line has none, for a law of waters is nothing where the waters stand apart.`);
+}
+
+// ---- the final law's walks (FINAL_WALKS_RESULTS.md): S5a's law on S5g's spread walk, beside law 7, a trial's law and real
+// water. The numbers are the results'. What they print of the final law is formed here again from the walks of
+// evidence/final_walks_read.json, each kept there under its log's digest, and a number that comes out otherwise stops
+// the group. The walk's own error is formed the same way from evidence/final_control_read.json, and what the law leaves
+// out is held against evidence/final_remainders_read.json. The logs stand at the commits that the results name.
+function walked(res) {
+  const whose = TIER.walked.results, text = results("walked"), found = since(res, TODAY), LOGS = "engine/kernel/water_runs/crowd/props/ten";
+  const keptIn = (name) => { const f = [OUT, HERE].map((d) => path.join(d, "evidence", name)).find((x) => fs.existsSync(x)); if (!f) throw new Error(`evidence/${name} is absent`); return f; };
+  const kept = keptIn("final_walks_read.json"), outside = keptIn("final_remainders_read.json"), control = keptIn("final_control_read.json"), E = read(kept), wasm = kernel(TIER.final.module);
+  const RT = (kelvin) => 8.31446261815324e-3 * kelvin, MOLE = 0.01801528;
+  const runs = [...text.matchAll(/\| `(claude\/water-runs-(\d+))` \| `([0-9a-f]{40})` \|/g)].map(([, branch, n, commit]) => ({ branch, n: Number(n), commit }));
+  if (runs.length !== Object.keys(E.commits).length || runs.some((r) => E.commits[r.branch] !== r.commit)) throw new Error(`${whose} names other commits than the kept walks`);
+  const [digest, many] = pick(text, /its record's digest is ([0-9a-f]{16})\..*?There are (\d+), made on cloud machines\./, whose);
+  if (E.law.sha256 !== sha(wasm) || E.law.record_digest !== digest) throw new Error(`the kept walks are of another law than ${TIER.final.module}`);
+  if (String(E.walks.length) !== many || E.walks.some((w) => !w.ended)) throw new Error(`${whose} tells ${many} walks, and ${E.walks.filter((w) => w.ended).length} are kept`);
+
+  // the table by the names of its rows: real water's cell, law 7's, the trial law's and the final law's. A cell of a
+  // face's pull has a second number, that of the slabs of 600
+  const table = new Map(fs.readFileSync(res, "utf8").split("\n").filter((l) => l.startsWith("| "))
+    .map((l) => l.split("|").slice(1, 6).map((x) => x.trim())).map(([name, ...cells]) => [name, cells]));
+  const cell = (name, k, second) => {
+    const [a, ae, b, be] = pick(table.get(name)?.[k] ?? "", /^([\d.,]+?)(?: ± ([\d.]+))?(?: \([^)]*\))?(?:, ([\d.]+) ± ([\d.]+))?$/, `the row "${name}" of ${whose}`), [value, error] = second ? [b, be] : [a, ae];
+    return { value, error, said: error ? `${value} ± ${error}` : value };
+  };
+  const row = (name, second) => ({ get real() { return cell(name, 0); }, get seven() { return cell(name, 1); }, get trial() { return cell(name, 2); }, get final() { return cell(name, 3, second); } });
+  const liquid = (kelvin, n = "1,200") => row(`the liquid at ${kelvin} K, a slab of ${n}`), pull = (kelvin, thin) => row(`the pull of a face at ${kelvin} K, mN/m`, thin);
+  const ice = row("ice at 240 K, no faces"), iceOf = (n, kelvin = 240) => row(`ice at ${kelvin} K, a slab of ${n}`);
+  const leaving = (kelvin) => row(`the heat of leaving the liquid at ${kelvin} K, no faces, kJ/mol`), holds = row("the liquid's heat capacity, 280 to 360 K, no faces, J/(kg K)");
+
+  // the walks' means by their groups, and each printed number of the final law beside them
+  const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length, sem = (v) => Math.sqrt(v.reduce((s, x) => s + ((x - mean(v)) ** 2), 0) / (v.length * (v.length - 1)));
+  const set = (name) => E.walks.filter((w) => w.name.replace(/_\d+$/, "") === name), of = (name, key) => { const v = set(name).map((w) => w[key]); return [mean(v), sem(v)]; };
+  const bareNumber = (x) => Number(x.replace(/,/g, "")), agree = (what, value, printed) => {
+    if (value.toFixed(printed.split(".")[1]?.length ?? 0) !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the walks give ${value}`);
+  };
+  const agrees = (what, [value, error], c) => { agree(what, value, c.value); agree(`the error of ${what}`, error, c.error); };
+  const bare = (f, a, b) => { const [x, y] = [f(a), f(b)]; return [(2 * x[0]) - y[0], Math.hypot(2 * x[1], y[1])]; };
+  const WALKED = [260, 270, 280, 300, 320, 340, 360], THIN = [280, 300, 360];
+  for (const k of WALKED) { agrees(`the slab of 1,200 at ${k} K`, of(`t${k}`, "g_cm3"), liquid(k).final); agrees(`the pull of the slab of 1,200 at ${k} K`, of(`t${k}`, "face_mn_m"), pull(k).final); }
+  for (const k of THIN) { agrees(`the slab of 600 at ${k} K`, of(`s${k}`, "g_cm3"), liquid(k, "600").final); agrees(`the pull of the slab of 600 at ${k} K`, of(`s${k}`, "face_mn_m"), pull(k, true).final); }
+  // ice where nothing pushes: the line through its two sides, with the walks' errors carried through it
+  const rest = (name) => {
+    const [a, b] = [...new Set(E.walks.filter((w) => w.name.startsWith(name)).map((w) => w.name.replace(/_\d+$/, "")))], [p, pe] = of(a, "push_mpa"), [q, qe] = of(b, "push_mpa");
+    const [x, xe] = of(a, "g_cm3"), [y, ye] = of(b, "g_cm3"), w = p / (p - q), slope = (y - x) / ((p - q) ** 2);
+    return [x + (w * (y - x)), Math.hypot((1 - w) * xe, w * ye, slope * q * pe, slope * p * qe)];
+  };
+  agrees("the ice of 1,200", rest("j240"), iceOf("1,200").final); agrees("the ice with no faces", bare(rest, "j240", "i240"), ice.final);
+  for (const k of [200, 240, 260]) agrees(`the ice of 600 at ${k} K`, rest(`i${k}`), iceOf("600", k).final);
+  // no faces: twice the thick slab less the thin one. A heat of leaving is RT less the potential and the gap, and the
+  // heat capacity their slope with 3R and the heat of the molecules' own bend, laid by hand beside the kernel's lone one
+  const held = (name) => [mean(set(name).map((w) => w.kj_mol + w.gap_kj_mol)), of(name, "kj_mol")[1]], bound = Object.fromEntries(THIN.map((k) => [k, bare(held, `t${k}`, `s${k}`)]));
+  for (const k of THIN) agrees(`the heat of leaving at ${k} K`, [RT(k) - bound[k][0], bound[k][1]], leaving(k).final);
+  const [bend, lone, more] = pick(text, /with 3R for the molecules' moving and turning and ([\d.]+) J\/\(mol K\) for the heat of their own bend, which a walk of stiff molecules leaves out\. The kernel's lone bend asks for ([\d.]+), (\d+) J\/\(kg K\) more/, whose);
+  const tens = (x) => big(10 * Math.round(x / 10)), capacity = [((1000 * ((bound[360][0] - bound[280][0]) / 80)) + (3000 * RT(1)) + Number(bend)) / MOLE, (1000 * Math.hypot(bound[360][1], bound[280][1])) / 80 / MOLE];
+  if (tens(capacity[0]) !== holds.final.value || tens(capacity[1]) !== holds.final.error) throw new Error(`${whose} has ${holds.final.said} for the heat capacity, and the walks give ${capacity.join(" ± ")}`);
+  const quantum = 0.01196265658 * read(kernel("arms4d.json")).lone.colours[0], warmth = (kelvin) => quantum / (Math.exp(quantum / RT(kelvin)) - 1), bends = (1000 * (warmth(360) - warmth(280))) / 80;
+  agree("the heat of the kernel's lone bend", bends, lone); agree("what it adds", (bends - Number(bend)) / MOLE, more);
+
+  // the words of the finding, and the shares that the table gives for them
+  const share = (c, real) => 100 * ((bareNumber(c.value) / bareNumber(real.value)) - 1), low = (c, real) => -share(c, real);
+  const over = pick(text, /In slabs of 1,200 waters it stands ([\d.]+) ± ([\d.]+)% over real water's density at 360 K, ([\d.]+) ± ([\d.]+)% over it at 300 K, ([\d.]+) ± ([\d.]+)% at 280 K and ([\d.]+) ± ([\d.]+)% at 260 K\./, whose);
+  const off = Object.fromEntries([360, 300, 280, 260].map((k, i) => { const r = liquid(k); agrees(`the liquid over real water at ${k} K, in %`, [share(r.final, r.real), (100 * Number(r.final.error)) / Number(r.real.value)], { value: over[2 * i], error: over[(2 * i) + 1] }); return [k, `${over[2 * i]} ± ${over[(2 * i) + 1]}%`]; }));
+  const [thins, thinsOff, realThins, within] = pick(text, /It thins from 300 to 360 K by ([\d.]+) ± ([\d.]+)%, and real water by ([\d.]+)%\. The trial law's liquid stands nearer from 260 to 340 K, within about ([\d.]+)% in slabs of 600/, whose), [warm, hot] = [of("t300", "g_cm3"), of("t360", "g_cm3")];
+  agrees("the thinning, in %", [100 * (1 - (hot[0] / warm[0])), (100 * (hot[0] / warm[0])) * Math.hypot(hot[1] / hot[0], warm[1] / warm[0])], { value: thins, error: thinsOff }); agree("real water's thinning, in %", low(liquid(360).real, liquid(300).real), realThins);
+  const [iceOff] = pick(text, /\*\*Its ice at 240 K is ([\d.]+)% too light\.\*\*/, whose); agree("the ice, in %", low(ice.final, ice.real), iceOff);
+  const closes = (bareNumber(ice.final.value) - bareNumber(ice.seven.value)) / (bareNumber(ice.real.value) - bareNumber(ice.seven.value));
+  if (closes.toFixed(2) !== "0.75") throw new Error(`the final law closes ${closes} of law 7's gap in ice, and the statement says three quarters`);
+  const lows = pick(text, /The heat of leaving the liquid is ([\d.]+)% low at 280 K, ([\d.]+)% low at 300 K and ([\d.]+)% low at 360 K\. Under the trial law it is ([\d.]+)% low at 300 K and ([\d.]+)% at 360 K\. The liquid's heat capacity from 280 to 360 K is (\d+)% low/, whose);
+  [[280, "final"], [300, "final"], [360, "final"], [300, "trial"], [360, "trial"]].forEach(([k, law], i) => agree(`the heat of leaving at ${k} K under the ${law} law, in %`, low(leaving(k)[law], leaving(k).real), lows[i])); agree("the heat capacity, in %", low(holds.final, holds.real), lows[5]);
+  const [least, most, densest, climbs, climbsOff, level, stands, standsOff] = pick(text, /From 280 down to 260 K the density stays between ([\d.]+) and ([\d.]+) g\/cm³\. Real water is densest near (\d+) K\. At 270 K the density still climbs when the walks end, by ([\d.]+) ± ([\d.]+) g\/cm³ in 10 ps\. At 260 K it stands level past (\d+) ps, at ([\d.]+) ± ([\d.]+)\./, whose);
+  const cold = [260, 270, 280].map((k) => of(`t${k}`, "g_cm3")[0]); agree("the least from 280 to 260 K", Math.min(...cold), least); agree("the most from 280 to 260 K", Math.max(...cold), most);
+  const free = pick(text, /By the rule the liquid would read ([\d.]+) ± ([\d.]+) g\/cm³ at 280 K, ([\d.]+)% over real water's, ([\d.]+) ± ([\d.]+) at 300 K and ([\d.]+) ± ([\d.]+) at 360 K\./, whose), dense = (name) => of(name, "g_cm3");
+  [[280, 0], [300, 3], [360, 5]].forEach(([k, i]) => agrees(`the liquid with no faces at ${k} K`, bare(dense, `t${k}`, `s${k}`), { value: free[i], error: free[i + 1] })); agree("the liquid with no faces over real water at 280 K, in %", share({ value: free[0] }, liquid(280).real), free[2]);
+  // what the law leaves out, by size: the table's cells beside the kept rows. A sign is a word, and a size that prints as zero has none
+  const parts = read(outside).rows, size = (what, [value, error], printed) => {
+    const [v, e, way] = pick(printed ?? "", /^([\d.]+)(?: ± ([\d.]+))?%(?: (denser|lighter))?$/, `the row "${what}" of ${whose}`);
+    agree(what, Math.abs(value), v); if ((e === undefined) !== (error === null)) throw new Error(`${whose} and its source differ on the error of ${what}`); if (e) agree(`the error of ${what}`, error, e);
+    if (way !== (Number(v) === 0 ? undefined : value > 0 ? "denser" : "lighter")) throw new Error(`${whose} has another sign for ${what} than its source`);
+    return `${v}${e ? ` ± ${e}` : ""}%`;
+  };
+  const sizes = parts.map((r) => ({ what: r.what, ice: size(r.what, r.ice.density, table.get(r.what)?.[1]), liquid: size(r.what, r.liquid.density, table.get(r.what)?.[2]) }));
+  const [noise] = parts, largest = parts.every((r) => Math.abs(r.liquid.density[0]) <= Math.abs(noise.liquid.density[0]));
+  if (!largest || !noise.what.startsWith("the noise of the solved triples")) throw new Error("the largest part that the law leaves out is another than the statement says");
+
+  // the walk's own error: another water's liquid by the spread walk and by a ring of eight copies, each mean formed again
+  // from its walks, and that water's ice by both ways as the ring's own results print it
+  const ways = read(control).groups, both = (g, key) => { const v = g.rows.map((r) => r[key]); return [mean(v), sem(v)]; }, joint = (a, b) => [a[0] - b[0], Math.hypot(a[1], b[1])];
+  for (const g of ways) {
+    if (g.rows.length !== g.walks || g.rows.some((r) => r.ps <= g.read_past_ps)) throw new Error(`${g.name} keeps other walks than it tells`);
+    ["density", "energy"].forEach((key, i) => { const [value, error] = pick(table.get(g.name)?.[1 + i] ?? "", /^(−?[\d.]+) ± ([\d.]+)$/, `the row "${g.name}" of ${whose}`); agrees(`${g.name}, its ${key}`, both(g, key), { value: value.replace("−", "-"), error }); });
+  }
+  const [, thin, ring8] = ["the spread walk, 1,200 waters", "the spread walk, 600 waters", "a ring of eight copies, 600 waters"].map((name) => { const g = ways.find((x) => x.name === name); if (!g) throw new Error(`the control keeps no ${name}`); return g; });
+  const [higher, higherOff, higherShare, higherShareOff, deeper, deeperOff, icePart, icePartOff, iceSpread, iceSpreadOff, iceRing, iceRingOff] =
+    pick(text, /In the same slab the ring stands ([\d.]+) ± ([\d.]+) g\/cm³ higher, ([\d.]+) ± ([\d.]+)%, and ([\d.]+) ± ([\d.]+) kJ\/mol a molecule deeper\. In ice at 240 K the two ways differ by ([\d.]+) ± ([\d.]+)%, and there the spread walk is the denser: ([\d.]+) ± ([\d.]+) g\/cm³ beside the ring's ([\d.]+) ± ([\d.]+)/, whose);
+  const step = joint(both(ring8, "density"), both(thin, "density")), base = both(thin, "density")[0], fall = joint(both(thin, "energy"), both(ring8, "energy"));
+  agrees("the ring over the spread walk", step, { value: higher, error: higherOff }); agrees("the ring over the spread walk, in %", step.map((x) => (100 * x) / base), { value: higherShare, error: higherShareOff }); agrees("the ring under the spread walk in energy", fall, { value: deeper, error: deeperOff });
+  const [errors] = pick(text, /The reading is of ([\d.]+) errors on four walks of the ring\./, whose); agree("the reading's size in its errors", step[0] / step[1], errors); if (ring8.walks !== 4) throw new Error(`${whose} tells four walks of the ring, and ${ring8.walks} are kept`);
+  const printed = pick(results("ring"), /\| \*\*eight copies, read whole\*\* \|[^*]*\*\*([\d.]+) ± ([\d.]+)\*\* \| \| \*\*the spread walk\*\* \|[^*]*\*\*([\d.]+) ± ([\d.]+)\*\* \|/, TIER.ring.results);
+  if (printed.join() !== [iceRing, iceRingOff, iceSpread, iceSpreadOff].join()) throw new Error(`${whose} has other numbers of the ice's two ways than ${TIER.ring.results}`);
+  const [r8, r8Off, s1, s1Off] = printed.map(Number); agrees("the ice's two ways, in %", [100 * ((s1 - r8) / r8), (100 * Math.hypot(r8Off, s1Off)) / r8], { value: icePart, error: icePartOff });
+
+  const logsOf = (...names) => runs.map((r) => [r, E.walks.filter((w) => w.run === r.n && names.some((n) => w.name.startsWith(n))).map((w) => w.name)]).filter(([, at]) => at.length)
+    .map(([r, at]) => ({ role: "mentions", ref: { place: { repo: REPO, commit: r.commit, path: LOGS, at: at.join(", ") } }, how: `the walks' logs, on the branch ${r.branch}` }));
+  const run = [file("run", res, "the table beside law 7, a trial's law and real water"), file("run", kept, `the ${many} walks one by one, each under its log's digest`), file("run", wasm, "the module that holds the law"), file("run", kernel("walk5g.mjs"), "the walk's program, whose walk and lines the runs' own takes")];
+  const law = [own("rests_on", "final.line", "the law, whose rows hold each part of the answer apart"), own("rests_on", "spread.walk", "the walk"), own("control", "final.gate", "the gate of the law's module, whose one red test is a cost"), own("control", "spread.bits", "the walk's module, held to its referee")];
+  const LAW = `The law is S5a's, by its record ${digest}, and no number of real water enters it or a walk.`, REFERENCE = "Real water's numbers are of its reference equations at 1 atm.";
+  const WALK = "The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. An error is that of the mean over the walks. The logs stand on the branches of the runs, and no gate of this tree reads them.";
+  const AGAIN = "The logs at the named commits, read again past the same picoseconds, give", each = (a, f) => list(a.map(f)), EIGHT = WALKED.filter((k) => set(`t${k}`).length === 8);
+  if (WALKED.some((k) => !EIGHT.includes(k) && set(`t${k}`).length !== 4)) throw new Error("a slab of 1,200 has neither four walks nor eight");
+  const FACES = "No faces is twice the slab of 1,200 waters less the slab of 600.";
+
+  statement("walked.liquid", { found, about: "the density of the kernel's liquid under its final law from 260 to 360 K, beside real water's",
+    says: `Under its final law the kernel's liquid is too dense, most in the cold. In slabs of 1,200 waters it stands ${off[360]} over real water's density at 360 K, ${off[300]} over it at 300 K and ${off[260]} over it at 260 K.`,
+    when: `${LAW} ${WALK} The density is that of the middle half of a slab's height, where the push is the free liquid's. Eight walks stand behind ${each(EIGHT, String)} K and four behind each other temperature. ${REFERENCE} The slabs read ${each(WALKED, (k) => liquid(k).final.said)} g/cm³ at ${each(WALKED, String)} K, ` +
+      `where real water has ${each(WALKED, (k) => liquid(k).real.said)}. From 300 to 360 K the liquid thins by ${thins} ± ${thinsOff}%, and real water by ${realThins}%. At 270 K it still climbs when the walks end, by ${climbs} ± ${climbsOff} g/cm³ in 10 ps. Slabs of 600 read ${each(THIN, (k) => liquid(k, "600").final.said)} at ${each(THIN, String)} K, and in the cold their faces reach their middle. ` +
+      `Twice the thick slab less the thin one is a rule for energies and for ice. Laid on the liquid's density it would give ${free[0]} ± ${free[1]} at 280 K, ${free[2]}% over real water's, and the thick slab's own reading is told instead. The trial's law, whose waters hold each other less, stands nearer from 260 to 340 K: its slabs of 600 are within about ${within}% of real water's density. ` +
+      `The walk's own error on a liquid is read on another water alone, TIP4PQ/2005 at 300 K. There a ring of eight copies stands ${higher} ± ${higherOff} g/cm³ over the spread walk in the same slab of 600, ${errors} errors on four walks of the ring. On that reading the walk makes a liquid lighter and not denser, so this miss is not laid to it.`,
+    grounds: [...run, file("run", control, "the spread walk beside a ring of eight copies, on another water"), ...logsOf("t", "s"), ...law, own("control", "ring.ice", "the two ways on that water's ice"), own("mentions", "trial.liquid", "the trial's liquid beside real water's")],
+    wrong_if: `${AGAIN} another density of a slab, or further walks of this law read one off by three of these errors.`,
+    numbers: [...WALKED.flatMap((k) => [num(`the liquid at ${k} K`, liquid(k).final.value, "g/cm³", set(`t${k}`).length), num(`its error at ${k} K`, liquid(k).final.error, "g/cm³"), num(`real water at ${k} K`, liquid(k).real.value, "g/cm³")]), num("the thinning from 300 to 360 K", thins, "%"), num("real water's thinning", realThins, "%"),
+      num("on another water, a ring of eight copies over the spread walk", higher, "g/cm³"), num("the error of that", higherOff, "g/cm³")],
+    native: { id: "FINAL_WALKS_RESULTS.md, the table", label: "the final law's liquid" },
+    use: { f12: ["test", "The density of the cube's own liquid at seven temperatures, under the law whose rows hold each part of the answer apart, beside real water's."] } });
+
+  statement("walked.ice", { found, about: "the density of the kernel's ice at 240 K under its final law, beside real ice's, and what a slab's faces do to it",
+    says: `Under its final law the kernel's ice at 240 K reads ${ice.final.said} g/cm³ where nothing pushes on it and with no faces, ${iceOff}% lighter than real ice's ${ice.real.said}. Law 7's ice reads ${ice.seven.said} there, so the final law closes three quarters of that gap.`,
+    when: `${LAW} ${WALK} The ice is walked at two sides of its box, two walks each. It is read where nothing pushes, on the line through the two, with the walks' errors carried through that line. The free faces of a slab press its ice: 600 waters read ${iceOf("600").final.said} g/cm³ and 1,200 read ${iceOf("1,200").final.said}. ${FACES} The trial's ice reads ${ice.trial.said} by the same rule. ` +
+      `At 200 and at 260 K slabs of 600 alone are walked. They read ${iceOf("600", 200).final.said} and ${iceOf("600", 260).final.said}, beside real ice's ${iceOf("600", 200).real.said} and ${iceOf("600", 260).real.said}, and their rows hold the faces' press. Real ice is of the equation of Feistel and Wagner, 2006.`,
+    grounds: [...run, ...logsOf("j", "i"), ...law, own("mentions", "trial.ice", "the trial's ice and law 7's")],
+    wrong_if: `${AGAIN} another density of a slab, or a slab thicker than these stands off the line through the two by three of its errors.`,
+    numbers: [["the final law's ice, no faces", ice.final], ["law 7's ice, no faces", ice.seven], ["the final law's ice, 1,200 waters", iceOf("1,200").final], ["the final law's ice, 600 waters", iceOf("600").final]]
+      .flatMap(([name, c]) => [num(name, c.value, "g/cm³"), num(`the error of ${name}`, c.error, "g/cm³")]).concat(num("real ice at 240 K", ice.real.value, "g/cm³")),
+    native: { id: "FINAL_WALKS_RESULTS.md, the table", label: "the final law's ice" },
+    use: { f12: ["limit", "How far the cube's own ice stands off under the final law with its nuclei's spread held, and how much of that a thin slab hides."] } });
+
+  statement("walked.heats", { found, about: "what a molecule takes to leave the kernel's liquid under its final law, and that liquid's heat capacity, beside real water's",
+    says: `Under its final law the kernel's waters hold each other nearly as hard as real ones. A molecule leaves the liquid at 300 K for ${leaving(300).final.said} kJ/mol, ${lows[1]}% under real water's ${leaving(300).real.said}. From 280 to 360 K the liquid's heat capacity is ${holds.final.said} J/(kg K), ${lows[5]}% under real water's ${holds.real.said}.`,
+    when: `${LAW} ${WALK} ${REFERENCE} ${FACES} A heat of leaving is RT less the potential and the gap a molecule. The gap is what the mean of a molecule's two sides holds over its middle, and it stands for the motion that the widths hold. The law has no constant that acts on no place, so nothing is added. At 280 K a molecule leaves for ${leaving(280).final.said} kJ/mol, ${lows[0]}% low, and at 360 K for ` +
+      `${leaving(360).final.said}, ${lows[2]}% low. At 300 K it leaves law 7's liquid for ${leaving(300).seven.said} and the trial's for ${leaving(300).trial.said}. The heat capacity is the slope of the potential and the gap from 280 to 360 K, with 3R for the molecules' moving and turning and ${bend} J/(mol K) laid for the heat of their own bend. The kernel's lone bend asks for ${lone}, ${more} J/(kg K) more, inside the error told. The errors are the potential's alone.`,
+    grounds: [...run, ...logsOf("t280", "t300", "t360", "s"), file("run", kernel("arms4d.json"), "the lone molecule's own bend"), ...law, own("mentions", "trial.misses", "the trial's binding and heat capacity")],
+    wrong_if: `${AGAIN} a number off by more than its error here, or slabs of a third thickness carry the heats to other ones by three of these errors.`,
+    numbers: [...THIN.flatMap((k) => [num(`the heat of leaving at ${k} K`, leaving(k).final.value, "kJ/mol"), num(`its error at ${k} K`, leaving(k).final.error, "kJ/mol"), num(`the heat of leaving at ${k} K, real water`, leaving(k).real.value, "kJ/mol")]),
+      num("the heat capacity from 280 to 360 K", bareNumber(holds.final.value), "J/(kg K)"), num("the error of the heat capacity", holds.final.error, "J/(kg K)"), num("the heat capacity, real water", bareNumber(holds.real.value), "J/(kg K)")],
+    native: { id: "FINAL_WALKS_RESULTS.md, the finding", label: "the binding and the heat" },
+    use: { f12: ["test", "Whether the cube's own water asks for real water's heat to warm and to boil."] } });
+
+  statement("walked.misses", { found, about: "what the kernel's water under its final law does not match in real water: how close its molecules stand, its densest place and its heat capacity",
+    says: `The final law misses real water in three ways. Its liquid is too dense, by ${off[300]} at 300 K and ${off[260]} at 260 K. No densest place shows: from 280 down to 260 K the density stays between ${least} and ${most} g/cm³, where real water is densest near ${densest} K. Its heat capacity is ${lows[5]}% low.`,
+    when: `${LAW} ${WALK} ${REFERENCE} The densities are of slabs of 1,200 waters. No liquid is walked here colder than 260 K. At 270 K the density still climbs when the walks end, by ${climbs} ± ${climbsOff} g/cm³ in 10 ps, and at 260 K it stands level past ${level} ps, at ${stands} ± ${standsOff} g/cm³. The ice at 240 K is ${iceOff}% too light. ` +
+      `The slabs' faces pull by ${each(WALKED, (k) => pull(k).final.said)} mN/m at ${each(WALKED, String)} K, where real water's pull by ${each(WALKED, (k) => pull(k).real.said)}. Slabs of 600 at 280 K pull by ${pull(280, true).final.said}. What the law leaves out is read by size on trial, each part beside the law, and no walk holds any of it. ` +
+      `Of the ${word(parts.length)} parts read the largest on the liquid is the noise of the triples that its map is formed on: ${big(noise.liquid.draws)} fresh draws ask for a liquid ${sizes[0].liquid} lighter. The melting place, the boiling place and the flows are not read here.`,
+    grounds: [...run, file("run", outside, "what the law leaves out, by size, on trial"), ...logsOf("t", "s", "j", "i"), ...law, own("rests_on", "walked.liquid", "the densities"), own("rests_on", "walked.heats", "the heat capacity")],
+    wrong_if: `${AGAIN} a number off by more than its error here, or longer and colder walks of this law read a densest place or real water's density.`,
+    numbers: [num("over real water at 300 K", over[2], "%"), num("its error at 300 K", over[3], "%"), num("over real water at 260 K", over[6], "%"), num("its error at 260 K", over[7], "%"), num("the least from 280 to 260 K", least, "g/cm³"), num("the most from 280 to 260 K", most, "g/cm³"), num("the heat capacity, too low by", lows[5], "%"),
+      ...WALKED.flatMap((k) => [num(`the pull of a face at ${k} K`, pull(k).final.value, "mN/m"), num(`the error of the pull of a face at ${k} K`, pull(k).final.error, "mN/m"), num(`the pull of a face at ${k} K, real water`, pull(k).real.value, "mN/m")])],
+    native: { id: "FINAL_WALKS_RESULTS.md, the finding", label: "too dense, no densest place, the heat" },
+    use: { f12: ["limit", "What the next law of the cube's water has to win past its binding: the density in the cold, the densest place and the heat capacity."] } });
+
+  link("final.line", "led_to", "walked.liquid", "The law whose rows hold each part of the answer apart is the law of these walks of the liquid.", "walked");
+  link("final.line", "led_to", "walked.ice", "The law whose rows hold each part of the answer apart is the law of these walks of ice.", "walked");
+  link("trial.liquid", "led_to", "walked.liquid", "The trial's liquid is walked there beside real water's, and the final law's takes its place here in slabs twice as thick.", "walked");
+  link("trial.ice", "led_to", "walked.ice", "The trial's ice is read there where nothing pushes and with no faces, and the final law's takes its place here by the same rule.", "walked");
+  link("trial.misses", "led_to", "walked.heats", `The trial's waters hold each other ${lows[3]}% too weakly at 300 K, with a constant in their law. The final law's have none and are ${lows[1]}% too weak.`, "walked");
+  link("walked.misses", "qualifies", "walked.heats", "The waters that hold each other nearly as hard as real ones stand too close in the liquid.", "walked");
 }
 
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once

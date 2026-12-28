@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T16:18:46+00:00",
+ "found": "2026-12-28T17:27:18+00:00",
  "says": "The final law of the kernel's water holds each part of the answer apart. Three numbers with no constant lay the arms' answer of a whole crowd on its pairs and its triples: 0.8621 ± 0.0139 of the pairs' word, 1.3256 ± 0.0500 of the triples' word of two pulls and 1.4992 ± 0.0118 of the triples' own.",
  "about": {
   "what": "model",
   "name": "the final law of the kernel's water, whose rows hold each part of the answer apart, and the line that lays the arms' answer on them"
  },
- "when": "The law's record has the digest 0xaa5b41eeeec36cc5. Its rows are law 7's 7,837 pairs and 28,085 triples. A pair's line is the sum of six words: the solve, its limit, its step, the arms' answer, the inner electrons with light, and the electrons' lag. A triple's is the sum of three: its third, the arms' answer and what stands past second order. 677 pairs of the wall or of far waters have no lag, and 705 keep law 7's word of the arms. The three numbers are the least squares over 16 slabs of ice at 240 K and 16 of the liquid at 300 K, 600 waters each, that stand still. Each slab asks for an energy and for its slope in the logarithm of the volume, at declared widths of 0.024 and 0.15 kJ/mol a molecule, and the errors are by these widths. The line leaves 19.7 of 64. That it has no constant is chosen, for a law of waters is nothing where the waters stand apart. The slabs bear that out and do not prove it: a constant left free comes to −0.005 ± 0.079 kJ/mol a molecule, and the first number's error is then 0.125. The line is one for two phases at one temperature each. No walk of ice or of the liquid on this record is in the tree. Unreviewed: no review of this statement is on record.",
+ "when": "The law's record has the digest 0xaa5b41eeeec36cc5. Its rows are law 7's 7,837 pairs and 28,085 triples. A pair's line is the sum of six words: the solve, its limit, its step, the arms' answer, the inner electrons with light, and the electrons' lag. A triple's is the sum of three: its third, the arms' answer and what stands past second order. 677 pairs of the wall or of far waters have no lag, and 705 keep law 7's word of the arms. The three numbers are the least squares over 16 slabs of ice at 240 K and 16 of the liquid at 300 K, 600 waters each, that stand still. Each slab asks for an energy and for its slope in the logarithm of the volume, at declared widths of 0.024 and 0.15 kJ/mol a molecule, and the errors are by these widths. The line leaves 19.7 of 64. That it has no constant is chosen, for a law of waters is nothing where the waters stand apart. The slabs bear that out and do not prove it: a constant left free comes to −0.005 ± 0.079 kJ/mol a molecule, and the first number's error is then 0.125. The line is one for two phases at one temperature each. The walks of ice and of the liquid on this record are told in FINAL_WALKS_RESULTS.md. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "7d980c981efb9803986a1f24a32da528953a03856f9a22b6387496ad54fad080"
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S5A_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "c76df0d1807fbc1137c4264ceee863abd2151e52082d0cedeaf2babc8f25edb1"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/words5a.mjs"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/words5a.mjs"
    },
    "how": "the program that lays the words and holds the line"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "5714e514eb10a6d29ec7d17b7d4b456edf988d3d287a8ec7b7ebe0fca3cb31c2"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s5a_runs/slabs.json"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s5a_runs/slabs.json"
    },
    "how": "each slab's three words and what it asks for"
   },
@@ -53,7 +53,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "f917760c1d821399bc186319206e5ac1b223da92f9e788bf3aea2172b7123a43"
+     "value": "bf8d1328dd3e805961bcb36692ecceb83426e19dcf41d71323222c974577a2be"
     },
     "at": "study/forward/kernel.tiers_up/evidence/s5a_read.json"
    },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "2af6123dad08499f594af574f7d3fa7d8f600473907fe8c5ea2066512ed40b7e"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/words4f.json"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/words4f.json"
    },
    "how": "the three words of every row"
   },
@@ -77,7 +77,7 @@
      "alg": "sha-256",
      "value": "8fea23894f3280526c291e505e7ba85c50bcc9870bcd034d86ca99b99f113d61"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/map5a.json"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/map5a.json"
    },
    "how": "the rows, and who read each word"
   },
@@ -88,7 +88,7 @@
      "alg": "sha-256",
      "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s5a.wasm"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
    },
    "how": "the module that holds the law"
   },
@@ -106,7 +106,7 @@
      "alg": "sha-256",
      "value": "efe41d55b4862f496a6847b802d9f24b4894d52d979dd401fd2867eecca5b0e6"
     },
-    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/briefs/EIGHT.md"
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/briefs/EIGHT.md"
    },
    "how": "choices 9 to 13, the words and the line"
   },

@@ -17,10 +17,10 @@ the kernel's own water under law 7; real water is not set beside any of them her
 | the pass's module | `water_runs/sheet/kernel_row5e.wasm` | the book laid over the fork, 5,301 pages |
 | the gate, the faults, the cost | `gate5e.mjs`, `plants5e.mjs`, `step_time5e.mjs` | green; the faults in part 3 |
 | the pair's second virial | `virial5e.mjs`, `water_runs/sheet/B.json` | part 5 |
-| the pass | `water_runs/sheet/pass.list`, `walk.sh`, `places5e.json`, `pass/` | held for the baths, part 4 |
+| the pass | `water_runs/sheet/pass.list`, `walk.sh`, `places5e.json`, `pass/` | the rehearsal on edition 3b walks, part 4 |
 
 The fork keeps 17 words: four sums a kind (travel, and the turnings about the molecule's own x, y, z) and the count
-of their passes. `g_read(28)` to `g_read(44)` give them. No place, velocity or push moves by them.
+of their passes. `g_read(30)` to `g_read(46)` give them. No place, velocity or push moves by them.
 
 The energy of a row is `3NkT + <V_s> + K`, with `K = (1/2) sum over the kinds of <w dV_s/dw>`, a pass's mean of the
 first row of sums. The referee's test (d) reads the identity `w dV_s/dw = w^2 num` on the walk of 120 waters of law
@@ -92,35 +92,41 @@ A unit's file gains `kept`: the seed, the passes and the steps, and for every ba
 places' own temperature, the temperature of the own widths, `K` a molecule, each kind's mean spring and mean square
 of width, the four heats, the count's own part and S7's ratio.
 
-**The pass is held.** The leading session's word of 27 December, 23:22 and 23:57 UTC: the spread walk's baths
-change, and no unit walks before the tier's fourth edition is named (machine 15, `claude/water-runs-15`; the notes
-`BATHS.md` and `BATHS2.md`). The two messages reached this machine at 00:06 UTC on 28 December. Four units had begun
-at 23:48 on the second edition's baths: `R3:5:0`, `R3:5:1`, `R3:10:0` and `R3:10:1`. They are stopped and their
-lines are taken out; no record of them stands. All 52 units wait.
+**The rehearsal walks, on the interim edition 3b.** The leading session's words of 27 and 28 December: the spread
+walk's baths change. Edition 3b (machine 15, commit 97254e56, `kernel_s5g.wasm` sha256 a29303dc...) draws the baths'
+noise at the step's end, at 10 a ps for travel and 40 a ps for the turnings. The fourth edition moves the draw to the
+middle of the move. The whole pass is walked on 3b as a rehearsal and a first sheet, into `pass3b/`; it is walked
+again on the fourth edition into `pass/`, and the two sheets are then told row by row.
 
-What stands ready for the fourth edition:
+- Four units began at 23:48 on 27 December on the second edition's baths, before the hold reached this machine at
+  00:06. They are stopped and their lines are taken out; no record of them stands.
+- 3b is merged whole. The fork's 17 kept words moved past the page's 512 bytes, to bytes 512 to 647, and `g_read`
+  gives them at 30 to 46; 28 and 29 are the rates of the noise. `g_digest` eats them after the page's 63 words.
+- The referee's test `kernel5e_ref`: 4 of 4. `pins5e.json`: 632 records of 8 scripts, `pin5g`'s seven and `sums`.
+- `kernel_s5e.wasm` sha256 5081b027.... The rehearsal's module is `kernel_row5e_3b.wasm`, sha256 86683002....
+- The gate on 3b, whole, in one run: green. E0 632 records; S1, S2, S3, S7 as in part 2, to the digit; S4 and S4g by
+  bits, S4g also with baths of 10 and 40 a ps; S5 0.00409 kT; S6 the walls 71.5 ± 5.4 and the molecules 88.3 ± 7.1
+  MPa; H1 refused; S8 90.6 against 45.9 ms, 1.97. Part 2's table is the second edition's run.
+- Every line of `pass3b.list` carries `--bath 10,40 --edition 3b-a29303dc`. A unit calls `g_noise` after `g_baths`
+  and writes `kept.noise` and `kept.edition`. A module without the call refuses the unit.
+- Seen on a trial of ice at 3% of its spans on 3b: the places' own temperature, the host's reading between the half
+  steps and the looks, stands 2.3 to 3.2% over the bath's (206, 225, 246, 267 K at baths of 200 to 260 K). On the
+  second edition it stood 2.2% under. The four heats stand on the bath. The own widths follow that reading. The
+  rehearsal's rows carry it.
 
-- Every line of `pass.list` carries `--bath 10,40`, the rates a ps of travel's bath and of the turnings'. A unit calls
-  `g_noise` with them after `g_baths` and writes them as `kept.noise`. A module without the call refuses the unit;
-  `--bath 0,0` walks the second edition's baths on it.
-- The fork's own change to `9z_spread5.wat` is 89 lines, the 17 kept words and their sums in the pass. A three-way
-  join of the third edition's source into it leaves six places to settle by hand: four in the opening comment and two
-  at the file's end. The kept sums are read in the pass, which the new step does not move.
-- When the edition is named: its sources into `src_s5e/`, the referee's flag beside its `g_noise`, the pins, the
-  module, the gate read again whole with its faults, then the pass.
-
-**How another machine walks a share.** A line of `pass.list` is one whole unit, so a share by line number is whole
-units. From `engine/kernel` on this branch: `bash water_runs/sheet/walk.sh 4 SHARE OF` walks the lines whose number,
-from 0, leaves SHARE when divided by OF, four at once. It needs `water_runs/sheet/kernel_row5e.wasm`,
-`places5e.json`, `pass/clock.json`, `pass/R1.json` and `pass/warm.json`, all on the branch, and Node alone. A unit's
-record goes to `water_runs/sheet/pass/<unit>.json` with `<unit>.txt` and, for a unit of `press5v.mjs`, `<unit>.done`;
-those three are what a machine commits. `R1w` (the ten columns read together), `melt5e.mjs` and `readings5e.mjs` run
-on one machine once every record stands in one folder.
+**How another machine walks a share.** A line of the list is one whole unit. From `engine/kernel` on this branch,
+with Node alone: `bash water_runs/sheet/walk.sh 4 SHARE 6 pass3b` walks the lines of `pass3b.list` whose number, from
+0, leaves SHARE over 6, four at once, and passes over a unit whose record stands. It needs `kernel_row5e_3b.wasm`,
+`places5e.json` and `pass3b/`'s `clock.json`, `R1.json` and `warm.json`, all on the branch. A unit's record goes
+to `water_runs/sheet/pass3b/<unit>.json` with `<unit>.txt` and, for a unit of `press5v.mjs`, `<unit>.done`; those
+are what a machine commits. `R1w` (the ten columns read together), `melt5e.mjs` and `readings5e.mjs` run on this
+machine once every record stands in one folder. This machine walks share 0, since 00:37 UTC on 28 December;
+machines 26 to 30 take shares 1 to 5 at the leading session's word.
 
 **A unit's cost.** A step of the spread walk costs 91 ms of one processor for 600 molecules (S8), 2.04 of the
 classical step. On the second edition `R3:5:0` read its first temperature, 500 K, within 16 minutes of its start, beside two
 others. No whole unit of the pass is timed. By the spans of the classical pass at 2.04 times its cost the 52 units
-take 60 processor hours; the fourth edition's second SHAKE adds up to a tenth (`BATHS2.md`, N5's bar).
+take 60 processor hours.
 
 Short trials of each kind of unit, at 3% of the spans, on this machine:
 
@@ -167,9 +173,10 @@ the second order of a width, and the curvature needs no round. This is a choice 
 3. S4's third part, the builder's bytes on the classical readings, is read with the sheet and not in the gate.
 4. E0's line on `pin5g`'s records is the referee's test `kernel5e_ref` (b), and the gate reads the files' digests.
 5. `B`'s springs are the pair's curvatures (part 5).
-6. The second whole run of the gate is owed (part 2); it is made on the fourth edition.
-7. Every unit takes `--bath`, the leading session's word after the brief (part 4). On the module as it stands the
-   gate's lines that walk a unit need `--bath 0,0`.
+6. The second whole run of the gate is made, on edition 3b (part 4).
+7. Every unit takes `--bath` and `--edition`, the leading session's word after the brief (part 4).
+8. The kept words stand at bytes 512 to 647 and at `g_read` 30 to 46, where the brief had 368 to 503 and 28 to 44:
+   edition 3b holds the rates of the noise there. The brief's B2, B4 and B5 are edited in place.
 
 ## 7. Where the sheet's files stand
 

@@ -8,7 +8,7 @@ takes a number from here. The forming is on trial.
 | task | standing |
 |---|---|
 | S5a: the map's host of six words, law 8's text on law 7's numbers | built; the gate 7 of 7 on two runs, its planted faults 11 of 11 |
-| the law's miss at ice's places, one table | read on 848 lines of the list, without the second neighbours' push |
+| the law's miss at ice's places, one table | read on 848 lines of the list and 24 solved here |
 | the first forming with ice's rows | F1 to F3 read; F4 walks |
 | the turning's spring, I6 to I8 | two of five waters |
 | the forming again at half more of the list, and at the whole | waits for the list |
@@ -17,22 +17,22 @@ takes a number from here. The forming is on trial.
 
 `node table.mjs`. The miss is the solve less law 7, times what a middle molecule meets of the kind. The push is the
 slope of that sum in ln V, from places at −2% and +2% in volume: what the solves add to law 7's push. A positive one
-presses the ice together. An error is the scatter over the places over the root of their count. 848 lines of 2,320.
+presses the ice together. An error is the scatter over the places over the root of their count. 872 lines of 2,320.
 
 | source | kind | a molecule meets | places | the miss, kJ/mol a molecule | strained places | its push, MPa |
 |---|---|---|---|---|---|---|
 | ice at rest | a bond | 2.00 | 5 | 0.027 ± 0.012 | 5 | -21 ± 3 |
-| ice at rest | a second neighbour | 6.00 | 6 | -0.008 ± 0.014 | 0 | none |
+| ice at rest | a second neighbour | 6.00 | 6 | -0.008 ± 0.014 | 6 | -11 ± 1 |
 | ice at rest | a triple, both bonds given | 1.00 | 7 | 0.021 ± 0.018 | 6 | 12 ± 6 |
 | ice at rest | a triple, both taken | 1.00 | 6 | -0.036 ± 0.008 | 6 | -20 ± 8 |
 | ice at rest | a triple, one given, one taken | 4.00 | 7 | -0.049 ± 0.040 | 6 | -36 ± 7 |
-| **ice at rest** | **the sum**, 5 kinds, 4 in the push | | | -0.045 ± 0.048 | | -64 ± 13 |
+| **ice at rest** | **the sum**, 5 kinds, 5 in the push | | | -0.045 ± 0.048 | | -75 ± 13 |
 | ice at 240 K | a bond | 1.99 | 4 | 0.053 ± 0.013 | 4 | -10 ± 7 |
-| ice at 240 K | a second neighbour | 5.97 | 6 | 0.066 ± 0.016 | 0 | none |
+| ice at 240 K | a second neighbour | 5.97 | 6 | 0.066 ± 0.016 | 6 | -9 ± 2 |
 | ice at 240 K | a triple, both bonds given | 0.99 | 7 | 0.056 ± 0.033 | 6 | 1 ± 12 |
 | ice at 240 K | a triple, both taken | 1.00 | 6 | -0.038 ± 0.026 | 6 | 2 ± 17 |
 | ice at 240 K | a triple, one given, one taken | 3.98 | 7 | 0.023 ± 0.042 | 6 | -38 ± 13 |
-| **ice at 240 K** | **the sum**, 5 kinds, 4 in the push | | | 0.160 ± 0.063 | | -46 ± 25 |
+| **ice at 240 K** | **the sum**, 5 kinds, 5 in the push | | | 0.160 ± 0.063 | | -54 ± 25 |
 | the liquid at 300 K | a bond | 1.84 | 6 | 0.005 ± 0.023 | 0 | none |
 | the liquid at 300 K | a second neighbour | 4.93 | 4 | 0.047 ± 0.040 | 0 | none |
 | the liquid at 300 K | a triple, both bonds given | 0.87 | 6 | 0.014 ± 0.029 | 0 | none |
@@ -41,12 +41,13 @@ presses the ice together. An error is the scatter over the places over the root 
 | **the liquid at 300 K** | **the sum**, 5 kinds, 0 in the push | | | 0.146 ± 0.113 | | none |
 
 **Law 7 presses ice together too much on the kinds read here, not too little.** The solves push ice at rest apart by
-64 ± 13 MPa more than the law does, and ice at 240 K by 46 ± 25 MPa. By law 7's own stiffness at 60 K, 12.7 GPa
-(`S5S_RESULTS.md`), 64 MPa is 0.5% of the volume at rest. Ice under law 7 is about 2% too light, and right rows at
+75 ± 13 MPa more than the law does, and ice at 240 K by 54 ± 25 MPa. By law 7's own stiffness at 60 K, 12.7 GPa
+(`S5S_RESULTS.md`), 75 MPa is 0.6% of the volume at rest. Ice under law 7 is about 2% too light, and right rows at
 these places make it lighter. So the rows read so far do not hold the gap.
 
-- **The second neighbours' push is not in the sum.** A molecule meets six of them. The list keeps their step at −2%
-  and +2% for its end, so this line solves those 24 steps itself, into `../ice/shares/8/`.
+- **The second neighbours push apart too**, by 11 ± 1 MPa at rest and 9 ± 2 MPa at 240 K. The list keeps their step at
+  −2% and +2% for its end, so this line solved those 24 steps itself, into `../ice/shares/8/`. They stand after the
+  first forming and are not in it.
 - The counts are 4 to 7 places a kind. An error from 5 places is itself known within a third.
 - The liquid's control has no strained places in the list, so it has no push.
 - The liquid's miss is 0.146 ± 0.113 kJ/mol a molecule, and ice's at rest −0.045 ± 0.048.
@@ -121,4 +122,4 @@ The pairs' step takes 3 to 8 kJ/mol a radian squared off the solved springs, 2 t
 
 ## What is not done
 
-F4; the second neighbours' push; the travels' step; the formings on the longer list.
+F4; the travels' step; the formings on the longer list.

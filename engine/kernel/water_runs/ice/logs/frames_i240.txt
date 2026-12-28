@@ -1,0 +1,6 @@
+i240 5 ps; 100 s
+i240 10 ps: -53.624 kJ/mol a molecule, 242.9 K, a cell 7.7307 angstrom tall, 0.9371 g/cm3; 130 s
+i240 15 ps: -53.401 kJ/mol a molecule, 241.2 K, a cell 7.8918 angstrom tall, 0.9180 g/cm3; 158 s
+i240 20 ps: -53.786 kJ/mol a molecule, 243.0 K, a cell 7.7713 angstrom tall, 0.9322 g/cm3; 196 s
+i240 25 ps: -53.630 kJ/mol a molecule, 237.9 K, a cell 7.7776 angstrom tall, 0.9315 g/cm3; 237 s
+4 frames of i240 are in frames/i240.json

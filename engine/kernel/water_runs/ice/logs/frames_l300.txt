@@ -1,0 +1,10 @@
+l300 5 ps; 113 s
+l300 10 ps; 142 s
+l300 15 ps; 173 s
+l300 20 ps; 221 s
+l300 25 ps; 253 s
+l300 30 ps: -43.966 kJ/mol a molecule, 295.7 K, 1.0010 g/cm3 in the middle half; 282 s
+l300 35 ps: -44.952 kJ/mol a molecule, 298.5 K, 0.9949 g/cm3 in the middle half; 313 s
+l300 40 ps: -44.848 kJ/mol a molecule, 301.4 K, 0.9939 g/cm3 in the middle half; 341 s
+l300 45 ps: -44.666 kJ/mol a molecule, 303.1 K, 1.0196 g/cm3 in the middle half; 370 s
+4 frames of l300 are in frames/l300.json

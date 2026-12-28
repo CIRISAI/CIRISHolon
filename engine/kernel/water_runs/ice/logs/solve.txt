@@ -1,0 +1,28 @@
+the list: 1110 solves to go, 0 stand
+the list: 1090 solves to go, 20 stand
+the list: 1082 solves to go, 28 stand
+the list: 2288 solves to go, 32 stand
+20 solves ended, 2265 to go
+40 solves ended, 2245 to go
+60 solves ended, 2225 to go
+80 solves ended, 2205 to go
+100 solves ended, 2185 to go
+120 solves ended, 2165 to go
+140 solves ended, 2145 to go
+160 solves ended, 2125 to go
+180 solves ended, 2105 to go
+200 solves ended, 2085 to go
+220 solves ended, 2065 to go
+240 solves ended, 2045 to go
+260 solves ended, 2025 to go
+280 solves ended, 2005 to go
+300 solves ended, 1985 to go
+the list: 396 solves to go, 346 stand
+20 solves ended, 373 to go
+40 solves ended, 353 to go
+60 solves ended, 333 to go
+80 solves ended, 313 to go
+100 solves ended, 293 to go
+120 solves ended, 273 to go
+140 solves ended, 253 to go
+160 solves ended, 233 to go

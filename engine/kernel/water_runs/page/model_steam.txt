@@ -1,0 +1,8 @@
+ok    250 K, 0.00103 kg/m3, 40 ps: the largest clump held 1 of 512 molecules, and 100% flew alone
+ok    300 K, 0.0271 kg/m3, 40 ps: the largest clump held 2 of 512 molecules, and 100% flew alone
+ok    350 K, 0.274 kg/m3, 40 ps: the largest clump held 2 of 512 molecules, and 100% flew alone
+ok    366 K, 0.504 kg/m3, 40 ps: the largest clump held 3 of 512 molecules, and 98% flew alone
+ok    400 K, 1.47 kg/m3, 40 ps: the largest clump held 3 of 512 molecules, and 96% flew alone
+ok    450 K, 5.20 kg/m3, 40 ps: the largest clump held 7 of 512 molecules, and 86% flew alone
+ok    475 K, 8.76 kg/m3, 40 ps: the largest clump held 6 of 512 molecules, and 80% flew alone
+ok    503 K, 14.8 kg/m3, 40 ps: the largest clump held 11 of 512 molecules, and 67% flew alone

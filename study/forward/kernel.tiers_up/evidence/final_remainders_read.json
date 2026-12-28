@@ -1,0 +1,137 @@
+{
+ "what": "What the final law (record 0xaa5b41eeeec36cc5) leaves out, by size. Every number is computed outside the tree and is on trial.",
+ "units": "energy: kJ/mol a molecule, what is solved less the law; slope: the same by the logarithm of the volume; density: percent, + is denser",
+ "rule": "density by hand = 100 times the slope over 176 kJ/mol a unit of ln V squared (ice at 240 K) or over 38 (the liquid at 300 K)",
+ "rows": [
+  {
+   "what": "the noise of the solved triples that the map is formed on",
+   "how": "fresh triples drawn on whole slabs by their chance, two volumes a draw, solved by the kernel to second order (kernel_s4l.wasm) and never formed on",
+   "ice": {
+    "draws": 3491,
+    "energy": [
+     0.0128,
+     0.0418
+    ],
+    "slope": [
+     0.0724,
+     0.1695
+    ],
+    "density": [
+     0.04,
+     0.1
+    ]
+   },
+   "liquid": {
+    "draws": 12800,
+    "energy": [
+     0.0519,
+     0.0253
+    ],
+    "slope": [
+     -0.1546,
+     0.0895
+    ],
+    "density": [
+     -0.41,
+     0.24
+    ]
+   }
+  },
+  {
+   "what": "a wider space for the pair's pull on the arms",
+   "how": "24 moved places of four bonded pairs: what CCSD(T) holds past second order, in aug-cc-pVTZ less the same in aug-cc-pVDZ (kernel_s4n.wasm). The bonded arm's whole slope grows by 2.4% at 2.664 angstrom and by 0.9% at 2.867; by hand, no error known",
+   "ice": {
+    "density": [
+     0.1,
+     null
+    ]
+   },
+   "liquid": {
+    "density": [
+     0.2,
+     null
+    ]
+   }
+  },
+  {
+   "what": "a water's own stretch and bend together",
+   "how": "34 waters of whole slabs: the answer with the cross terms of a water's own moves less the answer without them",
+   "ice": {
+    "energy": [
+     0.0364,
+     0.0171
+    ],
+    "slope": [
+     0.031,
+     0.067
+    ],
+    "density": [
+     0.02,
+     0.04
+    ]
+   },
+   "liquid": {
+    "energy": [
+     0.0309,
+     0.0113
+    ],
+    "slope": [
+     -0.006,
+     0.051
+    ],
+    "density": [
+     -0.02,
+     0.13
+    ]
+   }
+  },
+  {
+   "what": "a wider space for the pull of three past second order",
+   "how": "20 triples by CCSD(T) in aug-cc-pVTZ on the oxygens beside the small space: +0.037 +- 0.012 of law 7's C9 and +0.0023 +- 0.0005 of the field's own third, laid on both parts' sums over the slabs' draws",
+   "ice": {
+    "energy": [
+     0.0023,
+     0.0058
+    ],
+    "slope": [
+     -0.0102,
+     0.0165
+    ],
+    "density": [
+     -0.006,
+     0.009
+    ]
+   },
+   "liquid": {
+    "energy": [
+     0.0099,
+     0.007
+    ],
+    "slope": [
+     -0.0329,
+     0.0206
+    ],
+    "density": [
+     -0.087,
+     0.054
+    ]
+   }
+  },
+  {
+   "what": "the far pull of three past 14 bohr, and four waters' own far pull",
+   "how": "summed on whole slabs by the law's own strengths; by hand, no error known",
+   "ice": {
+    "density": [
+     0.06,
+     null
+    ]
+   },
+   "liquid": {
+    "density": [
+     0.13,
+     null
+    ]
+   }
+  }
+ ]
+}

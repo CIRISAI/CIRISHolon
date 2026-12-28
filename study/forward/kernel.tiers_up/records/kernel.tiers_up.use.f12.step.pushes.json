@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f12.step.pushes",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.step.pushes"
+ },
+ "task": "CIRISHolon GANTT.md F12: reconcile the scorecard, campaigns and evidence (CAMPAIGNS.md item 28 and the milestone of the water cube)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "Whether the count of the cube's water hears the motion that its walk makes, by a road that no spectrum enters."
+}

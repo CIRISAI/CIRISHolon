@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.spread.walk.led_to.gate",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.spread.walk"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.final.gate"
+ },
+ "because": "The final law stands on that walk's text, and no instruction of it changes."
+}

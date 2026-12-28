@@ -1,0 +1,397 @@
+{
+ "module": "kernel_s5e.wasm",
+ "module_sha256": "7d24537050d45dbf8b93b9bd1a1e344610d3f84c9af41baf36639ae0323f0cb3",
+ "sheet_sha256": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb",
+ "results_sha256": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331",
+ "how": "this maker's own reading of the sheet's records: the two pushes of each dense box in their joint errors and their mean square, and that of the first ten at a bath of 1 a ps; where the ice's free energy meets the liquid's, by all blocks and by halves; the weighted line of the slabs' pushes; and a count of the rows told still",
+ "law": "aa5b41eeeec36cc5",
+ "dense": {
+  "from_g_cm3": 0.65,
+  "rows": [
+   {
+    "box": "0.65",
+    "kelvin": 700,
+    "walls_mpa": [
+     111.541,
+     4.305
+    ],
+    "molecules_mpa": [
+     111.302,
+     0.822
+    ],
+    "apart": 0.054461
+   },
+   {
+    "box": "0.65",
+    "kelvin": 620,
+    "walls_mpa": [
+     56.535,
+     1.288
+    ],
+    "molecules_mpa": [
+     55.938,
+     0.872
+    ],
+    "apart": 0.384221
+   },
+   {
+    "box": "0.78",
+    "kelvin": 580,
+    "walls_mpa": [
+     80.65,
+     5.458
+    ],
+    "molecules_mpa": [
+     81.844,
+     1.255
+    ],
+    "apart": -0.213242
+   },
+   {
+    "box": "0.78",
+    "kelvin": 535,
+    "walls_mpa": [
+     41.823,
+     0.343
+    ],
+    "molecules_mpa": [
+     44.059,
+     2.842
+    ],
+    "apart": -0.781032
+   },
+   {
+    "box": "0.88",
+    "kelvin": 530,
+    "walls_mpa": [
+     123.599,
+     3.824
+    ],
+    "molecules_mpa": [
+     124.238,
+     1.948
+    ],
+    "apart": -0.148775
+   },
+   {
+    "box": "0.88",
+    "kelvin": 455,
+    "walls_mpa": [
+     31.984,
+     2.106
+    ],
+    "molecules_mpa": [
+     35.093,
+     3.237
+    ],
+    "apart": -0.805081
+   },
+   {
+    "box": "0.96",
+    "kelvin": 440,
+    "walls_mpa": [
+     121.413,
+     1.978
+    ],
+    "molecules_mpa": [
+     119.401,
+     1.57
+    ],
+    "apart": 0.796715
+   },
+   {
+    "box": "0.96",
+    "kelvin": 400,
+    "walls_mpa": [
+     70.944,
+     2.624
+    ],
+    "molecules_mpa": [
+     71.136,
+     2.552
+    ],
+    "apart": -0.052666
+   },
+   {
+    "box": "0.96",
+    "kelvin": 365,
+    "walls_mpa": [
+     38.956,
+     1.83
+    ],
+    "molecules_mpa": [
+     37.649,
+     1.944
+    ],
+    "apart": 0.48943
+   },
+   {
+    "box": "0.98",
+    "kelvin": 350,
+    "walls_mpa": [
+     31.157,
+     1.636
+    ],
+    "molecules_mpa": [
+     34.177,
+     3.203
+    ],
+    "apart": -0.839552
+   },
+   {
+    "box": "0.98",
+    "kelvin": 300,
+    "walls_mpa": [
+     13.918,
+     2.755
+    ],
+    "molecules_mpa": [
+     7.803,
+     2.507
+    ],
+    "apart": 1.641575
+   },
+   {
+    "box": "0.981",
+    "kelvin": 350,
+    "walls_mpa": [
+     35.181,
+     3.439
+    ],
+    "molecules_mpa": [
+     33.811,
+     2.752
+    ],
+    "apart": 0.310986
+   },
+   {
+    "box": "0.981",
+    "kelvin": 300,
+    "walls_mpa": [
+     9.397,
+     1.364
+    ],
+    "molecules_mpa": [
+     7.82,
+     1.36
+    ],
+    "apart": 0.81895
+   },
+   {
+    "box": "1.00",
+    "kelvin": 350,
+    "walls_mpa": [
+     65.051,
+     1.865
+    ],
+    "molecules_mpa": [
+     65.367,
+     2.64
+    ],
+    "apart": -0.097868
+   },
+   {
+    "box": "1.00",
+    "kelvin": 300,
+    "walls_mpa": [
+     32.011,
+     1.487
+    ],
+    "molecules_mpa": [
+     28.843,
+     3.308
+    ],
+    "apart": 0.873421
+   },
+   {
+    "box": "1.00",
+    "kelvin": 270,
+    "walls_mpa": [
+     20.706,
+     1.43
+    ],
+    "molecules_mpa": [
+     20.224,
+     0.85
+    ],
+    "apart": 0.289924
+   },
+   {
+    "box": "1.04",
+    "kelvin": 350,
+    "walls_mpa": [
+     138.301,
+     1.098
+    ],
+    "molecules_mpa": [
+     138.597,
+     1.19
+    ],
+    "apart": -0.183256
+   },
+   {
+    "box": "1.04",
+    "kelvin": 300,
+    "walls_mpa": [
+     82.664,
+     1.35
+    ],
+    "molecules_mpa": [
+     83.415,
+     3.9
+    ],
+    "apart": -0.181933
+   },
+   {
+    "box": "1.04",
+    "kelvin": 260,
+    "walls_mpa": [
+     49.779,
+     1.02
+    ],
+    "molecules_mpa": [
+     51.752,
+     2.01
+    ],
+    "apart": -0.875529
+   },
+   {
+    "box": "1.07",
+    "kelvin": 350,
+    "walls_mpa": [
+     207.477,
+     4.296
+    ],
+    "molecules_mpa": [
+     208.536,
+     3.391
+    ],
+    "apart": -0.193624
+   },
+   {
+    "box": "1.07",
+    "kelvin": 300,
+    "walls_mpa": [
+     132.155,
+     1.68
+    ],
+    "molecules_mpa": [
+     133.184,
+     5.58
+    ],
+    "apart": -0.176607
+   },
+   {
+    "box": "1.071",
+    "kelvin": 350,
+    "walls_mpa": [
+     214.504,
+     2.994
+    ],
+    "molecules_mpa": [
+     212.612,
+     2.667
+    ],
+    "apart": 0.471745
+   },
+   {
+    "box": "1.071",
+    "kelvin": 300,
+    "walls_mpa": [
+     131.703,
+     3.027
+    ],
+    "molecules_mpa": [
+     134.686,
+     3.061
+    ],
+    "apart": -0.692815
+   }
+  ],
+  "mean_square": 0.390495,
+  "widen": 1
+ },
+ "dense_at_1_a_ps": {
+  "rows": 23,
+  "mean_square": 1.914932
+ },
+ "melting": {
+  "root_K": [
+   284,
+   4
+  ],
+  "at_K": 268.574,
+  "law7_at_K": 257.617,
+  "ice_and_liquid_250_270": [
+   [
+    {
+     "spread": 4.1388,
+     "law": -0.9628
+    },
+    {
+     "spread": 3.4406,
+     "law": -0.7057
+    }
+   ],
+   [
+    {
+     "spread": 3.7807,
+     "law": -0.9291
+    },
+    {
+     "spread": 3.0931,
+     "law": -0.6609
+    }
+   ]
+  ],
+  "by_halves_K": [
+   268.622,
+   268.529
+  ]
+ },
+ "slabs": {
+  "pushes": [
+   {
+    "kelvin": 420,
+    "push_mpa": [
+     0.6751,
+     0.186
+    ]
+   },
+   {
+    "kelvin": 480,
+    "push_mpa": [
+     1.9465,
+     0.3102
+    ]
+   },
+   {
+    "kelvin": 530,
+    "push_mpa": [
+     3.0814,
+     0.3362
+    ]
+   },
+   {
+    "kelvin": 570,
+    "push_mpa": [
+     7.4024,
+     0.5036
+    ]
+   }
+  ],
+  "slope_K": -4073.881,
+  "slope_error_K": 354.849,
+  "chi_square": 7.946,
+  "freedom": 2,
+  "middle_K": 493.494,
+  "heat_kj_mol": 29.9298,
+  "heat_error_kj_mol": 2.607,
+  "heat_by_the_function_kj_mol": 33.9504
+ },
+ "rows": {
+  "still": 46,
+  "of": 47
+ },
+ "day": "2026-12-28"
+}

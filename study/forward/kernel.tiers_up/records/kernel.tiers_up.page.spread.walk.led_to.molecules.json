@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.page.spread.walk.led_to.molecules",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.spread.walk"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.page.molecules"
+ },
+ "because": "The spread walk's module moves the molecules at the zoom's end, here at classical places."
+}

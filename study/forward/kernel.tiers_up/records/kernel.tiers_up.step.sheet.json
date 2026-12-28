@@ -1,0 +1,162 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.step.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "With the walk's step right the kernel's own water in counts has 0.994 ± 0.001 g/cm³ at 300 K and one atmosphere and boils at 366.8 ± 0.6 K, on trial. The counted sheet of the tree, whose weight takes the step for none, has 0.992 and 365.8.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water in counts with the walk's step right, on trial"
+ },
+ "when": "The same chain lays both sheets from the same walks. Here its 102 heard rows are restated, 35 by their own factor and 67 by a function. The classical column does not move. The water stands 1.73 ± 0.14% under the classical one, where the tree's sheet has 2.00 ± 0.13% and the brief foretold 1.82 ± 0.13%. Its heat of boiling at 300 K stands 7.71 ± 0.04 kJ/mol under, where the tree's has 8.12 ± 0.04. Its ice melts at 254 ± 4 K with 0.889 ± 0.004 g/cm³, where the tree's has 253 and 0.886. No sheet of the cube is laid on these rows. The structure's own answer to the count is left out, so this column too is neither a match with real water nor a miss. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/COUNTED_RESULTS.md"
+   },
+   "how": "the two columns side by side"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a9a513d8781eb634f72f6258b0ae250c8c60aa0d46287c27f6b93c24d0b86e25"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5c_runs/rows.json"
+   },
+   "how": "the rows heard again by both counts, the function, and the 102 rows as read and as restated"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2bbcaaa67f311655433a24084ebc49a92e07ae969fc5fe0fa5517df3877b4ba3"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5c_runs/sheets.txt"
+   },
+   "how": "nine sheets side by side, each laid from its own rows"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c94016f73e01b2cb3826eca1c75b51c2b2cf0b1ec9a31578ca66c2715e2f18b7"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5c_runs/restated.txt"
+   },
+   "how": "the restated sheet's whole reading"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5e57d87449f07bca9bb79f06a7bc77c85c6e1350e9d57a36833c4165ebe1afd3"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/count5v.mjs"
+   },
+   "how": "the program that lays them"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.step.rows"
+   },
+   "how": "the rows as they are restated"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.sheet.water"
+   },
+   "how": "the classical sheet"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.counted.known"
+   },
+   "how": "the program on a known answer"
+  }
+ ],
+ "wrong_if": "The whole pass heard again by the count with the step right moves the density by over three of its errors.",
+ "numbers": [
+  {
+   "name": "density at 300 K, the step right",
+   "value": "0.994",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the same on the tree's sheet",
+   "value": "0.992",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the boiling temperature, the step right",
+   "value": "366.8",
+   "unit": "K"
+  },
+  {
+   "name": "its error, the boiling",
+   "value": "0.6",
+   "unit": "K"
+  },
+  {
+   "name": "the boiling on the tree's sheet",
+   "value": "365.8",
+   "unit": "K"
+  },
+  {
+   "name": "the density under the classical one",
+   "value": "1.73",
+   "unit": "%"
+  },
+  {
+   "name": "the same, as it was foretold",
+   "value": "1.82",
+   "unit": "%"
+  },
+  {
+   "name": "the heat of boiling under the classical one",
+   "value": "7.71",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the melting temperature, the step right",
+   "value": "254",
+   "unit": "K"
+  },
+  {
+   "name": "its error, the melting",
+   "value": "4",
+   "unit": "K"
+  },
+  {
+   "name": "ice where it melts, the step right",
+   "value": "0.889",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "STEP.md, FS7 to FS9",
+  "label": "the counted sheet restated"
+ }
+}

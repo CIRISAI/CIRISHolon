@@ -1,0 +1,174 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.walked.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T21:15:58+00:00",
+ "says": "Under its final law the kernel's ice at 240 K reads 0.9149 ± 0.0008 g/cm³ where nothing pushes on it and with no faces, 0.7% lighter than real ice's 0.9213. Law 7's ice reads 0.8959 ± 0.0005 there, so the final law closes three quarters of that gap.",
+ "about": {
+  "what": "model",
+  "name": "the density of the kernel's ice at 240 K under its final law, beside real ice's, and what a slab's faces do to it"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. An error is that of the mean over the walks. The logs stand on the branches of the runs, and no gate of this tree reads them. The ice is walked at two sides of its box, two walks each. It is read where nothing pushes, on the line through the two, with the walks' errors carried through that line. The free faces of a slab press its ice: 600 waters read 0.9214 ± 0.0004 g/cm³ and 1,200 read 0.9181 ± 0.0004. No faces is twice the slab of 1,200 waters less the slab of 600. The trial's ice reads 0.9068 ± 0.0006 by the same rule. At 200 and at 260 K slabs of 600 alone are walked. They read 0.9249 ± 0.0005 and 0.9184 ± 0.0009, beside real ice's 0.9261 and 0.9186, and their rows hold the faces' press. Real ice is of the equation of Feistel and Wagner, 2006. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/FINAL_WALKS_RESULTS.md"
+   },
+   "how": "the table beside law 7, a trial's law and real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+   },
+   "how": "the 68 walks one by one, each under its log's digest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/walk5g.mjs"
+   },
+   "how": "the walk's program, whose walk and lines the runs' own takes"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ddff6cf8e57ede9a9c94b74e3f1502b5e256450a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "j240w2220_1, j240w2220_2, j240w2235_1, j240w2235_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-47"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0c2cfd8031ae7513eab82fa546ab5ff77cd18b8a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "i240w2220_1, i240w2220_2, i240w2235_1, i240w2235_2, i200w2212_1, i200w2212_2, i200w2230_1, i200w2230_2, i260w2220_1, i260w2220_2, i260w2240_1, i260w2240_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-48"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.gate"
+   },
+   "how": "the gate of the law's module, whose one red test is a cost"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.trial.ice"
+   },
+   "how": "the trial's ice and law 7's"
+  }
+ ],
+ "wrong_if": "The logs at the named commits, read again past the same picoseconds, give another density of a slab, or a slab thicker than these stands off the line through the two by three of its errors.",
+ "numbers": [
+  {
+   "name": "the final law's ice, no faces",
+   "value": "0.9149",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of the final law's ice, no faces",
+   "value": "0.0008",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "law 7's ice, no faces",
+   "value": "0.8959",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of law 7's ice, no faces",
+   "value": "0.0005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the final law's ice, 1,200 waters",
+   "value": "0.9181",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of the final law's ice, 1,200 waters",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the final law's ice, 600 waters",
+   "value": "0.9214",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of the final law's ice, 600 waters",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice at 240 K",
+   "value": "0.9213",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "FINAL_WALKS_RESULTS.md, the table",
+  "label": "the final law's ice"
+ }
+}

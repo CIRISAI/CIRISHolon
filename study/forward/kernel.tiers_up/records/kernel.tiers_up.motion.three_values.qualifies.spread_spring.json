@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.motion.three_values.qualifies.spread_spring",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.three_values"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.motion.spread_spring"
+ },
+ "because": "Two sides are exact for a spring and short at a well's fourth power."
+}

@@ -1,0 +1,102 @@
+sheet5v.bin: 40389 nodes, 40280 elements, 188 rows from 200 to 750 K, 2742544 bytes
+critical temperature                              649.23 ± 8.7153     K
+critical pressure                                 20.242 ± 2.1490     MPa
+critical density                                  0.2406 ± 0.0452     g/cm3
+triple temperature                                268.57 ± 4.1686     K
+triple pressure                                 4.467e-4 ± 1.316e-4   MPa
+vapour at the triple point                      3.602e-6 ± 1.012e-6   g/cm3
+liquid at the triple point                        1.0207 ± 0.0013     g/cm3
+ice at the triple point                           0.9136 ± 0.0011     g/cm3
+heat of melting                                   5.6533 ± 0.1726     kJ/mol
+heat of boiling at the triple point               44.477 ± 0.1485     kJ/mol
+heat of sublimation at the triple point           50.130 ± 0.0980     kJ/mol
+melting line's slope at the triple point         -0.0982 ± 0.0018     K/MPa
+the liquid boils at 1 atm                         374.25 ± 0.7033     K
+ice goes to steam at 1 atm                          none ± none       K
+ice melts at 1 atm                                268.56 ± 4.1686     K
+the liquid boils at 3 MPa                         510.91 ± 1.3443     K
+ice goes to steam at 3 MPa                          none ± none       K
+ice melts at 3 MPa                                268.28 ± 4.1687     K
+the liquid boils at 18.5 MPa                      641.28 ± 3.0217     K
+ice goes to steam at 18.5 MPa                       none ± none       K
+ice melts at 18.5 MPa                             266.70 ± 4.1670     K
+liquid's heat at constant volume                  3828.5 ± 166.44     J/kg/K
+liquid's heat at constant pressure                3829.0 ± 169.32     J/kg/K
+liquid's expansion                              2.974e-5 ± 1.296e-4   1/K
+liquid's stiffness                                1.9536 ± 0.2420     GPa
+sound in the liquid                               1383.6 ± 86.221     m/s
+vapour's heat at constant pressure                1854.0 ± 1.2932     J/kg/K
+sound in the vapour                               406.58 ± 3.1435     m/s
+ice's heat                                        2191.0 ± 194.28     J/kg/K
+ice's expansion                                 1.050e-4 ± 1.930e-5   1/K
+ice's stiffness                                   8.2004 ± 0.2133     GPa
+sound in ice                                      2996.0 ± 39.422     m/s
+liquid at 260 K and 1 atm: density                1.0200 ± 0.0016     g/cm3
+liquid at 260 K and 1 atm: heat at constant pressure      3950.4 ± 220.38     J/kg/K
+liquid at 260 K and 1 atm: expansion           -2.133e-4 ± 1.569e-4   1/K
+liquid at 260 K and 1 atm: stiffness              1.7769 ± 0.2969     GPa
+liquid at 260 K and 1 atm: sound                  1323.3 ± 109.68     m/s
+liquid at 280 K and 1 atm: density                1.0191 ± 9.771e-4   g/cm3
+liquid at 280 K and 1 atm: heat at constant pressure      3788.8 ± 89.272     J/kg/K
+liquid at 280 K and 1 atm: expansion            2.355e-4 ± 3.445e-5   1/K
+liquid at 280 K and 1 atm: stiffness              2.1172 ± 0.2172     GPa
+liquid at 280 K and 1 atm: sound                  1447.5 ± 75.356     m/s
+liquid at 300 K and 1 atm: density                1.0120 ± 0.0010     g/cm3
+liquid at 300 K and 1 atm: heat at constant pressure      3836.9 ± 64.177     J/kg/K
+liquid at 300 K and 1 atm: expansion            4.443e-4 ± 2.193e-5   1/K
+liquid at 300 K and 1 atm: stiffness              2.2602 ± 0.1955     GPa
+liquid at 300 K and 1 atm: sound                  1520.9 ± 67.168     m/s
+liquid at 350 K and 1 atm: density                0.9826 ± 0.0012     g/cm3
+liquid at 350 K and 1 atm: heat at constant pressure      3996.3 ± 44.719     J/kg/K
+liquid at 350 K and 1 atm: expansion            7.026e-4 ± 2.292e-5   1/K
+liquid at 350 K and 1 atm: stiffness              2.1931 ± 0.1884     GPa
+liquid at 350 K and 1 atm: sound                  1571.7 ± 72.227     m/s
+liquid at 260 K and 600 atm: density              1.0495 ± 0.0025     g/cm3
+liquid at 260 K and 600 atm: heat at constant pressure      3560.1 ± 243.87     J/kg/K
+liquid at 260 K and 600 atm: expansion          7.556e-5 ± 9.835e-5   1/K
+liquid at 260 K and 600 atm: stiffness            2.4961 ± 0.1565     GPa
+liquid at 260 K and 600 atm: sound                1543.0 ± 48.366     m/s
+liquid at 280 K and 600 atm: density              1.0449 ± 0.0015     g/cm3
+liquid at 280 K and 600 atm: heat at constant pressure      3603.1 ± 105.73     J/kg/K
+liquid at 280 K and 600 atm: expansion          3.352e-4 ± 4.971e-5   1/K
+liquid at 280 K and 600 atm: stiffness            2.7526 ± 0.0933     GPa
+liquid at 280 K and 600 atm: sound                1642.1 ± 24.749     m/s
+liquid at 300 K and 600 atm: density              1.0363 ± 9.518e-4   g/cm3
+liquid at 300 K and 600 atm: heat at constant pressure      3720.3 ± 67.941     J/kg/K
+liquid at 300 K and 600 atm: expansion          4.709e-4 ± 3.020e-5   1/K
+liquid at 300 K and 600 atm: stiffness            2.8476 ± 0.0620     GPa
+liquid at 300 K and 600 atm: sound                1699.9 ± 16.474     m/s
+liquid at 350 K and 600 atm: density              1.0072 ± 4.349e-4   g/cm3
+liquid at 350 K and 600 atm: heat at constant pressure      3917.1 ± 43.752     J/kg/K
+liquid at 350 K and 600 atm: expansion          6.492e-4 ± 1.579e-5   1/K
+liquid at 350 K and 600 atm: stiffness            2.7234 ± 0.0635     GPa
+liquid at 350 K and 600 atm: sound                1735.1 ± 22.103     m/s
+heat of boiling at 1 atm                          40.347 ± 0.0564     kJ/mol
+flow kIce                                         1.5466 ± 0.1097     W/m/K
+flow kLiq                                         0.7896 ± 0.0659     W/m/K
+flow kVap                                         0.0415 ± 0.0098     W/m/K
+flow cIce                                         2191.0 ± 194.28     J/kg/K
+flow cLiq                                         3923.1 ± 105.69     J/kg/K
+flow cVap                                         1854.0 ± 1.2932     J/kg/K
+line at 250 K: pressure                         1.005e-4 ± 2.507e-6   MPa
+line at 275 K: pressure                         7.107e-4 ± 1.825e-5   MPa
+line at 300 K: pressure                           0.0035 ± 8.911e-5   MPa
+line at 325 K: pressure                           0.0132 ± 3.317e-4   MPa
+line at 350 K: pressure                           0.0403 ± 0.0010     MPa
+line at 375 K: pressure                           0.1040 ± 0.0026     MPa
+line at 400 K: pressure                           0.2346 ± 0.0058     MPa
+line at 425 K: pressure                           0.4750 ± 0.0117     MPa
+line at 450 K: pressure                           0.8807 ± 0.0216     MPa
+line at 475 K: pressure                           1.5190 ± 0.0368     MPa
+line at 500 K: pressure                           2.4675 ± 0.0587     MPa
+line at 525 K: pressure                           3.8120 ± 0.0886     MPa
+line at 550 K: pressure                           5.6464 ± 0.1283     MPa
+line at 575 K: pressure                           8.0751 ± 0.1942     MPa
+line at 600 K: pressure                           11.223 ± 0.3055     MPa
+line at 625 K: pressure                           15.268 ± 0.4614     MPa
+line at 650 K: pressure                             none ± 0.9907     MPa
+line at 675 K: pressure                             none ± none       MPa
+over 3 errors: W1 p, MPa at 350 K and 0.9991553603972669 g/cm3: read 31.157, the function 39.583
+over 3 errors: W2 p, MPa at 530 K and 0.7888002738653727 g/cm3: read 3.0814, the function 4.1365
+67 readings, 2 of them over 3 errors from the function, by 80 numbers, the ridge 0.002 and the smoothness 0.03; the readings left out are missed by 1.74 errors; 20 of 20 draws stood
+the heat of boiling at 493.49 K: 29.930 kJ/mol by Clapeyron from the slabs, 33.950 by the function

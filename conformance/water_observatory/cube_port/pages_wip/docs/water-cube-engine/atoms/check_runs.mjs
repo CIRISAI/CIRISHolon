@@ -16,6 +16,10 @@
 //      speed is the temperature's, sqrt(8 k T / pi m), to within four standard deviations of the mean of that many
 //      molecules (a standard deviation is sqrt(3 pi / 8 - 1) of the mean speed, over the root of their number).
 //   7. The numbers the page's words give for the hydrogens of ice VII are the logs'.
+//   8. The one fluid over the critical point: each corner of its range is a run begun as the page begins it, and at
+//      each end of its temperatures the weight that parts the two starts was begun from both. Where a state was begun
+//      from the liquid and from the gas, the two come to one pressure: over the second half of their windows the two
+//      means differ by under three of their errors (an error is the scatter of four parts of that half over two).
 // A group: molecules whose centres lie within 3.5 angstroms of another of the group (groups, in cube-atoms.js). An
 // oxygen off its site, a hydrogen turned: CrystalWatch, in cube-atoms.js, read from each window's mean places.
 import fs from 'node:fs';
@@ -103,6 +107,17 @@ export function checkRuns({ R, logs, lists, page }) {
       for (let k = 0; k < 4; k++) { if (!r.start.counts[k]) continue; const s = r.end.speeds[KIND[k]]; if (!s) { bad.push(`${r.name}: no speed for ${KIND[k]}`); continue; }
         const z = Math.abs(s[0] / s[1] - 1) / (sd / Math.sqrt(r.start.counts[k])); far = Math.max(far, z); if (!(z <= 4)) bad.push(`${r.name}: ${KIND[k]} at ${s[0]} m/s for ${s[1]}`); } }
     line(bad.length === 0 && n >= 4, `air: the four corners of its range (${G.tLo} K and ${G.tHi} K, ${G.pLo} and ${G.pHi} atm) are runs; in all ${find({ phase: 'air' }).length} runs of air no group ever held half the molecules (the most: ${big}%), each kind's mean speed is the temperature's to within ${far.toFixed(1)} standard deviations of that many molecules, and the model presses ${lo.toFixed(2)} to ${hi.toFixed(2)} of the pressure asked${bad.length ? '; not so: ' + bad.join('; ') : ''}`); }
+  // 8
+  { const G = R.RANGES.fluid, bad = [], said = []; let n = 0, far = 0;
+    const phase = (rho) => (rho >= G.split ? 'water' : 'steam');
+    for (const T of [G.tLo, G.tHi]) for (const rho of [G.rhoLo, G.rhoHi]) if (!find({ phase: phase(rho), T, rho }).length) bad.push(`no run at ${T} K and ${th(rho)} kg/m³`);
+    for (const T of [G.tLo, G.tHi]) for (const from of ['water', 'steam']) if (!find({ phase: from, T, rho: G.split }).length) bad.push(`no run from the ${from === 'water' ? 'liquid' : 'gas'} at ${T} K and ${th(G.split)} kg/m³, the weight that parts the two starts`);
+    const half = (r) => { const w = r.wins.slice(r.wins.length >> 1).map((x) => x.P), k = Math.floor(w.length / 4), parts = [0, 1, 2, 3].map((i) => w.slice(i * k, (i + 1) * k).reduce((x, y) => x + y, 0) / k), m = parts.reduce((x, y) => x + y, 0) / 4;
+      return [m, Math.sqrt(parts.reduce((x, y) => x + (y - m) ** 2, 0) / 3) / 2]; };
+    const over = runs.filter((r) => (r.d.phase === 'water' || r.d.phase === 'steam') && r.d.T >= G.tLo); n = over.length;
+    for (const r of over.filter((x) => x.d.phase === 'water')) { const s = over.find((x) => x.d.phase === 'steam' && x.d.T === r.d.T && x.d.rho === r.d.rho); if (!s) continue;
+      const [a, ea] = half(r), [b, eb] = half(s), z = Math.abs(a - b) / Math.hypot(ea, eb); far = Math.max(far, z); said.push(`${r.d.T} K and ${th(r.d.rho)} kg/m³: ${a.toFixed(0)} ± ${ea.toFixed(0)} atm from the liquid, ${b.toFixed(0)} ± ${eb.toFixed(0)} from the gas`); if (!(z < 3)) bad.push(`${r.name}: ${z.toFixed(1)} errors apart`); }
+    line(bad.length === 0 && said.length >= 4, `the one fluid over the critical point: the four corners of its range (${G.tLo} K and ${G.tHi} K, ${th(G.rhoLo)} and ${th(G.rhoHi)} kg/m³) are among ${n} runs, the weight that parts its two starts (${th(G.split)} kg/m³) was begun from both at ${G.tLo} K and at ${G.tHi} K, and ${said.length} states begun from the liquid and from the gas come to one pressure, ${far.toFixed(1)} errors apart at the most (${said.join('; ')})${bad.length ? '; not so: ' + bad.join('; ') : ''}`); }
   // 7
   { const rows = (R.RANGES.VII.told || []).map(([T, rho]) => { const r = find({ phase: 'ice', crystal: 'VII', T, rho })[0]; return r ? [T, worst(r, 'turned'), r.wins[0].ofH, r.ps, worst(r, 'left')] : null; });
     const ok = rows.length === 3 && rows.every(Boolean) && rows.every((r) => r[4] === 0), s = ok ? viiSentence(rows, rows[0][2], rows[0][3]) : '';

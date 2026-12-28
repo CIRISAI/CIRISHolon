@@ -1,0 +1,143 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lag.pair",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Two waters near each other cost less by their electrons' lag than two alone. Over 24 pairs of the kernel's liquid, their oxygens 2.50 to 3.40 Å apart, that binds a pair by 0.0481 kJ/mol in the mean, and by 0.0232 with deuterium.",
+ "about": {
+  "what": "model",
+  "name": "what a second water near by takes off the electrons' lag"
+ },
+ "when": "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and 16 u. No lag past the mean field is in it. Each water is solved in the pair's functions. In aug-cc-pVTZ, 92 functions a water, the mean is 0.0486. The turnings move a pair's part more than the distance does: it is 0.0912 at 2.50 Å, and 0.0071 at 2.93 Å where no bond stands between the two. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
+   },
+   "how": "the record of the solves and of the hearing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25b1d596c9590098e141cbf70cc8e97157a6a5d463ee38ea1fca22bec3260395"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4g.mjs"
+   },
+   "how": "the program that solves and fits the pairs and the triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68faf486d7be38a23ee6ea28149b5782bf449f5d6e8d9863f45bc567effecd32"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/pairs_1.jsonl"
+   },
+   "how": "a line a pair, with each nucleus's squares"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f86bc9a186798c0c26e743fdf6f50edb969117bc67986051b82f92e8f8126dda"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/pairs_2.jsonl"
+   },
+   "how": "the same pairs in the wider space"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1e81a0a1a29222540c40dfbe34c44fde38d06053bb380d8e926eb7df2279012d"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4h_runs/pairs_liquid.jsonl"
+   },
+   "how": "the places of the pairs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.lag.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.lag.lone"
+   },
+   "how": "the same solve of one water"
+  }
+ ],
+ "wrong_if": "run4g.mjs read, run again on the kept lines, reads another mean, or the same pairs in a still wider space move it by a tenth.",
+ "numbers": [
+  {
+   "name": "the pair's part, mean",
+   "value": "-0.0481",
+   "unit": "kJ/mol",
+   "out_of": "24"
+  },
+  {
+   "name": "with deuterium, mean",
+   "value": "-0.0232",
+   "unit": "kJ/mol",
+   "out_of": "24"
+  },
+  {
+   "name": "in the wider space, mean",
+   "value": "-0.0486",
+   "unit": "kJ/mol",
+   "out_of": "24"
+  },
+  {
+   "name": "the nearest pair",
+   "value": "-0.0912",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its oxygens apart",
+   "value": "2.50",
+   "unit": "Å"
+  },
+  {
+   "name": "a pair with no bond",
+   "value": "-0.0071",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its oxygens apart, no bond",
+   "value": "2.93",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "LAG.md, FG3",
+  "label": "the pair's part"
+ }
+}

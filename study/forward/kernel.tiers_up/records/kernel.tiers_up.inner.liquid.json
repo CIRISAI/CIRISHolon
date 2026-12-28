@@ -1,0 +1,154 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.inner.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "The inner electrons and light's speed together bind a molecule of the kernel's walked liquid 0.259 ± 0.009 kJ/mol harder. Pairs whose oxygens stand under 3.30 Å hold 0.236 of it.",
+ "about": {
+  "what": "model",
+  "name": "what the inner electrons and light's speed hold a molecule of the kernel's liquid by"
+ },
+ "when": "The solves are by second order with every electron's pairs, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, 77 functions a water, declared. The nuclei stand still, and a part is the pair less its two waters in the pair's functions. Light is taken to first order, with the fine-structure number declared. 600 pairs are solved: 300 drawn from walks of the liquid at 300 K, each at two spreads of it. Each is weighed by how many such pairs a molecule has, to 7.5 Å between the oxygens. The inner electrons hold −0.331 and light +0.072. The same places pull the liquid together by 40.2 ± 1.2 MPa while they stand still, and what a liquid that answers keeps of it is read on trial alone. Before the runs −0.240 was foretold, with a bar of 0.020. By the oxygens' distance three of seven foretold rows are past twice their error. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4I_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d9858a599f4a620ae2fb194bc6973775f53ef5307487b790c5401c7f45fdcd49"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/run4i.mjs"
+   },
+   "how": "the program that solves the pairs and tells them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2178d8bd33c83d407aade2f4c3829c32b747bd8be2cae28098cb660eb5e2068c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4i_runs/pairs_liquid.jsonl"
+   },
+   "how": "the pairs, each with its eight parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ff19a9dd1ba3bbca23ff6d764d12a0203392f9effe2897686dee3653671b884f"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4i_runs/twins.json"
+   },
+   "how": "how many such pairs a molecule has"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "083ad9b9f4f8cd7948eafe69b6836c1f109ae41302ff704f28b7750e894eb7eb"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4i.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f5457c44ecc46a10e44b84a4c10e00be643cc8925d937d23099abf42de4a5e58"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4i_read.json"
+   },
+   "how": "this maker's own solve of the bond and its sums of the kept lines"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.inner.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.inner.bond"
+   },
+   "how": "the same two parts at one bond"
+  }
+ ],
+ "wrong_if": "run4i.mjs read, run again on other pairs of the liquid, reads a word of another size, or of the other sign.",
+ "numbers": [
+  {
+   "name": "the two together, a molecule",
+   "value": "-0.259",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "its error",
+   "value": "0.009",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the inner electrons, a molecule",
+   "value": "-0.331",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "light's first order, a molecule",
+   "value": "0.072",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "of the pairs under 3.30 Å",
+   "value": "-0.236",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the push outward",
+   "value": "-40.2",
+   "unit": "MPa",
+   "out_of": "600"
+  },
+  {
+   "name": "its error, the push",
+   "value": "1.2",
+   "unit": "MPa"
+  },
+  {
+   "name": "foretold",
+   "value": "-0.240",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its bar",
+   "value": "0.020",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "INNER.md, FI5",
+  "label": "the liquid"
+ }
+}

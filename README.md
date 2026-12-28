@@ -243,10 +243,11 @@ Read next:
 - `engine/`: the Rust crates (see `engine/ENGINE.md`). The predecessor crates are working
   and gated by their own script, and are not yet certified tier by tier; any crate touched
   enters the battery at that touch.
-- `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on the
-  committed WASM and the `holon-draw` drawing layer; the water cube runs the kernel's flow
-  module and, in its zoom, the kernel's clock module and then a JavaScript engine of
-  molecules with every atom in them.
+- `docs/`: the browser pages. The workbench, the atom viewers and the ladder are built on
+  the committed WASM and the `holon-draw` drawing layer; the water cube runs the kernel's
+  flow on two waters, real water and the kernel's own. Its zoom runs the kernel's clock
+  module and then molecules with every atom in them. The kernel walks those of its own
+  water, thin steam left out, and a JavaScript engine of published models moves the rest.
 - `LESSONS.md`: binding design rules distilled from measured failures. Read before writing
   any tier.
 - [GANTT.md](GANTT.md): the dependency graph and parallel work; [archive](archive/README.md) holds the earlier plans and logs
@@ -283,28 +284,34 @@ node docs/workbench/smoke.mjs
 - **The workbench** (`docs/workbench/`): the certified molecular scene and the bands below
   it, each labelled with what is measured and what is declared.
 - **The water cube** (`docs/water-cube/`): a box of water 1.58 km across and 2.10 km tall, half
-  full, cut into 9³, 15³, 18³ or 27³ cells and drawn on WebGL2. Its water is moved by the
-  kernel's flow module (`engine/kernel/kernel_s5f.wasm`, byte for byte; `BUILD_MODE.md` §10):
-  each cell reads its phase, temperature and pressure from one table of real water's published
-  values (`engine/kernel/sheet5.bin`: steam, water and six ices), and mass, momentum and heat
-  move between cells as whole numbers, with five ledgers that read 0. Through the page's own
-  controls the module gives the referee's pinned states by bits
-  (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only through the cube's
-  six faces, each held at a set temperature or closed. The picture draws what the engine
-  holds and adds no effect of its own. The zoom runs from the whole cube to the molecules
-  with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module
-  (`engine/kernel/kernel_s5t.wasm`), begun from the cube's cells by the page's own rule
-  and placed one level finer 19 times, each level showing 9 times less time a second; then
-  360 to 512 molecules with every atom in them (`docs/water-cube/cube-atoms.js`: TIP4P/2005
-  water, and nitrogen, oxygen and argon for the air) started from the clock's finest cell:
-  ordinary ice, ice VI, ice VII, liquid water, steam and the air over the water, each where
-  a run of that engine kept the phase. The cube's clock stands still while the zoom is
-  closer than 175 m, and the molecules run about a trillion times slower than real time. The
-  flow is a model the project declares on published methods and measured water, not a result
-  of the walk, and the zoom's hand-downs are the page's own rule: the page is an engineering
-  artifact, not a certified tier.
-  The 64³ GPU fluid the page ran on before is in `docs/holon-draw/`. Details are in
-  `STANCE.md`, "Engineering artifacts".
+  full, cut into 9³, 15³, 18³ or 27³ cells and drawn on WebGL2. It runs two waters side by side,
+  and a switch chooses which is drawn. One is real water: each cell reads its phase, temperature
+  and pressure from a table of published values (`engine/kernel/sheet5.bin`: steam, water and
+  six ices). The other is the kernel's own: its table holds what the kernel's walks of molecules
+  gave, under a law that the kernel solved from the electrons (`docs/water-cube/sheet5v.bin`;
+  `engine/kernel/S5E_RESULTS.md`). The page prints the two side by side. Under 1 atm the own
+  water's ice melts at 269 K against 273 and its liquid boils at 374 K against 373. Near 300 K
+  it swells by 62% too much as it warms. One kernel module moves both waters
+  (`engine/kernel/kernel_s5h.wasm`, byte for byte; `BUILD_MODE.md` §10): mass, momentum and heat
+  move between cells as whole numbers, with five ledgers that read 0. The page's engine is read
+  against the engine on single ticks beside it, which gives the referee's pinned states by bits
+  through the page's own controls (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only
+  through the cube's six faces, each held at a set temperature or closed. The picture draws what
+  the engine holds and adds no effect of its own. The zoom runs from the whole cube to the
+  molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock
+  module (`engine/kernel/kernel_s5t.wasm`), begun from the cube's cells by the page's own rule
+  and placed one level finer up to 19 times, each level showing 9 times less time a second; then
+  120 to 512 molecules with every atom in them, started from the clock's finest cell, each phase
+  where a run kept it. The kernel walks the own water's ice, its liquid and its steam of 13.1
+  kg/m³ and more (`engine/kernel/kernel_s5g.wasm`). Its thinner steam and all of real water's
+  molecules are a published model, TIP4P/2005 (`docs/water-cube/cube-atoms.js`). Nitrogen,
+  oxygen and argon push each other by a law solved from the electrons in an outside program, and
+  that law is on trial. Water among the air goes by a published model. The cube's clock stands
+  still while the zoom is closer than 175 m, and the molecules run a trillion times slower than
+  real time, or slower still. The flow is a model the project declares on published methods, not
+  a result of a walk, and the zoom's hand-downs are the page's own rule: the page is an
+  engineering artifact, not a certified tier. The 64³ GPU fluid the page ran on before is in
+  `docs/holon-draw/`. Details are in `STANCE.md`, "Engineering artifacts".
 
 ## License and ethical use
 

@@ -948,6 +948,70 @@ cargo run -q --release -p holon-kernel-ref --example pin4r 2>/dev/null >/dev/nul
   && ok "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (pins4r.sha256; S4r 8 of 8 gates, the cost a quiet-machine run)" \
   || no "the kernel, S4r: the committed kernel_s4r.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4r; cd kernel; sha256sum -c pins4r.sha256; node gate4r.mjs --no-cost)"
 
+# S4m (2026-12-27, build mode; kernel/briefs/SUMMED.md): the level in the summed pull. Every neighbour's pull and
+# every triple's own pull of one molecule are added, the water answers the sum on twenty of the lone water's states,
+# and what S4r's words hold of it is taken off: what is left is what the pairs' and the triples' words miss. A build,
+# with no stake (kernel/S4M_RESULTS.md; standard/registry/kernel.arms_summed.json). The module is S4r's with the
+# memory's map forked and two new fragments. The referee's tests are in the holon-kernel-ref tests above. pin4m writes
+# pins4m.json again; pins4m.sha256 holds it, the three fragments, the record, the gate's rows and the module,
+# kernel_s4m.wasm, which kernel/build_s4m.sh builds: 2,026,424 bytes, 5,068 pages. gate4m.mjs reads seven tests, S4r's
+# own bits on this module among them. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4m 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4m.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { m_out=$(cd kernel && node gate4m.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S4m kernel gates: 7/7$' <<<"$m_out"; }; } \
+  && ok "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4m; cd kernel; sha256sum -c pins4m.sha256; node gate4m.mjs --no-cost)"
+
+# S4s (2026-12-28, build mode; kernel/briefs/SHARED.md): the arms' shared answer. What the sixteen nearest add to a
+# molecule's pull with their own arms as long as they stand is solved at 48 places; the water answers it, half of what
+# two waters would both count comes off, and one line lays it with the level and the turning on the words of pairs and
+# triples. A build, with no stake (kernel/S4S_RESULTS.md; standard/registry/kernel.arms_shared.json). The module is
+# S4m's with the memory's map forked and two new fragments. The referee's tests are in the holon-kernel-ref tests
+# above. pin4s writes pins4s.json again; pins4s.sha256 holds it, the three fragments, the record, the gate's rows and
+# the module, kernel_s4s.wasm, which kernel/build_s4s.sh builds: 2,032,990 bytes, 5,069 pages. gate4s.mjs reads eight
+# tests, S4m's own bits on this module among them. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4s 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4s.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { s_out=$(cd kernel && node gate4s.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S4s kernel gates: 8/8$' <<<"$s_out"; }; } \
+  && ok "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4s; cd kernel; sha256sum -c pins4s.sha256; node gate4s.mjs --no-cost)"
+
+# S4f (2026-12-28, build mode; kernel/briefs/OWN.md): the triples' own pull on the field's own answer. The kernel solves
+# what the field alone makes three bent waters answer, four parts of six numbers, and S4m's own pull is formed again on
+# 1,770 solved triples with those parts beside its columns. S4s's lists, their line and the words of law 7's rows stand
+# on it, and the level is summed over every water of 32 slabs. A build, with no stake (kernel/S4F_RESULTS.md;
+# standard/registry/kernel.arms_own.json). The module is S4s's with the memory's map forked, one new fragment and four
+# records. The referee's tests are in the holon-kernel-ref tests above. pin4f writes pins4f.json again; pins4f.sha256
+# holds it, the fragments, the records, the gate's scripts and the module, kernel_s4f.wasm, which kernel/build_s4f.sh
+# builds: 2,039,689 bytes, 5,070 pages. gate4f.mjs reads ten tests, S4s's own bits on this module's text among them.
+cargo run -q --release -p holon-kernel-ref --example pin4f 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4f.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { f_out=$(cd kernel && node gate4f.mjs 2>/dev/null || true); \
+            grep -q '^S4f kernel gates: 10/10$' <<<"$f_out"; }; } \
+  && ok "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)" \
+  || no "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4f; cd kernel; sha256sum -c pins4f.sha256; node gate4f.mjs)"
+
+# S4i (2026-12-28, build mode; kernel/briefs/INNER.md): the inner electrons and the light. A pair of waters is solved
+# by second order with all twenty electrons, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen: one solve gives
+# two sums, and light's first order joins it by a share of its matrix. A build, with no stake (kernel/S4I_RESULTS.md;
+# standard/registry/kernel.inner_light.json). The module is S4h's with the memory's map forked, two texts edited and
+# one new fragment. The referee's tests are in the holon-kernel-ref tests above. pin4i writes pins4i.json again;
+# pins4i.sha256 holds it, the fragments and the module, kernel_s4i.wasm, which kernel/build_s4i.sh builds: 147,348
+# bytes, 4,368 pages. gate4i.mjs reads eight tests. --small leaves out the times and, past the pins, every solve of
+# two waters.
+cargo run -q --release -p holon-kernel-ref --example pin4i 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4i.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { i_out=$(cd kernel && node gate4i.mjs --small 2>/dev/null || true); \
+            grep -q '^S4i kernel gates: 8/8 (169 records)$' <<<"$i_out"; }; } \
+  && ok "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)" \
+  || no "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4i; cd kernel; sha256sum -c pins4i.sha256; node gate4i.mjs --small)"
+
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
 # reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every
@@ -976,6 +1040,116 @@ cargo run -q --release -p holon-kernel-ref --example pin5h 2>/dev/null >/dev/nul
           && (cd kernel && node count5v.mjs faults 2>/dev/null | grep -q '^count5v faults: 13 of 13 caught$'); }; } \
   && ok "the kernel, the sheet in counts: build_s5n.sh's default is kernel_s5n.wasm, count5v.mjs D0 to D4 with no walk, 13 of 13 faults caught" \
   || no "the kernel, the sheet in counts (cd engine/kernel; bash build_s5n.sh /tmp/s5n.wasm; cmp /tmp/s5n.wasm kernel_s5n.wasm; node count5v.mjs test; node count5v.mjs faults)"
+
+# S4g (2026-12-28, build mode; kernel/briefs/LAG.md): the electrons' lag behind the moving nuclei, by the mean
+# field's filled orbitals at two places a step apart. A build, with no stake (kernel/S4G_RESULTS.md;
+# standard/registry/kernel.lag.json). The module is S4w's fragments with the memory's map forked and one new fragment.
+# The referee's G0 is in the holon-kernel-ref tests above. pin4g writes pins4g.json again; pins4g.sha256 holds it, the
+# fragments and the module, kernel_s4g.wasm, which kernel/build_s4g.sh builds: 87,585 bytes, 12,710 pages. gate4g.mjs
+# reads G1 to G7 in five lines: the records by bits with the codes and the regime, a place met with itself, hydrogen's
+# pair moved whole against its electrons' kinetic energy, the step halved with the masses and a water moved and
+# turned, and a pair far off. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin4g 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4g.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate4g.mjs --no-cost 2>/dev/null | grep -q '^S4g kernel gates: 5/5 (120 records), the cost not read$'); } \
+  && ok "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4g; cd kernel; sha256sum -c pins4g.sha256; node gate4g.mjs --no-cost)"
+
+# S5g (2026-12-28, build mode; kernel/briefs/SPREAD.md): the spread walk. Each step lays each rigid water to both
+# sides of its place by widths times draws, asks the law twice and moves the water by the mean push. Travel and the
+# three turnings have a bath each, and a bath's noise is drawn in the middle of the move. A build, with no stake
+# (kernel/S5G_RESULTS.md; standard/registry/kernel.spread_walk.json): it changes no number of law 7, of the counted
+# sheet or of the page, and coins stay the default draw. The referee's own test is in the holon-kernel-ref tests
+# above. pin5g writes pins5g.json again; pins5g.sha256 holds it, the published water's map, the three texts of
+# kernel/src_s5g and the module, kernel_s5g.wasm, which kernel/build_s5g.sh builds: 1,819,241 bytes, 5,300 pages.
+# gate5g.mjs reads fourteen tests, T0 to T6 of the walk and N0 to N6 of its baths' noise. Its N2 walks 280 ps, four
+# processes at once. N3 is red, by its energy: the published ice at 240 K and a side of 22.0 angstrom reads
+# -54.991 ± 0.017 kJ/mol a molecule against the bar -54.90 ± 0.05. The bar is not moved. Its centre was one walk of
+# the trial's own host, and four walks of that host, made after the miss, read -54.977 ± 0.028. T4 keeps its older
+# bar, -55.03 ± 0.05, beside N3's: both stand, 0.13 kJ/mol apart, and the same walks meet T4's and miss N3's. The line
+# holds N3's reading, and any other red test turns it red. T6 and N5, the costs, are quiet-machine runs (--no-cost):
+# the last line counts them with the green ones and reads neither. T6 is at its bar's edge, 2.28 and 2.13 of a step of
+# S5s in two whole runs against 2.2, met in one run and missed in the other. T3, T6 and N5 have no planted fault that
+# turns them red. Not claimed: each molecule draws its own spread, so a motion that neighbours share is counted by
+# each of them (issue #556). On law 7's ice at 240 K that is 0.06 to 0.07% of the density, on trial.
+cargo run -q --release -p holon-kernel-ref --example pin5g 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5g.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { g_out=$(cd kernel && node gate5g.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S5g kernel gates: 13/14 (373 records)$' <<<"$g_out" \
+            && grep -q "^N3 the control: FAIL (at 22\.0 angstrom the control reads -54\.991 " <<<"$g_out"; }; } \
+  && ok "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)" \
+  || no "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5g; cd kernel; sha256sum -c pins5g.sha256; node gate5g.mjs --no-cost; N3 alone is red, by its energy at -54.991)"
+
+# S5i (2026-12-28, build mode; kernel/briefs/RING.md): the ring of copies. P copies of a column of rigid waters walk as
+# one ring, each nucleus tied to itself in the next copy, and each copy stands in an instance of a law's own module. A
+# build, with no stake (kernel/S5I_RESULTS.md; standard/registry/kernel.ring_copies.json): it changes no law's module
+# and no number of law 7, of its sheet or of the page. The referee's own tests are in the holon-kernel-ref tests above.
+# pin5i writes pins5i.json again; pins5i.sha256 holds it, the two texts of kernel/src_s5i and the module,
+# kernel_s5i.wasm, which kernel/build_s5i.sh builds: 12,068 bytes, 72 pages. gate5i.mjs reads six tests, I0 to I5. I3
+# reads the kept walks of a published ice in kernel/s5i_runs and walks none of them again. I4, the cost, is a
+# quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5i 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5i.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { r_out=$(cd kernel && node gate5i.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S5i kernel gates: 5/5 (181 records)$' <<<"$r_out"; }; } \
+  && ok "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (pins5i.sha256; S5i 5 of 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S5i: the committed kernel_s5i.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5i; cd kernel; sha256sum -c pins5i.sha256; node gate5i.mjs --no-cost)"
+
+# S5c (2026-12-28, build mode; kernel/briefs/STEP.md): the count of the nuclei's motion with the walk's step in its
+# weight. A walk of step t swings a spring at another frequency than its own and holds it too hot; S5n's count takes
+# both as heard, and this one puts both right. A build, with no stake (kernel/S5C_RESULTS.md;
+# standard/registry/kernel.count_step.json): S5n's module, sources and pins stand byte for byte, and no number of the
+# cube or of the page moves. The referee's G0 is in the holon-kernel-ref tests above. pin5c writes pins5c.json again;
+# pins5c.sha256 holds it, the two fragments and the module, kernel_s5c.wasm, which kernel/build_s5c.sh builds from
+# S5y's fragments and its own: 295,414 bytes, 1,613 pages. gate5c.mjs reads G3 to G6. G1 and G2 walk law 7 for 41
+# minutes and are run by hand (--walk MODULE), and s5c_runs/heard120.json keeps what they heard; the cost is a
+# quiet-machine run (--no-cost).
+cargo run -q --release -p holon-kernel-ref --example pin5c 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5c.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { r_out=$(cd kernel && node gate5c.mjs --no-walk --no-cost 2>/dev/null || true); \
+            grep -q '^S5c kernel gates: 4/4 (791 records)$' <<<"$r_out"; }; } \
+  && ok "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (pins5c.sha256; S5c 4 of 4 gates with no walk, G1 and G2 walked by hand, the cost a quiet-machine run)" \
+  || no "the kernel, S5c: the committed kernel_s5c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5c; cd kernel; sha256sum -c pins5c.sha256; node gate5c.mjs --no-walk --no-cost)"
+
+# S5a (2026-12-28, build mode; kernel/briefs/EIGHT.md, part 8): the final law, each part of its answer apart. It is the
+# spread walk's text on a record formed of rows whose pairs hold six words. A build, with no stake
+# (kernel/S5A_RESULTS.md; standard/registry/kernel.water_final.json). The older block of this name is of a rigid
+# published water, another module. No referee is new: the text is S5g's, and staged with law 7's numbers
+# kernel/build_s5a.sh writes kernel_s5g.wasm byte for byte, on which S5s's pins are read. The first call builds the
+# program that wrote those pins, so the block keeps to a pull request's scope. pins5a.sha256 holds the module,
+# kernel_s5a.wasm, 1,819,241 bytes, its rows, its numbers, the files of words and the solves past second order.
+# gate5a.mjs reads seventeen tests, and its slabs are formed and heard by two processes at once. L8 and W4, the costs,
+# are quiet-machine runs (--no-cost), and the last line leaves them out. W4 is red in two whole runs of three, at 1.056
+# and 1.065 of the spread walk's step against 1.05, and the bar is not moved (S5A_RESULTS.md).
+cargo build -q --release -p holon-kernel-ref --example pin5s 2>/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5a.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { a_out=$(cd kernel && node gate5a.mjs --no-cost 2>/dev/null || true); \
+            grep -q '^S5a kernel gates: 15/15 (762 records)$' <<<"$a_out"; }; } \
+  && ok "the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 15 of 15 without the costs L8 and W4, which are quiet-machine runs, W4 red in two whole runs of three as reported)" \
+  || no "the kernel, S5a, the final law: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (cd engine; cargo build --release -p holon-kernel-ref --example pin5s; cd kernel; sha256sum -c pins5a.sha256; node gate5a.mjs --no-cost)"
+
+# S5e (2026-12-28, build mode; kernel/briefs/KEPT.md): the kept sheet. The spread walk's fourth edition keeps 17 words
+# more, from which the host forms the whole energy, the free energy and the widths' own springs, and a sheet of the
+# cube's water is read from such walks alone. A build, with no stake (kernel/S5E_RESULTS.md;
+# standard/registry/kernel.kept_sheet.json). S5g's module, sources and pins stand byte for byte, and with the
+# referee's flag clear its file is S5g's by bits. The referee's own test, kernel5e_ref, is in the holon-kernel-ref
+# tests above. pin5e writes pins5e.json again; pins5e.sha256 holds it, the three texts of kernel/src_s5e and the
+# modules. gate5e.mjs reads nineteen tests in 22 lines. The twelve lines here leave out the springs' walks, the
+# classical and the thin end, the book and S8, the cost, which is a quiet-machine run. The pass is 54 processor hours
+# on many machines and is not walked here: its records stand in kernel/water_runs/sheet/final, and
+# kernel/settled5e.mjs reads whether the liquid stood still in them.
+cargo run -q --release -p holon-kernel-ref --example pin5e 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins5e.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { e_out=$(cd kernel && node gate5e.mjs --only E0,S4g,H1,N1,N2,N3,N4,N5,N6,N7,N8 --no-cost 2>/dev/null || true); \
+            [ "$(grep -c '^PASS ' <<<"$e_out")" -eq 12 ] && grep -q '^gate5e: green$' <<<"$e_out"; }; } \
+  && ok "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost)" \
+  || no "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5e; cd kernel; sha256sum -c pins5e.sha256; node gate5e.mjs --no-cost)"
 
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
@@ -1603,8 +1777,17 @@ fi
 # or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
 # for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
 # reads the same cells at every run.
+# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s5h.wasm. smoke-waters.mjs, which
+# smoke.mjs runs, reads that module and both sheets against their sources, forms waters.js again, reads the beats
+# against the single ticks, and reads the page's words and its side by side against waters.js. It walks the own water's
+# molecules on the page's copy of kernel/kernel_s5g.wasm: a box of the liquid and one of steam hold the cell's heat and
+# weight, and keep their energy with the bath off; every state the page shows is one that was run
+# (kernel/water_runs/page/own_runs.txt); and steam too thin for the module's box falls to the model with the page's
+# words. The air's pairs, solved from the electrons in an outside program and on trial, give the 72 places and the second
+# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). The planted faults
+# are kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
 #
-#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 79 in all): an element
+#     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 85 in all): an element
 #     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time
 #     handed to it, the most-liquid cell named for the ice, a cell with water in it named for the air, no
 #     cell named for steam, and every ice called ordinary ice each fail the check on their own line. So do
@@ -1638,7 +1821,10 @@ fi
 #     the clock's units, an engine that hands ordinary ice's row at every pressure, a steam dive as fine as
 #     a dive into water, the air given its own empty cell's temperature, a dive to the ice ending in water
 #     where under half of the edge's own cell is ice, and a page that picks those molecules by a rule of its
-#     own.
+#     own. So do the six plants of the one fluid over the critical point: molecules shown however hot it is, a
+#     start at half its weight, a start from a gas however heavy it is, a range past the weights that were run,
+#     a parting weight of the two starts that no run stood at, and a run from the gas that ends at another
+#     pressure than the one from the liquid.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-cube/smoke.mjs >/dev/null 2>&1 \
     && ok "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked" \

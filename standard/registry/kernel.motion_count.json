@@ -255,7 +255,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
+            "value": "7719f3f7d52e04ce14266aa7f7eb8f3e3ff9194c8aa89ad35c25175ac01baf14"
           },
           "quote": "equal to the referee's pins at 396 records of five scripts, with the ring's bytes"
         },
@@ -281,7 +281,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
+            "value": "7719f3f7d52e04ce14266aa7f7eb8f3e3ff9194c8aa89ad35c25175ac01baf14"
           },
           "quote": "at 200, 600 and 1,000 cm⁻¹ and 250 K every read stands within 0.21% of its closed form; the bar is 0.5%"
         },
@@ -307,7 +307,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
+            "value": "7719f3f7d52e04ce14266aa7f7eb8f3e3ff9194c8aa89ad35c25175ac01baf14"
           },
           "quote": "217 waters at 252 K, 40 frames: the forces read 2.078 kJ/mol a molecule and read 3 is 2.124, 2.2% apart; the bar is 4%"
         },
@@ -333,7 +333,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
+            "value": "7719f3f7d52e04ce14266aa7f7eb8f3e3ff9194c8aa89ad35c25175ac01baf14"
           },
           "quote": "1,200 waters that never meet read −0.0322 kJ/mol a molecule, and the exact number is −0.0334; the bar is 0.005"
         },
@@ -353,7 +353,7 @@
           "path": "engine/kernel/S5N_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
+            "value": "7719f3f7d52e04ce14266aa7f7eb8f3e3ff9194c8aa89ad35c25175ac01baf14"
           },
           "quote": "`node plants5n.mjs`, 13 of 13 caught, the module with no fault green: 3 in the unit of action, the names and the frame"
         }
@@ -389,11 +389,12 @@
   "not_claimed": [
     "Any number of real water. No run that moves the row is made; the waters of the tests stand under law 3, whose space of electrons is minimal.",
     "That the count is exact past its first order. There it is the count of springs, and a liquid's answer to it is the ring of copies' to read.",
+    "The walk's step in the weight. Each heard frequency is taken for the spring's own. Beside the count of finer steps this reads 1.2% too much on a walk at 2.5 fs and 4.2% too much at 5 fs. S5c puts the step in the weight (kernel.count_step), and this module stays as it is.",
     "The gate's bar on the pushes at 300 K at the gate's length: there the two sides stand 5.7% apart, and 2.7% when heard three times as long."
   ],
   "owed": [
     "The runs under the joined law: ice at four temperatures and liquid at six, four layings each.",
-    "The ring of copies, which reads the liquid's own answer to the count.",
+    "The liquid's own answer to the count. The ring of copies reads it (kernel.ring_copies), and four copies of law 7's liquid at 300 K leave its density with an error of 0.9%.",
     "The arms' own counts: the arms are held here."
   ]
 }

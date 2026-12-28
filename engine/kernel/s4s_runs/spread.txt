@@ -1,0 +1,9 @@
+768 of 768 units stand
+place 12, ice240, d 0.0581 bohr: of the pairs' slopes 0.128, of their curves -0.026; of the triples' slopes 0.178, curves 0.167, both 0.175; r2 0.432, r3 0.592
+place 21, ice240, d 0.0513 bohr: of the pairs' slopes 0.150, of their curves -0.034; of the triples' slopes 0.236, curves 0.226, both 0.234; r2 0.449, r3 0.700
+place 24, liq300, d 0.0454 bohr: of the pairs' slopes 0.078, of their curves 0.023; of the triples' slopes 0.209, curves 0.193, both 0.206; r2 0.206, r3 0.546
+place 27, liq300, d 0.0470 bohr: of the pairs' slopes 0.127, of their curves -0.042; of the triples' slopes 0.217, curves 0.212, both 0.217; r2 0.348, r3 0.594
+place 36, liq300, d 0.0461 bohr: of the pairs' slopes 0.095, of their curves -0.024; of the triples' slopes 0.250, curves 0.239, both 0.248; r2 0.256, r3 0.666
+place 45, liq300, d 0.0463 bohr: of the pairs' slopes 0.108, of their curves -0.023; of the triples' slopes 0.262, curves 0.252, both 0.273; r2 0.290, r3 0.735
+r2 = 0.3301 ± 0.0397 a bohr, 6 places
+r3 = 0.6389 ± 0.0298 a bohr, 6 places

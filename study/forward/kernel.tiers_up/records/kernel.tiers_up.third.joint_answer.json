@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.joint_answer",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T06:10:24+00:00",
+ "says": "Where answers of size 1 of all the bodies together add to a pull at most c times its own spring, with c under 1, there is exactly one joint answer, in which every spring times its answer is the whole pull. From any start the n-th pass stands within cⁿ·D/(1 − c) of it, and no answers have a lower energy.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/JointArms.lean one_answer, passes_close, rest_close, binds_more, binds_more_rest"
+ },
+ "when": "Every answer stands on a linear spring and adds to the pull on the others. A pass takes every answer anew from the answers before it, and D is the most that the first pass changes an answer by. An answer beside others at rest misses the joint one by at most c/(1 − c) times the largest such answer. The lowest energy is proved where two answers add alike to each other's pull. The theorem does not say how large c is between waters, nor that ice and the liquid lie on one line: that is for solves to say, and no theorem. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "85530784d50911c1548512f01ea7b6649c4fb7c2b4f9ff43990515daa5283671"
+    },
+    "at": "CIRISAI/CIRISHolon b3f7327a417cfe5be352d1da843837acad371db3 lean/CIRISHolon/JointArms.lean"
+   },
+   "how": "one_answer, passes_close, rest_close, binds_more and binds_more_rest, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.fourth"
+   },
+   "how": "SharedBit.joint, which gives the joint answer's energy"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.counted_once"
+   },
+   "how": "why one answer of all the bodies stands in the place of a sum over sets"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "one_answer",
+  "label": "CIRISHolon.JointArms"
+ }
+}

@@ -35,18 +35,135 @@ heard walks are law 7's whole pass (`S5V_RESULTS.md`), in `s5s_runs/`.
 `node count5v.mjs read` prints the whole. Real water is IAPWS-95 and IAPWS's ice. The errors are the draws' scatter.
 The functions miss the heard rows by 2.2 of their errors, so the counted column's own errors are read twice too small.
 
+**The counted column takes the walk's step for none, and its count stands 5% over the count with the step right
+(#546).** With the step right the counted water stands at 0.994 ± 0.001 g/cm³ at 300 K and one atmosphere and boils at
+366.8 ± 0.6 K, on trial. The section on the walk's step holds the two columns side by side.
+
 **The count takes too much, and a published water shows by how much.** TIP4PQ/2005 is a rigid model made to be walked
-by path integrals. The same programs walked and counted it on trial. At 240 K the count takes 3.7% off the density of
-its ice where nothing pushes. Published path integrals of that model take 2.8 ± 0.4% off, and a ring of eight copies
-on trial 2.76 ± 0.15%. Of its liquid the count takes 0.6 ± 0.7% at 300 K and 1.8 ± 0.3% at 350 K. The count is of
-springs at the classical walk's own spectrum, and the structure's own answer to it is left out. A ring of copies reads
-that answer, and it is not built. Until it is, the counted column is neither a match with real water nor a miss.
+by path integrals (McBride, Vega, Noya, Ramírez and Sesé, "Quantum contributions in the ice phases: the path to a new
+empirical model for water, TIP4PQ/2005", arXiv 0906.3967, 2009). The same programs walked and counted it on trial. At
+240 K the count takes 3.7% off the density of its ice where nothing pushes. Published path integrals of that model
+take 2.8 ± 0.4% off, and the kernel's own ring of eight copies takes 3.22 ± 0.12% (`S5I_RESULTS.md`). Of its liquid
+the count takes 0.6 ± 0.7% at 300 K and 1.8 ± 0.3% at 350 K. The count is of springs at the classical walk's own
+spectrum, and the structure's own answer to it is left out.
+
+**A ring of copies reads that answer, and the kernel has one (`S5I_RESULTS.md`).** Four copies of a slab of 600 waters
+of law 7's ice, walked at 240 K and read whole, stand at 0.9028 ± 0.0006 g/cm³ where nothing pushes, 3.51 ± 0.07%
+under the classical walk. Four copies of its liquid at 300 K, read whole, stand at 0.9894 ± 0.0092, 2.3 ± 1.0% under,
+and that settles nothing. On that liquid's classical walk the count adds 5.525 ± 0.013 kJ/mol a molecule to the
+energy, and the ring adds 7.53 ± 0.10. No other row of this sheet is read by a ring, and no place of melting. So the
+counted column is neither a match with real water nor a miss.
+
+**Ice's 3.7% is the reading's own fault (#548).** It stands on the stiffness of columns of five cells with their free
+ends in, 10.05 GPa. Without the ends that ice has 12.9 GPa. On trial a reading with the crystal's own quantum modes
+and the whole settling takes 2.73 ± 0.09% off its density at 240 K, beside 2.76 ± 0.15% by a ring of eight on trial.
 
 **The counted ice is light**, 0.886 ± 0.004 g/cm³ where it melts, and real ice has 0.920 there. The count pushes it
-outward with 393 MPa. With the control's share of that push, 2.8 of 3.7, it stands at 0.895, 2.6% under real ice, and
-that much is open. At 59 K the same share leaves it 0.8% under real ice. So what is open grows with heat, as the ice
-does: from 99 to 265 K it grows by 2.38 ± 0.02 in 1e-4 a K classical and by 1.62 ± 0.07 in counts, and real ice by
-0.99.
+outward with 393 MPa. From 99 to 265 K it grows by 2.38 ± 0.02 in 1e-4 a K classical and by 1.62 ± 0.07 in counts, and
+real ice by 0.99.
+
+**Three faults of the reading stand in ice's numbers (#548).** The count moves the volume by one straight step on the
+classical crystal's stiffness. Its form of three powers misreads ice's heat. Its weight takes the walk's step for none
+(#546). The reading on trial has the whole settling, in which `ln(Vq/Vc)` is the push at `Vq` over the mean stiffness
+of the two places:
+
+| ice under law 7 | the count here | on trial | real ice |
+|---|---|---|---|
+| growth with heat, 99 to 265 K, 1e-4 a K | 1.62 ± 0.07 | 1.11 ± 0.03 by the whole settling; 1.27 ± 0.10 laid on the walk's classical growth | 0.985 |
+| heat, 157 to 216 K, J/kg/K | 2,050 ± 72 | 1,316 to 1,490 | 1,476 |
+| stiffness at 60 K, GPa | 12.7 ± 0.5, classical, with free ends in | 10.2 to 10.6 in counts, 13.8 classical, with no free ends | 10.56 |
+
+The whole settling gives a growth of 1.12 to 1.15e-4 a K where the straight step gives 1.64e-4.
+
+**With those faults out, what is open in ice is nearly one offset at every temperature.** On trial ice under law 7 is
+lighter than real ice by 2.5% at 10, 60 and 100 K and by 2.7% from 160 to 265 K: 0.9104 g/cm³ at 10 K beside 0.9338,
+and 0.8930 at 265 K beside 0.9179. At 240 K the trial has 0.8961, and the spread walk with a slab's faces taken off
+has 0.8959 ± 0.0005 (`TRIAL_WALKS_RESULTS.md`), where real ice has 0.9213. Closing the offset takes 260 ± 60 MPa
+inward. The words of the arms that a trial law has close 1.2% of the 2.8% that the spread walk reads there. The trial
+of this paragraph draws single places from the springs' quantum widths on one ordered cell of 8 waters, and it walks
+no copies.
+
+## The walk's step: the counted column restated, on trial (#546)
+
+**The count behind the sheet above takes the walk's step for none, and it stands 5% over the count with the step
+right.** A walk of step `t` swings a spring of frequency `ω` at the heard `W`, with `ω = (2/t)·sin(Wt/2)`, and it
+holds that spring hotter than the soft motions by `tan(Wt/2)/(Wt/2)`. S5n takes each heard frequency for the spring's
+own and each share as heard. Law 7's pass walks at 5 fs. S5c puts the step in the weight (`briefs/STEP.md`,
+`S5C_RESULTS.md`): its first order stands within 1.03% of the walk's own pushes, and its counts at 5, 2.5 and 1.25 fs
+stand within 0.99% of each other. The spectra of the pass are not kept, so its rows are heard again.
+
+**35 rows of 15 units of the pass are heard again, by S5n's weight and by S5c's on the same walk.** A walk repeats by
+bits. Each unit heard again is the pass's by its calls, its steps, its digests and every number of its rows. Right
+over read less 1, in %, on the motions' sums and at one temperature:
+
+| heard again | rows | the free energy | the energy | the heat | first order |
+|---|---|---|---|---|---|
+| steam at 0.03 g/cm³, 580 to 750 K | 3 | −2.43 to −3.17 | −2.37 to −3.01 | −2.17 to −2.53 | −2.49 to −3.39 |
+| steam at 0.11 g/cm³, 640 to 750 K | 3 | −3.46 to −3.81 | −3.40 to −3.70 | −3.14 to −3.30 | −3.53 to −3.93 |
+| the fluid from 0.22 to 0.73 g/cm³, 620 to 750 K | 10 | −4.14 to −4.91 | −4.03 to −4.73 | −3.65 to −4.22 | −4.25 to −5.12 |
+| the liquid under its steam, 250 to 500 K | 6 | −4.92 to −5.05 | −4.34 to −4.70 | −2.04 to −3.83 | −5.22 to −5.79 |
+| the dense liquid, 1.04 g/cm³, 260 to 350 K | 3 | −4.99 to −5.08 | −4.43 to −4.68 | −2.19 to −3.15 | −5.61 to −5.83 |
+| ice, one column from 40 to 220 K | 4 | −3.76 to −5.14 | −3.26 to −4.43 | −0.07 to −1.49 | −6.30 to −6.81 |
+| ice at 60 K, three sides | 3 | −3.83 to −4.12 | −3.23 to −3.49 | −0.11 to −0.13 | −6.40 to −6.94 |
+| ice at 240 K, three sides | 3 | −4.82 to −5.20 | −4.22 to −4.53 | −1.78 to −1.79 | −5.72 to −6.24 |
+
+The free energy's factor has an error of 0.06 to 0.26% in steam and of 0.08% at the most elsewhere.
+
+**The factor is a smooth function, and a row that is heard again takes its own.** From 0.2 g/cm³ up the fluid's free
+energy has 1 − 0.03942 − 0.01442·ρ + 0.00383·ρ·300/T, with ρ in g/cm³ and T in K. A row left out is missed by 0.07%,
+root mean square, and by 0.16% at the most. Every thinner row is heard again. Ice's has five numbers, on the
+temperature, its square, the volume and the walk's own temperature, and it misses a row left out by 0.03%, and by
+0.08% at the most. The free turning's part, 0.0635 kJ/mol a molecule, is no spring's and is not moved. All 102 heard
+rows are restated, 35 by their own factor and 67 by the function with its error added to their own
+(`s5c_runs/rows.json`).
+
+**The same chain lays the counted sheet again from the restated rows.** The classical column does not move.
+
+| | counted, as above | restated | the difference |
+|---|---|---|---|
+| the liquid at 280 K and one atmosphere, g/cm³ | 0.996 ± 0.002 | 1.000 ± 0.002 | +0.0034 |
+| at 300 K | 0.992 ± 0.001 | 0.994 ± 0.001 | +0.0028 |
+| at 350 K | 0.9645 ± 0.0009 | 0.9668 ± 0.0009 | +0.0023 |
+| at 300 K and 600 atm | 1.024 ± 0.001 | 1.027 ± 0.001 | +0.0022 |
+| it boils at one atmosphere, K | 365.8 ± 0.6 | 366.8 ± 0.6 | +1.0 |
+| its heat of boiling at 300 K, kJ/mol | 41.03 ± 0.04 | 41.44 ± 0.04 | +0.40 |
+| the same where it boils at one atmosphere | 38.70 ± 0.04 | 38.98 ± 0.04 | +0.27 |
+| its steam at 300 K, kPa | 5.53 ± 0.12 | 5.21 ± 0.10 | −0.33 |
+| its heat at 300 K, J/kg/K | 3,486 ± 53 | 3,583 ± 52 | +97 |
+| its expansion at 300 K, 1e-4 a K | 3.7 ± 0.2 | 3.9 ± 0.3 | +0.18 |
+| its stiffness at 300 K, GPa | 1.69 ± 0.09 | 1.73 ± 0.10 | +0.04 |
+| the critical point, K | 680 ± 13 | 681 ± 13 | +0.5 |
+| its pressure, MPa | 30.1 ± 3.1 | 30.0 ± 3.0 | −0.05 |
+| ice melts, K | 253 ± 4 | 254 ± 4 | +1.0 |
+| the heat of melting, kJ/mol | 5.58 ± 0.18 | 5.64 ± 0.15 | +0.056 |
+| ice where it melts, g/cm³ | 0.886 ± 0.004 | 0.889 ± 0.004 | +0.0032 |
+| ice's heat, 157 to 216 K, J/kg/K | 2,050 ± 72 | 2,014 ± 69 | −36 |
+| ice's expansion, 99 to 265 K, 1e-4 a K | 1.62 ± 0.07 | 1.68 ± 0.07 | +0.055 |
+
+Restated, the counted water stands 1.73 ± 0.14% under the classical one at 300 K and one atmosphere, where the sheet
+above has 2.00 ± 0.13%. Its heat of boiling at 300 K stands 7.71 ± 0.04 kJ/mol under, where that sheet has 8.12 ±
+0.04, and its ice melts 30.4 ± 4.2 K lower, where it has 31.4 ± 4.2. `STEP.md` said 1.82 ± 0.13%, 7.75 ± 0.08 kJ/mol
+and 30 ± 4 K before any row was heard again. The free energy added at 300 K is 2.835 ± 0.002 kJ/mol, and the liquid's
+heat falls by 0.0357 ± 0.0009 kJ/mol/K. So FD1 stays met, and FD2 to FD5 stay missed. The chain's tests stay green on
+the restated sheet, 6 of 6 with no walk.
+
+**What the restating leaves.**
+
+- The weight is a spring's. In the liquid at 300 K the count at 5 fs stands 1.0% under the counts at 2.5 and 1.25 fs
+  (`S5C_RESULTS.md`). With every factor lifted by 0.97% the sheet reads 1.75 ± 0.14%, 7.79 ± 0.04 kJ/mol and 30.6 ±
+  4.2 K. No test reads what the weight leaves in ice or in steam.
+- The sheet keeps the pass's table of the walk's own temperature, three places laid by lines. By each row's own heard
+  shares the places stand at 0.968 to 0.976 of the bath's heat in ice from 40 to 240 K, where the table has 0.984 to
+  0.982, and at 0.998 to 0.999 in the fluid under 0.2 g/cm³, where it has 0.989 to 0.992. In the liquid from 250 to
+  440 K the two agree within 0.2%. With the rows' own temperatures the restated sheet reads 1.71 ± 0.14%, 7.69 ± 0.04
+  kJ/mol and 30.3 ± 4.2 K.
+- In ice at 40 and 60 K the walk's heat is not shared evenly. Travel holds 1.05 to 1.08 of the bath's reading and the
+  three turnings 0.86 to 0.97.
+- 67 rows stand by a function of the others. With those left as the pass has them no sheet holds: the fluid's function
+  misses its rows by 10.6 of their errors, and D4 is red.
+
+`s5c_runs/sheets.txt` holds nine sheets side by side, the one above, the restated one and seven that move one thing
+each.
 
 ## Foretold and read
 
@@ -122,8 +239,15 @@ stays at 0. `DELTAS.md` holds them beside the classical sheet's and published wa
 
 ## Its limits
 
-- The structure's own answer to the count is not in it. The ring's copies read that.
+- The structure's own answer to the count is not in it. The ring's copies read that at two places, ice at 240 K and
+  the liquid at 300 K.
+- The walk's step is not in its weight. The restated column has it, on trial.
 - The gas's column is not heard, and the flow's conductivities are the classical ones.
-- Ice keeps its classical stiffness, 9.4 ± 0.7 GPa. A crystal in counts is softer, and it would stand lighter by more.
-- Three powers of `τ` hold ice's count from 0.4 of its hottest place up. Under that the heard energy itself stands.
+- Ice keeps its classical stiffness: 12.7 ± 0.5 GPa at 60 K, on columns of five cells with their free ends in, and 9.4
+  ± 0.7 GPa at 235 K, with the ends taken off by taller columns (`S5S_RESULTS.md`). On trial the crystal in counts has
+  10.2 to 10.6 GPa at 60 K (#548).
+- Three powers of `τ` hold ice's count from 0.4 of its hottest place up. Under that the heard energy itself stands. On
+  trial the three powers misread a known heat of −1,565 J/kg/K by 306, and the heard rows with the springs' own shape
+  give −1,613 ± 30, so a heat near 1,450 J/kg/K (#548). The counted cold ice loses energy on heating, from −42.99
+  kJ/mol a molecule at 39 K to −44.17 at 79 K.
 - The inner electrons and the speed of light are not in law 7 (`DELTAS.md`, W15).

@@ -1,0 +1,11 @@
+N0 bits: PASS: the four records, 40 triples' parts and pulls, 6 states, 48 places twice, the line, a molecule of 127 calls and 22 rows by both forms are the pins'; with the older records S4s's Q0 is green on this text
+N1 the field: PASS: 200 triples: own, first, rest and near miss this file's lines by 1.2e-14, 1.4e-14, 1.2e-13, 8.5e-15 of each part's largest, bar 1e-12; the bent seats' energy misses the passes' by 1.3e-17 hartree, bar 1e-12; the trial's constants by 1.8e-15, bar 1e-12
+N2 exchanged: PASS: the own pull with its two neighbours exchanged moves by 2.6e-16 hartree a bohr at the most, bar 1e-12; with another water first it moves by 6.4e-3
+N3 far: PASS: 19 triples with every side over 12 bohr: the four parts by themselves miss the solves' arms by 4.18e-4 kJ/mol a bohr rms of 1.74e-3, and S4m's numbers by 1.28e-3
+N4 the forming: PASS: on 5310 rows the six targets are the trial's within 5.9e-10, 1.3e-9, 6.7e-9, 1.2e-8, 3.9e-10, 3.4e-9 of their sizes, bar 1e-6
+N5 the folds: PASS: ten folds leave 0.231 0.166 0.094 0.073 0.040 0.017 0.007 kJ/mol a bohr of the arms' pull, a shell a number, bar 1.15 times 0.239 0.166 0.098 0.074 0.036 0.019 0.008
+N6 the level: PASS: ice at 240 K: the folds' numbers leave 0.001 ± 0.037 kJ/mol a molecule and a slope of 0.10 ± 0.18; the liquid at 300 K: the folds' numbers leave -0.026 ± 0.041 kJ/mol a molecule and a slope of 0.22 ± 0.18; bar twice the error
+N7 the line: PASS: what the 48 places have past the line is 0.0577 kJ/mol rms, bar 0.06, and 0.0004 in the mean of ice at 240 K and -0.0004 in the mean of the liquid at 300 K, bar 0.02; F at 3.61 and 3.23 moves a phase's mean by 0.0178 at the most, bar 0.02; the script's places are read by these records
+N8 the words: PASS: a body of 24 waters, 2300 rows: their sum, -48.7570 kJ/mol, misses the line on its molecules by 1.5e-12 kJ/mol, bar 1e-9; a molecule's sum misses its triples' own pulls by 2.2e-17 hartree a bohr, bar 1e-12
+N9 the rest: PASS: 6 calls answer as the pins have them, refused with their codes; no import; 5070 pages, the least and the most
+S4f kernel gates: 10/10

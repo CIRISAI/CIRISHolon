@@ -73,7 +73,8 @@ alone at the first share left whole. The regime alone finds a page more.
 - **The runs under the joined law.** `node row5n.mjs list` names 40 units, ice at four temperatures and liquid at six,
   four layings each, and `node row5n.mjs read` puts the count on `ROW.md`'s row. The pins are made again on that law's
   module, by the example `pin5n`, since three scripts step its walk.
-- **The ring of copies.** Eight copies joined in imaginary time read the liquid's own answer, at eight passes a step.
+- **The liquid's own answer.** The ring of copies reads it (`S5I_RESULTS.md`), and four copies of law 7's liquid at
+  300 K leave its density with an error of 0.9%.
 - **The arms' own counts.** The arms are held; the wider space reads how their half counts move between phases.
 
 ## Not claimed
@@ -81,3 +82,7 @@ alone at the first share left whole. The regime alone finds a page more.
 Nothing of real water. The brief's numbers "on trial" were computed outside the tree, and no test here repeats them.
 `row5n.mjs` has run on spans of 0.002 and 0.005 of their length alone. Its waters stood at 51 to 100 K where the names
 say 225 to 300, and its liquid was never melted. Those runs show that the program works and read nothing.
+
+**The weight takes the walk's step for none.** It has each heard frequency for the spring's own. Beside the count of
+finer steps it reads 1.2% too much on a walk at 2.5 fs and 4.2% too much at 5 fs. S5c puts the step in the weight
+(`S5C_RESULTS.md`), and this module stays as it is.

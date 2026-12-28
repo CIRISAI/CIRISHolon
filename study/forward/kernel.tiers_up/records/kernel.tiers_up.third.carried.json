@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.carried",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T06:10:24+00:00",
+ "says": "A line on every body's words is the same line on the pairs and the triples: each set's word is counted once, and there is no new sum. What the law of pairs and triples misses of the whole is the sum of the bodies' own misses, no more and no less.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/JointArms.lean carried, carried_misses"
+ },
+ "when": "A body's words are its own parts of the words of the pairs and the triples it stands in. The whole is the sum of the bodies' own joint parts, and a body's miss is its part less its line. Where no body's miss is larger than r, the law misses the whole by at most r a body. The sums hold for any words, and the joint answer they are made for is the one of linear springs. The theorem does not say that ice and the liquid lie on one line: that is for solves to say, and no theorem. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "85530784d50911c1548512f01ea7b6649c4fb7c2b4f9ff43990515daa5283671"
+    },
+    "at": "CIRISAI/CIRISHolon b3f7327a417cfe5be352d1da843837acad371db3 lean/CIRISHolon/JointArms.lean"
+   },
+   "how": "carried and carried_misses, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.fourth"
+   },
+   "how": "what a law of pairs and triples leaves to one answer of the whole"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.joint_answer"
+   },
+   "how": "the answer whose parts the line stands for"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "carried",
+  "label": "CIRISHolon.JointArms"
+ }
+}

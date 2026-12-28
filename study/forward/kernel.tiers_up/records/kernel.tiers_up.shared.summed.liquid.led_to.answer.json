@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.shared.summed.liquid.led_to.answer",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.summed.liquid"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.shared.answer"
+ },
+ "because": "In that reading of the liquid the neighbours' own arms stand at rest, and here they stand as long as the crowd makes them."
+}

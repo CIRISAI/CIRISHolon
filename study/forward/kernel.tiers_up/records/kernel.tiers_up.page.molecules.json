@@ -1,0 +1,139 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.page.molecules",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T20:43:51+00:00",
+ "says": "At the end of the zoom into the kernel's own water the kernel moves the molecules. Its ice, its liquid and its steam of 13.1 kg/m³ and more are walked by kernel_s5g.wasm, byte for byte, under the law that the water's own table was walked with.",
+ "about": {
+  "what": "model",
+  "name": "the molecules at the end of the water cube page's zoom under the kernel's own water"
+ },
+ "when": "The law is the final law's record, aa5b41eeeec36cc5. 120 to 360 rigid molecules walk at a step of 5 fs, each at its classical place. The table was walked spread, so from 300 to 565 K the liquid stands 0.7 to 4.5% over the table's weight, and the page prints both weights. 22 states were walked before the page showed any, and all held. Their heat is the cell's within 0.4%. Their weight is 0.9 to 1.8% over the cell's in ice, and in the liquid −1.5 to 2.9% off it up to 450 K and 2.6 to 4.5% above 450 K. The box is a few nanometres wide, and it is begun at the temperature of the clock's finest cell by the page's own rule. Nothing that the zoom shows is certified. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/kernel_s5g.wasm"
+   },
+   "how": "the page's copy of the module that walks molecules"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "60ff1834280d3a9f478378db06875051ff8d01a0839d2fca24e54dfecf8875f8"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/own-law.bin"
+   },
+   "how": "the law's record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b7432350c91dd49e184989d950003d7c1042a7b1b45087394649aa8c9e29e1df"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/page/own_runs.mjs"
+   },
+   "how": "the program of the states and its bars"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6157540c6866aa09d2f78a790065854bc769aa4a85997cb2ed739ed40730a9e0"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/page/own_runs.txt"
+   },
+   "how": "the log of the states"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b85ee5e602c351cc1cf81f85046d0e6a3c895987ccc3d2e8dd5b0ad9468f309a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/page_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.page.plants"
+   },
+   "how": "the checks of the page and their planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the module held to its referee by bits"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  }
+ ],
+ "wrong_if": "engine/kernel/water_runs/page/own_runs.mjs, run again on these files, finds a state that does not hold its heat, its weight or its energy.",
+ "numbers": [
+  {
+   "name": "states that held",
+   "value": "22",
+   "unit": "states",
+   "out_of": "22"
+  },
+  {
+   "name": "heat off the cell's, at most",
+   "value": "0.4",
+   "unit": "%"
+  },
+  {
+   "name": "weight over the cell's in ice, at most",
+   "value": "1.8",
+   "unit": "%"
+  },
+  {
+   "name": "weight over the cell's in the liquid, at most",
+   "value": "4.5",
+   "unit": "%"
+  },
+  {
+   "name": "the thinnest steam that the module's box holds",
+   "value": "13.1",
+   "unit": "kg/m³"
+  }
+ ],
+ "native": {
+  "id": "own_runs.mjs",
+  "label": "the zoom's molecules"
+ }
+}

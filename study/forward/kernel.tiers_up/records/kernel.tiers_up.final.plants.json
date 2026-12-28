@@ -1,0 +1,75 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.final.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "The gate of kernel_s5a.wasm catches 26 of the 26 faults planted in the tier.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of kernel_s5a.wasm, its rows' host and its words' two hosts"
+ },
+ "when": "Each fault is one edit built into a copy: of the host that lays the rows, of the two hosts that make the words, of the law's numbers or of the walk's text, or a flag of the gate. It is caught when a test reads red that is green without it, and where the brief names a test for it, when that test is the red one. The costs are not read in these runs, and no fault is listed for them. The count speaks of the listed faults and of no other. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "791015e8960758c288f0f439a64d9c5a80fa9a6cbcfff5b5dcf513b42e43e76c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/plants5a.mjs"
+   },
+   "how": "the faults, one a run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2970ac5cb04b14bfac2a1331e183e02ad5b3937c32ef499647b0d3e61836174c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/gate5a.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  }
+ ],
+ "wrong_if": "engine/kernel/plants5a.mjs, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught",
+   "value": "26",
+   "unit": "faults",
+   "out_of": "26"
+  }
+ ],
+ "native": {
+  "id": "plants5a.mjs"
+ }
+}

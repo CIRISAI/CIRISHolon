@@ -1,0 +1,104 @@
+{
+ "module": "kernel_s4f.wasm",
+ "module_sha256": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7",
+ "folds_sha256": "fd87a4612d97f6b95b619f04b475f60c4d7f1ac0a9dab9b74d55a34f7898ad20",
+ "draws_sha256": "a4f97acf72c8899e2b41ea1129ee298c40099c4cb7f3fa0c9747efb7bf7bd466",
+ "slabs_sha256": "392dff09cc6ce2199273665b10797ff3d6d0bac16cf9b2d9d4263ed7d3ce3388",
+ "list_sha256": "b68109727c385760b1fc9ee379ac692118d5fd9516fe62d1f4df612b7fc55404",
+ "results_sha256": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a",
+ "unit": "kJ/mol a molecule, where none is named; an arm's pull in kJ/mol a bohr, rms",
+ "folds": {
+  "how": "what numbers formed without a triple's fold leave of the arms' pull, by the triple's middle side",
+  "triples": 1770,
+  "rows": 5310,
+  "left": [
+   0.231271,
+   0.165611,
+   0.094388,
+   0.073462,
+   0.04,
+   0.01749,
+   0.007011
+  ]
+ },
+ "fresh_draws": {
+  "how": "what those numbers miss of the fresh triples through the level, by the draws' chances",
+  "ice240": {
+   "draws": 322,
+   "mean": 0.000963,
+   "error": 0.036819,
+   "slope": 0.097614,
+   "slope_error": 0.176024
+  },
+  "liq300": {
+   "draws": 322,
+   "mean": -0.026286,
+   "error": 0.041308,
+   "slope": 0.216212,
+   "slope_error": 0.177342
+  }
+ },
+ "far_triples": {
+  "how": "the triples whose every side is over 12 bohr, both arms of each water",
+  "triples": 19,
+  "whole_pull": "1.740e-3",
+  "missed_by_the_parts_alone": "4.182e-4",
+  "missed_by_s4ms_numbers": "1.277e-3"
+ },
+ "slabs": {
+  "how": "the kept sums of every water of the slabs, the mean of two volumes and the slope in the logarithm of the volume, each error over the slabs",
+  "sums": 64,
+  "level": {
+   "ice240": {
+    "slabs": 16,
+    "mean": -2.834635,
+    "error": 0.010039,
+    "slope": 6.770278,
+    "slope_error": 0.030998
+   },
+   "liq300": {
+    "slabs": 16,
+    "mean": -1.850732,
+    "error": 0.011222,
+    "slope": 4.077035,
+    "slope_error": 0.030082
+   }
+  },
+  "left_by_the_lists_line": {
+   "ice240": {
+    "slabs": 16,
+    "mean": 0.029583,
+    "error": 0.001058,
+    "slope": -0.086915,
+    "slope_error": 0.00713
+   },
+   "liq300": {
+    "slabs": 16,
+    "mean": -0.035938,
+    "error": 0.002055,
+    "slope": 0.112187,
+    "slope_error": 0.011535
+   }
+  }
+ },
+ "ten_states_less_twenty": {
+  "how": "on the summed pulls of the level's list, at three logarithms of the lengths' factor",
+  "at": [
+   -0.015,
+   0,
+   0.015
+  ],
+  "molecules": 608,
+  "ice240": [
+   0.056409,
+   0.042956,
+   0.032571
+  ],
+  "liq300": [
+   0.021309,
+   0.016201,
+   0.012214
+  ]
+ },
+ "day": "2026-12-28"
+}

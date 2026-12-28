@@ -1,0 +1,71 @@
+green phone: both waters step in workers, 6.4 s and 6.1 s
+green phone: opens on the kernel's own water
+       | Real water | The kernel's own
+      Temperature | 300 K | 300 K
+      It is | liquid 100% | liquid 100%
+      Density | 999 kg/m³ | 1,014 kg/m³
+      Boils at | 373 K | 374 K
+      Melts at | 273 K | 269 K
+      Its clock | 6 s, at 5.0× | 6 s, at 5.0×
+      Reached now: 5.0 times real time / THE KERNEL'S · WATER / Both pools start with one small push, so their surfaces are moving. Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.
+green phone: nothing runs over 
+green phone: the switch turns to real water at 48.4 s, with no reload
+green phone: freeze, at 103 s: real water 93.5% ice, the kernel's own 72.0%
+       | Real water | The kernel's own
+      Temperature | 247 K (218–272) | 250 K (216–269)
+      It is | ice 92%, liquid 7.5% | ice 72%, liquid 28%
+      Density | 921 kg/m³, ice | 916 kg/m³, ice
+      Boils at | 373 K | 374 K
+      Melts at | 273 K | 269 K
+      Its clock | 102 s, at 20× | 101 s, at 20×
+      Reached now: 20 times real time / REAL · ICE Ih AND WATER · ICE FLOATS / The top face is held at 213 K (−60 °C), like a very cold sky. Ice forms on the surface and grows down. Ice is lighter than water, so it floats.
+green phone: the top at the slider's coldest, 205 K, at 118 s: the kernel's own 78.9% ice, 0 reads off its sheet
+green phone: boil, at 132 s: steam 1.09% of real water, 0.44% of the kernel's own
+       | Real water | The kernel's own
+      Temperature | 485 K (390–573) | 496 K (396–603)
+      It is | liquid 99%, steam 1.1% | liquid 99.5%, steam 0.5%
+      Density | 840 kg/m³, liquid | 831 kg/m³, liquid
+      Boils at | 373 K | 374 K
+      Melts at | 273 K | 269 K
+      Its clock | 129 s, at 20× | 131 s, at 20×
+      Reached now: 20 times real time / THE KERNEL'S · BOILING · WATER AND STEAM / The floor is a hot plate at 640 K (367 °C). Under 1 atm the kernel's own water boils at 374 K. The deep water is under the weight of the water above it and boils hotter. Steam forms at the floor and rises.
+green phone: ledgers 0 0 0 0 0 and 0 0 0 0 0, off the sheets 0 and 0
+green phone: 0 errors or warnings 
+green desk: both waters step in workers, 6.3 s and 6.0 s
+green desk: opens on the kernel's own water
+       | Real water | The kernel's own
+      Temperature | 300 K | 300 K
+      It is | liquid 100% | liquid 100%
+      Density | 999 kg/m³ | 1,014 kg/m³
+      Boils at | 373 K | 374 K
+      Melts at | 273 K | 269 K
+      Its clock | 5 s, at 0× | 6 s, at 4.9×
+      Reached now: 4.9 times real time / THE KERNEL'S · WATER / Both pools start with one small push, so their surfaces are moving. Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.
+green desk: nothing runs over 
+green desk: the switch turns to real water at 63.1 s, with no reload
+      pace 1: real water 1.00, the kernel's own 1.00 s a second
+      pace 20: real water 19.96, the kernel's own 20.01 s a second
+      pace max: real water 109.32, the kernel's own 118.73 s a second
+      pace 5: real water 5.00, the kernel's own 5.00 s a second
+green desk: freeze, at 102 s: real water 92.5% ice, the kernel's own 72.5%
+       | Real water | The kernel's own
+      Temperature | 247 K (218–272) | 250 K (218–269)
+      It is | ice 92%, liquid 8.0% | ice 69%, liquid 31%
+      Density | 921 kg/m³, ice | 917 kg/m³, ice
+      Boils at | 373 K | 374 K
+      Melts at | 273 K | 269 K
+      Its clock | 101 s, at 20× | 97 s, at 20×
+      Reached now: 20 times real time / REAL · ICE Ih AND WATER · ICE FLOATS / The top face is held at 213 K (−60 °C), like a very cold sky. Ice forms on the surface and grows down. Ice is lighter than water, so it floats.
+green desk: the top at the slider's coldest, 205 K, at 106 s: the kernel's own 74.0% ice, 0 reads off its sheet
+green desk: boil, at 132 s: steam 1.11% of real water, 0.37% of the kernel's own
+       | Real water | The kernel's own
+      Temperature | 484 K (390–572) | 498 K (395–608)
+      It is | liquid 99%, steam 1.1% | liquid 99.7%, steam 0.3%
+      Density | 842 kg/m³, liquid | 826 kg/m³, liquid
+      Boils at | 373 K | 374 K
+      Melts at | 273 K | 269 K
+      Its clock | 127 s, at 20× | 132 s, at 20×
+      Reached now: 20 times real time / THE KERNEL'S · BOILING · WATER AND STEAM / The floor is a hot plate at 640 K (367 °C). Under 1 atm the kernel's own water boils at 374 K. The deep water is under the weight of the water above it and boils hotter. Steam forms at the floor and rises.
+green desk: ledgers 0 0 0 0 0 and 0 0 0 0 0, off the sheets 0 and 0
+green desk: 0 errors or warnings 
+all green

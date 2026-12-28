@@ -1,0 +1,579 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.inner_light",
+  "name": "a pair of waters with all twenty electrons and light's first order, in the kernel",
+  "plain": "Law 7's pairs leave each oxygen's two inner electrons out of second order, and no electron in them weighs more for its speed. S4i solves both on a pair by second order, in the pair's functions, 77 functions a water. One solve gives two sums, and their difference is the inner electrons' part. The light joins the solve by a share of its matrix, and the slope of the energy in the share is its part. In a hydrogen bond at 2.92 angstrom the inner electrons bind by 0.145 kJ/mol and the light takes 0.046 of it away. Over 600 pairs of a walked liquid a molecule is bound 0.259 ± 0.009 kJ/mol harder by the two. Two numbers, one of a pair's four contacts and one of its oxygens, carry the word to a pair that is not solved and leave 0.0102 kJ/mol rms of the bonded pairs' 0.1448. A lone water's rest moves by −0.0008 angstrom and +0.05 degrees. The final law's rows hold the word (kernel.water_final), and its walks of ice and of the liquid stand in engine/kernel/FINAL_WALKS_RESULTS.md.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "two sets of nuclei with their electrons, in up to 154 functions by squares, turned to 10 filled and up to 149 empty orbitals, with the energies of the pair and of each water in the pair's functions at three shares of the light's matrix, each with the sum over every filled orbital and the sum with the inner orbitals left out",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4i.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.next_space",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.electron_solve",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4I_RESULTS.md",
+      "quote": "The kernel solves a pair of waters with all twenty electrons, and with light's first order in the same solve."
+    },
+    {
+      "path": "engine/kernel/S4I_RESULTS.md",
+      "quote": "One solve gives two sums, one over every filled orbital and one with each oxygen's inner orbital left out, and their difference is the inner electrons' part."
+    },
+    {
+      "path": "engine/kernel/S4I_RESULTS.md",
+      "quote": "A molecule of that liquid holds −0.259 ± 0.009 kJ/mol of the word, and the same places push by −40.2 ± 1.2 MPa."
+    },
+    {
+      "path": "engine/kernel/S4I_RESULTS.md",
+      "quote": "Three of the seven rows that the brief foretells are past twice their error."
+    },
+    {
+      "path": "engine/kernel/S4I_RESULTS.md",
+      "quote": "Two numbers carry the word to the pairs left"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the squares, the levels of each solve, the light's two means and the eight parts that stand after a call"
+    },
+    {
+      "id": "known",
+      "reads": "a lone water's field, its two sums and the light's two means, beside a published program's"
+    },
+    {
+      "id": "sums",
+      "reads": "the outer sum of a lone water, of two waters and of a water beside two hydrogens, beside the second order of S4h's module, which holds the inner electrons still"
+    },
+    {
+      "id": "slope",
+      "reads": "the light's slope of the field by a share of a quarter each way, beside its mean on the field's own density"
+    },
+    {
+      "id": "turned",
+      "reads": "the word of a pair and of the same pair turned"
+    },
+    {
+      "id": "apart",
+      "reads": "the word of two waters 200 bohr apart"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "the module equals `pins4i.json` at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns, the light's means and the parts of the word, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4i.json, by holon-kernel-ref's examples/pin4i.rs)",
+            "over": "169 records of five scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "known/published_program",
+      "readers": [
+        {
+          "id": "published_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "S4b's rigid water has its field at −76.055598, its outer sum at −0.268627, its whole sum at −0.320017, its mass at −0.251463 and its contact at +0.199890 hartree, a published program's, within 1e-5"
+          },
+          "budget": {
+            "quantity": "a lone water's field, outer sum, whole sum and the light's two means less a published program's, in hartree: the most of the five",
+            "bound": 0.00001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sums/older_module",
+      "readers": [
+        {
+          "id": "older_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "the outer sum is that of a solve with the inner orbitals frozen, `kernel_s4h.wasm`'s in aug-cc-pVDZ, within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the outer sum of a solve less the second order of S4h's module for the same nuclei in aug-cc-pVDZ, in hartree: the most over a lone water and the five solves of two pairs",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "sums"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "slope/slope_is_mean",
+      "readers": [
+        {
+          "id": "slope_is_mean",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "the light's slope of the field is its mean on the field's density within 2e-6 hartree"
+          },
+          "budget": {
+            "quantity": "the light's slope of the field by a share of a quarter each way less its mean on the field's density, in hartree: the most over a lone water, two waters and a water beside two hydrogens",
+            "bound": 0.000002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "slope"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "turned/same_word",
+      "readers": [
+        {
+          "id": "same_word",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "a pair turned keeps its word within 0.002 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the word of a pair less the word of the same pair turned, in kJ/mol: the most over two waters and a water beside two hydrogens",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "apart/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "two waters 200 bohr apart hold none within 1e-4"
+          },
+          "budget": {
+            "quantity": "the word of a pair 200 bohr apart, in kJ/mol: the most over two waters and a water beside two hydrogens",
+            "bound": 0.0001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "the module equals `pins4i.json` at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns, the light's means and the parts of the word, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4i.json, by holon-kernel-ref's examples/pin4i.rs)",
+            "over": "169 records of five scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "published_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "S4b's rigid water has its field at −76.055598, its outer sum at −0.268627, its whole sum at −0.320017, its mass at −0.251463 and its contact at +0.199890 hartree, a published program's, within 1e-5"
+          },
+          "budget": {
+            "quantity": "a lone water's field, outer sum, whole sum and the light's two means less a published program's, in hartree: the most of the five",
+            "bound": 0.00001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        },
+        {
+          "id": "older_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "the outer sum is that of a solve with the inner orbitals frozen, `kernel_s4h.wasm`'s in aug-cc-pVDZ, within 1e-9 hartree"
+          },
+          "budget": {
+            "quantity": "the outer sum of a solve less the second order of S4h's module for the same nuclei in aug-cc-pVDZ, in hartree: the most over a lone water and the five solves of two pairs",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "sums"
+          ]
+        },
+        {
+          "id": "slope_is_mean",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "the light's slope of the field is its mean on the field's density within 2e-6 hartree"
+          },
+          "budget": {
+            "quantity": "the light's slope of the field by a share of a quarter each way less its mean on the field's density, in hartree: the most over a lone water, two waters and a water beside two hydrogens",
+            "bound": 0.000002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "slope"
+          ]
+        },
+        {
+          "id": "same_word",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "a pair turned keeps its word within 0.002 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the word of a pair less the word of the same pair turned, in kJ/mol: the most over two waters and a water beside two hydrogens",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/INNER.md",
+            "quote": "two waters 200 bohr apart hold none within 1e-4"
+          },
+          "budget": {
+            "quantity": "the word of a pair 200 bohr apart, in kJ/mol: the most over two waters and a water beside two hydrogens",
+            "bound": 0.0001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4i on its own module: nuclei at rest; aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, declared; the mean field and second order with every electron's pairs; light's first order by a share of a quarter each way of the mass's and the contact's matrix, with the fine-structure number of CODATA 2018, declared; two closed shells of 10 filled orbitals together at the most; binary64, one operation at a time; the runs of 2026-12-27 and 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "the module is its pins, 91 fields a record, 169 records of 5 scripts"
+        },
+        {
+          "gate": "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "known/published_program",
+        "of": "reader",
+        "reader": "published_program"
+      },
+      "bound": {
+        "value": 8.5e-7,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "the field within 8.5e-7 hartree, the outer sum 6.3e-7, the whole sum 6.6e-7, the mass 2.2e-8, the contact 7.9e-9"
+        },
+        {
+          "gate": "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sums/older_module",
+        "of": "reader",
+        "reader": "older_module"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "the outer sum is second order of `kernel_s4h.wasm` in aug-cc-pVDZ, 0.0 hartree off for a lone water and for the five solves of two waters and of a water beside H2"
+        },
+        {
+          "gate": "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "slope/slope_is_mean",
+        "of": "reader",
+        "reader": "slope_is_mean"
+      },
+      "bound": {
+        "value": 7.4e-7,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "the light's slope of the field less its mean: a lone water 7.4e-7 hartree, two waters 4.2e-10, a water beside H2 4.2e-11"
+        },
+        {
+          "gate": "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "turned/same_word",
+        "of": "reader",
+        "reader": "same_word"
+      },
+      "bound": {
+        "value": 3e-7,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "turned, the word is 3.4e-8 kJ/mol off for two waters and 3.0e-7 for a water beside H2, the bar 0.002"
+        },
+        {
+          "gate": "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "apart/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 3.5e-7,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "200 bohr apart it is 3.5e-7 and 1.4e-10, and no part is over 1.3e-6, the bar 1e-4"
+        },
+        {
+          "gate": "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4i.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 15,
+      "caught": 15,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4I_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+          },
+          "quote": "**Every planted fault is caught**: 15 of 15, the text without a fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "bond_inner_electrons": {
+      "value": -0.145,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "| −14.984 | −4.482 | **−0.145** | **+0.046** | **−0.100** |"
+      }
+    },
+    "bond_light": {
+      "value": 0.046,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "| −14.984 | −4.482 | **−0.145** | **+0.046** | **−0.100** |"
+      }
+    },
+    "bond_word": {
+      "value": -0.1,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "| −14.984 | −4.482 | **−0.145** | **+0.046** | **−0.100** |"
+      }
+    },
+    "word_over_the_liquid": {
+      "value": -0.259,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "A molecule of that liquid holds −0.259 ± 0.009 kJ/mol of the word"
+      }
+    },
+    "word_a_contact": {
+      "value": -0.083,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "a pair's word is −0.08300 times the sum of `exp(−3(r − 2))` over its four contacts"
+      }
+    },
+    "word_left_by_two_numbers": {
+      "value": 0.0102,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "They leave 0.0102 kJ/mol rms of the 127 bonded pairs' 0.1448"
+      }
+    },
+    "arm_moved_of_a_lone_water": {
+      "value": -0.0008,
+      "unit": "angstrom",
+      "source": {
+        "path": "engine/kernel/S4I_RESULTS.md",
+        "quote": "A lone water's rest moves by −0.0008 Å and +0.05° with both"
+      }
+    }
+  },
+  "not_claimed": [
+    "The inner electrons' part past this space and past second order.",
+    "The light past its first order, and what the speeds of two electrons do to each other.",
+    "A triple's word, and the electrons' lag behind the nuclei.",
+    "What the word alone does to a walk. The final law's rows hold it with its other words.",
+    "Any constant of liquid water or of ice."
+  ],
+  "owed": [
+    "What the word alone does to a walk of ice and of the liquid: the final law's walks hold it with its other words."
+  ]
+}

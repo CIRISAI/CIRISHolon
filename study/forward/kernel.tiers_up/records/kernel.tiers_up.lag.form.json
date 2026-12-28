@@ -1,0 +1,126 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lag.form",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Far apart, the lag of two waters comes out as that of charges, an oxygen of −2 beside two hydrogens of +1, within 1.3%. Nothing in the forming asks for that.",
+ "about": {
+  "what": "model",
+  "name": "how the electrons' lag of two waters falls with the distance"
+ },
+ "when": "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and 16 u. No lag past the mean field is in it. The form is a sum over the nine pairs of sites, a falling term and a far term for each kind. It is formed on 213 pairs of the kernel's liquid, their oxygens 2.50 to 7.50 Å apart. Ten folds leave 0.0027 kJ/mol rms of 0.0300. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
+   },
+   "how": "the record of the solves and of the hearing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25b1d596c9590098e141cbf70cc8e97157a6a5d463ee38ea1fca22bec3260395"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4g.mjs"
+   },
+   "how": "the program that solves and fits the pairs and the triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "20cecb615a8e1dac20c7cd96f4a8cb2f7ab6abcd8d66cfd65284c92f840fdb9f"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/form.json"
+   },
+   "how": "the form of a pair's part, with what its folds leave out"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "68faf486d7be38a23ee6ea28149b5782bf449f5d6e8d9863f45bc567effecd32"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/pairs_1.jsonl"
+   },
+   "how": "a line a pair, with each nucleus's squares"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.lag.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.lag.pair"
+   },
+   "how": "the same solves on the nearest pairs"
+  }
+ ],
+ "wrong_if": "run4g.mjs fit, run again on the kept lines, forms other strengths, or pairs solved past this reach fall in another way.",
+ "numbers": [
+  {
+   "name": "far strength, oxygen with oxygen",
+   "value": "1.2379",
+   "unit": "kJ/mol Å"
+  },
+  {
+   "name": "oxygen with hydrogen",
+   "value": "-0.6230",
+   "unit": "kJ/mol Å"
+  },
+  {
+   "name": "hydrogen with hydrogen",
+   "value": "0.3136",
+   "unit": "kJ/mol Å"
+  },
+  {
+   "name": "off the charges' rule, the most",
+   "value": "1.3",
+   "unit": "%"
+  },
+  {
+   "name": "left by the folds, rms",
+   "value": "0.0027",
+   "unit": "kJ/mol",
+   "out_of": "213"
+  },
+  {
+   "name": "the hydrogens' squares, rms",
+   "value": "0.0300",
+   "unit": "kJ/mol",
+   "out_of": "213"
+  }
+ ],
+ "native": {
+  "id": "LAG.md, B7",
+  "label": "the fit"
+ }
+}

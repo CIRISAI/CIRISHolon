@@ -1,0 +1,9 @@
+M0 bits: PASS: 2 molecules, 8 triples' columns, 6 answers and 8 numbers are the pins'; S4r's R0 is green on this module
+M1 the level: PASS: 200 pulls: the turns miss this file's levels by 5.6e-17 hartree at the most, bar 1e-13; twenty states stand over ten by 0.0e+0 at the most, bar 1e-13; the record's first ten states miss S4r's answer by 9.1e-14 kJ/mol, bar 1e-9
+M2 the columns: PASS: 30 triples: 0 have a column that is not this file's by bits; the own pull misses this file's by 0.0e+0 hartree a bohr at the most, bar 1e-15
+M3 a molecule: PASS: the words miss -0.0261 and -0.1592 kJ/mol of the two molecules' rows; this file's own sums miss that by 1.1e-13 kJ/mol at the most, bar 1e-9; a triple with its others exchanged moves by 2.5e-18, bar 1e-9
+M4 alone: PASS: 14 triples with the third water 60 bohr off: the own pull is 9.1e-5 kJ/mol a bohr at the most and the triple's word 1.2e-6 kJ/mol, bar 1e-3 each
+M5 the forming: PASS: 1446 rows of 482 solved triples: what the record's own pull misses of a shell's rows is 0.79 of what the folds leave out at the most (target 4, shell 6), bar 1; the form's digest is the record's
+M6 the rest: PASS: 13 calls answer as the pins have them, refused or not; no import; 5068 pages, the least and the most
+FM3 a molecule's 52 pairs and 600 triples: 27 ms of a processor, the median of five
+S4m kernel gates: 7/7

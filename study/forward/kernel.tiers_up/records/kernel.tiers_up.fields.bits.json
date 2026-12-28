@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fields.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "kernel_s4f.wasm equals its Rust referee by bits on 40 triples, 48 places, a molecule's 127 calls and 22 rows of words. The gate of kernel_s4f.wasm reads 10 of 10 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4f.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4F_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4f.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b0dde8416a00e4a8b438b1ecfc831bcfd9ee11eff507678fc1b34520a7a8f447"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/pins4f.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fields.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate4f.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "tests green",
+   "value": "10",
+   "unit": "tests",
+   "out_of": "10"
+  }
+ ],
+ "native": {
+  "id": "gate4f.mjs",
+  "label": "bits"
+ }
+}

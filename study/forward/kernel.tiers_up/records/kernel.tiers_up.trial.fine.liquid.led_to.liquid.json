@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.trial.fine.liquid.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.fine.liquid"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.trial.liquid"
+ },
+ "because": "Law 7's liquid is walked there with classical nuclei at one temperature, and here with their spread at two. With other words of the arms it is walked at six."
+}

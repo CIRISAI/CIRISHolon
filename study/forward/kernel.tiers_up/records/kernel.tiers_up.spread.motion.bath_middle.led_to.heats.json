@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.spread.motion.bath_middle.led_to.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.motion.bath_middle"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.spread.heats"
+ },
+ "because": "A spring's places hold the bath's heat where the draw stands in the middle of the move, and the baths' noise is drawn there."
+}

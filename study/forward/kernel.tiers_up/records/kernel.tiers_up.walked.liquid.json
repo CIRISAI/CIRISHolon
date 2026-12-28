@@ -1,0 +1,387 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.walked.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T21:15:58+00:00",
+ "says": "Under its final law the kernel's liquid is too dense, most in the cold. In slabs of 1,200 waters it stands 0.6 ± 0.1% over real water's density at 360 K, 1.0 ± 0.2% over it at 300 K and 2.2 ± 0.1% over it at 260 K.",
+ "about": {
+  "what": "model",
+  "name": "the density of the kernel's liquid under its final law from 260 to 360 K, beside real water's"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. An error is that of the mean over the walks. The logs stand on the branches of the runs, and no gate of this tree reads them. The density is that of the middle half of a slab's height, where the push is the free liquid's. Eight walks stand behind 260, 280 and 300 K and four behind each other temperature. Real water's numbers are of its reference equations at 1 atm. The slabs read 1.0188 ± 0.0011, 1.0134 ± 0.0031, 1.0193 ± 0.0020, 1.0070 ± 0.0022, 0.9996 ± 0.0026, 0.9875 ± 0.0024 and 0.9730 ± 0.0009 g/cm³ at 260, 270, 280, 300, 320, 340 and 360 K, where real water has 0.9971, 0.9995, 0.9999, 0.9966, 0.9894, 0.9795 and 0.9674. From 300 to 360 K the liquid thins by 3.4 ± 0.2%, and real water by 2.9%. At 270 K it still climbs when the walks end, by 0.0017 ± 0.0006 g/cm³ in 10 ps. Slabs of 600 read 1.0074 ± 0.0004, 1.0057 ± 0.0015 and 0.9721 ± 0.0024 at 280, 300 and 360 K, and in the cold their faces reach their middle. Twice the thick slab less the thin one is a rule for energies and for ice. Laid on the liquid's density it would give 1.0312 ± 0.0040 at 280 K, 3.1% over real water's, and the thick slab's own reading is told instead. The trial's law, whose waters hold each other less, stands nearer from 260 to 340 K: its slabs of 600 are within about 0.6% of real water's density. The walk's own error on a liquid is read on another water alone, TIP4PQ/2005 at 300 K. There a ring of eight copies stands 0.0089 ± 0.0041 g/cm³ over the spread walk in the same slab of 600, 2.2 errors on four walks of the ring. On that reading the walk makes a liquid lighter and not denser, so this miss is not laid to it. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/FINAL_WALKS_RESULTS.md"
+   },
+   "how": "the table beside law 7, a trial's law and real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+   },
+   "how": "the 68 walks one by one, each under its log's digest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/walk5g.mjs"
+   },
+   "how": "the walk's program, whose walk and lines the runs' own takes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "10e71823069edbed46a648f21ad0acc7b884ba6d4fb053f4069ebb3edee692ce"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_control_read.json"
+   },
+   "how": "the spread walk beside a ring of eight copies, on another water"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8385e21a000a22612adbaa01b25c5eb53d424da1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t300_1, t300_2, t300_3, t300_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-32"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6ee42bf8f41b4a06eecfe4d3f9acf3aaed8f2a73",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t300_5, t300_6, t300_7, t300_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-34"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd8856576cd63e562b8ac0979d6f9cbe130433a2",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t280_1, t280_2, t280_3, t280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "afbe067af2eb0fed8987630025d7109d56ece30b",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t280_5, t280_6, t280_7, t280_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-41"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c79e99a38a5c77cee23ecea38f606beadb6de5ec",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t260_1, t260_2, t260_3, t260_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "23f6c1a8dd63dc3594a0e98151eefcbfc7e8d7db",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t260_5, t260_6, t260_7, t260_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "233b959012a1a2eddeb0b954339257531b196ca6",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t270_1, t270_2, t270_3, t270_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "882f061a51dfbb5a3a472a31a62bc0ba67e665f1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t320_1, t320_2, t320_3, t320_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-50"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1e392caf3935888b3b9425819f4938511951a700",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t340_1, t340_2, t340_3, t340_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-51"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "49d7135cb67ae88470ebb0679f4b7ed7588339ab",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t360_1, t360_2, t360_3, t360_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-46"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "deaaf762b175c276d568b0166bbeb9960af5b3f1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "s300_1, s300_2, s300_3, s300_4, s360_1, s360_2, s360_3, s360_4, s280_1, s280_2, s280_3, s280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-52"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.gate"
+   },
+   "how": "the gate of the law's module, whose one red test is a cost"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.ring.ice"
+   },
+   "how": "the two ways on that water's ice"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.trial.liquid"
+   },
+   "how": "the trial's liquid beside real water's"
+  }
+ ],
+ "wrong_if": "The logs at the named commits, read again past the same picoseconds, give another density of a slab, or further walks of this law read one off by three of these errors.",
+ "numbers": [
+  {
+   "name": "the liquid at 260 K",
+   "value": "1.0188",
+   "unit": "g/cm³",
+   "out_of": "8"
+  },
+  {
+   "name": "its error at 260 K",
+   "value": "0.0011",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 260 K",
+   "value": "0.9971",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 270 K",
+   "value": "1.0134",
+   "unit": "g/cm³",
+   "out_of": "4"
+  },
+  {
+   "name": "its error at 270 K",
+   "value": "0.0031",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 270 K",
+   "value": "0.9995",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K",
+   "value": "1.0193",
+   "unit": "g/cm³",
+   "out_of": "8"
+  },
+  {
+   "name": "its error at 280 K",
+   "value": "0.0020",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 280 K",
+   "value": "0.9999",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K",
+   "value": "1.0070",
+   "unit": "g/cm³",
+   "out_of": "8"
+  },
+  {
+   "name": "its error at 300 K",
+   "value": "0.0022",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 300 K",
+   "value": "0.9966",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 320 K",
+   "value": "0.9996",
+   "unit": "g/cm³",
+   "out_of": "4"
+  },
+  {
+   "name": "its error at 320 K",
+   "value": "0.0026",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 320 K",
+   "value": "0.9894",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 340 K",
+   "value": "0.9875",
+   "unit": "g/cm³",
+   "out_of": "4"
+  },
+  {
+   "name": "its error at 340 K",
+   "value": "0.0024",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 340 K",
+   "value": "0.9795",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 360 K",
+   "value": "0.9730",
+   "unit": "g/cm³",
+   "out_of": "4"
+  },
+  {
+   "name": "its error at 360 K",
+   "value": "0.0009",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 360 K",
+   "value": "0.9674",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the thinning from 300 to 360 K",
+   "value": "3.4",
+   "unit": "%"
+  },
+  {
+   "name": "real water's thinning",
+   "value": "2.9",
+   "unit": "%"
+  },
+  {
+   "name": "on another water, a ring of eight copies over the spread walk",
+   "value": "0.0089",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of that",
+   "value": "0.0041",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "FINAL_WALKS_RESULTS.md, the table",
+  "label": "the final law's liquid"
+ }
+}

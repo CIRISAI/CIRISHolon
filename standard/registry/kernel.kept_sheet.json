@@ -1,0 +1,752 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.kept_sheet",
+  "name": "the kept sheet: the cube's water read from walks in which each molecule keeps its nuclei's width",
+  "plain": "S5e reads a whole sheet of water's phases from the spread walk. Every box, slab, column and front walks with the nuclei's width in it, and nothing is added afterwards. The walk keeps 17 words more than S5g's. From them come the whole energy, the free energy, and the test that each width stands at its own spring. A law is a record of 25,376 bytes, and three commands make its sheet. Under the final law the water stands at 1.012 ± 0.001 g/cm³ at 300 K and one atmosphere, boils at 374.3 ± 0.7 K, and its ice melts at 269 ± 4 K. One fluid stands above 649 ± 9 K and 20.2 ± 2.1 MPa. The largest miss at one atmosphere is the expansion: at 300 K it is 4.4 ± 0.2 in 1e-4 a K where real water has 2.7. The liquid is too dense, most in the cold. Its density is good to some 0.004 g/cm³, by two readings of the dense boxes. One row of 47 of the liquid did not stand still, and the results name it. The water cube page runs on the sheet (`page.water_cube`).",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to 1,200 rigid waters, 72 bytes a molecule, each with its own four widths and the sums from which it reads its own springs; the walk's 17 kept words, which are four sums for each of the four kinds of motion and the count of the passes read; and of the sheet the records of 59 units",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5e.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.motion_count",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.spread_walk",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_final",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "**Walked with the nuclei's width in it, this law's water stands at 1.012 ± 0.001 g/cm³ at 300 K and one atmosphere, boils at 374.3 ± 0.7 K, and its ice melts at 269 ± 4 K.**"
+    },
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "Here every box, slab, column and front of the sheet walks as S5g walks: each molecule is laid to both sides of its place by its own width, and the law is asked twice."
+    },
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "`K` is the motion that the widths hold, half the sum over the four kinds of `w dV_s/dw`, and the fork's 17 words carry its sums. No place, velocity or push moves by them."
+    },
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "What the spread adds is read under law 7, and what this law adds to law 7 is read from both ends."
+    },
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "**It expands too much with heat, the largest miss at one atmosphere.** Its expansion at 300 K is 4.4 ± 0.2 in 1e-4 a K beside 2.7, 7.7 errors over"
+    },
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "**The liquid is too dense, most in the cold**: by 1.9% at 280 K, 1.5% at 300 K and 0.9% at 350 K."
+    },
+    {
+      "path": "engine/kernel/S5E_RESULTS.md",
+      "quote": "**The page of this tree runs on the sheet.** `docs/water-cube/` shows this water beside real water, each on its own table, `sheet5v.bin` and `sheet5.bin` (`PAGE_RESULTS.md`, \"The page now\")."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "a call's return and refusal, the count of steps, the digest of the state, both energies, the digest of the spread with its draws, its springs and its kept words, and the digest of the sides, after each call of a script"
+    },
+    {
+      "id": "energy",
+      "reads": "120 waters free of each other at 240 K, each in its own spring of 1, 3 and 5 quanta of kT: the walk's kinetic and potential energy and the motion that the widths hold, a molecule"
+    },
+    {
+      "id": "free",
+      "reads": "the same walks: half the gap's two ends and the count's part, a molecule"
+    },
+    {
+      "id": "slope",
+      "reads": "the same scene at 3 quanta under the widths of a spring twice as stiff: the whole energy with the term of those widths"
+    },
+    {
+      "id": "zero",
+      "reads": "120 waters of law 7 walked 40 steps with widths of zero, on the fork and on the pass's module: the places, the velocities, the pushes and both energies"
+    },
+    {
+      "id": "fork",
+      "reads": "120 waters of law 7 walked 40 steps with widths given, with the molecules' own, and with baths that draw noise: the places, the velocities, the pushes and both energies"
+    },
+    {
+      "id": "record",
+      "reads": "240 waters under the spread over 40 steps on the pass's module with another law's record laid in its one place, and the digest that the module says"
+    },
+    {
+      "id": "book",
+      "reads": "240 molecules at 400 K under the spread and the book of the walls on the pass's module: the digests of the state and of the spread, and the potential"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "every script's records are `pins5e.json`'s;"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count of steps, both energies, the digests of the state, of the spread with its kept words and of the sides, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5e.json, by holon-kernel-ref's examples/pin5e.rs)",
+            "over": "632 records of eight scripts, nine fields a record"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "energy/spring_energy",
+      "readers": [
+        {
+          "id": "spring_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "`(m_e_kin + m_e_pot + K)/N` within 1% of `3kT f coth f + (3/2)kT` at `ħω/kT` of 1, 3 and 5, by a given width and by the molecule's own"
+          },
+          "budget": {
+            "quantity": "a molecule's whole energy, less its closed form, as a part of it: the largest over three springs and two ways to the width",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "energy"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "free/spring_free_energy",
+      "readers": [
+        {
+          "id": "spring_free_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "half the sum of the gap's two ends a molecule plus `Φ` within 1% of `3kT ln(sinh f/f)` at the three"
+          },
+          "budget": {
+            "quantity": "what the spread adds to the free energy of a molecule, less its closed form, as a part of it: the largest over three springs and two ways to the width",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "free"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "slope/one_function",
+      "readers": [
+        {
+          "id": "one_function",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "the energy with the term of `M_q` is the slope of `F/T` in `1/T` by two temperatures 5 K apart, within 1%"
+          },
+          "budget": {
+            "quantity": "the energy a molecule under the widths of a spring twice as stiff, less the slope of the free energy over the temperature in one over the temperature, as a part of it",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "slope"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "zero/classical_walk",
+      "readers": [
+        {
+          "id": "classical_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits over 40 steps of 120 waters of law 7;"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the pushes, both energies and the digest of the state, against S5s's module after the same steps",
+            "agrees_with": "engine/kernel/kernel_s5s.wasm, the module with no spread in it",
+            "over": "120 waters of law 7 over 40 steps, on the fork and on the pass's module"
+          },
+          "reads": [
+            "zero"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "fork/spread_walk",
+      "readers": [
+        {
+          "id": "spread_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "with widths given and with the molecules' own, 40 steps: the state's digest is `kernel_s5g.wasm`'s"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the pushes, both energies and the digest of the state, against S5g's module after the same steps",
+            "agrees_with": "engine/kernel/kernel_s5g.wasm, the spread walk's module, which keeps none of the 17 words",
+            "over": "120 waters of law 7 over 40 steps, with widths given, with the molecules' own, and with baths that draw noise"
+          },
+          "reads": [
+            "fork"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "record/own_module",
+      "readers": [
+        {
+          "id": "own_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "the module says its digest, and 40 steps of 240 waters under the spread are the law's own module's by bits"
+          },
+          "budget": {
+            "quantity": "the digest of the law and the walk after 40 steps, against the law's own module",
+            "agrees_with": "the law's own module of its tier, on trial: the record is law 9's, in water_runs/sheet/rehearsal",
+            "over": "240 waters under the spread over 40 steps, and a byte left as law 7's caught three ways"
+          },
+          "reads": [
+            "record"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "book/fork_alone",
+      "readers": [
+        {
+          "id": "fork_alone",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "the walk of 240 molecules under the book on the pass's module is `kernel_s5e.wasm`'s by bits;"
+          },
+          "budget": {
+            "quantity": "the digests of the state and of the spread and the potential, against the fork with no book",
+            "agrees_with": "engine/kernel/kernel_s5e.wasm, the fork without the book of the walls",
+            "over": "240 molecules at 400 K under the spread over 160 steps"
+          },
+          "reads": [
+            "book"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "every script's records are `pins5e.json`'s;"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count of steps, both energies, the digests of the state, of the spread with its kept words and of the sides, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5e.json, by holon-kernel-ref's examples/pin5e.rs)",
+            "over": "632 records of eight scripts, nine fields a record"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "spring_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "`(m_e_kin + m_e_pot + K)/N` within 1% of `3kT f coth f + (3/2)kT` at `ħω/kT` of 1, 3 and 5, by a given width and by the molecule's own"
+          },
+          "budget": {
+            "quantity": "a molecule's whole energy, less its closed form, as a part of it: the largest over three springs and two ways to the width",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "energy"
+          ]
+        },
+        {
+          "id": "spring_free_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "half the sum of the gap's two ends a molecule plus `Φ` within 1% of `3kT ln(sinh f/f)` at the three"
+          },
+          "budget": {
+            "quantity": "what the spread adds to the free energy of a molecule, less its closed form, as a part of it: the largest over three springs and two ways to the width",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "free"
+          ]
+        },
+        {
+          "id": "one_function",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "the energy with the term of `M_q` is the slope of `F/T` in `1/T` by two temperatures 5 K apart, within 1%"
+          },
+          "budget": {
+            "quantity": "the energy a molecule under the widths of a spring twice as stiff, less the slope of the free energy over the temperature in one over the temperature, as a part of it",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "slope"
+          ]
+        },
+        {
+          "id": "classical_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits over 40 steps of 120 waters of law 7;"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the pushes, both energies and the digest of the state, against S5s's module after the same steps",
+            "agrees_with": "engine/kernel/kernel_s5s.wasm, the module with no spread in it",
+            "over": "120 waters of law 7 over 40 steps, on the fork and on the pass's module"
+          },
+          "reads": [
+            "zero"
+          ]
+        },
+        {
+          "id": "spread_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "with widths given and with the molecules' own, 40 steps: the state's digest is `kernel_s5g.wasm`'s"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the pushes, both energies and the digest of the state, against S5g's module after the same steps",
+            "agrees_with": "engine/kernel/kernel_s5g.wasm, the spread walk's module, which keeps none of the 17 words",
+            "over": "120 waters of law 7 over 40 steps, with widths given, with the molecules' own, and with baths that draw noise"
+          },
+          "reads": [
+            "fork"
+          ]
+        },
+        {
+          "id": "own_module",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "the module says its digest, and 40 steps of 240 waters under the spread are the law's own module's by bits"
+          },
+          "budget": {
+            "quantity": "the digest of the law and the walk after 40 steps, against the law's own module",
+            "agrees_with": "the law's own module of its tier, on trial: the record is law 9's, in water_runs/sheet/rehearsal",
+            "over": "240 waters under the spread over 40 steps, and a byte left as law 7's caught three ways"
+          },
+          "reads": [
+            "record"
+          ]
+        },
+        {
+          "id": "fork_alone",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/KEPT.md",
+            "quote": "the walk of 240 molecules under the book on the pass's module is `kernel_s5e.wasm`'s by bits;"
+          },
+          "budget": {
+            "quantity": "the digests of the state and of the spread and the potential, against the fork with no book",
+            "agrees_with": "engine/kernel/kernel_s5e.wasm, the fork without the book of the walls",
+            "over": "240 molecules at 400 K under the spread over 160 steps"
+          },
+          "reads": [
+            "book"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5e on kernel_s5e.wasm, the fourth edition of S5g's module with 17 words kept, and on water_runs/sheet/kernel_row5e.wasm, the same fork with the book of the walls: rigid waters of up to 1,200, a step of 5 fs, two looks at the law a step, each molecule's own widths drawn by coins, one bath for travel, at 0.1 a ps in a box, 1 in a slab or a column of the liquid and 10 in the rest, and one for each turning at 40. The sheet is the final law's, digest aa5b41eeeec36cc5: 37 rows of 16 boxes from 0.03 to 1.07 g/cm³ and from 260 to 750 K, four slabs from 420 to 570 K, four columns of the liquid from 250 to 500 K, ice from 200 to 265 K, fronts from 260 to 320 K, free energies at 250 and 270 K, and three conductivities walked with no spread. The builder is the referee's sheet5v. binary64, one operation at a time; the walks of 2026-12-28 on x86-64 Linux, cloud machines.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| E0 bits | the referee's pins | 632 records of 8 scripts |"
+        },
+        {
+          "gate": "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "energy/spring_energy",
+        "of": "reader",
+        "reader": "spring_energy"
+      },
+      "bound": {
+        "value": 0.0003,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| S1 a spring's energy | within 1% of the closed form | 0.030% at most |"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "free/spring_free_energy",
+        "of": "reader",
+        "reader": "spring_free_energy"
+      },
+      "bound": {
+        "value": 0.00001,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| S2 a spring's free energy | within 1% of the closed form | under 0.001% |"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "slope/one_function",
+        "of": "reader",
+        "reader": "one_function"
+      },
+      "bound": {
+        "value": 0.00024,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| S3 one function | the energy within 1% of the free energy's slope | 0.024% |"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "zero/classical_walk",
+        "of": "reader",
+        "reader": "classical_walk"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| S4 zero | widths of zero are the classical walk by bits | equal, on the fork and the pass's module, and a unit |"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "fork/spread_walk",
+        "of": "reader",
+        "reader": "spread_walk"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| S4g the fork | S5g's bits over 40 steps | equal |"
+        },
+        {
+          "gate": "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "record/own_module",
+        "of": "reader",
+        "reader": "own_module"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| N1 the record | another law's record: its digest, and 40 steps by bits | equal; 13,654 bytes move |"
+        },
+        {
+          "gate": "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "book/fork_alone",
+        "of": "reader",
+        "reader": "fork_alone"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "| S6 the book | the fork's bits; two gauges within three joint errors | equal; 82.8 ± 8.5 and 88.6 ± 8.3 MPa |"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5e.mjs, each an edit of a text of one match: six in the fork's text, six in the host's arithmetic, four in the units' program, three each in the pass's program and in the test of the settling, and one each in the programs of the law's record, of the melting and of the readings; a fault is caught when a line of the gate is red on it; S4, S6, S7 and the cost S8 have no fault of their own",
+      "planted": 25,
+      "caught": 25,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5E_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+          },
+          "quote": "`node plants5e.mjs`: 25 of 25 caught, in two processes side by side."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "liquid_at_300_k": {
+      "value": 1.012,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| at 300 K | 0.997 | 1.012 ± 0.001 | 0.992 ± 0.001 | 1.012 ± 0.001 |"
+      }
+    },
+    "it_boils": {
+      "value": 374.3,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| it boils, K | 373.1 | 383.9 ± 0.7 | 365.8 ± 0.6 | 374.3 ± 0.7 |"
+      }
+    },
+    "heat_of_boiling_there": {
+      "value": 40.35,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| its heat of boiling there, kJ/mol | 40.65 | 43.71 ± 0.06 | 38.70 ± 0.04 | 40.35 ± 0.06 |"
+      }
+    },
+    "expansion_at_300_k": {
+      "value": 4.4,
+      "unit": "1e-4 a K",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| its expansion at 300 K, 1e-4 a K | 2.7 | 2.6 ± 0.3 | 3.7 ± 0.2 | 4.4 ± 0.2 |"
+      }
+    },
+    "ice_melts": {
+      "value": 269,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| ice melts, K | 273.2 | 284 ± 4 | 253 ± 4 | 269 ± 4 |"
+      }
+    },
+    "heat_of_melting": {
+      "value": 5.65,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| the heat of melting, kJ/mol | 6.01 | 7.14 ± 0.21 | 5.58 ± 0.18 | 5.65 ± 0.17 |"
+      }
+    },
+    "critical_temperature": {
+      "value": 649,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| the critical point, K | 647.1 | 691 ± 14 | 680 ± 13 | 649 ± 9 |"
+      }
+    },
+    "critical_pressure": {
+      "value": 20.2,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| its pressure, MPa | 22.1 | 30.3 ± 3.4 | 30.1 ± 3.1 | 20.2 ± 2.1 |"
+      }
+    },
+    "spread_adds_to_law_7_ice_at_250_k": {
+      "value": 4.139,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| by the spread, under law 7 | 4.139 ± 0.005 | 3.441 ± 0.005 | 3.781 ± 0.005 | 3.093 ± 0.003 |"
+      }
+    },
+    "spread_adds_to_law_7_liquid_at_250_k": {
+      "value": 3.441,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| by the spread, under law 7 | 4.139 ± 0.005 | 3.441 ± 0.005 | 3.781 ± 0.005 | 3.093 ± 0.003 |"
+      }
+    },
+    "cost_of_a_step": {
+      "value": 1.88,
+      "unit": "of a step of S5s",
+      "source": {
+        "path": "engine/kernel/S5E_RESULTS.md",
+        "quote": "| S8 the cost | at most 2.2 of a step of S5s | 75.2 against 44.5 ms, 1.69; read again, 71.9 against 38.2 ms, 1.88 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "A match with real water. The liquid's expansion at 300 K stands 7.7 errors over real water's, and it is 1.9% too dense at 280 K and 1.5% at 300 K.",
+    "An error of 0.001 g/cm³ for the liquid's density at 280 and 300 K, which is the function's own. Two readings of the dense boxes part there, and the density is good to some 0.004 g/cm³.",
+    "What the law alone moves, or the way of the width alone, between this sheet and law 7's two. The columns differ by both.",
+    "A motion that neighbours share. Each molecule draws its own spread (issue #556), and no ring of copies walks this law.",
+    "The three conductivities under the spread. They are classical walks of the law.",
+    "A densest place of the liquid, and ice under 200 K.",
+    "The melting by the fronts. Ice grows on them at no temperature by three errors, and that bar is missed. The melting is that of the free energies, from law 7's classical 284 ± 4 K.",
+    "The springs' walks, the classical and the thin end, the book and the cost in CI. Its form of the gate runs twelve lines of 22, and the results tell the others."
+  ],
+  "owed": [
+    "Hot slabs with a wider head and longer reads, at 590, 610, 625 and 635 K, for the line of boiling and the critical point.",
+    "The conductivities under the spread."
+  ]
+}

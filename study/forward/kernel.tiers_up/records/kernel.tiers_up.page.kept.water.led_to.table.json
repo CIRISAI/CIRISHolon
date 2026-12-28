@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.page.kept.water.led_to.table",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.kept.water"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.page.table"
+ },
+ "because": "The sheet's numbers are what the page prints of the kernel's own water."
+}

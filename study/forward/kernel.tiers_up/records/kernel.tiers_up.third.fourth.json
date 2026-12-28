@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.third.fourth",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T03:37:19+00:00",
+ "says": "A whole of any number of bodies is its pairs, its triples and one word of its own, the fourth. Where the pairs and the triples are solved, the fourth of another answer that is known on the whole can stand in, and what is then missed is the difference of the two fourths and nothing else that the answer has wrong.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/SharedBit.lean whole_of_fourth, fourth_lent, lent_once, joint, levels_once"
+ },
+ "when": "The fourth is an energy less its law of up to three bodies: what every larger set holds, at once. Three bodies and fewer have none. It is added once by forming the pairs and the triples on what the answer leaves of the energy, and adding the answer of the whole one time. Where every body answers as a spring and the answers pull on each other, one joint answer gives the whole with no sum over sets, and the answers' own levels added up hold twice what two of them share. The theorem does not say how large a fourth is, nor how good a lent one is. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0727159e8c309ba34144643460dd1d2047d0c136567fdaa51b9044cfc0150205"
+    },
+    "at": "CIRISAI/CIRISHolon c278389d6e1669aced91af066a5f45e4d3351dbb lean/CIRISHolon/SharedBit.lean"
+   },
+   "how": "whole_of_fourth, fourth_eq, fourth_none, fourth_lent, lent_once, joint and levels_once, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.counted_once"
+   },
+   "how": "why larger and larger sets do not close it"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "fourth_lent",
+  "label": "CIRISHolon.SharedBit"
+ }
+}

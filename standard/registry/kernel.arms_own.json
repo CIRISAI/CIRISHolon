@@ -1,0 +1,563 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.arms_own",
+  "name": "what a neighbour adds to another neighbour's pull on a water's arms, with the field's own answer of the three solved in the kernel",
+  "plain": "Two neighbours together pull a water's arms by more than each does alone. S4m forms that own pull from 482 solved triples. S4f solves what the field alone makes three bent waters answer, puts four parts of it beside S4m's columns, and forms the numbers again on 1,770 solved triples. Ten folds leave 0.231 kJ/mol a bohr rms of the closest triples and 0.007 of the farthest, where S4m's numbers leave 0.440 and 0.028 on trial. Through a molecule's level the form misses 0.001 ± 0.037 kJ/mol a molecule of ice at 240 K and −0.026 ± 0.041 of the liquid at 300 K by 644 fresh draws. Summed over every water of 32 slabs the level is −2.835 ± 0.010 in ice and −1.851 ± 0.011 in the liquid. One line of a constant and three numbers lays it on the words of pairs and triples. The final law's rows hold these words (kernel.water_final), and its walks of ice and of the liquid stand in engine/kernel/FINAL_WALKS_RESULTS.md.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "three waters, the first one's seven shapes, the three bent seats solved to their end, the own pull on the first one's two arms and angle, and the level of a molecule in the summed pull with the line's four numbers",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4f.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.arms_shared",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_summed",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_pulls",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4F_RESULTS.md",
+      "quote": "The kernel solves what the field alone makes three bent waters answer, and the triples' own pull stands on it."
+    },
+    {
+      "path": "engine/kernel/S4F_RESULTS.md",
+      "quote": "A far triple is the field's.** On 19 solved triples with every side over 12 bohr"
+    },
+    {
+      "path": "engine/kernel/S4F_RESULTS.md",
+      "quote": "One line for both phases lays the two levels 0.066 kJ/mol a molecule apart from where they stand."
+    },
+    {
+      "path": "engine/kernel/S4F_RESULTS.md",
+      "quote": "What these words alone do to a walk. The final law's rows hold them with its other words, and its walks of ice and of the liquid stand in `FINAL_WALKS_RESULTS.md`."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what the four parts and the own pulls of 40 triples, the calls of 48 places, a molecule, the rows of words and the line return, and the records' digests"
+    },
+    {
+      "id": "parts",
+      "reads": "the four parts of the field's answer of 200 triples, beside the gate's own lines of the field"
+    },
+    {
+      "id": "exchanged",
+      "reads": "the own pull of a triple as it stands and with its two neighbours exchanged"
+    },
+    {
+      "id": "formed",
+      "reads": "the six targets of 5,310 rows by the module's numbers"
+    },
+    {
+      "id": "line",
+      "reads": "what the line leaves of the shared answer, the turning and the spread at 48 places"
+    },
+    {
+      "id": "words",
+      "reads": "the words of a body's rows, beside the line on its molecules"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "with S4r's, S4m's and S4s's records laid and the mark at 0, S4s's Q0 is green on it"
+          },
+          "budget": {
+            "quantity": "what the module answers to the calls of the field's parts, the own pull, the shared answer, its line, its words and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4f.json, by holon-kernel-ref's examples/pin4f.rs)",
+            "over": "40 triples, six states, 48 places by two spreads, the line and its record, a molecule's 127 calls, 22 rows by both forms and the refusals, and S4s's own bits on this module's text with the older records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "parts/own_lines",
+      "readers": [
+        {
+          "id": "own_lines",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "on 200 triples the parts are this gate's own lines within 1e-12 of their size"
+          },
+          "budget": {
+            "quantity": "a part by the module less the gate's own, over the part's largest number of the 200 triples: the largest of four parts",
+            "bound": 1e-12,
+            "unit": "relative"
+          },
+          "reads": [
+            "parts"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "exchanged/other_order",
+      "readers": [
+        {
+          "id": "other_order",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "the own pull with the two neighbours exchanged is the same within 1e-12 hartree a bohr"
+          },
+          "budget": {
+            "quantity": "the own pull with the two neighbours exchanged less the own pull, in hartree a bohr: the largest number of the triples",
+            "bound": 1e-12,
+            "unit": "absolute"
+          },
+          "reads": [
+            "exchanged"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "formed/trial",
+      "readers": [
+        {
+          "id": "trial",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "the module's numbers give each target of the 5,310 rows within 1e-6 of its size of the trial's numbers"
+          },
+          "budget": {
+            "quantity": "a target by the module's numbers less the same by the trial's, over the target's size: the largest of six targets",
+            "bound": 0.000001,
+            "unit": "relative"
+          },
+          "reads": [
+            "formed"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "line/places_left",
+      "readers": [
+        {
+          "id": "places_left",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "S4s's Q5 on the new lists: 0.06 kJ/mol rms of the 48 places at the most"
+          },
+          "budget": {
+            "quantity": "the rms over the 48 places of the shared answer, the turning and the spread less their lines on the places' words, in kJ/mol",
+            "bound": 0.06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "line"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "words/own_molecules",
+      "readers": [
+        {
+          "id": "own_molecules",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "a body's rows are the line on its molecules within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the sum of the words of the rows of 24 waters, less the line without its constant on each molecule's own calls, in kJ/mol",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "words"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "with S4r's, S4m's and S4s's records laid and the mark at 0, S4s's Q0 is green on it"
+          },
+          "budget": {
+            "quantity": "what the module answers to the calls of the field's parts, the own pull, the shared answer, its line, its words and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4f.json, by holon-kernel-ref's examples/pin4f.rs)",
+            "over": "40 triples, six states, 48 places by two spreads, the line and its record, a molecule's 127 calls, 22 rows by both forms and the refusals, and S4s's own bits on this module's text with the older records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "own_lines",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "on 200 triples the parts are this gate's own lines within 1e-12 of their size"
+          },
+          "budget": {
+            "quantity": "a part by the module less the gate's own, over the part's largest number of the 200 triples: the largest of four parts",
+            "bound": 1e-12,
+            "unit": "relative"
+          },
+          "reads": [
+            "parts"
+          ]
+        },
+        {
+          "id": "other_order",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "the own pull with the two neighbours exchanged is the same within 1e-12 hartree a bohr"
+          },
+          "budget": {
+            "quantity": "the own pull with the two neighbours exchanged less the own pull, in hartree a bohr: the largest number of the triples",
+            "bound": 1e-12,
+            "unit": "absolute"
+          },
+          "reads": [
+            "exchanged"
+          ]
+        },
+        {
+          "id": "trial",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "the module's numbers give each target of the 5,310 rows within 1e-6 of its size of the trial's numbers"
+          },
+          "budget": {
+            "quantity": "a target by the module's numbers less the same by the trial's, over the target's size: the largest of six targets",
+            "bound": 0.000001,
+            "unit": "relative"
+          },
+          "reads": [
+            "formed"
+          ]
+        },
+        {
+          "id": "places_left",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "S4s's Q5 on the new lists: 0.06 kJ/mol rms of the 48 places at the most"
+          },
+          "budget": {
+            "quantity": "the rms over the 48 places of the shared answer, the turning and the spread less their lines on the places' words, in kJ/mol",
+            "bound": 0.06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "line"
+          ]
+        },
+        {
+          "id": "own_molecules",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OWN.md",
+            "quote": "a body's rows are the line on its molecules within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the sum of the words of the rows of 24 waters, less the line without its constant on each molecule's own calls, in kJ/mol",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "words"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4f on kernel_s4f.wasm, S4s's module with the memory's map forked, one fragment and four records more: 1,770 triples solved by second order in aug-cc-pVDZ, 482 of S4r's and 1,288 fresh ones drawn from law 7's quivering slabs, ice at 240 K and the liquid at 300 K, each at two volumes; the field of law 7's held charge and three bent seats with a room of 3.8 bohr; the lone water's rest with S4i's two moves; S4s's 3,792 added pulls as they stand; the level summed over the 600 waters of 16 slabs a phase at lengths scaled by e^−0.005 and e^+0.005; binary64, one operation at a time; the gate's run of 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "22 rows are the referee's by bits; Q0 green with the older records"
+        },
+        {
+          "gate": "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "parts/own_lines",
+        "of": "reader",
+        "reader": "own_lines"
+      },
+      "bound": {
+        "value": 1.2e-13,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "200 triples: the parts are 1.2e-13 of their largest off the gate's own lines at the most"
+        },
+        {
+          "gate": "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "exchanged/other_order",
+        "of": "reader",
+        "reader": "other_order"
+      },
+      "bound": {
+        "value": 2.6e-16,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "the own pull with its neighbours exchanged moves by 2.6e-16"
+        },
+        {
+          "gate": "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "formed/trial",
+        "of": "reader",
+        "reader": "trial"
+      },
+      "bound": {
+        "value": 1.2e-8,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "5,310 rows: 1.2e-8 off the trial's at the most"
+        },
+        {
+          "gate": "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "line/places_left",
+        "of": "reader",
+        "reader": "places_left"
+      },
+      "bound": {
+        "value": 0.0577,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "0.0577 kJ/mol rms is left of the 48 places and 0.0004 of a phase's mean; F at either end moves a mean by 0.0178"
+        },
+        {
+          "gate": "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "words/own_molecules",
+        "of": "reader",
+        "reader": "own_molecules"
+      },
+      "bound": {
+        "value": 1.5e-12,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "2,300 rows of 24 waters: 1.5e-12 kJ/mol off the line on their molecules"
+        },
+        {
+          "gate": "the kernel, S4f: the committed kernel_s4f.wasm meets the referee's pins (pins4f.sha256; S4f 10 of 10 gates)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4f.mjs, one edit each of 9z_own4.wat, in the four parts, in the fields, in a shape's bending and in how the field's part joins the own pull; a fault is caught when a test that is green with no fault is red",
+      "planted": 12,
+      "caught": 12,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+          },
+          "quote": "**Planted faults**, `node plants4f.mjs`: 12 of 12 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ice_level": {
+      "value": -2.835,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4F_RESULTS.md",
+        "quote": "| **the level** | **−2.835 ± 0.010** | **−1.851 ± 0.011** |"
+      }
+    },
+    "liquid_level": {
+      "value": -1.851,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4F_RESULTS.md",
+        "quote": "| **the level** | **−2.835 ± 0.010** | **−1.851 ± 0.011** |"
+      }
+    },
+    "line_constant": {
+      "value": -0.2509,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4F_RESULTS.md",
+        "quote": "| **the line** | **−0.2509** | **0.4874** | **1.5132** | **1.5809** |"
+      }
+    },
+    "line_pairs": {
+      "value": 0.4874,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S4F_RESULTS.md",
+        "quote": "| **the line** | **−0.2509** | **0.4874** | **1.5132** | **1.5809** |"
+      }
+    },
+    "line_triples_of_two_pulls": {
+      "value": 1.5132,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S4F_RESULTS.md",
+        "quote": "| **the line** | **−0.2509** | **0.4874** | **1.5132** | **1.5809** |"
+      }
+    },
+    "line_triples_own": {
+      "value": 1.5809,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S4F_RESULTS.md",
+        "quote": "| **the line** | **−0.2509** | **0.4874** | **1.5132** | **1.5809** |"
+      }
+    }
+  },
+  "not_claimed": [
+    "A term of law 7: its rows hold S4r's words. The final law's rows hold these by a line of their own.",
+    "The level of either phase from one line: over whole slabs the line leaves 0.030 kJ/mol a molecule in the mean of ice and −0.036 in the liquid's.",
+    "The trial's level of whole slabs, an answer on ten states of the arms: with the same rest this one, on twenty, stands 0.040 kJ/mol a molecule under it in ice and 0.026 in the liquid.",
+    "What stands past second order in a triple. The final law holds it apart, as a word of its own.",
+    "A planted fault in the hosts' own lines: every fault is in the module's text."
+  ],
+  "owed": [
+    "What these words alone do to a walk of ice and of the liquid: the final law's walks hold them with its other words."
+  ]
+}

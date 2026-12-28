@@ -1,0 +1,54 @@
+{
+ "module": "kernel_s4i.wasm",
+ "module_sha256": "083ad9b9f4f8cd7948eafe69b6836c1f109ae41302ff704f28b7750e894eb7eb",
+ "lines_sha256": "2178d8bd33c83d407aade2f4c3829c32b747bd8be2cae28098cb660eb5e2068c",
+ "twins_sha256": "ff19a9dd1ba3bbca23ff6d764d12a0203392f9effe2897686dee3653671b884f",
+ "rule_sha256": "916e03a8c6946421915b9c7a73c7f4e76e10bf1ceda6b9d96f7d075490dec0fd",
+ "results_sha256": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890",
+ "unit": "kJ/mol, where none is named",
+ "bond": {
+  "how": "solved again by i_pair on the module, the pair less its two waters in the pair's functions",
+  "oxygens_angstrom": 2.92,
+  "columns": 915,
+  "field": -14.98442,
+  "outer_electrons": -4.482164,
+  "inner_electrons": -0.145408,
+  "light": 0.045687,
+  "light_on_the_field": 0.052348,
+  "light_mean_on_the_field": 0.052347,
+  "word": -0.099721
+ },
+ "a_molecule_of_the_liquid": {
+  "how": "the mean of a pair's two spreads times how many such pairs a molecule has, summed over the kept lines",
+  "lines": 600,
+  "pairs": 300,
+  "inner_electrons": -0.330824,
+  "light": 0.071685,
+  "word": -0.259139,
+  "word_of_the_near_pairs": -0.236342
+ },
+ "two_numbers": {
+  "how": "rule.json's two on the bonded pairs that they were formed on, with no tenth left out",
+  "a_contact": -0.08300455428814764,
+  "the_oxygens": -0.000832030460243989,
+  "bonded": 127,
+  "word_rms": 0.144781,
+  "left_rms": 0.010055
+ },
+ "lone_water": {
+  "how": "the moves of its rest from the kept solves, angstrom and degrees",
+  "inner_electrons": [
+   -0.000828,
+   0.116561
+  ],
+  "light": [
+   0.000059,
+   -0.066702
+  ],
+  "both": [
+   -0.000769,
+   0.049859
+  ]
+ },
+ "day": "2026-12-28"
+}

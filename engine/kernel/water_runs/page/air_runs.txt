@@ -1,0 +1,10 @@
+ok    208 1: 208 K under 1 atm, water 0% of the molecules, 20 ps; heat 207.8 K; the largest clump held 2 of 512 molecules; pressure 0.992 atm
+ok    300 1: 300 K under 1 atm, water 3.5% of the molecules, 20 ps; heat 299.4 K; the largest clump held 2 of 512 molecules; pressure 0.953 atm
+ok    373 1: 373.15 K under 1 atm, water 100% of the molecules, 20 ps; heat 371.8 K; the largest clump held 3 of 512 molecules; pressure 0.991 atm
+ok    640 1: 640 K under 1 atm, water 0% of the molecules, 20 ps; heat 639.2 K; the largest clump held 2 of 512 molecules; pressure 1.00 atm
+ok    208 100: 208 K under 100 atm, water 0% of the molecules, 20 ps; heat 207.8 K; the largest clump held 5 of 512 molecules; pressure 85.4 atm
+ok    300 100: 300 K under 100 atm, water 0.035% of the molecules, 20 ps; heat 299.7 K; the largest clump held 6 of 512 molecules; pressure 97.8 atm
+ok    640 100: 640 K under 100 atm, water 0% of the molecules, 20 ps; heat 639.1 K; the largest clump held 4 of 512 molecules; pressure 104 atm
+ok    640 100 wet: 640 K under 100 atm, water 50% of the molecules, 20 ps; heat 637.8 K; the largest clump held 8 of 512 molecules; pressure 95.5 atm
+ok    208 thin: 208 K under 0.001 atm, water 0% of the molecules, 20 ps; heat 207.8 K; the largest clump held 1 of 512 molecules; pressure 0.00100 atm
+ok    640 thin: 640 K under 0.001 atm, water 50% of the molecules, 20 ps; heat 637.5 K; the largest clump held 1 of 512 molecules; pressure 0.00101 atm

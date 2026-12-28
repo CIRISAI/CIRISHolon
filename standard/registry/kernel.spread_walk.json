@@ -1,0 +1,660 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.spread_walk",
+  "name": "the walk of the kernel's water in which each molecule keeps its nuclei's spread",
+  "plain": "S5g puts the width of the nuclei into the walk. At each step it lays each rigid water to both sides of its place by a width times a draw, asks the law twice, and moves the water by the mean of the two pushes. Travel and the three turnings have a bath each, and a bath's noise is drawn in the middle of the move, where a theorem of the tree holds a spring's places exactly. With widths of zero the walk is S5s's by bits. A published rigid water's ice at 240 K reads 0.9264 ± 0.0005 g/cm³ where nothing pushes, inside its bar of 0.925 ± 0.002, and the walks at 5 and at 2.5 fs agree. Its energy misses its bar: −54.991 ± 0.017 kJ/mol a molecule at a side of 22.0 angstrom, against −54.90 ± 0.05. That test is red, the gate reads 13 of 14, and the bar is not moved. The tier changes no number of law 7, of the counted sheet or of the page, and coins stay the default draw.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the window's molecules of S5, up to 1,200 rigid waters; the four widths of each and its six draws a step, its sites on both sides of its place, the sums from which it reads its own springs; the four baths' heats, shifts and draws",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5g.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.motion_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S5G_RESULTS.md",
+      "quote": "**The spread walk holds a published ice still under its step and its baths' rates.**"
+    },
+    {
+      "path": "engine/kernel/S5G_RESULTS.md",
+      "quote": "At each step each molecule is laid to both sides of its place by a width times a draw, and the law is asked twice."
+    },
+    {
+      "path": "engine/kernel/S5G_RESULTS.md",
+      "quote": "Travel and the three turnings have a bath each. Under `g_noise` a bath draws its own noise, and the draw stands between the two halves of the step's move."
+    },
+    {
+      "path": "engine/kernel/S5G_RESULTS.md",
+      "quote": "The bar is not moved, and the miss stands. The bar's centre was one walk of the trial's own host."
+    },
+    {
+      "path": "engine/kernel/S5G_RESULTS.md",
+      "quote": "**No number of law 7 moves by this build.** Law 7, the counted sheet and the page stand as they were. Coins stay the default draw."
+    },
+    {
+      "path": "engine/kernel/S5G_RESULTS.md",
+      "quote": "each bar on it is the trial's own reading of that water, not a measured value."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "a call's return and refusal, the count of steps, the digest of the state, both energies, the digest of the spread with its draws and its springs, and the digest of the sides, after each call of a script"
+    },
+    {
+      "id": "zero",
+      "reads": "120 waters of law 7 walked 40 steps with widths of zero: the places, the velocities, the pushes and both energies"
+    },
+    {
+      "id": "slope",
+      "reads": "the push and the moment on three molecules, beside the spread potential where each is moved and turned a little"
+    },
+    {
+      "id": "spring",
+      "reads": "120 waters free of each other at 240 K, each in its own spring: the spread of the place, the potential, and the spread potential less the potential at the middle"
+    },
+    {
+      "id": "noise",
+      "reads": "the heats of travel and of the three turnings of 120 waters of law 7 in a bath of 300 K, four seeds of 70 ps, widths of zero, no steer"
+    },
+    {
+      "id": "heats",
+      "reads": "the same four heats of 120 waters of law 7 in a bath of 300 K, each at its own widths, under the noise and its steer"
+    },
+    {
+      "id": "ice",
+      "reads": "the published ice of 600 molecules at 240 K, walked at sides of 22.0 and 22.3 angstrom at a step of 5 fs: its density where nothing pushes"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "every script's records are the pins'; 4,096 draws of each kind are the gate's own whole numbers'"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count of steps, both energies and the digests of the state, of the spread and of the sides, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5g.json, by holon-kernel-ref's examples/pin5g.rs)",
+            "over": "373 records of seven scripts, nine fields a record"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "zero/older_walk",
+      "readers": [
+        {
+          "id": "older_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "120 waters of law 7, 40 steps, widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the pushes, both energies and the digest of the state, against S5s's module after the same steps",
+            "agrees_with": "engine/kernel/kernel_s5s.wasm, the module with no spread in it",
+            "over": "120 waters of law 7 over 40 steps on every look, on a beat of 4 steps, with the sides read, and with the spread off"
+          },
+          "reads": [
+            "zero"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "slope/spread_potential",
+      "readers": [
+        {
+          "id": "spread_potential",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "the push and the moment on three molecules are minus the slope of the spread potential under a move and a turn of 1e-4, within 1e-5 of the largest, by each kind of draw"
+          },
+          "budget": {
+            "quantity": "a molecule's push and moment, less minus the slope of the spread potential under a move and a turn of it, as a part of the largest: the larger miss of the two kinds of draw",
+            "bound": 0.00001,
+            "unit": "relative"
+          },
+          "reads": [
+            "slope"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "spring/closed_form",
+      "readers": [
+        {
+          "id": "closed_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "the spread of the place and the potential within 1% of `(3ħ/2Mω) coth f` and `(3ħω/4) coth f`, and `V_s − V` within 1% of `3Ks²/2`"
+          },
+          "budget": {
+            "quantity": "the spread of the place, the potential and the spread potential less the potential, each less its closed form, as a part of it: the largest over three springs and three ways to the width",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "spring"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "noise/bath",
+      "readers": [
+        {
+          "id": "bath",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "each kind's mean heat within 1.5 K of 300 K; each kind's fourth moment of velocity over its squared second within 3 errors of 3"
+          },
+          "budget": {
+            "quantity": "a kind's mean heat less the bath's 300 K, in K: the largest of the four, the turnings' about z",
+            "bound": 1.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "noise"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "heats/steered_bath",
+      "readers": [
+        {
+          "id": "steered_bath",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "the gate's own walk of T5 under the noise, and T5 on every walk of N3 | each kind's mean heat within 1 K of the bath"
+          },
+          "budget": {
+            "quantity": "a kind's mean heat less the bath's 300 K, in K: the largest of the four",
+            "bound": 1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "heats"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ice/trial",
+      "readers": [
+        {
+          "id": "trial",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "at 5 fs 0.925 ± 0.002 g/cm³ where nothing pushes, and 0.9301 ± 0.0020 g/cm³ and −54.90 ± 0.05 kJ/mol at 22.0 Å"
+          },
+          "budget": {
+            "quantity": "the published ice's density where nothing pushes, less the 0.925 g/cm³ that the trial's own host read for the same water, in g/cm³",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ice"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "every script's records are the pins'; 4,096 draws of each kind are the gate's own whole numbers'"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the count of steps, both energies and the digests of the state, of the spread and of the sides, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins5g.json, by holon-kernel-ref's examples/pin5g.rs)",
+            "over": "373 records of seven scripts, nine fields a record"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "older_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "120 waters of law 7, 40 steps, widths of zero: places, velocities, pushes and both energies are `kernel_s5s.wasm`'s by bits"
+          },
+          "budget": {
+            "quantity": "the places, the velocities, the pushes, both energies and the digest of the state, against S5s's module after the same steps",
+            "agrees_with": "engine/kernel/kernel_s5s.wasm, the module with no spread in it",
+            "over": "120 waters of law 7 over 40 steps on every look, on a beat of 4 steps, with the sides read, and with the spread off"
+          },
+          "reads": [
+            "zero"
+          ]
+        },
+        {
+          "id": "spread_potential",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "the push and the moment on three molecules are minus the slope of the spread potential under a move and a turn of 1e-4, within 1e-5 of the largest, by each kind of draw"
+          },
+          "budget": {
+            "quantity": "a molecule's push and moment, less minus the slope of the spread potential under a move and a turn of it, as a part of the largest: the larger miss of the two kinds of draw",
+            "bound": 0.00001,
+            "unit": "relative"
+          },
+          "reads": [
+            "slope"
+          ]
+        },
+        {
+          "id": "closed_form",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "the spread of the place and the potential within 1% of `(3ħ/2Mω) coth f` and `(3ħω/4) coth f`, and `V_s − V` within 1% of `3Ks²/2`"
+          },
+          "budget": {
+            "quantity": "the spread of the place, the potential and the spread potential less the potential, each less its closed form, as a part of it: the largest over three springs and three ways to the width",
+            "bound": 0.01,
+            "unit": "relative"
+          },
+          "reads": [
+            "spring"
+          ]
+        },
+        {
+          "id": "bath",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "each kind's mean heat within 1.5 K of 300 K; each kind's fourth moment of velocity over its squared second within 3 errors of 3"
+          },
+          "budget": {
+            "quantity": "a kind's mean heat less the bath's 300 K, in K: the largest of the four, the turnings' about z",
+            "bound": 1.5,
+            "unit": "absolute"
+          },
+          "reads": [
+            "noise"
+          ]
+        },
+        {
+          "id": "steered_bath",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "the gate's own walk of T5 under the noise, and T5 on every walk of N3 | each kind's mean heat within 1 K of the bath"
+          },
+          "budget": {
+            "quantity": "a kind's mean heat less the bath's 300 K, in K: the largest of the four",
+            "bound": 1,
+            "unit": "absolute"
+          },
+          "reads": [
+            "heats"
+          ]
+        },
+        {
+          "id": "trial",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPREAD.md",
+            "quote": "at 5 fs 0.925 ± 0.002 g/cm³ where nothing pushes, and 0.9301 ± 0.0020 g/cm³ and −54.90 ± 0.05 kJ/mol at 22.0 Å"
+          },
+          "budget": {
+            "quantity": "the published ice's density where nothing pushes, less the 0.925 g/cm³ that the trial's own host read for the same water, in g/cm³",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ice"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S5g on kernel_s5g.wasm, S5s's module with S5n's count, one fragment forked and one new: rigid waters of up to 1,200, two looks at the law a step and a third where the gap is read; widths from the host or from each molecule's own springs; draws by coins or by three values; one bath for travel and one for each turning, with noise at a rate and a steer. The gate's walks of law 7 are of 120 waters in a bath at 300 K at a step of 5 fs. The control is a published rigid water, TIP4PQ/2005, by the tree's own arithmetic (map5g.json): ice of 600 molecules at 240 K by coins and the trial's four widths, at 5 fs with rates of 10 and 40 a ps, at 2.5 fs, and at 5 fs with rates of 20 and 80; binary64, one operation at a time; the runs of 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "| T0 bits | equal to the referee's pins at 373 records of seven scripts |"
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "zero/older_walk",
+        "of": "reader",
+        "reader": "older_walk"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "| T1 zero | with widths of zero the walk is S5s's by bits; the pushes are the slope of the spread potential within 9.4e-8 |"
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "slope/spread_potential",
+        "of": "reader",
+        "reader": "spread_potential"
+      },
+      "bound": {
+        "value": 9.4e-8,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "| T1 zero | with widths of zero the walk is S5s's by bits; the pushes are the slope of the spread potential within 9.4e-8 |"
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "spring/closed_form",
+        "of": "reader",
+        "reader": "closed_form"
+      },
+      "bound": {
+        "value": 7.5e-14,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "| T2 a spring | the place, the potential and the gap within 7.5e-14 of their closed forms |"
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "noise/bath",
+        "of": "reader",
+        "reader": "bath"
+      },
+      "bound": {
+        "value": 1.22,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "| N2 the noise's heats | 299.85, 300.83, 300.04 and 301.22 K, each within 0.33 K, no steer; the bar is 1.5 K of 300 K |"
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "heats/steered_bath",
+        "of": "reader",
+        "reader": "steered_bath"
+      },
+      "bound": {
+        "value": 0.18,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "| N4 the control's heats | the gate's walk within 0.18 K of 300 K, each of seven walks within 0.10 K of 240 K; the bar is 1 K |"
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ice/trial",
+        "of": "reader",
+        "reader": "trial"
+      },
+      "bound": {
+        "value": 0.0014,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "600 molecules of the published water of `map5g.json` at 240 K read 0.9264 ± 0.0005 g/cm³ where nothing pushes, against a bar of 0.925 ± 0.002."
+        },
+        {
+          "gate": "the kernel, S5g: the committed kernel_s5g.wasm meets the referee's pins (pins5g.sha256; S5g 13 of 14 gates, N3 red by its energy as reported, the costs T6 and N5 quiet-machine runs)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants5g.mjs: fourteen are edits of texts of one match in src_s5g, one is the spring's draw at the step's end in the gate's own map (N6), and one is N3's walks at rates of zero; a fault is caught when a test that is green without it is red, or when a red test's words are others; T3, T6 and N5 have no fault that turns them red",
+      "planted": 16,
+      "caught": 16,
+      "evidence": [
+        {
+          "path": "engine/kernel/S5G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+          },
+          "quote": "`node plants5g.mjs`, the gate on each fault without the costs: 16 of 16 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ice_where_nothing_pushes": {
+      "value": 0.9264,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "600 molecules of the published water of `map5g.json` at 240 K read 0.9264 ± 0.0005 g/cm³ where nothing pushes, against a bar of 0.925 ± 0.002."
+      }
+    },
+    "ice_energy_at_22_angstrom": {
+      "value": -54.991,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "The energy at 22.0 Å and 5 fs reads −54.991 ± 0.017 kJ/mol a molecule, against −54.90 ± 0.05."
+      }
+    },
+    "the_trials_host_after_the_miss": {
+      "value": -54.977,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "Four walks of that host, made after the miss, read −54.977 ± 0.028 kJ/mol, 0.9307 ± 0.0002 g/cm³ and a push of +65 ± 7 MPa."
+      }
+    },
+    "ice_density_at_22_angstrom": {
+      "value": 0.9311,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "The module's four read −54.991 ± 0.017, 0.9311 ± 0.0004 and +63 ± 5."
+      }
+    },
+    "ice_push_at_22_angstrom": {
+      "value": 63,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "The module's four read −54.991 ± 0.017, 0.9311 ± 0.0004 and +63 ± 5."
+      }
+    },
+    "cost_in_the_first_whole_run": {
+      "value": 2.28,
+      "unit": "of a step of S5s",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "| T6 the cost | 2.28 and 2.13 of a step of S5s in the two whole runs, 2.18, 2.16 and 2.17 alone; the bar is 2.2: met in one run and missed in the other |"
+      }
+    },
+    "cost_in_the_second_whole_run": {
+      "value": 2.13,
+      "unit": "of a step of S5s",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "| T6 the cost | 2.28 and 2.13 of a step of S5s in the two whole runs, 2.18, 2.16 and 2.17 alone; the bar is 2.2: met in one run and missed in the other |"
+      }
+    },
+    "noise_over_the_second_edition": {
+      "value": 1.071,
+      "unit": "of a step of the second edition",
+      "source": {
+        "path": "engine/kernel/S5G_RESULTS.md",
+        "quote": "| N5 the noise's cost | 1.071 and 1.065 of a step of the second edition; the bar is 1.10 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "Anything of real water. The control is a published rigid water's formula in the tree's own arithmetic, and each bar on it is the trial's own reading of that water, not a measured value.",
+    "The bar on the published ice's energy at 240 K and a side of 22.0 angstrom, −54.90 ± 0.05 kJ/mol a molecule: the walk reads −54.991 ± 0.017, and that test of the gate, N3, is red. The bar is not moved. Its centre was one walk of the trial's own host, and four walks of that host, made after the miss, read −54.977 ± 0.028.",
+    "One bar on that energy. T4 keeps its older one, −55.03 ± 0.05 kJ/mol, beside N3's, 0.13 apart, and the same four walks meet T4's and miss N3's.",
+    "The bar on the cost, 2.2 of a step of S5s. Two whole runs read 2.28 and 2.13, so it is missed in the one and met in the other. The gate's form in CI reads neither cost, T6 nor N5, and counts both with the green tests.",
+    "A motion that neighbours share. Each molecule draws its own spread, so each of them counts it (issue #556). On law 7's ice at 240 K that is 0.06 to 0.07% of the density, on trial.",
+    "The energy that the ring of copies holds (kernel.ring_copies). On the published ice eight copies read whole have −54.947 ± 0.032 kJ/mol a molecule at a side of 22.0 angstrom and −54.689 ± 0.022 at 22.3, and this walk is the deeper by 0.04 ± 0.04 and by 0.16 ± 0.03. Rings on trial, carried to all copies, have −54.7 ± 0.1 at 22.0 angstrom (issue #556), and this walk stands 0.3 ± 0.1 under that.",
+    "Any number of law 7 with its nuclei spread: the first measurements of the brief's part 6 are not read here. Law 7's ice and its liquid on this walk stand in engine/kernel/TRIAL_WALKS_RESULTS.md, and no gate reads them."
+  ],
+  "owed": [
+    "A reading of the brief's part 6: the molecules' own widths in the published ice beside the trial's four. Its other, the free energy that the spread adds to law 7's liquid and to its ice, is read by kernel.kept_sheet at 250 and 270 K.",
+    "Coins against three values under this step."
+  ]
+}

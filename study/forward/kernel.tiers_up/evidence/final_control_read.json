@@ -1,0 +1,270 @@
+{
+ "what": "The liquid of the published rigid water TIP4PQ/2005 (map5g.json, sha256 3c613bb409d61db52c2cdc0daf26f33c29be9677df2c781320648a2f0167316c) at 300 K and one atmosphere of nothing: slabs with two free faces, side 29.5 angstrom, by the spread walk and by a ring of eight copies",
+ "units": {
+  "density": "g/cm3, the middle half of the slab",
+  "energy": "kJ/mol a molecule: the spread potential of the spread walk, the mean potential of the ring's copies",
+  "error": "of the mean over the walks"
+ },
+ "rule": "No published density of this water at 300 K is held here. The two ways are set beside each other.",
+ "groups": [
+  {
+   "name": "the spread walk, 1,200 waters",
+   "read_past_ps": 40,
+   "walks": 4,
+   "copies": 1,
+   "waters": 1200,
+   "kind": "coins",
+   "branch": "claude/water-runs-32",
+   "commit": "8a1f2379e36a57856b902dd9fa02c839308060a0",
+   "folder": "engine/kernel/water_runs/crowd/props/pub",
+   "density": [
+    0.99785,
+    0.0029
+   ],
+   "energy": [
+    -48.10742,
+    0.015
+   ],
+   "rows": [
+    {
+     "walk": "sl300_1",
+     "seed": 7501,
+     "ps": 110.0,
+     "density": 1.00611,
+     "energy": -48.1027,
+     "sha256": "5211e69dfe9ad803390dae1eca5ee97f5e26946e77a1b2c28fae05f2885adaf9"
+    },
+    {
+     "walk": "sl300_2",
+     "seed": 7502,
+     "ps": 110.0,
+     "density": 0.99618,
+     "energy": -48.1375,
+     "sha256": "531c49aa8df88f7f28ec2d949711f662bdbcb051364daf2d1a2ce67ff68fbe96"
+    },
+    {
+     "walk": "sl300_3",
+     "seed": 7503,
+     "ps": 110.0,
+     "density": 0.99252,
+     "energy": -48.0678,
+     "sha256": "8859ed4b148f9b46ec2eec326053a6837c94d8704b2e1259bf1890c85862e85f"
+    },
+    {
+     "walk": "sl300_4",
+     "seed": 7504,
+     "ps": 110.0,
+     "density": 0.9966,
+     "energy": -48.1217,
+     "sha256": "6cd898815d98d7fe0bcfd6b9f8a81e091c8eda59e7df7ad20c127cdb799574d9"
+    }
+   ]
+  },
+  {
+   "name": "the spread walk, 600 waters",
+   "read_past_ps": 20,
+   "walks": 16,
+   "copies": 1,
+   "waters": 600,
+   "kind": "coins in 11 walks and three values in 5",
+   "branch": "claude/water-runs-12",
+   "commit": "b2f9643a38fbbc4410f43a97542aeeac3ccd81be",
+   "folder": "engine/kernel/water_runs/spread/a",
+   "density": [
+    0.99499,
+    0.0015
+   ],
+   "energy": [
+    -47.31423,
+    0.02374
+   ],
+   "rows": [
+    {
+     "walk": "liquid3/sl300_1",
+     "seed": 1001,
+     "ps": 40.0,
+     "density": 0.99046,
+     "energy": -47.4174,
+     "sha256": "5859923d1f0990c7082b854ab7aacef37281eabb1b6c0cbeef0670afc44b34fc"
+    },
+    {
+     "walk": "liquid3/sl300_2",
+     "seed": 1002,
+     "ps": 40.0,
+     "density": 1.00235,
+     "energy": -47.2441,
+     "sha256": "c971bcf58ff7cb077eadc82b9ef3fddced1f8a4a5bedf70df8060275c598a5ff"
+    },
+    {
+     "walk": "liquid3_seed/sl300_2",
+     "seed": 1002,
+     "ps": 40.0,
+     "density": 0.99267,
+     "energy": -47.4204,
+     "sha256": "28315bf113b7683ae52ca864d52d7160c8d2f69d0e3f34aefc32751d143e0f30"
+    },
+    {
+     "walk": "liquid3b/sl300_1",
+     "seed": 1001,
+     "ps": 40.0,
+     "density": 0.99151,
+     "energy": -47.2165,
+     "sha256": "7cb4f87a2803bc9d950c4a9f954e95891cb3cb8d28724e5b1cf0f3bd8b26de47"
+    },
+    {
+     "walk": "liquid3b/sl300_2",
+     "seed": 1002,
+     "ps": 40.0,
+     "density": 0.9933,
+     "energy": -47.3056,
+     "sha256": "34131eaf498a0d44e186b77f7e0a002c65d52bf5ff18d60f6d275f07cc09b68d"
+    },
+    {
+     "walk": "liquid3b/sl300_3",
+     "seed": 1003,
+     "ps": 40.0,
+     "density": 0.9951,
+     "energy": -47.3459,
+     "sha256": "5ba57062aa9401519f6bdd7053e97d667332580d8b1a443cc2281d13e3ad0648"
+    },
+    {
+     "walk": "liquid3b/sl300_4",
+     "seed": 1004,
+     "ps": 40.0,
+     "density": 0.99298,
+     "energy": -47.4235,
+     "sha256": "d0ffd49401d71afb15fc687800ba1017565869743fac0f5b8d67787f72d021c1"
+    },
+    {
+     "walk": "liquid3b_three/sl300_1",
+     "seed": 1001,
+     "ps": 40.0,
+     "density": 0.99454,
+     "energy": -47.262,
+     "sha256": "b8a11a3233dc59afd4cf526361e502597078f1a579758d9d3d9e9a585fdf96fb"
+    },
+    {
+     "walk": "liquid3b_three/sl300_2",
+     "seed": 1002,
+     "ps": 40.0,
+     "density": 1.00491,
+     "energy": -47.3271,
+     "sha256": "448a58f6fcececbe58d1cef822ab299f9f1ac66602211a59d00b1aea3d680e2d"
+    },
+    {
+     "walk": "liquid/sl300_1",
+     "seed": 1001,
+     "ps": 40.0,
+     "density": 1.00511,
+     "energy": -47.2939,
+     "sha256": "3d748d3bb683f265f631b9adf791430a7d5f5cfaf6778d8f53f375a2a1c4a6d4"
+    },
+    {
+     "walk": "liquid/sl300_2",
+     "seed": 1002,
+     "ps": 40.0,
+     "density": 0.98556,
+     "energy": -47.0697,
+     "sha256": "4964d8bda264d6cb7fa0555e27b6c6d8908229133abff445133ed8f1d9dd00a1"
+    },
+    {
+     "walk": "liquid/sl300_3",
+     "seed": 1003,
+     "ps": 40.0,
+     "density": 1.0031,
+     "energy": -47.2741,
+     "sha256": "585ea1b2dd2c21825b49ed47ea4bb2907e3286c4113429bf2144e586963a9afc"
+    },
+    {
+     "walk": "liquid/sl300_4",
+     "seed": 1004,
+     "ps": 40.0,
+     "density": 0.99739,
+     "energy": -47.2979,
+     "sha256": "1b8f3c10aa4ee4481018a507a34378ca01a47f7967d8dcad0c3adafe1f6156fe"
+    },
+    {
+     "walk": "liquid_seed/sl300_2",
+     "seed": 1002,
+     "ps": 40.0,
+     "density": 0.98984,
+     "energy": -47.3449,
+     "sha256": "527f7dd23e99f5a17e569605374c36b249a20054ea3294527344c31d26c6617e"
+    },
+    {
+     "walk": "liquid_seed/sl300_3",
+     "seed": 1003,
+     "ps": 40.0,
+     "density": 0.98795,
+     "energy": -47.4545,
+     "sha256": "335dae0f3ccd4ba5d6c89ea65bc09061fad2930f31d07db5403b510ab6517970"
+    },
+    {
+     "walk": "liquid_seed/sl300_4",
+     "seed": 1004,
+     "ps": 40.0,
+     "density": 0.99304,
+     "energy": -47.3302,
+     "sha256": "171665aff9dcb223587deeceefd282da67ab8252aaf956891e58ec9c72f6d8ae"
+    }
+   ]
+  },
+  {
+   "name": "a ring of eight copies, 600 waters",
+   "read_past_ps": 40,
+   "walks": 4,
+   "copies": 8,
+   "waters": 600,
+   "kind": "ring5i.mjs, bath 1 a ps",
+   "branch": "claude/water-runs-36",
+   "commit": "98e8339e61fb97e6997f0ab5b52fe9b1e11d056b",
+   "folder": "engine/kernel/water_runs/ringliq",
+   "density": [
+    1.00391,
+    0.00378
+   ],
+   "energy": [
+    -47.51138,
+    0.07507
+   ],
+   "rows": [
+    {
+     "walk": "q8liq_1",
+     "seed": 21,
+     "ps": 100.0,
+     "density": 0.99969,
+     "energy": -47.6197,
+     "sha256": "aa096be007eaee935e2f06c68f15ab1dc59e05d3bff9db78b8ba1b4b136b73c7"
+    },
+    {
+     "walk": "q8liq_2",
+     "seed": 22,
+     "ps": 100.0,
+     "density": 0.99891,
+     "energy": -47.5153,
+     "sha256": "2bea66f311fee825f21066243d2c2f2647778d8793c0a35f9e1ff09ca64d0eb0"
+    },
+    {
+     "walk": "q8liq_3",
+     "seed": 23,
+     "ps": 100.0,
+     "density": 1.0151,
+     "energy": -47.2978,
+     "sha256": "89a0139c503c72f6c4b93d1203eef95bcf2697c804336cafa775a326a753a88d"
+    },
+    {
+     "walk": "q8liq_4",
+     "seed": 24,
+     "ps": 100.0,
+     "density": 1.00196,
+     "energy": -47.6127,
+     "sha256": "792d7c6f8a6512e53a9335f3214f9fec1c62e72ac02b348dd7329e61864a86f3"
+    }
+   ]
+  }
+ ],
+ "ring_less_spread_600": [
+  0.00892,
+  0.00407
+ ]
+}

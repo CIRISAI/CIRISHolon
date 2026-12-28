@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.summed.pulls.liquid.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pulls.liquid"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.summed.liquid"
+ },
+ "because": "The pairs' and the triples' words of the liquid are taken off what a water answers to all of its neighbours at once, and what they miss is read."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.line.qualifies.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.final.line"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.trial.misses"
+ },
+ "because": "The heats of leaving there add a constant of 0.1425 kJ/mol a molecule that acts on no place. The final law's line has none, for a law of waters is nothing where the waters stand apart."
+}

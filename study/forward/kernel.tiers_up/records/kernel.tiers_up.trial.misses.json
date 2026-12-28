@@ -1,0 +1,307 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trial.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Law 7 with a trial's words of the arms holds its liquid too weakly. A molecule leaves it at 300 K for 41.97 ± 0.06 kJ/mol, and real water for 43.91. From 300 to 360 K its heat capacity is 6 to 12% low: 3,931 ± 110 J/(kg K), and 3,702 on the hot slab's last 10 ps alone, where real water has 4,181 to 4,202. At 340 K its face pulls by 51.9 ± 2.7 mN/m, where real water's pulls by 65.1.",
+ "about": {
+  "what": "model",
+  "name": "what the liquid of law 7 with a trial's words of the arms does not match in real water: its binding, its heat capacity and the pull of its faces"
+ },
+ "when": "Of law 7's words of the arms the law takes 0.5747 of the pairs', 1.5876 of the triples' of two pulls and 1.4266 of the triples' own, with −0.1425 kJ/mol a molecule that acts on no place. A program on trial read them. S4s's own line differs from these. The final law's is another again, held on whole slabs with no constant. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. No module of this tree holds the trial's record, and the logs stand on the branches of the runs. Real water's numbers are of its reference equations at 1 atm. The heats are taken to no faces, twice a slab of 1,200 molecules less one of 600, and the trial's constant stands in the heats of leaving. At 360 K a molecule leaves for 39.73 ± 0.10 kJ/mol, beside 41.27. The slab of 1,200 at 360 K still grows denser when its 60 ps end, and that heat and the heat capacity stand on it. By its 30 to 40, 40 to 50 and 50 to 60 ps the heat of leaving is 39.14 ± 0.31, 39.53 ± 0.14 and 39.97 ± 0.10 kJ/mol, and the errors told of that heat and of the heat capacity leave this drift out. Read again from the logs past 40 ps the two heats are 41.97 and 39.75 kJ/mol and the heat capacity is 3,904 J/(kg K), each inside its error here. A molecule leaves law 7's liquid at 300 K for 41.81 ± 0.05. At 260, 280, 300, 320 and 360 K the trial's faces pull by 73.7 ± 4.8, 66.6 ± 5.2, 70.9 ± 1.5, 59.3 ± 5.5 and 55.6 ± 4.2 mN/m, and real water's by 77.5, 74.7, 71.8, 68.6 and 61.4. The results tell the ice as bound some 4% too weakly too, and no row of theirs holds that number. The flows, the densest point near 4 °C, the critical point and the melting place are not walked under this law. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a98ac38c889295365784b4e437ae82bfbfcd261b7312428ce75fae87b7794356"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/TRIAL_WALKS_RESULTS.md"
+   },
+   "how": "the table beside law 7 and real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3062dac30b99383a5a5b5fc1e340e80880808edcb95427eae236c70219fce24c"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/trial_read.json"
+   },
+   "how": "this maker's own reading of the logs at their commits"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/walk5g.mjs"
+   },
+   "how": "the walk's program, and its reader of the logs"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "732a3edd942b58d77e8b629189ccc35aab870c59",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/trial/s280, props/trial/s300, law7/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-32"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4404475b75a7e2bf02968c5673836ed36c8c0243",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/seven/s300, props/seven/s360, thick/seven/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d5c1a7a58131101dc27870578865a7a95f9099f6",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "thick/trial/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "aca6d84491eb8da6af4b5cb518204f84b3eead88",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/trial/s260, props/trial/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c1aa5014731214d0b9034296432eec440f3804c1",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "crowd1/s300, props/trial/s320, props/trial/s340, props/trial/s360, thick/trial/s300, thick/trial/s360"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-40"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the module of law 7's walks, held to its referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "law 7, whose words of the arms the trial changes"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.shared.line"
+   },
+   "how": "the line that a tier of the kernel forms after the trial's"
+  }
+ ],
+ "wrong_if": "The logs at the named commits, read again past the same picoseconds, give a number off by more than its error here, or longer walks of this law read its binding, its heat capacity and its faces' pull as real water has them.",
+ "numbers": [
+  {
+   "name": "the heat of leaving at 300 K",
+   "value": "41.97",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the error of the heat of leaving at 300 K",
+   "value": "0.06",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 300 K, real water",
+   "value": "43.91",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K",
+   "value": "39.73",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the error of the heat of leaving at 360 K",
+   "value": "0.10",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K, real water",
+   "value": "41.27",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the pull of a face at 260 K",
+   "value": "73.7",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 260 K",
+   "value": "4.8",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 260 K, real water",
+   "value": "77.5",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 280 K",
+   "value": "66.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 280 K",
+   "value": "5.2",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 280 K, real water",
+   "value": "74.7",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 300 K",
+   "value": "70.9",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 300 K",
+   "value": "1.5",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 300 K, real water",
+   "value": "71.8",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 320 K",
+   "value": "59.3",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 320 K",
+   "value": "5.5",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 320 K, real water",
+   "value": "68.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 340 K",
+   "value": "51.9",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 340 K",
+   "value": "2.7",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 340 K, real water",
+   "value": "65.1",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 360 K",
+   "value": "55.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 360 K",
+   "value": "4.2",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 360 K, real water",
+   "value": "61.4",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the heat capacity from 300 to 360 K",
+   "value": "3931",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the error of the heat capacity",
+   "value": "110",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the heat capacity on the hot slab's last 10 ps",
+   "value": "3702",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the heat of leaving at 360 K by the slab's 30 to 40 ps",
+   "value": "39.14",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K by the slab's 40 to 50 ps",
+   "value": "39.53",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K by the slab's 50 to 60 ps",
+   "value": "39.97",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat capacity, real water, the least",
+   "value": "4181",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the heat capacity, real water, the most",
+   "value": "4202",
+   "unit": "J/(kg K)"
+  }
+ ],
+ "native": {
+  "id": "TRIAL_WALKS_RESULTS.md, the finding",
+  "label": "the binding, the heat and the faces"
+ }
+}

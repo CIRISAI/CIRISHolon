@@ -1,0 +1,188 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trial.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Law 7 with a trial's words of the arms holds its ice at 240 K at 0.9068 ± 0.0006 g/cm³ where nothing pushes on it and with no faces, 1.6% lighter than real ice's 0.9213. Law 7's own ice reads 0.8959 ± 0.0005 there, so the trial closes less than half of a gap of 2.8%. The free faces of a slab press its ice: 600 waters read 0.9148 ± 0.0004.",
+ "about": {
+  "what": "model",
+  "name": "the density of the ice of law 7 with a trial's words of the arms at 240 K, beside law 7's and real ice's, and what a slab's faces do to it"
+ },
+ "when": "Of law 7's words of the arms the law takes 0.5747 of the pairs', 1.5876 of the triples' of two pulls and 1.4266 of the triples' own, with −0.1425 kJ/mol a molecule that acts on no place. A program on trial read them. S4s's own line differs from these. The final law's is another again, held on whole slabs with no constant. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. No module of this tree holds the trial's record, and the logs stand on the branches of the runs. The ice is walked at two sides of its box, two walks each, and read where nothing pushes on them, with its errors over blocks of 10 ps. A slab of 1,200 waters reads 0.9108 ± 0.0002 g/cm³, and no faces is twice the thick slab less the thin one. Read again from the logs that gives 0.9067 for the trial's ice and 0.8961 for law 7's, each inside its error here. Law 7's two slabs read 0.9046 ± 0.0004 and 0.9004 ± 0.0002. At 200 and at 260 K thin slabs alone are walked, and their rows hold the faces' press. Real ice is of the equation of Feistel and Wagner, 2006. The results tell that the gap is not in the law at rest: beside frames of a published law of many bodies the two laws' push on ice agrees within 0.2% of the volume. No commit named here holds that reading. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a98ac38c889295365784b4e437ae82bfbfcd261b7312428ce75fae87b7794356"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/TRIAL_WALKS_RESULTS.md"
+   },
+   "how": "the table beside law 7 and real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3062dac30b99383a5a5b5fc1e340e80880808edcb95427eae236c70219fce24c"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/trial_read.json"
+   },
+   "how": "this maker's own reading of the logs at their commits"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/walk5g.mjs"
+   },
+   "how": "the walk's program, and its reader of the logs"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4404475b75a7e2bf02968c5673836ed36c8c0243",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "thick/seven/i240"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d5c1a7a58131101dc27870578865a7a95f9099f6",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "thick/trial/i240"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "7c2d168a05e88354938508a26a8d564419f1557a",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/trial/i200, props/trial/i240, props/trial/i260, props/seven/i240, props/seven/i260"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-41"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the module of law 7's walks, held to its referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "law 7, whose words of the arms the trial changes"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.shared.line"
+   },
+   "how": "the line that a tier of the kernel forms after the trial's"
+  }
+ ],
+ "wrong_if": "walk5g.mjs's own reader, run again on the logs at the named commits, gives another density of a slab, or a slab thicker than these stands off the line through the two by three of its errors.",
+ "numbers": [
+  {
+   "name": "the trial's ice, no faces",
+   "value": "0.9068",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of the trial's ice, no faces",
+   "value": "0.0006",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "law 7's ice, no faces",
+   "value": "0.8959",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of law 7's ice, no faces",
+   "value": "0.0005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the trial's ice, 1,200 waters",
+   "value": "0.9108",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of the trial's ice, 1,200 waters",
+   "value": "0.0002",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the trial's ice, 600 waters",
+   "value": "0.9148",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of the trial's ice, 600 waters",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "law 7's ice, 1,200 waters",
+   "value": "0.9004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of law 7's ice, 1,200 waters",
+   "value": "0.0002",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "law 7's ice, 600 waters",
+   "value": "0.9046",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of law 7's ice, 600 waters",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice at 240 K",
+   "value": "0.9213",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "TRIAL_WALKS_RESULTS.md, the table",
+  "label": "the trial's ice"
+ }
+}

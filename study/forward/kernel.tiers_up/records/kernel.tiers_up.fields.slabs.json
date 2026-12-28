@@ -1,0 +1,264 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fields.slabs",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "Over every water of 16 slabs a phase the arms' answer to all neighbours holds −2.835 ± 0.010 kJ/mol a molecule in the kernel's ice at 240 K and −1.851 ± 0.011 in its liquid at 300 K. In the logarithm of the volume it rises by 6.77 ± 0.03 and 4.08 ± 0.03.",
+ "about": {
+  "what": "model",
+  "name": "what the arms of a water answer to all of its neighbours, over every water of whole slabs of the kernel's ice and its liquid"
+ },
+ "when": "The slabs are frames of law 7's spread walk, 600 waters each, read at lengths times e^−0.005 and e^+0.005, 38,400 reads in all, and an error is that of the mean over the slabs. A water answers the sum of its neighbours' pulls and its triples' own by the lowest of twenty states, and the neighbours' arms stand at rest. The lone water rests where the inner electrons and light move it, an arm 0.00145 bohr shorter and the angle 0.00087 wider. On 768 reads that adds 0.091 ± 0.001 to ice's level and 0.067 ± 0.001 to the liquid's. A trial before the build had −2.886 ± 0.006 and −1.892 ± 0.008. It had no move of the rest, and it answered on ten states, which stand above twenty by 0.0430 in ice and 0.0162 in the liquid on 608 molecules. The final law's rows hold the words of this answer with its others, and that law's walks of ice and of the liquid are told in FINAL_WALKS_RESULTS.md. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4F_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d37ac9d42beeff063b957cb60d46a4c58c5cd04088764129344f40fcf9b593f6"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/run4f.mjs"
+   },
+   "how": "the program that forms the pull and tells the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "392dff09cc6ce2199273665b10797ff3d6d0bac16cf9b2d9d4263ed7d3ce3388"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/slabs4f.json"
+   },
+   "how": "a line a slab, the level and the words with their slopes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e774e849ebd453b53d67227d02bd650f084f95e64d4d52511e2462d600dd42e5"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/slabs_1of4.jsonl"
+   },
+   "how": "every water's level and words, a quarter of the reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2cb190d6162011063d8ab24e1615464656ed1d3c1a5e5f1e6e07c4369ba05127"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/slabs_2of4.jsonl"
+   },
+   "how": "every water's level and words, a quarter of the reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a0bab704286d9a57db1997d921a10847ed1ec435c3b4621573b842b90a2fc2e6"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/slabs_3of4.jsonl"
+   },
+   "how": "every water's level and words, a quarter of the reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc2725a83c91809ecedb913973e7a8fb0b6b5a76a9572592fe0b4d0d1f22eac4"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/slabs_4of4.jsonl"
+   },
+   "how": "every water's level and words, a quarter of the reads"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b68109727c385760b1fc9ee379ac692118d5fd9516fe62d1f4df612b7fc55404"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/levelq_1of1.jsonl"
+   },
+   "how": "the summed pulls that ten states and twenty answer"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4f.wasm"
+   },
+   "how": "the module that solves the field and sums the pulls"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74bdb559986e7303690648ade5a3f490c623da190b2c467ae7a35d2df8a88ff5"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4f_read.json"
+   },
+   "how": "this maker's own reading of the module and of the kept files"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fields.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fields.fresh"
+   },
+   "how": "the triples' own pull that the level sums"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.pair"
+   },
+   "how": "what one neighbour pulls"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4I_RESULTS.md"
+   },
+   "how": "how the inner electrons and light move the lone water's rest"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk whose frames are read"
+  }
+ ],
+ "wrong_if": "run4f.mjs sums, run again on the kept lines, tells another level, or run4f.mjs slabs, run again on the kept frames and these bytes, writes other lines.",
+ "numbers": [
+  {
+   "name": "the level, ice",
+   "value": "-2.835",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, ice",
+   "value": "0.010",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the level, the liquid",
+   "value": "-1.851",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, the liquid",
+   "value": "0.011",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its slope in the logarithm of the volume, ice",
+   "value": "6.77",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the slope's error, ice",
+   "value": "0.03",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its slope in the logarithm of the volume, the liquid",
+   "value": "4.08",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the slope's error, the liquid",
+   "value": "0.03",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "what the moved rest adds, ice",
+   "value": "0.091",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, the moved rest, ice",
+   "value": "0.001",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "what the moved rest adds, the liquid",
+   "value": "0.067",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, the moved rest, the liquid",
+   "value": "0.001",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the trial's, ice",
+   "value": "-2.886",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the trial's, the liquid",
+   "value": "-1.892",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "ten states above twenty, ice",
+   "value": "0.0430",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "ten states above twenty, the liquid",
+   "value": "0.0162",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "slabs a phase",
+   "value": "16",
+   "unit": "slabs"
+  },
+  {
+   "name": "reads",
+   "value": "38400",
+   "unit": "waters"
+  }
+ ],
+ "native": {
+  "id": "OWN.md, FN3 and FN4",
+  "label": "whole slabs"
+ }
+}

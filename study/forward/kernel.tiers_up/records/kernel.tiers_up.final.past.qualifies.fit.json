@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.past.qualifies.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.final.past"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.fine.fit"
+ },
+ "because": "Law 7 reads the strength of its far third from 274 triples alone. With 956 fresh ones beside them it stands at 0.7440 of that."
+}

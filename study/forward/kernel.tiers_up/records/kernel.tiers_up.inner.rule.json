@@ -1,0 +1,159 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.inner.rule",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "Two numbers carry the word of the inner electrons and of light's speed to a pair of waters that is not solved. Of the 127 bonded pairs among 600 they leave 0.0102 kJ/mol rms of 0.1448, and of the liquid −0.009 ± 0.004 kJ/mol a molecule.",
+ "about": {
+  "what": "model",
+  "name": "the word of the inner electrons and of light's speed for the pairs that are not solved"
+ },
+ "when": "The solves are by second order with every electron's pairs, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, 77 functions a water, declared. The nuclei stand still, and a part is the pair less its two waters in the pair's functions. Light is taken to first order, with the fine-structure number declared. The first number, −0.08300 kJ/mol, stands before the sum of exp(−3(r − 2)) over the four ways from an oxygen to a hydrogen of the other water, r long. The second, −0.00083, stands before exp(−3(R − 3)), R from oxygen to oxygen. Both lengths are in Å, and the form is declared. Each pair is read with the two formed on the other nine tenths, and a pair's two spreads stay together. A pair is bonded where one of the four is under 2.45 Å. On trial the two read −0.2432 ± 0.0008 kJ/mol a molecule on the kept places of law 7's walk at 1.007 g/cm³. The final law's rows hold the word with its others, and that law's walks of ice and of the liquid are told in FINAL_WALKS_RESULTS.md. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4I_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d9858a599f4a620ae2fb194bc6973775f53ef5307487b790c5401c7f45fdcd49"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/run4i.mjs"
+   },
+   "how": "the program that solves the pairs and tells them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "916e03a8c6946421915b9c7a73c7f4e76e10bf1ceda6b9d96f7d075490dec0fd"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4i_runs/rule.json"
+   },
+   "how": "the two numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2178d8bd33c83d407aade2f4c3829c32b747bd8be2cae28098cb660eb5e2068c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4i_runs/pairs_liquid.jsonl"
+   },
+   "how": "the pairs, each with its eight parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ff19a9dd1ba3bbca23ff6d764d12a0203392f9effe2897686dee3653671b884f"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4i_runs/twins.json"
+   },
+   "how": "how many such pairs a molecule has"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "083ad9b9f4f8cd7948eafe69b6836c1f109ae41302ff704f28b7750e894eb7eb"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4i.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f5457c44ecc46a10e44b84a4c10e00be643cc8925d937d23099abf42de4a5e58"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4i_read.json"
+   },
+   "how": "this maker's own solve of the bond and its sums of the kept lines"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.inner.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.inner.liquid"
+   },
+   "how": "the word that they carry"
+  }
+ ],
+ "wrong_if": "run4i.mjs rule, run again on other pairs of the liquid, leaves twice this.",
+ "numbers": [
+  {
+   "name": "a contact's number",
+   "value": "-0.08300",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the oxygens' number",
+   "value": "-0.00083",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "left of the bonded pairs, rms",
+   "value": "0.0102",
+   "unit": "kJ/mol",
+   "out_of": "127"
+  },
+  {
+   "name": "the bonded pairs' word, rms",
+   "value": "0.1448",
+   "unit": "kJ/mol",
+   "out_of": "127"
+  },
+  {
+   "name": "left a molecule",
+   "value": "-0.009",
+   "unit": "kJ/mol",
+   "out_of": "600"
+  },
+  {
+   "name": "its error",
+   "value": "0.004",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "on law 7's kept places, a molecule, on trial",
+   "value": "-0.2432",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "its error, on trial",
+   "value": "0.0008",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "INNER.md, section 3",
+  "label": "choice 5"
+ }
+}

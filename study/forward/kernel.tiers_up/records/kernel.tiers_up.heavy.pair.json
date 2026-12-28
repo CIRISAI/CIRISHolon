@@ -1,0 +1,114 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.heavy.pair",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T06:22:55+00:00",
+ "says": "Under the kernel's seventh law two lone molecules of heavy water hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Two of ordinary water hold 1101.3 ± 0.9, where 1105 ± 10 is measured.",
+ "about": {
+  "what": "model",
+  "name": "how deep two lone molecules of heavy water hold each other, under the kernel's seventh law"
+ },
+ "when": "The molecules are rigid and walk with all their motion, and the depth is on the line through two steps to no step. It is one law with the hydrogen's mass turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a program. The numbers stand at commit 37f79ebe30cc of the branch claude/water-runs-5, and no module of it is in the tree. Its gate reads 8 of 8 tests green there and catches 10 of 10 planted faults, and neither is run again here. The number is not blind: a trial of the heavy pair stood at 1241.6 ± 1.3, beside the measured depth, before this one was committed. The measured depths are read in search summaries of the pages that the results name. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b3210a637b4b11161dbc76cb018ffc2b4ea4a21b8650e7c005baa8c2d4c5210d"
+    },
+    "at": "CIRISAI/CIRISHolon 0cca6912f342dd7b23cf3aa4be9d661113bffda5 engine/kernel/HEAVY_RESULTS.md"
+   },
+   "how": "the table beside the measured numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c451a151931a426d7b97856e2e5bcfbe6783cf4282e0cf212781fe75850df4a4"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/heavy_read.json"
+   },
+   "how": "the sealed table's numbers, and where each number comes from"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "37f79ebe30cccce4b342b72a27f125a9fb43543e",
+     "path": "engine/kernel/water_runs/heavy/REPORT.md",
+     "at": "section 'The sealed table'"
+    }
+   },
+   "how": "the report of the walks, on its branch"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.mass"
+   },
+   "how": "the deuteron's mass, by its count"
+  }
+ ],
+ "wrong_if": "heavy_pair.mjs of that commit, run again with other draws, reads a depth over three of its errors away, or the page named for it gives another measured depth.",
+ "numbers": [
+  {
+   "name": "two of heavy water",
+   "value": "1240.7",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "its error",
+   "value": "1.0",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "the same, measured",
+   "value": "1244",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "the measured one's error",
+   "value": "10",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "two of ordinary water",
+   "value": "1101.3",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "its error, ordinary water",
+   "value": "0.9",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "the same, measured, ordinary water",
+   "value": "1105",
+   "unit": "cm⁻¹"
+  },
+  {
+   "name": "the measured one's error, ordinary water",
+   "value": "10",
+   "unit": "cm⁻¹"
+  }
+ ],
+ "native": {
+  "id": "HEAVY_RESULTS.md, the finding",
+  "label": "the lone pair"
+ }
+}

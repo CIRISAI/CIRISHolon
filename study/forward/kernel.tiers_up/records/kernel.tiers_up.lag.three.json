@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lag.three",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Pairs hold the electrons' lag of three waters. What the three add is 3.2% of their pairs' sum at the most over ten triples, and under 1.6% on nine of the ten.",
+ "about": {
+  "what": "model",
+  "name": "what three waters add to the electrons' lag of their pairs"
+ },
+ "when": "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and 16 u. No lag past the mean field is in it. Four of the triples are rings and six are bonded chains, and each part is solved in the three's functions. The most that the three add is 0.0019 kJ/mol. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
+   },
+   "how": "the record of the solves and of the hearing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25b1d596c9590098e141cbf70cc8e97157a6a5d463ee38ea1fca22bec3260395"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4g.mjs"
+   },
+   "how": "the program that solves and fits the pairs and the triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3031958c5dd60c438455edb304d842d07bf96ccfab210736f3535f4da05728bc"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/triples_1.jsonl"
+   },
+   "how": "a line a triple, with each part's squares"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8ae5c76d2fe3c7798a149830036c2a0903aba5036fe758d251223229399123f"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4w_runs/wide_1of1.jsonl"
+   },
+   "how": "the places of the triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.lag.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.lag.pair"
+   },
+   "how": "the pairs' part"
+  }
+ ],
+ "wrong_if": "run4g.mjs read, run again on the kept lines, reads another share, or other bonded triples solved the same way hold a tenth of their pairs' sum.",
+ "numbers": [
+  {
+   "name": "what three add, the most",
+   "value": "3.2",
+   "unit": "% of the pairs' sum"
+  },
+  {
+   "name": "on nine of the ten, under",
+   "value": "1.6",
+   "unit": "% of the pairs' sum"
+  },
+  {
+   "name": "the most in energy",
+   "value": "0.0019",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "LAG.md, FG4",
+  "label": "three waters"
+ }
+}

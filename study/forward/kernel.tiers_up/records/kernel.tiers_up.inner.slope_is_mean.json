@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.inner.slope_is_mean",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T10:12:59+00:00",
+ "says": "Let a share of a second quantity join an energy, and take the least over a set of states. Where that least has a slope at no share, the slope is the quantity's own value at a state where the least stands. The slope read by a share each way misses that value by at most half the bend.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/FirstOrder.lean least_le_line, slope_ahead_le_mean, mean_le_slope_behind, centred_slope_near_mean, deriv_eq_mean"
+ },
+ "when": "The states are any set, the least at no share is reached at one of them, and with a share the energies have a floor. The bend is twice the least at no share, less the two least values by a share each way, over the share. The slope ahead is at most the value and the slope behind at least it. The theorem asks for a least, and a mean field takes one. A sum of second order is none, and its slope in light's share stands on the solves alone. The theorem does not say how large light's part is. The kernel's gate reads light's slope of a lone water's field 0.00000074 hartree off its mean. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2e1ea512ec6803051d7df29658d490961b40646dc3d048b2527968ee19b7388f"
+    },
+    "at": "CIRISAI/CIRISHolon feb3c5083c0f443bf45fc5930e59ee1ff0c10e42 lean/CIRISHolon/FirstOrder.lean"
+   },
+   "how": "least_le_line, slope_ahead_le_mean, mean_le_slope_behind, least_bends_down, centred_slope_near_mean and deriv_eq_mean, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.inner.bits"
+   },
+   "how": "the gate, whose test I4 holds light's slope to its mean"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "deriv_eq_mean",
+  "label": "CIRISHolon.FirstOrder"
+ }
+}

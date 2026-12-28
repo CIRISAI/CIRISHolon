@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.spread.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "kernel_s5g.wasm equals its Rust referee by bits at 373 call records of seven scripts. The gate of kernel_s5g.wasm reads 13 of 14 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s5g.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. The red test is N3, by the energy of a published ice. Read with --no-cost the gate counts its two costs, T6 and N5, with the green tests and reads neither. Read whole, a first run gave 12 of 14, with T6 red too, and a second gave the count that stands here. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5G_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5g.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9950f9b3e081e88684e75cacdea89bb9bee391733122022e13b2654563bdb414"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/pins5g.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate5g.mjs --no-cost, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "373",
+   "unit": "records",
+   "out_of": "373"
+  },
+  {
+   "name": "tests green",
+   "value": "13",
+   "unit": "tests",
+   "out_of": "14"
+  }
+ ],
+ "native": {
+  "id": "gate5g.mjs",
+  "label": "bits"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.spread.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "The gate of kernel_s5g.wasm catches 16 of the 16 faults planted in the module.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of kernel_s5g.wasm"
+ },
+ "when": "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate reads red. The count speaks of the listed faults and of no other. Two of the list stand outside the module's text: the spring's draw at the step's end in the gate's own map, and N3's walks at rates of zero. N3 is red with no fault planted, and that last fault is caught by the other reading that is red in it. No fault of the list turns T3, T6 or N5 red. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5G_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5g.wasm"
+   },
+   "how": "the module that was read"
+  }
+ ],
+ "wrong_if": "engine/kernel/plants5g.mjs, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught",
+   "value": "16",
+   "unit": "faults",
+   "out_of": "16"
+  }
+ ],
+ "native": {
+  "id": "plants5g.mjs"
+ }
+}

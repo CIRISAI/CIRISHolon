@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.spread.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "In a bath at 300 K the noise of the four baths holds travel at 299.85 K and the three turnings at 300.83, 300.04 and 301.22 K. Each is within the bar of 1.5 K.",
+ "about": {
+  "what": "model",
+  "name": "the heats of travel and of the turnings in the spread walk's four baths"
+ },
+ "when": "120 waters of the seventh law with widths of zero and no steer, at a step of 5 fs and rates of 10 a ps for travel and 40 for the turnings, four seeds of 70 ps past 2. A heat's error is at most 0.33 K. The turnings about x and z stand 0.8 and 1.2 K over the bath, 2.6 and 4.7 of their errors. A first reading, one short walk, had 303.03 K on one turning and missed the bar, with an error of 1.4 K of its own. The walks were made longer after it, and the bar was not moved. On the published ice, with the spread and the steer, each of seven walks holds its four heats within 0.10 K of 240 K. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5G_RESULTS.md"
+   },
+   "how": "the record of the gate's readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e0d41518c76bc9d10046370d0d3cafc37957e23f0f6caeb95338b4ada1b6f823"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/heats5g.mjs"
+   },
+   "how": "the program that walks the four seeds"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94cb21fe16da25216d3591fcfdc470ab9c3dc95ef68ce196334790c18b35cdd7"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/gate5g.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5g.wasm"
+   },
+   "how": "the module that walked"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "900198fa4e048669c1bd4c90c32a62e62e902a0e887e4696a2f31476f64437ad"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/water_runs/baths4/REPORT.md"
+   },
+   "how": "the first reading beside the longer one"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.bath_middle"
+   },
+   "how": "why the noise is drawn in the middle of the move"
+  }
+ ],
+ "wrong_if": "gate5g.mjs, run again on these bytes, reads N2 or N4 red.",
+ "numbers": [
+  {
+   "name": "travel",
+   "value": "299.85",
+   "unit": "K"
+  },
+  {
+   "name": "the turning about x",
+   "value": "300.83",
+   "unit": "K"
+  },
+  {
+   "name": "the turning about y",
+   "value": "300.04",
+   "unit": "K"
+  },
+  {
+   "name": "the turning about z",
+   "value": "301.22",
+   "unit": "K"
+  },
+  {
+   "name": "a heat's error, the most",
+   "value": "0.33",
+   "unit": "K"
+  },
+  {
+   "name": "the bar",
+   "value": "1.5",
+   "unit": "K"
+  },
+  {
+   "name": "the published ice's heats off its bath, the most",
+   "value": "0.10",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "SPREAD.md, N2 and N4",
+  "label": "the heats"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fields.folds",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "The kernel solves what the field alone makes three bent waters answer, and it forms on that answer what two neighbours pull on a water's arms past each alone. Of triples that are left out of the forming it misses 0.231 kJ/mol a bohr rms where the three stand closest and 0.007 where they stand farthest.",
+ "about": {
+  "what": "model",
+  "name": "what two neighbours pull on a water's arms past what each pulls alone, formed on the field's own answer"
+ },
+ "when": "1,770 triples of waters are solved by second order in aug-cc-pVDZ, each as it stands and at six moves of every water's arms and angle, and the slow bodies stand still. 482 are an older tier's, and 1,288 are 644 fresh draws of law 7's spread walk at two volumes each, in ice at 240 K and in the liquid at 300 K. Four parts of the field's answer stand beside older columns that gather each neighbour. Each of ten folds leaves a tenth of the draws out, a draw's volumes together. The closest triples have their middle side under 2.9 Å and the farthest over 5.6 Å. The older tier's numbers miss 0.440 and 0.028 on trial. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4F_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d37ac9d42beeff063b957cb60d46a4c58c5cd04088764129344f40fcf9b593f6"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/run4f.mjs"
+   },
+   "how": "the program that forms the pull and tells the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fd87a4612d97f6b95b619f04b475f60c4d7f1ac0a9dab9b74d55a34f7898ad20"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4f_runs/folds_1of1.json"
+   },
+   "how": "what ten folds leave of every triple"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4f.wasm"
+   },
+   "how": "the module that solves the field and sums the pulls"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74bdb559986e7303690648ade5a3f490c623da190b2c467ae7a35d2df8a88ff5"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4f_read.json"
+   },
+   "how": "this maker's own reading of the module and of the kept files"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fields.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e67a31df6766c3555b8b2532b6a33ae9cf238ea0bcda3beabae4e255443bc445"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/briefs/OWN.md"
+   },
+   "how": "B3 to B7, the field's answer, the four parts and the forming"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.own"
+   },
+   "how": "the same pull as an older tier holds it, in finished words"
+  }
+ ],
+ "wrong_if": "run4f.mjs folds, run again on the kept triples, tells other numbers, or other draws of the same walk are missed by twice as much.",
+ "numbers": [
+  {
+   "name": "missed, the middle side to 2.9 Å",
+   "value": "0.231",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed, the middle side to 3.2 Å",
+   "value": "0.166",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed, the middle side to 3.6 Å",
+   "value": "0.094",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed, the middle side to 4.0 Å",
+   "value": "0.073",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed, the middle side to 4.6 Å",
+   "value": "0.040",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed, the middle side to 5.6 Å",
+   "value": "0.017",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed, the middle side over 5.6 Å",
+   "value": "0.007",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed by the older numbers on trial, to 2.9 Å",
+   "value": "0.440",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "missed by the older numbers on trial, over 5.6 Å",
+   "value": "0.028",
+   "unit": "kJ/mol a bohr"
+  },
+  {
+   "name": "solved triples",
+   "value": "1770",
+   "unit": "triples"
+  },
+  {
+   "name": "fresh draws",
+   "value": "644",
+   "unit": "draws"
+  }
+ ],
+ "native": {
+  "id": "OWN.md, N5",
+  "label": "the folds"
+ }
+}

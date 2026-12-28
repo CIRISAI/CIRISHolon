@@ -1,0 +1,104 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.page.models",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T20:43:51+00:00",
+ "says": "On the water cube page all of real water's molecules, the own water's steam under 13.1 kg/m³ and water among the air are published models. No module of the kernel moves them, and the page says so where it shows them.",
+ "about": {
+  "what": "instrument",
+  "name": "which molecules of the water cube page are a published model's and not the kernel's"
+ },
+ "when": "Rigid water is TIP4P/2005, a published model of real water. The box of the kernel's module is at most 6.5 nm a side, and it holds steam from 13.1 kg/m³ up. The own water's steam at one atmosphere weighs about 0.6 kg/m³, so what is seen there is real water's model at the own water's heat and weight. Eight states of such steam were run in the model, and each stayed a gas. The page's words on the model are read by its check, with planted faults. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "33d3623ec39194c523824235f8713b5b4fff315a68d01f1301a61a0b4fad62ce"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/cube-atoms.js"
+   },
+   "how": "the published models"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9e646f2d70b121c68f23ab7ab891c7f5a34e8a293d34dce63f0c980b2da7d386"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 docs/water-cube/cube-molecules.js"
+   },
+   "how": "which box is whose, and the page's words"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d41d6e8a51220f1a5aa01edd2a20fb37d1521b5f6a2a372d673882c28aa9dcf0"
+    },
+    "at": "CIRISAI/CIRISHolon 90f8ad10b6ac18f789169d9413af12ba53bbe948 engine/kernel/water_runs/page/model_steam.txt"
+   },
+   "how": "the log of the thin steam"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b85ee5e602c351cc1cf81f85046d0e6a3c895987ccc3d2e8dd5b0ad9468f309a"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/page_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.page.plants"
+   },
+   "how": "the checks of the page and their planted faults"
+  }
+ ],
+ "wrong_if": "One of these boxes is moved by a module of the kernel, or the page shows one with no word that it is a model.",
+ "numbers": [
+  {
+   "name": "the thinnest steam that the module's box holds",
+   "value": "13.1",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the own water's steam at one atmosphere, about",
+   "value": "0.6",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "states of thin steam run in the model",
+   "value": "8",
+   "unit": "states",
+   "out_of": "8"
+  }
+ ],
+ "native": {
+  "id": "PAGE_RESULTS.md, The page now",
+  "label": "published models"
+ }
+}

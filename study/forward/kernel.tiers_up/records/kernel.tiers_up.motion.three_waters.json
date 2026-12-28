@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.three_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-27T22:27:49+00:00",
+ "says": "The zero-point word of summed springs is less than the sum of the words, and n equal springs hold √n words. At every frequency and temperature the count's free energy of summed springs is less than the sum of the free energies. No table of one number a neighbour holds either for a molecule with two neighbours. For a stiff turning the count's free energy is the zero-point word in kT less ln 2h, and a part that dies as h grows.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Spread.lean word_add_lt, word_equal, word_sum_lt, no_table, count_add_lt, count_sum_lt, count_no_table, free_stiff"
+ },
+ "when": "Each neighbour gives one motion a spring over 0 and the springs sum as numbers. The theorem says nothing of six motions whose springs sum as matrices. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d72f37797ed9331908c00b794c17319030acc7e872e53367bf4a0bc45a7beb63"
+    },
+    "at": "CIRISAI/CIRISHolon a67b889ed4ca3314a2c28ed1acaa91399f2a96d8 lean/CIRISHolon/Spread.lean"
+   },
+   "how": "root_add_lt, word_add_lt, word_sum_lt, word_equal, word_four, no_table, wider_lt_free, ratio_falls, count_add_lt, count_sum_lt, count_no_table and free_stiff, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "count_sum_lt",
+  "label": "CIRISHolon.Spread"
+ }
+}

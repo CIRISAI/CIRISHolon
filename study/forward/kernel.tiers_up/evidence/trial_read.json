@@ -1,0 +1,523 @@
+{
+ "commits": "732a3edd942b58d77e8b629189ccc35aab870c59 4404475b75a7e2bf02968c5673836ed36c8c0243 d5c1a7a58131101dc27870578865a7a95f9099f6 aca6d84491eb8da6af4b5cb518204f84b3eead88 c1aa5014731214d0b9034296432eec440f3804c1 7c2d168a05e88354938508a26a8d564419f1557a",
+ "results_sha256": "a98ac38c889295365784b4e437ae82bfbfcd261b7312428ce75fae87b7794356",
+ "how": "walk5g.mjs's groupsOf, told and atRest on the logs at the commits; a log is its run and its path under engine/kernel/water_runs/crowd",
+ "runs": {
+  "32": "claude/water-runs-32",
+  "35": "claude/water-runs-35",
+  "36": "claude/water-runs-36",
+  "38": "claude/water-runs-38",
+  "40": "claude/water-runs-40",
+  "41": "claude/water-runs-41"
+ },
+ "modules": {
+  "trial": "crowd1.wasm",
+  "trial_sha256": "1a74ce9bdde4e4031a239c455ec13809b67cc0dc0bcfda57f485a7cd7335ad9b",
+  "seven": "kernel_s5g.wasm"
+ },
+ "slabs": [
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 260,
+   "walks": 4,
+   "past_ps": 40,
+   "g_cm3": 0.998873,
+   "error": 0.002357,
+   "potential_and_gap": {
+    "kj_mol": -39.381488,
+    "error": 0.02994,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 73.705,
+    "error": 4.788,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 40
+   },
+   "logs": [
+    "38 props/trial/s260_1.txt",
+    "38 props/trial/s260_2.txt",
+    "38 props/trial/s260_3.txt",
+    "38 props/trial/s260_4.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 280,
+   "walks": 4,
+   "past_ps": 20,
+   "g_cm3": 0.998663,
+   "error": 0.002663,
+   "potential_and_gap": {
+    "kj_mol": -38.485294,
+    "error": 0.024041,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 66.631,
+    "error": 5.201,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 20
+   },
+   "logs": [
+    "32 props/trial/s280_1.txt",
+    "32 props/trial/s280_2.txt",
+    "32 props/trial/s280_3.txt",
+    "32 props/trial/s280_4.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 300,
+   "walks": 12,
+   "past_ps": 10,
+   "g_cm3": 0.991229,
+   "error": 0.001952,
+   "potential_and_gap": {
+    "kj_mol": -37.457669,
+    "error": 0.016201,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 70.866,
+    "error": 1.49,
+    "sets": 2,
+    "walks": 8,
+    "past_ps": 10
+   },
+   "logs": [
+    "32 props/trial/s300_5.txt",
+    "32 props/trial/s300_6.txt",
+    "32 props/trial/s300_7.txt",
+    "32 props/trial/s300_8.txt",
+    "38 props/trial/s300_10.txt",
+    "38 props/trial/s300_11.txt",
+    "38 props/trial/s300_12.txt",
+    "38 props/trial/s300_9.txt",
+    "40 crowd1/s300_1.txt",
+    "40 crowd1/s300_2.txt",
+    "40 crowd1/s300_3.txt",
+    "40 crowd1/s300_4.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 320,
+   "walks": 4,
+   "past_ps": 20,
+   "g_cm3": 0.985795,
+   "error": 0.003738,
+   "potential_and_gap": {
+    "kj_mol": -36.484381,
+    "error": 0.026684,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 59.269,
+    "error": 5.462,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 10
+   },
+   "logs": [
+    "40 props/trial/s320_1.txt",
+    "40 props/trial/s320_2.txt",
+    "40 props/trial/s320_3.txt",
+    "40 props/trial/s320_4.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 340,
+   "walks": 4,
+   "past_ps": 10,
+   "g_cm3": 0.977082,
+   "error": 0.001069,
+   "potential_and_gap": {
+    "kj_mol": -35.531722,
+    "error": 0.041945,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 51.939,
+    "error": 2.677,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 10
+   },
+   "logs": [
+    "40 props/trial/s340_1.txt",
+    "40 props/trial/s340_2.txt",
+    "40 props/trial/s340_3.txt",
+    "40 props/trial/s340_4.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 360,
+   "walks": 4,
+   "past_ps": 10,
+   "g_cm3": 0.956839,
+   "error": 0.002999,
+   "potential_and_gap": {
+    "kj_mol": -34.446909,
+    "error": 0.044421,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 55.596,
+    "error": 4.169,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 10
+   },
+   "logs": [
+    "40 props/trial/s360_1.txt",
+    "40 props/trial/s360_2.txt",
+    "40 props/trial/s360_3.txt",
+    "40 props/trial/s360_4.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 1200,
+   "kelvin": 300,
+   "walks": 8,
+   "past_ps": 40,
+   "g_cm3": 0.991146,
+   "error": 0.00237,
+   "potential_and_gap": {
+    "kj_mol": -38.397373,
+    "error": 0.025763,
+    "past_ps": 40
+   },
+   "logs": [
+    "36 thick/trial/s300_1.txt",
+    "36 thick/trial/s300_2.txt",
+    "36 thick/trial/s300_3.txt",
+    "36 thick/trial/s300_4.txt",
+    "40 thick/trial/s300_5.txt",
+    "40 thick/trial/s300_6.txt",
+    "40 thick/trial/s300_7.txt",
+    "40 thick/trial/s300_8.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 1200,
+   "kelvin": 360,
+   "walks": 4,
+   "past_ps": 40,
+   "g_cm3": 0.953691,
+   "error": 0.007684,
+   "potential_and_gap": {
+    "kj_mol": -35.530638,
+    "error": 0.043455,
+    "past_ps": 40
+   },
+   "logs": [
+    "40 thick/trial/s360_1.txt",
+    "40 thick/trial/s360_2.txt",
+    "40 thick/trial/s360_3.txt",
+    "40 thick/trial/s360_4.txt"
+   ]
+  },
+  {
+   "law": "seven",
+   "molecules": 600,
+   "kelvin": 300,
+   "walks": 8,
+   "past_ps": 10,
+   "g_cm3": 0.998381,
+   "error": 0.00173,
+   "potential_and_gap": {
+    "kj_mol": -37.342421,
+    "error": 0.037621,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 70.389,
+    "error": 2.577,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 10
+   },
+   "logs": [
+    "35 props/seven/s300_1.txt",
+    "35 props/seven/s300_2.txt",
+    "35 props/seven/s300_3.txt",
+    "35 props/seven/s300_4.txt",
+    "32 law7/s300_1.txt",
+    "32 law7/s300_2.txt",
+    "32 law7/s300_3.txt",
+    "32 law7/s300_4.txt"
+   ]
+  },
+  {
+   "law": "seven",
+   "molecules": 600,
+   "kelvin": 360,
+   "walks": 4,
+   "past_ps": 10,
+   "g_cm3": 0.961176,
+   "error": 0.001263,
+   "potential_and_gap": {
+    "kj_mol": -34.40585,
+    "error": 0.127173,
+    "past_ps": 40
+   },
+   "pull": {
+    "mn_m": 64.338,
+    "error": 6.253,
+    "sets": 1,
+    "walks": 4,
+    "past_ps": 10
+   },
+   "logs": [
+    "35 props/seven/s360_1.txt",
+    "35 props/seven/s360_2.txt",
+    "35 props/seven/s360_3.txt",
+    "35 props/seven/s360_4.txt"
+   ]
+  },
+  {
+   "law": "seven",
+   "molecules": 1200,
+   "kelvin": 300,
+   "walks": 4,
+   "past_ps": 40,
+   "g_cm3": 1.005902,
+   "error": 0.002577,
+   "potential_and_gap": {
+    "kj_mol": -38.315042,
+    "error": 0.016265,
+    "past_ps": 40
+   },
+   "logs": [
+    "35 thick/seven/s300_1.txt",
+    "35 thick/seven/s300_2.txt",
+    "35 thick/seven/s300_3.txt",
+    "35 thick/seven/s300_4.txt"
+   ]
+  }
+ ],
+ "ices": [
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 200,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.12,
+    22.3
+   ],
+   "g_cm3": 0.918764,
+   "error": 0.000416,
+   "logs": [
+    "41 props/trial/i200w2212_1.txt",
+    "41 props/trial/i200w2212_2.txt",
+    "41 props/trial/i200w2230_1.txt",
+    "41 props/trial/i200w2230_2.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 240,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.2,
+    22.35
+   ],
+   "g_cm3": 0.91477,
+   "error": 0.000395,
+   "logs": [
+    "41 props/trial/i240w2220_3.txt",
+    "41 props/trial/i240w2220_4.txt",
+    "41 props/trial/i240w2235_1.txt",
+    "41 props/trial/i240w2235_2.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 600,
+   "kelvin": 260,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.2,
+    22.4
+   ],
+   "g_cm3": 0.912798,
+   "error": 0.00046,
+   "logs": [
+    "41 props/trial/i260w2220_1.txt",
+    "41 props/trial/i260w2220_2.txt",
+    "41 props/trial/i260w2240_1.txt",
+    "41 props/trial/i260w2240_2.txt"
+   ]
+  },
+  {
+   "law": "trial",
+   "molecules": 1200,
+   "kelvin": 240,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.2,
+    22.35
+   ],
+   "g_cm3": 0.910754,
+   "error": 0.000229,
+   "logs": [
+    "36 thick/trial/i240w2220_1.txt",
+    "36 thick/trial/i240w2220_2.txt",
+    "36 thick/trial/i240w2235_1.txt",
+    "36 thick/trial/i240w2235_2.txt"
+   ]
+  },
+  {
+   "law": "seven",
+   "molecules": 600,
+   "kelvin": 240,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.22,
+    22.4
+   ],
+   "g_cm3": 0.904642,
+   "error": 0.000405,
+   "logs": [
+    "41 props/seven/i240w2222_1.txt",
+    "41 props/seven/i240w2222_2.txt",
+    "41 props/seven/i240w2240_1.txt",
+    "41 props/seven/i240w2240_2.txt"
+   ]
+  },
+  {
+   "law": "seven",
+   "molecules": 600,
+   "kelvin": 260,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.22,
+    22.4
+   ],
+   "g_cm3": 0.902569,
+   "error": 0.0004,
+   "logs": [
+    "41 props/seven/i260w2222_1.txt",
+    "41 props/seven/i260w2222_2.txt",
+    "41 props/seven/i260w2240_1.txt",
+    "41 props/seven/i260w2240_2.txt"
+   ]
+  },
+  {
+   "law": "seven",
+   "molecules": 1200,
+   "kelvin": 240,
+   "walks": 4,
+   "past_ps": 10,
+   "sides": [
+    22.22,
+    22.38
+   ],
+   "g_cm3": 0.900352,
+   "error": 0.000243,
+   "logs": [
+    "35 thick/seven/i240w2222_1.txt",
+    "35 thick/seven/i240w2222_2.txt",
+    "35 thick/seven/i240w2238_1.txt",
+    "35 thick/seven/i240w2238_2.txt"
+   ]
+  }
+ ],
+ "no_faces": {
+  "how": "twice the slab of 1,200 molecules less the slab of 600",
+  "ice_240": [
+   {
+    "law": "trial",
+    "g_cm3": 0.906738,
+    "error": 0.000605
+   },
+   {
+    "law": "seven",
+    "g_cm3": 0.896062,
+    "error": 0.000633
+   }
+  ],
+  "leaving": {
+   "how": "RT less the potential and the gap past 40 ps, and the trial's constant",
+   "heats": [
+    {
+     "law": "trial",
+     "kelvin": 300,
+     "kj_mol": 41.974,
+     "error": 0.054
+    },
+    {
+     "law": "trial",
+     "kelvin": 360,
+     "kj_mol": 39.75,
+     "error": 0.098
+    },
+    {
+     "law": "seven",
+     "kelvin": 300,
+     "kj_mol": 41.782,
+     "error": 0.05
+    }
+   ]
+  },
+  "leaving_at_360_k_by_tens_of_ps": {
+   "how": "the same with the slab of 1,200 molecules in these ps alone",
+   "law": "trial",
+   "tens": [
+    {
+     "ps": [
+      30,
+      40
+     ],
+     "kj_mol": 39.138,
+     "error": 0.308
+    },
+    {
+     "ps": [
+      40,
+      50
+     ],
+     "kj_mol": 39.532,
+     "error": 0.136
+    },
+    {
+     "ps": [
+      50,
+      60
+     ],
+     "kj_mol": 39.968,
+     "error": 0.103
+    }
+   ]
+  },
+  "heat_capacity": {
+   "how": "4 R less the slope of the heat of leaving from 300 to 360 K",
+   "law": "trial",
+   "j_kg_k": 3904,
+   "error": 104,
+   "by_the_hot_slabs_last_ten_ps": 3702
+  }
+ },
+ "day": "2026-12-28"
+}

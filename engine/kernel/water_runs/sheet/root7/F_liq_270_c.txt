@@ -1,0 +1,2 @@
+F:liq:270:c: 600 molecules of the liquid at 270.0 K on the classical walk: V_s - V 3.1147 ± 0.0051 kJ/mol a molecule, the count's own part 0.2241 ± 0.0014; four neighbours 0.587
+F:liq:270:c: 18000 steps of 5 fs, 38.96 ms of processor a step

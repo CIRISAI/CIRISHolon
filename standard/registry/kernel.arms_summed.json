@@ -1,0 +1,658 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.arms_summed",
+  "name": "what a water answers to all of its neighbours at once, past the words of its pairs and its triples, in the kernel",
+  "plain": "A water's neighbours all pull its two arms and its angle at once. S4r lets the water answer one neighbour, or two with the triple's own pull, on ten of the lone water's states, and law 7's rows hold those words. S4m adds the pull of every neighbour under 14 bohr and the own pull of every triple of one molecule, six numbers each, lets the water answer the sum on twenty states, and takes off what S4r's words hold. On law 7's own places the words miss −0.036 ± 0.021 kJ/mol a molecule of the liquid in a bath at 300 K, under the form's own doubt of 0.047. They miss −0.198 ± 0.015 of ice at 240 K, where the doubt is 0.058. At places that stand still what is missed pushes by −13.5 ± 5.3 MPa in the liquid and by −64.9 ± 4.4 MPa in ice, both at 1 g/cm³. No term of law 7 takes what the words miss.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the places of one molecule and of every neighbour under 14 bohr, the three slopes and three curves that each neighbour and each triple pull on its two arms and its angle, their sum, and the twenty states of the lone water in which it answers the sum",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4m.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.arms_pulls",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_answer",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4M_RESULTS.md",
+      "quote": "The kernel lets a water answer all of its neighbours at once, and reads what the pairs' and the triples' words miss of that answer."
+    },
+    {
+      "path": "engine/kernel/S4M_RESULTS.md",
+      "quote": "It adds the pull of every neighbour under 14 bohr and the own pull of every triple of one molecule, six numbers each, answers the sum on twenty of the lone water's states, and takes off what S4r's words hold."
+    },
+    {
+      "path": "engine/kernel/S4M_RESULTS.md",
+      "quote": "In ice the words miss a fifth of a kJ/mol, three of the form's doubts from 0."
+    },
+    {
+      "path": "engine/kernel/S4M_RESULTS.md",
+      "quote": "In the liquid what they miss is under the form's doubt."
+    },
+    {
+      "path": "engine/kernel/S4M_RESULTS.md",
+      "quote": "Places walked at two densities are not read."
+    },
+    {
+      "path": "engine/kernel/S4M_RESULTS.md",
+      "quote": "No term of law 7 takes what the words miss."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a molecule's calls, an own pull's columns, an answer on twenty states and the record's numbers return, and the record's digest"
+    },
+    {
+      "id": "level",
+      "reads": "the answers of 200 pulls on twenty states, beside the gate's own lowest level of the same matrix"
+    },
+    {
+      "id": "ten_states",
+      "reads": "the answers of the same pulls on the record's first ten states, beside S4r's own"
+    },
+    {
+      "id": "columns",
+      "reads": "the own pull of 30 triples, beside the gate's own products of the module's gatherings"
+    },
+    {
+      "id": "molecule",
+      "reads": "what the words miss of two molecules' rows, beside the gate's own sums of the module's pulls and answers"
+    },
+    {
+      "id": "alone",
+      "reads": "the own pull and the part of a triple whose third water stands 60 bohr off"
+    },
+    {
+      "id": "forming",
+      "reads": "what the record's own pull misses of the solved rows that it is formed on, shell by shell"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "the module is its pins on two molecules' calls, eight triples' columns, six answers and the record; S4r's R0 is green on it"
+          },
+          "budget": {
+            "quantity": "what the module answers to a molecule's calls, an own pull's columns, an answer on twenty states, the record's numbers and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4m.json, by holon-kernel-ref's examples/pin4m.rs)",
+            "over": "two molecules' 1,302 calls, eight triples' columns, six answers, eight numbers and the record, and S4r's own records on this module"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "level/other_way",
+      "readers": [
+        {
+          "id": "other_way",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "on 200 pulls the turns give the gate's own lowest level within 1e-13 hartree"
+          },
+          "budget": {
+            "quantity": "the answer on twenty states by the module's ten sweeps of turns, less the gate's own lowest level of the same matrix by three diagonals and shifts, in hartree: the largest of 200 pulls",
+            "bound": 1e-13,
+            "unit": "absolute"
+          },
+          "reads": [
+            "level"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ten_states/older_answer",
+      "readers": [
+        {
+          "id": "older_answer",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "the record's first ten states give S4r's answer within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the answer on the first ten of the record's twenty states, by the gate's own lines, less S4r's answer to the same pull, in kJ/mol: the largest of 200 pulls",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ten_states"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "columns/own_products",
+      "readers": [
+        {
+          "id": "own_products",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "30 triples' columns are the gate's own products of the module's gatherings by bits, and the own pull is the gate's within 1e-15"
+          },
+          "budget": {
+            "quantity": "the own pull of a triple by the module, less the gate's own sum of the record's numbers times its own products of the module's gatherings, in hartree a bohr: the largest of 30 triples",
+            "bound": 1e-15,
+            "unit": "absolute"
+          },
+          "reads": [
+            "columns"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "molecule/own_sums",
+      "readers": [
+        {
+          "id": "own_sums",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "`a_level` is the gate's own sums within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "what the module says the words miss of a molecule, less the gate's own sums of the module's pulls, of its own products for the own pull and of its own level, in kJ/mol: the larger of two molecules",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "molecule"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "alone/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "a triple whose third water is 60 bohr off has an own pull and a part under 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the own pull of a triple whose third water stands 60 bohr off, in kJ/mol a bohr, and its part of the words, in kJ/mol: the largest of 14 triples",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "alone"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "forming/own_folds",
+      "readers": [
+        {
+          "id": "own_folds",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "what the record's own pull misses of a shell's solved rows is under what the folds leave out, every target"
+          },
+          "budget": {
+            "quantity": "the rms of what the record's own pull misses of a shell's solved rows over what the folds leave out of that shell, the largest of six targets and seven shells",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "forming"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "the module is its pins on two molecules' calls, eight triples' columns, six answers and the record; S4r's R0 is green on it"
+          },
+          "budget": {
+            "quantity": "what the module answers to a molecule's calls, an own pull's columns, an answer on twenty states, the record's numbers and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4m.json, by holon-kernel-ref's examples/pin4m.rs)",
+            "over": "two molecules' 1,302 calls, eight triples' columns, six answers, eight numbers and the record, and S4r's own records on this module"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "other_way",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "on 200 pulls the turns give the gate's own lowest level within 1e-13 hartree"
+          },
+          "budget": {
+            "quantity": "the answer on twenty states by the module's ten sweeps of turns, less the gate's own lowest level of the same matrix by three diagonals and shifts, in hartree: the largest of 200 pulls",
+            "bound": 1e-13,
+            "unit": "absolute"
+          },
+          "reads": [
+            "level"
+          ]
+        },
+        {
+          "id": "older_answer",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "the record's first ten states give S4r's answer within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the answer on the first ten of the record's twenty states, by the gate's own lines, less S4r's answer to the same pull, in kJ/mol: the largest of 200 pulls",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ten_states"
+          ]
+        },
+        {
+          "id": "own_products",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "30 triples' columns are the gate's own products of the module's gatherings by bits, and the own pull is the gate's within 1e-15"
+          },
+          "budget": {
+            "quantity": "the own pull of a triple by the module, less the gate's own sum of the record's numbers times its own products of the module's gatherings, in hartree a bohr: the largest of 30 triples",
+            "bound": 1e-15,
+            "unit": "absolute"
+          },
+          "reads": [
+            "columns"
+          ]
+        },
+        {
+          "id": "own_sums",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "`a_level` is the gate's own sums within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "what the module says the words miss of a molecule, less the gate's own sums of the module's pulls, of its own products for the own pull and of its own level, in kJ/mol: the larger of two molecules",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "molecule"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "a triple whose third water is 60 bohr off has an own pull and a part under 1e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the own pull of a triple whose third water stands 60 bohr off, in kJ/mol a bohr, and its part of the words, in kJ/mol: the largest of 14 triples",
+            "bound": 0.001,
+            "unit": "absolute"
+          },
+          "reads": [
+            "alone"
+          ]
+        },
+        {
+          "id": "own_folds",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SUMMED.md",
+            "quote": "what the record's own pull misses of a shell's solved rows is under what the folds leave out, every target"
+          },
+          "budget": {
+            "quantity": "the rms of what the record's own pull misses of a shell's solved rows over what the folds leave out of that shell, the largest of six targets and seven shells",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "forming"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4m on kernel_s4m.wasm, S4r's module with the memory's map forked and two fragments more: rigid waters of the solve's own shape on law 7's own places, the liquid in a bath at 300 K and ice at 240 K; a neighbour is a water under 14 bohr; the pulls and the answers on ten states are S4r's; a triple's own pull is formed by the host's ridge on the module's own columns of 482 solved triples with nineteen places; the answer is the lowest of twenty of the lone water's states after ten sweeps of turns; the push is read on each frame's own places, its waters carried whole from the origin by e^−0.015 and e^+0.015; binary64, one operation at a time; the gate's run of 2026-12-27 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "two molecules' 1,302 calls, eight triples' columns, six answers, eight numbers and the record are the referee's by bits; R0 green"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "level/other_way",
+        "of": "reader",
+        "reader": "other_way"
+      },
+      "bound": {
+        "value": 5.6e-17,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "200 pulls: 5.6e-17 from the gate's own levels; twenty states over ten by 0; the first ten states 9.1e-14 kJ/mol from S4r's answer"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ten_states/older_answer",
+        "of": "reader",
+        "reader": "older_answer"
+      },
+      "bound": {
+        "value": 9.1e-14,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "200 pulls: 5.6e-17 from the gate's own levels; twenty states over ten by 0; the first ten states 9.1e-14 kJ/mol from S4r's answer"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "columns/own_products",
+        "of": "reader",
+        "reader": "own_products"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "30 triples: no column off; the own pull 0 off"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "molecule/own_sums",
+        "of": "reader",
+        "reader": "own_sums"
+      },
+      "bound": {
+        "value": 1.1e-13,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "the gate's own sums 1.1e-13 off; the others exchanged 2.5e-18"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "alone/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 0.000091,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "14 triples with the third water 60 bohr off: the own pull 9.1e-5 kJ/mol a bohr, the part 1.2e-6"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "forming/own_folds",
+        "of": "reader",
+        "reader": "own_folds"
+      },
+      "bound": {
+        "value": 0.79,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "1,446 rows: 0.79 of it at the most"
+        },
+        {
+          "gate": "the kernel, S4m: the committed kernel_s4m.wasm meets the referee's pins (pins4m.sha256; S4m 7 of 7 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4m.mjs, one edit each of 9s_summed4.wat, in the answer on twenty states, in the columns and the own pull, and in a molecule's sums; a fault is caught when a test that is green with no fault is red",
+      "planted": 12,
+      "caught": 12,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4M_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "4c89424529c94634f9111c5ecf80e9488562cad4555190403adcabf3d3f55be9"
+          },
+          "quote": "**Planted faults**, `node plants4m.mjs`: 12 of 12 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "liquid_words_miss": {
+      "value": -0.036,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| **what the words miss** | **−0.036 ± 0.021** | **−0.198 ± 0.015** |"
+      }
+    },
+    "ice_words_miss": {
+      "value": -0.198,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| **what the words miss** | **−0.036 ± 0.021** | **−0.198 ± 0.015** |"
+      }
+    },
+    "liquid_doubt_of_the_form": {
+      "value": 0.047,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| the form's own doubt of that | 0.047 | 0.058 |"
+      }
+    },
+    "ice_doubt_of_the_form": {
+      "value": 0.058,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| the form's own doubt of that | 0.047 | 0.058 |"
+      }
+    },
+    "liquid_push_of_the_miss": {
+      "value": -13.5,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| its push at 1 g/cm3, at places that stand still, MPa | −13.5 ± 5.3 | −64.9 ± 4.4 |"
+      }
+    },
+    "ice_push_of_the_miss": {
+      "value": -64.9,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| its push at 1 g/cm3, at places that stand still, MPa | −13.5 ± 5.3 | −64.9 ± 4.4 |"
+      }
+    },
+    "liquid_answer_to_the_sum": {
+      "value": -2.635,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| the answer to the sum, twenty states | −2.635 ± 0.084 | −3.843 ± 0.050 |"
+      }
+    },
+    "ice_answer_to_the_sum": {
+      "value": -3.843,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4M_RESULTS.md",
+        "quote": "| the answer to the sum, twenty states | −2.635 ± 0.084 | −3.843 ± 0.050 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "A term of law 7: what the words miss is a molecule's, of all its neighbours at once, and law 7's rows are pairs and triples.",
+    "The push of what the words miss on places walked at two densities: it is read on each frame's own places, carried whole from the origin.",
+    "Two waters' arms moved together, and arms that walk.",
+    "The liquid's miss as other than 0: it stands under the doubt of the own pull's form.",
+    "A planted fault in the hosts' own lines: every fault is in the module's text."
+  ],
+  "owed": [
+    "Twins of triples with nineteen places, which take the own pull's doubt down: none is solved here.",
+    "What the words miss, read on places walked at two densities."
+  ]
+}

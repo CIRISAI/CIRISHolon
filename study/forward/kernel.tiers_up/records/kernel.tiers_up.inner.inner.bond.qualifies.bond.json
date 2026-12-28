@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.inner.inner.bond.qualifies.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.inner.bond"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.next.bond"
+ },
+ "because": "That limit holds each oxygen's inner electrons still and has none of light's first order, and these are the two parts that it leaves out."
+}

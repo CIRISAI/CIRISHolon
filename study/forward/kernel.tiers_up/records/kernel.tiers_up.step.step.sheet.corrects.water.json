@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.step.step.sheet.corrects.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.step.sheet"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.counted.water"
+ },
+ "because": "The counted sheet's weight takes the walk's step for none. With the step right, on trial, the water at 300 K stands at 0.994 g/cm³ and boils at 366.8 K."
+}

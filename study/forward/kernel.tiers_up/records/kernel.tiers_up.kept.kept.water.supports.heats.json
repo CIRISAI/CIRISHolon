@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.kept.kept.water.supports.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.kept.water"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "kernel.tiers_up.walked.heats"
+ },
+ "because": "Columns of two heights, whose ends fall out, give the sheet 43.35 ± 0.04 kJ/mol for the heat of boiling at 300 K, and the slabs give 43.38 ± 0.07 for leaving the liquid."
+}

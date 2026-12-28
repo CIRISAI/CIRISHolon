@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.ring.ring.ice.supports.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.ring.ice"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "kernel.tiers_up.spread.ice"
+ },
+ "because": "A ring of eight copies, which shares no code with the spread walk of how the nuclei get their width, reads the same ice within the errors of the two."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.kept.kept.misses.supports.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.kept.misses"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "kernel.tiers_up.walked.misses"
+ },
+ "because": "Boxes and columns of the same law read the liquid too dense too, most in the cold, and its heat capacity too low."
+}

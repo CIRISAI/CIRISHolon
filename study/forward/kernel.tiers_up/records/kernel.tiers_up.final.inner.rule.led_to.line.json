@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.inner.rule.led_to.line",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.inner.rule"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.final.line"
+ },
+ "because": "The two numbers and the 600 solves are a word of every pair of the final law."
+}

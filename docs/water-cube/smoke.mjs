@@ -27,11 +27,13 @@
 //   7. The molecules (cube-molecules.js and its engine cube-atoms.js, run here as the page runs them):
 //      a. every name the page takes from cube-molecules.js is there, the molecule engine's numbers are the published
 //         models', and the saved liquid (water300.bin) holds that model's molecules at the density it says;
-//      b. for ordinary ice (4b), ice VI and its water (6), ice VII as the Ice VII scene holds it, water (4a), steam
-//         and air (6): the page shows molecules; their box holds the density of the cube's cell (for air, as many
-//         molecules as an ideal gas has there, with the vapour's share the engine gives); a crystal starts with every
-//         molecule giving two hydrogen bonds and taking two; and after 100 steps every held distance is the model's,
-//         every oxygen of a crystal is on its site, the water is in one piece, and the steam and the air are not;
+//      b. for ordinary ice (4b), ice VI and its water (6), ice VII as the Ice VII scene holds it, water (4a), the
+//         fluid of the hot, pressed scene (9c), steam and air (6): the page shows molecules; their box holds the
+//         density of the cube's cell (for air, as many molecules as an ideal gas has there, with the vapour's share
+//         the engine gives); a crystal starts with every molecule giving two hydrogen bonds and taking two; and
+//         after 100 steps every held distance is the model's, every oxygen of a crystal is on its site, the water is
+//         in one piece, the steam and the air are not, and the fluid over the critical point, begun from the saved
+//         liquid, is in more than one piece with over a twentieth of its molecules in the largest;
 //      c. the forces on all the atoms of a box add up to nothing, and the charges' pair force is the slope of their
 //         pair energy;
 //      d. the page shows no molecules outside what was checked (each side of each range is tried alone; ices II, III
@@ -43,7 +45,9 @@
 //         ice's range is a run that kept every oxygen on its site; the lighter ice VII the page refuses lost its
 //         crystal, as the page's note says; each point of the water's line is a run that stayed one piece; each
 //         point of the steam's line and each corner of the air's range is a run in which no clump ever held half
-//         the molecules; and the page's words on the hydrogens of ice VII are the runs' numbers.
+//         the molecules; each corner of the range of the fluid over the critical point is a run, the weight that
+//         parts its two starts was begun from the liquid and from the gas, and each state begun from both comes to
+//         one pressure; and the page's words on the hydrogens of ice VII are the runs' numbers.
 //   8. The zoom (cube-zoom.js, run here as the page runs it, on the page's kernel_s5t.wasm):
 //      a. kernel_s5t.wasm is engine/kernel/kernel_s5t.wasm, byte for byte, with the size and digest cube-zoom.js names;
 //      b. every call the zoom makes of the kernel's clock is in that module;
@@ -80,6 +84,10 @@
 //      e. the stop: when the kernel counts an amount it refused, the engine says so and the cube's time stands
 //         until a fresh pool; a read that left the sheet stops nothing and is shown (K9);
 //      f. the boiling and the melting temperature the engine reports are the kernel's reader's, to the bit (K10).
+//  10. The two waters of the page (smoke-waters.mjs, run from here; its lines W1 to W6 are described there): the page
+//      runs both waters on the kernel's beats (beat-engine.js, kernel_s5h.wasm) with the numbers of waters.js.
+// Items 3, 4, 6 and 9 read the engine on single ticks (walk-engine.js, cube-engine.js, kernel_s5f.wasm). The page
+// does not load it. It stays here byte for byte as what the engine on beats is read against (W6a).
 // 4a is the plant of 4b: an engine that held a face the page did not ask for would freeze in 4a too.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -98,7 +106,7 @@ const asked = [...new Set([...page.matchAll(/\$\("([^"]+)"\)/g)].map((m) => m[1]
 const optional = new Set(['walk-engine-src', 'walk-sheet-b64', 'flow-wasm-b64', 'atoms-src', 'liquid-b64', 'clock-wasm-b64']);   // only in the one-file preview
 const absent = asked.filter((id) => !optional.has(id) && !page.includes(`id="${id}"`));
 line(absent.length === 0, `every element the page's script asks for is in the page (${asked.length} ids)` + (absent.length ? `; not found: ${absent.join(', ')}` : ''));
-for (const f of ['./cube-draw.js', './cube-engine.js', './cube-scenes.js', './cube-molecules.js', './cube-zoom.js']) line(page.includes(`from "${f}"`), `the page imports ${f}`);
+for (const f of ['./cube-draw.js', './beat-side.js', './own-scenes.js', './waters.js', './cube-molecules.js', './cube-zoom.js']) line(page.includes(`from "${f}"`), `the page imports ${f}`);
 
 // 2
 const sheet = read('sheet5.bin'), kernelSheet = new URL('engine/kernel/sheet5.bin', ROOT);
@@ -221,6 +229,7 @@ const pSteam = D.s ? D.s.parts.steam : null, cellsSteam = D.cellsNow();
     `at 80 s it names a cell of steam` + (pSteam ? ` (${pSteam.T.toFixed(1)} K, ${(pSteam.p / 101325).toFixed(2)} atm, ${pSteam.rho.toFixed(3)} kg/m3, ${(100 * pSteam.share).toFixed(0)}% of the cell's room)` : ''));
 }
 
+let pFluid = null;   // the cell of the hot, pressed scene that the zoom goes to
 // 9: the kernel under the page, through the page's messages
 {
   const cellsOf = (e) => { const c = e.cellsNow(); let water = 0, one = 0, three = 0; const kinds = {};
@@ -270,7 +279,7 @@ const pSteam = D.s ? D.s.parts.steam : null, cellsSteam = D.cellsNow();
   { const e = engine(9), ends = await play(e, 'ice7'), t0 = e.asked; await e.runTo(t0 + 40); const c = cellsOf(e), k = Object.keys(c.kinds);
     line(!e.err && ends.length === 1 && ends[0].met && t0 === 24 && e.s.ice > 0.999 && k.length === 1 && k[0] === '5' && Math.abs(e.s.tMin - 440) < 0.1 && Math.abs(e.s.tMax - 440) < 0.1 && zeros(e.s) && clean(e.s) && e.s.guards === 0,
       `the ice VII scene by its steps: the air stands at 50,000 atm at ${t0} s (it moves a fifth of a power of ten a second); 40 s after the faces went to 440 K, ${(100 * e.s.ice).toFixed(2)}% of the water is ice VII at ${e.s.tMin.toFixed(2)} K to ${e.s.tMax.toFixed(2)} K, and the guards never acted` + stopText(e)); }
-  { const e = engine(9), ends = await play(e, 'sc'), t0 = e.asked; await e.runTo(t0 + 150); const c = cellsOf(e);
+  { const e = engine(9), ends = await play(e, 'sc'), t0 = e.asked; await e.runTo(t0 + 150); const c = cellsOf(e); pFluid = e.s ? e.s.parts.water : null;
     line(!e.err && ends.length === 1 && ends[0].met && c.one === c.water && c.water > 0 && e.s.supercrit === true && zeros(e.s) && clean(e.s) && e.s.guards === 0,
       `the hot, pressed scene by its steps: pressed to 260 atm by ${t0} s, then heated; 150 s after, every one of the ${c.water} cells that hold water holds one phase (${c.one} do), at ${e.s.tMin.toFixed(1)} K to ${e.s.tMax.toFixed(1)} K: one fluid, and the guards never acted` + stopText(e)); }
 
@@ -343,9 +352,9 @@ const liquidBytes = read('water300.bin');
     const watch = C ? new AT.CrystalWatch(A, C) : null;
     for (let k = 0; k < 10; k++) { A.step(10); if (watch) watch.add(); }
     const held = heldOff(A), r = watch ? watch.read() : null, g = AT.groups(A, 3.5);
-    const shape = part === 'ice' ? r.left === 0 : part === 'water' ? g.largest === 1 : g.largest < 0.05;
+    const fluid = M.isFluid(part, src.T), shape = part === 'ice' ? r.left === 0 : fluid ? g.count > 1 && g.largest > 0.05 : part === 'water' ? g.largest === 1 : g.largest < 0.05;
     line(N === molecules && boxOk && fill && rules && held < 1e-6 && shape,
-      `${name} (${src.T.toFixed(1)} K): ${N} molecules; ${fillText}` + (C ? `; at the start every molecule gives two hydrogen bonds and takes two (${bonds0.toFixed(2)} given a molecule), and after 100 steps ${N - r.left} of ${N} oxygens are on their sites` : part === 'water' ? `; after 100 steps they hang together in one piece (the largest holds ${(100 * g.largest).toFixed(0)}%)` : `; after 100 steps the largest clump holds ${Math.round(g.largest * N)} of them`)
+      `${name} (${src.T.toFixed(1)} K): ${N} molecules; ${fillText}` + (C ? `; at the start every molecule gives two hydrogen bonds and takes two (${bonds0.toFixed(2)} given a molecule), and after 100 steps ${N - r.left} of ${N} oxygens are on their sites` : fluid ? `; after 100 steps they are neither one piece nor a gas: ${g.count} pieces, the largest with ${(100 * g.largest).toFixed(0)}% of them` : part === 'water' ? `; after 100 steps they hang together in one piece (the largest holds ${(100 * g.largest).toFixed(0)}%)` : `; after 100 steps the largest clump holds ${Math.round(g.largest * N)} of them`)
       + `; every held distance is the model's to ${held.toExponential(1)} angstroms` + (boxOk ? '' : '; the box is not the one the page counted on'));
   };
   started('ordinary ice, from the cell of the held top face', 'ice', pb && pb.ice, 360);
@@ -353,6 +362,7 @@ const liquidBytes = read('water300.bin');
   started('ice VI, from the cell under 12,000 atm', 'ice', pc.ice, 360);
   started('the water beside the ice VI', 'water', pc.water, 360);
   started('ice VII, as the Ice VII scene holds it', 'ice', { kind: 5, T: 440, rho: 1595 }, 432);
+  started('supercritical water, from the hot, pressed scene', 'water', pFluid, 360);
   started('steam, from the cell over the held floor', 'steam', pSteam, 512);
   started('air, from the cell over the water', 'air', pAir, 512);
   // c: Newton's third law for the whole box (the bar is far above what 64-bit sums lose and far below any force), and
@@ -370,14 +380,16 @@ const liquidBytes = read('water300.bin');
   const no = [...ice('Ih', 2), ...ice('VI', 4), ...ice('VII', 5), ['ice II', 'ice', { kind: 6, T: 230, rho: 1180 }], ['ice III', 'ice', { kind: 7, T: 250, rho: 1160 }], ['ice V', 'ice', { kind: 3, T: 250, rho: 1240 }], ['no ice', 'ice', null],
     ['water too cold', 'water', { kind: 1, T: R.water.tLo - 1, rho: 1000 }], ['water too hot', 'water', { kind: 1, T: R.water.tHi + 1, rho: 900 }], ['water too light', 'water', { kind: 1, T: 400, rho: M.waterLeast(400) - 2 }], ['water too heavy', 'water', { kind: 1, T: 305, rho: R.water.rhoHi + 2 }],
     ['steam too cold', 'steam', { kind: 0, T: R.steam.tLo - 1, rho: 1e-6 }], ['steam too hot', 'steam', { kind: 0, T: R.steam.tHi + 1, rho: 1 }], ['steam too heavy', 'steam', { kind: 0, T: 400, rho: M.steamMost(400) * 1.01 }], ['steam with no weight', 'steam', { kind: 0, T: 400, rho: 0 }],
+    ['the fluid too hot', 'water', { kind: 1, T: R.fluid.tHi + 1, rho: 450 }], ['the fluid too heavy', 'water', { kind: 1, T: R.fluid.tLo, rho: R.fluid.rhoHi + 2 }], ['the fluid too thin', 'steam', { kind: 0, T: R.fluid.tLo, rho: 0.9 * R.fluid.rhoLo }], ['water between its range and the fluid\'s', 'water', { kind: 1, T: R.fluid.tLo - 1, rho: 600 }],
     ['air too cold', 'air', { kind: -1, T: R.air.tLo - 1, p: ATM }], ['air too hot', 'air', { kind: -1, T: R.air.tHi + 1, p: ATM }], ['air over 100 atm', 'air', { kind: -1, T: 300, p: (R.air.pHi + 1) * ATM }], ['air too thin', 'air', { kind: -1, T: 300, p: 0.5 * R.air.pLo * ATM }]]
     .filter(([, part, src]) => M.molVerdict(part, { [part]: src }).ok).map((x) => x[0]);
   const ends = (c, kind) => [[`${c}, cold and light`, 'ice', { kind, T: R[c].tLo, rho: R[c].rhoLo }], [`${c}, hot and heavy`, 'ice', { kind, T: R[c].tHi, rho: R[c].rhoHi }]];
   const yes = [...ends('Ih', 2), ...ends('VI', 4), ...ends('VII', 5), ['the coldest, heaviest water', 'water', { kind: 1, T: R.water.tLo, rho: R.water.rhoHi }], ['the hottest, lightest water', 'water', { kind: 1, T: R.water.tHi, rho: M.waterLeast(R.water.tHi) }],
     ['the hottest, heaviest steam', 'steam', { kind: 0, T: R.steam.tHi, rho: M.steamMost(R.steam.tHi) }], ['the coldest steam', 'steam', { kind: 0, T: R.steam.tLo, rho: M.steamMost(R.steam.tLo) }],
+    ['the coolest, heaviest fluid', 'water', { kind: 1, T: R.fluid.tLo, rho: R.fluid.rhoHi }], ['the hottest, thinnest fluid', 'steam', { kind: 0, T: R.fluid.tHi, rho: R.fluid.rhoLo }],
     ['the hottest air at 100 atm', 'air', { kind: -1, T: R.air.tHi, p: R.air.pHi * ATM }], ['the coldest, thinnest air', 'air', { kind: -1, T: R.air.tLo, p: R.air.pLo * ATM }]]
     .filter(([, part, src]) => !M.molVerdict(part, { [part]: src }).ok).map((x) => x[0]);
-  line(no.length === 0 && yes.length === 0, `the page shows no molecules for an ice, water, steam or air that is hotter, colder, heavier or lighter than was checked, for ices II, III and V, or where the cube has none of that part; and shows them at each end of what was checked`
+  line(no.length === 0 && yes.length === 0, `the page shows no molecules for an ice, water, steam, fluid or air that is hotter, colder, heavier or lighter than was checked, for ices II, III and V, or where the cube has none of that part; and shows them at each end of what was checked`
     + (no.length ? ` (shown: ${no.join(', ')})` : '') + (yes.length ? ` (not shown: ${yes.join(', ')})` : ''));
 }
 
@@ -558,6 +570,15 @@ const liquidBytes = read('water300.bin');
       }
     }
   }
+}
+
+// 10
+{
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, [new URL('smoke-waters.mjs', HERE).pathname], { encoding: 'utf8', timeout: 600000 });
+  process.stdout.write(r.stdout || '');
+  const lines = (r.stdout || '').split('\n').filter((x) => /^(ok|FAIL|RED)/.test(x)), okN = lines.filter((x) => x.startsWith('ok')).length;
+  line(r.status === 0 && okN > 0 && okN === lines.length, `the two waters of the page: smoke-waters.mjs holds on ${okN} of ${lines.length} lines`);
 }
 
 console.log(bad ? `water cube page: ${bad} line(s) failed` : 'water cube page: all lines hold');

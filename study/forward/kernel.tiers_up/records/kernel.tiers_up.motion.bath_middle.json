@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.bath_middle",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T00:22:16+00:00",
+ "says": "One spring walked by the kernel's step with the bath's draw in the middle of the move has its places at the step at V/w² exactly, at every step and every rate of the bath. With the draw at the step's end the places stand at (1 + e)²/(2(1 + e) − (w t)²) of that, which is 1 only where 1 − e² = (w t)².",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Bath.lean mid_keeps, mid_place, end_place, end_place_iff"
+ },
+ "when": "The spring has the frequency w and the mass 1, t is the step and V is the bath's kT over the mass. The bath's draw takes the velocity to e times itself and adds a draw of its own, and a rate of the bath is a value of e. The places are the mean of x² among the three moments that a whole step keeps. The first result holds where w is not 0, and the second where t and V are not 0 too and e is not 1. The theorem says nothing of a well that is no spring, nor of how a walk comes to the moments that its step keeps. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4b6ead8b8fd274a8876a6442dfb682a0f2ca5a19671dedc9e2ca41182df8f4da"
+    },
+    "at": "CIRISAI/CIRISHolon c9aa6ea54e05aaf172e538bb2c38af96a6e9d60e lean/CIRISHolon/Bath.lean"
+   },
+   "how": "mid_keeps, mid_place, end_place and end_place_iff, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "mid_place",
+  "label": "CIRISHolon.Bath"
+ }
+}

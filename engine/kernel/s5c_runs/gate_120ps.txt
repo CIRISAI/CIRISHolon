@@ -1,0 +1,8 @@
+G1 the pushes: PASS (240 waters of law 7, 10 ps at 5 fs under a bath of 300 K, the pushes read at every take: read 5 over the pushes +1.03%, −0.44%, +0.12%, −0.26% for travel and the turnings about x, y and z (the bar 1.5%), 0.2308, 1.0369, 0.6647, 1.0288 against 0.2285, 1.0414, 0.6639, 1.0315 kJ/mol; over the walk's 120 ps +0.67%, +0.42%, +0.26%, +0.19%; the heats 1.0024, 1.0334, 1.0210, 1.0332, 1.0158; the places' heat 295.29 K (FS2); walked now by this module)
+G2 three steps: PASS (the count adds 2.5693 ± 0.0064 at 5 fs (295.28 K), 2.5940 ± 0.0044 at 2.5 fs (294.94 K), 2.5950 ± 0.0071 at 1.25 fs (294.76 K) kJ/mol a molecule, 24 parts of 5 ps each; the pairs stand −0.95%, −0.99%, −0.04% apart (the bar 1%); the ear over the pushes of each whole walk, travel and the three turnings: +0.67%, +0.42%, +0.26%, +0.19% at 5 fs; +0.68%, −0.21%, −0.38%, −0.34% at 2.5 fs; −0.06%, +0.24%, +0.03%, +0.07% at 1.25 fs; walked now by this module)
+G3 a step of zero: PASS (396 records of the 5 scripts of pins5n.json are this module's with the step at zero, by bits)
+G4 bits: PASS (395 records of 4 scripts)
+G5 two frequencies: PASS (two frequencies a motion at 250 K under steps of 2.5, 5 and 1.25 fs: every read of every motion, the widths, the heats and read 5 stand within 0.09% of the closed forms (the bar 0.5%); the weight left out would move a free energy by 3.7%)
+G6 the rest: PASS (9 calls of u_step refused by their codes, no byte moved; a taken one moves its word alone; 199 exports, no import, 1613 pages; 8 files of S5n and S5c are the bytes listed)
+S5c kernel gates: 6/6 (791 records)
+cost: not read (--no-cost); the gate 2487 s

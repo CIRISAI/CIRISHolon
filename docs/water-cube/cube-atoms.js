@@ -62,8 +62,55 @@ function erfc(x) {   // W. J. Cody's rational forms are not needed: this is the 
   let f = 0; for (let n = 60; n >= 1; n--) f = n / 2 / (x + f); return Math.exp(-x * x) / Math.sqrt(Math.PI) / (x + f);
 }
 
+// ---- the air's law, solved from the electrons ----
+// Where a start brings an air law (d.air, the numbers of air-law.js), nitrogen, oxygen and argon push each other by it,
+// and no longer by the Lennard-Jones centres and charges above. Water with any of them stays with those.
+// The law is { half, damping, pairs: { "N2 O2": { s, exps, powers, over }, ... } }, each table a matrix [i][j] over the
+// sites of the first kind and of the second. The energy, kJ/mol, with D the angstroms between two sites, is the sum of
+//   exps[a][i][j] exp(-a (D - 3.0)) - powers[n][i][j] damp(D, n) (4 / D)^n + over[i][j] / D
+// where damp(D, n) is 1 - exp(-x) times the sum of x^k / k! to k = n, with x = damping D.
+export const AIR_KINDS = ["N2 N2", "N2 O2", "O2 O2", "N2 Ar", "O2 Ar", "Ar Ar"], AIR_CUT = 15, AIR_EASE = 12;
+const AIR_SP = { N2: 1, O2: 2, Ar: 3 };
+// Two atoms of two molecules nearer than this, angstrom: the solves say nothing there, and the sums turn over and fall.
+// Two middles at a start stand at least AIR_START apart, so that no two atoms begin so near.
+export const AIR_NEAR = 2.0, AIR_START = 4.2;
+// a molecule's sites along its line from its middle, its first atom ahead: the two atoms, the pair s times as far, the middle
+export const airSites = (kind, s, half) => (kind === "Ar" ? [0] : [half[kind], -half[kind], s * half[kind], -s * half[kind], 0]);
+const airDamp = (x, n) => { let t = 1, u = 1; for (let k = 1; k <= n; k++) { t *= x / k; u += t; } return 1 - Math.exp(-x) * u; };
+// a pair of kinds as the engine asks it: its sites, and for each two of them their energy at r
+export function airPairs(law, kind) {
+  const L = law.pairs[kind], [A, B] = kind.split(" "), za = airSites(A, L.s, law.half), zb = airSites(B, L.s, law.half), exps = Object.entries(L.exps).map(([a, m]) => [Number(a), m]), powers = Object.entries(L.powers).map(([n, m]) => [Number(n), m]);
+  const terms = za.map((_, i) => zb.map((__, j) => { const e = exps.map(([a, m]) => [a, m[i][j]]), p = powers.map(([n, m]) => [n, m[i][j]]), o = L.over[i][j];
+    return Object.assign((r) => { let u = o / r; for (const [a, c] of e) u += c * Math.exp(-a * (r - 3.0)); for (const [n, c] of p) if (c) u -= c * airDamp(law.damping * r, n) * (4 / r) ** n; return u; }, { key: JSON.stringify([e, p, o]) }); }));
+  return { A, B, za, zb, terms, atomsA: A === "Ar" ? 1 : 2, atomsB: B === "Ar" ? 1 : 2 };
+}
+// the energy of two molecules by the law itself, no table and no cut, kJ/mol: R the first's middle from the second's,
+// lines along ua and ub; Infinity where two atoms are nearer than AIR_NEAR and near is asked
+export function airEnergy(P, R, ua, ub, near = false) {
+  let e = 0; for (let i = 0; i < P.za.length; i++) for (let j = 0; j < P.zb.length; j++) {
+    const r = Math.hypot(R[0] + P.za[i] * ua[0] - P.zb[j] * ub[0], R[1] + P.za[i] * ua[1] - P.zb[j] * ub[1], R[2] + P.za[i] * ua[2] - P.zb[j] * ub[2]); if (near && r < AIR_NEAR && i < P.atomsA && j < P.atomsB) return Infinity; e += P.terms[i][j](r); }
+  return e;
+}
+// The engine's tables of it: for each two sites the energy over the distance squared, as cubics that meet with one
+// slope (values and slopes at the knots). The push is the slope of the same cubic, so the energy it keeps is the one
+// that is counted.
+const AIR_N = 8192, AIR_LO = 0.36;
+export class AirLaw {
+  constructor(law) {
+    this.hi = (AIR_CUT + 3) ** 2; this.dk = (this.hi - AIR_LO) / AIR_N; this.of = []; const made = new Map(), table = (T) => { if (!made.has(T.key)) made.set(T.key, this.table(T)); return made.get(T.key); };   // sites that are alike share one
+    for (const kind of AIR_KINDS) { if (!law.pairs[kind]) throw new Error("the air's law has no pair " + kind);
+      const P = airPairs(law, kind), rows = []; P.terms.forEach((row, i) => row.forEach((T, j) => rows.push([P.za[i], P.zb[j], table(T), i < P.atomsA && j < P.atomsB])));
+      const a = AIR_SP[P.A], b = AIR_SP[P.B]; this.of[4 * a + b] = rows; if (a !== b) this.of[4 * b + a] = rows.map(([x, y, t, near]) => [y, x, t, near]); }
+  }
+  table(T) {
+    const e = (s) => T(Math.sqrt(s)), F = new Float64Array(2 * (AIR_N + 2)), h = this.dk;
+    for (let k = 0; k <= AIR_N + 1; k++) { const s = AIR_LO + k * h, q = 1e-3 * h; F[2 * k] = e(s); F[2 * k + 1] = h * (e(s + q) - e(s - q)) / (2 * q); }
+    return F;
+  }
+}
+
 // ---- the engine ----
-// new Atoms({ box: [Lx, Ly, Lz], mols: [{ sp, x: [[x, y, z] an atom] }], T, seed, rc, thermostat })
+// new Atoms({ box: [Lx, Ly, Lz], mols: [{ sp, x: [[x, y, z] an atom] }], T, seed, rc, thermostat, air: the air's law })
 export class Atoms {
   constructor(o) {
     const mols = o.mols, nm = mols.length; this.nm = nm; this.box = Float64Array.from(o.box);
@@ -99,6 +146,8 @@ export class Atoms {
       return { n: B.length, p: B.map((t) => t[0]), q: B.map((t) => t[1]), d2: B.map((t) => t[2] * t[2]), K: B.map((t) => B.map((_, e) => G(t[0], e) - G(t[1], e))) }; });
     this.reach = Math.max(...SPECIES.map((S) => { const X = shapeOf(S), M = S.atoms.reduce((a, t) => a + t[1], 0), c = [0, 1, 2].map((d) => S.atoms.reduce((a, t, k) => a + t[1] * X[k][d], 0) / M); return Math.max(...X.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]))); }));
     { const q = SPECIES[WATER].sites.slice(1).map((t) => t.q); this.wQ = Float64Array.from([0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => COUL * q[i] * q[j]))); }
+    // the air's law: whole molecules, let go between AIR_EASE and AIR_CUT from middle to middle
+    this.air = o.air ? new AirLaw(o.air) : null; this.airCut = Math.min(AIR_CUT, 0.5 * Math.min(...o.box) - 1e-9); this.airEase = Math.min(AIR_EASE, 0.8 * this.airCut); this.eair = 0;
     this.wantE = o.energies !== false;                // false: the forces alone (the page's picture needs no energy)
     this.skin = o.skin || 1.0; this.pairs = new Int32Array(1024); this.np = 0; this.listed = false;
     this.time = 0; this.steps = 0; this.epot = 0; this.ecoul = 0; this.eljRaw = 0; this.vir = 0; this.builds = 0;
@@ -118,7 +167,7 @@ export class Atoms {
     }
   }
   list() {
-    const { com, com0, box, nm } = this, rl = this.rc + 2 * this.reach + this.skin, rl2 = rl * rl, Lx = box[0], Ly = box[1], Lz = box[2]; let np = 0;
+    const { com, com0, box, nm } = this, rl = Math.max(this.rc + 2 * this.reach, this.air ? this.airCut : 0) + this.skin, rl2 = rl * rl, Lx = box[0], Ly = box[1], Lz = box[2]; let np = 0;
     for (let i = 0; i < nm; i++) for (let j = i + 1; j < nm; j++) {
       let dx = com[3 * i] - com[3 * j], dy = com[3 * i + 1] - com[3 * j + 1], dz = com[3 * i + 2] - com[3 * j + 2];
       dx -= Lx * Math.round(dx / Lx); dy -= Ly * Math.round(dy / Ly); dz -= Lz * Math.round(dz / Lz);
@@ -131,7 +180,7 @@ export class Atoms {
     this.centre();
     let far = 0; if (this.listed) for (let i = 0; i < 3 * nm; i++) { const d = Math.abs(com[i] - com0[i]); if (d > far) far = d; }
     if (!this.listed || 2 * far * Math.sqrt(3) > this.skin) this.list();
-    sf.fill(0);
+    sf.fill(0); f.fill(0); this.eair = 0; const air = this.air;
     const Lx = box[0], Ly = box[1], Lz = box[2], hx = 0.5 * Lx, hy = 0.5 * Ly, hz = 0.5 * Lz, rc2 = this.rc * this.rc, rm = this.rc + 2 * this.reach, rm2 = rm * rm, sMin = this.sMin, sInv = this.sInv, pairs = this.pairs;
     const wantE = this.wantE, wS2 = ljs2[0], wE4 = 4 * lje[0], wSh = ljsh[0], wQ = this.wQ;
     let ecoul = 0, eljs = 0, eraw = 0, vir = 0;
@@ -139,6 +188,7 @@ export class Atoms {
       const i = pairs[2 * p], j = pairs[2 * p + 1];
       let Dx = com[3 * i] - com[3 * j], Dy = com[3 * i + 1] - com[3 * j + 1], Dz = com[3 * i + 2] - com[3 * j + 2];
       Dx -= Lx * Math.round(Dx / Lx); Dy -= Ly * Math.round(Dy / Ly); Dz -= Lz * Math.round(Dz / Lz);
+      if (air && sp[i] > 0 && sp[j] > 0) { vir += this.airPush(i, j, Dx, Dy, Dz); continue; }
       if (Dx * Dx + Dy * Dy + Dz * Dz >= rm2) continue;
       const si = s0[i], sj = s0[j], k = sp[i] * NS + sp[j];
       if (k === 0) {
@@ -176,9 +226,27 @@ export class Atoms {
       }
     }
     // each site's force goes to the atoms it is made of
-    f.fill(0);
     for (let i = 0; i < nm; i++) { const S = SPECIES[sp[i]], A = a0[i]; for (let t = 0; t < S.sites.length; t++) { const w = S.sites[t].w, s = s0[i] + t; for (let q = 0; q < w.length; q++) if (w[q] !== 0) { const a = A + q; f[3 * a] += w[q] * sf[3 * s]; f[3 * a + 1] += w[q] * sf[3 * s + 1]; f[3 * a + 2] += w[q] * sf[3 * s + 2]; } } }
-    this.epot = ecoul + eljs; this.ecoul = ecoul; this.eljRaw = eraw; this.vir = vir;
+    this.epot = ecoul + eljs + this.eair; this.ecoul = ecoul; this.eljRaw = eraw; this.vir = vir;
+  }
+  // two molecules of the air by its law: D, the first's middle from the second's. A point z along a molecule's line
+  // hands its push to the two atoms, (1/2 + z/b) to the first and (1/2 - z/b) to the second. Gives the push's share of the virial
+  airPush(i, j, Dx, Dy, Dz) {
+    const D2 = Dx * Dx + Dy * Dy + Dz * Dz, cut = this.airCut, ease = this.airEase; if (D2 >= cut * cut) return 0;
+    const { x, f, a0, sp, air } = this, rows = air.of[4 * sp[i] + sp[j]], A = 3 * a0[i], B = 3 * a0[j], two = sp[i] < 3, twoB = sp[j] < 3, bi = two ? SPECIES[sp[i]].bonds[0][2] : 1, bj = twoB ? SPECIES[sp[j]].bonds[0][2] : 1;
+    const ax = two ? (x[A] - x[A + 3]) / bi : 0, ay = two ? (x[A + 1] - x[A + 4]) / bi : 0, az = two ? (x[A + 2] - x[A + 5]) / bi : 0, bx = twoB ? (x[B] - x[B + 3]) / bj : 0, by = twoB ? (x[B + 1] - x[B + 4]) / bj : 0, bz = twoB ? (x[B + 2] - x[B + 5]) / bj : 0;
+    let e = 0, Fx = 0, Fy = 0, Fz = 0, Ax = 0, Ay = 0, Az = 0, Bx = 0, By = 0, Bz = 0;                                  // the push, and its sums weighed by z
+    for (const [za, zb, T, atoms] of rows) {
+      const dx = Dx + za * ax - zb * bx, dy = Dy + za * ay - zb * by, dz = Dz + za * az - zb * bz, s = dx * dx + dy * dy + dz * dz; if (atoms && s < AIR_NEAR * AIR_NEAR) throw new Error("two atoms of the air came nearer than 2 angstrom, where its law was not solved"); let u = (s - AIR_LO) / air.dk; if (u < 0) u = 0; const n = u | 0, w = u - n, k = 2 * n;
+      const y0 = T[k], m0 = T[k + 1], y1 = T[k + 2], m1 = T[k + 3], c2 = 3 * (y1 - y0) - 2 * m0 - m1, c3 = 2 * (y0 - y1) + m0 + m1;
+      e += y0 + w * (m0 + w * (c2 + w * c3)); const g = -2 * (m0 + w * (2 * c2 + 3 * w * c3)) / air.dk, fx = g * dx, fy = g * dy, fz = g * dz;
+      Fx += fx; Fy += fy; Fz += fz; Ax += za * fx; Ay += za * fy; Az += za * fz; Bx += zb * fx; By += zb * fy; Bz += zb * fz;
+    }
+    if (D2 > ease * ease) { const r = Math.sqrt(D2), t = (r - ease) / (cut - ease), S = 1 - t * t * t * (10 - 15 * t + 6 * t * t), G = 30 * t * t * (1 - t) * (1 - t) / (cut - ease) * e / r;
+      Fx = Fx * S + G * Dx; Fy = Fy * S + G * Dy; Fz = Fz * S + G * Dz; Ax *= S; Ay *= S; Az *= S; Bx *= S; By *= S; Bz *= S; e *= S; }
+    if (two) { const q = 1 / bi; f[A] += 0.5 * Fx + q * Ax; f[A + 1] += 0.5 * Fy + q * Ay; f[A + 2] += 0.5 * Fz + q * Az; f[A + 3] += 0.5 * Fx - q * Ax; f[A + 4] += 0.5 * Fy - q * Ay; f[A + 5] += 0.5 * Fz - q * Az; } else { f[A] += Fx; f[A + 1] += Fy; f[A + 2] += Fz; }
+    if (twoB) { const q = 1 / bj; f[B] -= 0.5 * Fx + q * Bx; f[B + 1] -= 0.5 * Fy + q * By; f[B + 2] -= 0.5 * Fz + q * Bz; f[B + 3] -= 0.5 * Fx - q * Bx; f[B + 4] -= 0.5 * Fy - q * By; f[B + 5] -= 0.5 * Fz - q * Bz; } else { f[B] -= Fx; f[B + 1] -= Fy; f[B + 2] -= Fz; }
+    this.eair += e; return Fx * Dx + Fy * Dy + Fz * Dz;
   }
   // The held distances. After a move every molecule's atoms are put back on their distances along the lines the
   // bonds had before the move (SHAKE), and after a push its velocities are freed of any part along a bond (RATTLE).
@@ -471,16 +539,17 @@ export function boxFor(d) {
   const L = gasBox(N_GAS, d.T, d.p); return [L, L, L];
 }
 // A start. d: { phase: 'ice' | 'water' | 'steam' | 'air', T, rho (kg/m3: the ice's, the water's or the steam's own),
-// crystal ('Ih', 'VI', 'VII'), p (Pa) and xw (the vapour's share of the molecules) for air, seed }.
+// crystal ('Ih', 'VI', 'VII'), p (Pa) and xw (the vapour's share of the molecules) for air, air (its law, AirLaw above,
+// or none: the model's), seed }.
 export function begin(d, liquidBytes) {
   const seed = d.seed === undefined ? 1 : d.seed; let S, C = null, counts = [0, 0, 0, 0];
   if (d.phase === 'ice') { C = crystal(d.crystal, d.rho, seed); S = C; counts[0] = C.mols.length; }
   else if (d.phase === 'water') { S = liquid(liquidBytes, d.rho); counts[0] = S.mols.length; }
   else if (d.phase === 'steam') { counts[0] = N_GAS; const L = Math.cbrt(N_GAS * 18.0154 / (NA * d.rho / 1000)); S = gas(counts, [L, L, L], seed); }
-  else if (d.phase === 'air') { counts = airCounts(d.xw); const L = gasBox(N_GAS, d.T, d.p); S = gas(counts, [L, L, L], seed); }
+  else if (d.phase === 'air') { counts = airCounts(d.xw); const L = gasBox(N_GAS, d.T, d.p); S = gas(counts, [L, L, L], seed, d.air ? AIR_START : 3.4); }
   else throw new Error('no start for ' + d.phase);
   const thin = S.box[0] > 40;
-  const A = new Atoms({ box: S.box, mols: S.mols, T: d.T, seed: seed + 100, energies: d.energies === true, skin: thin ? Math.min(8, 0.1 * S.box[0]) : 1.0 });
+  const A = new Atoms({ box: S.box, mols: S.mols, T: d.T, seed: seed + 100, energies: d.energies === true, air: d.air || null, skin: thin ? Math.min(8, 0.1 * S.box[0]) : 1.0 });
   return { A, C, counts, settle: d.settle === undefined ? SETTLE[d.phase] : d.settle };
 }
 // The page's runner: a start, its steps, and what is read off it. The same object runs in a worker or on the page.
@@ -489,11 +558,15 @@ export const WATCH_STEPS = 500;
 export class Runner {
   constructor() { this.A = null; }
   start(d, liquidBytes) {
-    const b = begin(d, liquidBytes), A = b.A; this.A = A; this.C = b.C; this.d = d; this.counts = b.counts; this.left = b.settle; this.of = Math.max(1, b.settle); this.owed = 0; this.ms = 8; this.shown = 0;
-    this.watch = b.C ? new CrystalWatch(A, b.C) : null; this.sinceAdd = 0; this.inWin = 0; this.kept = null; this.read = null; this.hb = new Uint16Array(0); this.win = { steps: 0, ms: 0 }; this.rate = 0;
+    const b = begin(d, liquidBytes), A = b.A; this.begun(d, A, b.C, b.counts, b.settle);
     const sticks = []; for (let i = 0; i < A.nm; i++) { const S = SPECIES[A.sp[i]]; for (const [p, q] of S.bonds) if (!(S.name === 'water' && p > 0)) sticks.push(A.a0[i] + p, A.a0[i] + q); }
-    this.pos = new Float32Array(3 * A.na);
     return { atoms: A.na, molecules: A.nm, box: Array.from(A.box), el: A.el, sticks: Uint16Array.from(sticks), counts: b.counts, crystal: b.C ? b.C.kind : null, nearest: b.C ? b.C.dmin : 0, rc: A.rc, dt: A.dt, settle: this.of, density: A.density() };
+  }
+  // the runner's own words at a start. stride: the most steps in one turn of the settling
+  begun(d, A, C, counts, settle) {
+    this.A = A; this.C = C; this.d = d; this.counts = counts; this.left = settle; this.of = Math.max(1, settle); this.owed = 0; this.ms = 8; this.shown = 0; this.stride = 5;
+    this.watch = C ? new CrystalWatch(A, C) : null; this.sinceAdd = 0; this.inWin = 0; this.kept = null; this.read = null; this.hb = new Uint16Array(0); this.win = { steps: 0, ms: 0 }; this.rate = 0;
+    this.pos = new Float32Array(3 * A.na);
   }
   // the steps a crystal's watch takes its readings from
   stepped(k) {
@@ -505,7 +578,7 @@ export class Runner {
   // time ask for (dtWall: seconds since the last call)
   advance(ms, ps, dtWall) {
     const A = this.A; if (!A) return; const t0 = now();
-    if (this.left > 0) { while (this.left > 0 && now() - t0 < ms) { const k = Math.min(5, this.left); A.step(k); this.left -= k; } if (this.left <= 0 && this.watch) { this.watch.reset(); this.inWin = 0; this.sinceAdd = 0; } return; }
+    if (this.left > 0) { while (this.left > 0 && now() - t0 < ms) { const k = Math.min(this.stride, this.left); A.step(k); this.left -= k; } if (this.left <= 0 && this.watch) { this.watch.reset(); this.inWin = 0; this.sinceAdd = 0; } return; }
     this.owed = Math.min(this.owed + ps * dtWall / A.dt, 4000); this.win.ms += dtWall * 1000;
     while (this.owed >= 1 && now() - t0 < ms) { const k = Math.min(Math.floor(this.owed), 10, Math.max(1, Math.floor(4 / this.ms))), t1 = now(); A.step(k); this.ms = 0.8 * this.ms + 0.2 * (now() - t1) / k; this.owed -= k; this.win.steps += k; this.shown += k; this.stepped(k); }
     if (now() - t0 >= ms && this.owed > 2) this.owed = 2;                 // the device gives what it can
@@ -534,11 +607,12 @@ export class Runner {
 }
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
-// In a worker this file runs the molecules itself. The page sends { t: 'start', id, d, liquid }, { t: 'rate', ps,
+// In a worker this file runs the molecules itself (serve). cube-own.js serves its own runner in this one's place, and
+// there `liquid` is what that runner starts from. The page sends { t: 'start', id, d, liquid }, { t: 'rate', ps,
 // paused } and { t: 'stop' }; it gets { t: 'ready', id, info }, then { t: 'frame', id, pos, hb, read } about 30 times
 // a second, and { t: 'error', id, msg }.
-if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) {
-  const R = new Runner(); let id = 0, ps = 1, paused = false, last = 0, lastFrame = 0, lastRead = 0, timer = null, going = false;
+export function serve(R) {
+  let id = 0, ps = 1, paused = false, last = 0, lastFrame = 0, lastRead = 0, timer = null, going = false;
   const loop = () => {
     timer = null; if (!going) return; const t = now(), dtWall = Math.min(0.25, (t - last) / 1000); last = t;
     try {
@@ -556,3 +630,4 @@ if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && s
     else if (m.t === 'stop') { going = false; if (timer) clearTimeout(timer); R.A = null; }
   };
 }
+if (typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope) serve(new Runner());

@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.water_cells",
   "name": "the clock and the size that the cube's water reads for its own cells",
-  "plain": "S5h gives the cube two clocks and lets it hold a like direction once. The sound keeps its tick. Mass, energy and the push move once a beat, and three looks at the cube, set against what the reader asks to see, say how long a beat is. Where every cell is its neighbour's equal to the last bit, the box holds one slice for all of them. Still water, waves, freezing, boiling and the thaw at 27 cells a side then take the host 0.0002 to 0.0027 s for a second of the water. Ice VI, ice VII, the triple point and the one fluid gain little, and their bar of real time is missed.",
+  "plain": "S5h gives the cube two clocks and lets it hold a like direction once. The sound keeps its tick. Mass, energy and the push move once a beat, and three looks at the cube, set against what the reader asks to see, say how long a beat is. Where every cell is its neighbour's equal to the last bit, the box holds one slice for all of them. Still water, waves, freezing, boiling and the thaw at 27 cells a side then take the host 0.0002 to 0.0027 s for a second of the water. Ice VI, ice VII, the triple point and the one fluid gain little, and their bar of real time is missed. The water cube page runs both of its waters on this module (`page.water_cube`).",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -566,7 +566,6 @@
     "Anything new of water. The scenes stand on published water's sheet, and the module takes the kernel's own by the same call."
   ],
   "owed": [
-    "A clock that goes by place, so that one loud place does not hold the whole box.",
-    "The page's cube on this module, and the kernel's own water on it."
+    "A clock that goes by place, so that one loud place does not hold the whole box."
   ]
 }

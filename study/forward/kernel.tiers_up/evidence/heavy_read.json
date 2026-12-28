@@ -1,0 +1,225 @@
+{
+ "commit": "37f79ebe30cccce4b342b72a27f125a9fb43543e",
+ "results_sha256": "b3210a637b4b11161dbc76cb018ffc2b4ea4a21b8650e7c005baa8c2d4c5210d",
+ "branch": "claude/water-runs-5",
+ "files": {
+  "engine/kernel/water_runs/heavy/REPORT.md": "459ef4ade80e5104e4d24b62a535226d334aaf7e1f94a11da21ac5d54b9e8977",
+  "engine/kernel/water_runs/heavy/table.txt": "6ffb49da03f2166e035ba470798228f8428aef836eb070ccb3b3db6fb8f64ee6",
+  "engine/kernel/water_runs/heavy/table.json": "4d9a13ff7eaa7a63f1de57b88174c9cb4780f76c7485a4aa6fdfc821e0e30818"
+ },
+ "measured_ones": {
+  "how": "The issue is read itself. The other pages are read in search summaries alone, and none is opened.",
+  "the_reference_equations": "of ordinary water by Wagner and Pruß (2002) and of heavy water by Herrig and others (2018), as CoolProp 8.1.0 holds them"
+ },
+ "rows": [
+  {
+   "name": "the depth of two lone molecules of heavy water",
+   "unit": "cm⁻¹",
+   "kernel": {
+    "value": 1240.7353202132033,
+    "error": 0.9930070154306552,
+    "at": "table.json, pair.heavy.none"
+   },
+   "measured": {
+    "value": 1244,
+    "error": 10,
+    "read_in": "https://www2.sci.u-szeged.hu/czako/papers/JACS_134_15430_2012.pdf"
+   }
+  },
+  {
+   "name": "the depth of two lone molecules of ordinary water",
+   "unit": "cm⁻¹",
+   "kernel": {
+    "value": 1101.2633762749906,
+    "error": 0.8682346457666873,
+    "at": "table.json, pair.light.none"
+   },
+   "measured": {
+    "value": 1105,
+    "error": 10,
+    "read_in": "https://dornsife.usc.edu/reisler-lab/wp-content/uploads/sites/443/2024/07/96.pdf"
+   }
+  },
+  {
+   "name": "steam's pressure at 300 K, heavy over light",
+   "unit": "of ordinary steam's",
+   "kernel": {
+    "value": 0.7836655492259167,
+    "at": "table.json, depth.ratio"
+   },
+   "with_the_lag": 0.803,
+   "measured": {
+    "value": 0.866,
+    "read_in": "https://github.com/CIRISAI/CIRISHolon/issues/550, and again in the reference equations"
+   }
+  },
+  {
+   "name": "the liquid's free energy beside steam at 300 K, heavy less light",
+   "unit": "kJ/mol a molecule",
+   "kernel": {
+    "value": -0.6080523102894897,
+    "at": "table.json, depth.together"
+   },
+   "with_the_lag": -0.548,
+   "measured": {
+    "value": -0.358,
+    "read_in": "https://github.com/CIRISAI/CIRISHolon/issues/550, and again in the reference equations"
+   }
+  },
+  {
+   "name": "boiling at one atmosphere, heavy less light",
+   "unit": "K",
+   "kernel": {
+    "value": 3.0510542825613314,
+    "at": "table.json, faces.boiling"
+   },
+   "with_the_lag": 2.48,
+   "measured": {
+    "value": 1.4,
+    "read_in": "https://engineeringtoolbox.com/heavy-water-thermodynamic-properties-d_2003.html"
+   }
+  },
+  {
+   "name": "melting, heavy less light",
+   "unit": "K",
+   "kernel": {
+    "value": 6.685560467200073,
+    "at": "table.json, faces.melting"
+   },
+   "with_the_lag": 6.1,
+   "measured": {
+    "value": 3.82,
+    "read_in": "https://www.wikipedia.com/wiki/Heavy_water"
+   }
+  },
+  {
+   "name": "steam's second virial coefficient at 423 K, heavy less light",
+   "unit": "cm³/mol",
+   "kernel": {
+    "value": -11.921155364215394,
+    "error": 0.08188295378732377,
+    "at": "table.json, virial at 423 K, arms, travel and turnings"
+   },
+   "measured": {
+    "value": -5.1,
+    "read_in": "the reference equations"
+   }
+  },
+  {
+   "name": "molecules in a volume of the liquid at 300 K, heavy less light, by the arms alone",
+   "unit": "%",
+   "kernel": {
+    "value": -0.8866064109956273,
+    "error": 0.14646315583145222,
+    "at": "table.json, density.arms"
+   },
+   "measured": {
+    "value": -0.34,
+    "read_in": "the reference equations"
+   }
+  }
+ ],
+ "steam_read_six_ways": [
+  {
+   "way": "the count as read, the slab's words",
+   "kj_mol": -0.748,
+   "ratio": 0.741,
+   "at": "table.txt"
+  },
+  {
+   "way": "the step's 0.95, the slab's words",
+   "kj_mol": -0.676,
+   "ratio": 0.763,
+   "at": "table.txt"
+  },
+  {
+   "way": "the frequencies put right, the slab's words",
+   "kj_mol": -0.66,
+   "ratio": 0.767,
+   "at": "table.txt"
+  },
+  {
+   "way": "0.88 of the count, the slab's words",
+   "kj_mol": -0.574,
+   "ratio": 0.794,
+   "at": "table.txt"
+  },
+  {
+   "way": "the frequencies put right, no faces",
+   "kj_mol": -0.608,
+   "ratio": 0.784,
+   "at": "table.txt"
+  },
+  {
+   "way": "the same with the electrons' lag",
+   "kj_mol": -0.548,
+   "ratio": 0.803,
+   "at": "table.txt"
+  }
+ ],
+ "ice_at_0_k": {
+  "unit": "Å³ and kJ/mol a molecule",
+  "at": "table.json, zero.h and zero.d, before the step for the faces",
+  "light": {
+   "turning_point": 31.035664847886746,
+   "bend": -0.22317433849288346,
+   "sums": [
+    {
+     "volume": 30.597787671669654,
+     "sum": -42.04727394296961
+    },
+    {
+     "volume": 30.8761145460147,
+     "sum": -42.07703351622054
+    },
+    {
+     "volume": 31.16214430520241,
+     "sum": -42.001900603018974
+    },
+    {
+     "volume": 31.465462950402667,
+     "sum": -42.07260641732327
+    },
+    {
+     "volume": 31.796725686660352,
+     "sum": -42.14038973908109
+    },
+    {
+     "volume": 32.0858019702553,
+     "sum": -42.28057694936682
+    }
+   ]
+  },
+  "heavy": {
+   "turning_point": 31.57063665113001,
+   "bend": -0.2713307433571661,
+   "sums": [
+    {
+     "volume": 30.76190545456744,
+     "sum": -45.75303928092904
+    },
+    {
+     "volume": 31.049563354550543,
+     "sum": -45.647166118967064
+    },
+    {
+     "volume": 31.35343801064366,
+     "sum": -45.565515592911595
+    },
+    {
+     "volume": 31.657890307619052,
+     "sum": -45.565503966504664
+    },
+    {
+     "volume": 31.963950789272094,
+     "sum": -45.648068907530714
+    },
+    {
+     "volume": 32.26979735458792,
+     "sum": -45.68638828643663
+    }
+   ]
+  }
+ },
+ "day": "2026-12-28"
+}

@@ -1,0 +1,5 @@
+W1:0.03: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 0.03
+W1:0.03 750.0 K: the walls 4.781 ± none, the molecules 9.215 ± none MPa over an arm of 150.51 Å; 0.0352 ± none g/cm³ in the middle half; 750.5 K
+W1:0.03 660.0 K: the walls 1.601 ± none, the molecules 7.481 ± none MPa over an arm of 150.44 Å; 0.0348 ± none g/cm³ in the middle half; 660.1 K
+W1:0.03 580.0 K: the walls 3.563 ± none, the molecules 6.885 ± none MPa over an arm of 150.63 Å; 0.0341 ± none g/cm³ in the middle half; 578.6 K
+W1:0.03: 240 molecules, 3200 steps, 9.37 ms of processor a step, 583 K at the end

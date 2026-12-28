@@ -1,0 +1,120 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lag.lone",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "The electrons of one water lag behind its moving nuclei, and that costs 7.0874 kJ/mol. With deuterium in the place of hydrogen it costs 6.5973.",
+ "about": {
+  "what": "model",
+  "name": "what the electrons of one water cost by their lag behind its moving nuclei"
+ },
+ "when": "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and 16 u. No lag past the mean field is in it. The water has the liquid's shape, arms of 0.9665 Å at 103.94°. With arms of 1.0285 Å at 96.76° it costs 7.0757, and halving the step moves that by 0.32%. An outside program on trial read 7.064, with the measured masses, a step of 0.01 bohr and a shape that is not on record. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
+   },
+   "how": "the record of the solves and of the hearing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "25b1d596c9590098e141cbf70cc8e97157a6a5d463ee38ea1fca22bec3260395"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4g.mjs"
+   },
+   "how": "the program that solves and fits the pairs and the triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42cb61433a9920a6b3606713f4c31823efaaa1fd04262bb937f620ba51333d26"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/gate4g.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.lag.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.lag.known"
+   },
+   "how": "the same solve on an exact answer"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.mass"
+   },
+   "how": "the masses are the count's"
+  }
+ ],
+ "wrong_if": "run4g.mjs show, run again on these bytes, reads another cost, or another program's mean field of the same water in the same space reads one off by over 1%.",
+ "numbers": [
+  {
+   "name": "the lone water",
+   "value": "7.0874",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "with deuterium",
+   "value": "6.5973",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "at the gate's shape",
+   "value": "7.0757",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "at the gate's shape, with deuterium",
+   "value": "6.5929",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the step halved moves it by",
+   "value": "0.32",
+   "unit": "%"
+  },
+  {
+   "name": "the trial's",
+   "value": "7.064",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "LAG.md, FG1",
+  "label": "the lone water"
+ }
+}

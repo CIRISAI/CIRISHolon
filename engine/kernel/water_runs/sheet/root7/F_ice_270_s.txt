@@ -1,0 +1,2 @@
+F:ice:270:s: 600 molecules of ice at 270.0 K on the spread walk: V_s - V 3.3481 ± 0.0087 kJ/mol a molecule, the count's own part 0.2634 ± 0.0013; four neighbours 0.861
+F:ice:270:s: 16000 steps of 5 fs, 66.35 ms of processor a step

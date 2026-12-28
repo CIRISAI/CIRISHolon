@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-26T22:59:33+00:00",
+ "found": "2026-12-28T14:18:06+00:00",
  "says": "Hearing the walk of 1,200 molecules adds 0.033 of the walk's own time.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "c33a2160a446410a5c13bc9bc8c96f273045c4a4ff45c74984f295754f168192"
+     "value": "7719f3f7d52e04ce14266aa7f7eb8f3e3ff9194c8aa89ad35c25175ac01baf14"
     },
-    "at": "CIRISAI/CIRISHolon a9349eaf8f63f5e3c8c80758f865c41dca20309f engine/kernel/S5N_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5N_RESULTS.md"
    },
    "how": "the record of the gate's readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "886fa8ee491d9e5cc580f5866431afef20d005c4d57fe44d392eca0b2d978630"
     },
-    "at": "CIRISAI/CIRISHolon a9349eaf8f63f5e3c8c80758f865c41dca20309f engine/kernel/kernel_s5n.wasm"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5n.wasm"
    },
    "how": "the module that was read"
   },

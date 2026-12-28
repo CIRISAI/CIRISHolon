@@ -84,6 +84,9 @@ pub mod poly5;
 // S5n (kernel/briefs/COUNT.md): the walk's own motions heard and counted. A child module, as the bench is. It writes
 // none of the fields below but its own.
 pub mod count5;
+// S5c (kernel/briefs/STEP.md): the count with the walk's step in its weight. A child module beside count5, which it
+// calls and leaves as it is.
+pub mod count5c;
 // S5v (kernel/briefs/SHEET.md, B2): the book of the push along z after each of the bench's steps. A child module, as
 // the bench is.
 pub mod press;
@@ -113,9 +116,21 @@ pub mod form5;
 // S4r (kernel/briefs/PULLS.md): what pulls an arm, the pull's columns, the water's answer, the words of the rows. It
 // reads none of the fields below.
 pub mod pull4;
+// S4m (kernel/briefs/SUMMED.md): the level in the summed pull of all neighbours, on twenty states, and the own pull
+// as slopes and curves. It reads the form and the pulls and none of the fields below.
+pub mod sum4;
+// S4s (kernel/briefs/SHARED.md): the arms' shared answer, the state in a pull, the added pull, the turning's pull and the
+// line on the words of pairs and triples. It reads the form, the pulls and the sums and none of the fields below.
+pub mod shared4;
+// S4f (kernel/briefs/OWN.md): the field's own answer of three waters in four parts, beside the own pull's columns. It
+// reads the form, the pulls and the sums and none of the fields below.
+pub mod own4;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;
+// S5g (kernel/briefs/SPREAD.md): the spread walk, each molecule laid to both sides of its place. A child module, as
+// the count is.
+pub mod spread5g;
 // S5w (Amendment 26): the window on the folded cube. A child module, so that it reads and writes the fields
 // below as `$m_walk_*` reads and writes the kernel's memory.
 mod walk;
@@ -1232,6 +1247,9 @@ pub struct Mirror {
     pub poly: poly5::Poly,
     /// The count's words, sums, cosines, shares and kept readings (`engine/kernel/briefs/COUNT.md`, B2).
     pub count: count5::Count,
+    /// The spread walk's words and regions (`engine/kernel/briefs/SPREAD.md`, B1). A pass reads them where a start
+    /// and a mode stand, and nowhere else.
+    pub spread: spread5g::Spread,
     /// The book of the push along `z` (`engine/kernel/briefs/SHEET.md`, B2). No step reads it.
     pub press: press::Press,
     /// The words of the third water's term, its row, its table, its fit's constants and work, the map of solved
@@ -1481,6 +1499,7 @@ impl Mirror {
             cross: cross::Cross::new(),
             poly: poly5::Poly::default(),
             count: count5::Count::default(),
+            spread: spread5g::Spread::default(),
             press: press::Press::default(),
             sum: sum5::Sum::default(),
             joined: seat5::Joined::default(),
@@ -2532,6 +2551,14 @@ impl Mirror {
 
     /// `$m_forces` (`tip3p.rs:298`, SPEC section 3). Returns `asum_step`.
     fn forces(&mut self) -> f64 {
+        if self.g_stands() {
+            return self.g_pass();
+        }
+        self.forces0()
+    }
+
+    /// The pass of the law as it stood before the spread (`$m_pass0`).
+    fn forces0(&mut self) -> f64 {
         let n = self.n5;
         let framed = self.framed5 != 0;
         let r_mol = self.r_mol();
@@ -3075,6 +3102,45 @@ impl Mirror {
         p
     }
 
+    /// The drift and SHAKE of a step (SPEC section 3, step 3) over `dt` ps: `p = old + v dt`, SHAKE,
+    /// `v = (p - old) / dt`. Returns `bsum` with this drift's terms added.
+    fn drift(&mut self, dt: f64, ruled: bool, bsum: f64) -> f64 {
+        let n = self.n5;
+        let mut bsum_step = bsum;
+        // a molecule's sites are those below its nsites; under rules 1 and 2 a coarse molecule has no SHAKE and no
+        // velocity rewrite
+        for m in 0..n {
+            let ns = self.nsites(m);
+            if ruled && self.mol[m].coarse != 0 {
+                if self.rule5 == 1 {
+                    for k in 0..ns {
+                        for c in 0..3 {
+                            self.r5[3 * m + k][c] = self.r5[3 * m + k][c] + (self.v5[3 * m + k][c] * dt);
+                        }
+                    }
+                }
+                continue;
+            }
+            let old = [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
+            let mut p = old;
+            for k in 0..ns {
+                for c in 0..3 {
+                    p[k][c] = p[k][c] + (self.v5[3 * m + k][c] * dt);
+                }
+            }
+            let (cons, mass) = self.shake_row(m);
+            shake(&mut p, &old, &cons, &mass, &mut self.report);
+            for k in 0..ns {
+                for c in 0..3 {
+                    self.v5[3 * m + k][c] = (p[k][c] - old[k][c]) / dt;
+                }
+                self.r5[3 * m + k] = p[k];
+                bsum_step = bsum_step + (mass[k] * ((p[k][0].abs() + p[k][1].abs()) + p[k][2].abs()));
+            }
+        }
+        bsum_step
+    }
+
     /// `$m_step(dt)` (`tip3p.rs:397`, SPEC section 3, with the frame).
     fn step(&mut self, dt: f64) {
         let n = self.n5;
@@ -3090,7 +3156,6 @@ impl Mirror {
             self.vb5[s] = self.v5[s];
         }
         self.kb5 = self.ekin();
-        let mut bsum_step = 0.0f64;
         // rule 3's rest (Amendment 21 item 8): the sites coarse before the step, by bits
         let rest: Vec<(usize, [f64; 3], [f64; 3])> = if ruled && self.rule5 == 3 {
             (0..n)
@@ -3149,36 +3214,14 @@ impl Mirror {
                 }
             }
         }
-        // 3. the drift and SHAKE, a molecule's sites those below its nsites; under rules 1 and 2 a coarse molecule
-        // has no SHAKE and no velocity rewrite
-        for m in 0..n {
-            let ns = self.nsites(m);
-            if ruled && self.mol[m].coarse != 0 {
-                if self.rule5 == 1 {
-                    for k in 0..ns {
-                        for c in 0..3 {
-                            self.r5[3 * m + k][c] = self.r5[3 * m + k][c] + (self.v5[3 * m + k][c] * dt);
-                        }
-                    }
-                }
-                continue;
-            }
-            let old = [self.r5[3 * m], self.r5[3 * m + 1], self.r5[3 * m + 2]];
-            let mut p = old;
-            for k in 0..ns {
-                for c in 0..3 {
-                    p[k][c] = p[k][c] + (self.v5[3 * m + k][c] * dt);
-                }
-            }
-            let (cons, mass) = self.shake_row(m);
-            shake(&mut p, &old, &cons, &mass, &mut self.report);
-            for k in 0..ns {
-                for c in 0..3 {
-                    self.v5[3 * m + k][c] = (p[k][c] - old[k][c]) / dt;
-                }
-                self.r5[3 * m + k] = p[k];
-                bsum_step = bsum_step + (mass[k] * ((p[k][0].abs() + p[k][1].abs()) + p[k][2].abs()));
-            }
+        // 3. the drift and SHAKE; where the spread's baths draw noise (S5g's fourth edition) the move goes in two
+        // halves, and the baths stand between them
+        let mid = self.g_mid();
+        let h = if mid { 0.5 * dt } else { dt };
+        let mut bsum_step = self.drift(h, ruled, 0.0);
+        if mid {
+            self.g_bath(dt);
+            bsum_step = self.drift(h, ruled, bsum_step);
         }
         // 4.
         self.steps5 += 1;
@@ -3200,11 +3243,11 @@ impl Mirror {
         self.reads_level(common);
         self.etest5 = self.epot5 + self.ekmean5;
         self.elf5 = self.epot5 + (0.5 * (self.kb5 + self.ekin5));
-        self.bsum5 = self.bsum5 + (bsum_step / dt);
+        self.bsum5 = self.bsum5 + (bsum_step / h);
         let w = ((self.elf5 - self.work5) - self.l0_5).abs();
         self.wander5 = fmax(self.wander5, w, &mut self.report);
-        // 5. the bath
-        if self.bath_on5 != 0 {
+        // 5. the bath, where the four with noise have not run in the middle of the move
+        if self.bath_on5 != 0 && !mid && !self.g_bath(dt) {
             let t = fmax(self.temp(), 1.0, &mut self.report);
             let arg = 1.0 + ((dt / self.bath_tau) * ((self.bath_t0 / t) - 1.0));
             let lambda = fmax(arg, 0.0, &mut self.report).sqrt();

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.fields.slabs.led_to.line",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.fields.slabs"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.final.line"
+ },
+ "because": "That reading says what the arms of a whole slab hold, and the line lays it on the law's pairs and triples."
+}

@@ -1775,9 +1775,103 @@ forms what pulls a molecule's arms from such solves (S4r). Its seventh law walks
 answering (S5u, S5s), and a thin slab of that liquid at 300 K, its nuclei classical, stands 0.9% over real water. The
 cube's sheet is laid from it twice, classical and with the nuclei's motion counted: 1.012 and 0.992 g/cm³ at 300 K and
 one atmosphere, where real water has 0.997 (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). The
-count takes more than path integrals take of a published water, and a ring of copies is owed.
-`engine/kernel/DELTAS.md` lists each difference of that water from real water, with the wire that closes it. The six
-constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
+count takes more than path integrals take of a published water.
+On law 7's own places a water answers all of its neighbours at once (S4m, `engine/kernel/S4M_RESULTS.md`). The words
+of its pairs and its triples, which S4r forms, miss −0.036 ± 0.021 kJ/mol a molecule of that answer in the liquid at
+300 K, under the 0.047 that the own pull's form leaves in doubt. In ice at 240 K they miss −0.198 ± 0.015, where the
+doubt is 0.058. The places stand still in both readings, and no term of law 7 takes what is missed.
+The neighbours' own arms grow too, and the kernel lets all of them answer together and counts what two share once
+(S4s, `engine/kernel/S4S_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/SHARED.md`). The
+shared answer is −0.261 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.155 ± 0.024 of the liquid at 300 K, and the
+pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. The neighbours' own quiver adds −0.036 ±
+0.002 and −0.024 ± 0.004. One line for both phases lays them and the level on the words of pairs and triples, and
+leaves 0.061 kJ/mol a molecule between the two phases' levels. No walk takes these words, and law 7's rows hold S4r's.
+The tier's first edition stands on the branch `claude/water-runs-46`.
+The triples' own pull stands on the field's own answer (S4f, `engine/kernel/S4F_RESULTS.md`), built from its brief
+with no stake (`engine/kernel/briefs/OWN.md`). Four parts of what the field makes three bent waters answer join S4m's
+columns, formed on 1,770 solved triples. By 644 fresh draws the form misses 0.001 ± 0.037 kJ/mol a molecule of ice at
+240 K and −0.026 ± 0.041 of the liquid at 300 K. Over every water of 32 slabs the level is −2.835 ± 0.010 and −1.851 ±
+0.011, and one line leaves 0.030 and −0.036 of it. The words of law 7's rows on it stand in `s4f_runs/words4f.json`,
+and the final law's tier lays them by a line of its own. The tier's first edition stands on the branch
+`claude/water-runs-46`.
+The kernel solves a pair of waters with all twenty electrons, and with light's first order in the same solve (S4i,
+`engine/kernel/S4I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/INNER.md`). The inner
+electrons and the light together hold −0.100 kJ/mol in a hydrogen bond at 2.92 Å, and −0.259 ± 0.009 a molecule of the
+walked liquid by 600 solved pairs. Two numbers carry the word to the pairs left, and on trial they read −0.2432 ±
+0.0008 on law 7's kept places at 300 K. A lone water's rest moves by −0.0008 Å and +0.05°. The final law's pairs hold
+the word.
+Law 7 with a trial's words of the arms is walked beside law 7 and real water (`engine/kernel/TRIAL_WALKS_RESULTS.md`).
+The final law's line is another, and none of these walks stands on it. The trial's liquid stands within about 0.6% of
+real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0.9068 ± 0.0006 g/cm³, law 7's 0.8959 ±
+0.0005 and real ice 0.9213. Ice and liquid are bound some 4% too weakly, the heat capacity is 6 to 12% low, and the
+faces of hot water pull too weakly. No module of the tree holds the trial's record, and the file names the commits
+that hold the logs.
+The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
+`engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
+the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a
+molecule in a bath at 300 K and ice by 0.147 ± 0.004 at 240 K, and deuterium halves it. No term of law 7 takes it.
+The line's trials and its report stand on the branch `claude/water-runs-11`.
+The kernel walks one copy of each water with its nuclei's spread kept (S5g, `engine/kernel/S5G_RESULTS.md`), built
+from its brief with no stake (`engine/kernel/briefs/SPREAD.md`). Each step lays each water to both sides of its place
+and moves it under the mean of the two pushes, and the baths draw their noise in the middle of the move. A published
+ice at 240 K reads 0.9264 ± 0.0005 g/cm³ where nothing pushes, against 0.925 ± 0.002, and at a side of 22.0 Å steps of
+5 and 2.5 fs agree. Its energy misses its bar, −54.991 ± 0.017 kJ/mol a molecule against −54.90 ± 0.05. The bar is
+not moved, and the tier ships with that test red, 13 of 14. Its cost stands at its bar's edge, met in one whole run
+and missed in the other. No number of law 7, of its sheet or of the page moves by this build. The line's trials and
+its older editions stand on the branch `claude/water-runs-32`.
+A ring of copies walks the nuclei's motion with the structure's own answer in it (S5i,
+`engine/kernel/S5I_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/RING.md`). Each nucleus is
+tied to itself in the next copy, and each copy walks under the law's whole force. Eight copies of the published ice
+at 240 K, read whole, stand at 0.9253 ± 0.0009 g/cm³ where nothing pushes, and the spread walk at 0.9264 ± 0.0005.
+The two share no code of how the nuclei get their width, and they agree within their errors. Four copies read whole
+stand 0.0041 ± 0.0010 under the spread walk there. Law 7 is walked by four copies alone: its ice at 240 K reads 0.9028
+± 0.0006 beside the spread walk's 0.9046 ± 0.0004, each in a slab of 600, and its liquid at 300 K has an error of 0.9%
+and settles nothing. Four of six numbers foretold are missed. No number of law 7, of its sheet or of the page moves by
+this build.
+The count of the nuclei's motion has the walk's step in its weight (S5c, `engine/kernel/S5C_RESULTS.md`), built from
+its brief with no stake (`engine/kernel/briefs/STEP.md`). A walk of 5 fs swings a spring at another frequency than its
+own and holds it too hot. S5n takes both as heard, and its free energy stands 4.2% over the count of finer steps. S5c
+stands 1.0% under. On 60 ps a step the three counts missed their bar of 1%, at 1.17%. On the 120 ps that the brief
+names for that they meet it, at 0.99%. 35 of the 102 heard rows of law 7's pass are heard again and fall by 2.4 to
+5.2%, and a smooth function restates the other 67. On trial the counted liquid then stands at 0.994 ± 0.001 g/cm³ at
+300 K and one atmosphere and boils at 366.8 ± 0.6 K, where the sheet has 0.992 and 365.8. No number of the cube or of
+the page moves by this build.
+The final law has its tier (`engine/kernel/S5A_RESULTS.md`), built from its brief with no stake
+(`engine/kernel/briefs/EIGHT.md`, part 8): S5g's walk on a record whose rows hold each part of the answer apart. Its
+files bear the name S5a, as the older tier of rigid water does. A pair has the solve, its limit, its step, the arms'
+answer, the inner electrons with the light, and the lag. A triple has its third, the arms' answer and what stands past
+second order. Staged with law 7's numbers it is `kernel_s5g.wasm` byte for byte. The arms' words are S4f's by a line
+of three free numbers with no constant, 0.8621, 1.3256 and 1.4992, held on 32 whole slabs of ice and liquid. The word
+past second order is formed on 1,230 solves: the field's own third is 2.88% less than by second order, C9 stands at
+0.744 of law 7's, and whole groups left out are missed by 0.0079 kJ/mol. 10,874 fresh triples by second order, never
+formed on, are missed by no more than 1.19 of what the folds leave out. One test of 17 is red, the walk's cost: two
+whole runs of three miss its bar of 1.05, at 1.056 and 1.065, and the third reads 1.025. The stopwatch scatters by the
+bar's whole margin when a module is set beside itself, and by the means of readings in turn a step costs 3.0 ± 1.6%
+more on one machine and 1.6 ± 0.4% more on another. The bar is not moved. The other 16 tests are green, and 26 of 26
+planted faults are caught. The record's digest is `0xaa5b41eeeec36cc5`. **Owed**: what a wider space adds to the far
+third.
+The final law's walks stand beside real water in `engine/kernel/FINAL_WALKS_RESULTS.md`: 68, made on cloud machines,
+with no number of real water in the law or a walk. In slabs of 1,200 waters the liquid is 0.6 ± 0.1% too dense at 360
+K, 1.0 ± 0.2% at 300 K and 1.9 ± 0.2% at 280 K, and no densest place shows down to 260 K. Ice at 240 K with no faces
+reads 0.9149 ± 0.0008 g/cm³, 0.7% too light, where law 7's is 2.8% and the trial's 1.6%. The heat of leaving the
+liquid is 1.2% low at 300 K, and its heat capacity 5%. The nearest oxygens stand at 2.810 Å beside 2.80 ± 0.01. No
+gate of the tree reads these walks.
+The cube's whole sheet is read from such walks by tier S5e (`engine/kernel/briefs/KEPT.md`,
+`engine/kernel/S5E_RESULTS.md`). At one atmosphere this law's water stands at 1.012 ± 0.001 g/cm³ at 300 K, good to
+some 0.004 by two readings, boils at 374.3 ± 0.7 K and melts at 269 ± 4 K, and one fluid stands above 649 ± 9 K and
+20.2 ± 2.1 MPa. Its largest miss there is the expansion, 4.4 ± 0.2 in 1e-4 a K at 300 K beside 2.7, and the liquid is
+too dense, most in the cold. 46 of 47 rows of the liquid stood still. The gate reads 22 of 22 lines, and 25 of 25
+planted faults are caught. The page `docs/water-cube/` runs on it.
+Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
+hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
+program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K
+stands at 0.784 of ordinary steam's pressure, where 0.866 is measured. Heavy water boils 3.05 K higher and melts 6.7 K
+higher, where 1.4 and 3.82 K are measured. The predictions are not blind. The rule of issue #550 refutes the nuclei's
+part under 0.78. Three of the six readings of the walk stand there, and the ruling is open and the research lead's.
+The next test is the same turn of the mass in the spread walk. No module of this work is in the tree. Its report and
+its tables stand on the branch `claude/water-runs-5`.
+`engine/kernel/DELTAS.md` lists each difference of law 7's water from real water, with the wire that closes it. The
+six constants of the cube's clock are read on record 3's grown law (`engine/kernel/briefs/ROW.md`,
 `engine/kernel/ROW_RESULTS.md`), five with every bar held: its ice and its liquid balance at 244.0 ± 0.5 K, and its
 heat of melting is 7.62 ± 0.13 kJ/mol.
 Item 5, the allocator's price (`engine/kernel/briefs/PRICE.md`): the
@@ -1785,9 +1879,24 @@ referee, its pins, the kernel by hand (S5q, `engine/kernel/kernel_s5q.wasm`) and
 equals the referee by bits at 552 call records; its planted faults, its cost programs, its first measurement and its
 results are not made, and no CI gate reads it. Item 4, the totals and the draw (`engine/kernel/briefs/DRAW.md`): the
 referee's code is begun and banked as a patch that compiles and has never run
-(`engine/kernel/s5h_runs/begun/`); nothing else of it is built. The page
-`docs/water-cube/`, published on the same word on a JavaScript prototype made ahead of both builds, runs S5f's module since the build of its brief (`engine/kernel/briefs/PAGE.md`, `engine/kernel/PAGE_RESULTS.md`; `BUILD_MODE.md` §10): `docs/water-cube/kernel_s5f.wasm` is the kernel's module byte for byte on S5p's sheet, and the page's controls reach the water through that module's calls alone. Through the page's messages a fresh pool at 9 and at 15 composites a side and two scenes at ten times give the referee's pinned digests; the five ledgers read 0 at the end of every run of the page's check; 79 of 79 planted faults are caught on their own lines; and at the page's first side, 15, every scene runs in 0.074 to 0.211 of the water's time with pictures going out. Heat passes through the cube's six
-faces alone. The flow is a declared model, and the page claims no result of the walk. Its picture draws what the engine holds, and its zoom runs from the cube to the molecules with no cut: the cube's engine drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the cube's cells by the page's own rule and placed one level finer at each step, then molecules with every atom in them (`docs/water-cube/cube-atoms.js`: ordinary ice, ices VI and VII, water, steam and air, each where a run of that engine kept the phase) started from the clock's finest cell. The register carries the tiers as
+(`engine/kernel/s5h_runs/begun/`); nothing else of it is built.
+`docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
+its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s5h.wasm` by the cells' own beats. Its
+engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins
+(`engine/kernel/PAGE_RESULTS.md`, "The page now"). Heat passes through the cube's six faces alone. The flow is a
+declared model and no result of a walk; the walks gave the own water's table. The picture draws what the engine holds,
+and the zoom runs from the cube to the molecules with no cut: the cube's engine drawn closer, then the clock's module
+(`kernel_s5t.wasm`) begun from the cube's cells by the page's own rule and placed one level finer at each step, then
+molecules with every atom in them, started from the clock's finest cell, each phase where a run kept it
+(`docs/water-cube/cube-atoms.js`). Under the own water the zoom ends in molecules that the kernel moves:
+`kernel_s5g.wasm`, byte for byte, under the sheet's own law, at classical places. Steam under 13.1 kg/m³, real water's
+molecules and water among the air are published models, named where they are shown. Nitrogen, oxygen and argon push
+each other by a law solved from the electrons by the kernel's method in an outside program, pyscf: on trial, and no
+tier of the kernel. The page prints what the own water misses: under 1 atm its ice melts at 269 K against 273 and its
+liquid boils at 374 K against 373, and near 300 K its liquid swells by 62% too much as it warms. A new sheet with its
+law is one command, `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. The statement is
+`page.water_cube`, measured, its three certificates on the engine on single ticks. Owed: the air's pairs solved by the
+kernel itself. The register carries the tiers as
 statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as `kernel.water_rule` and S5m as
 `kernel.water_ground`, each naming its module and each certificate citing its record by digest and, where a CI
 gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and S5m's as
@@ -1915,12 +2024,12 @@ long-wave viscosity is campaign 27's; the finest clock is the molecular step.
   own step of 2.5 fs at 0.78 to 0.97 ms, `3.1e11` to `3.9e11` times slower than the water they show, and nothing
   sets them from their composite: that hand-down is a later brief's. The page `docs/water-cube/` runs the
   clock's module in the middle of its zoom, begun from the cube's cells by the page's own rule, and hands the
-  temperature and phase of the clock's finest cell to a box of 360 to 512 molecules with every atom in it
-  (`docs/water-cube/cube-atoms.js`), in JavaScript; no kernel module does that hand-down.
+  temperature and phase of the clock's finest cell to a box of 120 to 512 molecules with every atom in it
+  (`docs/water-cube/cube-atoms.js`, `cube-own.js`), in JavaScript; no kernel module does that hand-down.
   On the research lead's word of 2026-12-23 the
   cube is ready for its page when it shows waves that crest, steam that forms, the triple point's dynamics and the
   dense ices. The clock carries none of the four: each needs mass, momentum and pressure on the mesh. The flow
-  carries the three (S5f, `engine/kernel/S5F_RESULTS.md`), and the page runs it
+  carries the three (S5f, `engine/kernel/S5F_RESULTS.md`), and the page runs it by the cells' own beats
   (`engine/kernel/PAGE_RESULTS.md`): steam forms over a hot floor, three phases stand together at the triple point
   and ices VI and VII form under the medium's pressure. Its waves swing and do not overturn
   (`BUILD_MODE.md`, the queue).

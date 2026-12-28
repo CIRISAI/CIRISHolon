@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T18:29:57+00:00",
+ "found": "2026-12-28T14:18:06+00:00",
  "says": "The tests of the sheet in counts catch 13 of the 13 faults planted in its programs.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+     "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/COUNTED_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/COUNTED_RESULTS.md"
    },
    "how": "the record of the tests' readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "5e57d87449f07bca9bb79f06a7bc77c85c6e1350e9d57a36833c4165ebe1afd3"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/count5v.mjs"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/count5v.mjs"
    },
    "how": "the program that forms the two functions and runs the tests"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "a6e86f76801e9c387e2b4d856e752ae1729117ebab1511d2fc26103ccd419986"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/hear5v.mjs"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/hear5v.mjs"
    },
    "how": "the ear of a run"
   }

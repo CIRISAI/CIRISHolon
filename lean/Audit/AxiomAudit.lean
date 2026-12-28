@@ -720,6 +720,186 @@ assert_standard_axioms CIRISHolon.Own.own_one
 assert_no_sorry CIRISHolon.Own.own_third
 assert_standard_axioms CIRISHolon.Own.own_third
 
+-- The kept spread: the road from the classical walk to the counted one and what the mean of its two ends misses
+-- (CIRISHolon.Mean); the spread walk's lay-offs, the Gaussian's means of powers, the word and the count of summed
+-- springs, and the ring's three (CIRISHolon.Spread). Their main theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.Mean.free_slope
+assert_standard_axioms CIRISHolon.Mean.free_slope
+assert_no_sorry CIRISHolon.Mean.free_concave
+assert_standard_axioms CIRISHolon.Mean.free_concave
+assert_no_sorry CIRISHolon.Mean.columns_miss
+assert_standard_axioms CIRISHolon.Mean.columns_miss
+assert_no_sorry CIRISHolon.Mean.mean_miss
+assert_standard_axioms CIRISHolon.Mean.mean_miss
+assert_no_sorry CIRISHolon.Mean.middle_miss
+assert_standard_axioms CIRISHolon.Mean.middle_miss
+assert_no_sorry CIRISHolon.Mean.gathered_all
+assert_standard_axioms CIRISHolon.Mean.gathered_all
+assert_no_sorry CIRISHolon.Mean.step_rings
+assert_standard_axioms CIRISHolon.Mean.step_rings
+assert_no_sorry CIRISHolon.Spread.spring_push
+assert_standard_axioms CIRISHolon.Spread.spring_push
+assert_no_sorry CIRISHolon.Spread.counted_width
+assert_standard_axioms CIRISHolon.Spread.counted_width
+assert_no_sorry CIRISHolon.Spread.gauss_fourth
+assert_standard_axioms CIRISHolon.Spread.gauss_fourth
+assert_no_sorry CIRISHolon.Spread.two_values
+assert_standard_axioms CIRISHolon.Spread.two_values
+assert_no_sorry CIRISHolon.Spread.three_gauss
+assert_standard_axioms CIRISHolon.Spread.three_gauss
+assert_no_sorry CIRISHolon.Spread.three_law
+assert_standard_axioms CIRISHolon.Spread.three_law
+assert_no_sorry CIRISHolon.Spread.spring_three_push
+assert_standard_axioms CIRISHolon.Spread.spring_three_push
+assert_no_sorry CIRISHolon.Spread.word_sum_lt
+assert_standard_axioms CIRISHolon.Spread.word_sum_lt
+assert_no_sorry CIRISHolon.Spread.no_table
+assert_standard_axioms CIRISHolon.Spread.no_table
+assert_no_sorry CIRISHolon.Spread.count_add_lt
+assert_standard_axioms CIRISHolon.Spread.count_add_lt
+assert_no_sorry CIRISHolon.Spread.count_sum_lt
+assert_standard_axioms CIRISHolon.Spread.count_sum_lt
+assert_no_sorry CIRISHolon.Spread.count_no_table
+assert_standard_axioms CIRISHolon.Spread.count_no_table
+assert_no_sorry CIRISHolon.Spread.ring_three
+assert_standard_axioms CIRISHolon.Spread.ring_three
+
+-- The bath's draw in the middle of the move: the moments of a spring's walker that a step keeps
+-- with the draw there, and with the draw at the step's end (CIRISHolon.Bath). Its nine theorems;
+-- the sweep above holds every name.
+assert_no_sorry CIRISHolon.Bath.draw_keeps
+assert_standard_axioms CIRISHolon.Bath.draw_keeps
+assert_no_sorry CIRISHolon.Bath.mid_keeps
+assert_standard_axioms CIRISHolon.Bath.mid_keeps
+assert_no_sorry CIRISHolon.Bath.mid_place
+assert_standard_axioms CIRISHolon.Bath.mid_place
+assert_no_sorry CIRISHolon.Bath.mid_speed
+assert_standard_axioms CIRISHolon.Bath.mid_speed
+assert_no_sorry CIRISHolon.Bath.free_keeps
+assert_standard_axioms CIRISHolon.Bath.free_keeps
+assert_no_sorry CIRISHolon.Bath.end_moves
+assert_standard_axioms CIRISHolon.Bath.end_moves
+assert_no_sorry CIRISHolon.Bath.end_place
+assert_standard_axioms CIRISHolon.Bath.end_place
+assert_no_sorry CIRISHolon.Bath.end_place_iff
+assert_standard_axioms CIRISHolon.Bath.end_place_iff
+assert_no_sorry CIRISHolon.Bath.end_misses
+assert_standard_axioms CIRISHolon.Bath.end_misses
+
+-- One bit that several places hold together, counted once: the parity, the cuts, the counts by
+-- pairs, by triples and by sets of up to n places, and the fourth, the whole's own word
+-- (CIRISHolon.SharedBit). Its twenty-six theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.SharedBit.change
+assert_standard_axioms CIRISHolon.SharedBit.change
+assert_no_sorry CIRISHolon.SharedBit.change_sign
+assert_standard_axioms CIRISHolon.SharedBit.change_sign
+assert_no_sorry CIRISHolon.SharedBit.even_square
+assert_standard_axioms CIRISHolon.SharedBit.even_square
+assert_no_sorry CIRISHolon.SharedBit.odd_square
+assert_standard_axioms CIRISHolon.SharedBit.odd_square
+assert_no_sorry CIRISHolon.SharedBit.blind
+assert_standard_axioms CIRISHolon.SharedBit.blind
+assert_no_sorry CIRISHolon.SharedBit.whole_sees
+assert_standard_axioms CIRISHolon.SharedBit.whole_sees
+assert_no_sorry CIRISHolon.SharedBit.remainder_parted
+assert_standard_axioms CIRISHolon.SharedBit.remainder_parted
+assert_no_sorry CIRISHolon.SharedBit.remainder_shared
+assert_standard_axioms CIRISHolon.SharedBit.remainder_shared
+assert_no_sorry CIRISHolon.SharedBit.odd_fixed
+assert_standard_axioms CIRISHolon.SharedBit.odd_fixed
+assert_no_sorry CIRISHolon.SharedBit.three_half
+assert_standard_axioms CIRISHolon.SharedBit.three_half
+assert_no_sorry CIRISHolon.SharedBit.four_new
+assert_standard_axioms CIRISHolon.SharedBit.four_new
+assert_no_sorry CIRISHolon.SharedBit.pairs_count
+assert_standard_axioms CIRISHolon.SharedBit.pairs_count
+assert_no_sorry CIRISHolon.SharedBit.triples_count
+assert_standard_axioms CIRISHolon.SharedBit.triples_count
+assert_no_sorry CIRISHolon.SharedBit.four_nothing
+assert_standard_axioms CIRISHolon.SharedBit.four_nothing
+assert_no_sorry CIRISHolon.SharedBit.past_four
+assert_standard_axioms CIRISHolon.SharedBit.past_four
+assert_no_sorry CIRISHolon.SharedBit.one_against
+assert_standard_axioms CIRISHolon.SharedBit.one_against
+assert_no_sorry CIRISHolon.SharedBit.no_order_short
+assert_standard_axioms CIRISHolon.SharedBit.no_order_short
+assert_no_sorry CIRISHolon.SharedBit.whole_of_fourth
+assert_standard_axioms CIRISHolon.SharedBit.whole_of_fourth
+assert_no_sorry CIRISHolon.SharedBit.fourth_eq
+assert_standard_axioms CIRISHolon.SharedBit.fourth_eq
+assert_no_sorry CIRISHolon.SharedBit.fourth_none
+assert_standard_axioms CIRISHolon.SharedBit.fourth_none
+assert_no_sorry CIRISHolon.SharedBit.fourth_lent
+assert_standard_axioms CIRISHolon.SharedBit.fourth_lent
+assert_no_sorry CIRISHolon.SharedBit.lent_once
+assert_standard_axioms CIRISHolon.SharedBit.lent_once
+assert_no_sorry CIRISHolon.SharedBit.fourth_parted
+assert_standard_axioms CIRISHolon.SharedBit.fourth_parted
+assert_no_sorry CIRISHolon.SharedBit.levels_once
+assert_standard_axioms CIRISHolon.SharedBit.levels_once
+assert_no_sorry CIRISHolon.SharedBit.joint
+assert_standard_axioms CIRISHolon.SharedBit.joint
+assert_no_sorry CIRISHolon.SharedBit.line_three
+assert_standard_axioms CIRISHolon.SharedBit.line_three
+
+-- Theorem 2.30's two states and the walk's allowed words as that one bit
+-- (CIRISHolon.SharedThree). Its six theorems.
+assert_no_sorry CIRISHolon.SharedThree.even_mixture
+assert_standard_axioms CIRISHolon.SharedThree.even_mixture
+assert_no_sorry CIRISHolon.SharedThree.odd_mixture
+assert_standard_axioms CIRISHolon.SharedThree.odd_mixture
+assert_no_sorry CIRISHolon.SharedThree.one_label
+assert_standard_axioms CIRISHolon.SharedThree.one_label
+assert_no_sorry CIRISHolon.SharedThree.sign_at_one
+assert_standard_axioms CIRISHolon.SharedThree.sign_at_one
+assert_no_sorry CIRISHolon.SharedThree.allowed_iff
+assert_standard_axioms CIRISHolon.SharedThree.allowed_iff
+assert_no_sorry CIRISHolon.SharedThree.walk_is_fourth
+assert_standard_axioms CIRISHolon.SharedThree.walk_is_fourth
+
+-- Answers that pull on each other, taken all together: the one joint answer, how near each pass
+-- stands to it, that no answers have a lower energy, and what a law of pairs and triples carries
+-- of it (CIRISHolon.JointArms). Its seven theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.JointArms.one_answer
+assert_standard_axioms CIRISHolon.JointArms.one_answer
+assert_no_sorry CIRISHolon.JointArms.passes_close
+assert_standard_axioms CIRISHolon.JointArms.passes_close
+assert_no_sorry CIRISHolon.JointArms.rest_close
+assert_standard_axioms CIRISHolon.JointArms.rest_close
+assert_no_sorry CIRISHolon.JointArms.binds_more
+assert_standard_axioms CIRISHolon.JointArms.binds_more
+assert_no_sorry CIRISHolon.JointArms.binds_more_rest
+assert_standard_axioms CIRISHolon.JointArms.binds_more_rest
+assert_no_sorry CIRISHolon.JointArms.carried
+assert_standard_axioms CIRISHolon.JointArms.carried
+assert_no_sorry CIRISHolon.JointArms.carried_misses
+assert_standard_axioms CIRISHolon.JointArms.carried_misses
+
+-- The slope of a least value in a share of what joins it is the mean where the least stands
+-- (CIRISHolon.FirstOrder). Every name of the file, definitions and theorems.
+assert_no_sorry CIRISHolon.FirstOrder.shared
+assert_standard_axioms CIRISHolon.FirstOrder.shared
+assert_no_sorry CIRISHolon.FirstOrder.least
+assert_standard_axioms CIRISHolon.FirstOrder.least
+assert_no_sorry CIRISHolon.FirstOrder.StandsAt
+assert_standard_axioms CIRISHolon.FirstOrder.StandsAt
+assert_no_sorry CIRISHolon.FirstOrder.least_le
+assert_standard_axioms CIRISHolon.FirstOrder.least_le
+assert_no_sorry CIRISHolon.FirstOrder.least_zero
+assert_standard_axioms CIRISHolon.FirstOrder.least_zero
+assert_no_sorry CIRISHolon.FirstOrder.least_le_line
+assert_standard_axioms CIRISHolon.FirstOrder.least_le_line
+assert_no_sorry CIRISHolon.FirstOrder.slope_ahead_le_mean
+assert_standard_axioms CIRISHolon.FirstOrder.slope_ahead_le_mean
+assert_no_sorry CIRISHolon.FirstOrder.mean_le_slope_behind
+assert_standard_axioms CIRISHolon.FirstOrder.mean_le_slope_behind
+assert_no_sorry CIRISHolon.FirstOrder.least_bends_down
+assert_standard_axioms CIRISHolon.FirstOrder.least_bends_down
+assert_no_sorry CIRISHolon.FirstOrder.centred_slope_near_mean
+assert_standard_axioms CIRISHolon.FirstOrder.centred_slope_near_mean
+assert_no_sorry CIRISHolon.FirstOrder.deriv_eq_mean
+assert_standard_axioms CIRISHolon.FirstOrder.deriv_eq_mean
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

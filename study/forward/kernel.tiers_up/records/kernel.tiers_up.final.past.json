@@ -1,0 +1,189 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.final.past",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "What three waters hold past second order is two strengths and a small rest. The field's own third is 2.88% less than by second order. The far pull's third, C9, stands at 0.7440 of law 7's, 237.66 hartree bohr⁹. Whole groups of triples that are left out of the forming are missed by 0.0079 kJ/mol rms of 0.0445.",
+ "about": {
+  "what": "model",
+  "name": "what CCSD(T) holds of three waters past second order, as a word of the final law"
+ },
+ "when": "956 fresh triples of waters are solved by CCSD(T) in aug-cc-pVDZ with the nuclei at rest and each oxygen's inner pair held, and 274 of law 7's own rows stand beside them. The field's own third is what the charges and the bending of three waters hold less their pairs'. The two strengths and the near third's 748 numbers are formed together, and the rows hold the near third's. 588 whole groups are left out in ten folds, and over the folds the field's third runs from 2.73 to 2.87% less and C9 from 0.7385 to 0.7600 of law 7's. The form leaves 0.0029 of the solves that it is formed on. By the results the word binds a molecule of the slabs by 0.0822 ± 0.0007 kJ/mol harder in ice at 240 K and by 0.0815 ± 0.0009 in the liquid at 300 K. Those errors are the slabs' scatter alone, the word's own is not in them, and no test of the gate reads the two. The solves are of one space, and what a wider one adds to the far third is not in the word. The walks of ice and of the liquid on this record are told in FINAL_WALKS_RESULTS.md. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "48a5638dfdeac7975430c29e4799c30fa6f419fbd95f8d7129b38f6431d6abde"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/past5a.mjs"
+   },
+   "how": "the program that forms the word"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a0dfc9363df17ec8400a04fc749572f3f50f49ac20a7df69290b9398d4661e11"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/past_runs/solves.jsonl"
+   },
+   "how": "the fresh solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f78b6a5b89763243dc6925986a9a1118101cb9618cb958638351c7ca596fc667"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/past_runs/list.json"
+   },
+   "how": "their places"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c4075b1d8c1a0d33f5d99bb89a6148812b360930b811d2a0c72667ab001fb3bd"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s5a_runs/past.json"
+   },
+   "how": "the word of every triple, and the two strengths"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.gate"
+   },
+   "how": "the gate, whose one red test is a cost"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "efe41d55b4862f496a6847b802d9f24b4894d52d979dd401fd2867eecca5b0e6"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/briefs/EIGHT.md"
+   },
+   "how": "choices 16 to 19, the word past second order"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.deep.far"
+   },
+   "how": "the far pull's third in what CCSD(T) adds"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the rows, and the strength that C9 is told by"
+  }
+ ],
+ "wrong_if": "past5a.mjs, run again on the kept solves, forms other strengths, or solves of other triples are missed by twice what the folds leave out.",
+ "numbers": [
+  {
+   "name": "the field's own third, less than by second order",
+   "value": "2.88",
+   "unit": "%"
+  },
+  {
+   "name": "C9 over law 7's",
+   "value": "0.7440",
+   "unit": "ratio"
+  },
+  {
+   "name": "C9",
+   "value": "237.66",
+   "unit": "hartree bohr⁹"
+  },
+  {
+   "name": "missed by the folds, rms",
+   "value": "0.0079",
+   "unit": "kJ/mol",
+   "out_of": "1230"
+  },
+  {
+   "name": "the solves, rms",
+   "value": "0.0445",
+   "unit": "kJ/mol",
+   "out_of": "1230"
+  },
+  {
+   "name": "left of the solves it is formed on, rms",
+   "value": "0.0029",
+   "unit": "kJ/mol",
+   "out_of": "1230"
+  },
+  {
+   "name": "C9 over the folds, the least",
+   "value": "0.7385",
+   "unit": "ratio"
+  },
+  {
+   "name": "C9 over the folds, the most",
+   "value": "0.7600",
+   "unit": "ratio"
+  },
+  {
+   "name": "the word on the slabs, ice",
+   "value": "-0.0822",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "the word on the slabs, the liquid",
+   "value": "-0.0815",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "fresh triples solved",
+   "value": "956",
+   "unit": "triples"
+  },
+  {
+   "name": "rows solved past second order",
+   "value": "274",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "EIGHT.md, choices 16 to 19",
+  "label": "past second order"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.lag.form.led_to.line",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.lag.form"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.final.line"
+ },
+ "because": "The form over the nuclei's masses is a word of the final law's pairs."
+}

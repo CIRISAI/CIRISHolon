@@ -1,0 +1,2 @@
+R4 4 ps: in -54.75, out -177.06, not kept -8.081 ± NaN kJ/mol a ps; I 61.154 ± 9.817; slope NaN ± NaN K/Å at 359.3 K
+R4: 3200 steps of 5 fs, 103.89 ms of processor a step

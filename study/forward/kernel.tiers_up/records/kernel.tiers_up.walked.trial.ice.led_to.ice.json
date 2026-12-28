@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.walked.trial.ice.led_to.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.trial.ice"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.walked.ice"
+ },
+ "because": "The trial's ice is read there where nothing pushes and with no faces, and the final law's takes its place here by the same rule."
+}

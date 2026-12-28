@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.shared.shared.line.qualifies.fit",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.shared.line"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.fine.fit"
+ },
+ "because": "Law 7's rows hold the arms' answers to one and to two neighbours at rest, and the line says what the whole crowd's answer is in the same words."
+}

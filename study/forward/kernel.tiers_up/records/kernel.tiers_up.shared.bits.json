@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.shared.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T08:53:46+00:00",
+ "says": "The gate of kernel_s4s.wasm reads 8 of 8 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4s.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/S4S_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "539f71da54f3cf67bb0122e38dce6b2db6f95038ad50a60e326fecc1ff08177d"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/kernel_s4s.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a1abbce808f3420ee7588b6e8bbefca356ea7c6fec053b1feafb4208a97eed3f"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/pins4s.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shared.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate4s.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "tests green",
+   "value": "8",
+   "unit": "tests",
+   "out_of": "8"
+  }
+ ],
+ "native": {
+  "id": "gate4s.mjs",
+  "label": "bits"
+ }
+}

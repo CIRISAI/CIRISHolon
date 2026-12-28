@@ -1,0 +1,419 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.walked.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T21:15:58+00:00",
+ "says": "The final law misses real water in three ways. Its liquid is too dense, by 1.0 ± 0.2% at 300 K and 2.2 ± 0.1% at 260 K. No densest place shows: from 280 down to 260 K the density stays between 1.013 and 1.019 g/cm³, where real water is densest near 277 K. Its heat capacity is 5% low.",
+ "about": {
+  "what": "model",
+  "name": "what the kernel's water under its final law does not match in real water: how close its molecules stand, its densest place and its heat capacity"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. An error is that of the mean over the walks. The logs stand on the branches of the runs, and no gate of this tree reads them. Real water's numbers are of its reference equations at 1 atm. The densities are of slabs of 1,200 waters. No liquid is walked here colder than 260 K. At 270 K the density still climbs when the walks end, by 0.0017 ± 0.0006 g/cm³ in 10 ps, and at 260 K it stands level past 100 ps, at 1.0220 ± 0.0017 g/cm³. The ice at 240 K is 0.7% too light. The slabs' faces pull by 78.6 ± 5.3, 85.2 ± 5.1, 69.4 ± 5.6, 83.6 ± 6.9, 73.8 ± 10.4, 75.4 ± 9.2 and 68.1 ± 6.6 mN/m at 260, 270, 280, 300, 320, 340 and 360 K, where real water's pull by 77.5, 76.1, 74.7, 71.8, 68.6, 65.1 and 61.4. Slabs of 600 at 280 K pull by 81.1 ± 1.7. What the law leaves out is read by size on trial, each part beside the law, and no walk holds any of it. Of the five parts read the largest on the liquid is the noise of the triples that its map is formed on: 12,800 fresh draws ask for a liquid 0.4 ± 0.2% lighter. The melting place, the boiling place and the flows are not read here. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/FINAL_WALKS_RESULTS.md"
+   },
+   "how": "the table beside law 7, a trial's law and real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+   },
+   "how": "the 68 walks one by one, each under its log's digest"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/walk5g.mjs"
+   },
+   "how": "the walk's program, whose walk and lines the runs' own takes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ed9b8a5b1b5031f884984834a82a1803a3b4d5d017571196679bb1697a5d4fe8"
+    },
+    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_remainders_read.json"
+   },
+   "how": "what the law leaves out, by size, on trial"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8385e21a000a22612adbaa01b25c5eb53d424da1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t300_1, t300_2, t300_3, t300_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-32"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "6ee42bf8f41b4a06eecfe4d3f9acf3aaed8f2a73",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t300_5, t300_6, t300_7, t300_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-34"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "cd8856576cd63e562b8ac0979d6f9cbe130433a2",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t280_1, t280_2, t280_3, t280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "afbe067af2eb0fed8987630025d7109d56ece30b",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t280_5, t280_6, t280_7, t280_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-41"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c79e99a38a5c77cee23ecea38f606beadb6de5ec",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t260_1, t260_2, t260_3, t260_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "23f6c1a8dd63dc3594a0e98151eefcbfc7e8d7db",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t260_5, t260_6, t260_7, t260_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "233b959012a1a2eddeb0b954339257531b196ca6",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t270_1, t270_2, t270_3, t270_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "882f061a51dfbb5a3a472a31a62bc0ba67e665f1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t320_1, t320_2, t320_3, t320_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-50"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "1e392caf3935888b3b9425819f4938511951a700",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t340_1, t340_2, t340_3, t340_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-51"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "49d7135cb67ae88470ebb0679f4b7ed7588339ab",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t360_1, t360_2, t360_3, t360_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-46"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ddff6cf8e57ede9a9c94b74e3f1502b5e256450a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "j240w2220_1, j240w2220_2, j240w2235_1, j240w2235_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-47"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0c2cfd8031ae7513eab82fa546ab5ff77cd18b8a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "i240w2220_1, i240w2220_2, i240w2235_1, i240w2235_2, i200w2212_1, i200w2212_2, i200w2230_1, i200w2230_2, i260w2220_1, i260w2220_2, i260w2240_1, i260w2240_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-48"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "deaaf762b175c276d568b0166bbeb9960af5b3f1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "s300_1, s300_2, s300_3, s300_4, s360_1, s360_2, s360_3, s360_4, s280_1, s280_2, s280_3, s280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-52"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.gate"
+   },
+   "how": "the gate of the law's module, whose one red test is a cost"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.walked.liquid"
+   },
+   "how": "the densities"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.walked.heats"
+   },
+   "how": "the heat capacity"
+  }
+ ],
+ "wrong_if": "The logs at the named commits, read again past the same picoseconds, give a number off by more than its error here, or longer and colder walks of this law read a densest place or real water's density.",
+ "numbers": [
+  {
+   "name": "over real water at 300 K",
+   "value": "1.0",
+   "unit": "%"
+  },
+  {
+   "name": "its error at 300 K",
+   "value": "0.2",
+   "unit": "%"
+  },
+  {
+   "name": "over real water at 260 K",
+   "value": "2.2",
+   "unit": "%"
+  },
+  {
+   "name": "its error at 260 K",
+   "value": "0.1",
+   "unit": "%"
+  },
+  {
+   "name": "the least from 280 to 260 K",
+   "value": "1.013",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the most from 280 to 260 K",
+   "value": "1.019",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the heat capacity, too low by",
+   "value": "5",
+   "unit": "%"
+  },
+  {
+   "name": "the pull of a face at 260 K",
+   "value": "78.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 260 K",
+   "value": "5.3",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 260 K, real water",
+   "value": "77.5",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 270 K",
+   "value": "85.2",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 270 K",
+   "value": "5.1",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 270 K, real water",
+   "value": "76.1",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 280 K",
+   "value": "69.4",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 280 K",
+   "value": "5.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 280 K, real water",
+   "value": "74.7",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 300 K",
+   "value": "83.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 300 K",
+   "value": "6.9",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 300 K, real water",
+   "value": "71.8",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 320 K",
+   "value": "73.8",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 320 K",
+   "value": "10.4",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 320 K, real water",
+   "value": "68.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 340 K",
+   "value": "75.4",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 340 K",
+   "value": "9.2",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 340 K, real water",
+   "value": "65.1",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 360 K",
+   "value": "68.1",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the error of the pull of a face at 360 K",
+   "value": "6.6",
+   "unit": "mN/m"
+  },
+  {
+   "name": "the pull of a face at 360 K, real water",
+   "value": "61.4",
+   "unit": "mN/m"
+  }
+ ],
+ "native": {
+  "id": "FINAL_WALKS_RESULTS.md, the finding",
+  "label": "too dense, no densest place, the heat"
+ }
+}

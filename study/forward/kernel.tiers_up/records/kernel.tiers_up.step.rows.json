@@ -1,0 +1,154 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.step.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "With the walk's step right the free energy that the nuclei's motion adds to law 7's water falls by 4.9 to 5.1% in the liquid from 250 to 500 K, by 3.8 to 5.2% in ice from 40 to 240 K and by 2.4 to 3.8% in steam of 0.03 to 0.11 g/cm³.",
+ "about": {
+  "what": "model",
+  "name": "the count behind the cube's counted sheet, heard again with the walk's step in its weight"
+ },
+ "when": "35 of the 102 heard rows behind the cube's counted sheet are walked again at 5 fs a step, each by bits the walk that it was, and weighed both ways. The other 67 are restated by a smooth function laid on these. It misses a row left out by 0.07% in the fluid and by 0.03% in ice, root mean square. The weight is a spring's. What it leaves is 1.0% in the liquid at 300 K, and no test reads it in ice or in steam. The programs that restate the rows stand outside the tree, and the kept rows give their arithmetic. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5C_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/COUNTED_RESULTS.md"
+   },
+   "how": "the table of the rows heard again"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a9a513d8781eb634f72f6258b0ae250c8c60aa0d46287c27f6b93c24d0b86e25"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5c_runs/rows.json"
+   },
+   "how": "the rows heard again by both counts, the function, and the 102 rows as read and as restated"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "92915abca5cca1f5cd180c9ee2f112f6469b352b4fc1596971199de35eef8083"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s5c_read.json"
+   },
+   "how": "this maker's own reading of the kept rows"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8404bfcf5793f48e87b8f8367051164aa4381a4ab41f454af735c21b9c89b53a"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5c.wasm"
+   },
+   "how": "the module that counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.step.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.counts"
+   },
+   "how": "the count whose weight takes the step"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.step.three"
+   },
+   "how": "what the step does to a count"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law that is walked"
+  }
+ ],
+ "wrong_if": "Rows that the function restates are heard again by both counts, and their falls miss the function's by over three times what it misses a row left out by.",
+ "numbers": [
+  {
+   "name": "rows heard again",
+   "value": "35",
+   "unit": "rows",
+   "out_of": "102"
+  },
+  {
+   "name": "the fall in liquid, the least",
+   "value": "4.9",
+   "unit": "%"
+  },
+  {
+   "name": "the fall in liquid, the most",
+   "value": "5.1",
+   "unit": "%"
+  },
+  {
+   "name": "the fall in ice, the least",
+   "value": "3.8",
+   "unit": "%"
+  },
+  {
+   "name": "the fall in ice, the most",
+   "value": "5.2",
+   "unit": "%"
+  },
+  {
+   "name": "the fall in steam, the least",
+   "value": "2.4",
+   "unit": "%"
+  },
+  {
+   "name": "the fall in steam, the most",
+   "value": "3.8",
+   "unit": "%"
+  },
+  {
+   "name": "a row of the fluid left out, missed by",
+   "value": "0.07",
+   "unit": "% rms"
+  },
+  {
+   "name": "a row of ice left out, missed by",
+   "value": "0.03",
+   "unit": "% rms"
+  }
+ ],
+ "native": {
+  "id": "STEP.md, B9, FS4 and FS5",
+  "label": "the rows"
+ }
+}

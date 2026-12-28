@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.motion.three_values",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-27T22:27:49+00:00",
+ "says": "A coin's two lay-offs hold a Gaussian's means through the third power. Their mean of the fourth power is s⁴ where the Gaussian's is 3 s⁴, and no draw of two values holds the Gaussian's means through the fourth power. Three values, −√3 s, 0 and √3 s with the weights 1/6, 2/3 and 1/6, hold them through the fifth power. Their mean of the sixth power is 9 s⁶ where the Gaussian's is 15 s⁶.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/Spread.lean gauss_fourth, gauss_sixth, coin_gauss, coin_fourth, two_values, three_gauss, three_sixth"
+ },
+ "when": "The Gaussian is Mathlib's gaussianReal of mean 0 and variance s². The law is a sum of powers of the lay-off, through the third for a coin and through the fifth for three values. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d72f37797ed9331908c00b794c17319030acc7e872e53367bf4a0bc45a7beb63"
+    },
+    "at": "CIRISAI/CIRISHolon a67b889ed4ca3314a2c28ed1acaa91399f2a96d8 lean/CIRISHolon/Spread.lean"
+   },
+   "how": "gauss_step, gauss_fourth, gauss_sixth, coin_gauss, coin_fourth, coin_short, two_fourth, two_values, three_gauss, three_sixth, coin_law and three_law, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "two_values",
+  "label": "CIRISHolon.Spread"
+ }
+}

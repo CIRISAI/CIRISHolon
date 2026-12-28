@@ -1,0 +1,232 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.trial.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Law 7 with a trial's words of the arms holds its liquid within about 0.6% of real water's density from 260 to 340 K. At 300 K it reads 0.9912 ± 0.0020 g/cm³, where law 7 reads 0.9984 ± 0.0017 and real water has 0.9966.",
+ "about": {
+  "what": "model",
+  "name": "the density of the liquid of law 7 with a trial's words of the arms, beside law 7's and real water's"
+ },
+ "when": "Of law 7's words of the arms the law takes 0.5747 of the pairs', 1.5876 of the triples' of two pulls and 1.4266 of the triples' own, with −0.1425 kJ/mol a molecule that acts on no place. A program on trial read them. S4s's own line differs from these. The final law's is another again, held on whole slabs with no constant. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. No module of this tree holds the trial's record, and the logs stand on the branches of the runs. A slab has 600 molecules. Four walks stand behind a temperature, twelve behind 300 K, and eight behind law 7's number. Real water's numbers are of its reference equations at 1 atm. The trial's slabs read 0.9989 ± 0.0024, 0.9987 ± 0.0027, 0.9858 ± 0.0037 and 0.9771 ± 0.0011 g/cm³ at 260, 280, 320 and 340 K, where real water has 0.9971, 0.9999, 0.9894 and 0.9795. A slab of 1,200 at 300 K reads 0.9911 ± 0.0024, and law 7's reads 1.0059 ± 0.0026. At 360 K the trial's liquid is 1.1% too light, 0.9568 ± 0.0030 beside 0.9674. Beside frames of a published law of many bodies, the results tell, law 7 with its arms as classical points stands 2.4 ± 1.0% less dense, and the arms' own quantum motion draws it together by 1.1 ± 0.8%. The two leave 1.3 ± 1.3%. That settles neither that two errors cancel in this density nor that they do not. No commit named here holds that reading. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a98ac38c889295365784b4e437ae82bfbfcd261b7312428ce75fae87b7794356"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/TRIAL_WALKS_RESULTS.md"
+   },
+   "how": "the table beside law 7 and real water"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3062dac30b99383a5a5b5fc1e340e80880808edcb95427eae236c70219fce24c"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/trial_read.json"
+   },
+   "how": "this maker's own reading of the logs at their commits"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/walk5g.mjs"
+   },
+   "how": "the walk's program, and its reader of the logs"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "732a3edd942b58d77e8b629189ccc35aab870c59",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/trial/s280, props/trial/s300, law7/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-32"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4404475b75a7e2bf02968c5673836ed36c8c0243",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/seven/s300, thick/seven/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d5c1a7a58131101dc27870578865a7a95f9099f6",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "thick/trial/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "aca6d84491eb8da6af4b5cb518204f84b3eead88",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "props/trial/s260, props/trial/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "c1aa5014731214d0b9034296432eec440f3804c1",
+     "path": "engine/kernel/water_runs/crowd",
+     "at": "crowd1/s300, props/trial/s320, props/trial/s340, props/trial/s360, thick/trial/s300"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-40"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the module of law 7's walks, held to its referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "law 7, whose words of the arms the trial changes"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.shared.line"
+   },
+   "how": "the line that a tier of the kernel forms after the trial's"
+  }
+ ],
+ "wrong_if": "walk5g.mjs's own reader, run again on the logs at the named commits, gives another density of a slab, or further walks of this law read one off by three of these errors.",
+ "numbers": [
+  {
+   "name": "the trial's liquid at 260 K",
+   "value": "0.9989",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error at 260 K",
+   "value": "0.0024",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 260 K",
+   "value": "0.9971",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the trial's liquid at 280 K",
+   "value": "0.9987",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error at 280 K",
+   "value": "0.0027",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 280 K",
+   "value": "0.9999",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the trial's liquid at 300 K",
+   "value": "0.9912",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error at 300 K",
+   "value": "0.0020",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 300 K",
+   "value": "0.9966",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the trial's liquid at 320 K",
+   "value": "0.9858",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error at 320 K",
+   "value": "0.0037",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 320 K",
+   "value": "0.9894",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the trial's liquid at 340 K",
+   "value": "0.9771",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "its error at 340 K",
+   "value": "0.0011",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 340 K",
+   "value": "0.9795",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "law 7's liquid at 300 K",
+   "value": "0.9984",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the error of law 7's",
+   "value": "0.0017",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "TRIAL_WALKS_RESULTS.md, the table",
+  "label": "the trial's liquid"
+ }
+}

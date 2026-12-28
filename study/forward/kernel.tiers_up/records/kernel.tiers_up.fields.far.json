@@ -1,0 +1,113 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.fields.far",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "Where three waters all stand over 12 bohr apart, what two of them pull on the third one's arms past each alone is the field's. On 19 solved triples it is 0.00174 kJ/mol a bohr rms, and the kernel's answer of the field misses 0.000418 of it.",
+ "about": {
+  "what": "model",
+  "name": "what two far waters pull on a third one's arms past what each pulls alone"
+ },
+ "when": "The triples are solved by second order in aug-cc-pVDZ, and the rms is over both arms of every water. The field is that of law 7's charges and of three bent seats solved to their end. The pulled water's charges and its seat's bending at seven shapes come from solves of a lone water in a field. The field's four parts stand by themselves here, with the older columns at 0. Their 80 numbers are formed on all 1,770 triples, these 19 among them. The older tier's numbers miss 0.00128 of the same pull. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cfe7525ce05e863e2e4920b9f256d7f17083626216d6a5e84f52c3631efdd24a"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4F_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "59cce25499d4acf39c07f0546c4b37701e3cbbd92c0c489336857a46e14269b3"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/gate4f.mjs"
+   },
+   "how": "test N3, the far triples"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4f.wasm"
+   },
+   "how": "the module that solves the field and sums the pulls"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "74bdb559986e7303690648ade5a3f490c623da190b2c467ae7a35d2df8a88ff5"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4f_read.json"
+   },
+   "how": "this maker's own reading of the module and of the kept files"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.fields.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fields.folds"
+   },
+   "how": "the field's four parts and their numbers"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.joint_answer"
+   },
+   "how": "why bodies that pull on each other have one joint answer"
+  }
+ ],
+ "wrong_if": "gate4f.mjs, run again on these bytes, reads N3 red, or solves of other triples as far apart part from the field by more than the older numbers do.",
+ "numbers": [
+  {
+   "name": "missed by the field's answer, rms",
+   "value": "0.000418",
+   "unit": "kJ/mol a bohr",
+   "out_of": "19"
+  },
+  {
+   "name": "the pull, rms",
+   "value": "0.00174",
+   "unit": "kJ/mol a bohr",
+   "out_of": "19"
+  },
+  {
+   "name": "missed by the older numbers, rms",
+   "value": "0.00128",
+   "unit": "kJ/mol a bohr",
+   "out_of": "19"
+  },
+  {
+   "name": "every side over",
+   "value": "12",
+   "unit": "bohr"
+  }
+ ],
+ "native": {
+  "id": "OWN.md, N3",
+  "label": "far"
+ }
+}

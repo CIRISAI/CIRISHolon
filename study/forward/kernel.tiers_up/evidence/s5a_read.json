@@ -1,0 +1,54 @@
+{
+ "module": "kernel_s5a.wasm",
+ "module_sha256": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192",
+ "slabs_sha256": "5714e514eb10a6d29ec7d17b7d4b456edf988d3d287a8ec7b7ebe0fca3cb31c2",
+ "past_sha256": "c4075b1d8c1a0d33f5d99bb89a6148812b360930b811d2a0c72667ab001fb3bd",
+ "results_sha256": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37",
+ "how": "the least squares of the slabs' kept sums by this maker's own normal equations; the last number of the second is a constant, kJ/mol a molecule",
+ "widths": [
+  0.024,
+  0.15
+ ],
+ "slabs": {
+  "ice240q": 16,
+  "liq300q": 16
+ },
+ "three_numbers": {
+  "line": [
+   0.862068,
+   1.325624,
+   1.499204
+  ],
+  "errors": [
+   0.013893,
+   0.049954,
+   0.011806
+  ],
+  "squares": 19.729124,
+  "numbers": 64
+ },
+ "with_a_constant": {
+  "line": [
+   0.854996,
+   1.324506,
+   1.50204,
+   -0.004501
+  ],
+  "errors": [
+   0.125453,
+   0.053704,
+   0.051389,
+   0.079352
+  ],
+  "squares": 19.725908,
+  "numbers": 64
+ },
+ "past": {
+  "solves": 1230,
+  "field": -0.028803,
+  "c9": 0.744006,
+  "triples": 28085,
+  "deep_rows": 274
+ },
+ "day": "2026-12-28"
+}

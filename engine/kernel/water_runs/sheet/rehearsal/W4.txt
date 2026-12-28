@@ -1,0 +1,5 @@
+W4: 14b40000 is the book's page, record 7 the law's; T0 610 K, scale 0.03
+W4 200.0 K: the cells inside 7.8395 ± none Å apart at 200.0 K
+W4 220.0 K: the cells inside 7.8216 ± none Å apart at 218.0 K
+W4 240.0 K: the cells inside 7.8522 ± none Å apart at 242.4 K
+W4: 600 molecules, 3200 steps, 83.16 ms of processor a step, 235 K at the end

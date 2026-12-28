@@ -1,0 +1,133 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.final.fresh",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "The final law's thirds foretell triples that they never saw. 10,874 fresh ones, solved by second order after the rows, are missed by 0.49 to 1.19 of what the rows' own folds leave out, shell by shell.",
+ "about": {
+  "what": "model",
+  "name": "triples of whole slabs of the kernel's water that no row of the final law holds, beside what its thirds give them"
+ },
+ "when": "1,288 of them are of the slabs of law 7's spread walk, ice at 240 K and the liquid at 300 K, and 9,586 more are of whole slabs. The thirds are read as second order has them, formed with no word of the arms and none past second order. So these triples judge neither of those two words. A shell is by the middle one of a triple's three sides, to 2.9, 3.2, 3.6, 4.0, 4.6 and 5.6 Å and past. In that order the 1,288 stand at 0.92, 0.94, 0.83, 0.99, 0.82, 1.19 and 0.96, and the 9,586 at 0.92, 0.85, 0.88, 0.85, 0.83, 0.68 and 0.49. A shell's bar is 1.5. The rows are drawn from the liquid, steam and the wall, and none is of ice. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2970ac5cb04b14bfac2a1331e183e02ad5b3937c32ef499647b0d3e61836174c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/gate5a.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a1697e2a0e86d2ac8c9085ebab8c242ec6543bc005ba7cccab7c20b692121731"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s5a_runs/fresh.json"
+   },
+   "how": "the 1,288, with their places"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5139e7e45610fbeccff27916251b28ee3f64ff5042f1ac968ad4a5679e6d0853"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s5a_runs/seconds.json"
+   },
+   "how": "the 9,586, with their places"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8fea23894f3280526c291e505e7ba85c50bcc9870bcd034d86ca99b99f113d61"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/map5a.json"
+   },
+   "how": "the rows, and who read each word"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.gate"
+   },
+   "how": "the gate, whose one red test is a cost"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the rows, formed before these triples were solved"
+  }
+ ],
+ "wrong_if": "gate5a.mjs, run again on these bytes, reads L11 red, or other triples of the same slabs are missed by more than 1.5 of what the folds leave out.",
+ "numbers": [
+  {
+   "name": "the least of a shell",
+   "value": "0.49",
+   "unit": "of the folds'",
+   "out_of": "10874"
+  },
+  {
+   "name": "the most of a shell",
+   "value": "1.19",
+   "unit": "of the folds'",
+   "out_of": "10874"
+  },
+  {
+   "name": "its bar",
+   "value": "1.5",
+   "unit": "of the folds'"
+  },
+  {
+   "name": "triples of the spread walk's slabs",
+   "value": "1288",
+   "unit": "triples"
+  },
+  {
+   "name": "triples of whole slabs more",
+   "value": "9586",
+   "unit": "triples"
+  }
+ ],
+ "native": {
+  "id": "EIGHT.md, L11",
+  "label": "fresh triples"
+ }
+}

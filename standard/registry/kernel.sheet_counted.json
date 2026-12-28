@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.sheet_counted",
   "name": "the cube's sheet with the nuclei's motion held in counts at every place it is laid from",
-  "plain": "The cube of water stands on a sheet of phases laid from a walk of the kernel's molecules, and in that walk the nuclei move as a classical body does. Real nuclei hold their motion in counts. S5n reads from a walk what the counts add. This chain hears it in the same steps from which the sheet is read, at every place, and puts it through one function of density and temperature for the fluid and one of volume and temperature for ice. The slopes of the two move the sheet's readings: its pressures, energies, volumes and the place where ice and liquid balance. The sheet is then laid as before. It is tested on answers that are known. Under the kernel's seventh law every place of the sheet is heard, and the counted sheet is laid. A published rigid water shows that the count takes more than path integrals do, by about a third of it on ice, so the counted sheet is neither a match with real water nor a miss.",
+  "plain": "The cube of water stands on a sheet of phases laid from a walk of the kernel's molecules, and in that walk the nuclei move as a classical body does. Real nuclei hold their motion in counts. S5n reads from a walk what the counts add. This chain hears it in the same steps from which the sheet is read, at every place, and puts it through one function of density and temperature for the fluid and one of volume and temperature for ice. The slopes of the two move the sheet's readings: its pressures, energies, volumes and the place where ice and liquid balance. The sheet is then laid as before. It is tested on answers that are known. Under the kernel's seventh law every place of the sheet is heard, and the counted sheet is laid. On the ice of a published rigid water the count takes 3.7% off the density, where published path integrals take 2.8 ± 0.4% off and the kernel's own ring of copies 3.22 ± 0.12%, so the counted sheet is neither a match with real water nor a miss. The count takes the walk's step of 5 fs for none and stands 5% over the count with the step right. With its heard rows restated, on trial, the counted liquid at 300 K and one atmosphere stands at 0.994 g/cm³, where the sheet has 0.992.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -42,7 +42,11 @@
     },
     {
       "path": "engine/kernel/COUNTED_RESULTS.md",
-      "quote": "At 240 K the count takes 3.7% off the density of its ice where nothing pushes. Published path integrals of that model take 2.8 ± 0.4% off, and a ring of eight copies on trial 2.76 ± 0.15%."
+      "quote": "At 240 K the count takes 3.7% off the density of its ice where nothing pushes. Published path integrals of that model take 2.8 ± 0.4% off, and the kernel's own ring of eight copies takes 3.22 ± 0.12%"
+    },
+    {
+      "path": "engine/kernel/COUNTED_RESULTS.md",
+      "quote": "**The counted column takes the walk's step for none, and its count stands 5% over the count with the step right (#546).**"
     },
     {
       "path": "engine/kernel/COUNTED_RESULTS.md",
@@ -259,7 +263,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+            "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
           },
           "quote": "under law 5 the state `0x6726e2bd7ada9450` and the bench `0x422b7c096df99670`, under law 7 `0xf4c880b003de1c7f` and `0xbd9d2020acea1e5a`; they and the book are the unheard walk's"
         },
@@ -285,7 +289,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+            "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
           },
           "quote": "ten sets with 0.3% of scatter and a wild row: 0.31 MPa and 0.005 kJ/mol, root mean square (bars 2 and 0.05)"
         },
@@ -311,7 +315,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+            "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
           },
           "quote": "`p_q` is `γ·ΔE/v` within 9.3e-9 (bar 1e-6)"
         },
@@ -337,7 +341,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+            "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
           },
           "quote": "within 2.7e-12 K of the functions' crossing, 18.3 K under the classical front (bar 1e-6 K)"
         },
@@ -357,7 +361,7 @@
           "path": "engine/kernel/COUNTED_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+            "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
           },
           "quote": "| the faults | `node count5v.mjs faults`: 13 of 13 caught |"
         }
@@ -431,12 +435,15 @@
     }
   },
   "not_claimed": [
-    "A match with real water, or a miss. On a published rigid water's ice the count takes 3.7% off the density where published path integrals take 2.8 ± 0.4.",
-    "The water's own answer to the count: how its structure gives way is read by a ring of copies and not here.",
+    "A match with real water, or a miss. On a published rigid water's ice the count takes 3.7% off the density where published path integrals take 2.8 ± 0.4% and the kernel's own ring of eight copies 3.22 ± 0.12%.",
+    "The water's own answer to the count: how its structure gives way is read by the ring of copies (kernel.ring_copies) and not here.",
+    "The walk's step in the count's weight. Each heard frequency is taken for the spring's own (issue #546). The sheet restated with the step right (kernel.count_step) is on trial.",
+    "Ice's volume and its heat in counts. The count moves the volume by one straight step on the classical crystal's stiffness, and three powers misread ice's heat (issue #548). On trial ice grows from 99 to 265 K by 1.11 ± 0.03 in 1e-4 a K with the whole settling, and by 1.62 ± 0.07 here.",
     "The errors of the counted column. They are the draws' scatter, and the functions miss the heard rows by about twice the rows' own.",
     "The gas's heat conduction and the flow's conductivities in counts: they are the classical ones."
   ],
   "owed": [
-    "A ring of copies of every nucleus in the kernel's own pass: the liquid at 300 K and the ice at 240 K under law 7."
+    "The liquid's own answer to the count at 300 K. The ring of copies has walked it (kernel.ring_copies), and its error of 0.9% of the density settles nothing.",
+    "The place of melting and every other row of law 7's sheet with the structure's own answer in it. The final law's sheet is walked so (kernel.kept_sheet). Of law 7 it reads the melting alone, by the free energies."
   ]
 }

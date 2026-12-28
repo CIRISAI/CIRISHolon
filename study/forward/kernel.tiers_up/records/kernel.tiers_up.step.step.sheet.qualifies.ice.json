@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.step.step.sheet.qualifies.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.step.sheet"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.counted.ice"
+ },
+ "because": "With the walk's step right, on trial, the ice melts at 254 K with 0.889 g/cm³, inside the errors of the counted ice."
+}

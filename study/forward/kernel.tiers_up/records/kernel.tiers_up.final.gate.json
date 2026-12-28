@@ -1,0 +1,138 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.final.gate",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "The gate of kernel_s5a.wasm reads 16 of 17 tests green in two whole runs and 17 in a third. The test that turns is the cost of a step of the walk: it is 1.056, 1.065 and 1.025 of the spread walk's module, and the bar is 1.05.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s5a.wasm at its gate, and the test of its walk's cost"
+ },
+ "when": "The tier has no referee of its own. Its text is the spread walk's: staged with law 7's numbers it is kernel_s5g.wasm by its 1,819,241 bytes, law 7's pins hold on that text at 333 records and 429 answers of the forming, and the module parts from it in the record's 25,376 bytes alone. A reading of the cost is the median of five processes. The first two runs are of one machine and the third is of another. In turn on the first the spread walk's module beside a copy of itself reads 0.995 ± 0.021, from 0.867 to 1.082, and this law beside it 1.030 ± 0.016, eight of each. On the other the copy reads 0.995 ± 0.007, from 0.947 to 1.007, and this law 1.016 ± 0.004, eight of each. So the stopwatch scatters by the bar's whole margin, and by the means this law's step costs 3.0 ± 1.6% and 1.6 ± 0.4% more. The bar is not moved, and the test is told red by the first two runs. The gate's form in CI reads neither this test nor the cost of the forming. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2970ac5cb04b14bfac2a1331e183e02ad5b3937c32ef499647b0d3e61836174c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/gate5a.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5g.wasm"
+   },
+   "how": "the module that the text is with law 7's numbers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.plants"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "that module held to its referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.bits"
+   },
+   "how": "law 7's pins"
+  }
+ ],
+ "wrong_if": "engine/kernel/gate5a.mjs, run again on these bytes, reads another test than the walk's cost red.",
+ "numbers": [
+  {
+   "name": "tests green in the first two whole runs",
+   "value": "16",
+   "unit": "tests",
+   "out_of": "17"
+  },
+  {
+   "name": "tests green in the third",
+   "value": "17",
+   "unit": "tests",
+   "out_of": "17"
+  },
+  {
+   "name": "the walk's cost, the first run",
+   "value": "1.056",
+   "unit": "of the spread walk's"
+  },
+  {
+   "name": "the second",
+   "value": "1.065",
+   "unit": "of the spread walk's"
+  },
+  {
+   "name": "the third",
+   "value": "1.025",
+   "unit": "of the spread walk's"
+  },
+  {
+   "name": "its bar",
+   "value": "1.05",
+   "unit": "of the spread walk's"
+  },
+  {
+   "name": "a module beside itself, the least",
+   "value": "0.867",
+   "unit": "of itself"
+  },
+  {
+   "name": "a module beside itself, the most",
+   "value": "1.082",
+   "unit": "of itself"
+  },
+  {
+   "name": "law 7's records equal by bits",
+   "value": "333",
+   "unit": "records",
+   "out_of": "333"
+  }
+ ],
+ "native": {
+  "id": "gate5a.mjs",
+  "label": "the gate and W4"
+ }
+}

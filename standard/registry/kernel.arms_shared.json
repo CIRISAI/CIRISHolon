@@ -1,0 +1,649 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.arms_shared",
+  "name": "what a water and its neighbours add when all of their arms answer each other, counted once, in the kernel",
+  "plain": "A water's arms grow when its neighbours pull them, and a longer arm pulls harder. S4m lets a water answer all of its neighbours at once with their own arms at rest. S4s solves how the sixteen nearest pull it with their arms as long as they stand, at 24 molecules of law 7's kept frames, each at two volumes, by 3,792 units of second order. The water answers that too, and half of what two waters would both count comes off. The shared answer is −0.261 ± 0.016 kJ/mol a molecule of ice at 240 K and −0.155 ± 0.024 of the liquid at 300 K. The pull of a molecule's own turning adds −0.281 ± 0.009 and −0.183 ± 0.017. The quiver of the neighbours' arms adds −0.036 ± 0.002 and −0.024 ± 0.004. One line of a constant and three numbers lays the level and the three on the words of pairs and triples. It leaves 0.0519 kJ/mol rms of the three at the 48 places. No walk takes these words.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the summed pull on one molecule's two arms and angle, what its sixteen nearest add to it with their own arms as long as they stand, by pairs and by triples, the twenty states of the lone water in which it answers, and the line's four numbers",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4s.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.arms_summed",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.arms_pulls",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_fine",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4S_RESULTS.md",
+      "quote": "The kernel lets a water and its neighbours answer each other's longer arms, and counts what two of them share once."
+    },
+    {
+      "path": "engine/kernel/S4S_RESULTS.md",
+      "quote": "One number serves both phases."
+    },
+    {
+      "path": "engine/kernel/S4S_RESULTS.md",
+      "quote": "One line for both phases so lays the two levels 0.061 kJ/mol apart from where they stand, and 0.080 on the classical frames."
+    },
+    {
+      "path": "engine/kernel/S4S_RESULTS.md",
+      "quote": "No walk takes these words, and law 7's rows hold S4r's."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what the calls of 48 places, the states, a molecule, the rows of words and the line return, and the record's digest"
+    },
+    {
+      "id": "growth",
+      "reads": "the mean growths of the state in 200 pulls, beside the gate's own differences of the answer"
+    },
+    {
+      "id": "shared",
+      "reads": "the levels of drawn linear arms, half of what two share off, beside their joint energy"
+    },
+    {
+      "id": "passes",
+      "reads": "the shared answer of 48 places by the ratio of two growths, beside the added pull stretched by hand to its end"
+    },
+    {
+      "id": "solves",
+      "reads": "the shared answer of each phase by both ways to cut a triple's part"
+    },
+    {
+      "id": "line",
+      "reads": "what the line leaves of the shared answer and the turning at 48 places"
+    },
+    {
+      "id": "words",
+      "reads": "the words of a body's rows, beside the line on its molecules"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the module is its pins on the 48 places' states, gains, turnings, the line and the record; S4m's M0 is green on it"
+          },
+          "budget": {
+            "quantity": "what the module answers to the calls of the shared answer, its line, its words and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4s.json, by holon-kernel-ref's examples/pin4s.rs)",
+            "over": "six states, 48 places by two spreads, the line and its record, a molecule's 127 calls, 22 rows by both forms and 23 refusals, and S4m's own bits on this module"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "growth/own_slope",
+      "readers": [
+        {
+          "id": "own_slope",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "on 200 pulls a growth is the slope of `A20` with the pull, by the gate's own differences, within 1e-7 bohr"
+          },
+          "budget": {
+            "quantity": "a mean growth by the module, less the slope of its answer with that pull by the gate's own differences, in bohr: the largest of 200 pulls and three coordinates",
+            "bound": 1e-7,
+            "unit": "absolute"
+          },
+          "reads": [
+            "growth"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "shared/joint_energy",
+      "readers": [
+        {
+          "id": "joint_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the gate's own exact joint energy is the sum of the arms' levels less half of what two share within 1e-12"
+          },
+          "budget": {
+            "quantity": "the sum of a set's levels as the module counts them once, less the gate's own joint energy of the set, in hartree: the largest of 200 drawn sets",
+            "bound": 1e-12,
+            "unit": "absolute"
+          },
+          "reads": [
+            "shared"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "passes/by_hand",
+      "readers": [
+        {
+          "id": "by_hand",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "G by the ratio stands within 0.01 kJ/mol of G with the added pull stretched by hand to its end"
+          },
+          "budget": {
+            "quantity": "the shared answer and the spread's part by the module, less the gate's with the added pull stretched to the arms that it gives itself, in kJ/mol: the largest of 48 places by two spreads",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "passes"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "solves/other_cut",
+      "readers": [
+        {
+          "id": "other_cut",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the two ways to cut a triple's part give the shared answer's mean of each phase within 0.02 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the mean of the shared answer over a phase's molecules with each body in its own functions, less that with every part in the triple's, in kJ/mol: the larger of two phases",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "solves"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "line/places_left",
+      "readers": [
+        {
+          "id": "places_left",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "it leaves 0.06 kJ/mol rms of the 48 places' numbers, the shared answer, the turning and the spread, at the most"
+          },
+          "budget": {
+            "quantity": "the rms over the 48 places of the shared answer, the turning and the spread less their lines on the places' words, in kJ/mol",
+            "bound": 0.06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "line"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "words/own_molecules",
+      "readers": [
+        {
+          "id": "own_molecules",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the words of a body's rows under 14 bohr summed, form 0, are the line on its molecules within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the sum of the words of the rows of 24 waters, less the line without its constant on each molecule's own calls, in kJ/mol",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "words"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the module is its pins on the 48 places' states, gains, turnings, the line and the record; S4m's M0 is green on it"
+          },
+          "budget": {
+            "quantity": "what the module answers to the calls of the shared answer, its line, its words and its refusals, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4s.json, by holon-kernel-ref's examples/pin4s.rs)",
+            "over": "six states, 48 places by two spreads, the line and its record, a molecule's 127 calls, 22 rows by both forms and 23 refusals, and S4m's own bits on this module"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "own_slope",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "on 200 pulls a growth is the slope of `A20` with the pull, by the gate's own differences, within 1e-7 bohr"
+          },
+          "budget": {
+            "quantity": "a mean growth by the module, less the slope of its answer with that pull by the gate's own differences, in bohr: the largest of 200 pulls and three coordinates",
+            "bound": 1e-7,
+            "unit": "absolute"
+          },
+          "reads": [
+            "growth"
+          ]
+        },
+        {
+          "id": "joint_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the gate's own exact joint energy is the sum of the arms' levels less half of what two share within 1e-12"
+          },
+          "budget": {
+            "quantity": "the sum of a set's levels as the module counts them once, less the gate's own joint energy of the set, in hartree: the largest of 200 drawn sets",
+            "bound": 1e-12,
+            "unit": "absolute"
+          },
+          "reads": [
+            "shared"
+          ]
+        },
+        {
+          "id": "by_hand",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "G by the ratio stands within 0.01 kJ/mol of G with the added pull stretched by hand to its end"
+          },
+          "budget": {
+            "quantity": "the shared answer and the spread's part by the module, less the gate's with the added pull stretched to the arms that it gives itself, in kJ/mol: the largest of 48 places by two spreads",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "passes"
+          ]
+        },
+        {
+          "id": "other_cut",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the two ways to cut a triple's part give the shared answer's mean of each phase within 0.02 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the mean of the shared answer over a phase's molecules with each body in its own functions, less that with every part in the triple's, in kJ/mol: the larger of two phases",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "solves"
+          ]
+        },
+        {
+          "id": "places_left",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "it leaves 0.06 kJ/mol rms of the 48 places' numbers, the shared answer, the turning and the spread, at the most"
+          },
+          "budget": {
+            "quantity": "the rms over the 48 places of the shared answer, the turning and the spread less their lines on the places' words, in kJ/mol",
+            "bound": 0.06,
+            "unit": "absolute"
+          },
+          "reads": [
+            "line"
+          ]
+        },
+        {
+          "id": "own_molecules",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SHARED.md",
+            "quote": "the words of a body's rows under 14 bohr summed, form 0, are the line on its molecules within 1e-9 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the sum of the words of the rows of 24 waters, less the line without its constant on each molecule's own calls, in kJ/mol",
+            "bound": 1e-9,
+            "unit": "absolute"
+          },
+          "reads": [
+            "words"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4s on kernel_s4s.wasm, S4m's module with the memory's map forked and two fragments more: law 7's kept frames, ice at 240 K and the liquid at 300 K, 12 molecules of each at lengths scaled by e^−0.015 and e^+0.015; second order in aug-cc-pVDZ; the sixteen nearest, and two of them where one is under 6.8 bohr; the neighbours' arms as long as the formed pull holds them; the answer is the lowest of twenty of the lone water's states after ten sweeps of turns; the turning's slope 3.40 kJ/mol a bohr; the spread's two numbers 0.3301 and 0.6389 a bohr, the means of six places; the level's list 608 molecules of the spread walk's frames under law 7, each at three volumes; binary64, one operation at a time; the gate's run of 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "six states, 48 places by the record's spread and by a laid one, the line, the record, a molecule's 127 calls and 22 rows are the referee's by bits; M0 green"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "growth/own_slope",
+        "of": "reader",
+        "reader": "own_slope"
+      },
+      "bound": {
+        "value": 1.7e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "200 pulls: a growth 1.7e-11 off the slope of the answer; no answer off S4m's bits"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "shared/joint_energy",
+        "of": "reader",
+        "reader": "joint_energy"
+      },
+      "bound": {
+        "value": 8.7e-19,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "200 drawn sets of linear arms: the joint energy 8.7e-19 off; equal arms by the ratio 8.7e-19 off"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "passes/by_hand",
+        "of": "reader",
+        "reader": "by_hand"
+      },
+      "bound": {
+        "value": 0.0058,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "e 0.101 at the most; the ratio 5.8e-3 kJ/mol off the pull stretched by hand"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "solves/other_cut",
+        "of": "reader",
+        "reader": "other_cut"
+      },
+      "bound": {
+        "value": 0.0018,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "3,792 units stand; the other cut moves a mean by 0.0018 kJ/mol; the first pass 0.0014 off the trial's and its slope 0.023"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "line/places_left",
+        "of": "reader",
+        "reader": "places_left"
+      },
+      "bound": {
+        "value": 0.0519,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "0.0519 kJ/mol rms is left of the 48 places and 0.0001 of a phase's mean; F at either end moves a mean by 0.0175"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "words/own_molecules",
+        "of": "reader",
+        "reader": "own_molecules"
+      },
+      "bound": {
+        "value": 9.4e-13,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "2,300 rows of 24 waters: 9.4e-13 kJ/mol off the line on their molecules; 1,522 rows by 0, 1, 1, 1 are S4r's words by bits"
+        },
+        {
+          "gate": "the kernel, S4s: the committed kernel_s4s.wasm meets the referee's pins (pins4s.sha256; S4s 8 of 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4s.mjs, one edit each of 9t_shared4.wat, in the state, in the shared answer and its half, in the spread, in the turning, in the line and in the words; a fault is caught when a test that is green with no fault is red",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4S_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+          },
+          "quote": "**Planted faults**, `node plants4s.mjs`: 13 of 13 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ice_shared_answer": {
+      "value": -0.261,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **the shared answer at its end** | **−0.261 ± 0.016** | **−0.155 ± 0.024** |"
+      }
+    },
+    "liquid_shared_answer": {
+      "value": -0.155,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **the shared answer at its end** | **−0.261 ± 0.016** | **−0.155 ± 0.024** |"
+      }
+    },
+    "ice_turning": {
+      "value": -0.281,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **what the turning adds** | **−0.281 ± 0.009** | **−0.183 ± 0.017** |"
+      }
+    },
+    "liquid_turning": {
+      "value": -0.183,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **what the turning adds** | **−0.281 ± 0.009** | **−0.183 ± 0.017** |"
+      }
+    },
+    "line_constant": {
+      "value": -0.2483,
+      "unit": "kJ/mol a molecule",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
+      }
+    },
+    "line_pairs": {
+      "value": 0.5395,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
+      }
+    },
+    "line_triples_of_two_pulls": {
+      "value": 1.6222,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
+      }
+    },
+    "line_triples_own": {
+      "value": 1.5394,
+      "unit": "relative",
+      "source": {
+        "path": "engine/kernel/S4S_RESULTS.md",
+        "quote": "| **the line** | **−0.2483** | **0.5395** | **1.6222** | **1.5394** |"
+      }
+    }
+  },
+  "not_claimed": [
+    "A term of law 7: its rows hold S4r's words, and no walk takes these.",
+    "A number of the neighbours' spread for each phase: r2 reads 0.43 and 0.45 a bohr at the two places of ice and 0.21 to 0.35 at the four of the liquid, and the record holds the mean of the six.",
+    "What four waters add to the added pull past their triples, and arms that walk.",
+    "The level of either phase from one line: at their own volume the level's own line leaves 0.029 kJ/mol a molecule in the mean of ice and −0.032 in the liquid's.",
+    "A planted fault in the hosts' own lines: every fault is in the module's text."
+  ],
+  "owed": [
+    "A walk of law 7 with these words, ice at 240 K and the liquid at 300 K."
+  ]
+}

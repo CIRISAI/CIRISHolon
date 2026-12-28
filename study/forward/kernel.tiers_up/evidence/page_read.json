@@ -1,0 +1,571 @@
+{
+ "how": "this maker's own reading of the page: its copies beside the tree's files, the two columns that its program read from the two sheets beside the builder's numbers, the log of the zoom's states, the air's law by the page's own function, and the lists of the planted faults beside their logs",
+ "copies": [
+  {
+   "file": "kernel_s5h.wasm",
+   "of": "engine/kernel/kernel_s5h.wasm",
+   "bytes": 302945,
+   "sha256": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
+  },
+  {
+   "file": "kernel_s5g.wasm",
+   "of": "engine/kernel/kernel_s5g.wasm",
+   "bytes": 1819241,
+   "sha256": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+  },
+  {
+   "file": "kernel_s5t.wasm",
+   "of": "engine/kernel/kernel_s5t.wasm",
+   "bytes": 80704,
+   "sha256": "f7b3a19ae08661b1181466e8385cc0e6ddc9426463573cb8a823ec0c82f55ebc"
+  },
+  {
+   "file": "kernel_s5f.wasm",
+   "of": "engine/kernel/kernel_s5f.wasm",
+   "bytes": 117268,
+   "sha256": "22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76"
+  },
+  {
+   "file": "sheet5.bin",
+   "of": "engine/kernel/sheet5.bin",
+   "bytes": 2118808,
+   "sha256": "1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d"
+  },
+  {
+   "file": "sheet5v.bin",
+   "of": "engine/kernel/water_runs/sheet/final/out/sheet5v.bin",
+   "bytes": 2742544,
+   "sha256": "d050820eb70a1d3e2696dd126d3110502ba3ce84ca8f0aa0fd9bd883f641f2e5"
+  },
+  {
+   "file": "own-law.bin",
+   "of": "engine/kernel/water_runs/sheet/final/law.bin",
+   "bytes": 25376,
+   "sha256": "60ff1834280d3a9f478378db06875051ff8d01a0839d2fca24e54dfecf8875f8"
+  }
+ ],
+ "table": [
+  {
+   "name": "Ice weighs, where it melts",
+   "unit": "kg/m³",
+   "real": 916.721,
+   "own": 913.572,
+   "printed": [
+    "917",
+    "914"
+   ],
+   "off": -0.3,
+   "off_in": "%",
+   "percent": -0.34
+  },
+  {
+   "name": "Water weighs, at 300 K",
+   "unit": "kg/m³",
+   "real": 996.557,
+   "own": 1011.952,
+   "printed": [
+    "997",
+    "1,012"
+   ],
+   "off": 1.5,
+   "off_in": "%",
+   "percent": 1.54
+  },
+  {
+   "name": "Ice melts at",
+   "unit": "K",
+   "real": 273.152,
+   "own": 268.564,
+   "printed": [
+    "273",
+    "269"
+   ],
+   "off": -4,
+   "off_in": "K, of the printed numbers",
+   "percent": -1.68
+  },
+  {
+   "name": "Water boils at",
+   "unit": "K",
+   "real": 373.125,
+   "own": 374.304,
+   "printed": [
+    "373",
+    "374"
+   ],
+   "off": 1,
+   "off_in": "K, of the printed numbers",
+   "percent": 0.32
+  },
+  {
+   "name": "Water and steam are one above",
+   "unit": "K",
+   "real": 647.096,
+   "own": 649.231,
+   "printed": [
+    "647",
+    "649"
+   ],
+   "off": 2,
+   "off_in": "K, of the printed numbers",
+   "percent": 0.33
+  },
+  {
+   "name": "and above",
+   "unit": "atm",
+   "real": 217.755,
+   "own": 199.774,
+   "printed": [
+    "218",
+    "200"
+   ],
+   "off": -8.3,
+   "off_in": "%",
+   "percent": -8.26
+  },
+  {
+   "name": "Heat that boils 1 kg away",
+   "unit": "kJ",
+   "real": 2256.47,
+   "own": 2241.358,
+   "printed": [
+    "2,256",
+    "2,241"
+   ],
+   "off": -0.7,
+   "off_in": "%",
+   "percent": -0.67
+  },
+  {
+   "name": "Heat that warms 1 kg by 1 K",
+   "unit": "kJ",
+   "real": 4.18086,
+   "own": 3.83713,
+   "printed": [
+    "4.18",
+    "3.84"
+   ],
+   "off": -8.2,
+   "off_in": "%",
+   "percent": -8.22
+  },
+  {
+   "name": "Swells, for 1 K of warming at 300 K",
+   "unit": "in 10,000",
+   "real": 2.7402,
+   "own": 4.4348,
+   "printed": [
+    "2.7",
+    "4.4"
+   ],
+   "off": 61.8,
+   "off_in": "%",
+   "percent": 61.84
+  }
+ ],
+ "beside_the_builder": [
+  {
+   "name": "the boiling at 1 atm, K",
+   "page": 374.3035,
+   "builder": 374.2526
+  },
+  {
+   "name": "the melting at 1 atm, K",
+   "page": 268.5636,
+   "builder": 268.5638
+  },
+  {
+   "name": "the weight at 300 K, kg/m³",
+   "page": 1011.9524,
+   "builder": 1011.9634
+  },
+  {
+   "name": "the swelling at 300 K, 1 in 10,000 a K",
+   "page": 4.4348,
+   "builder": 4.443
+  }
+ ],
+ "slider_ends_at_K": 640,
+ "one_fluid_above_K": 649.2,
+ "law": "aa5b41eeeec36cc5",
+ "states": [
+  {
+   "state": "ice 205",
+   "molecules": 360,
+   "kelvin": 205,
+   "heat_off_percent": 0.05,
+   "kg_m3": 936.51,
+   "of_kg_m3": 919.7,
+   "weight_off_percent": 1.8,
+   "drift_j_mol": 2.3,
+   "swing_j_mol": 59
+  },
+  {
+   "state": "ice 230",
+   "molecules": 360,
+   "kelvin": 230,
+   "heat_off_percent": 0.09,
+   "kg_m3": 932.44,
+   "of_kg_m3": 917.3,
+   "weight_off_percent": 1.7,
+   "drift_j_mol": 2.1,
+   "swing_j_mol": 88
+  },
+  {
+   "state": "ice melting",
+   "molecules": 360,
+   "kelvin": 268.4,
+   "heat_off_percent": 0.19,
+   "kg_m3": 926.86,
+   "of_kg_m3": 913.6,
+   "weight_off_percent": 1.5,
+   "drift_j_mol": 6.5,
+   "swing_j_mol": 101
+  },
+  {
+   "state": "ice light",
+   "molecules": 360,
+   "kelvin": 270,
+   "heat_off_percent": -0.33,
+   "kg_m3": 922.13,
+   "of_kg_m3": 907,
+   "weight_off_percent": 1.7,
+   "drift_j_mol": 2.1,
+   "swing_j_mol": 94
+  },
+  {
+   "state": "ice heavy",
+   "molecules": 360,
+   "kelvin": 205,
+   "heat_off_percent": 0.1,
+   "kg_m3": 941.67,
+   "of_kg_m3": 933,
+   "weight_off_percent": 0.9,
+   "drift_j_mol": -0.6,
+   "swing_j_mol": 92
+  },
+  {
+   "state": "water cold",
+   "molecules": 360,
+   "kelvin": 266,
+   "heat_off_percent": 0.3,
+   "kg_m3": 1018.4,
+   "of_kg_m3": 1020.7,
+   "weight_off_percent": -0.2,
+   "drift_j_mol": -0.6,
+   "swing_j_mol": 71
+  },
+  {
+   "state": "water 300",
+   "molecules": 360,
+   "kelvin": 300,
+   "heat_off_percent": 0.33,
+   "kg_m3": 1019.5,
+   "of_kg_m3": 1012,
+   "weight_off_percent": 0.7,
+   "drift_j_mol": -6,
+   "swing_j_mol": 68
+  },
+  {
+   "state": "water 414",
+   "molecules": 360,
+   "kelvin": 414,
+   "heat_off_percent": 0.07,
+   "kg_m3": 959.2,
+   "of_kg_m3": 932.2,
+   "weight_off_percent": 2.9,
+   "drift_j_mol": 7.7,
+   "swing_j_mol": 95
+  },
+  {
+   "state": "water 450",
+   "molecules": 360,
+   "kelvin": 450,
+   "heat_off_percent": 0.2,
+   "kg_m3": 918.59,
+   "of_kg_m3": 898,
+   "weight_off_percent": 2.3,
+   "drift_j_mol": 2.1,
+   "swing_j_mol": 83
+  },
+  {
+   "state": "water 473",
+   "molecules": 360,
+   "kelvin": 473,
+   "heat_off_percent": -0.11,
+   "kg_m3": 895.66,
+   "of_kg_m3": 873.3,
+   "weight_off_percent": 2.6,
+   "drift_j_mol": 7.2,
+   "swing_j_mol": 110
+  },
+  {
+   "state": "water 523",
+   "molecules": 360,
+   "kelvin": 523,
+   "heat_off_percent": -0.06,
+   "kg_m3": 832.05,
+   "of_kg_m3": 808.9,
+   "weight_off_percent": 2.9,
+   "drift_j_mol": -1.5,
+   "swing_j_mol": 89
+  },
+  {
+   "state": "water 565",
+   "molecules": 360,
+   "kelvin": 565,
+   "heat_off_percent": 0.12,
+   "kg_m3": 756.63,
+   "of_kg_m3": 735.9,
+   "weight_off_percent": 2.8,
+   "drift_j_mol": -4.7,
+   "swing_j_mol": 107
+  },
+  {
+   "state": "water cold pressed",
+   "molecules": 360,
+   "kelvin": 270,
+   "heat_off_percent": -0.22,
+   "kg_m3": 1046.9,
+   "of_kg_m3": 1062,
+   "weight_off_percent": -1.4,
+   "drift_j_mol": 0.9,
+   "swing_j_mol": 86
+  },
+  {
+   "state": "water 300 pressed",
+   "molecules": 360,
+   "kelvin": 300,
+   "heat_off_percent": 0.03,
+   "kg_m3": 1024.4,
+   "of_kg_m3": 1039.6,
+   "weight_off_percent": -1.5,
+   "drift_j_mol": 7.2,
+   "swing_j_mol": 63
+  },
+  {
+   "state": "water 450 pressed",
+   "molecules": 360,
+   "kelvin": 450,
+   "heat_off_percent": 0.02,
+   "kg_m3": 926.32,
+   "of_kg_m3": 935.6,
+   "weight_off_percent": -1,
+   "drift_j_mol": 8.1,
+   "swing_j_mol": 117
+  },
+  {
+   "state": "water 565 thin",
+   "molecules": 360,
+   "kelvin": 565,
+   "heat_off_percent": 0.02,
+   "kg_m3": 753.69,
+   "of_kg_m3": 721,
+   "weight_off_percent": 4.5,
+   "drift_j_mol": -1.3,
+   "swing_j_mol": 86
+  },
+  {
+   "state": "steam 400 thin",
+   "molecules": 120,
+   "kelvin": 400,
+   "heat_off_percent": 0.17,
+   "kg_m3": 13.1,
+   "of_kg_m3": 13.1,
+   "weight_off_percent": 0,
+   "drift_j_mol": 8.2,
+   "swing_j_mol": 38
+  },
+  {
+   "state": "steam 500",
+   "molecules": 120,
+   "kelvin": 500,
+   "heat_off_percent": -0.02,
+   "kg_m3": 14,
+   "of_kg_m3": 14,
+   "weight_off_percent": 0,
+   "drift_j_mol": 3.5,
+   "swing_j_mol": 24
+  },
+  {
+   "state": "steam 565",
+   "molecules": 360,
+   "kelvin": 565,
+   "heat_off_percent": 0.11,
+   "kg_m3": 50,
+   "of_kg_m3": 50,
+   "weight_off_percent": 0,
+   "drift_j_mol": 0.9,
+   "swing_j_mol": 38
+  },
+  {
+   "state": "steam 640",
+   "molecules": 360,
+   "kelvin": 640,
+   "heat_off_percent": -0.03,
+   "kg_m3": 60,
+   "of_kg_m3": 60,
+   "weight_off_percent": 0,
+   "drift_j_mol": 7.9,
+   "swing_j_mol": 48
+  },
+  {
+   "state": "steam 600",
+   "molecules": 360,
+   "kelvin": 600,
+   "heat_off_percent": 0.03,
+   "kg_m3": 80,
+   "of_kg_m3": 80,
+   "weight_off_percent": 0,
+   "drift_j_mol": 1.8,
+   "swing_j_mol": 44
+  },
+  {
+   "state": "steam 640 heavy",
+   "molecules": 360,
+   "kelvin": 640,
+   "heat_off_percent": 0.12,
+   "kg_m3": 121,
+   "of_kg_m3": 121,
+   "weight_off_percent": 0,
+   "drift_j_mol": -5,
+   "swing_j_mol": 58
+  }
+ ],
+ "thin_steam_states_of_the_model": 8,
+ "air": {
+  "places": 72,
+  "places_within_kj_mol": 3.6e-12,
+  "virials": [
+   {
+    "pair": "N2 N2",
+    "kelvin": [
+     273.15,
+     300,
+     373.15
+    ],
+    "page_cm3_mol": [
+     -11.6717,
+     -5.7657,
+     5.3882
+    ],
+    "sent_cm3_mol": [
+     -11.6671,
+     -5.7615,
+     5.3915
+    ]
+   },
+   {
+    "pair": "N2 O2",
+    "kelvin": [
+     273.15,
+     300,
+     373.15
+    ],
+    "page_cm3_mol": [
+     -16.5124,
+     -10.4841,
+     0.8946
+    ],
+    "sent_cm3_mol": [
+     -16.5094,
+     -10.4813,
+     0.8968
+    ]
+   },
+   {
+    "pair": "O2 O2",
+    "kelvin": [
+     273.15,
+     300,
+     373.15
+    ],
+    "page_cm3_mol": [
+     -17.6178,
+     -11.7061,
+     -0.5703
+    ],
+    "sent_cm3_mol": [
+     -17.6166,
+     -11.7049,
+     -0.5693
+    ]
+   },
+   {
+    "pair": "N2 Ar",
+    "kelvin": [
+     273.15,
+     300,
+     373.15
+    ],
+    "page_cm3_mol": [
+     -16.246,
+     -10.321,
+     0.8702
+    ],
+    "sent_cm3_mol": [
+     -16.2429,
+     -10.3182,
+     0.8725
+    ]
+   },
+   {
+    "pair": "O2 Ar",
+    "kelvin": [
+     273.15,
+     300,
+     373.15
+    ],
+    "page_cm3_mol": [
+     -21.1532,
+     -15.0213,
+     -3.4543
+    ],
+    "sent_cm3_mol": [
+     -21.1504,
+     -15.0188,
+     -3.4523
+    ]
+   },
+   {
+    "pair": "Ar Ar",
+    "kelvin": [
+     273.15,
+     300,
+     373.15
+    ],
+    "page_cm3_mol": [
+     -20.7986,
+     -14.7713,
+     -3.4017
+    ],
+    "sent_cm3_mol": [
+     -20.7961,
+     -14.7691,
+     -3.3999
+    ]
+   }
+  ],
+  "states": 10
+ },
+ "faults": {
+  "two_waters": 42,
+  "older": 85,
+  "older_run_on_the_page_as_it_stands": [
+   "an element the script asks for is taken out of the page",
+   "one byte of the page's flow module is changed",
+   "the engine calls a name the flow module does not have",
+   "the pool is laid 0.45 of the box deep",
+   "the guards are not set",
+   "heat's clock runs a quarter faster",
+   "the held top face is told to the kernel as the floor",
+   "a cell's mass is read from its low word alone",
+   "the air's pressure moves twice as fast",
+   "the triple point's scene has no step that makes ice",
+   "a step's end is read from numbers taken under other controls",
+   "a read that left the sheet stops the engine"
+  ]
+ },
+ "lines_of_the_check": 119,
+ "day": "2026-12-28"
+}

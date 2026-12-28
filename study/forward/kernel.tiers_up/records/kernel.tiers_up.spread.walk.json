@@ -1,0 +1,118 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.spread.walk",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "The kernel walks each rigid water by the mean of the law's pushes at two places, to both sides of its own by a width times a draw. With widths of zero the walk is the seventh law's by bits. In a spring it holds the counted place and energy within 7.5e-14 of their closed forms.",
+ "about": {
+  "what": "model",
+  "name": "a walk of the kernel's water that keeps the spread of its nuclei"
+ },
+ "when": "A side is a shift along the box's axes and a turn about the molecule's own. Travel and the three turnings have a bath each, and a bath's noise is drawn in the middle of the move. The widths are handed over, or they are each molecule's own by the springs that its two sides show. The pushes are the slope of the spread potential within 9.4e-8 of the largest. Coins are the default draw. Each molecule draws its own spread, so a motion that neighbours share is counted by each of them. On the seventh law's ice at 240 K that is 0.06 to 0.07% of the density, on trial. No number of the seventh law, of the cube's sheet or of the page is moved. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5G_RESULTS.md"
+   },
+   "how": "the record of the gate's readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94cb21fe16da25216d3591fcfdc470ab9c3dc95ef68ce196334790c18b35cdd7"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/gate5g.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5g.wasm"
+   },
+   "how": "the module that walked"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7e7de63706081dd782bb70af0033b20a7badde4b1eb39bb67177fe907c58605c"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/briefs/SPREAD.md"
+   },
+   "how": "the walk step by step, and the tests' bars"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the walk that it equals at widths of zero"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.spread_spring"
+   },
+   "how": "the mean of two sides holds a spring's count"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.bath_middle"
+   },
+   "how": "a draw in the middle of the move holds a spring's places"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law that is asked twice"
+  }
+ ],
+ "wrong_if": "gate5g.mjs, run again on these bytes, reads T1 or T2 red.",
+ "numbers": [
+  {
+   "name": "the pushes off the slope, the most",
+   "value": "0.000000094",
+   "unit": "of the largest push"
+  },
+  {
+   "name": "a spring off its closed forms, the most",
+   "value": "0.000000000000075",
+   "unit": "of the closed form"
+  }
+ ],
+ "native": {
+  "id": "SPREAD.md, T1 and T2",
+  "label": "the spread"
+ }
+}

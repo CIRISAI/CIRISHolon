@@ -1,0 +1,177 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lag.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "In the kernel's own liquid in a bath at 300 K the electrons' lag binds a molecule by 0.119 ± 0.005 kJ/mol. With deuterium in the place of hydrogen it binds it by 0.058 ± 0.002.",
+ "about": {
+  "what": "model",
+  "name": "the electrons' lag in the kernel's own liquid at 300 K"
+ },
+ "when": "Each nucleus is moved 2^-7 bohr to each side along each axis, and the mean field is solved at both places in aug-cc-pVDZ, 41 functions a water, declared. The nuclei weigh what their words count, 1, 2 and 16 u. No lag past the mean field is in it. A molecule takes half of the part of each of its pairs under 7.4 Å, by the form of 213 solved pairs. The places are 20 frames of 1,200 waters at 1.017 g/cm³, walked by the seventh law, whose electrons are solved with the nuclei standing still. The error is the form's doubt. What three waters add to their pairs is left out. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
+   },
+   "how": "the record of the solves and of the hearing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8bcc0173fed01f21b31a28d62ff21c081a7978d37ad7240548c8913ff468619"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/hear4g.mjs"
+   },
+   "how": "the program that hears the form on the kept frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3af6df91995e2a64c2416892a9bd8dabcd8b1a5dbce9314be051481aa9866c83"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/heard.json"
+   },
+   "how": "what was heard, walk by walk"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "20cecb615a8e1dac20c7cd96f4a8cb2f7ab6abcd8d66cfd65284c92f840fdb9f"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/form.json"
+   },
+   "how": "the form of a pair's part, with what its folds leave out"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "97676150d815804ee977dfc7e1ab0e361761d3218e8214b89e5a9e71ee5dddb4"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/walk_liquid_0.88.json"
+   },
+   "how": "a walk's frames, with their densities"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "519e980c6234e7a8cdf5f80297363bf1e69590261c19063e7309edfc8bf38d90"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/walk_liquid_0.88.f32"
+   },
+   "how": "the places in its frames"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6b0f6db097fbde12b6a2fd0a991dd892d193de1153b1af3a6d4a9f5e888439e1"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/walk4g.mjs"
+   },
+   "how": "the program that walked them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s5s.wasm"
+   },
+   "how": "the law that walked them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.lag.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.lag.form"
+   },
+   "how": "the form that is heard"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.lag.three"
+   },
+   "how": "why pairs are enough"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law of the walked places"
+  }
+ ],
+ "wrong_if": "hear4g.mjs, run again on the kept frames, reads another number, or frames of another walk of the same law read one off by three of these errors.",
+ "numbers": [
+  {
+   "name": "the lag a molecule",
+   "value": "-0.119",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error",
+   "value": "0.005",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "with deuterium",
+   "value": "-0.058",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, deuterium",
+   "value": "0.002",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "density of the places",
+   "value": "1.017",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "LAG.md, FG5",
+  "label": "the liquid"
+ }
+}

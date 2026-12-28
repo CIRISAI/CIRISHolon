@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.spread.spread.energy.qualifies.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.spread.energy"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.spread.ice"
+ },
+ "because": "The walks whose density meets its bar miss the bar of their energy."
+}

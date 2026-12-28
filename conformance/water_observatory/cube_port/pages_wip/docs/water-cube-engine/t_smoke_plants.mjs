@@ -19,6 +19,11 @@ const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'do
   `${ENG}/cube_k.mjs`, `${ENG}/cube_fields.mjs`,
   `${ENG}/atoms/check_runs.mjs`, `${ENG}/atoms/runs.list`, `${ENG}/atoms/runs_long.list`,
   ...fs.readdirSync(path.join(ROOT, ENG, 'atoms/runs')).filter((f) => f.endsWith('.txt')).map((f) => `${ENG}/atoms/runs/${f}`)];
+// the two waters' files, which the check's item 10 (smoke-waters.mjs) reads
+for (const f of [...fs.readdirSync(path.join(ROOT, 'docs/water-cube')).map((x) => `docs/water-cube/${x}`),
+  'engine/kernel/kernel_s5g.wasm', 'engine/kernel/water_runs/page/own_runs.mjs', 'engine/kernel/water_runs/page/own_runs.txt', 'engine/kernel/water_runs/page/air.mjs',
+  ...fs.readdirSync(path.join(ROOT, 'engine/kernel')).filter((x) => x.endsWith('.mjs')).map((x) => `engine/kernel/${x}`),
+  'engine/kernel/kernel_s5h.wasm', 'engine/kernel/pins5h.sha256', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json', 'engine/kernel/live5h/own/widen.json']) if (!FILES.includes(f) && (!f.endsWith('widen.json') || fs.existsSync(path.join(ROOT, f)))) FILES.push(f);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cube-smoke-'));
 const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } };
 const run = () => { const r = spawnSync(process.execPath, [path.join(tmp, 'docs/water-cube/smoke.mjs')], { encoding: 'utf8' }); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')) }; };
@@ -99,7 +104,7 @@ const PLANTS = [
     () => { edit(`${ENG}/page/walk_worker_tail.js`, 'F.M[ci] * F.XI[ci], F.ICE[ci]);', 'F.M[ci] * F.XI[ci], 2);'); rebuild(); }],
   // ---- the molecules ----
   ['the page takes a name cube-molecules.js does not have', /every name the page takes from cube-molecules\.js is there/,
-    () => edit('docs/water-cube/index.html', 'import { molVerdict, startOf, boxWidth, iceName, createMolecules }', 'import { molVerdict, startOf, boxWide, iceName, createMolecules }')],
+    () => edit('docs/water-cube/index.html', 'import { molVerdict, startOf, boxWidth, iceName,', 'import { molVerdict, startOf, boxWide, iceName,')],
   ['the water model\'s oxygen is a tenth of an angstrom wider', /the molecule engine's numbers are the published models'/,
     () => edit('docs/water-cube/cube-atoms.js', "{ name: 'water O', sig: 3.1589,", "{ name: 'water O', sig: 3.2589,")],
   ['the engine steps 4 fs at a time', /the molecule engine's numbers are the published models'/,
@@ -114,7 +119,7 @@ const PLANTS = [
   ['the steam is started at a thousandth of its density', /steam, from the cell over the held floor/,
     () => edit('docs/water-cube/cube-molecules.js', 'if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };', 'if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho / 1000, seed };')],
   ['the air is started with no water vapour in it', /air, from the cell over the water/,
-    () => edit('docs/water-cube/cube-molecules.js', 'xw: Math.max(0, Math.min(1, src.xw || 0)), seed };', 'xw: 0, seed };')],
+    () => edit('docs/water-cube/cube-molecules.js', 'xw: Math.max(0, Math.min(1, src.xw || 0)), seed,', 'xw: 0, seed,')],
   ['the air\'s box is sized by the pressure in bar for pascals', /air, from the cell over the water/,
     () => edit('docs/water-cube/cube-atoms.js', 'Math.cbrt(N * KB * T * BAR / (p / 1e5))', 'Math.cbrt(N * KB * T * BAR / (p / 1e4))')],
   // the held distances are no longer put back after a move
@@ -126,12 +131,19 @@ const PLANTS = [
       "if (d.phase === 'ice') { C = crystal(d.crystal, d.rho, seed); S = C; counts[0] = C.mols.length; for (const m of C.mols) { const O = m.x[0]; for (const h of [1, 2]) m.x[h] = [2 * O[0] - m.x[h][0], 2 * O[1] - m.x[h][1], 2 * O[2] - m.x[h][2]]; } }")],
   ['the charges\' pair force leaves out its shift', /the charges' pair force is the slope of their pair energy/,
     () => edit('docs/water-cube/cube-atoms.js', 'Math.exp(-al * al * r * r) / r - this.fsh; }', 'Math.exp(-al * al * r * r) / r; }')],
-  ['the page shows molecules for an ice however light it is', /the page shows no molecules for an ice, water, steam or air that is hotter/,
+  ['the page shows molecules for an ice however light it is', /the page shows no molecules for an ice, water, steam, fluid or air that is hotter/,
     () => edit('docs/water-cube/cube-molecules.js', 'p.T <= R.tHi && p.rho >= R.rhoLo && p.rho <= R.rhoHi)) return no(`No molecules are shown for this ${name}`', 'p.T <= R.tHi && p.rho <= R.rhoHi)) return no(`No molecules are shown for this ${name}`')],
-  ['the page shows molecules for steam however heavy it is', /the page shows no molecules for an ice, water, steam or air that is hotter/,
+  ['the page shows molecules for steam however heavy it is', /the page shows no molecules for an ice, water, steam, fluid or air that is hotter/,
     () => edit('docs/water-cube/cube-molecules.js', 'p.T <= R.tHi && p.rho > 0 && p.rho <= hi)) return no("No molecules are shown for this steam"', 'p.T <= R.tHi && p.rho > 0)) return no("No molecules are shown for this steam"')],
-  ['the page shows molecules for air at any pressure', /the page shows no molecules for an ice, water, steam or air that is hotter/,
+  ['the page shows molecules for air at any pressure', /the page shows no molecules for an ice, water, steam, fluid or air that is hotter/,
     () => edit('docs/water-cube/cube-molecules.js', 'if (!(atm >= R.pLo && atm <= R.pHi)) return no(', 'if (false) return no(')],
+  ['the page shows molecules for the fluid over the critical point however hot it is', /the page shows no molecules for an ice, water, steam, fluid or air that is hotter/,
+    () => edit('docs/water-cube/cube-molecules.js', 'if (!(p.T <= R.tHi && p.rho >= R.rhoLo && p.rho <= R.rhoHi)) return no("No molecules are shown for this fluid"', 'if (!(p.rho >= R.rhoLo && p.rho <= R.rhoHi)) return no("No molecules are shown for this fluid"')],
+  ['the fluid over the critical point is started at half its weight', /supercritical water, from the hot, pressed scene/,
+    () => edit('docs/water-cube/cube-molecules.js', 'if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho, seed };', 'if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho / 2, seed };')],
+  // the scene's fluid, heavier than water at its critical point, is begun from a gas of 512 molecules
+  ['the fluid over the critical point is begun from a gas however heavy it is', /supercritical water, from the hot, pressed scene/,
+    () => edit('docs/water-cube/cube-molecules.js', 'if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho, seed };', 'if (isFluid(part, src.T)) return { phase: "steam", T: src.T, rho: src.rho, seed };')],
   // ---- the zoom ----
   ['one byte of the page\'s kernel module is changed', /kernel_s5t\.wasm is engine\/kernel\/kernel_s5t\.wasm/,
     () => { const p = path.join(tmp, 'docs/water-cube/kernel_s5t.wasm'), b = fs.readFileSync(p); b[b.length - 1] ^= 1; fs.writeFileSync(p, b); }],
@@ -192,6 +204,13 @@ const PLANTS = [
     () => edit(`${ENG}/atoms/runs/a_300_100.txt`, 'nitrogen 476 (476)', 'nitrogen 376 (476)')],
   ['the runs: the page gives another count for ice VII\'s hydrogens at 330 K', /the page's words on the hydrogens of ice VII/,
     () => edit('docs/water-cube/index.html', '81 did at 330 K', '18 did at 330 K')],
+  ['the runs: the fluid\'s range reaches a weight no run had', /the one fluid over the critical point/,
+    () => edit('docs/water-cube/cube-molecules.js', 'fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 322 }', 'fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1400, split: 322 }')],
+  ['the runs: the weight that parts the fluid\'s two starts is the state of no run', /the one fluid over the critical point/,
+    () => edit('docs/water-cube/cube-molecules.js', 'fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 322 }', 'fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 300 }')],
+  ['the runs: a fluid begun from the gas ends at another pressure than from the liquid', /the one fluid over the critical point/,
+    () => { const p = path.join(tmp, ENG, 'atoms/runs/f_650_322_s.txt'), L = fs.readFileSync(p, 'utf8').split('\n'); let w = 0;
+      fs.writeFileSync(p, L.map((l) => (l.startsWith('t ') && ++w > 25 ? l.replace(/P [0-9.]+ atm/, 'P 300.00 atm') : l)).join('\n')); }],
   ['the molecules\' gate is one step too close', /the molecules' gate: for/,
     () => edit('docs/water-cube/cube-zoom.js', 'Math.min(K_MOL, Math.floor(25 - Math.log(boxA / STACK_A) / Math.log(3) + 1e-9))', 'Math.min(K_MOL, Math.floor(26 - Math.log(boxA / STACK_A) / Math.log(3) + 1e-9))')],
   ['the heavy ice is handed to the clock with ordinary ice\'s row', /started in the ice VI/,

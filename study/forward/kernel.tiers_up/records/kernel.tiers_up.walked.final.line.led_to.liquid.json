@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.walked.final.line.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.final.line"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.walked.liquid"
+ },
+ "because": "The law whose rows hold each part of the answer apart is the law of these walks of the liquid."
+}

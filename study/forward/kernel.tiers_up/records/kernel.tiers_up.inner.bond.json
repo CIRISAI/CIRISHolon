@@ -1,0 +1,134 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.inner.bond",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "In a hydrogen bond whose oxygens stand 2.92 Å apart the waters' inner electrons bind by 0.145 kJ/mol, and light's speed takes 0.046 of it back. The two together hold −0.100 kJ/mol, and the kernel's seventh law has neither.",
+ "about": {
+  "what": "model",
+  "name": "what the inner electrons and light's speed add to one hydrogen bond between two waters"
+ },
+ "when": "The solves are by second order with every electron's pairs, in aug-cc-pwCVTZ on oxygen and aug-cc-pVDZ on hydrogen, 77 functions a water, declared. The nuclei stand still, and a part is the pair less its two waters in the pair's functions. The inner electrons' part is the sum over every filled orbital less the sum with each oxygen's inner orbital left out. Light's part is its first order: the slope of the energy in a share of one matrix, a mass that grows with an electron's speed and the cloud at a nucleus. The matrix takes the fine-structure number as declared, 0.0072973525693. On the mean field alone it is +0.052. The field itself holds −14.984 and the outer electrons' second order −4.482. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a08cae793f85282d695fedd65e8330652c5332d2ddbb20b5e5b2c4b7f6f3890"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S4I_RESULTS.md"
+   },
+   "how": "the record of the solves"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d9858a599f4a620ae2fb194bc6973775f53ef5307487b790c5401c7f45fdcd49"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/run4i.mjs"
+   },
+   "how": "the program that solves the pairs and tells them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "db474d84dfaedc81b407b9a3bd86ceba56d1504fbe3062369579ad6dff3141ba"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s4i_runs/pairs_1of1.jsonl"
+   },
+   "how": "the bond's eight parts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "083ad9b9f4f8cd7948eafe69b6836c1f109ae41302ff704f28b7750e894eb7eb"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s4i.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f5457c44ecc46a10e44b84a4c10e00be643cc8925d937d23099abf42de4a5e58"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4i_read.json"
+   },
+   "how": "this maker's own solve of the bond and its sums of the kept lines"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.inner.bits"
+   }
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.inner.slope_is_mean"
+   },
+   "how": "why light's slope of the field is its mean on the field's state"
+  }
+ ],
+ "wrong_if": "run4i.mjs show, run again on these bytes, or another program's solve of the same bond in the same space, reads another part.",
+ "numbers": [
+  {
+   "name": "the two together",
+   "value": "-0.100",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the inner electrons",
+   "value": "-0.145",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "light's first order",
+   "value": "0.046",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "light's first order on the mean field alone",
+   "value": "0.052",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the mean field",
+   "value": "-14.984",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the outer electrons' second order",
+   "value": "-4.482",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the oxygens apart",
+   "value": "2.92",
+   "unit": "Å"
+  },
+  {
+   "name": "functions a water",
+   "value": "77",
+   "unit": "functions"
+  }
+ ],
+ "native": {
+  "id": "INNER.md, FI2",
+  "label": "one bond"
+ }
+}

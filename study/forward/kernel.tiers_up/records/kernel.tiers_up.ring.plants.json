@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.ring.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T13:02:26+00:00",
+ "says": "The gate of kernel_s5i.wasm catches 9 of the 9 faults planted in the module.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of kernel_s5i.wasm"
+ },
+ "when": "Each fault is one edit built into a copy of the module, and it is caught when a test of the gate reads red. The count speaks of the listed faults and of no other. Six of the list are in the module's text. Three stand outside it, in a copy of the rows of the published ice, each in each of the four walks in turn. The cost has no fault that turns it red. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/S5I_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0c81e634359d37790e02655beadc710de71d739a48a8d684003a723a67ae4abe"
+    },
+    "at": "CIRISAI/CIRISHolon 04487ef5f55029273c003d0bba4f53753dd140c6 engine/kernel/kernel_s5i.wasm"
+   },
+   "how": "the module that was read"
+  }
+ ],
+ "wrong_if": "engine/kernel/plants5i.mjs, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught",
+   "value": "9",
+   "unit": "faults",
+   "out_of": "9"
+  }
+ ],
+ "native": {
+  "id": "plants5i.mjs"
+ }
+}

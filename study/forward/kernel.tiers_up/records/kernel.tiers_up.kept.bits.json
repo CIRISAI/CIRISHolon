@@ -1,0 +1,121 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.kept.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T20:17:07+00:00",
+ "says": "kernel_s5e.wasm equals its Rust referee by bits at 632 records of 8 scripts. The tier's gate has nineteen tests, and 22 of their 22 lines are green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s5e.wasm against its Rust referee, and the gate of the kept sheet's tier"
+ },
+ "when": "The module is the spread walk's fourth edition with 17 words that it keeps and gives. It is hand-written WebAssembly text, the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. 21 lines are of one run. The cost is read by itself, twice, on a quiet machine: 1.69 and 1.88 of a step of the seventh law's module, and its bar is 2.2. The sheet is walked on the same text with the book of the walls laid over it, and the gate holds the two to the same bits. In CI the gate reads the bits and the programs that share a pass and form a sheet, and neither the springs' walks nor the cost. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+    },
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/S5E_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7d24537050d45dbf8b93b9bd1a1e344610d3f84c9af41baf36639ae0323f0cb3"
+    },
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/kernel_s5e.wasm"
+   },
+   "how": "the module that walks"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module of the pass, the same text with the book of the walls over it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fd8fdc63198ce560ba0a4f2b4637912fef7bf188241f8a67df2ea707e5c6e29a"
+    },
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/gate5e.mjs"
+   },
+   "how": "the gate that reads the tier"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "765505d2b58e2c033f2a76f2816d7c1cbba58b9ab027e3355cdf64259621fc84"
+    },
+    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/pins5e.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.kept.plants"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the spread walk's module held to its referee"
+  }
+ ],
+ "wrong_if": "engine/kernel/gate5e.mjs, run again on these bytes, reads another count of green lines.",
+ "numbers": [
+  {
+   "name": "records equal by bits",
+   "value": "632",
+   "unit": "records",
+   "out_of": "632"
+  },
+  {
+   "name": "lines green",
+   "value": "22",
+   "unit": "lines",
+   "out_of": "22"
+  },
+  {
+   "name": "the cost of a step, first",
+   "value": "1.69",
+   "unit": "of the seventh law's"
+  },
+  {
+   "name": "the cost of a step, again",
+   "value": "1.88",
+   "unit": "of the seventh law's"
+  },
+  {
+   "name": "its bar",
+   "value": "2.2",
+   "unit": "of the seventh law's"
+  }
+ ],
+ "native": {
+  "id": "gate5e.mjs",
+  "label": "E0, S4, S6 and S8"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.final.slabs",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T17:27:18+00:00",
+ "says": "Formed on 32 whole slabs, the final law gives them back what their arms ask for within half an error. It is off by −0.0010 ± 0.0028 kJ/mol a molecule in ice at 240 K and by 0.0014 ± 0.0049 in the liquid at 300 K.",
+ "about": {
+  "what": "model",
+  "name": "what the final law leaves of the energy and of the slope that whole slabs of the kernel's ice and its liquid ask for"
+ },
+ "when": "The line is formed on these same slabs. So this says that three numbers are enough for both phases, and it foretells nothing. The law's record has the digest 0xaa5b41eeeec36cc5. The law is formed with its words and heard on 16 slabs a phase of 600 waters that stand still, and an error is the scatter of the 16 over the root of 16. In the logarithm of the volume it is off by 0.003 ± 0.016 kJ/mol a molecule in ice and by 0.006 ± 0.019 in the liquid. The bar is twice the error. What a slab asks for is the kernel's own level of the arms and no measured number. The walks of ice and of the liquid on this record are told in FINAL_WALKS_RESULTS.md. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/S5A_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2970ac5cb04b14bfac2a1331e183e02ad5b3937c32ef499647b0d3e61836174c"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/gate5a.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5714e514eb10a6d29ec7d17b7d4b456edf988d3d287a8ec7b7ebe0fca3cb31c2"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/s5a_runs/slabs.json"
+   },
+   "how": "each slab's three words and what it asks for"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon fe651048822158b2cea62cccf4f25aadc609a520 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.final.gate"
+   },
+   "how": "the gate, whose one red test is a cost"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the line, formed on these slabs"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fields.slabs"
+   },
+   "how": "what a whole slab asks for"
+  }
+ ],
+ "wrong_if": "gate5a.mjs, run again on these bytes, reads L9 red, or fresh slabs of the same two phases ask for more than twice these errors.",
+ "numbers": [
+  {
+   "name": "off in energy, ice",
+   "value": "-0.0010",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "its error, ice",
+   "value": "0.0028",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "off in slope, ice",
+   "value": "0.003",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "the slope's error, ice",
+   "value": "0.016",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "off in energy, the liquid",
+   "value": "0.0014",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "its error, the liquid",
+   "value": "0.0049",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "off in slope, the liquid",
+   "value": "0.006",
+   "unit": "kJ/mol a molecule",
+   "out_of": "16"
+  },
+  {
+   "name": "the slope's error, the liquid",
+   "value": "0.019",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "EIGHT.md, L9",
+  "label": "the slabs"
+ }
+}

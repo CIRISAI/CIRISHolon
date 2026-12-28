@@ -1,0 +1,255 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.spread.energy",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "On the spread walk the published ice at 240 K and a side of 22.0 Å has −54.991 ± 0.017 kJ/mol a molecule. The bar stated before the walk was −54.90 ± 0.05, and the energy misses it.",
+ "about": {
+  "what": "model",
+  "name": "the energy of the published ice at 240 K on the spread walk"
+ },
+ "when": "The water is TIP4PQ/2005, a published rigid water, laid as pairs for the kernel's law by the tree's own arithmetic. 600 molecules are walked by coins with the trial's four widths, 60 ps a walk, read past the first 10, and the baths' rates are 10 and 40 a ps. The number is four walks' at 5 fs. The bar is not moved, and the gate's test N3 is red by this number. The bar's centre was one walk of the trial's own host. Four walks of that host, made after the miss, read −54.977 ± 0.028. An older bar of the gate, −55.03 ± 0.05, stands beside this one, and the same four walks meet it. At 2.5 fs the energy is −54.990 ± 0.015, and with the baths' rates doubled −54.965 ± 0.014. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5G_RESULTS.md"
+   },
+   "how": "the record of the gate's readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/walk5g.mjs"
+   },
+   "how": "the program that walked the ice and pools the kept logs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "900198fa4e048669c1bd4c90c32a62e62e902a0e887e4696a2f31476f64437ad"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/water_runs/baths4/REPORT.md"
+   },
+   "how": "the walks one by one"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3c613bb409d61db52c2cdc0daf26f33c29be9677df2c781320648a2f0167316c"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/map5g.json"
+   },
+   "how": "the published water, laid as pairs for the kernel's law"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6d78761264850e70468bb6d180b1c29909d578e6756c1dfa9e09060be0d47047"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5g_runs/walks/sq240w220_1.txt"
+   },
+   "how": "the walk at 5 fs, seed 1 of four"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29a27f3c115a36b1eb689d381a8df1a998ba1b0abfa02586e07721469a89665c"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5g_runs/walks/sq240w220_2.txt"
+   },
+   "how": "the walk at 5 fs, seed 2 of four"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cf12df7807bcdca9c3d50a458b9f88e5c870b2575cecd43930b6430d38a8c4fe"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5g_runs/walks/sq240w220_3.txt"
+   },
+   "how": "the walk at 5 fs, seed 3 of four"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1bfe55098798063a861932dfa43793a61baedec48372c24a5a7fedd868006c9e"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5g_runs/walks/sq240w220_4.txt"
+   },
+   "how": "the walk at 5 fs, seed 4 of four"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c763b63640b4c9522b9f6af0a75060b136246872bb9fce5cba61442e61f469b1"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5g_runs/n3_half/sq240w220_1.txt"
+   },
+   "how": "the walk at 2.5 fs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9d227dab97f0ba8a578bf861801fb04fb350aa98b219fac7296fff67072fa959"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5g_runs/n3_double/sq240w220_1.txt"
+   },
+   "how": "the walk at 5 fs with the baths' rates doubled"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5da8bb906336cde8be6646cf2cc2eb86fd614404ed8a4122ac032579c2e795e6"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/water_runs/baths4/trial/tr_11.txt"
+   },
+   "how": "the walk of the trial's own host, seed 11"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d85042200693947f709d7df6c059dac892509cf9d2e47875a9882024241fd05d"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/water_runs/baths4/trial/tr_12.txt"
+   },
+   "how": "the walk of the trial's own host, seed 12"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94d58d67287d9e49498bfc56946b53485152fa72ae05c26774dec5e1df2e64a1"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/water_runs/baths4/trial/tr_13.txt"
+   },
+   "how": "the walk of the trial's own host, seed 13"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8beaf748b9976cbdf4a78147aae70a54b9b969a5b0b54946d1fa2c0e552a9b08"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/water_runs/baths4/trial/tr_14.txt"
+   },
+   "how": "the walk of the trial's own host, seed 14"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94cb21fe16da25216d3591fcfdc470ab9c3dc95ef68ce196334790c18b35cdd7"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/gate5g.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5g.wasm"
+   },
+   "how": "the module that walked"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk that is held to it"
+  }
+ ],
+ "wrong_if": "walk5g.mjs read, run again on the kept logs, reads another number, or further walks of the same ice on these bytes read one off by three of these errors.",
+ "numbers": [
+  {
+   "name": "the energy",
+   "value": "-54.991",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error",
+   "value": "0.017",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the bar that it misses",
+   "value": "-54.90",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the bar's width",
+   "value": "0.05",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the trial's host after the miss",
+   "value": "-54.977",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "its error, the trial's host",
+   "value": "0.028",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the older bar",
+   "value": "-55.03",
+   "unit": "kJ/mol a molecule"
+  },
+  {
+   "name": "the older bar's width",
+   "value": "0.05",
+   "unit": "kJ/mol a molecule"
+  }
+ ],
+ "native": {
+  "id": "SPREAD.md, N3",
+  "label": "the control's energy"
+ }
+}

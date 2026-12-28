@@ -1,0 +1,80 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lag.known",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T16:18:46+00:00",
+ "says": "Moved whole, a pair of hydrogen nuclei has the lag that its electrons' kinetic energy gives. Its three axes sum to 2.191937591 in atomic units, and twice the kinetic energy is 2.191937592.",
+ "about": {
+  "what": "instrument",
+  "name": "the kernel's solve of the electrons' lag, on an exact answer"
+ },
+ "when": "The mean field in aug-cc-pVDZ, declared. Two electrons in one orbital have no cross term, so the slopes' squares sum to twice their kinetic energy. The steps 2^-6, 2^-7 and 2^-8 bohr are carried to no step, and the bar is 2^-20 of the answer. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
+   },
+   "how": "the record of the solves and of the hearing"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42cb61433a9920a6b3606713f4c31823efaaa1fd04262bb937f620ba51333d26"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/gate4g.mjs"
+   },
+   "how": "the gate that reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
+    },
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
+   },
+   "how": "the module that solved them"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.lag.bits"
+   }
+  }
+ ],
+ "wrong_if": "gate4g.mjs, run again on these bytes, reads a sum further off than its bar.",
+ "numbers": [
+  {
+   "name": "the three axes",
+   "value": "2.191937591",
+   "unit": "atomic units"
+  },
+  {
+   "name": "twice the kinetic energy",
+   "value": "2.191937592",
+   "unit": "atomic units"
+  },
+  {
+   "name": "their difference, as the results tell it",
+   "value": "0.00000000034",
+   "unit": "of the answer"
+  }
+ ],
+ "native": {
+  "id": "LAG.md, G3",
+  "label": "the exact answer"
+ }
+}

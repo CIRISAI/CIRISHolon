@@ -21,9 +21,9 @@ Paths from `engine/`. Sizes are of the files as committed.
 | `kernel/water_runs/sheet/pass/` | 22,578 | the gate's own columns |
 | `kernel/water_runs/sheet/rehearsal/` | 365,533 | the gate's N1, N2 and N4 read its record of law 9 |
 | `kernel/water_runs/sheet/root7/` | 200,706 | law 7's free energies, once for every law |
-| `kernel/water_runs/sheet/final/` | · (1.1 M at 37 of 59 units) | the pass's records; **some 2 MB when whole**, by the units' sizes |
-| `kernel/water_runs/sheet/final/out/sheet5v.bin` | 4,195,932 in the rehearsal | **over 1 MB**; the page takes it |
-| `kernel/water_runs/sheet/final/out/sheet5v.json`, `readings.json` | 158,983 and 11,099 in the rehearsal | |
+| `kernel/water_runs/sheet/final/` | 2478167 | the pass's 59 records: **over 1 MB**, no file of it |
+| `kernel/water_runs/sheet/final/out/sheet5v.bin` | 9943 | **over 1 MB**; the page takes it |
+| `kernel/water_runs/sheet/final/out/sheet5v.json`, `readings.json` | 2828756 and 33693 | |
 
 `final/kernel.wasm` is on no branch: `node law5e.mjs stand water_runs/sheet/final` lays it from `final/law.bin`, and its
 sha256 is `law.json`'s. No file of an earlier tier changes but `spread5g.rs`.
@@ -38,13 +38,13 @@ The gate's whole run is 12 minutes on a quiet machine, so the block chooses its 
 # is read from such walks alone. A build, with no stake (kernel/S5E_RESULTS.md; standard/registry/kernel.kept_sheet.json):
 # S5g's module, sources and pins stand byte for byte, and with the referee's flag clear its file is S5g's by bits. The
 # referee's own test is in the holon-kernel-ref tests above. pin5e writes pins5e.json again; pins5e.sha256 holds it, the
-# three texts of kernel/src_s5e and the modules. gate5e.mjs reads seventeen tests; S8, the cost, is a quiet-machine run.
+# three texts of kernel/src_s5e and the modules. gate5e.mjs reads eighteen tests; S8, the cost, is a quiet-machine run.
 # The pass is 54 processor hours on many machines and is not walked here: its records stand in
 # kernel/water_runs/sheet/final, and settled5e.mjs reads whether the liquid stood still in them.
 cargo run -q --release -p holon-kernel-ref --example pin5e 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins5e.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
-       || { e_out=$(cd kernel && node gate5e.mjs --only E0,S4g,H1,N1,N2,N3,N4,N5,N6 --no-cost 2>/dev/null || true); \
+       || { e_out=$(cd kernel && node gate5e.mjs --only E0,S4g,H1,N1,N2,N3,N4,N5,N6,N7 --no-cost 2>/dev/null || true); \
             grep -q '^gate5e: green$' <<<"$e_out"; }; } \
   && ok "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; the gate's lines without the springs' walks, the full box and the cost)" \
   || no "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5e; cd kernel; sha256sum -c pins5e.sha256; node gate5e.mjs --no-cost)"

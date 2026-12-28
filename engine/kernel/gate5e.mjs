@@ -2,7 +2,7 @@
 // classical end, the thin end, the book under the spread, the host's refusals and the cost.
 // usage: node gate5e.mjs [--kernel FILE] [--pass FILE] [--row5e FILE] [--only E0,S1,...] [--no-cost]
 //   --kernel  the fork's module, kernel_s5e.wasm          --pass   the pass's module, water_runs/sheet/kernel_row5e.wasm
-//   --law5e, --pass5e, --melt5e, --settled5e   those files, or a planted copy
+//   --law5e, --pass5e, --melt5e, --settled5e, --readings5e   those files, or a planted copy
 //   --row5e   the law's program, row5e.mjs; the arithmetic is kept5e.mjs, or the file that KEPT5E names
 // A line a test: PASS or FAIL, the test, its bar and its reading. The exit code is 1 where a line fails.
 // The springs' scene is T2's of SPREAD.md: 120 waters free of each other, each in its own spring, 240 K, a step of
@@ -215,7 +215,7 @@ function cost() {
     + `is ${(b / a).toFixed(2)} of kernel_s5s.wasm's, ${a.toFixed(1)} ms, at most 2.2; the median of five processes each`);
 }
 
-// ---- N1 to N5: another law's numbers, its folder and its list (KEPT.md, part 8) ---------------------------------------
+// ---- N1 to N7: another law's numbers, its folder and its list (KEPT.md, part 8) ---------------------------------------
 const node = (args, env = {}) => { const g = spawnSync(process.execPath, args, { encoding: 'utf8', env: { ...process.env, ...env } }); return { code: g.status, text: g.stdout + g.stderr }; };
 const TRIED = join(SHEET, 'rehearsal'), LAWS = resolve(flag('--law5e', join(here, 'law5e.mjs'))), PASSES = resolve(flag('--pass5e', join(here, 'pass5e.mjs')));
 function numbers() {
@@ -283,6 +283,15 @@ async function settling() {
   say(by.every(Boolean) && Math.abs(before - want) <= 4 && taken.join() === 'true,false,false', 'N6 the settling', `of five planted boxes the test tells ${by.filter(Boolean).length} rightly; `
     + `a column walks ${before} steps of the law with no spread before it, ${want} asked; its record ${taken[0] ? 'stands' : 'IS REFUSED'}, one with the first pass's bath ${taken[1] ? 'STANDS' : 'is refused'}, one that did not settle ${taken[2] ? 'STANDS' : 'is refused'}`);
 }
+// what the builder is handed: a box's energy holds its two walls' share and stays in the record; the energies come
+// from the columns, whose ends fall out. The trial's folder is read, 59 units at 3% of the spans
+function handed() {
+  const out = join(scratch, 'handed'), q = spawnSync(process.execPath, [resolve(flag('--readings5e', join(here, 'readings5e.mjs'))), '--row', join(SHEET, 'rehearsal'), '--out', out], { encoding: 'utf8' });
+  const f = join(out, 'readings.json');
+  if (!fs.existsSync(f)) { say(false, 'N7 the energies', `the readings are not made: ${(q.stderr ?? '').slice(-300)}`); return; }
+  const j = JSON.parse(fs.readFileSync(f, 'utf8')), boxes = j.W1.filter((x) => 'e' in x).length, columns = j.R3.filter((x) => Number.isFinite(x.e?.[0])).length;
+  say(j.W1.length === 37 && boxes === 0 && columns === 6, 'N7 the energies', `of ${j.W1.length} rows of the boxes ${boxes} hand an energy to the builder, none asked; the columns hand ${columns} of 6`);
+}
 async function melted() {
   const M5 = await import(pathToFileURL(resolve(flag('--melt5e', join(here, 'melt5e.mjs')))).href), P5 = await import('./pass5e.mjs'), at = join(scratch, 'melt'), root = join(scratch, 'root'), err = 0.01;
   for (const d of [at, root]) fs.mkdirSync(d, { recursive: true });
@@ -321,6 +330,7 @@ if (wanted('N3')) await shares();
 if (wanted('N4')) { try { await hears(await program()); } catch (e) { say(false, 'N4', e.message); } }
 if (wanted('N5')) await melted();
 if (wanted('N6')) await settling();
+if (wanted('N7')) handed();
 if (wanted('S8') && !argv.includes('--no-cost')) cost();
 fs.rmSync(scratch, { recursive: true, force: true });
 console.log(bad ? `gate5e: ${bad} lines fail` : 'gate5e: green');

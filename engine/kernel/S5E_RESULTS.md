@@ -39,7 +39,8 @@ boils at 375.0 ± 0.8 K and freezes at 269 ± 4 K.** No measured number of water
 
 **This column is the first sheet**, `water_runs/sheet/final/out`. The errors of its rows of the liquid, of boiling, of
 the critical point and of melting's heat are widened by 1.38. In the dense boxes the walls' and the molecules' pushes
-part by that much more than their errors tell: the root of a mean square of 1.91 over 23 rows. In a second sheet the ten
+part by that much more than their errors tell: the root of a mean square of 1.91 over 23 rows. In a second sheet the
+ten
 dense boxes are walked at 0.1 a ps. It takes this one's place if they meet the test better (the brief, part 9).
 
 The classical column is `S5V_RESULTS.md`'s and the counted one `COUNTED_RESULTS.md`'s. Both are law 7. This sheet has
@@ -94,16 +95,21 @@ whole run in a single call on a quiet machine, 12 minutes.
 | N4 a law heard | the walk's own potential within 1e-9 kJ/mol; law 7 of itself 0 | equal; 0 |
 | N5 the melting | by hand within 1e-6 K from planted ends | 277.4397 K |
 | N6 the settling | five planted boxes told rightly; the steps before a spread; the records that stand | 5 of 5; 80 of 80; as asked |
+| N7 the energies | no box hands its energy to the builder; the columns do at six temperatures | 0 of 37; 6 of 6 |
 
-S6's box is 4 ps at a travel's rate of 10 a ps. An earlier run of the line read 112.8 ± 8.8 and 112.3 ± 5.2 MPa there.
+N7 came after that run, with the fault that it holds, and is green by itself. S6's box is 4 ps at a travel's rate of
+10 a ps. An earlier run of the line read 112.8 ± 8.8 and 112.3 ± 5.2 MPa there.
 So the two gauges agree in each run, and the runs part by more than their errors. What that rate does stands below.
 
-**The bars on the pass itself.** Met: S7 on 56 of 56 rows; the thinnest box on its own second virial, 0.66 joint errors at
-most where three are allowed; the melting by the free energies; the slope of the liquid's energy; the conduction of ice
+**The bars on the pass itself.** Met: S7 on 56 of 56 rows; the thinnest box on its own second virial, 0.66 joint
+errors at
+most where three are allowed; the melting by the free energies; the slope of the liquid's energy; the conduction of
+ice
 and of the liquid. **Missed**, and told as misses:
 
 - The fronts do not find the melting: ice grows at no temperature by three errors. The free energies' stands instead.
-- The slope of ice's energy has an error of 5.6% where 5% is asked, and from 40 to 80 K it is not the zero point's.
+- The slope of ice's energy has an error of 5.6% where 5% is asked, and from 40 to 80 K it is 0.0268 kJ/mol/K
+  where classical motion has 0.0499.
 - The conduction of steam has an error of 22% where 10% is asked.
 - 48 of 56 rows hold each kind's heat within 1 K of the bath's. The other eight are thin boxes, up to 4 K off.
 
@@ -124,7 +130,7 @@ sheet has 35.0 and 36.8.
 
 ## The planted faults
 
-`node plants5e.mjs`: 23 of 23 caught, by several runs.
+`node plants5e.mjs`: 24 of 24 caught, by several runs.
 
 | fault | red |
 |---|---|
@@ -151,6 +157,7 @@ sheet has 35.0 and 36.8.
 | a box that fills is taken | N6 |
 | the liquid does not settle first | N6 |
 | a record of the first bath stands | N6 |
+| a box's energy goes to the builder | N7 |
 
 S4, S6, S7 and the cost S8 have no fault of their own in this list.
 
@@ -174,7 +181,8 @@ is 40 throughout.
 **The liquid settles first with no spread**, 20 to 60 ps, for that walk drags on nothing.
 
 **A box's energy is not the liquid's.** The first forming handed the builder each box's energy over all its molecules.
-Those at the two walls lack neighbours, and at 300 K the box stood 0.5 kJ/mol over the columns, whose ends fall out. The
+Those at the two walls lack neighbours, and at 300 K the box stood 0.5 kJ/mol over the columns, whose ends fall out.
+The
 sheet's own gate was red. The energies come from the columns alone now, as in law 7's classical sheet.
 
 **No bar of the brief was moved after it was read.** Three things changed in what is tested:

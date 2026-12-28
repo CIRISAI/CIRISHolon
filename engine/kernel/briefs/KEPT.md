@@ -281,6 +281,9 @@ travel, and the waits were the classical pass's, which drags on nothing. At 0.35
   as it stands, its misses told.
 - **The columns** have no walls to compare. At each temperature the tall ones' density inside is the short ones' within
   0.02 g/cm3. `finish.sh` runs the whole test and prints its misses; the drift of the units L is told beside them.
+- **A box's energy.** It is over all the box's molecules, and those at the two walls lack neighbours: at 300 K it stands
+  0.5 kJ/mol over the columns', whose ends fall out. The first forming handed it to the builder and the sheet's gate was
+  red. The energies come from the columns alone, as in law 7's classical sheet. The gate's line is N7, with its fault.
 - **The refusal.** A record of these units made otherwise does not stand: `walk.sh` walks it again and the readings
   refuse it.
 - **The gate's line** is N6, with four planted faults: the test on five planted boxes, the steps a short column walks

@@ -1,6 +1,7 @@
-The same 96 pairs with each water at its rest shape
+Water runs: 9,600 fresh draws of three waters in ice at 240 K, two volumes each
 
-Oxygen, bisector and plane kept; pubdirect.mjs solves them too, so that what the bent arms and angles add stands alone.
+Six lists of 3,200 places, drawn by the chances of the liquid's lists on the kept
+frames of ice, to be solved to second order by the kernel's own solver.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

@@ -1,0 +1,1 @@
+const A = '/tmp/claude-0/s/584917408965/scratchpad/wt/tip/engine/kernel/', F = await import(A + 'scripts4f.mjs'), R = await import(A + 'scripts4r.mjs'), m = F.opened(); console.log(JSON.stringify({ KJ: R.KJ, N: Array.from({ length: 20 }, (_, k) => m.X.t_number(1 + k)) }));

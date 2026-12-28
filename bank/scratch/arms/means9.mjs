@@ -1,0 +1,7 @@
+// each read water's mean moves and their products in its answering state, less the free water's: node means9.mjs LEVELQ.jsonl OUT.json   (bohr, radians)
+import { readFileSync, writeFileSync } from 'node:fs'; import { loneStates, pulled } from './lone6.mjs';
+const L = readFileSync(process.argv[2], 'utf8').trim().split('\n').map((l) => JSON.parse(l)), lone = loneStates(), K = 20, F = { x1: (x) => x[0], x2: (x) => x[1], t: (x) => x[2], x1t: (x) => x[0] * x[2], x2t: (x) => x[1] * x[2], x1x2: (x) => x[0] * x[1], x11: (x) => x[0] * x[0], tt: (x) => x[2] * x[2] }, N = Object.keys(F);
+const of = (c) => { const z = new Float64Array(343); for (let m = 0; m < K; m++) { const u = lone.states[m]; for (let g = 0; g < 343; g++) z[g] += c[m] * u[g]; } return N.map((k) => { let s = 0; for (let g = 0; g < 343; g++) s += z[g] * z[g] * F[k](lone.x[g]); return s; }); };
+const free = of([1, ...new Array(K - 1).fill(0)]); console.log('free', N.map((k, i) => k + ' ' + free[i].toFixed(5)).join(' '));
+const out = L.map((l) => { const p = pulled(lone, l.sum, [0, 0, 0], K), v = of(p.states[0]); return { name: l.name, frame: l.frame, w: l.w, ln: l.ln, d: v.map((q, i) => +(q - free[i]).toFixed(7)) }; }); writeFileSync(process.argv[3], JSON.stringify({ names: N, free, out }));
+for (const n of ['ice240', 'liq300']) for (const ln of [-0.015, 0, 0.015]) { const r = out.filter((o) => o.name === n && o.ln === ln); if (r.length) console.log(n, ln, r.length, N.map((k, i) => k + ' ' + (r.reduce((s, o) => s + o.d[i], 0) / r.length).toFixed(5)).join(' ')); }

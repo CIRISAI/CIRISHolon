@@ -1,0 +1,2 @@
+L:ice:270:7: 600 molecules of ice in a bath of 270 K under law 7: the other law less the walk's own -0.6481 ± 0.0041 kJ/mol a molecule; four neighbours 0.894
+L:ice:270:7: 2000 steps of 5 fs, 76.39 ms of processor a step

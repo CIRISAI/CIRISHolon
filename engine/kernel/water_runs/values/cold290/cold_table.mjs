@@ -27,19 +27,23 @@ const slopes = walks.map((w) => slope(w.filter((l) => l[0] > half), 2));
 const rhoSlopes = walks.map((w) => slope(w.filter((l) => l[0] > half), 1));
 console.log(`${name}: ${g.n} molecules of ${g.law}, ${g.mode}, ${g.kelvin} K, ${walks.length} walks of ${ps} ps, `
   + `${half} ps left out and ${ps - half} ps read`);
-console.log('| walk | density, g/cm3 | potential, kJ/mol | slope, kJ/mol a ps | heats: travel, x, y, z, K '
-  + '| places, K | V_s - V, kJ/mol | widths: A, rad, rad, rad | density by quarters, g/cm3 |');
-console.log('|---|---|---|---|---|---|---|---|---|');
 const q = [0, 1, 2, 3].map((i) => part((i * ps) / 4, ((i + 1) * ps) / 4, 1));
-walks.forEach((w, i) => {
-  console.log(`| ${name}_${i + 1} | ${read(1)[i].toFixed(4)} | ${read(2)[i].toFixed(3)} | ${slopes[i].toFixed(5)} | `
-    + `${[5, 6, 7, 8].map((c) => read(c)[i].toFixed(2)).join(' ')} | ${read(4)[i].toFixed(2)} | `
-    + `${read(9)[i].toFixed(4)} | ${[10, 11, 12, 13].map((c) => read(c)[i].toFixed(4)).join(' ')} | `
-    + `${q.map((x) => x[i].toFixed(4)).join(' ')} |`);
-});
-console.log(`| the four | ${say(read(1), 4)} | ${say(read(2), 3)} | ${say(slopes, 5)} | `
-  + `${[5, 6, 7, 8].map((c) => say(read(c), 2)).join(', ')} | ${say(read(4), 2)} | ${say(read(9), 4)} | `
-  + `${[10, 11, 12, 13].map((c) => say(read(c), 4)).join(', ')} | ${q.map((x) => say(x, 4)).join(', ')} |`);
+const table = (headLine, cols) => {
+  console.log(`| walk | ${headLine} |`);
+  console.log(`|---|${cols.map(() => '---|').join('')}`);
+  walks.forEach((w, i) => console.log(`| ${name}_${i + 1} | ${cols.map(([v, k]) => v[i].toFixed(k)).join(' | ')} |`));
+  console.log(`| the four | ${cols.map(([v, k]) => say(v, k)).join(' | ')} |`);
+};
+table('density, g/cm3 | potential, kJ/mol | slope, kJ/mol a ps | places, K | V_s - V, kJ/mol',
+  [[read(1), 4], [read(2), 3], [slopes, 5], [read(4), 2], [read(9), 4]]);
+console.log('');
+table('heat of travel, K | about x, K | about y, K | about z, K', [5, 6, 7, 8].map((c) => [read(c), 2]));
+console.log('');
+table('width of travel, A | about x, rad | about y, rad | about z, rad', [10, 11, 12, 13].map((c) => [read(c), 4]));
+console.log('');
+table(`density, g/cm3: ${[0, 1, 2, 3].map((i) => `${(i * ps) / 4} to ${((i + 1) * ps) / 4} ps`).join(' | ')}`,
+  q.map((x) => [x, 4]));
+console.log('');
 console.log(`the springs' own counts: ${say(read(14), 4)} kJ/mol a molecule; the temperature ${say(read(3), 2)} K`);
 const [h1, h2] = [q[2], q[3]], joint = Math.hypot(sem(h1), sem(h2)), apart = mean(h2) - mean(h1);
 const rhoRest = Math.abs(apart) <= 2 * joint, potRest = Math.abs(mean(slopes)) <= 2 * sem(slopes);

@@ -22,21 +22,21 @@
 // walks of 24 ps read the liquid 2.4% over the sheet at 300 K, 2.6% at 523 K and 2.3% at 565 K. One walk of 4 ps swings by
 // 1.4 to 2.8% beside that, so one walk cannot judge it: the first form of this check did, and three states missed by the
 // swing. A liquid's weight is the mean over STARTS walks from other chance speeds, each settled 4 ps longer and then
-// read for 8. At 250 K the liquid is slow, single walks stood 1.4 to 7.7% over, and there are twice as many. The bars are
+// read for 8. At 250 K the liquid is slow, single walks stood 1.4 to 7.7% over, and to 275 K there are twice as many. The bars are
 // the ones that stood: 4.5% to 450 K and 6% over that. A single short walk (the smoke test's) is asked for 10%: the 2.6%
 // and four times a swing of 1.8%. Ice does not swing so: 3%. The page prints the weight that is read beside the cell's.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const site = new URL('../../../../docs/water-cube/', import.meta.url), at = (f) => fileURLToPath(new URL(f, site));
 const A5 = await import(new URL('cube-atoms.js', site)), O = await import(new URL('cube-own.js', site));
-export const PS = 4, FREE = 1.5, BAR_T = 0.01, BAR_E = 0.01, BAR_RHO = (part, T) => (part === 'steam' ? 1e-9 : part === 'ice' ? 0.03 : T <= 450 ? 0.045 : 0.06), STARTS = (d) => (d.phase !== 'water' ? 1 : d.T <= 255 ? 8 : 4), SOAK = 4, LONG = 8, BAR_ONE = 0.1;
+export const PS = 4, FREE = 1.5, BAR_T = 0.01, BAR_E = 0.01, BAR_RHO = (part, T) => (part === 'steam' ? 1e-9 : part === 'ice' ? 0.03 : T <= 450 ? 0.045 : 0.06), STARTS = (d) => (d.phase !== 'water' ? 1 : d.T <= 275 ? 8 : 4), SOAK = 4, LONG = 8, BAR_ONE = 0.1;
 // the liquid's weight in one more start: its middle half's mean over LONG ps, after its settling and SOAK ps
 function again(K, d, seed) { const A = new O.OwnAtoms(K, { ...d, seed }, readFileSync(at(O.OWN_LIQUID))), steps = (t) => Math.round(t / A.dt); A.settling = O.OWN_SETTLE.water + steps(SOAK); A.step(A.settling); A.step(steps(LONG)); return A.density(); }
 // every corner of cube-own.js's OWN_RANGES that a cell can stand at, and states between, at the sheet's own weights
 const G = O.OWN_RANGES, H = Object.fromEntries(O.SHEET.pressed), state = (phase) => (name, T, rho, ps) => [name, { phase, T, rho, ...(phase === 'ice' ? { crystal: 'Ih' } : {}) }, ps], ice = state('ice'), water = state('water'), steam = state('steam');
 export const RUNS = [
   ...O.SHEET.ice.map(([T, rho], i) => ice(i === 2 ? 'ice melting' : `ice ${T}`, T, rho, 15)), ice('ice light', G.ice.tHi, G.ice.rhoLo), ice('ice heavy', G.ice.tLo, G.ice.rhoHi),
-  ...O.SHEET.water.map(([T, rho], i) => water(i ? `water ${T}` : 'water cold', T, rho)), water('water cold pressed', 260, G.water.rhoHi), water('water 300 pressed', 300, H[300]), water('water 450 pressed', 450, H[450]), water('water 565 thin', G.water.tHi, G.water.rhoLo),
+  ...O.SHEET.water.map(([T, rho], i) => water(i ? `water ${T}` : 'water cold', T, rho)), water('water cold pressed', O.SHEET.pressed[0][0], G.water.rhoHi), water('water 300 pressed', 300, H[300]), water('water 450 pressed', 450, H[450]), water('water 565 thin', G.water.tHi, G.water.rhoLo),
   steam('steam 400 thin', 400, 13.1), steam('steam 500', 500, 14), steam('steam 565', 565, 50), steam('steam 640', 640, 60), steam('steam 600', 600, 80), steam('steam 640 heavy', 640, G.steam.rhoHi),
 ];
 export const engine = (law = readFileSync(at(O.LAW.file))) => new O.OwnKernel(new WebAssembly.Module(readFileSync(at(O.OWN_KERNEL.file))), law);

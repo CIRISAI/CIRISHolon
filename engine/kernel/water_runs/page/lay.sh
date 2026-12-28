@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One command that lays a new sheet of the kernel's own water into the site's page and checks the page after it.
-#   bash engine/kernel/water_runs/page/lay.sh READINGS.json [--law RECORD.bin] [--rehearsal] [--no-browser]
+#   bash engine/kernel/water_runs/page/lay.sh READINGS.json [--law RECORD.bin] [--rehearsal] [--no-browser] [--pictures]
 # READINGS.json is a pass's readings in the shape the referee's builder takes (examples/sheet5v.rs), such as
 # engine/kernel/s5s_runs/press/counted/readings_counted.json. A folder that holds sheet5v.json and sheet5v.bin is
 # taken as it stands, and the builder is not run.
@@ -17,11 +17,12 @@
 #   5. live5h/plants.mjs: the planted faults of smoke-waters.mjs, in two halves side by side;
 #   6. the page in Chromium, on a server of this machine and as one file: live5h/browser.cjs, with pictures into
 #      engine/kernel/water_runs/page/shots/, and the dives to the molecules (dive.cjs). --no-browser leaves this out.
+# --pictures lays the page (1 and 2) and takes its pictures, and checks nothing: a look before the checks.
 # CARGO_TARGET_DIR is taken where it is set.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../../.." && pwd)"; live="$root/engine/kernel/live5h"; site="$root/docs/water-cube"
-src="${1:?usage: lay.sh READINGS.json|DIR [--law RECORD.bin] [--no-browser]}"; shift; browser=1; law=""; rehearsal=""
-while [ $# -gt 0 ]; do case "$1" in --no-browser) browser=0;; --rehearsal) rehearsal=--rehearsal; export REHEARSAL=1;; --law) law="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift;; *) echo "lay.sh does not know $1"; exit 2;; esac; shift; done
+src="${1:?usage: lay.sh READINGS.json|DIR [--law RECORD.bin] [--no-browser]}"; shift; browser=1; pictures=0; law=""; rehearsal=""
+while [ $# -gt 0 ]; do case "$1" in --no-browser) browser=0;; --pictures) pictures=1;; --rehearsal) rehearsal=--rehearsal; export REHEARSAL=1;; --law) law="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift;; *) echo "lay.sh does not know $1"; exit 2;; esac; shift; done
 PAGE="$site/index.html"
 own="$live/own"; mkdir -p "$own" "$here/shots"
 
@@ -37,6 +38,13 @@ echo "== 2. waters.js"
 if [ -n "$law" ]; then
   echo "== 2b. the zoom's molecules under the law's record"
   node "$here/set_law.mjs" "$law" $rehearsal; node "$here/make_own_liquid.mjs"
+fi
+if [ "$pictures" = 1 ]; then
+  echo "== the pictures alone: nothing is checked yet"
+  node "$here/serve.mjs" "$site" 8765 > /dev/null & server=$!; trap 'kill "$server" 2>/dev/null || true' EXIT; sleep 1
+  node "$here/whole.cjs" "http://127.0.0.1:8765/" "$here/shots"; node "$here/dive.cjs" "http://127.0.0.1:8765/" "$here/shots" --only own | grep -v '^      '; exit 0
+fi
+if [ -n "$law" ]; then
   # each program lists its states, and four are walked side by side
   states() { runs="$(mktemp -d)"; node -e 'import(process.argv[2]).then((m) => m[process.argv[3]].forEach((r, i) => console.log(String(i).padStart(2, "0") + " " + (Array.isArray(r) ? r[0] : r))))' list "$here/$1" "$2" | xargs -P 4 -I{} sh -c 'l="{}"; node "$0" --only "${l#* }" > "$1/${l%% *}.txt"' "$here/$1" "$runs" || true; node "$here/$1" --join "$runs"/*.txt; }
   states own_runs.mjs RUNS

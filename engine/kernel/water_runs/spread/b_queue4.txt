@@ -1,0 +1,35 @@
+hold s300L_2
+hold c300L_1
+@b3 s300_1 300 120 10
+@b3 s300_2 300 120 11
+@b3 s300_3 300 120 12
+@b3 s300_4 300 120 13
+@b3 s240w221_1 240 60 10 --ice --side 22.1
+@b3 s240w223_1 240 60 10 --ice --side 22.3
+@b3 c300_2 300 120 11 --mode classical
+@b3 c300_3 300 120 12 --mode classical
+@b3 c300_4 300 120 13 --mode classical
+@b3 k240w221s_1 240 40 10 --side 22.1 --mode spread
+@b3 k240w223s_1 240 40 10 --side 22.3 --mode spread
+@b3v s300_1 300 120 10 --kind 2
+@b3v s300_2 300 120 11 --kind 2
+@b3v s300_3 300 120 12 --kind 2
+@b3v s300_4 300 120 13 --kind 2
+@b3v s240w221_1 240 60 10 --ice --side 22.1 --kind 2
+@b3v s240w223_1 240 60 10 --ice --side 22.3 --kind 2
+@b3 s260_1 260 60 10
+@b3 s260_2 260 60 11
+@b3 s280_1 280 60 10
+@b3 s280_2 280 60 11
+@b3 s350_1 350 60 10
+@b3 s350_2 350 60 11
+@b3 s200w221_1 200 60 10 --ice --side 22.1
+@b3 s200w223_1 200 60 10 --ice --side 22.3
+@b3 c260_1 260 60 10 --mode classical
+@b3 c260_2 260 60 11 --mode classical
+@b3 c280_1 280 60 10 --mode classical
+@b3 c280_2 280 60 11 --mode classical
+@b3 c350_1 350 60 10 --mode classical
+@b3 c350_2 350 60 11 --mode classical
+@b3 c200w221_1 200 60 10 --ice --side 22.1 --mode classical
+@b3 c200w223_1 200 60 10 --ice --side 22.3 --mode classical

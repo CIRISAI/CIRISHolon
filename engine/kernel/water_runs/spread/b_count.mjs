@@ -33,11 +33,14 @@ const bathed = (t, time, { tau: step, m: beat, j }) => {
 bathed(kelvin, 0.2 * hot, G.HOT);
 S.need(X.o_beat(tau, 1, 1) === 0, 'o_beat', m);
 X.m_set_bath(1, kelvin, G.TAU); X.k_hold(1);
-S.spread(m, { kind: 1, seed, widths: 'own', kelvin, keep: 200, hold: 1, every: 20, mode: mode === 'spread' ? 1 : 2 });
+// the baths' noise, a ps, travel's and the turnings': 10,40 under the spread walk and none under the classical one
+const bath = flag('--bath', mode === 'spread' ? '10,40' : '0,0').split(',').map(Number);
+S.spread(m, { kind: 1, seed, widths: 'own', kelvin, keep: 200, hold: 1, every: 20, mode: mode === 'spread' ? 1 : 2,
+  bath });
 const n = X.m_n(), file = join(out, `${name}.txt`), rows = [];
 mkdirSync(out, { recursive: true });
 writeFileSync(file, `${n} waters, law 7 on kernel_s5g.wasm, ${mode}, ${kelvin} K, side ${side}, 5.0 fs, coins, seed `
-  + `${seed}, widths own over 200 steps, four baths held over 1 ps, the count heard at every step in parts of `
+  + `${seed}, widths own over 200 steps, four baths held over 1 ps, noise ${bath.join(" and ")} a ps, the count heard at every step in parts of `
   + `${PART} takes\n`);
 for (let part = 1; part <= Math.round(ps / (PART * tau)); part++) {
   const z = Array.from({ length: n }, (_, q) => m.d.getFloat64(S.R5 + (72 * q) + 16, true));

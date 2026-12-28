@@ -8,52 +8,59 @@ takes a number from here. The forming is on trial.
 | task | standing |
 |---|---|
 | S5a: the map's host of six words, law 8's text on law 7's numbers | built; the gate 7 of 7 on two runs, its planted faults 11 of 11 |
-| the law's miss at ice's places, one table | read on 1379 lines |
+| the law's miss at ice's places, one table | read on the whole list, 2,320 solves |
 | the first forming with ice's rows | F1 to F4 read; F2 misses its bar |
-| the turning's spring, I6 to I8 | two of five waters |
+| the turning's spring, I6 to I8 | five of five waters; I6 misses about z, I7 is met |
 | the second forming, at half more of the list | F1 to F4 read; F2 misses its bar |
-| the forming at the whole list | waits for the list |
+| the forming at the whole list | F1 to F4 read; F2 misses its bar |
 
 ## The law's miss at ice's own places
 
 `node table.mjs`. The miss is the solve less law 7, times what a middle molecule meets of the kind. The push is the
 slope of that sum in ln V, from places at −2% and +2% in volume: what the solves add to law 7's push. A positive one
 presses the ice together. An error is the scatter over the places over the root of their count.
-1,379 lines stand, 24 of them solved here.
+The list is whole: 2,320 solves, 159 of them solved here.
 
 | source | kind | a molecule meets | places | the miss, kJ/mol a molecule | strained places | its push, MPa |
 |---|---|---|---|---|---|---|
-| ice at rest | a bond | 2.00 | 9 | 0.005 ± 0.015 | 9 | -20 ± 4 |
-| ice at rest | a second neighbour | 6.00 | 9 | -0.010 ± 0.010 | 6 | -11 ± 1 |
-| ice at rest | a triple, both bonds given | 1.00 | 10 | 0.023 ± 0.015 | 9 | 14 ± 5 |
+| ice at rest | a bond | 2.00 | 30 | 0.015 ± 0.008 | 30 | -22 ± 2 |
+| ice at rest | a second neighbour | 6.00 | 30 | 0.003 ± 0.006 | 30 | -6 ± 2 |
+| ice at rest | a triple, both bonds given | 1.00 | 10 | 0.023 ± 0.015 | 10 | 13 ± 4 |
 | ice at rest | a triple, both taken | 1.00 | 10 | -0.039 ± 0.006 | 10 | -18 ± 5 |
-| ice at rest | a triple, one given, one taken | 4.00 | 10 | -0.015 ± 0.034 | 9 | -30 ± 9 |
-| **ice at rest** | **the sum**, 5 kinds, 5 in the push | | | -0.035 ± 0.042 | | -64 ± 12 |
-| ice at 240 K | a bond | 1.99 | 9 | 0.049 ± 0.021 | 9 | -9 ± 6 |
-| ice at 240 K | a second neighbour | 5.97 | 9 | 0.046 ± 0.015 | 6 | -9 ± 2 |
+| ice at rest | a triple, one given, one taken | 4.00 | 10 | -0.015 ± 0.034 | 10 | -31 ± 8 |
+| **ice at rest** | **the sum**, 5 kinds, 5 in the push | | | -0.013 ± 0.039 | | -64 ± 11 |
+| ice at 240 K | a bond | 1.99 | 30 | 0.044 ± 0.015 | 30 | -1 ± 9 |
+| ice at 240 K | a second neighbour | 5.97 | 30 | 0.021 ± 0.008 | 30 | -7 ± 1 |
 | ice at 240 K | a triple, both bonds given | 0.99 | 10 | 0.060 ± 0.023 | 10 | 4 ± 7 |
-| ice at 240 K | a triple, both taken | 1.00 | 9 | -0.043 ± 0.018 | 10 | -5 ± 13 |
-| ice at 240 K | a triple, one given, one taken | 3.98 | 10 | 0.022 ± 0.029 | 9 | -45 ± 10 |
-| **ice at 240 K** | **the sum**, 5 kinds, 5 in the push | | | 0.134 ± 0.048 | | -63 ± 19 |
-| the liquid at 300 K | a bond | 1.84 | 9 | 0.006 ± 0.020 | 0 | none |
-| the liquid at 300 K | a second neighbour | 4.93 | 9 | 0.087 ± 0.053 | 0 | none |
-| the liquid at 300 K | a triple, both bonds given | 0.87 | 9 | 0.009 ± 0.019 | 0 | none |
+| ice at 240 K | a triple, both taken | 1.00 | 10 | -0.040 ± 0.017 | 10 | -5 ± 13 |
+| ice at 240 K | a triple, one given, one taken | 3.98 | 10 | 0.022 ± 0.029 | 10 | -31 ± 17 |
+| **ice at 240 K** | **the sum**, 5 kinds, 5 in the push | | | 0.106 ± 0.044 | | -39 ± 24 |
+| the liquid at 300 K | a bond | 1.84 | 30 | 0.002 ± 0.016 | 0 | none |
+| the liquid at 300 K | a second neighbour | 4.93 | 30 | 0.042 ± 0.018 | 0 | none |
+| the liquid at 300 K | a triple, both bonds given | 0.87 | 10 | 0.015 ± 0.018 | 0 | none |
 | the liquid at 300 K | a triple, both taken | 0.90 | 10 | 0.017 ± 0.017 | 0 | none |
 | the liquid at 300 K | a triple, one given, one taken | 3.41 | 10 | 0.034 ± 0.100 | 0 | none |
-| **the liquid at 300 K** | **the sum**, 5 kinds, 0 in the push | | | 0.155 ± 0.118 | | none |
+| **the liquid at 300 K** | **the sum**, 5 kinds, 0 in the push | | | 0.111 ± 0.106 | | none |
 
-**Law 7 presses ice together too much on the kinds read here, not too little.** The solves push ice at rest apart by
-64 ± 12 MPa more than the law does, and ice at 240 K by 63 ± 19 MPa. By law 7's own stiffness at 60 K, 12.7 GPa
-(`S5S_RESULTS.md`), 64 MPa is 0.5% of the volume at rest. Ice under law 7 is about 2% too light, and right rows at
-these places make it lighter. So the rows read so far do not hold the gap.
+**Law 7 presses ice at rest together too much, not too little.** The solves push ice at rest apart by 64 ± 11 MPa
+more than the law does. At 240 K the sign is the same and the size is 39 ± 24 MPa, 1.6 of its errors. By law 7's own
+stiffness at 60 K, 12.7 GPa (`S5S_RESULTS.md`), 64 MPa is 0.5% of the volume at rest. Ice under law 7 is about 2% too
+light, and right pairs and triples at these places make it lighter. So they do not hold the gap.
 
-- **The second neighbours push apart too**, by 11 ± 1 MPa at rest and 9 ± 2 MPa at 240 K. The list keeps their step at
-  −2% and +2% for its end, so this line solved those 24 steps itself, into `../ice/shares/8/`. They stand after the
-  first forming and are not in it.
-- The counts are 6 to 10 places a kind. On 872 lines, 4 to 7 places a kind, the two pushes read 75 ± 13 and
-  54 ± 25 MPa: the sign and the size stand.
+- **The pairs at rest push apart by 28 ± 3 MPa**, read on 30 places a kind: the bonds 22 ± 2, the second neighbours
+  6 ± 2. The triples have 10 places a kind, and they carry most of the error.
+- **The reading at 240 K moved as the list grew**: 63 ± 19 MPa on 1,379 lines, 39 ± 24 on the whole list. The last
+  strained place of the triples with one bond given and one taken took that kind from 45 ± 10 to 31 ± 17, and
+  the bonds went from 9 ± 6 to 1 ± 9. At rest the sum reads 75, 64 and 64 on 872, 1,379 and 2,320.
+- The miss in energy is −0.013 ± 0.039 kJ/mol a molecule at rest, 0.106 ± 0.044 at 240 K and 0.111 ± 0.106 in
+  the liquid. Ice at 240 K less the liquid is −0.005 ± 0.115, so the miss moves ice against the liquid by nothing
+  that this table sees.
 - The liquid's control has no strained places in the list, so it has no push.
-- The liquid's miss is 0.155 ± 0.118 kJ/mol a molecule, ice's at 240 K 0.134 ± 0.048 and at rest −0.035 ± 0.042.
+
+**The triples past second order** (`node ../ice/ice9.mjs read`), 60 deep solves in aug-cc-pVDZ. What lies past second
+order less the law's own far third, summed over the three classes of near triples: −0.064 ± 0.016 kJ/mol a molecule.
+The solves of the table are at second order for the triples and stand beside the law without its far third, so this
+is a miss of its own. It is small, and it binds ice more.
 
 ## The first forming, on trial
 
@@ -163,19 +170,22 @@ under what these walks see. The solves ask for some 60 to 75 MPa.
 
 ## The turning's spring: I6, I7 and I8
 
-`node ../ice/spring.mjs read`, on three waters of five: their turnings are solved whole, the step at the rest
-and at ±20°.
+`node ../ice/spring.mjs read`, on the five waters of ice at rest, every solve standing, the travels' step with them.
 
 | number | its bar | x | y | z | standing |
 |---|---|---|---|---|---|
-| I6 the solved slopes, lowest to highest | each within 10% of their mean | 11% | 9% | 6% | met: no slope of three is over 8% off |
-| I7 the law's turning spring over the solved | its error under 0.05 | 0.995 ± 0.002 | 0.980 ± 0.004 | 1.006 ± 0.002 | met |
-| I8 the same for a travel, the pairs' step not in | | 1.016 ± 0.004 | 1.031 ± 0.003 | 1.024 ± 0.003 | the step waits |
+| I6 a turning's solved slopes, kJ/mol a radian² | each within 10% of their mean | 118 to 133 | 229 to 274 | 240 to 290 | |
+| of it the furthest from the mean | 10% | 8.3% | 9.9% | 12.4% | met about x and y, **missed about z** |
+| I7 the law's turning spring over the solved | its error under 0.05 | 0.995 ± 0.001 | 0.981 ± 0.003 | 1.004 ± 0.002 | met |
+| I8 the same for a travel, the pairs' step in | foretold 1.00 ± 0.10 | 1.009 ± 0.003 | 1.015 ± 0.002 | 1.012 ± 0.002 | as foretold |
 
-**Law 7's spring of a turning in ice is the solved one within 2% on each axis.** The offset was foretold at 1.10 to
-1.25
-if it sits here, and 1.00 ± 0.05 clears it. Three waters clear it, each by itself.
+- **Law 7's spring of a turning in ice is the solved one within 2% on each axis.** The offset was foretold at 1.10 to
+  1.25 if it sits here, and 1.00 ± 0.05 clears it. The five waters clear it each by itself: the furthest is 0.972.
+- **I6's miss is the waters' own.** One water of five is 12.4% stiffer about z than their mean. The law's slopes of the
+  same five spread the same way, and its ratio on that water is 0.997. So five waters do not give one spring of ice
+  to 10% about z, and the ratio of I7, taken a water at a time, does not feel it.
+- The law's travels are 1 to 2% too stiff. Without the pairs' step they read 1.02 to 1.03.
 
 ## What is not done
 
-The travels' step; the formings on the longer list.
+No task of this line is open. Law 8's numbers are not formed: no module of the tree takes a number from the trials.

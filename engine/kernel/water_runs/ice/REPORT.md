@@ -8,14 +8,14 @@ here is read by `ice9.mjs`, `apart.mjs` and `check.mjs` in this folder, on the m
 | task | standing |
 |---|---|
 | 1 what the map holds of ice | read: the table below |
-| 2 fresh twins from ice | the list of solves runs; `node ice9.mjs read` prints what stands |
-| 3 the strain and the push | the same list, a place at three volumes |
-| 4 the liquid's control | the same list |
+| 2 fresh twins from ice | the list is whole, 2,320 solves; `node ice9.mjs read` prints it, `../eight/REPORT.md` lays its table |
+| 3 the strain and the push | read: the solves push ice at rest apart by 64 ± 11 MPa past the law, at 240 K by 39 ± 24 |
+| 4 the liquid's control | read: a miss of 0.111 ± 0.106 kJ/mol a molecule |
 | 5 past triples | read: the kernel solves three waters at the most |
 | 6 ice at rest laid apart | read: the table below |
-| the turning's spring (the leading session's task) | in the list, a water's block before every third round; its bars below |
+| the turning's spring (the leading session's task) | read on five waters; its bars below |
 | 7 published values | waits for 1 to 6 |
-| 8 the rows for law 8 | waits for task 3's push |
+| 8 the rows for law 8 | laid by `rows.mjs` into `rows/`; three formings on trial in `../eight/` |
 
 ## Task 1. What law 7's map holds of ice
 
@@ -166,7 +166,8 @@ One water of five stands at 250 solves, with the pairs' limit, the triples and t
 in the list. The law's slope over the solved one: 0.973 about x, 0.943 about y, 0.977 about z; for a travel 1.011
 along x, 1.037 along y, 1.026 along z. The law's turning springs of this water are 2 to 6% under the solved ones,
 not over. The solved triples hold 14.3, 36.0 and 25.1 of a turning's 132.5, 282.5 and 247.4 kJ/mol a radian squared,
-and the law's three-water part 17.6, 63.3 and 39.4. I6, I7 and I8 are read when the five waters stand with the step.
+and the law's three-water part 17.6, 63.3 and 39.4. I6, I7 and I8 stand below on the
+five waters with the step, and `../eight/REPORT.md` reads them.
 
 ## The turning's spring: its bars, written before its solves
 
@@ -176,9 +177,9 @@ six triples of the central water are solved as the twins are, and read by law 7.
 
 | number | its bar | foretold | reading |
 |---|---|---|---|
-| I6 the solved slopes of the five waters | within 10% of their mean, an axis | they agree | not read |
-| I7 the law's turning spring over the solved one | its error under 0.05 | 1.10 to 1.25 if the offset sits here; 1.00 ± 0.05 clears it | not read |
-| I8 the same for a travel | | 1.00 ± 0.10 | not read |
+| I6 the solved slopes of the five waters | within 10% of their mean, an axis | they agree | furthest 8.3%, 9.9% and 12.4% about x, y, z: met, met, missed |
+| I7 the law's turning spring over the solved one | its error under 0.05 | 1.10 to 1.25 if the offset sits here; 1.00 ± 0.05 clears it | 0.995 ± 0.001, 0.981 ± 0.003, 1.004 ± 0.002: cleared |
+| I8 the same for a travel | | 1.00 ± 0.10 | 1.009 ± 0.003, 1.015 ± 0.002, 1.012 ± 0.002 |
 
 ## What is not done, and why
 

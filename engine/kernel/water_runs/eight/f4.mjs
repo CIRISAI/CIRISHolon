@@ -41,9 +41,10 @@ for (const law of ['law7', 'formed']) {
 }
 console.log('| ice at 240 K, nothing pushes on its sides | side, Å | density, g/cm3 | energy, kJ/mol a molecule |');
 console.log('|---|---|---|---|');
-const DIGITS = { side: 3, rho: 4, e: 3 }, row = (g) => ['side', 'rho', 'e'].map((w) => `${pm(g[w][0], g[w][1], DIGITS[w])}`
-  + ` (seeds ${g[w][2].toFixed(DIGITS[w])})`).join(' | ');
-for (const [law, name] of [['law7', 'law 7'], ['formed', 'the formed law']]) console.log(`| ${name} | ${row(got[law])} |`);
+const DIGITS = { side: 3, rho: 4, e: 3 }, row = (g) => ['side', 'rho', 'e'].map((w) => `${pm(g[w][0], g[w][1],
+  DIGITS[w])}` + ` (seeds ${g[w][2].toFixed(DIGITS[w])})`).join(' | ');
+for (const [law, name] of [['law7', 'law 7'], ['formed', 'the formed law']])
+  console.log(`| ${name} | ${row(got[law])} |`);
 console.log(`| the formed law less law 7 | ${['side', 'rho', 'e'].map((w) => pm(got.formed[w][0] - got.law7[w][0],
   Math.hypot(got.formed[w][1], got.law7[w][1]), DIGITS[w])).join(' | ')} |`);
 for (const [law, s] of [['law7', 1], ['formed', -1]]) {

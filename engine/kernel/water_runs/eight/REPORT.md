@@ -127,8 +127,8 @@ beside it.
 | the formed law less law 7 | 0.014 ± 0.007 | -0.0006 ± 0.0004 | -0.071 ± 0.022 |
 
 - **The formed law's ice is law 7's ice.** Both laws read on one walk's places, over eight walks, differ by
-  −0.0085 ± 0.0001 kJ/mol a molecule in energy and 1.05 ± 0.06 MPa in the push on the sides, outward. By law 7's stiffness
-  at 235 K, 9.4 GPa, 1 MPa is 0.01% of the density.
+  −0.0085 ± 0.0001 kJ/mol a molecule in energy and 1.05 ± 0.06 MPa in the push on the sides, outward. By law 7's
+  stiffness at 235 K, 9.4 GPa, 1 MPa is 0.01% of the density.
 - The walks' own difference in energy, −0.071 ± 0.022, is eight times the difference on one walk's places. It is the
   walks' slow drift, which blocks of 10 ps do not see, and no reading of the laws: two seeds of law 7 stand 0.05
   apart by themselves.
@@ -181,8 +181,8 @@ under what these walks see. The solves ask for some 60 to 75 MPa.
 
 - **Law 7's spring of a turning in ice is the solved one within 2% on each axis.** The offset was foretold at 1.10 to
   1.25 if it sits here, and 1.00 ± 0.05 clears it. The five waters clear it each by itself: the furthest is 0.972.
-- **I6's miss is the waters' own.** One water of five is 12.4% stiffer about z than their mean. The law's slopes of the
-  same five spread the same way, and its ratio on that water is 0.997. So five waters do not give one spring of ice
+- **I6's miss is the waters' own.** One water of five is 12.4% stiffer about z than their mean. The law's slopes of
+  the same five spread the same way, and its ratio on that water is 0.997. So five waters do not give one spring of ice
   to 10% about z, and the ratio of I7, taken a water at a time, does not feel it.
 - The law's travels are 1 to 2% too stiff. Without the pairs' step they read 1.02 to 1.03.
 

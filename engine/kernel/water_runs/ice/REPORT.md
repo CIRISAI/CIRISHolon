@@ -183,5 +183,5 @@ six triples of the central water are solved as the twins are, and read by law 7.
 
 ## What is not done, and why
 
-- Tasks 2 to 4 and 6 to 8, while the list runs.
+- Task 7: no published value is laid beside these numbers.
 - A four-water solve: no module reaches it (task 5).

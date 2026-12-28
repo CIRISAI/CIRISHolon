@@ -244,3 +244,23 @@ side, and the melting reads its units `F`.
 **What the page asks of a sheet.** It begins at 200 K, for the page's cold top stands at 213 K. It holds the liquid's
 density at 300 K, which the builder writes where the fluid takes its wider form; `finish.sh` asks for that form where
 the builder has not taken it, and ends where it does not stand. The page takes the folder `FOLDER/out`.
+
+## 9. The liquid settles before the spread begins
+The final law's first pass read boxes that had not settled. The baths' draws are a drag of 10 a ps on every flow of the
+travel, and the waits were the classical pass's, which drags on nothing. At 0.35 g/cm3 and 750 K the walls told 29.6 ±
+3.5 MPa and the molecules 60.0 ± 1.5, and the outer half of the box still filled. The tall columns of the liquid stood
+0.03 to 0.07 g/cm3 under the short ones. The rehearsal's errors were too wide to show it.
+
+- **Which units.** Something has to flow in the boxes up to 0.88 g/cm3, the slabs and the liquid's columns:
+  `pass5e.mjs`, `FLOWS`. The denser boxes, the ice, the fronts and the free energies stand as they are.
+- **The settling.** The unit first stands on the folder's law with no spread: 40 ps for a box, 20 for a column, 60 for a
+  slab at its own temperature after its melting. The spread begins there. A closed box that begins even stays even.
+- **The bath.** These units' travel is drawn at 1 a ps; the turnings' stay at 40. The places hold the bath's heat at any
+  rate (`Bath.lean`). Ice at 1 a ps keeps its energy: at 200 K -42.492 ± 0.050 against -42.514 ± 0.011 kJ/mol.
+- **The test**, `settled5e.mjs`, written before the walks: at each temperature the walls and the molecules stand within
+  2.5 joint errors, and the outer half's share of the molecules is the same in the reading's two halves within 2.5
+  joint errors. Law 7's classical pass meets it in 39 of 41 rows, the first pass in 13 of 19.
+- **The refusal.** A record of these units made otherwise does not stand: `walk.sh` walks it again and the readings
+  refuse it.
+- **The first box walked so**, 0.35 g/cm3 at 750 K: the walls 56.6 ± 2.0 and the molecules 57.9 ± 1.1 MPa.
+- **The list** is `again.list`, 18 units: `walk.sh AT_ONCE SHARE OF FOLDER again.list`.

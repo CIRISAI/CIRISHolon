@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f8.final.gate",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.final.gate"
+ },
+ "task": "CIRISHolon GANTT.md F8: Prove implementation equivalence",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "The text is a kernel tier's that has a referee, and with that tier's numbers the module is that tier's by bits. A comparison is what F8 calls a check, not its proof."
+}

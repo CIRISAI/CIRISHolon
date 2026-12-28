@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.final.deep.push.led_to.past",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.deep.push"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.final.past"
+ },
+ "because": "The law's far third is read there as too strong past second order, and here its strength is formed on 1,230 solves."
+}

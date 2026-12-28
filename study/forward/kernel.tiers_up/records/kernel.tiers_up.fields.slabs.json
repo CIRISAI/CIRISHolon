@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T12:16:46+00:00",
+ "found": "2026-12-28T16:18:46+00:00",
  "says": "Over every water of 16 slabs a phase the arms' answer to all neighbours holds −2.835 ± 0.010 kJ/mol a molecule in the kernel's ice at 240 K and −1.851 ± 0.011 in its liquid at 300 K. In the logarithm of the volume it rises by 6.77 ± 0.03 and 4.08 ± 0.03.",
  "about": {
   "what": "model",
   "name": "what the arms of a water answer to all of its neighbours, over every water of whole slabs of the kernel's ice and its liquid"
  },
- "when": "The slabs are frames of law 7's spread walk, 600 waters each, read at lengths times e^−0.005 and e^+0.005, 38,400 reads in all, and an error is that of the mean over the slabs. A water answers the sum of its neighbours' pulls and its triples' own by the lowest of twenty states, and the neighbours' arms stand at rest. The lone water rests where the inner electrons and light move it, an arm 0.00145 bohr shorter and the angle 0.00087 wider. On 768 reads that adds 0.091 ± 0.001 to ice's level and 0.067 ± 0.001 to the liquid's. A trial before the build had −2.886 ± 0.006 and −1.892 ± 0.008. It had no move of the rest, and it answered on ten states, which stand above twenty by 0.0430 in ice and 0.0162 in the liquid on 608 molecules. No walk takes this answer. Unreviewed: no review of this statement is on record.",
+ "when": "The slabs are frames of law 7's spread walk, 600 waters each, read at lengths times e^−0.005 and e^+0.005, 38,400 reads in all, and an error is that of the mean over the slabs. A water answers the sum of its neighbours' pulls and its triples' own by the lowest of twenty states, and the neighbours' arms stand at rest. The lone water rests where the inner electrons and light move it, an arm 0.00145 bohr shorter and the angle 0.00087 wider. On 768 reads that adds 0.091 ± 0.001 to ice's level and 0.067 ± 0.001 to the liquid's. A trial before the build had −2.886 ± 0.006 and −1.892 ± 0.008. It had no move of the rest, and it answered on ten states, which stand above twenty by 0.0430 in ice and 0.0162 in the liquid on 608 molecules. The final law's rows hold the words of this answer, and no walk of ice or of the liquid on that law is in the tree. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+     "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/S4F_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4F_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "d37ac9d42beeff063b957cb60d46a4c58c5cd04088764129344f40fcf9b593f6"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/run4f.mjs"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4f.mjs"
    },
    "how": "the program that forms the pull and tells the readings"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "392dff09cc6ce2199273665b10797ff3d6d0bac16cf9b2d9d4263ed7d3ce3388"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/slabs4f.json"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/slabs4f.json"
    },
    "how": "a line a slab, the level and the words with their slopes"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "e774e849ebd453b53d67227d02bd650f084f95e64d4d52511e2462d600dd42e5"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/slabs_1of4.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/slabs_1of4.jsonl"
    },
    "how": "every water's level and words, a quarter of the reads"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "2cb190d6162011063d8ab24e1615464656ed1d3c1a5e5f1e6e07c4369ba05127"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/slabs_2of4.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/slabs_2of4.jsonl"
    },
    "how": "every water's level and words, a quarter of the reads"
   },
@@ -77,7 +77,7 @@
      "alg": "sha-256",
      "value": "a0bab704286d9a57db1997d921a10847ed1ec435c3b4621573b842b90a2fc2e6"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/slabs_3of4.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/slabs_3of4.jsonl"
    },
    "how": "every water's level and words, a quarter of the reads"
   },
@@ -88,7 +88,7 @@
      "alg": "sha-256",
      "value": "bc2725a83c91809ecedb913973e7a8fb0b6b5a76a9572592fe0b4d0d1f22eac4"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/slabs_4of4.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/slabs_4of4.jsonl"
    },
    "how": "every water's level and words, a quarter of the reads"
   },
@@ -99,7 +99,7 @@
      "alg": "sha-256",
      "value": "b68109727c385760b1fc9ee379ac692118d5fd9516fe62d1f4df612b7fc55404"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/s4f_runs/levelq_1of1.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4f_runs/levelq_1of1.jsonl"
    },
    "how": "the summed pulls that ten states and twenty answer"
   },
@@ -110,7 +110,7 @@
      "alg": "sha-256",
      "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/kernel_s4f.wasm"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4f.wasm"
    },
    "how": "the module that solves the field and sums the pulls"
   },
@@ -119,7 +119,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "f14a14a028bdcc5425b93a9dc2485ae687e1ae9b439315d5094e1dd2234b34f2"
+     "value": "6a342838009137c60b0d4b0cc7a548d71f2b5207abc44ee7f5e19efc8d4560ae"
     },
     "at": "study/forward/kernel.tiers_up/evidence/s4f_read.json"
    },
@@ -150,9 +150,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+     "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/S4I_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4I_RESULTS.md"
    },
    "how": "how the inner electrons and light move the lone water's rest"
   },

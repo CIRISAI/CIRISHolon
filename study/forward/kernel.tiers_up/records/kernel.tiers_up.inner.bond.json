@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T10:12:59+00:00",
+ "found": "2026-12-28T16:18:46+00:00",
  "says": "In a hydrogen bond whose oxygens stand 2.92 Å apart the waters' inner electrons bind by 0.145 kJ/mol, and light's speed takes 0.046 of it back. The two together hold −0.100 kJ/mol, and the kernel's seventh law has neither.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "e0c8f15ff1a02cc02f43a4f728892b25aa66d618dc695b8682550994782768ec"
+     "value": "493a8e5f85347b80b464d77f0019e48c21b3431142dd9e0ea1b963b571be3b8b"
     },
-    "at": "CIRISAI/CIRISHolon feb3c5083c0f443bf45fc5930e59ee1ff0c10e42 engine/kernel/S4I_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4I_RESULTS.md"
    },
    "how": "the record of the solves"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "d9858a599f4a620ae2fb194bc6973775f53ef5307487b790c5401c7f45fdcd49"
     },
-    "at": "CIRISAI/CIRISHolon feb3c5083c0f443bf45fc5930e59ee1ff0c10e42 engine/kernel/run4i.mjs"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4i.mjs"
    },
    "how": "the program that solves the pairs and tells them"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "db474d84dfaedc81b407b9a3bd86ceba56d1504fbe3062369579ad6dff3141ba"
     },
-    "at": "CIRISAI/CIRISHolon feb3c5083c0f443bf45fc5930e59ee1ff0c10e42 engine/kernel/s4i_runs/pairs_1of1.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4i_runs/pairs_1of1.jsonl"
    },
    "how": "the bond's eight parts"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "083ad9b9f4f8cd7948eafe69b6836c1f109ae41302ff704f28b7750e894eb7eb"
     },
-    "at": "CIRISAI/CIRISHolon feb3c5083c0f443bf45fc5930e59ee1ff0c10e42 engine/kernel/kernel_s4i.wasm"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4i.wasm"
    },
    "how": "the module that solved them"
   },
@@ -64,7 +64,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "17b774cb94cdc8f67c6ae6f663e8463cea72ba50da00880ade929181c2608c74"
+     "value": "3ff1f69bb2f39c1be96b1bc974300285e3aea44a2019d1b55914da4c5dd8fc42"
     },
     "at": "study/forward/kernel.tiers_up/evidence/s4i_read.json"
    },

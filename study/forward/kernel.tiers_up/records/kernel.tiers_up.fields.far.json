@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T12:16:46+00:00",
+ "found": "2026-12-28T16:18:46+00:00",
  "says": "Where three waters all stand over 12 bohr apart, what two of them pull on the third one's arms past each alone is the field's. On 19 solved triples it is 0.00174 kJ/mol a bohr rms, and the kernel's answer of the field misses 0.000418 of it.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+     "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/S4F_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4F_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "59cce25499d4acf39c07f0546c4b37701e3cbbd92c0c489336857a46e14269b3"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/gate4f.mjs"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/gate4f.mjs"
    },
    "how": "test N3, the far triples"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/kernel_s4f.wasm"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4f.wasm"
    },
    "how": "the module that solves the field and sums the pulls"
   },
@@ -53,7 +53,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "f14a14a028bdcc5425b93a9dc2485ae687e1ae9b439315d5094e1dd2234b34f2"
+     "value": "6a342838009137c60b0d4b0cc7a548d71f2b5207abc44ee7f5e19efc8d4560ae"
     },
     "at": "study/forward/kernel.tiers_up/evidence/s4f_read.json"
    },

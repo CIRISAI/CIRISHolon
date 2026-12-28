@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T02:01:22+00:00",
+ "found": "2026-12-28T16:18:46+00:00",
  "says": "Far apart, the lag of two waters comes out as that of charges, an oxygen of −2 beside two hydrogens of +1, within 1.3%. Nothing in the forming asks for that.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/S4G_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
    },
    "how": "the record of the solves and of the hearing"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "25b1d596c9590098e141cbf70cc8e97157a6a5d463ee38ea1fca22bec3260395"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/run4g.mjs"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/run4g.mjs"
    },
    "how": "the program that solves and fits the pairs and the triples"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "20cecb615a8e1dac20c7cd96f4a8cb2f7ab6abcd8d66cfd65284c92f840fdb9f"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/s4g_runs/form.json"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/form.json"
    },
    "how": "the form of a pair's part, with what its folds leave out"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "68faf486d7be38a23ee6ea28149b5782bf449f5d6e8d9863f45bc567effecd32"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/s4g_runs/pairs_1.jsonl"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/s4g_runs/pairs_1.jsonl"
    },
    "how": "a line a pair, with each nucleus's squares"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/kernel_s4g.wasm"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
    },
    "how": "the module that solved them"
   },

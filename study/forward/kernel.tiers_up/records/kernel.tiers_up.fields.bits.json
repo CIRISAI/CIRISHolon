@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T12:16:46+00:00",
+ "found": "2026-12-28T16:18:46+00:00",
  "says": "kernel_s4f.wasm equals its Rust referee by bits on 40 triples, 48 places, a molecule's 127 calls and 22 rows of words. The gate of kernel_s4f.wasm reads 10 of 10 tests green.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "84352d7925962eb26a4501fd7c66ab85b736033c853431ae56e1d262d8a6cd28"
+     "value": "5524dc8d660bc0e593e377696c7210913d9ff3f7df56e41b1adc91e8b8a3d719"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/S4F_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4F_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "8d98c5b9b0375920b73827349fa7d84111781870a7f372ce10e5bf907c780cd7"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/kernel_s4f.wasm"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4f.wasm"
    },
    "how": "the module that was read"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "b0dde8416a00e4a8b438b1ecfc831bcfd9ee11eff507678fc1b34520a7a8f447"
     },
-    "at": "CIRISAI/CIRISHolon 300ff53905a8bc772d761f6efe8ab8abf0f46a2e engine/kernel/pins4f.json"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/pins4f.json"
    },
    "how": "what the referee computes at every record"
   },

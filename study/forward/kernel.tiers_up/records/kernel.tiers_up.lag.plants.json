@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T02:01:22+00:00",
+ "found": "2026-12-28T16:18:46+00:00",
  "says": "The gate of kernel_s4g.wasm catches 18 of the 18 faults planted in the module.",
  "about": {
   "what": "instrument",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "0024f4c67f788316ac3dd395d488d3382a32373d58b65f2a02b6ff855e7814f8"
+     "value": "9aa326d044b237f1be36238e0ad8249dbabafd48b7aae4043b83c2969dac38c5"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/S4G_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/S4G_RESULTS.md"
    },
    "how": "the record of the gate's reading and of the planted faults"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "05517e7d56c52c630a7694f8d04f75766dec225cf0ce10580f658f09677b0825"
     },
-    "at": "CIRISAI/CIRISHolon 455ffeb2023bd6640a2f3839d428df358764d80e engine/kernel/kernel_s4g.wasm"
+    "at": "CIRISAI/CIRISHolon 0b1b93c83830a241425cd1c0ea3a79be548cc301 engine/kernel/kernel_s4g.wasm"
    },
    "how": "the module that was read"
   }

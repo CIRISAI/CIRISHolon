@@ -1,0 +1,5 @@
+# 300 K, thick slabs of 1,200 waters, the loose waters laid back
+coins K300_1 300 100 10 8201 --clean --count 1200
+coins K300_2 300 100 11 8202 --clean --count 1200
+coins K300_3 300 100 12 8203 --clean --count 1200
+coins K300_4 300 100 13 8204 --clean --count 1200

@@ -1,0 +1,1 @@
+fin280_4: 600 molecules, law 7, 8 copies at 280 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 58, hbar 0.0635077992885752 kJ/mol ps

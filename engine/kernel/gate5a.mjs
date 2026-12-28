@@ -20,7 +20,7 @@
 //   L8 the cost         the forming of every row beside law 7's own
 //   L9 the slabs        the law on 32 slabs of 600 waters beside what the slabs ask for
 //   L10 the wall        the least of a descent at four approaches
-//   L11 fresh triples   1,288 thirds that no row holds, beside what the folds leave
+//   L11 fresh triples   1,288 and 9,586 thirds that no row holds, beside what the folds leave
 //   L12 past second order  the word again from its solves; a column is the near third's; a row's word is the file's
 //   W1 the slope        the pushes and the moments of the spread walk are its potential's slope
 //   W2 the way back     forty beats turn back
@@ -621,20 +621,26 @@ await test('L11', () => {
   M.armed(file, { rows: M.boundOf(file), by: 'none', head: file.head, pairs: zeros(file.counts.pairs),
     thirds: zeros(file.counts.thirds) });
   M.passed(file, { rows: M.boundOf(file), by: 'none', thirds: zeros(file.counts.thirds) });
-  const m = formedLaw(file, ['thirds', 'deep', 'pairs']), { rows } = json(runs('fresh.json'));
-  const left = M.leftOf(m, 'thirds').shells;
+  const m = formedLaw(file, ['thirds', 'deep', 'pairs']), left = M.leftOf(m, 'thirds').shells;
   const middle = (c) => [[0, 3], [0, 6], [3, 6]].map(([a, b]) => apartOf(c, a, b)).sort((a, b) => a - b)[1];
-  const e = G.thirdsBy(m, rows.map(([, ...c]) => ({ c }))), ends = M.SHELLS.thirds, shells = ends.map(() => []);
-  rows.forEach(([line, ...c], i) => shells[ends.findIndex((x) => middle(c) < x)].push((KJ * e[i]) - line));
-  const told = shells.map((v, s) => {
-    const rms = Math.sqrt(sum(v.map((x) => x * x)) / v.length), r = rms / left[s];
-    want('L11', v.length >= 8 && r < 1.5, `the ${v.length} triples to ${ends[s]} angstrom miss by ${rms.toFixed(4)} `
-      + `kJ/mol, ${r.toFixed(2)} of what the folds leave out`);
-    return `${r.toFixed(2)} to ${ends[s] === Infinity ? 'the last' : ends[s]}`;
-  });
-  want('L11', rows.length === 1288, `${rows.length} fresh rows stand`);
-  read('L11', `${rows.length} triples of the spread walk's slabs, the miss over what the folds leave out, a shell: `
-    + `${told.join(', ')}; the bar 1.5`);
+  const ends = M.SHELLS.thirds, last = ends.map((x) => (x === Infinity ? 'the last' : x)), told = [];
+  for (const [name, count] of [['fresh.json', 1288], ['seconds.json', 9586]]) {
+    const { rows } = json(runs(name)), shells = ends.map(() => []);
+    for (let at = 0; at < rows.length; at += 1024) {
+      const some = rows.slice(at, at + 1024), e = G.thirdsBy(m, some.map(([, ...c]) => ({ c })));
+      some.forEach(([line, ...c], i) => shells[ends.findIndex((x) => middle(c) < x)].push((KJ * e[i]) - line));
+    }
+    const over = shells.map((v, s) => {
+      const rms = Math.sqrt(sum(v.map((x) => x * x)) / v.length), r = rms / left[s];
+      want('L11', v.length >= 8 && r < 1.5, `the ${v.length} triples of ${name} to ${last[s]} angstrom miss by `
+        + `${rms.toFixed(4)} kJ/mol, ${r.toFixed(2)} of what the folds leave out`);
+      return r.toFixed(2);
+    });
+    want('L11', rows.length === count, `${rows.length} rows stand in ${name}`);
+    told.push(`${count} triples ${over.join(', ')}`);
+  }
+  read('L11', `the miss over what the folds leave out, the shells to ${last.join(', ')} angstrom: `
+    + `${told.join('; ')}; the bar 1.5`);
 });
 
 // ---- L12: past second order ---------------------------------------------------------------------------------------
@@ -642,8 +648,7 @@ await test('L12', async () => {
   const P = await import(pathToFileURL(pastPath).href), file = M.readRows(join(here, 'map5a.json')), told = [];
   const n = file.counts.thirds, word = json(runs('past.json')), to = join(tmp, 'past.json');
   // the word again from the committed solves by the host's own call
-  done(run(process.execPath, [pastPath, to, '--wide', readFileSync(join(here, 'past_runs', 'wide'), 'utf8').trim()]),
-    'past5a.mjs');
+  done(run(process.execPath, [pastPath, to]), 'past5a.mjs');
   const again = json(to), far = Math.max(...again.thirds.map((x, i) => Math.abs(x - word.thirds[i])));
   want('L12', again.solves === word.solves && again.thirds.length === n && far <= 1e-9, `the word formed again from `
     + `${again.solves} solves stands ${sci(far)} kJ/mol from s5a_runs/past.json's of ${word.solves}`);
@@ -701,10 +706,10 @@ await test('L12', async () => {
     off += held.has(i) !== !Number.isNaN(f(i, 'deep')) || !Object.is(f(i, 'far'), Math.fround(held.get(i)));
   }
   want('L12', off === 0, `${off} rows hold another far third than the word's`);
-  want('L12', Math.abs(its9 - 1.0) <= 1e-6, `C9 is ${law.c9.toFixed(3)}, and the word's far thirds ask for ${own9.toFixed(3)} `
-    + 'hartree bohr^9');
-  told.push(`C9 is ${law.c9.toFixed(3)} hartree bohr^9, this file's own line within ${sci(Math.abs(its9 - 1.0))}, and `
-    + `the strength times law 7's is ${(word.c9 * seven7).toFixed(3)}`);
+  want('L12', Math.abs(its9 - 1.0) <= 1e-6, `C9 is ${law.c9.toFixed(3)}, and the word's far thirds `
+    + `ask for ${own9.toFixed(3)} hartree bohr^9`);
+  told.push(`C9 is ${law.c9.toFixed(3)} hartree bohr^9, this file's own line within `
+    + `${sci(Math.abs(its9 - 1.0))}, and the strength times law 7's is ${(word.c9 * seven7).toFixed(3)}`);
   M.passed(file, { rows: bindingOf(file), by: 'none', thirds: Array(n).fill(0.0) });
   linesOf().forEach((x, i) => { off += x !== (f(i, 'third') + f(i, 'arms')) / KJ; });
   want('L12', off === 0, `with zeros laid ${off} lines are not the ones without the word`);

@@ -164,15 +164,18 @@ takes its numbers. No measured value of water enters any of it.
     L0 stages with them, which is `kernel_s5g.wasm` by bits.
 15. **`k` stays 7.** The calls take the law by its number and the record's seal.
 16. **A triple's word past second order has a place of its own**, 32 bits, and so has the far third of the rows that
-    are solved past second order; a triple's row is 88 bytes. Its line is `(third + arms) + past`. Added into the arms' place it could not be laid again without the arms.
-17. **The word is formed of solves**: what CCSD(T) holds of a triple over second order, in three parts formed together.
-    The field's own third and the far third have a free strength each; the near third's 748 numbers are held by the
-    map's rows (`past5a.mjs`, the leading session's second form). The field's third and the near numbers are the word.
+    are solved past second order; a triple's row is 88 bytes. Its line is `(third + arms) + past`. Added
+    into the arms' place it could not be laid again without the arms.
+17. **The word is formed of solves**: what CCSD(T) holds of a triple over second order, in three parts formed
+    together. The field's own third and the far third have a free strength each; the near third's 748 numbers are held
+    by the map's rows (`past5a.mjs`, the leading session's second form). The field's third and the near numbers are the word.
     The far third at its strength is what the deep rows give C9 by, in the place of their solves, which stay in the
     file. The first form had C9 at law 7's and no strength for the field's third; it left −0.11 ± 0.04 kJ/mol a
     molecule on the fresh draws, all in triples whose middle side is 4.0 to 5.6 Å, by the leading session's reading.
 18. **A strength is told in units of law 7's**, whose module `past5a.mjs` reads. This tier's own C9 is what the call
     makes, so a second call would read it in other units.
+19. **The far third is the kernel's own space's.** The kernel solves three waters past second order in aug-cc-pVDZ
+    alone. What a wider space adds to C9 is not done, and no number of another program is laid in for it.
 
 ### 8.4 Build
 - **B11, the text.** `build_s5a.sh [out] [dir]` stages `src_s5g/`'s fragments with `dir`'s over them, `src_s5a/` where
@@ -184,15 +187,15 @@ takes its numbers. No measured value of water enters any of it.
   With it: the law with no word, and each word laid alone, are formed and heard on the slabs of SLABS; a word's sum is
   the difference. Then the line, the words by it, the law formed with them and heard: what it leaves a phase, energy
   and slope. The three errors stand beside the line, and the constant that a fourth free number would be.
-- **B15, the fresh rows**: `s5a_runs/fresh.json`, the 1,288 thirds at rest, kJ/mol, with their 27 coordinates, bohr.
+- **B15, the fresh rows**: `s5a_runs/fresh.json`, the 1,288 thirds at rest, and `seconds.json`, 9,586 more by second
+  order, kJ/mol, with their 27 coordinates, bohr. No row of the map is among them.
 - **B16, the pins**: `pins5a.sha256` holds the module, the rows, the fragment, the fresh rows, the files of words and
   the solves.
-- **B17, `--past FILE`**: `{ rows, by, thirds, deep }`, kJ/mol a triple, `deep` a row's number and its far third for every
-  row with a solve past second order, bound as the others are. With no `deep` those rows give C9 by their solves. The head names who read
-  each word and the SHA-256 of each file's numbers.
-- **B18, `past5a.mjs OUT [--runs past_runs] [--wide W]`** forms that file of the map's own rows and the draws of a folder.
-- **B19, `lay5a.sh [FOLDER [W]]`**: the law from its words in one call, from the solves of a folder to the pins. W is
-  what the far third grows by in the wider space, kept in `past_runs/wide`.
+- **B17, `--past FILE`**: `{ rows, by, thirds, deep }`, kJ/mol a triple, `deep` a row's number and its far
+  third for every row with a solve past second order, bound as the others are. With no `deep` those rows give C9 by
+  their solves. The head names who read each word and the SHA-256 of each file's numbers.
+- **B18, `past5a.mjs OUT [--runs past_runs]`** forms that file of the map's own rows and the draws of a folder.
+- **B19, `lay5a.sh [FOLDER]`**: the law from its words in one call, from the solves of a folder to the pins.
 
 ### 8.5 Done when
 L1, L2, L5, L6, L7 and L8 stand as in part 5. L0 is read against `kernel_s5g.wasm`. These join:
@@ -205,7 +208,7 @@ L1, L2, L5, L6, L7 and L8 stand as in part 5. L0 is read against `kernel_s5g.was
 | L4 the line | the host's line is the gate's own solve within 1e-9, and on S4f's own sums it is S4F_RESULTS.md's 0.9092, 1.2445, 1.4023 within 1e-4; the arms' words are the line's by bits | the slope's weight for the energy's |
 | L9 the slabs | the law's energy and slope on the 16 slabs of each phase stand within twice their error of what the slabs ask for | a slab strained along two lengths alone |
 | L10 the wall | FINE.md's S4: the least of a descent at 0.7, 0.9, 1.1, 1.25 Å is over 40, 40, 30, 10 kJ/mol | the wall's rows left out of the forming |
-| L11 fresh triples | the thirds of law 8's rows alone miss the 1,288 fresh ones by under 1.5 of what the folds leave, a shell | the triples past 3.6 Å left out of the forming |
+| L11 fresh triples | the thirds of law 8's rows alone miss the 1,288 fresh ones, and 9,586 more, by under 1.5 of what the folds leave, a shell | the triples past 3.6 Å left out of the forming |
 | L12 past second order | the word formed again of the committed solves is the committed one within 1e-9 kJ/mol; its columns under the law's own C are the law's near third of 40 triples within 1e-9; C9 is the gate's own line through the deep rows' far thirds within 1e-6 of itself; every row holds the word and has it in its line, and zeros give the line without it by bits | the word left out of the line; a column's two halves counted once; C9 left as it was; the field's own third left out |
 | W1 the slope | the push and the moment on three molecules are the slope of the spread potential within 1e-5 of the largest, both kinds of draw | the moment not sent back |
 | W2 the way back | 120 waters turn back within 1e-6 Å over 40 beats, three clocks, the spread off | a velocity turned back a thousandth short |

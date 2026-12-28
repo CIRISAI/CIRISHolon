@@ -14,11 +14,10 @@
 //   So every row of the map stands as a solve whose answer is nothing, all of them together of the weight L, and each
 //   number is held by E of its own share of it. s is a size a shell of the triple's middle side. The two strengths
 //   are held by nothing.
-// usage: node past5a.mjs OUT.json [--map map5a.json] [--runs past_runs] [--wide W] [--folds]    (from engine/kernel)
+// usage: node past5a.mjs OUT.json [--map map5a.json] [--runs past_runs] [--folds]    (from engine/kernel)
 //   OUT.json   { rows, by, solves, field, c9, thirds: [28,085 words, kJ/mol], deep: [[row, kJ/mol], ...] }, bound to
 //              the map's rows as the arms' words are; field and c9 the two strengths, a unit of law 7's own,
 //              whose module is read: this tier's own C9 is what the call makes
-//   --wide     what the far third grows by in the wider space, 1 if none is given
 //   --folds    ten folds of whole groups (a draw with its twin; near copies of the older rows) and what they leave
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -177,7 +176,7 @@ if (process.argv[1] && resolve(process.argv[1]) === me) {
   // a row's word: the field's own third and the near numbers; the far third goes to the deep rows
   const b = formed(P, rows);
   const words = Array.from({ length: n }, (_, i) => said(A.subarray(i * N, (i + 1) * N), b, K + 1));
-  const wide = Number(opt('--wide', '1')), c9 = b[K + 1] * wide;
+  const c9 = b[K + 1];
   const deep = rows.filter((r) => r.from === 'map').map((r) => [r.row, c9 * r.a[K + 1]]);
   const f4 = (x) => x.toFixed(4);
   const rms = (v) => Math.sqrt(v.reduce((s, x) => s + (x * x), 0.0) / Math.max(1, v.length));
@@ -185,8 +184,7 @@ if (process.argv[1] && resolve(process.argv[1]) === me) {
   const y = rows.map((r) => r.y), own = rows.filter((r) => r.from === 'map').length;
   console.log(`${rows.length} solves, ${own} of them the map's own rows: ${f4(rms(y))} kJ/mol rms; the form leaves `
     + `${f4(rms(rows.map((r) => r.y - said(r.a, b))))}; the word on the map's ${n} rows ${f4(rms(words))} rms`);
-  console.log(`the field's own third at ${f4(b[K])} of the law's, C9 at ${f4(b[K + 1])} of the law's`
-    + (wide === 1 ? '' : `, in the wider space ${f4(c9)}`));
+  console.log(`the field's own third at ${f4(b[K])} of the law's, C9 at ${f4(c9)} of the law's`);
   if (args.includes('--folds')) {
     const g = groups(rows), names = [...new Set(g)], left = new Array(rows.length);
     const hash = (q) => parseInt(createHash('sha256').update(q).digest('hex').slice(0, 8), 16);

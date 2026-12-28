@@ -1,0 +1,123 @@
+{
+ "module": "kernel_s4s.wasm",
+ "module_sha256": "539f71da54f3cf67bb0122e38dce6b2db6f95038ad50a60e326fecc1ff08177d",
+ "script_sha256": "d6833d3fddb57e19b9f3033f632c5d974041c0866df7fcc8b32a56310a591431",
+ "results_sha256": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6",
+ "unit": "kJ/mol a water, where none is named",
+ "places": 48,
+ "frames": {
+  "ice240": 12,
+  "liq300": 12
+ },
+ "phases": {
+  "how": "the mean of a molecule's two volumes, its error over the molecules, and the slope in the logarithm of the volume",
+  "level": {
+   "ice240": {
+    "mean": -4.007752,
+    "error": 0.22167,
+    "slope": 10.238894,
+    "slope_error": 0.677375
+   },
+   "liq300": {
+    "mean": -2.539331,
+    "error": 0.270018,
+    "slope": 5.48641,
+    "slope_error": 0.827847
+   }
+  },
+  "first_pass": {
+   "ice240": {
+    "mean": -0.243792,
+    "error": 0.01455,
+    "slope": 1.146753,
+    "slope_error": 0.07676
+   },
+   "liq300": {
+    "mean": -0.1446,
+    "error": 0.022063,
+    "slope": 0.598684,
+    "slope_error": 0.094816
+   }
+  },
+  "end": {
+   "ice240": {
+    "mean": -0.261255,
+    "error": 0.016067,
+    "slope": 1.282849,
+    "slope_error": 0.08897
+   },
+   "liq300": {
+    "mean": -0.154621,
+    "error": 0.024164,
+    "slope": 0.672095,
+    "slope_error": 0.109694
+   }
+  },
+  "turning": {
+   "ice240": {
+    "mean": -0.280941,
+    "error": 0.009374,
+    "slope": 0.515038,
+    "slope_error": 0.026931
+   },
+   "liq300": {
+    "mean": -0.182626,
+    "error": 0.016908,
+    "slope": 0.251775,
+    "slope_error": 0.041303
+   }
+  },
+  "neighbours_quiver": {
+   "ice240": {
+    "mean": -0.035702,
+    "error": 0.002291,
+    "slope": 0.134664,
+    "slope_error": 0.00953
+   },
+   "liq300": {
+    "mean": -0.023951,
+    "error": 0.004019,
+    "slope": 0.085201,
+    "slope_error": 0.014628
+   }
+  }
+ },
+ "share_of_two_growths": {
+  "how": "the sum of a molecule's two growths with the added pull over the sum before it, less 1; the end is the first pass over 1 less this",
+  "least": {
+   "ice240": 0.044694,
+   "liq300": 0.023821
+  },
+  "most": {
+   "ice240": 0.083139,
+   "liq300": 0.101328
+  }
+ },
+ "line": {
+  "constant": -0.248282,
+  "pairs": 0.539504,
+  "triples_of_two_pulls": 1.622215,
+  "triples_own": 1.539419
+ },
+ "left_by_the_line": {
+  "of_the_places_rms": 0.051917,
+  "of_the_levels_rows_rms": 0.186312,
+  "rows": 1824,
+  "at_the_molecules_own_volume": {
+   "how": "the mean over the molecules and its error over the frames",
+   "ice240": {
+    "mean": 0.028842,
+    "error": 0.010674,
+    "molecules": 320,
+    "frames": 32
+   },
+   "liq300": {
+    "mean": -0.031617,
+    "error": 0.010982,
+    "molecules": 288,
+    "frames": 32
+   }
+  }
+ },
+ "day": "2026-12-28"
+}

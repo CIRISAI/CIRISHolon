@@ -55,9 +55,9 @@ its 1,824 rows. At the molecules' own volume, kJ/mol a molecule, and the slope i
 | the classical walk's frames | the same | 0.043 ± 0.010, −0.16 ± 0.07 | −0.037 ± 0.013, −0.22 ± 0.08 |
 | the classical walk's frames | the spread walk's | 0.055 ± 0.011, −0.49 ± 0.05 | −0.039 ± 0.010, −0.26 ± 0.06 |
 
-One line for both phases so lays the two levels 0.061 kJ/mol apart from where they stand, and 0.080 on the classical
-frames. The first edition of the record held the classical frames' line and no spread, and was read before this one:
-−0.1787 kJ/mol, 0.5631, 1.6209, 1.5578.
+Here a mean's error is over the frames, and a slope's is over the molecules. One line for both phases so lays the two
+levels 0.061 kJ/mol apart from where they stand, and 0.080 on the classical frames. The first edition of the record
+held the classical frames' line and no spread, and was read before this one: −0.1787 kJ/mol, 0.5631, 1.6209, 1.5578.
 
 ## The tests
 

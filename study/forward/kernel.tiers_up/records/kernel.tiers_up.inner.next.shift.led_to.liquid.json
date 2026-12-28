@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.inner.next.shift.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.next.shift"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.inner.liquid"
+ },
+ "because": "The next space's solves hold each oxygen's inner electrons still, and the same 600 pairs are solved here with every electron."
+}

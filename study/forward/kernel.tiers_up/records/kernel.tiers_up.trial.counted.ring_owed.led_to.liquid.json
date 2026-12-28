@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.trial.counted.ring_owed.led_to.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.ring_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.trial.liquid"
+ },
+ "because": "The question asks how dense law 7's liquid is when its structure gives way to its nuclei's motion. The spread walk reads it by another way than the ring."
+}

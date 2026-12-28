@@ -240,11 +240,10 @@ function tell() {
     say2('a third of S4r\'s own form', (x) => x.formed); }
 }
 
-// ---- the neighbours' own spread (B3)
-// ------------------------------------------------------------------------------- What a neighbour's arms add at
-// SIGMA either way of their mean growth, past what they add at the mean, on the units of spread4s.mjs: a pair's share
-// of its added slopes; a triple's of what its added slopes and curves give at the place's state. A share times d over
-// v is the place's number, and the mean over the places is the record's
+// ---- the neighbours' own spread (B3) ------------------------------------------------------------------------------
+// What a neighbour's arms add at SIGMA either way of their mean growth, past what they add at the mean, on the units
+// of spread4s.mjs: a pair's share of its added slopes; a triple's of what its added slopes and curves give at the
+// place's state. A share times d over v is the place's number, and the mean over the places is the record's
 async function quiver() {
   const { UNITS } = await import('./s4s_runs/spread4s.mjs'), { d: D, X } = V.opened(), h = STEP, got = new Map();
   const units = V.solvesOf(V.linesOf(V.RUNS, 'solve')), places = V.placesOf(), { own } = lists(), read = [];

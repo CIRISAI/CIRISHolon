@@ -857,6 +857,49 @@ assert_standard_axioms CIRISHolon.SharedThree.allowed_iff
 assert_no_sorry CIRISHolon.SharedThree.walk_is_fourth
 assert_standard_axioms CIRISHolon.SharedThree.walk_is_fourth
 
+-- Answers that pull on each other, taken all together: the one joint answer, how near each pass
+-- stands to it, that no answers have a lower energy, and what a law of pairs and triples carries
+-- of it (CIRISHolon.JointArms). Its seven theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.JointArms.one_answer
+assert_standard_axioms CIRISHolon.JointArms.one_answer
+assert_no_sorry CIRISHolon.JointArms.passes_close
+assert_standard_axioms CIRISHolon.JointArms.passes_close
+assert_no_sorry CIRISHolon.JointArms.rest_close
+assert_standard_axioms CIRISHolon.JointArms.rest_close
+assert_no_sorry CIRISHolon.JointArms.binds_more
+assert_standard_axioms CIRISHolon.JointArms.binds_more
+assert_no_sorry CIRISHolon.JointArms.binds_more_rest
+assert_standard_axioms CIRISHolon.JointArms.binds_more_rest
+assert_no_sorry CIRISHolon.JointArms.carried
+assert_standard_axioms CIRISHolon.JointArms.carried
+assert_no_sorry CIRISHolon.JointArms.carried_misses
+assert_standard_axioms CIRISHolon.JointArms.carried_misses
+
+-- The slope of a least value in a share of what joins it is the mean where the least stands
+-- (CIRISHolon.FirstOrder). Every name of the file, definitions and theorems.
+assert_no_sorry CIRISHolon.FirstOrder.shared
+assert_standard_axioms CIRISHolon.FirstOrder.shared
+assert_no_sorry CIRISHolon.FirstOrder.least
+assert_standard_axioms CIRISHolon.FirstOrder.least
+assert_no_sorry CIRISHolon.FirstOrder.StandsAt
+assert_standard_axioms CIRISHolon.FirstOrder.StandsAt
+assert_no_sorry CIRISHolon.FirstOrder.least_le
+assert_standard_axioms CIRISHolon.FirstOrder.least_le
+assert_no_sorry CIRISHolon.FirstOrder.least_zero
+assert_standard_axioms CIRISHolon.FirstOrder.least_zero
+assert_no_sorry CIRISHolon.FirstOrder.least_le_line
+assert_standard_axioms CIRISHolon.FirstOrder.least_le_line
+assert_no_sorry CIRISHolon.FirstOrder.slope_ahead_le_mean
+assert_standard_axioms CIRISHolon.FirstOrder.slope_ahead_le_mean
+assert_no_sorry CIRISHolon.FirstOrder.mean_le_slope_behind
+assert_standard_axioms CIRISHolon.FirstOrder.mean_le_slope_behind
+assert_no_sorry CIRISHolon.FirstOrder.least_bends_down
+assert_standard_axioms CIRISHolon.FirstOrder.least_bends_down
+assert_no_sorry CIRISHolon.FirstOrder.centred_slope_near_mean
+assert_standard_axioms CIRISHolon.FirstOrder.centred_slope_near_mean
+assert_no_sorry CIRISHolon.FirstOrder.deriv_eq_mean
+assert_standard_axioms CIRISHolon.FirstOrder.deriv_eq_mean
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

@@ -5,8 +5,8 @@ u64: the FNV-1a 64 of the numbers' bytes, little ends first. The contract is `en
 B8. The order of the operations is in the head of `water5/shared4.rs`. The rows are `s4s_runs/script4s.bin`'s, which
 `run4s.mjs script` writes. A place's calls are `t_open`, six of `t_lay`, a `t_unit` a set of neighbours, pairs first,
 `t_spread`, `t_gain` and `t_turn` of 3.40 kJ/mol a bohr. The lists take the places in turn, the shared answer's row,
-the turning's and the spread's, and then the level's rows. A refused call is made on an instance of its own, a pair in row 0 and a
-triple in row 1.
+the turning's and the spread's, and then the level's rows. A refused call is made on an instance of its own, a pair in
+row 0 and a triple in row 1.
 
 | field | holds |
 |---|---|

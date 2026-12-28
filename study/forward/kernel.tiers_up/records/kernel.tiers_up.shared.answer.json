@@ -1,0 +1,205 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.shared.answer",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T08:53:46+00:00",
+ "says": "In the kernel's own ice at 240 K a water gains 0.261 ± 0.016 kJ/mol more where its neighbours' arms grow too and all of them answer together. In its liquid at 300 K a water gains 0.155 ± 0.024 more. What two waters share is counted once.",
+ "about": {
+  "what": "model",
+  "name": "what the arms of a water and of its neighbours add when all of them answer each other, in the kernel's ice and liquid"
+ },
+ "when": "The sixteen nearest pull a molecule's two arms, and their pull is solved by second order in aug-cc-pVDZ with their own arms at rest and as long as they stand, by pairs and by triples with one of the two neighbours under 6.8 bohr, 3,792 units in all. The molecule answers by the lowest of twenty states of its two arms and its angle, and the slow bodies stand still. The gain is past its answer to the arms at rest. The mean is over 12 molecules of 12 kept frames of law 7's classical walk in each phase, each at two volumes, and an error is that of the mean. The energy's slope in the logarithm of the volume is 1.28 ± 0.09 kJ/mol in ice and 0.67 ± 0.11 in the liquid. The quiver of the neighbours' arms about those lengths adds 0.036 ± 0.002 and 0.024 ± 0.004 more and is a number of its own. What four waters add to the pull past their triples is not solved. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8f755ee82e194d44bbbf958d32a8b1ebe7da7aad75a883cbbdf1a0079c3470a6"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/S4S_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3f01430517b89022aff9e6d46859fbfb2262dcf62284a0aec39db23161e801c6"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/run4s.mjs"
+   },
+   "how": "the program that solves the places and tells the means"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d6833d3fddb57e19b9f3033f632c5d974041c0866df7fcc8b32a56310a591431"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/s4s_runs/script4s.bin"
+   },
+   "how": "the places' states and every solved unit, as the module takes them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "539f71da54f3cf67bb0122e38dce6b2db6f95038ad50a60e326fecc1ff08177d"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/kernel_s4s.wasm"
+   },
+   "how": "the module that answers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b2446e87559085eed7edfcaceff3d583bc6635c176a2eb33de9f4d8e435a95ae"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/s4s_read.json"
+   },
+   "how": "this maker's own reading of the module on the kept solves"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shared.bits"
+   }
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "321653d3aa75d3be51faaaa2a4925ccab7810cdc66c9fa96cb69d217a31162b9"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/kernel_s4b.wasm"
+   },
+   "how": "the module that solved the molecule and its pairs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6e5dc9ce60a3b4459069b7ac3d60e19aba9c22e7f25a9d3b415330a7a209e936"
+    },
+    "at": "CIRISAI/CIRISHolon 5e0df8cd2468a2c04eaf039c8d71bfa741c084c2 engine/kernel/kernel_s4l.wasm"
+   },
+   "how": "the module that solved the triples"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.pair"
+   },
+   "how": "what a neighbour at rest pulls"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pulls.own"
+   },
+   "how": "what two neighbours at rest pull past that"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.third.fourth"
+   },
+   "how": "SharedBit.levels_once, why half of what two waters share comes off each level"
+  }
+ ],
+ "wrong_if": "run4s.mjs tell, run again on the kept solves, tells another mean, or run4s.mjs solve, run again on the places, writes other energies.",
+ "numbers": [
+  {
+   "name": "the shared answer, ice",
+   "value": "-0.261",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "its error, ice",
+   "value": "0.016",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the shared answer, the liquid",
+   "value": "-0.155",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "its error, the liquid",
+   "value": "0.024",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "its slope in the logarithm of the volume, ice",
+   "value": "1.28",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the slope's error, ice",
+   "value": "0.09",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "its slope in the logarithm of the volume, the liquid",
+   "value": "0.67",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the slope's error, the liquid",
+   "value": "0.11",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the neighbours' quiver, ice",
+   "value": "-0.036",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the quiver's error, ice",
+   "value": "0.002",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the neighbours' quiver, the liquid",
+   "value": "-0.024",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the quiver's error, the liquid",
+   "value": "0.004",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the answer to the arms at rest, ice",
+   "value": "-4.008",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "the answer to the arms at rest, the liquid",
+   "value": "-2.539",
+   "unit": "kJ/mol a water"
+  },
+  {
+   "name": "molecules a phase",
+   "value": "12",
+   "unit": "molecules"
+  }
+ ],
+ "native": {
+  "id": "SHARED.md, FQ1",
+  "label": "the shared answer"
+ }
+}

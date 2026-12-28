@@ -4,8 +4,8 @@ Build mode. S4m (`SUMMED.md`) lets one molecule's arms answer the pull of all it
 neighbour's own arms stand at rest while it does. In a crowd they do not. Each arm grows in its neighbours' pull, a
 longer arm pulls harder, and all of them answer together. This brief solves what the longer arms add, lets a molecule
 answer that too, takes off once what two molecules would both count, and carries the whole on law 7's pairs and
-triples. A number "on trial" was computed outside the tree before the build. This file is edited in place as the build
-learns.
+triples. A number "on trial" was computed outside the tree before the build. It is built: `kernel_s4s.wasm`,
+`S4S_RESULTS.md`, 8 of 8 tests. This file is edited in place as the build learns.
 
 ## 1. What it does
 - **It solves the added pull.** For 24 molecules of kept frames, 12 of law 7's ice at 240 K and 12 of its liquid at
@@ -109,8 +109,7 @@ Bohr and hartree inside, kJ/mol where a line is told. The order of every operati
   The two are no one number: at the frames' own volume the own words are −1.971 ± 0.025 kJ/mol a molecule of ice by
   form 0 and −1.940 ± 0.019 by form 1, −1.249 ± 0.038 and −1.338 ± 0.026 of the liquid. A pair from 14 bohr on is in
   no molecule's sum, so it keeps S4r's word. The constant is a molecule's, has no push, and is told for the energies.
-It reads law 7's `map5s.json` and any file of
-  `map5a.mjs`'s form.
+  It reads law 7's `map5s.json` and any file of `map5a.mjs`'s form.
 - **B9, the hosts**: `solve`, `level` (S4m's reading of the kept frames `s4s_runs/frames_*.json` with the three words
   apart), `line [--lay]`, `words`, `molecule`, `tell`.
 - **B10, the referee** is `water5/shared4.rs`; `examples/pin4s.rs` writes `pins4s.json` and `PINS4S_SHAPE.md`;
@@ -134,12 +133,13 @@ their 276 pairs and 2,024 triples, in the place of a whole frame of 600, which t
 the 48 places are what the two lists of 48 hold; the level's own list is 1,248 molecules, and what the line leaves of
 it is told beside. This was settled before the line was read.
 
-The level's line moves to other frames, by a change that came after the line was read on the first ones. Law 7 is walked
-by the spread walk, whose waters stand as far as their quiver takes them, and the first frames are a classical walk's.
-On 96 molecules of ice of the spread walk the line of the classical frames reads 0.11 ± 0.02 kJ/mol a molecule too low,
-and its slope in ln V is 0.6 ± 0.1 kJ/mol too steep. The level's list is so formed on the spread walk's own frames,
-`s4s_runs/frames_*q.json`, `level --spread`, the same molecules a frame and the same three volumes. The classical
-frames are a check that is told and moves nothing. No bar moves. The other three lists stay on the 48 places.
+The level's line moves to other frames, by a change that came after the line was read on the first ones. Law 7 is
+walked by the spread walk, whose waters stand as far as their quiver takes them, and the first frames are a classical
+walk's. On 96 molecules of ice of the spread walk the line of the classical frames reads 0.11 ± 0.02 kJ/mol a molecule
+too low, and its slope in ln V is 0.6 ± 0.1 kJ/mol too steep. The level's list is so formed on the spread walk's own
+frames, `s4s_runs/frames_*q.json`, `level --spread`, the same molecules a frame and the same three volumes. The
+classical frames are a check that is told and moves nothing. No bar moves. The other three lists stay on the 48
+places.
 
 **Planted faults**, one edit each: the half left on; the half taken twice; the square's part without its half; the
 state's second lowest vector; the turns not kept; the rest's move left out of a growth; the ratio with the signs

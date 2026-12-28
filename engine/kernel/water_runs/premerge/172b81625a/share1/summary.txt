@@ -1,0 +1,5 @@
+built in 217 s
+41 blocks: s5a s5m s5w s5t s5p s5f s5k s3c s4e s4p s5l s5x s5y s5y_2 s4t s4b s4l s4w s4n s4h s4d s5n s5v s5z s5o s5j s5u s5s s4r s4m s4s s4f s4i s5h thesheetincounts s4g s5g s5i s5c s5a_2 s5e
+gates in blocks 41, in the rest 86
+share 1/3 of the referee crate: 17 test programs good, 0 not; the kernel's blocks: 14 good, 0 not
+ended after 17 min on 172b81625a67d4e018c3d9129ef67c56bbd7ac20; files changed in the tree: 0

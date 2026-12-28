@@ -1,0 +1,189 @@
+{
+ "module": "kernel_s5c.wasm",
+ "module_sha256": "8404bfcf5793f48e87b8f8367051164aa4381a4ab41f454af735c21b9c89b53a",
+ "rows_sha256": "a9a513d8781eb634f72f6258b0ae250c8c60aa0d46287c27f6b93c24d0b86e25",
+ "unit": "in %: right over read less 1, the least and the most of a group, and what a row left out is missed by, root mean square and at the most",
+ "rows": 102,
+ "heard_again": 35,
+ "groups": [
+  {
+   "name": "steam at 0.03 g/cm³, 580 to 750 K",
+   "of": "steam",
+   "rows": 3,
+   "free_energy": [
+    -2.43,
+    -3.17
+   ],
+   "energy": [
+    -2.37,
+    -3.01
+   ],
+   "heat": [
+    -2.17,
+    -2.53
+   ],
+   "first_order": [
+    -2.49,
+    -3.39
+   ]
+  },
+  {
+   "name": "steam at 0.11 g/cm³, 640 to 750 K",
+   "of": "steam",
+   "rows": 3,
+   "free_energy": [
+    -3.46,
+    -3.81
+   ],
+   "energy": [
+    -3.4,
+    -3.7
+   ],
+   "heat": [
+    -3.14,
+    -3.3
+   ],
+   "first_order": [
+    -3.53,
+    -3.93
+   ]
+  },
+  {
+   "name": "the fluid from 0.22 to 0.73 g/cm³, 620 to 750 K",
+   "of": "fluid",
+   "rows": 10,
+   "free_energy": [
+    -4.14,
+    -4.91
+   ],
+   "energy": [
+    -4.03,
+    -4.73
+   ],
+   "heat": [
+    -3.65,
+    -4.22
+   ],
+   "first_order": [
+    -4.25,
+    -5.12
+   ]
+  },
+  {
+   "name": "the liquid under its steam, 250 to 500 K",
+   "of": "liquid",
+   "rows": 6,
+   "free_energy": [
+    -4.92,
+    -5.05
+   ],
+   "energy": [
+    -4.34,
+    -4.7
+   ],
+   "heat": [
+    -2.04,
+    -3.83
+   ],
+   "first_order": [
+    -5.22,
+    -5.79
+   ]
+  },
+  {
+   "name": "the dense liquid, 1.04 g/cm³, 260 to 350 K",
+   "of": "liquid",
+   "rows": 3,
+   "free_energy": [
+    -4.99,
+    -5.08
+   ],
+   "energy": [
+    -4.43,
+    -4.68
+   ],
+   "heat": [
+    -2.19,
+    -3.15
+   ],
+   "first_order": [
+    -5.61,
+    -5.83
+   ]
+  },
+  {
+   "name": "ice, one column from 40 to 220 K",
+   "of": "ice",
+   "rows": 4,
+   "free_energy": [
+    -3.76,
+    -5.14
+   ],
+   "energy": [
+    -3.26,
+    -4.43
+   ],
+   "heat": [
+    -0.07,
+    -1.49
+   ],
+   "first_order": [
+    -6.3,
+    -6.81
+   ]
+  },
+  {
+   "name": "ice at 60 K, three sides",
+   "of": "ice",
+   "rows": 3,
+   "free_energy": [
+    -3.83,
+    -4.12
+   ],
+   "energy": [
+    -3.23,
+    -3.49
+   ],
+   "heat": [
+    -0.11,
+    -0.13
+   ],
+   "first_order": [
+    -6.4,
+    -6.94
+   ]
+  },
+  {
+   "name": "ice at 240 K, three sides",
+   "of": "ice",
+   "rows": 3,
+   "free_energy": [
+    -4.82,
+    -5.2
+   ],
+   "energy": [
+    -4.22,
+    -4.53
+   ],
+   "heat": [
+    -1.78,
+    -1.79
+   ],
+   "first_order": [
+    -5.72,
+    -6.24
+   ]
+  }
+ ],
+ "left_out": {
+  "fluid": [
+   0.07,
+   0.16
+  ],
+  "ice": [
+   0.03,
+   0.08
+  ]
+ },
+ "day": "2026-12-28"
+}

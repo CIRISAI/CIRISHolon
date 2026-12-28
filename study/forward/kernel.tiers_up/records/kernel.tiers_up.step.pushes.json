@@ -1,0 +1,146 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.step.pushes",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "On a walk of 5 fs a step the count with the walk's step in its weight hears the first order of the nuclei's motion within 1.03% of what the walk's own pushes hold, for travel and for each of three turnings.",
+ "about": {
+  "what": "model",
+  "name": "the first order of the nuclei's motion as the kernel's count hears it, beside the walk's own pushes"
+ },
+ "when": "240 waters of law 7 are walked under a bath of 300 K, and the pushes are read at every take of 10 ps. The count stands +1.03% from them for travel and −0.44%, +0.12% and −0.26% for the turnings about x, y and z, and the bar is 1.5%. It takes each spring's own frequency from the heard one by the walk's step. The older count takes the heard frequency for the spring's own, and over 120 ps at the same step it stands 3.5%, 4.0%, 3.5% and 5.2% over the pushes. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5C_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b8253411384f2edad641e136d706c653ccbb293a2d1d4ed8b313a4486ad60940"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/gate5c.mjs"
+   },
+   "how": "the gate that walks and reads it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "179865cd631e9a26e7cd91746fac6ac053b5afac8f2a19141653a47c67641f16"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5c_runs/heard120.json"
+   },
+   "how": "what the gate's walks kept, a part of 5 ps at a time"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8404bfcf5793f48e87b8f8367051164aa4381a4ab41f454af735c21b9c89b53a"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5c.wasm"
+   },
+   "how": "the module that counts"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.step.bits"
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d6b25c7a484141b85bdbfcd6bcc4473828de824d0eb8c4fefd59ada2b94cd9fa"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/briefs/STEP.md"
+   },
+   "how": "the sum that is held to the pushes, and the bar"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.motion.counts"
+   },
+   "how": "the count whose weight takes the step"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.fine.fit"
+   },
+   "how": "the law that is walked"
+  }
+ ],
+ "wrong_if": "gate5c.mjs, run again on the kept walks or on walks of its own, reads G1 red.",
+ "numbers": [
+  {
+   "name": "travel, off the pushes",
+   "value": "1.03",
+   "unit": "%"
+  },
+  {
+   "name": "travel, by the older count",
+   "value": "3.5",
+   "unit": "%"
+  },
+  {
+   "name": "the turning about x, off the pushes",
+   "value": "-0.44",
+   "unit": "%"
+  },
+  {
+   "name": "the turning about x, by the older count",
+   "value": "4.0",
+   "unit": "%"
+  },
+  {
+   "name": "the turning about y, off the pushes",
+   "value": "0.12",
+   "unit": "%"
+  },
+  {
+   "name": "the turning about y, by the older count",
+   "value": "3.5",
+   "unit": "%"
+  },
+  {
+   "name": "the turning about z, off the pushes",
+   "value": "-0.26",
+   "unit": "%"
+  },
+  {
+   "name": "the turning about z, by the older count",
+   "value": "5.2",
+   "unit": "%"
+  },
+  {
+   "name": "the bar",
+   "value": "1.5",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "STEP.md, G1",
+  "label": "the pushes"
+ }
+}

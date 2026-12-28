@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T05:34:25+00:00",
+ "found": "2026-12-28T14:18:06+00:00",
  "says": "The kernel walks each rigid water by the mean of the law's pushes at two places, to both sides of its own by a width times a draw. With widths of zero the walk is the seventh law's by bits. In a spring it holds the counted place and energy within 7.5e-14 of their closed forms.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "f6dba88cbb8cba30fcdfb05d65d26ea06684de00609401191bcb7fdbb5c6c72b"
+     "value": "c53c385bba56fb3f5ff8e472daab11b221e771d1643b91c0ff66a03946d4f05b"
     },
-    "at": "CIRISAI/CIRISHolon db07b5bf964d14c3d2f8e5d1e38cedb238296d96 engine/kernel/S5G_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5G_RESULTS.md"
    },
    "how": "the record of the gate's readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "94cb21fe16da25216d3591fcfdc470ab9c3dc95ef68ce196334790c18b35cdd7"
     },
-    "at": "CIRISAI/CIRISHolon db07b5bf964d14c3d2f8e5d1e38cedb238296d96 engine/kernel/gate5g.mjs"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/gate5g.mjs"
    },
    "how": "the gate that reads it"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
     },
-    "at": "CIRISAI/CIRISHolon db07b5bf964d14c3d2f8e5d1e38cedb238296d96 engine/kernel/kernel_s5g.wasm"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5g.wasm"
    },
    "how": "the module that walked"
   },
@@ -61,7 +61,7 @@
      "alg": "sha-256",
      "value": "7e7de63706081dd782bb70af0033b20a7badde4b1eb39bb67177fe907c58605c"
     },
-    "at": "CIRISAI/CIRISHolon db07b5bf964d14c3d2f8e5d1e38cedb238296d96 engine/kernel/briefs/SPREAD.md"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/briefs/SPREAD.md"
    },
    "how": "the walk step by step, and the tests' bars"
   },
@@ -72,7 +72,7 @@
      "alg": "sha-256",
      "value": "bf46a33742031af46d99c131bca37ef21e55390bc5d9ba161dc0d5324bf70d59"
     },
-    "at": "CIRISAI/CIRISHolon db07b5bf964d14c3d2f8e5d1e38cedb238296d96 engine/kernel/kernel_s5s.wasm"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5s.wasm"
    },
    "how": "the walk that it equals at widths of zero"
   },

@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.step.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-28T14:18:06+00:00",
+ "says": "kernel_s5c.wasm equals its Rust referee by bits at 395 call records of 4 scripts. The gate of kernel_s5c.wasm reads 6 of 6 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s5c.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Two of the tests walk law 7 on MODULE, the law's module with this count laid past its last page. They are read here on the sums that the gate's own walks kept, and those walks were made once. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "82be2c8a53a3b611abd693d76daaa2399df156638a062e6a243657777c7d5edf"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/S5C_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8404bfcf5793f48e87b8f8367051164aa4381a4ab41f454af735c21b9c89b53a"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/kernel_s5c.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc0685c8b5aef4a26cc57d0ca534b2768bfa0b06fe4502cfb089dcc3e0cc4031"
+    },
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/pins5c.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.step.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate5c.mjs --walk MODULE --heard s5c_runs/heard120.json, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "395",
+   "unit": "records",
+   "out_of": "395"
+  },
+  {
+   "name": "tests green",
+   "value": "6",
+   "unit": "tests",
+   "out_of": "6"
+  }
+ ],
+ "native": {
+  "id": "gate5c.mjs",
+  "label": "bits"
+ }
+}

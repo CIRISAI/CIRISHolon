@@ -8,18 +8,18 @@
 // neighbours pull together on the field's own answer, a pair's inner electrons and light's first order, the
 // electrons' lag behind the moving nuclei, the law that sees a neighbour finer, the nuclei's motion held in counts,
 // the walk that keeps each molecule's spread, the ring of copies that referees that motion, the chain that lays the
-// cube's sheet from a walk, that sheet in counts, heavy water beside ordinary water, a trial law's walks beside real
-// water, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
-// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
-// Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
-// is typed here.
+// cube's sheet from a walk, that sheet in counts, that count with the walk's step right, heavy water beside ordinary
+// water, a trial law's walks beside real water, and the row of the cube's clock read from the walk of its molecules.
+// Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the
+// fit of the law's numbers. Code only. Each number is read from a module's exports, from a pinned results file or
+// from a run's or a trial's log, and none is typed here.
 //
 // usage: node study/forward/kernel.tiers_up/make_records.mjs [options]
 //   --commit SHA    the commit the grounds name, for each file whose bytes it holds (default: git rev-parse HEAD)
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
-//                   fine, motion, spread, ring, sheet, counted, heavy, trial, cells, row, pair_trial and
+//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, cells, row, pair_trial and
 //                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
@@ -77,6 +77,7 @@ const TIER = {
   ring: { make: ring, module: "kernel_s5i.wasm", tag: "5i", results: "S5I_RESULTS.md" },
   sheet: { make: sheet, module: "kernel_s5v.wasm", tag: "5v", results: "S5V_RESULTS.md" },
   counted: { make: countedSheet, trial: "count5v.mjs", results: "COUNTED_RESULTS.md" },
+  step: { make: step, module: "kernel_s5c.wasm", tag: "5c", results: "S5C_RESULTS.md" },
   heavy: { make: heavy, trial: "HEAVY_RESULTS.md", results: "HEAVY_RESULTS.md" },
   trial: { make: trial, trial: "TRIAL_WALKS_RESULTS.md", results: "TRIAL_WALKS_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
@@ -4589,6 +4590,194 @@ function sheet(mod) {
   link("fine.liquid", "led_to", "sheet.water", "The law whose slabs were read at five baths is read at every place a sheet needs.", "sheet");
 }
 
+// ================================================================ the count with the walk's step right: kernel_s5c.wasm
+// The numbers are S5C_RESULTS.md's, and COUNTED_RESULTS.md's for the rows heard again and the sheet restated. The kept
+// rows and the kept sheets are read again here, and a number that the two files print otherwise stops the group. The
+// gate's readings are the results' own.
+const HEARD_AGAIN = [["steam at 0.03 g/cm³, 580 to 750 K", "steam", ["W1:0.03"]],
+  ["steam at 0.11 g/cm³, 640 to 750 K", "steam", ["W1:0.10"]],
+  ["the fluid from 0.22 to 0.73 g/cm³, 620 to 750 K", "fluid", ["W1:0.22", "W1:0.35", "W1:0.50", "W1:0.65"]],
+  ["the liquid under its steam, 250 to 500 K", "liquid", ["R3:5:0"]],
+  ["the dense liquid, 1.04 g/cm³, 260 to 350 K", "liquid", ["W1:1.04"]],
+  ["ice, one column from 40 to 220 K", "ice", ["R2:5:0"]], ["ice at 60 K, three sides", "ice", ["R1"]],
+  ["ice at 240 K, three sides", "ice", ["R1w"]]];
+function step(mod) {
+  const whose = TIER.step.results, told = results("step"), other = TIER.counted.results, found = since(kernel(whose), TODAY);
+  const bare = (x) => x.replace("−", "-").replace("+", ""), words = (...parts) => new RegExp(parts.join(""));
+  const pm = ([v, dv]) => `${v} ± ${dv}`, N = "([\\d.]+)", E = `${N} ± ${N}`, D = "([+−][\\d.]+)";
+  const same = (what, a, b) => { if (String(a) !== String(b)) throw new Error(`${a} is told for ${what}, and ${b} is read`); };
+  const farthest = (v) => v.map(bare).reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a)).replace("-", "");
+  checks("step", found, { flag: " --walk MODULE --heard s5c_runs/heard120.json",
+    gate: " Two of the tests walk law 7 on MODULE, the law's module with this count laid past its last page. They are " +
+      "read here on the sums that the gate's own walks kept, and those walks were made once.",
+    plants: " Each of the gate's six tests is turned red by two of them at the least, where the kept walks are weighed too." });
+
+  // the results' own words
+  const push = pick(told, words(`read 5 stands ${D}%, ${D}%, ${D}% and ${D}% from the pushes for travel and the turnings about `,
+    `x, y and z; the bar is ${N}%`), whose), pushBar = push.pop();
+  const older = pick(told, words(`S5n's read 3 stands ${N}%, ${N}%, ${N}% and ${N}% over them at 5 fs`), whose);
+  const T = pick(told, words(`\\| 5 fs \\| ${E} \\| ${E} \\| \\| 2\\.5 fs \\| ${E} \\| ${E} \\| \\| 1\\.25 fs \\| ${E} \\| ${E} \\|`), whose);
+  const [old5, new5, old2, new2, old1, new1] = [0, 2, 4, 6, 8, 10].map((k) => T.slice(k, k + 2));
+  const [over, under] = pick(told, words(`At a step of 5 fs S5n's count reads ${N}% too much, and S5c's stands ${N}% under the `,
+    "count of finer steps"), whose), finer = (Number(new2[0]) + Number(new1[0])) / 2;
+  same("the older count over finer steps", over, (100 * (Number(old5[0]) / finer - 1)).toFixed(1));
+  same("the count under finer steps", under, (100 * (1 - Number(new5[0]) / finer)).toFixed(1));
+  const pairs = pick(told, words(`the pairs stand ${N}%, ${N}% and ${N}% apart; the bar is ${N}%`), whose), bar = pairs.pop();
+  const missed = pick(told, words(`On 60 ps the three counts read ${E}, ${E} and ${E} kJ/mol, ${N}% apart at the most`), whose).pop();
+  const [waters, long, places] = pick(told, words("(\\d+) waters of law 7 are walked (\\d+) ps at each of three steps, with the ",
+    "soft motions' places at (\\d+) K"), whose);
+
+  // the kept rows read again: what the step takes off each number of a row, over the places that are heard again
+  const ROWS = kernel("s5c_runs/rows.json"), SHEETS = kernel("s5c_runs/sheets.txt");
+  const [, restated] = results("counted").split("## The walk's step: ");
+  if (!restated) throw new Error(`${other} has no section on the walk's step`);
+  const reading = standing("s5c_read.json", false, { module: TIER.step.module, module_sha256: sha(mod), rows_sha256: sha(ROWS) }, () => {
+    const kept = read(ROWS), heard = kept.pass.filter((r) => r.heard_again), percent = (x) => Number((100 * x).toFixed(2));
+    return { unit: "in %: right over read less 1, the least and the most of a group, and what a row left out is missed by, " +
+      "root mean square and at the most", rows: kept.pass.length, heard_again: heard.length,
+    groups: HEARD_AGAIN.map(([name, of, units]) => {
+      const mine = heard.filter((r) => units.includes(r.unit));
+      const span = (k) => [Math.max, Math.min].map((f) => percent(f(...mine.map((r) => r.factor[k] - 1))));
+      return { name, of, rows: mine.length, free_energy: span("a"), energy: span("e"), heat: span("c"), first_order: span("first") };
+    }), left_out: Object.fromEntries(["fluid", "ice"].map((k) =>
+      [k, [kept.function[k].a.err, kept.function[k].a.most].map(percent)])) };
+  });
+  const seen = read(reading), minus = (x) => x.toFixed(2).replace("-", "−"), left_ = seen.rows - seen.heard_again;
+  same("the rows that the groups hold", seen.heard_again, seen.groups.reduce((s, g) => s + g.rows, 0));
+  for (const g of seen.groups) {
+    const spans = ["free_energy", "energy", "heat", "first_order"].map((k) => g[k].map(minus).join(" to "));
+    const line = `| ${g.name} | ${g.rows} | ${spans.join(" | ")} |`;
+    if (!restated.includes(line)) throw new Error(`${other} has no row like ${line}`);
+  }
+  const missFluid = pick(restated, words(`A row left out is missed by ${N}%, root mean square, and by ${N}% at the most\\.`), other);
+  const missIce = pick(restated, words(`it misses a row left out by ${N}%, and by ${N}% at the most\\.`), other);
+  same("a row of the fluid left out", missFluid.map(Number), seen.left_out.fluid);
+  same("a row of ice left out", missIce.map(Number), seen.left_out.ice);
+  same("the rows heard again", pick(told, words("(\\d+) of its 102 heard rows are heard again by both counts on one walk, and ",
+    "each walk is the pass's by bits"), whose)[0], seen.heard_again);
+  const falls = pick(told, words(`The free energy that the count adds falls by ${N} to ${N}% in the liquid from 250 to 500 K, by `,
+    `${N} to ${N}% in ice from 40 to 240 K, and by ${N} to ${N}% in steam of 0\\.03 to 0\\.11 g/cm³\\.`), whose);
+  const fall = Object.fromEntries(["liquid", "ice", "steam"].map((of, k) => {
+    const v = seen.groups.filter((g) => g.of === of).flatMap((g) => g.free_energy);
+    const span = [Math.max(...v), Math.min(...v)].map((x) => (-x).toFixed(1));
+    same(`the fall in ${of}`, falls.slice(2 * k, (2 * k) + 2), span);
+    return [of, span];
+  }));
+
+  // the sheet laid from the restated rows, each number of it held to the kept sheets' longer one
+  const lines = fs.readFileSync(SHEETS, "utf8").split("\n"), row = (name) => {
+    const v = pick(restated, words(`\\| ${name} \\| ${E} \\| ${E} \\| [+−]`), other);
+    const cells = [...(lines.find((l) => l.startsWith(`${name}  `)) ?? "").slice(name.length).matchAll(/([\d.]+) ± ([\d.]+)/g)];
+    [1, 2].forEach((c, k) => v.slice(2 * k, (2 * k) + 2).forEach((x, i) =>
+      same(name, x, Number(cells[c]?.[i + 1]).toFixed(x.split(".")[1]?.length ?? 0))));
+    return { was: v.slice(0, 2), now: v.slice(2) };
+  };
+  const dense = row("at 300 K"), boils = row("it boils at one atmosphere, K"), melts = row("ice melts, K");
+  const light = row("ice where it melts, g/cm³");
+  const beside = pick(restated, words(`Restated, the counted water stands ${E}% under the classical one at 300 K and one atmosphere, `,
+    `where the sheet above has ${E}%\\. Its heat of boiling at 300 K stands ${E} kJ/mol under, where that sheet has ${E}, and its `,
+    `ice melts ${E} K lower, where it has ${E}\\. \`STEP\\.md\` said ${E}%, ${E} kJ/mol and ${E} K before any row was heard again\\.`), other);
+  const [thin, thinWas, heat, heatWas, , , thinSaid] = Array.from({ length: 9 }, (_, k) => beside.slice(2 * k, (2 * k) + 2));
+
+  const res = file("run", kernel(whose), "the record of the readings"), wasm = file("run", mod, "the module that counts");
+  const control = own("control", "step.bits"), gate = file("run", kernel("gate5c.mjs"), "the gate that walks and reads it");
+  const walks = file("run", kernel("s5c_runs/heard120.json"), "what the gate's walks kept, a part of 5 ps at a time");
+  const rows = file("run", ROWS, "the rows heard again by both counts, the function, and the 102 rows as read and as restated");
+  const mine = file("run", reading, "this maker's own reading of the kept rows");
+  const table = (how) => file("run", kernel(other), how), source = (how) => file("source", kernel("briefs/STEP.md"), how);
+  const counts = own("rests_on", "motion.counts", "the count whose weight takes the step");
+  const law = own("rests_on", "fine.fit", "the law that is walked"), MOL = "kJ/mol a molecule";
+
+  statement("step.pushes", { found, about: "the first order of the nuclei's motion as the kernel's count hears it, beside the " +
+      "walk's own pushes",
+    says: `On a walk of 5 fs a step the count with the walk's step in its weight hears the first order of the nuclei's motion ` +
+      `within ${farthest(push)}% of what the walk's own pushes hold, for travel and for each of three turnings.`,
+    when: `${waters} waters of law 7 are walked under a bath of 300 K, and the pushes are read at every take of 10 ps. The count ` +
+      `stands ${push[0]}% from them for travel and ${list(push.slice(1).map((x) => `${x}%`))} for the turnings about x, y and z, ` +
+      `and the bar is ${pushBar}%. It takes each spring's own frequency from the heard one by the walk's step. The older count ` +
+      `takes the heard frequency for the spring's own, and over ${long} ps at the same step it stands ` +
+      `${list(older.map((x) => `${x}%`))} over the pushes.`,
+    grounds: [res, gate, walks, wasm, control, source("the sum that is held to the pushes, and the bar"), counts, law],
+    wrong_if: "gate5c.mjs, run again on the kept walks or on walks of its own, reads G1 red.",
+    numbers: [...["travel", "the turning about x", "the turning about y", "the turning about z"].flatMap((what, k) =>
+      [num(`${what}, off the pushes`, bare(push[k]), "%"), num(`${what}, by the older count`, older[k], "%")]),
+    num("the bar", pushBar, "%")],
+    native: { id: "STEP.md, G1", label: "the pushes" },
+    use: { f12: ["test", "Whether the count of the cube's water hears the motion that its walk makes, by a road that no " +
+      "spectrum enters."] } });
+
+  statement("step.three", { found, about: "what the nuclei's motion adds to law 7's liquid, counted on walks of three steps",
+    says: `On a walk of 5 fs a step the kernel's older count of the nuclei's motion stands ${over}% over the count of finer steps, ` +
+      `and the count with the walk's step in its weight stands ${under}% under it.`,
+    when: `${waters} waters of law 7 are walked ${long} ps at each of 5, 2.5 and 1.25 fs under a bath of 300 K, the soft motions' ` +
+      `places at ${places} K. The free energy that the count adds is ${list([old5, old2, old1].map(([v]) => v))} ${MOL} by the older ` +
+      `weight and ${list([new5, new2, new1].map(([v]) => v))} by the new one, and the mean of the last two is the count of finer ` +
+      `steps. The bar holds every two of the new three within ${bar}% of each other, and they stand ${farthest(pairs)}% apart at the ` +
+      `most. On 60 ps a step the bar was missed, at ${missed}%, and the brief names the longer walk for a miss. The errors are the ` +
+      "scatter of parts of 5 ps and hold no slow drift.",
+    grounds: [res, gate, walks, wasm, control, source("the three steps, the bar and the longer walk"), counts, law],
+    wrong_if: "gate5c.mjs, walking the three steps again, reads G2 red, or the older count at 5 fs stands within two of its errors " +
+      "of the finer steps'.",
+    numbers: [...[["5", old5], ["2.5", old2], ["1.25", old1]].map(([t, v]) => num(`the older count at ${t} fs`, v[0], MOL)),
+      ...[["5", new5], ["2.5", new2], ["1.25", new1]].flatMap(([t, v]) =>
+        [num(`the count at ${t} fs`, v[0], MOL), num(`its error, ${t} fs`, v[1], MOL)]),
+      num("the older count over finer steps", over, "%"), num("the count under finer steps", under, "%"),
+      num("two steps apart, the most", farthest(pairs), "%"), num("the same on 60 ps a step", missed, "%")],
+    native: { id: "STEP.md, G2", label: "three steps" },
+    use: { f12: ["premise", "The cube's own water is walked at 5 fs, and a count of its nuclei's motion has to give what finer " +
+      "steps give."] } });
+
+  statement("step.rows", { found, about: "the count behind the cube's counted sheet, heard again with the walk's step in its weight",
+    says: `With the walk's step right the free energy that the nuclei's motion adds to law 7's water falls by ` +
+      `${fall.liquid.join(" to ")}% in the liquid from 250 to 500 K, by ${fall.ice.join(" to ")}% in ice from 40 to 240 K and by ` +
+      `${fall.steam.join(" to ")}% in steam of 0.03 to 0.11 g/cm³.`,
+    when: `${seen.heard_again} of the ${seen.rows} heard rows behind the cube's counted sheet are walked again at 5 fs a step, each ` +
+      `by bits the walk that it was, and weighed both ways. The other ${left_} are restated by a smooth function laid on these. ` +
+      `It misses a row left out by ${missFluid[0]}% in the fluid and by ${missIce[0]}% in ice, root mean square. The weight is a ` +
+      `spring's. What it leaves is ${under}% in the liquid at 300 K, and no test reads it in ice or in steam. The programs that ` +
+      "restate the rows stand outside the tree, and the kept rows give their arithmetic.",
+    grounds: [res, table("the table of the rows heard again"), rows, mine, wasm, control, counts,
+      own("rests_on", "step.three", "what the step does to a count"), law],
+    wrong_if: "Rows that the function restates are heard again by both counts, and their falls miss the function's by over three " +
+      "times what it misses a row left out by.",
+    numbers: [num("rows heard again", seen.heard_again, "rows", seen.rows), ...Object.entries(fall).flatMap(([of, [a, b]]) =>
+      [num(`the fall in ${of}, the least`, a, "%"), num(`the fall in ${of}, the most`, b, "%")]),
+    num("a row of the fluid left out, missed by", missFluid[0], "% rms"), num("a row of ice left out, missed by", missIce[0], "% rms")],
+    native: { id: "STEP.md, B9, FS4 and FS5", label: "the rows" },
+    use: { f12: ["premise", "How far each place of the cube's counted sheet stands from the count with the step right."] } });
+
+  statement("step.sheet", { found, about: "the kernel's own water in counts with the walk's step right, on trial",
+    says: `With the walk's step right the kernel's own water in counts has ${pm(dense.now)} g/cm³ at 300 K and one atmosphere and ` +
+      `boils at ${pm(boils.now)} K, on trial. The counted sheet of the tree, whose weight takes the step for none, has ` +
+      `${dense.was[0]} and ${boils.was[0]}.`,
+    when: `The same chain lays both sheets from the same walks. Here its ${seen.rows} heard rows are restated, ${seen.heard_again} by ` +
+      `their own factor and ${left_} by a function. The classical column does not move. The water stands ${pm(thin)}% under the ` +
+      `classical one, where the tree's sheet has ${pm(thinWas)}% and the brief foretold ${pm(thinSaid)}%. Its heat of boiling at 300 K ` +
+      `stands ${pm(heat)} kJ/mol under, where the tree's has ${pm(heatWas)}. Its ice melts at ${pm(melts.now)} K with ` +
+      `${pm(light.now)} g/cm³, where the tree's has ${melts.was[0]} and ${light.was[0]}. No sheet of the cube is laid on these rows. ` +
+      "The structure's own answer to the count is left out, so this column too is neither a match with real water nor a miss.",
+    grounds: [table("the two columns side by side"), rows, file("run", SHEETS, "nine sheets side by side, each laid from its own rows"),
+      file("run", kernel("s5c_runs/restated.txt"), "the restated sheet's whole reading"),
+      file("run", kernel(TIER.counted.trial), "the program that lays them"), own("rests_on", "step.rows", "the rows as they are restated"),
+      own("rests_on", "sheet.water", "the classical sheet"), own("rests_on", "counted.known", "the program on a known answer")],
+    wrong_if: "The whole pass heard again by the count with the step right moves the density by over three of its errors.",
+    numbers: [num("density at 300 K, the step right", dense.now[0], "g/cm³"), num("its error", dense.now[1], "g/cm³"),
+      num("the same on the tree's sheet", dense.was[0], "g/cm³"), num("the boiling temperature, the step right", boils.now[0], "K"),
+      num("its error, the boiling", boils.now[1], "K"), num("the boiling on the tree's sheet", boils.was[0], "K"),
+      num("the density under the classical one", thin[0], "%"), num("the same, as it was foretold", thinSaid[0], "%"),
+      num("the heat of boiling under the classical one", heat[0], "kJ/mol"), num("the melting temperature, the step right", melts.now[0], "K"),
+      num("its error, the melting", melts.now[1], "K"), num("ice where it melts, the step right", light.now[0], "g/cm³")],
+    native: { id: "STEP.md, FS7 to FS9", label: "the counted sheet restated" },
+    use: { f12: ["limit", "How far the walk's step alone moves the cube's own water in counts, with the structure's own answer left out."] } });
+
+  link("step.three", "qualifies", "motion.counts", `On a walk of 5 fs a step a count that takes each heard frequency for the spring's ` +
+    `own stands ${over}% over the count of finer steps.`, "step");
+  link("step.sheet", "corrects", "counted.water", `The counted sheet's weight takes the walk's step for none. With the step right, on ` +
+    `trial, the water at 300 K stands at ${dense.now[0]} g/cm³ and boils at ${boils.now[0]} K.`, "step");
+  link("step.sheet", "qualifies", "counted.ice", `With the walk's step right, on trial, the ice melts at ${melts.now[0]} K with ` +
+    `${light.now[0]} g/cm³, inside the errors of the counted ice.`, "step");
+}
+
 // ================================================================ the cube's sheet in counts: hear5v.mjs and count5v.mjs
 // No module of its own: the count is kernel_s5n.wasm's, laid past a law's last page. The numbers are COUNTED_RESULTS.md's.
 function countedSheet(program) {
@@ -4644,7 +4833,8 @@ function countedSheet(program) {
   const cells3 = (what) => { const v = pick(text, new RegExp(`\\| ${what} \\| ([\\d.,]+)(?: ± ([\\d.]+))? \\| ([\\d.,]+)(?: ± ([\\d.]+))? \\| ([\\d.,]+) \\|`), whose); return v.map((x) => x?.replace(/,/g, "")); };
   const d3 = cells3("at 300 K"), b3 = cells3("it boils at one atmosphere, K"), m3 = cells3("ice melts, K"), i3 = cells3("ice where it melts, g/cm³"), h3 = cells3("its heat of boiling at 300 K, kJ/mol");
   const [iceCount, icePath, icePathE] = pick(text, /At 240 K the count takes ([\d.]+)% off the density of its ice where nothing pushes\. Published path integrals of that model take ([\d.]+) ± ([\d.]+)% off/, whose);
-  const TOO = `The count takes too much: on the ice of a published rigid water it takes ${iceCount}% off the density where published path integrals take ${icePath} ± ${icePathE}%. The structure's own answer to it is left out.`;
+  const [stepOver] = pick(text, /takes the walk's step for none, and its count stands ([\d.]+)% over the count with the step right/, whose);
+  const TOO = `The count takes too much: on the ice of a published rigid water it takes ${iceCount}% off the density where published path integrals take ${icePath} ± ${icePathE}%. The structure's own answer to it is left out. Its weight takes the walk's step for none too, and it stands ${stepOver}% over the count with the step right.`;
   statement("counted.water", { found, about: "the sheet of the kernel's own water with its nuclei's motion held in counts",
     says: `With the motion of its nuclei held in counts the kernel's own water has ${d3[2]} ± ${d3[3]} g/cm³ at 300 K and one atmosphere and boils at ${b3[2]} ± ${b3[3]} K. With classical nuclei it has ${d3[0]} and boils at ${b3[0]}, and real water has ${d3[4]} and boils at ${b3[4]}.`,
     when: `The law is formed from the kernel's own solves, and no number of real water is read. The molecules are rigid. ${TOO} So the column is neither a match with real water nor a miss.`,
@@ -4655,10 +4845,10 @@ function countedSheet(program) {
     native: { id: "COUNTED.md, FD1 to FD3", label: "the counted sheet" },
     use: { f12: ["premise", "The cube's own water with the largest thing left out of its walk put back by a first reckoning."] } });
 
-  const [share, gap] = pick(text, /With the control's share of that push, 2\.8 of 3\.7, it stands at ([\d.]+), ([\d.]+)% under real ice, and that much is open/, whose);
+  const [cold, warm, there, bath, truth] = pick(text, /On trial ice under law 7 is lighter than real ice by ([\d.]+)% at 10, 60 and 100 K and by ([\d.]+)% from 160 to 265 K: .*? and ([\d.]+) at (\d+) K beside ([\d.]+)\./, whose);
   statement("counted.ice", { found, about: "ice of the kernel's own water with its nuclei's motion held in counts",
     says: `In counts the ice of the kernel's own water melts at ${m3[2]} ± ${m3[3]} K with ${i3[2]} ± ${i3[3]} g/cm³. With classical nuclei it melts at ${m3[0]} ± ${m3[1]} K with ${i3[0]}, and real ice at ${m3[4]} K with ${i3[4]}.`,
-    when: `The counted ice is too light. ${TOO} With that share of the push the ice would stand at ${share}, ${gap}% under real ice, and what makes that is open.`,
+    when: `The counted ice is too light. ${TOO} Three faults of the count's reading of ice stand in the numbers too. On trial, with those faults out, the ice stands ${cold}% under real ice at 10 to 100 K and ${warm}% at 160 to 265 K, ${there} g/cm³ at ${bath} K beside ${truth}. That is open.`,
     grounds: [...moved, own("rests_on", "fine.warm_ice", "how stiff the ice is"), own("rests_on", "fine.melting", "the classical melting")],
     wrong_if: "A ring of copies walked on the same law reads as light an ice.",
     numbers: [num("the melting temperature, counted", m3[2], "K"), num("its error", m3[3], "K"), num("the same, classical", m3[0], "K"), num("real ice's", m3[4], "K"), num("density where it melts, counted", i3[2], "g/cm³"), num("its error, the density", i3[3], "g/cm³"), num("the same density, classical", i3[0], "g/cm³"), num("real ice's density", i3[4], "g/cm³")],
@@ -4666,9 +4856,10 @@ function countedSheet(program) {
     use: { f12: ["limit", "The cube's ice in counts floats too high until the structure's own answer is read."] } });
 
   const g3 = cells3("ice's expansion, 99 to 265 K, 1e-4 a K");
+  const settled = pick(text, /\| growth with heat, 99 to 265 K, 1e-4 a K \| ([\d.]+) ± [\d.]+ \| ([\d.]+) ± ([\d.]+) by the whole settling; ([\d.]+) ± ([\d.]+) laid on the walk's classical growth \|/, whose);
   statement("counted.ice_growth", { found, about: "how much ice of the kernel's own water grows with heat",
     says: `The ice of the kernel's own water grows more with heat than real ice, with its nuclei classical and with their motion in counts: by ${g3[0]} and ${g3[2]} parts in 10,000 a degree from 99 to 265 K, where real ice grows by ${g3[4]}.`,
-    when: `The law is formed from the kernel's own solves, and no number of real water is read. The number is of the volume, and each is a mean over the span. ${TOO} Real ice's is the published equation's of 2006 (IAPWS). What makes the ice grow by more is open.`,
+    when: `The law is formed from the kernel's own solves, and no number of real water is read. The number is of the volume, and each is a mean over the span. ${TOO} Real ice's is the published equation's of 2006 (IAPWS). On trial a reading with the crystal's own quantum modes and the whole settling has ${settled[1]} ± ${settled[2]}, and ${settled[3]} ± ${settled[4]} laid on the walk's classical growth, so the most of what the counted ice grows by past real ice is that reading's fault.`,
     grounds: [...moved, pass("W4.json", "the cells' rise at three temperatures"), pass("W4_warm.json", "the same at two more"), own("rests_on", "fine.fit", "the law")],
     wrong_if: "press5v.mjs W4, run again on these bytes from other starts, reads a growth within three of these errors of real ice's.",
     numbers: [num("growth a degree, classical", g3[0], "1e-4 a K"), num("its error", g3[1], "1e-4 a K"), num("the same, counted", g3[2], "1e-4 a K"), num("its error, the counted", g3[3], "1e-4 a K"), num("real ice's", g3[4], "1e-4 a K")],
@@ -4687,9 +4878,10 @@ function countedSheet(program) {
     native: { id: "COUNTED.md, FD1 to FD5", label: "what was foretold" },
     use: { f12: ["background", "How well the size of the nuclei's part could be said before the walks were heard."] } });
 
+  const [liquidE] = pick(text, /Four copies of its liquid at 300 K, read whole, stand at [\d.]+ ± ([\d.]+), [\d.]+ ± [\d.]+% under, and that settles nothing\./, whose);
   statement("counted.ring_owed", { found, kind: "question", about: "the kernel's own water when its structure gives way to its nuclei's motion",
     says: "How dense is the kernel's own water, and how dense its ice, when the structure of each gives way to the motion of its nuclei?",
-    when: "The count is of springs at the classical walk's own spectrum. Copies of every nucleus joined in a ring read what it leaves out. On trial such a ring reads the ice of a published water as light as published path integrals do, and none is in the kernel.",
+    when: `The count is of springs at the classical walk's own spectrum. Copies of every nucleus joined in a ring read what it leaves out. The kernel's own ring has walked law 7's ice at 240 K and its liquid at 300 K with four copies, and the liquid's error of ${liquidE} g/cm³ settles nothing. No eight copies of law 7 are walked.`,
     grounds: [own("rests_on", "counted.water", "the counted sheet"), own("rests_on", "counted.ice", "the counted ice"), file("source", kernel(whose), "the count on a published water")],
     wrong_if: "A record holds the density of the kernel's own water by a ring of copies, with its error.",
     decided_by: "Walks of law 7's liquid at 300 K and of its ice at 240 K with four and with eight joined copies of every nucleus, by a pass of the kernel's own.",

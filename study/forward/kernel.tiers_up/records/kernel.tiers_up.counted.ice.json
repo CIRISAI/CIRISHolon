@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-27T18:29:57+00:00",
+ "found": "2026-12-28T14:18:06+00:00",
  "says": "In counts the ice of the kernel's own water melts at 253 ± 4 K with 0.886 ± 0.004 g/cm³. With classical nuclei it melts at 284 ± 4 K with 0.919, and real ice at 273.2 K with 0.917.",
  "about": {
   "what": "model",
   "name": "ice of the kernel's own water with its nuclei's motion held in counts"
  },
- "when": "The counted ice is too light. The count takes too much: on the ice of a published rigid water it takes 3.7% off the density where published path integrals take 2.8 ± 0.4%. The structure's own answer to it is left out. With that share of the push the ice would stand at 0.895, 2.6% under real ice, and what makes that is open. Unreviewed: no review of this statement is on record.",
+ "when": "The counted ice is too light. The count takes too much: on the ice of a published rigid water it takes 3.7% off the density where published path integrals take 2.8 ± 0.4%. The structure's own answer to it is left out. Its weight takes the walk's step for none too, and it stands 5% over the count with the step right. Three faults of the count's reading of ice stand in the numbers too. On trial, with those faults out, the ice stands 2.5% under real ice at 10 to 100 K and 2.7% at 160 to 265 K, 0.8930 g/cm³ at 265 K beside 0.9179. That is open. Unreviewed: no review of this statement is on record.",
  "strength": "measured",
  "grounds": [
   {
@@ -22,7 +22,7 @@
      "alg": "sha-256",
      "value": "1e2b269d563dade34e287b94ecf8bd09fb5a8e26bc4fb00e8c0f82e9d95ab0e4"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/press/counted/readings_counted.json"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5s_runs/press/counted/readings_counted.json"
    },
    "how": "the readings moved by the count"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "41d4601596ade4ddc4bcbff09af77e8f2bc36352becb0a1b2ef85d581777c8a4"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/s5s_runs/press/counted/sheet5v.json"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/s5s_runs/press/counted/sheet5v.json"
    },
    "how": "the function and the counted water's numbers"
   },
@@ -42,9 +42,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+     "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/COUNTED_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/COUNTED_RESULTS.md"
    },
    "how": "the record of the tests' readings"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "5e57d87449f07bca9bb79f06a7bc77c85c6e1350e9d57a36833c4165ebe1afd3"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/count5v.mjs"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/count5v.mjs"
    },
    "how": "the program that forms the two functions and runs the tests"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "a6e86f76801e9c387e2b4d856e752ae1729117ebab1511d2fc26103ccd419986"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/hear5v.mjs"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/hear5v.mjs"
    },
    "how": "the ear of a run"
   },

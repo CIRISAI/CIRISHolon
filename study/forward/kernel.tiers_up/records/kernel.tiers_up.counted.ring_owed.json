@@ -6,13 +6,13 @@
  "held": "asserted",
  "kind": "question",
  "field": "nature",
- "found": "2026-12-27T18:29:57+00:00",
+ "found": "2026-12-28T14:18:06+00:00",
  "says": "How dense is the kernel's own water, and how dense its ice, when the structure of each gives way to the motion of its nuclei?",
  "about": {
   "what": "model",
   "name": "the kernel's own water when its structure gives way to its nuclei's motion"
  },
- "when": "The count is of springs at the classical walk's own spectrum. Copies of every nucleus joined in a ring read what it leaves out. On trial such a ring reads the ice of a published water as light as published path integrals do, and none is in the kernel. Unreviewed: no review of this statement is on record.",
+ "when": "The count is of springs at the classical walk's own spectrum. Copies of every nucleus joined in a ring read what it leaves out. The kernel's own ring has walked law 7's ice at 240 K and its liquid at 300 K with four copies, and the liquid's error of 0.0092 g/cm³ settles nothing. No eight copies of law 7 are walked. Unreviewed: no review of this statement is on record.",
  "strength": "open",
  "grounds": [
   {
@@ -34,9 +34,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "3138c04f1b0769dd7759c3a8e991c9f21a63f777a55cccb7a286158a7c1e2060"
+     "value": "3b877470f57ded9e90ef1071fb9d42112c053b68d1365487211e044b6fdcf37a"
     },
-    "at": "CIRISAI/CIRISHolon ee7e7c91df35c7823a4ad76640991bbbd837e192 engine/kernel/COUNTED_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 7cc88ac22364a2ffab211b3b70a243e090a5f85a engine/kernel/COUNTED_RESULTS.md"
    },
    "how": "the count on a published water"
   }

@@ -50,3 +50,30 @@ fin360_3: 600 molecules, law 7, 8 copies at 360 K, 5 fs, 8 inner steps, bath 1 a
   49 ps  0.9745 g/cm3  U -37.579  K 10.625 (springs 10.797) kJ/mol  speeds 357.8 K  push -47.7 MPa  3363 s  the H's spread 0.1280 A
   50 ps  0.9644 g/cm3  U -37.419  K 10.620 (springs 10.654) kJ/mol  speeds 357.4 K  push -18.3 MPa  3422 s  the H's spread 0.1278 A
   51 ps  0.9711 g/cm3  U -37.422  K 10.613 (springs 10.610) kJ/mol  speeds 358.2 K  push -51.1 MPa  3487 s  the H's spread 0.1281 A
+  52 ps  0.9757 g/cm3  U -37.458  K 10.627 (springs 10.302) kJ/mol  speeds 359.8 K  push -62.9 MPa  3547 s  the H's spread 0.1292 A
+  53 ps  0.9803 g/cm3  U -37.814  K 10.651 (springs 10.353) kJ/mol  speeds 362.3 K  push -106.1 MPa  3608 s  the H's spread 0.1284 A
+  54 ps  0.9632 g/cm3  U -37.552  K 10.622 (springs 10.950) kJ/mol  speeds 357.9 K  push -81.2 MPa  3667 s  the H's spread 0.1275 A
+  55 ps  0.9865 g/cm3  U -37.977  K 10.642 (springs 10.895) kJ/mol  speeds 356.0 K  push -11.5 MPa  3726 s  the H's spread 0.1281 A
+  56 ps  0.9866 g/cm3  U -37.836  K 10.622 (springs 10.869) kJ/mol  speeds 356.8 K  push -85.8 MPa  3785 s  the H's spread 0.1276 A
+  57 ps  0.9785 g/cm3  U -37.845  K 10.634 (springs 10.545) kJ/mol  speeds 358.6 K  push -35.2 MPa  3847 s  the H's spread 0.1284 A
+  58 ps  0.9615 g/cm3  U -37.479  K 10.611 (springs 11.016) kJ/mol  speeds 357.7 K  push -84.3 MPa  3907 s  the H's spread 0.1278 A
+  59 ps  0.9587 g/cm3  U -37.610  K 10.631 (springs 10.708) kJ/mol  speeds 356.5 K  push -65.6 MPa  3966 s  the H's spread 0.1282 A
+  60 ps  0.9664 g/cm3  U -37.711  K 10.639 (springs 11.000) kJ/mol  speeds 359.2 K  push -3.1 MPa  4025 s  the H's spread 0.1275 A
+  61 ps  0.9581 g/cm3  U -38.090  K 10.660 (springs 10.769) kJ/mol  speeds 358.7 K  push -72.3 MPa  4089 s  the H's spread 0.1281 A
+  62 ps  0.9675 g/cm3  U -38.172  K 10.671 (springs 10.661) kJ/mol  speeds 358.8 K  push -32.8 MPa  4152 s  the H's spread 0.1278 A
+  63 ps  0.9842 g/cm3  U -37.859  K 10.646 (springs 10.988) kJ/mol  speeds 356.8 K  push -42.2 MPa  4226 s  the H's spread 0.1273 A
+  64 ps  0.9852 g/cm3  U -38.054  K 10.625 (springs 11.681) kJ/mol  speeds 356.5 K  push -77.4 MPa  4306 s  the H's spread 0.1268 A
+  65 ps  0.9738 g/cm3  U -37.939  K 10.617 (springs 11.376) kJ/mol  speeds 356.2 K  push -58.6 MPa  4377 s  the H's spread 0.1269 A
+  66 ps  0.9640 g/cm3  U -37.969  K 10.602 (springs 10.902) kJ/mol  speeds 358.2 K  push -86.7 MPa  4443 s  the H's spread 0.1265 A
+  67 ps  0.9639 g/cm3  U -37.896  K 10.627 (springs 11.088) kJ/mol  speeds 357.7 K  push -60.9 MPa  4534 s  the H's spread 0.1276 A
+  68 ps  0.9769 g/cm3  U -37.755  K 10.610 (springs 10.736) kJ/mol  speeds 358.6 K  push -65.3 MPa  4603 s  the H's spread 0.1277 A
+  69 ps  0.9706 g/cm3  U -38.308  K 10.659 (springs 10.573) kJ/mol  speeds 359.6 K  push -64.3 MPa  4669 s  the H's spread 0.1276 A
+  70 ps  0.9694 g/cm3  U -38.100  K 10.675 (springs 10.659) kJ/mol  speeds 359.0 K  push -43.2 MPa  4740 s  the H's spread 0.1279 A
+  71 ps  0.9622 g/cm3  U -37.747  K 10.631 (springs 10.506) kJ/mol  speeds 362.7 K  push -98.6 MPa  4811 s  the H's spread 0.1291 A
+  72 ps  0.9684 g/cm3  U -37.889  K 10.658 (springs 10.226) kJ/mol  speeds 363.1 K  push -93.9 MPa  4884 s  the H's spread 0.1292 A
+  73 ps  0.9708 g/cm3  U -38.024  K 10.633 (springs 10.717) kJ/mol  speeds 360.1 K  push -23.4 MPa  4950 s  the H's spread 0.1276 A
+  74 ps  0.9861 g/cm3  U -38.098  K 10.657 (springs 10.581) kJ/mol  speeds 360.0 K  push -22.2 MPa  5026 s  the H's spread 0.1283 A
+  75 ps  0.9699 g/cm3  U -38.096  K 10.660 (springs 10.242) kJ/mol  speeds 361.4 K  push -15.3 MPa  5097 s  the H's spread 0.1275 A
+  76 ps  0.9900 g/cm3  U -37.825  K 10.623 (springs 10.565) kJ/mol  speeds 361.3 K  push -15.6 MPa  5170 s  the H's spread 0.1276 A
+  77 ps  0.9861 g/cm3  U -37.794  K 10.644 (springs 10.076) kJ/mol  speeds 358.1 K  push -32.4 MPa  5237 s  the H's spread 0.1280 A
+  78 ps  0.9854 g/cm3  U -37.383  K 10.593 (springs 10.529) kJ/mol  speeds 360.5 K  push -33.7 MPa  5309 s  the H's spread 0.1279 A

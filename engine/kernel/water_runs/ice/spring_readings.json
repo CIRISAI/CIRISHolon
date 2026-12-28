@@ -1,1 +1,1 @@
-{"what":"spring.mjs read","rows":[]}
+{"what":"spring.mjs read","rows":[{"kind":"turn","axis":"x","n":1,"ratio":0.9943694863646931,"error":null,"solved":129.71743565789677,"law":128.98705986768795,"bare":0.8590465700002612},{"kind":"turn","axis":"y","n":1,"ratio":0.9717500572805082,"error":null,"solved":274.32035650327464,"law":266.57082214526656,"bare":0.7409925183745933},{"kind":"turn","axis":"z","n":1,"ratio":1.00451901789114,"error":null,"solved":240.5002457578505,"law":241.58707067125383,"bare":0.8406534405455396}]}

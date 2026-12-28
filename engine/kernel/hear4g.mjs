@@ -79,7 +79,8 @@ const heard = { what: 'the electrons\' lag past the lone waters\', kJ/mol a mole
   + 'the form of form.json, the mean field, aug-cc-pVDZ', reach: REACH, walks, slopes: {} };
 for (const w of walks) {
   console.log(`${w.name}: ${w.rho[0].toFixed(4)} g/cm3, ${w.t.toFixed(1)} K, ${w.frames} frames: H `
-    + `${w.H[0].toFixed(4)} ± ${(w.H[1] ?? NaN).toFixed(4)}, D ${w.D[0].toFixed(4)} ± ${(w.D[1] ?? NaN).toFixed(4)} `
+    + `${w.H[0].toFixed(4)} ± ${(w.H[1] ?? NaN).toFixed(4)}, D ${w.D[0].toFixed(4)} `
+    + `± ${(w.D[1] ?? NaN).toFixed(4)} `
     + `kJ/mol a molecule, the form's doubt ${w.doubt.toFixed(4)}; by shells `
     + `${w.shells.map((s) => `under ${s.under} A ${s.H.toFixed(4)}`).join(', ')}`);
 }

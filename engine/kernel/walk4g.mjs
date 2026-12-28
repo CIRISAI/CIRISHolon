@@ -1,6 +1,6 @@
 // The places on which the electrons' lag is heard (briefs/LAG.md, part 6: FG5 and FG6): law 7's own walk of
 // kernel_s5s.wasm, as press5v.mjs fills a box and as walk5s.mjs lays ice, with the places kept.
-// usage: node walk4g.mjs liquid 0.88|0.96|1.00|1.04 [--ps n] [--settle ps]
+// usage: node walk4g.mjs liquid 0.88|0.96|1.00|1.04|1.07 [--ps n] [--settle ps]
 //        node walk4g.mjs ice SIDE [--ps n] [--settle ps]
 //   liquid: a filled box of 1,200 waters between a floor and a top, 22.9 A wide, at the rise of law 7's own place of
 //   that name (s5s_runs/press/places5s.json): 4 ps at 500 K, --settle ps, 10, at a bath of 300 K, then --ps, 20.
@@ -22,7 +22,7 @@ const here = dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(
 const flag = (name, or) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : or);
 const PS = Number(flag('--ps', 20)), SETTLE = Number(flag('--settle', 10)), out = join(here, 's4g_runs');
 if (!['liquid', 'ice'].includes(kind) || which === undefined) {
-  console.log('usage: node walk4g.mjs liquid 0.88|0.96|1.00|1.04 | ice SIDE [--ps n] [--settle ps]');
+  console.log('usage: node walk4g.mjs liquid 0.88|0.96|1.00|1.04|1.07 | ice SIDE [--ps n] [--settle ps]');
   process.exit(2);
 }
 mkdirSync(out, { recursive: true });

@@ -6,6 +6,7 @@
 // catches is a missing test. The module with no fault is built and read first. Where it reads a test red
 // (water_runs/baths/REPORT.md), a fault is caught by a test that the module with no fault reads green, or by a red
 // test whose words are not the words that the module with no fault leaves there.
+// A fault that is a flag of the gate's own is held to the module read without that flag (clean).
 // The fault of N6 edits no text: the gate forms the spring's map with the draw at the step's end. The fault of N3
 // edits none: the gate reads N3's walks at 5 fs from s5g_runs/n3_zero, the same walks with rates
 // of zero.
@@ -82,9 +83,10 @@ const PLANTS = [
     + '      (local.set $bsum (call $m_drift (local.get $h) (local.get $rule) (local.get $bsum)))))',
     '      (local.set $bsum (call $m_drift (local.get $h) (local.get $rule) (local.get $bsum)))\n'
     + '      (drop (call $g_bath (local.get $dt)))))'],
-  ['spring_at_end', 'the spring\'s draw at the step\'s end', null, { gate: ['--draw', 'end'] }],
+  ['spring_at_end', 'the spring\'s draw at the step\'s end', null,
+    { gate: ['--draw', 'end'], clean: [] }],
   ['rates_zero', 'rates of zero: the reading stands under the bar', null,
-    { gate: ['--logs', '--walks5', join(here, 's5g_runs', 'n3_zero')] }],
+    { gate: ['--logs', '--walks5', join(here, 's5g_runs', 'n3_zero')], clean: ['--logs'] }],
   // under the noise a kind's shift loses what it gains
   ['steer_turned', 'a steer with the sign turned', Z, `(f64.add ${SHIFT}`, `(f64.sub ${SHIFT}`],
 ];
@@ -94,8 +96,8 @@ const run = (cmd, a) => {
   } catch (e) { return { code: e.status ?? 'stopped', out: String(e.stdout ?? ''), e2: String(e.stderr ?? '') }; }
 };
 function plant([name, words, file, ...edits]) {
-  const more = file ? [] : (edits.shift()?.gate ?? []);
-  const own = `plant5g_${name}`, dir = join(here, 'build', own);
+  const row = file ? null : edits.shift(), more = row?.gate ?? [], clean = row?.clean ?? more;
+  const own = `plant5g_${name}_${process.pid}`, dir = join(here, 'build', own);
   const clear = () => {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.rmSync(join(here, 'build', `src_s5g_${own}`), { recursive: true, force: true });
@@ -126,7 +128,7 @@ function plant([name, words, file, ...edits]) {
   if (!/^S5g kernel gates: /m.test(g.out)) {
     return { name, say: `NO GATE ${name}: ${String(g.e2 || g.out || g.code).trim().split('\n').pop()}` };
   }
-  return { name, words, red, out: g.out, more: more.join(' ') };
+  return { name, words, red, out: g.out, clean: clean.join(' ') };
 }
 const todo = PLANTS.filter((p) => !args.length || args.includes(p[0]));
 const unknown = args.filter((n) => !PLANTS.some((p) => p[0] === n));
@@ -146,7 +148,7 @@ const controlOf = (more) => {
 const out = todo.map((p) => {
   const o = plant(p);
   if (o.red) {
-    const clean = controlOf(o.more);
+    const clean = controlOf(o.clean);
     o.red = o.red.filter(([g, why]) => clean.get(g) !== why).map(([g]) => g);
     o.say = o.red.length ? `CAUGHT ${o.name}: red ${o.red.join(',')}` : `MISSED ${o.name}: ${o.words}`;
   }

@@ -1,0 +1,8 @@
+600 waters, law 7 on kernel_s5a.wasm, spread, 300 K, side 29.5, 5.0 fs, coins, seed 8174, widths own over 200 steps, four baths held over 1 ps, the baths' noise 40 and 160 a ps, the gap every 20 steps
+   2.5 ps  0.9988 g/cm3  -39.949 kJ/mol  301.1 K  places at 280.5 K  heats 300.3 300.4 301.3 300.0 K  gap 2.3727 kJ/mol  widths 0.0272 0.1373 0.0831 0.1014  springs 0.1307 kJ/mol  84 s
+   5.0 ps  0.9953 g/cm3  -40.049 kJ/mol  299.8 K  places at 279.4 K  heats 300.2 300.7 299.6 301.0 K  gap 2.3868 kJ/mol  widths 0.0272 0.1373 0.0831 0.1013  springs 0.1311 kJ/mol  110 s
+   7.5 ps  0.9840 g/cm3  -39.929 kJ/mol  298.5 K  places at 278.4 K  heats 299.2 299.2 298.7 299.4 K  gap 2.3949 kJ/mol  widths 0.0272 0.1373 0.0831 0.1013  springs 0.1327 kJ/mol  135 s
+  10.0 ps  0.9804 g/cm3  -39.930 kJ/mol  298.5 K  places at 278.5 K  heats 300.3 299.8 301.1 300.3 K  gap 2.3778 kJ/mol  widths 0.0272 0.1373 0.0831 0.1013  springs 0.1301 kJ/mol  160 s
+  12.5 ps  0.9651 g/cm3  -40.081 kJ/mol  299.2 K  places at 279.0 K  heats 301.2 300.9 300.1 299.6 K  gap 2.3692 kJ/mol  widths 0.0272 0.1373 0.0831 0.1013  springs 0.1313 kJ/mol  186 s
+  15.0 ps  0.9679 g/cm3  -40.191 kJ/mol  297.8 K  places at 277.5 K  heats 298.4 299.4 299.6 299.9 K  gap 2.3823 kJ/mol  widths 0.0272 0.1372 0.0831 0.1013  springs 0.1321 kJ/mol  211 s
+  17.5 ps  0.9805 g/cm3  -40.308 kJ/mol  299.2 K  places at 279.1 K  heats 300.8 300.4 300.2 300.1 K  gap 2.3958 kJ/mol  widths 0.0272 0.1373 0.0830 0.1013  springs 0.1327 kJ/mol  238 s

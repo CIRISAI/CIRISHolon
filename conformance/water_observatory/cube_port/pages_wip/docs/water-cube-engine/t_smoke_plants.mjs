@@ -104,7 +104,7 @@ const PLANTS = [
     () => { edit(`${ENG}/page/walk_worker_tail.js`, 'F.M[ci] * F.XI[ci], F.ICE[ci]);', 'F.M[ci] * F.XI[ci], 2);'); rebuild(); }],
   // ---- the molecules ----
   ['the page takes a name cube-molecules.js does not have', /every name the page takes from cube-molecules\.js is there/,
-    () => edit('docs/water-cube/index.html', 'import { molVerdict, startOf, boxWidth, iceName, isFluid, createMolecules }', 'import { molVerdict, startOf, boxWide, iceName, isFluid, createMolecules }')],
+    () => edit('docs/water-cube/index.html', 'import { molVerdict, startOf, boxWidth, iceName,', 'import { molVerdict, startOf, boxWide, iceName,')],
   ['the water model\'s oxygen is a tenth of an angstrom wider', /the molecule engine's numbers are the published models'/,
     () => edit('docs/water-cube/cube-atoms.js', "{ name: 'water O', sig: 3.1589,", "{ name: 'water O', sig: 3.2589,")],
   ['the engine steps 4 fs at a time', /the molecule engine's numbers are the published models'/,
@@ -119,7 +119,7 @@ const PLANTS = [
   ['the steam is started at a thousandth of its density', /steam, from the cell over the held floor/,
     () => edit('docs/water-cube/cube-molecules.js', 'if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };', 'if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho / 1000, seed };')],
   ['the air is started with no water vapour in it', /air, from the cell over the water/,
-    () => edit('docs/water-cube/cube-molecules.js', 'xw: Math.max(0, Math.min(1, src.xw || 0)), seed };', 'xw: 0, seed };')],
+    () => edit('docs/water-cube/cube-molecules.js', 'xw: Math.max(0, Math.min(1, src.xw || 0)), seed,', 'xw: 0, seed,')],
   ['the air\'s box is sized by the pressure in bar for pascals', /air, from the cell over the water/,
     () => edit('docs/water-cube/cube-atoms.js', 'Math.cbrt(N * KB * T * BAR / (p / 1e5))', 'Math.cbrt(N * KB * T * BAR / (p / 1e4))')],
   // the held distances are no longer put back after a move

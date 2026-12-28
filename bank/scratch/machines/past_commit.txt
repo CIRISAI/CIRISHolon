@@ -1,7 +1,6 @@
-Water runs: 9,600 fresh draws of three waters in ice at 240 K, two volumes each
+Water runs: air's pairs far apart, and two oxygens with their spins opposed, the lists
 
-Six lists of 3,200 places, drawn by the chances of the liquid's lists on the kept
-frames of ice, to be solved to second order by the kernel's own solver.
+far.json: 48 places of the six pairs at 7 to 10.5 angstrom, turned so that the weighed mean is the mean over all turns. near.json: the 98 solved places of two oxygens under 5.6 angstrom. deep.json: 16 of them for CCSD(T).
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

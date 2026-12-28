@@ -1,0 +1,14 @@
+GRAPH: 36959 edges, written to /tmp/claude-0/s/584917408965/scratchpad/wt/tip/study/forward/graph.jsonl. Cited copies: 270, 270 held by a store and counted there, 0 only as a copy.
+forward: 12387 nodes (6940 record, 47 experiment, 2489 place, 752 theorem, 122 task, 485 clause, 796
+  digest, 756 path); 19668 edges (6562 experiment, 193 mentions, 3662 source, 2223 use, 1162
+  rests_on, 1145 link, 964 proof, 486 comparison, 460 control, 2042 run, 769 file)
+holon: 14396 nodes (3833 record, 1155 clause, 286 experiment, 2965 digest, 3630 place, 32 task, 2495
+  path); 16700 edges (1157 comparison, 3833 experiment, 3833 run, 3833 source, 846 link, 233 use,
+  2965 file)
+holon-documents: 430 nodes (125 record, 19 experiment, 82 digest, 121 place, 31 task, 52 path); 591
+  edges (125 experiment, 125 run, 125 source, 134 use, 82 file)
+
+real	3m17.978s
+user	2m59.664s
+sys	0m6.871s
+graph exit 0

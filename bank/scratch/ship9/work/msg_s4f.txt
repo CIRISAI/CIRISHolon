@@ -1,0 +1,61 @@
+S4f: the triples' own pull on the field's own answer
+
+Two neighbours together pull a water's arms by more than each does
+alone, and S4m forms that own pull from 482 solved triples. On 1,288
+fresh solves its form misses, and the miss adds up over many far
+triples. S4f solves in the kernel what the field alone makes three bent
+waters answer, four parts of six numbers (engine/kernel/kernel_s4f.wasm,
+2,039,689 bytes, by hand from S4s's fragments and src_s4f/). The four
+parts stand beside S4m's columns, and the numbers are formed again on
+all 1,770 triples. S4s's lists, their line and the words of law 7's rows
+stand on the new pull and on S4i's moved rest, and the level is summed
+over every water of 32 slabs.
+
+Through a water's level it reads, ice at 240 K and the liquid at 300 K,
+in kJ/mol a molecule:
+  missed, by 644 fresh draws       0.001 ± 0.037, −0.026 ± 0.041
+  missed by S4m's, on trial        −0.31 ± 0.08, −0.16 ± 0.10
+  the level of the slabs           −2.835 ± 0.010, −1.851 ± 0.011
+  its slope in ln V                6.77 ± 0.03, 4.08 ± 0.03
+
+Ten folds of whole draws leave 0.231 kJ/mol a bohr rms of the arms' pull
+in the closest triples and 0.007 in the farthest, where S4m's numbers
+leave 0.440 and 0.028 on trial.
+
+The gate reads 10 of 10, S4s's own bits on this module's text among
+them, and 12 of 12 planted faults are caught. The referee's tests read 5
+of 5. No bar moved. In this tree the module is built again by bits, and
+its pins are written again byte for byte. So are those of S4s and S4m,
+whose referee this tier touches, and their referees' tests pass. The
+line, the folds' table, the slabs' sums and law 7's words are read again
+from the kept lines, and 768 of the slabs' 38,400 levels are read again
+to their bits. The 1,288 triples are not solved again here, and the
+numbers and the folds are not formed again.
+
+The slabs' level is not the trial's, and the cause is told now. With the
+moved rest's part taken off it stands 0.040 kJ/mol a molecule under the
+trial's in ice and 0.026 in the liquid. The trial answers a molecule's
+summed pull on ten states of the arms, and this module on twenty.
+run4f.mjs has a verb for it, states: on the level's list ten states
+stand above twenty by 0.0430 in ice and by 0.0162 in the liquid. The
+0.010 that is over in the liquid stands within twice the error of what
+the trial drew.
+
+What is not done. One line for both phases leaves 0.066 kJ/mol a
+molecule between the two levels, and no cause of it is read. The line
+that a law takes has no constant, and it is told on trial: the law's own
+tier forms it. No walk takes these words at this commit, and law 7's
+rows hold S4r's. What stands past second order in a triple is not
+solved.
+
+Past the cause, the law's line on trial and where the words are bound,
+the results differ from the first edition in one number: the line with
+no constant leaves −0.006 of the liquid, where it had −0.007. The
+trial's two programs and the next law's trial files stay on the branch
+claude/water-runs-46.
+
+The register's entry kernel.arms_own, the CI block, row W6 of DELTAS.md
+and the campaign's state in CAMPAIGNS.md.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

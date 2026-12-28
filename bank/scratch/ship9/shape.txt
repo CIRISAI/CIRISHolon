@@ -1,0 +1,162 @@
+i200w2212: 2 walks, spread, 200 K, ice at a side of 22.12, coins, a frame every 0.25 ps past 10 ps to 60 ps
+  sides: 400 frames a walk, divided by 0.9284 ± 0.0004 g/cm3 in the middle third
+    OO  first peak 2.753 ± 0.000 A, 4.809 ± 0.001; first low 3.462 ± 0.002 A, -0.000 ± 0.001; 4.000 ± 0.000 neighbours inside 3.466 A; second peak 4.513 ± 0.001 A, 2.838 ± 0.003; 0.417 ± 0.003 from 5.5 to 6 A
+    OH  first peak 1.814 ± 0.001 A, 2.671 ± 0.004; first low 2.482 ± 0.003 A, -0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.485 A; second peak 3.222 ± 0.002 A, 1.805 ± 0.000; 0.951 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.337 ± 0.002 A, 2.211 ± 0.005; first low 2.901 ± 0.010 A, 0.265 ± 0.001; 4.361 ± 0.001 neighbours inside 2.877 A; second peak 3.962 ± 0.002 A, 1.360 ± 0.000; 1.019 ± 0.001 from 5.5 to 6 A
+  middles: 200 frames a walk, divided by 0.9284 ± 0.0004 g/cm3 in the middle third
+    OO  first peak 2.751 ± 0.000 A, 5.373 ± 0.008; first low 3.460 ± 0.000 A, -0.000 ± 0.000; 4.000 ± 0.000 neighbours inside 3.449 A; second peak 4.512 ± 0.001 A, 2.895 ± 0.005; 0.407 ± 0.003 from 5.5 to 6 A
+    OH  first peak 1.797 ± 0.001 A, 3.086 ± 0.001; first low 2.529 ± 0.009 A, -0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.538 A; second peak 3.218 ± 0.001 A, 2.129 ± 0.006; 0.959 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.325 ± 0.000 A, 2.814 ± 0.006; first low 3.107 ± 0.002 A, 0.217 ± 0.001; 4.829 ± 0.002 neighbours inside 3.107 A; second peak 3.921 ± 0.005 A, 1.425 ± 0.005; 1.028 ± 0.000 from 5.5 to 6 A
+i200w2230: 2 walks, spread, 200 K, ice at a side of 22.3, coins, a frame every 0.25 ps past 10 ps to 60 ps
+  sides: 400 frames a walk, divided by 0.9195 ± 0.0006 g/cm3 in the middle third
+    OO  first peak 2.758 ± 0.000 A, 4.778 ± 0.007; first low 3.479 ± 0.001 A, -0.000 ± 0.000; 4.000 ± 0.000 neighbours inside 3.479 A; second peak 4.528 ± 0.001 A, 2.870 ± 0.010; 0.404 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.820 ± 0.000 A, 2.652 ± 0.009; first low 2.493 ± 0.000 A, -0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.493 A; second peak 3.227 ± 0.002 A, 1.803 ± 0.006; 0.947 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.344 ± 0.001 A, 2.226 ± 0.005; first low 2.912 ± 0.005 A, 0.269 ± 0.002; 4.410 ± 0.003 neighbours inside 2.918 A; second peak 4.302 ± 0.012 A, 1.353 ± 0.001; 1.022 ± 0.001 from 5.5 to 6 A
+  middles: 200 frames a walk, divided by 0.9195 ± 0.0006 g/cm3 in the middle third
+    OO  first peak 2.756 ± 0.000 A, 5.313 ± 0.004; first low 3.466 ± 0.001 A, -0.000 ± 0.000; 4.000 ± 0.000 neighbours inside 3.473 A; second peak 4.527 ± 0.000 A, 2.931 ± 0.009; 0.394 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.803 ± 0.001 A, 3.030 ± 0.002; first low 2.536 ± 0.019 A, -0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.531 A; second peak 3.223 ± 0.000 A, 2.125 ± 0.003; 0.956 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.331 ± 0.000 A, 2.825 ± 0.002; first low 3.113 ± 0.000 A, 0.225 ± 0.002; 4.817 ± 0.003 neighbours inside 3.113 A; second peak 3.925 ± 0.001 A, 1.420 ± 0.002; 1.031 ± 0.002 from 5.5 to 6 A
+i240w2220: 2 walks, spread, 240 K, ice at a side of 22.2, coins, a frame every 0.25 ps past 10 ps to 60 ps
+  sides: 400 frames a walk, divided by 0.9209 ± 0.0002 g/cm3 in the middle third
+    OO  first peak 2.757 ± 0.001 A, 4.476 ± 0.009; first low 3.473 ± 0.006 A, 0.003 ± 0.001; 4.000 ± 0.000 neighbours inside 3.469 A; second peak 4.533 ± 0.001 A, 2.593 ± 0.002; 0.492 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.820 ± 0.002 A, 2.467 ± 0.001; first low 2.503 ± 0.000 A, 0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.503 A; second peak 3.233 ± 0.000 A, 1.741 ± 0.003; 0.947 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.344 ± 0.001 A, 2.105 ± 0.001; first low 2.945 ± 0.006 A, 0.275 ± 0.004; 4.477 ± 0.000 neighbours inside 2.950 A; second peak 3.949 ± 0.034 A, 1.334 ± 0.004; 1.023 ± 0.000 from 5.5 to 6 A
+  middles: 200 frames a walk, divided by 0.9209 ± 0.0002 g/cm3 in the middle third
+    OO  first peak 2.755 ± 0.001 A, 4.819 ± 0.019; first low 3.465 ± 0.005 A, 0.002 ± 0.000; 4.000 ± 0.000 neighbours inside 3.470 A; second peak 4.533 ± 0.001 A, 2.626 ± 0.007; 0.486 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.804 ± 0.000 A, 2.744 ± 0.010; first low 2.547 ± 0.005 A, -0.001 ± 0.001; 2.000 ± 0.000 neighbours inside 2.548 A; second peak 3.226 ± 0.000 A, 1.978 ± 0.003; 0.954 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.331 ± 0.001 A, 2.535 ± 0.004; first low 3.059 ± 0.006 A, 0.247 ± 0.002; 4.714 ± 0.002 neighbours inside 3.063 A; second peak 3.932 ± 0.003 A, 1.389 ± 0.002; 1.030 ± 0.000 from 5.5 to 6 A
+i240w2235: 2 walks, spread, 240 K, ice at a side of 22.35, coins, a frame every 0.25 ps past 10 ps to 60 ps
+  sides: 400 frames a walk, divided by 0.9155 ± 0.0010 g/cm3 in the middle third
+    OO  first peak 2.761 ± 0.001 A, 4.446 ± 0.003; first low 3.484 ± 0.001 A, 0.001 ± 0.000; 4.000 ± 0.000 neighbours inside 3.483 A; second peak 4.541 ± 0.002 A, 2.597 ± 0.005; 0.478 ± 0.004 from 5.5 to 6 A
+    OH  first peak 1.823 ± 0.000 A, 2.453 ± 0.008; first low 2.509 ± 0.001 A, -0.000 ± 0.000; 2.000 ± 0.000 neighbours inside 2.508 A; second peak 3.237 ± 0.001 A, 1.743 ± 0.001; 0.946 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.349 ± 0.001 A, 2.113 ± 0.002; first low 2.957 ± 0.005 A, 0.273 ± 0.003; 4.464 ± 0.003 neighbours inside 2.949 A; second peak 3.977 ± 0.001 A, 1.338 ± 0.002; 1.026 ± 0.001 from 5.5 to 6 A
+  middles: 200 frames a walk, divided by 0.9155 ± 0.0010 g/cm3 in the middle third
+    OO  first peak 2.758 ± 0.001 A, 4.820 ± 0.009; first low 3.482 ± 0.004 A, 0.001 ± 0.000; 4.000 ± 0.000 neighbours inside 3.482 A; second peak 4.539 ± 0.003 A, 2.636 ± 0.003; 0.471 ± 0.005 from 5.5 to 6 A
+    OH  first peak 1.808 ± 0.002 A, 2.725 ± 0.001; first low 2.554 ± 0.002 A, -0.001 ± 0.001; 2.000 ± 0.000 neighbours inside 2.552 A; second peak 3.232 ± 0.002 A, 1.974 ± 0.003; 0.952 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.336 ± 0.001 A, 2.536 ± 0.003; first low 3.058 ± 0.005 A, 0.248 ± 0.002; 4.702 ± 0.003 neighbours inside 3.063 A; second peak 3.930 ± 0.004 A, 1.386 ± 0.001; 1.034 ± 0.002 from 5.5 to 6 A
+i260w2220: 2 walks, spread, 260 K, ice at a side of 22.2, coins, a frame every 0.25 ps past 10 ps to 60 ps
+  sides: 400 frames a walk, divided by 0.9195 ± 0.0005 g/cm3 in the middle third
+    OO  first peak 2.757 ± 0.000 A, 4.327 ± 0.025; first low 3.464 ± 0.001 A, 0.005 ± 0.001; 4.000 ± 0.000 neighbours inside 3.468 A; second peak 4.539 ± 0.000 A, 2.500 ± 0.009; 0.524 ± 0.003 from 5.5 to 6 A
+    OH  first peak 1.822 ± 0.001 A, 2.376 ± 0.013; first low 2.508 ± 0.001 A, 0.001 ± 0.000; 1.999 ± 0.000 neighbours inside 2.507 A; second peak 3.237 ± 0.000 A, 1.720 ± 0.003; 0.948 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.347 ± 0.002 A, 2.062 ± 0.002; first low 2.960 ± 0.004 A, 0.283 ± 0.001; 4.498 ± 0.002 neighbours inside 2.962 A; second peak 3.981 ± 0.004 A, 1.329 ± 0.001; 1.025 ± 0.001 from 5.5 to 6 A
+  middles: 200 frames a walk, divided by 0.9195 ± 0.0005 g/cm3 in the middle third
+    OO  first peak 2.755 ± 0.001 A, 4.617 ± 0.013; first low 3.466 ± 0.008 A, 0.004 ± 0.000; 4.000 ± 0.000 neighbours inside 3.463 A; second peak 4.538 ± 0.001 A, 2.528 ± 0.010; 0.519 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.806 ± 0.000 A, 2.599 ± 0.001; first low 2.543 ± 0.003 A, -0.000 ± 0.000; 2.000 ± 0.000 neighbours inside 2.543 A; second peak 3.231 ± 0.002 A, 1.919 ± 0.002; 0.952 ± 0.002 from 5.5 to 6 A
+    HH  first peak 2.333 ± 0.000 A, 2.431 ± 0.006; first low 3.021 ± 0.009 A, 0.255 ± 0.003; 4.622 ± 0.003 neighbours inside 3.018 A; second peak 3.941 ± 0.003 A, 1.366 ± 0.005; 1.033 ± 0.001 from 5.5 to 6 A
+i260w2240: 2 walks, spread, 260 K, ice at a side of 22.4, coins, a frame every 0.25 ps past 10 ps to 60 ps
+  sides: 400 frames a walk, divided by 0.9108 ± 0.0008 g/cm3 in the middle third
+    OO  first peak 2.765 ± 0.001 A, 4.282 ± 0.017; first low 3.491 ± 0.002 A, 0.004 ± 0.000; 4.000 ± 0.000 neighbours inside 3.492 A; second peak 4.552 ± 0.000 A, 2.512 ± 0.007; 0.508 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.828 ± 0.000 A, 2.353 ± 0.004; first low 2.520 ± 0.000 A, 0.001 ± 0.000; 1.999 ± 0.000 neighbours inside 2.520 A; second peak 3.241 ± 0.000 A, 1.712 ± 0.001; 0.945 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.352 ± 0.000 A, 2.053 ± 0.002; first low 2.966 ± 0.002 A, 0.278 ± 0.000; 4.477 ± 0.002 neighbours inside 2.966 A; second peak 4.018 ± 0.021 A, 1.321 ± 0.003; 1.027 ± 0.001 from 5.5 to 6 A
+  middles: 200 frames a walk, divided by 0.9108 ± 0.0008 g/cm3 in the middle third
+    OO  first peak 2.764 ± 0.001 A, 4.566 ± 0.014; first low 3.487 ± 0.004 A, 0.002 ± 0.000; 4.000 ± 0.000 neighbours inside 3.487 A; second peak 4.551 ± 0.000 A, 2.545 ± 0.005; 0.503 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.812 ± 0.000 A, 2.582 ± 0.010; first low 2.551 ± 0.002 A, -0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.550 A; second peak 3.237 ± 0.001 A, 1.906 ± 0.001; 0.951 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.339 ± 0.000 A, 2.423 ± 0.007; first low 3.019 ± 0.013 A, 0.261 ± 0.004; 4.619 ± 0.002 neighbours inside 3.032 A; second peak 3.939 ± 0.001 A, 1.367 ± 0.002; 1.034 ± 0.002 from 5.5 to 6 A
+j240w2220: 2 walks, spread, 240 K, ice at a side of 22.2, coins, a frame every 0.25 ps past 20 ps to 80 ps
+  sides: 480 frames a walk, divided by 0.9209 ± 0.0002 g/cm3 in the middle third
+    OO  first peak 2.757 ± 0.000 A, 4.491 ± 0.003; first low 3.468 ± 0.002 A, 0.001 ± 0.000; 4.000 ± 0.000 neighbours inside 3.468 A; second peak 4.532 ± 0.000 A, 2.610 ± 0.004; 0.489 ± 0.002 from 5.5 to 6 A
+    OH  first peak 1.820 ± 0.001 A, 2.471 ± 0.005; first low 2.503 ± 0.001 A, 0.000 ± 0.000; 2.000 ± 0.000 neighbours inside 2.503 A; second peak 3.231 ± 0.001 A, 1.748 ± 0.002; 0.948 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.344 ± 0.001 A, 2.113 ± 0.002; first low 2.953 ± 0.003 A, 0.277 ± 0.001; 4.489 ± 0.000 neighbours inside 2.953 A; second peak 3.970 ± 0.003 A, 1.344 ± 0.003; 1.029 ± 0.001 from 5.5 to 6 A
+  middles: 240 frames a walk, divided by 0.9209 ± 0.0002 g/cm3 in the middle third
+    OO  first peak 2.755 ± 0.000 A, 4.833 ± 0.004; first low 3.468 ± 0.000 A, 0.001 ± 0.000; 4.000 ± 0.000 neighbours inside 3.467 A; second peak 4.531 ± 0.000 A, 2.649 ± 0.004; 0.482 ± 0.002 from 5.5 to 6 A
+    OH  first peak 1.804 ± 0.000 A, 2.744 ± 0.005; first low 2.542 ± 0.001 A, -0.001 ± 0.000; 2.000 ± 0.000 neighbours inside 2.541 A; second peak 3.226 ± 0.000 A, 1.982 ± 0.002; 0.954 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.332 ± 0.000 A, 2.544 ± 0.008; first low 3.058 ± 0.003 A, 0.246 ± 0.001; 4.717 ± 0.001 neighbours inside 3.062 A; second peak 3.928 ± 0.000 A, 1.396 ± 0.001; 1.037 ± 0.001 from 5.5 to 6 A
+j240w2235: 2 walks, spread, 240 K, ice at a side of 22.35, coins, a frame every 0.25 ps past 20 ps to 80 ps
+  sides: 480 frames a walk, divided by 0.9145 ± 0.0008 g/cm3 in the middle third
+    OO  first peak 2.762 ± 0.002 A, 4.455 ± 0.002; first low 3.484 ± 0.005 A, 0.002 ± 0.000; 4.000 ± 0.000 neighbours inside 3.486 A; second peak 4.542 ± 0.002 A, 2.632 ± 0.001; 0.473 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.826 ± 0.001 A, 2.449 ± 0.002; first low 2.507 ± 0.002 A, 0.000 ± 0.000; 2.000 ± 0.000 neighbours inside 2.507 A; second peak 3.237 ± 0.001 A, 1.746 ± 0.001; 0.945 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.349 ± 0.001 A, 2.120 ± 0.003; first low 2.954 ± 0.002 A, 0.277 ± 0.001; 4.462 ± 0.003 neighbours inside 2.952 A; second peak 3.986 ± 0.007 A, 1.336 ± 0.001; 1.030 ± 0.000 from 5.5 to 6 A
+  middles: 240 frames a walk, divided by 0.9145 ± 0.0008 g/cm3 in the middle third
+    OO  first peak 2.759 ± 0.001 A, 4.803 ± 0.005; first low 3.482 ± 0.003 A, 0.001 ± 0.000; 4.000 ± 0.000 neighbours inside 3.481 A; second peak 4.542 ± 0.000 A, 2.671 ± 0.001; 0.466 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.809 ± 0.001 A, 2.718 ± 0.005; first low 2.550 ± 0.007 A, -0.002 ± 0.000; 2.000 ± 0.000 neighbours inside 2.555 A; second peak 3.233 ± 0.000 A, 1.977 ± 0.003; 0.952 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.335 ± 0.001 A, 2.548 ± 0.009; first low 3.057 ± 0.000 A, 0.253 ± 0.000; 4.687 ± 0.003 neighbours inside 3.057 A; second peak 3.938 ± 0.002 A, 1.389 ± 0.001; 1.039 ± 0.000 from 5.5 to 6 A
+s280: 4 walks, spread, 280 K, coins, a frame every 0.25 ps past 20 ps to 100 ps
+  sides: 640 frames a walk, divided by 1.0104 ± 0.0018 g/cm3 in the middle third
+    OO  first peak 2.802 ± 0.001 A, 2.786 ± 0.010; first low 3.407 ± 0.003 A, 0.797 ± 0.006; 4.795 ± 0.007 neighbours inside 3.407 A; second peak 4.496 ± 0.010 A, 1.135 ± 0.005; 0.882 ± 0.003 from 5.5 to 6 A
+    OH  first peak 1.875 ± 0.000 A, 1.340 ± 0.001; first low 2.474 ± 0.001 A, 0.198 ± 0.002; 1.941 ± 0.001 neighbours inside 2.474 A; second peak 3.297 ± 0.001 A, 1.610 ± 0.001; 0.994 ± 0.002 from 5.5 to 6 A
+    HH  first peak 2.423 ± 0.001 A, 1.391 ± 0.003; first low 3.003 ± 0.002 A, 0.736 ± 0.004; 5.461 ± 0.009 neighbours inside 3.003 A; second peak 3.802 ± 0.002 A, 1.203 ± 0.002; 0.980 ± 0.000 from 5.5 to 6 A
+  middles: 320 frames a walk, divided by 1.0104 ± 0.0017 g/cm3 in the middle third
+    OO  first peak 2.799 ± 0.001 A, 2.889 ± 0.012; first low 3.397 ± 0.003 A, 0.793 ± 0.005; 4.753 ± 0.007 neighbours inside 3.397 A; second peak 4.494 ± 0.009 A, 1.136 ± 0.005; 0.882 ± 0.003 from 5.5 to 6 A
+    OH  first peak 1.858 ± 0.000 A, 1.428 ± 0.004; first low 2.482 ± 0.001 A, 0.180 ± 0.001; 1.951 ± 0.001 neighbours inside 2.482 A; second peak 3.286 ± 0.001 A, 1.663 ± 0.002; 0.996 ± 0.002 from 5.5 to 6 A
+    HH  first peak 2.396 ± 0.002 A, 1.485 ± 0.004; first low 2.984 ± 0.004 A, 0.710 ± 0.005; 5.344 ± 0.010 neighbours inside 2.984 A; second peak 3.796 ± 0.001 A, 1.227 ± 0.001; 0.979 ± 0.000 from 5.5 to 6 A
+s300: 4 walks, spread, 300 K, coins, a frame every 0.25 ps past 20 ps to 100 ps
+  sides: 640 frames a walk, divided by 1.0079 ± 0.0015 g/cm3 in the middle third
+    OO  first peak 2.812 ± 0.001 A, 2.628 ± 0.003; first low 3.442 ± 0.011 A, 0.872 ± 0.004; 5.030 ± 0.005 neighbours inside 3.451 A; second peak 4.528 ± 0.005 A, 1.085 ± 0.004; 0.906 ± 0.002 from 5.5 to 6 A
+    OH  first peak 1.883 ± 0.001 A, 1.239 ± 0.002; first low 2.472 ± 0.001 A, 0.235 ± 0.002; 1.914 ± 0.002 neighbours inside 2.472 A; second peak 3.302 ± 0.000 A, 1.581 ± 0.002; 0.998 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.432 ± 0.001 A, 1.345 ± 0.002; first low 3.015 ± 0.002 A, 0.777 ± 0.002; 5.551 ± 0.006 neighbours inside 3.017 A; second peak 3.804 ± 0.001 A, 1.188 ± 0.001; 0.980 ± 0.001 from 5.5 to 6 A
+  middles: 320 frames a walk, divided by 1.0078 ± 0.0016 g/cm3 in the middle third
+    OO  first peak 2.809 ± 0.001 A, 2.706 ± 0.006; first low 3.438 ± 0.007 A, 0.870 ± 0.003; 5.022 ± 0.005 neighbours inside 3.450 A; second peak 4.517 ± 0.009 A, 1.087 ± 0.004; 0.906 ± 0.002 from 5.5 to 6 A
+    OH  first peak 1.867 ± 0.001 A, 1.308 ± 0.005; first low 2.481 ± 0.000 A, 0.217 ± 0.002; 1.927 ± 0.002 neighbours inside 2.481 A; second peak 3.293 ± 0.001 A, 1.622 ± 0.002; 0.999 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.407 ± 0.002 A, 1.419 ± 0.003; first low 2.999 ± 0.002 A, 0.759 ± 0.002; 5.442 ± 0.006 neighbours inside 3.000 A; second peak 3.796 ± 0.003 A, 1.208 ± 0.001; 0.979 ± 0.001 from 5.5 to 6 A
+s360: 4 walks, spread, 360 K, coins, a frame every 0.25 ps past 10 ps to 80 ps
+  sides: 560 frames a walk, divided by 0.9736 ± 0.0012 g/cm3 in the middle third
+    OO  first peak 2.835 ± 0.002 A, 2.323 ± 0.005; first low 3.678 ± 0.025 A, 0.950 ± 0.004; 6.213 ± 0.014 neighbours inside 3.700 A; second peak 4.673 ± 0.035 A, 1.016 ± 0.002; 0.956 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.903 ± 0.002 A, 1.035 ± 0.002; first low 2.473 ± 0.001 A, 0.325 ± 0.001; 1.819 ± 0.002 neighbours inside 2.473 A; second peak 3.323 ± 0.001 A, 1.494 ± 0.002; 1.007 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.466 ± 0.002 A, 1.261 ± 0.001; first low 3.055 ± 0.002 A, 0.844 ± 0.001; 5.622 ± 0.009 neighbours inside 3.056 A; second peak 3.807 ± 0.001 A, 1.154 ± 0.001; 0.986 ± 0.001 from 5.5 to 6 A
+  middles: 280 frames a walk, divided by 0.9736 ± 0.0012 g/cm3 in the middle third
+    OO  first peak 2.831 ± 0.002 A, 2.366 ± 0.005; first low 3.686 ± 0.017 A, 0.950 ± 0.004; 6.214 ± 0.014 neighbours inside 3.700 A; second peak 4.652 ± 0.022 A, 1.016 ± 0.002; 0.956 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.889 ± 0.003 A, 1.076 ± 0.004; first low 2.481 ± 0.001 A, 0.309 ± 0.002; 1.835 ± 0.002 neighbours inside 2.481 A; second peak 3.314 ± 0.002 A, 1.519 ± 0.001; 1.008 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.445 ± 0.002 A, 1.306 ± 0.002; first low 3.045 ± 0.003 A, 0.828 ± 0.002; 5.554 ± 0.009 neighbours inside 3.046 A; second peak 3.801 ± 0.004 A, 1.166 ± 0.001; 0.985 ± 0.001 from 5.5 to 6 A
+t260: 8 walks, spread, 260 K, coins, a frame every 0.25 ps past 60 ps to 140 ps
+  sides: 640 frames a walk, divided by 1.0171 ± 0.0017 g/cm3 in the middle third
+    OO  first peak 2.797 ± 0.000 A, 2.945 ± 0.004; first low 3.360 ± 0.002 A, 0.725 ± 0.005; 4.612 ± 0.008 neighbours inside 3.361 A; second peak 4.457 ± 0.008 A, 1.175 ± 0.003; 0.856 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.869 ± 0.000 A, 1.441 ± 0.003; first low 2.469 ± 0.000 A, 0.165 ± 0.001; 1.959 ± 0.001 neighbours inside 2.469 A; second peak 3.289 ± 0.000 A, 1.642 ± 0.002; 0.985 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.411 ± 0.001 A, 1.430 ± 0.003; first low 2.988 ± 0.000 A, 0.704 ± 0.002; 5.405 ± 0.009 neighbours inside 2.987 A; second peak 3.799 ± 0.001 A, 1.220 ± 0.001; 0.976 ± 0.000 from 5.5 to 6 A
+  middles: 320 frames a walk, divided by 1.0172 ± 0.0017 g/cm3 in the middle third
+    OO  first peak 2.793 ± 0.000 A, 3.068 ± 0.004; first low 3.354 ± 0.001 A, 0.721 ± 0.004; 4.589 ± 0.007 neighbours inside 3.355 A; second peak 4.461 ± 0.008 A, 1.176 ± 0.003; 0.855 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.852 ± 0.000 A, 1.548 ± 0.004; first low 2.477 ± 0.001 A, 0.148 ± 0.001; 1.967 ± 0.001 neighbours inside 2.476 A; second peak 3.279 ± 0.001 A, 1.704 ± 0.001; 0.986 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.386 ± 0.001 A, 1.539 ± 0.003; first low 2.968 ± 0.001 A, 0.673 ± 0.002; 5.286 ± 0.009 neighbours inside 2.968 A; second peak 3.791 ± 0.001 A, 1.248 ± 0.001; 0.975 ± 0.000 from 5.5 to 6 A
+t270: 4 walks, spread, 270 K, coins, a frame every 0.25 ps past 50 ps to 130 ps
+  sides: 640 frames a walk, divided by 1.0141 ± 0.0031 g/cm3 in the middle third
+    OO  first peak 2.798 ± 0.000 A, 2.868 ± 0.010; first low 3.380 ± 0.004 A, 0.760 ± 0.010; 4.689 ± 0.017 neighbours inside 3.381 A; second peak 4.473 ± 0.010 A, 1.157 ± 0.004; 0.866 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.871 ± 0.000 A, 1.396 ± 0.004; first low 2.471 ± 0.001 A, 0.179 ± 0.001; 1.951 ± 0.002 neighbours inside 2.471 A; second peak 3.293 ± 0.001 A, 1.625 ± 0.002; 0.988 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.415 ± 0.001 A, 1.412 ± 0.003; first low 2.993 ± 0.001 A, 0.719 ± 0.003; 5.425 ± 0.019 neighbours inside 2.993 A; second peak 3.800 ± 0.002 A, 1.213 ± 0.001; 0.976 ± 0.001 from 5.5 to 6 A
+  middles: 320 frames a walk, divided by 1.0141 ± 0.0031 g/cm3 in the middle third
+    OO  first peak 2.795 ± 0.000 A, 2.986 ± 0.011; first low 3.373 ± 0.004 A, 0.754 ± 0.009; 4.655 ± 0.017 neighbours inside 3.372 A; second peak 4.480 ± 0.006 A, 1.158 ± 0.004; 0.865 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.854 ± 0.000 A, 1.493 ± 0.005; first low 2.480 ± 0.001 A, 0.163 ± 0.001; 1.960 ± 0.002 neighbours inside 2.480 A; second peak 3.281 ± 0.001 A, 1.683 ± 0.002; 0.989 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.391 ± 0.002 A, 1.511 ± 0.003; first low 2.975 ± 0.002 A, 0.692 ± 0.004; 5.318 ± 0.018 neighbours inside 2.976 A; second peak 3.792 ± 0.002 A, 1.238 ± 0.001; 0.976 ± 0.001 from 5.5 to 6 A
+t280: 8 walks, spread, 280 K, coins, a frame every 0.25 ps past 45 ps to 120 ps
+  sides: 600 frames a walk, divided by 1.0200 ± 0.0022 g/cm3 in the middle third
+    OO  first peak 2.803 ± 0.000 A, 2.761 ± 0.009; first low 3.404 ± 0.002 A, 0.821 ± 0.006; 4.843 ± 0.013 neighbours inside 3.404 A; second peak 4.473 ± 0.007 A, 1.122 ± 0.004; 0.884 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.874 ± 0.000 A, 1.326 ± 0.005; first low 2.468 ± 0.001 A, 0.202 ± 0.002; 1.940 ± 0.002 neighbours inside 2.468 A; second peak 3.296 ± 0.001 A, 1.612 ± 0.001; 0.992 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.422 ± 0.001 A, 1.382 ± 0.003; first low 3.000 ± 0.001 A, 0.749 ± 0.003; 5.507 ± 0.013 neighbours inside 3.000 A; second peak 3.797 ± 0.001 A, 1.202 ± 0.001; 0.977 ± 0.000 from 5.5 to 6 A
+  middles: 300 frames a walk, divided by 1.0200 ± 0.0022 g/cm3 in the middle third
+    OO  first peak 2.799 ± 0.000 A, 2.863 ± 0.008; first low 3.398 ± 0.001 A, 0.816 ± 0.006; 4.829 ± 0.013 neighbours inside 3.401 A; second peak 4.470 ± 0.011 A, 1.124 ± 0.004; 0.883 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.858 ± 0.000 A, 1.411 ± 0.005; first low 2.477 ± 0.001 A, 0.185 ± 0.001; 1.951 ± 0.001 neighbours inside 2.477 A; second peak 3.285 ± 0.001 A, 1.665 ± 0.001; 0.993 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.395 ± 0.001 A, 1.472 ± 0.003; first low 2.981 ± 0.001 A, 0.723 ± 0.003; 5.392 ± 0.012 neighbours inside 2.982 A; second peak 3.790 ± 0.001 A, 1.225 ± 0.001; 0.976 ± 0.000 from 5.5 to 6 A
+t300: 8 walks, spread, 300 K, coins, a frame every 0.25 ps past 40 ps to 110 ps
+  sides: 560 frames a walk, divided by 1.0070 ± 0.0021 g/cm3 in the middle third
+    OO  first peak 2.810 ± 0.000 A, 2.626 ± 0.005; first low 3.453 ± 0.003 A, 0.869 ± 0.006; 5.044 ± 0.013 neighbours inside 3.455 A; second peak 4.503 ± 0.014 A, 1.087 ± 0.003; 0.906 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.880 ± 0.001 A, 1.243 ± 0.003; first low 2.473 ± 0.001 A, 0.235 ± 0.001; 1.916 ± 0.001 neighbours inside 2.473 A; second peak 3.303 ± 0.001 A, 1.579 ± 0.001; 0.997 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.433 ± 0.001 A, 1.346 ± 0.002; first low 3.014 ± 0.001 A, 0.776 ± 0.002; 5.536 ± 0.012 neighbours inside 3.015 A; second peak 3.803 ± 0.001 A, 1.189 ± 0.001; 0.980 ± 0.000 from 5.5 to 6 A
+  middles: 280 frames a walk, divided by 1.0069 ± 0.0020 g/cm3 in the middle third
+    OO  first peak 2.807 ± 0.000 A, 2.707 ± 0.005; first low 3.449 ± 0.003 A, 0.869 ± 0.005; 5.025 ± 0.013 neighbours inside 3.451 A; second peak 4.501 ± 0.015 A, 1.088 ± 0.003; 0.905 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.866 ± 0.001 A, 1.310 ± 0.003; first low 2.480 ± 0.001 A, 0.217 ± 0.001; 1.926 ± 0.001 neighbours inside 2.480 A; second peak 3.292 ± 0.001 A, 1.623 ± 0.001; 0.998 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.407 ± 0.001 A, 1.418 ± 0.003; first low 3.000 ± 0.002 A, 0.755 ± 0.003; 5.440 ± 0.012 neighbours inside 3.000 A; second peak 3.797 ± 0.001 A, 1.207 ± 0.001; 0.979 ± 0.000 from 5.5 to 6 A
+t320: 4 walks, spread, 320 K, coins, a frame every 0.25 ps past 40 ps to 110 ps
+  sides: 560 frames a walk, divided by 0.9999 ± 0.0033 g/cm3 in the middle third
+    OO  first peak 2.818 ± 0.001 A, 2.514 ± 0.004; first low 3.500 ± 0.004 A, 0.914 ± 0.007; 5.301 ± 0.022 neighbours inside 3.507 A; second peak 4.494 ± 0.021 A, 1.059 ± 0.004; 0.924 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.886 ± 0.002 A, 1.167 ± 0.003; first low 2.471 ± 0.001 A, 0.266 ± 0.001; 1.885 ± 0.003 neighbours inside 2.470 A; second peak 3.310 ± 0.001 A, 1.551 ± 0.001; 1.000 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.442 ± 0.002 A, 1.314 ± 0.003; first low 3.026 ± 0.000 A, 0.804 ± 0.002; 5.578 ± 0.020 neighbours inside 3.026 A; second peak 3.801 ± 0.001 A, 1.175 ± 0.001; 0.981 ± 0.000 from 5.5 to 6 A
+  middles: 280 frames a walk, divided by 0.9999 ± 0.0032 g/cm3 in the middle third
+    OO  first peak 2.814 ± 0.001 A, 2.580 ± 0.005; first low 3.494 ± 0.008 A, 0.912 ± 0.007; 5.241 ± 0.021 neighbours inside 3.495 A; second peak 4.501 ± 0.019 A, 1.060 ± 0.003; 0.924 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.872 ± 0.002 A, 1.223 ± 0.004; first low 2.477 ± 0.001 A, 0.249 ± 0.001; 1.897 ± 0.003 neighbours inside 2.477 A; second peak 3.299 ± 0.002 A, 1.588 ± 0.002; 1.002 ± 0.001 from 5.5 to 6 A
+    HH  first peak 2.416 ± 0.001 A, 1.375 ± 0.002; first low 3.011 ± 0.001 A, 0.783 ± 0.002; 5.474 ± 0.019 neighbours inside 3.010 A; second peak 3.796 ± 0.001 A, 1.191 ± 0.001; 0.981 ± 0.000 from 5.5 to 6 A
+t340: 4 walks, spread, 340 K, coins, a frame every 0.25 ps past 35 ps to 100 ps
+  sides: 520 frames a walk, divided by 0.9866 ± 0.0032 g/cm3 in the middle third
+    OO  first peak 2.826 ± 0.001 A, 2.407 ± 0.004; first low 3.610 ± 0.012 A, 0.943 ± 0.004; 5.834 ± 0.022 neighbours inside 3.618 A; second peak 4.540 ± 0.014 A, 1.032 ± 0.003; 0.942 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.893 ± 0.001 A, 1.094 ± 0.004; first low 2.473 ± 0.001 A, 0.299 ± 0.001; 1.854 ± 0.003 neighbours inside 2.472 A; second peak 3.316 ± 0.001 A, 1.521 ± 0.001; 1.004 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.457 ± 0.002 A, 1.283 ± 0.002; first low 3.045 ± 0.002 A, 0.830 ± 0.002; 5.636 ± 0.019 neighbours inside 3.045 A; second peak 3.805 ± 0.003 A, 1.163 ± 0.001; 0.983 ± 0.000 from 5.5 to 6 A
+  middles: 260 frames a walk, divided by 0.9867 ± 0.0031 g/cm3 in the middle third
+    OO  first peak 2.822 ± 0.000 A, 2.458 ± 0.004; first low 3.604 ± 0.012 A, 0.944 ± 0.004; 5.865 ± 0.023 neighbours inside 3.624 A; second peak 4.556 ± 0.012 A, 1.032 ± 0.003; 0.942 ± 0.001 from 5.5 to 6 A
+    OH  first peak 1.880 ± 0.001 A, 1.138 ± 0.005; first low 2.479 ± 0.002 A, 0.281 ± 0.001; 1.869 ± 0.003 neighbours inside 2.480 A; second peak 3.306 ± 0.001 A, 1.553 ± 0.002; 1.005 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.436 ± 0.001 A, 1.330 ± 0.003; first low 3.034 ± 0.002 A, 0.815 ± 0.002; 5.565 ± 0.019 neighbours inside 3.035 A; second peak 3.797 ± 0.002 A, 1.177 ± 0.001; 0.982 ± 0.000 from 5.5 to 6 A
+t360: 4 walks, spread, 360 K, coins, a frame every 0.25 ps past 35 ps to 100 ps
+  sides: 520 frames a walk, divided by 0.9715 ± 0.0013 g/cm3 in the middle third
+    OO  first peak 2.834 ± 0.000 A, 2.330 ± 0.002; first low 3.715 ± 0.018 A, 0.954 ± 0.001; 6.320 ± 0.008 neighbours inside 3.718 A; second peak 4.601 ± 0.021 A, 1.013 ± 0.003; 0.955 ± 0.000 from 5.5 to 6 A
+    OH  first peak 1.899 ± 0.001 A, 1.038 ± 0.002; first low 2.472 ± 0.001 A, 0.327 ± 0.000; 1.816 ± 0.003 neighbours inside 2.472 A; second peak 3.322 ± 0.001 A, 1.495 ± 0.001; 1.006 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.468 ± 0.001 A, 1.258 ± 0.001; first low 3.058 ± 0.001 A, 0.847 ± 0.002; 5.644 ± 0.007 neighbours inside 3.059 A; second peak 3.805 ± 0.002 A, 1.152 ± 0.001; 0.984 ± 0.000 from 5.5 to 6 A
+  middles: 260 frames a walk, divided by 0.9715 ± 0.0012 g/cm3 in the middle third
+    OO  first peak 2.830 ± 0.001 A, 2.368 ± 0.002; first low 3.715 ± 0.024 A, 0.954 ± 0.002; 6.336 ± 0.008 neighbours inside 3.721 A; second peak 4.597 ± 0.040 A, 1.012 ± 0.003; 0.954 ± 0.000 from 5.5 to 6 A
+    OH  first peak 1.888 ± 0.001 A, 1.072 ± 0.003; first low 2.479 ± 0.001 A, 0.310 ± 0.000; 1.829 ± 0.002 neighbours inside 2.478 A; second peak 3.314 ± 0.000 A, 1.524 ± 0.001; 1.007 ± 0.000 from 5.5 to 6 A
+    HH  first peak 2.448 ± 0.005 A, 1.298 ± 0.003; first low 3.048 ± 0.002 A, 0.833 ± 0.001; 5.573 ± 0.006 neighbours inside 3.049 A; second peak 3.801 ± 0.002 A, 1.164 ± 0.002; 0.983 ± 0.000 from 5.5 to 6 A

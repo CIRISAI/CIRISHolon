@@ -1,0 +1,693 @@
+holds    kernel.tiers_up.arms.arms.bond.led_to.pairs
+holds    kernel.tiers_up.arms.bits
+holds    kernel.tiers_up.arms.bond
+holds    kernel.tiers_up.arms.floor
+holds    kernel.tiers_up.arms.limit.shape_owed.led_to.shape
+holds    kernel.tiers_up.arms.limit.shape_owed.led_to.third
+holds    kernel.tiers_up.arms.pairs
+holds    kernel.tiers_up.arms.plants
+holds    kernel.tiers_up.arms.shape
+holds    kernel.tiers_up.arms.third
+holds    kernel.tiers_up.arms.water
+holds    kernel.tiers_up.bench.bars
+holds    kernel.tiers_up.bench.bits
+holds    kernel.tiers_up.bench.conduct_ice
+holds    kernel.tiers_up.bench.conduct_liquid_cold
+holds    kernel.tiers_up.bench.conduct_liquid_warm
+holds    kernel.tiers_up.bench.diffusion
+holds    kernel.tiers_up.bench.heat_ice
+holds    kernel.tiers_up.bench.heat_liquid
+holds    kernel.tiers_up.bench.lattice
+holds    kernel.tiers_up.bench.melting_owed
+holds    kernel.tiers_up.bench.no_front
+holds    kernel.tiers_up.bench.no_front.led_to.melting_owed
+holds    kernel.tiers_up.bench.plants
+holds    kernel.tiers_up.bench.zones_lose
+holds    kernel.tiers_up.bench.zones_lose.qualifies.conduct_ice
+holds    kernel.tiers_up.bench.zones_lose.qualifies.conduct_liquid_cold
+holds    kernel.tiers_up.bench.zones_lose.qualifies.conduct_liquid_warm
+holds    kernel.tiers_up.cells.bits
+holds    kernel.tiers_up.cells.cells.clock.led_to.tilt
+holds    kernel.tiers_up.cells.clock
+holds    kernel.tiers_up.cells.fold
+holds    kernel.tiers_up.cells.looks.third.led_to.clock
+holds    kernel.tiers_up.cells.place_owed
+holds    kernel.tiers_up.cells.plants
+holds    kernel.tiers_up.cells.slow
+holds    kernel.tiers_up.cells.slow.led_to.place_owed
+holds    kernel.tiers_up.cells.slow.qualifies.speed
+holds    kernel.tiers_up.cells.speed
+holds    kernel.tiers_up.cells.tilt
+holds    kernel.tiers_up.counted.counted.ice_growth.led_to.ring_owed
+holds    kernel.tiers_up.counted.counted.runs_owed.led_to.ice
+holds    kernel.tiers_up.counted.counted.runs_owed.led_to.water
+holds    kernel.tiers_up.counted.counted.water.led_to.ring_owed
+holds    kernel.tiers_up.counted.foretold
+holds    kernel.tiers_up.counted.heard
+holds    kernel.tiers_up.counted.ice
+holds    kernel.tiers_up.counted.ice_growth
+holds    kernel.tiers_up.counted.known
+holds    kernel.tiers_up.counted.known.led_to.runs_owed
+holds    kernel.tiers_up.counted.plants
+holds    kernel.tiers_up.counted.ring_owed
+holds    kernel.tiers_up.counted.runs_owed
+holds    kernel.tiers_up.counted.water
+holds    kernel.tiers_up.crossing.against_reference
+holds    kernel.tiers_up.crossing.bits
+holds    kernel.tiers_up.crossing.bond
+holds    kernel.tiers_up.crossing.cost
+holds    kernel.tiers_up.crossing.crossing_trial.constants_owed.led_to.fit
+holds    kernel.tiers_up.crossing.fit
+holds    kernel.tiers_up.crossing.ice_at_rest
+holds    kernel.tiers_up.crossing.ice_at_rest.led_to.liquid_owed
+holds    kernel.tiers_up.crossing.law.transfer_owed.led_to.bond
+holds    kernel.tiers_up.crossing.liquid_owed
+holds    kernel.tiers_up.crossing.plants
+holds    kernel.tiers_up.crossing.reprint
+holds    kernel.tiers_up.crossing.seven_columns
+holds    kernel.tiers_up.crossing.smooth_owed
+holds    kernel.tiers_up.crossing.step
+holds    kernel.tiers_up.crossing.step.led_to.smooth_owed
+pending  kernel.tiers_up.crossing_trial.constants_owed: file_not_held
+holds    kernel.tiers_up.crossing_trial.fit
+holds    kernel.tiers_up.crossing_trial.fit.led_to.constants_owed
+holds    kernel.tiers_up.crossing_trial.held_out
+holds    kernel.tiers_up.deep.bits
+holds    kernel.tiers_up.deep.deep.far.supports.far_third
+holds    kernel.tiers_up.deep.deep.push.qualifies.far_third
+holds    kernel.tiers_up.deep.far
+holds    kernel.tiers_up.deep.limit.third.led_to.third
+holds    kernel.tiers_up.deep.liquid
+holds    kernel.tiers_up.deep.plants
+holds    kernel.tiers_up.deep.push
+holds    kernel.tiers_up.deep.third
+holds    kernel.tiers_up.deep.time
+holds    kernel.tiers_up.exact.basis_owed
+holds    kernel.tiers_up.exact.bits
+holds    kernel.tiers_up.exact.charge
+holds    kernel.tiers_up.exact.electrons
+holds    kernel.tiers_up.exact.plants
+holds    kernel.tiers_up.exact.shape
+holds    kernel.tiers_up.exact.shape.led_to.basis_owed
+holds    kernel.tiers_up.exact.time
+holds    kernel.tiers_up.fields.bits
+holds    kernel.tiers_up.fields.far
+holds    kernel.tiers_up.fields.fields.fresh.qualifies.ice
+holds    kernel.tiers_up.fields.fields.fresh.qualifies.liquid
+holds    kernel.tiers_up.fields.fields.slabs.qualifies.line
+holds    kernel.tiers_up.fields.folds
+holds    kernel.tiers_up.fields.fresh
+holds    kernel.tiers_up.fields.plants
+holds    kernel.tiers_up.fields.pulls.own.led_to.folds
+holds    kernel.tiers_up.fields.slabs
+holds    kernel.tiers_up.fine.bits
+holds    kernel.tiers_up.fine.cost
+holds    kernel.tiers_up.fine.fit
+holds    kernel.tiers_up.fine.heats
+holds    kernel.tiers_up.fine.ice
+holds    kernel.tiers_up.fine.liquid
+holds    kernel.tiers_up.fine.melting
+holds    kernel.tiers_up.fine.natural.shift.led_to.fit
+holds    kernel.tiers_up.fine.next.shift.led_to.fit
+holds    kernel.tiers_up.fine.own
+holds    kernel.tiers_up.fine.plants
+holds    kernel.tiers_up.fine.pulls.liquid.led_to.liquid
+holds    kernel.tiers_up.fine.steam
+holds    kernel.tiers_up.fine.step
+holds    kernel.tiers_up.fine.unseen
+holds    kernel.tiers_up.fine.warm_ice
+holds    kernel.tiers_up.fine.warmer
+holds    kernel.tiers_up.fine.whole.fit.led_to.fit
+holds    kernel.tiers_up.fine.whole.ice.related.ice
+holds    kernel.tiers_up.fine.whole.liquid.led_to.liquid
+holds    kernel.tiers_up.grown.bench_owed
+holds    kernel.tiers_up.grown.bits
+holds    kernel.tiers_up.grown.bond
+holds    kernel.tiers_up.grown.cost
+holds    kernel.tiers_up.grown.crossing.liquid_owed.led_to.bench_owed
+holds    kernel.tiers_up.grown.crossing.smooth_owed.led_to.step
+holds    kernel.tiers_up.grown.fit
+holds    kernel.tiers_up.grown.fit.led_to.fresh
+holds    kernel.tiers_up.grown.fresh
+holds    kernel.tiers_up.grown.ice_at_rest
+holds    kernel.tiers_up.grown.plants
+holds    kernel.tiers_up.grown.step
+holds    kernel.tiers_up.grown.thins
+holds    kernel.tiers_up.grown.visited
+holds    kernel.tiers_up.heavy.bulk
+holds    kernel.tiers_up.heavy.bulk.led_to.ruling
+holds    kernel.tiers_up.heavy.counted.water.led_to.bulk
+holds    kernel.tiers_up.heavy.pair
+holds    kernel.tiers_up.heavy.ruling
+holds    kernel.tiers_up.inner.bits
+holds    kernel.tiers_up.inner.bond
+holds    kernel.tiers_up.inner.inner.bond.qualifies.bond
+holds    kernel.tiers_up.inner.inner.liquid.qualifies.fit
+holds    kernel.tiers_up.inner.liquid
+holds    kernel.tiers_up.inner.next.shift.led_to.liquid
+holds    kernel.tiers_up.inner.plants
+holds    kernel.tiers_up.inner.rule
+holds    kernel.tiers_up.inner.slope_is_mean
+holds    kernel.tiers_up.joined.bits
+holds    kernel.tiers_up.joined.cost
+pending  kernel.tiers_up.joined.cube: file_not_held
+holds    kernel.tiers_up.joined.fit
+holds    kernel.tiers_up.joined.gap_owed
+holds    kernel.tiers_up.joined.ice_at_rest
+holds    kernel.tiers_up.joined.ice_melts
+holds    kernel.tiers_up.joined.liquid
+holds    kernel.tiers_up.joined.plants
+holds    kernel.tiers_up.joined.reach
+holds    kernel.tiers_up.joined.seat
+holds    kernel.tiers_up.joined.trio.cube.led_to.cube
+holds    kernel.tiers_up.joined.trio.row_owed.led_to.fit
+holds    kernel.tiers_up.joined.unseen
+holds    kernel.tiers_up.joined.wide.exact.led_to.fit
+holds    kernel.tiers_up.lag.bits
+holds    kernel.tiers_up.lag.form
+holds    kernel.tiers_up.lag.ice
+holds    kernel.tiers_up.lag.known
+holds    kernel.tiers_up.lag.lag.ice.qualifies.ice
+holds    kernel.tiers_up.lag.lag.liquid.qualifies.liquid
+holds    kernel.tiers_up.lag.liquid
+holds    kernel.tiers_up.lag.lone
+holds    kernel.tiers_up.lag.pair
+holds    kernel.tiers_up.lag.plants
+holds    kernel.tiers_up.lag.push
+holds    kernel.tiers_up.lag.three
+holds    kernel.tiers_up.law.bits
+holds    kernel.tiers_up.law.cost
+holds    kernel.tiers_up.law.molecule
+holds    kernel.tiers_up.law.plants
+holds    kernel.tiers_up.law.reprint
+holds    kernel.tiers_up.law.six_columns
+holds    kernel.tiers_up.law.six_columns.led_to.transfer_owed
+holds    kernel.tiers_up.law.tip3p_back
+holds    kernel.tiers_up.law.transfer_owed
+holds    kernel.tiers_up.limit.bits
+holds    kernel.tiers_up.limit.bond
+holds    kernel.tiers_up.limit.limit.bond.led_to.rows
+holds    kernel.tiers_up.limit.limit.next_owed.qualifies.rows
+holds    kernel.tiers_up.limit.next_owed
+holds    kernel.tiers_up.limit.plants
+holds    kernel.tiers_up.limit.rows
+holds    kernel.tiers_up.limit.shape_owed
+holds    kernel.tiers_up.limit.squares
+holds    kernel.tiers_up.limit.third
+holds    kernel.tiers_up.limit.time
+holds    kernel.tiers_up.limit.two_ways
+holds    kernel.tiers_up.limit.wide.limit_owed.led_to.bond
+holds    kernel.tiers_up.limit.wide.three.led_to.third
+holds    kernel.tiers_up.looks.bits
+holds    kernel.tiers_up.looks.clocks
+holds    kernel.tiers_up.looks.heat
+holds    kernel.tiers_up.looks.level
+holds    kernel.tiers_up.looks.looks.third.led_to.clocks
+holds    kernel.tiers_up.looks.plants
+holds    kernel.tiers_up.looks.speed
+holds    kernel.tiers_up.looks.third
+holds    kernel.tiers_up.looks.tip3p
+holds    kernel.tiers_up.looks.trio.cost.led_to.speed
+holds    kernel.tiers_up.motion.bath_middle
+holds    kernel.tiers_up.motion.bath_middle.qualifies.spread_spring
+holds    kernel.tiers_up.motion.bits
+holds    kernel.tiers_up.motion.bounds
+holds    kernel.tiers_up.motion.bounds.led_to.mean
+holds    kernel.tiers_up.motion.cost
+holds    kernel.tiers_up.motion.counts
+holds    kernel.tiers_up.motion.cube_owed
+holds    kernel.tiers_up.motion.known
+holds    kernel.tiers_up.motion.known.led_to.cube_owed
+holds    kernel.tiers_up.motion.mean
+holds    kernel.tiers_up.motion.mean.led_to.spread_spring
+holds    kernel.tiers_up.motion.plants
+holds    kernel.tiers_up.motion.spread_spring
+holds    kernel.tiers_up.motion.three_values
+holds    kernel.tiers_up.motion.three_values.qualifies.spread_spring
+holds    kernel.tiers_up.motion.three_waters
+holds    kernel.tiers_up.natural.bits
+holds    kernel.tiers_up.natural.cut
+holds    kernel.tiers_up.natural.limit.two_ways.led_to.two_ways
+holds    kernel.tiers_up.natural.natural.shift.qualifies.rows
+holds    kernel.tiers_up.natural.plants
+holds    kernel.tiers_up.natural.rule
+holds    kernel.tiers_up.natural.shift
+holds    kernel.tiers_up.natural.time
+holds    kernel.tiers_up.natural.two_ways
+holds    kernel.tiers_up.next.bits
+holds    kernel.tiers_up.next.bond
+holds    kernel.tiers_up.next.limit.next_owed.led_to.shift
+holds    kernel.tiers_up.next.limit.shape_owed.led_to.water
+holds    kernel.tiers_up.next.next.bond.corrects.bond
+holds    kernel.tiers_up.next.next.shift.corrects.rows
+holds    kernel.tiers_up.next.plants
+holds    kernel.tiers_up.next.rule
+holds    kernel.tiers_up.next.shift
+holds    kernel.tiers_up.next.time
+holds    kernel.tiers_up.next.water
+holds    kernel.tiers_up.nucleus.binding_owed
+holds    kernel.tiers_up.nucleus.bits
+holds    kernel.tiers_up.nucleus.charge
+holds    kernel.tiers_up.nucleus.closing
+holds    kernel.tiers_up.nucleus.mass
+holds    kernel.tiers_up.nucleus.mass.led_to.binding_owed
+holds    kernel.tiers_up.nucleus.plants
+holds    kernel.tiers_up.nucleus.time
+holds    kernel.tiers_up.nucleus.words
+holds    kernel.tiers_up.pair.bits
+holds    kernel.tiers_up.pair.bond
+holds    kernel.tiers_up.pair.bond.led_to.third_owed
+holds    kernel.tiers_up.pair.pair_trial.map_owed.led_to.record
+holds    kernel.tiers_up.pair.plants
+holds    kernel.tiers_up.pair.record
+holds    kernel.tiers_up.pair.steps
+holds    kernel.tiers_up.pair.third_owed
+holds    kernel.tiers_up.pair.time
+holds    kernel.tiers_up.pair_trial.cost
+holds    kernel.tiers_up.pair_trial.energies
+holds    kernel.tiers_up.pair_trial.energies.led_to.map_owed
+pending  kernel.tiers_up.pair_trial.map_owed: file_not_held
+holds    kernel.tiers_up.pair_trial.pass
+holds    kernel.tiers_up.pair_trial.shears
+holds    kernel.tiers_up.pair_trial.steps
+holds    kernel.tiers_up.pulls.arms.pairs.led_to.pair
+holds    kernel.tiers_up.pulls.arms.third.led_to.own
+holds    kernel.tiers_up.pulls.bits
+holds    kernel.tiers_up.pulls.bond
+holds    kernel.tiers_up.pulls.liquid
+holds    kernel.tiers_up.pulls.own
+holds    kernel.tiers_up.pulls.pair
+holds    kernel.tiers_up.pulls.plants
+holds    kernel.tiers_up.pulls.time
+holds    kernel.tiers_up.pulls.whole.arms_owed.led_to.liquid
+holds    kernel.tiers_up.row.clock
+holds    kernel.tiers_up.row.conduct_ice
+holds    kernel.tiers_up.row.conduct_liquid
+holds    kernel.tiers_up.row.grown.bench_owed.led_to.heat_ice
+holds    kernel.tiers_up.row.grown.bench_owed.led_to.melting
+holds    kernel.tiers_up.row.heat_ice
+holds    kernel.tiers_up.row.heat_liquid
+holds    kernel.tiers_up.row.heat_of_melting
+holds    kernel.tiers_up.row.lattice
+holds    kernel.tiers_up.row.melting
+holds    kernel.tiers_up.row.program
+holds    kernel.tiers_up.shared.answer
+holds    kernel.tiers_up.shared.bits
+holds    kernel.tiers_up.shared.line
+holds    kernel.tiers_up.shared.passes
+holds    kernel.tiers_up.shared.plants
+holds    kernel.tiers_up.shared.shared.line.qualifies.fit
+holds    kernel.tiers_up.shared.summed.ice.led_to.answer
+holds    kernel.tiers_up.shared.summed.liquid.led_to.answer
+holds    kernel.tiers_up.shared.third.carried.led_to.line
+holds    kernel.tiers_up.shared.third.joint_answer.led_to.passes
+holds    kernel.tiers_up.shared.turning
+holds    kernel.tiers_up.sheet.bits
+holds    kernel.tiers_up.sheet.book
+holds    kernel.tiers_up.sheet.critical
+holds    kernel.tiers_up.sheet.fine.liquid.led_to.water
+holds    kernel.tiers_up.sheet.flow
+holds    kernel.tiers_up.sheet.known
+holds    kernel.tiers_up.sheet.known.led_to.runs_owed
+holds    kernel.tiers_up.sheet.plants
+holds    kernel.tiers_up.sheet.runs_owed
+holds    kernel.tiers_up.sheet.sheet.runs_owed.led_to.water
+holds    kernel.tiers_up.sheet.water
+holds    kernel.tiers_up.spread.bits
+holds    kernel.tiers_up.spread.energy
+holds    kernel.tiers_up.spread.heats
+holds    kernel.tiers_up.spread.ice
+holds    kernel.tiers_up.spread.motion.bath_middle.led_to.heats
+holds    kernel.tiers_up.spread.motion.spread_spring.led_to.walk
+holds    kernel.tiers_up.spread.plants
+holds    kernel.tiers_up.spread.spread.energy.qualifies.ice
+holds    kernel.tiers_up.spread.walk
+holds    kernel.tiers_up.summed.bits
+holds    kernel.tiers_up.summed.ice
+holds    kernel.tiers_up.summed.liquid
+holds    kernel.tiers_up.summed.plants
+holds    kernel.tiers_up.summed.pulls.liquid.led_to.liquid
+holds    kernel.tiers_up.summed.push
+holds    kernel.tiers_up.summed.summed.ice.qualifies.ice
+holds    kernel.tiers_up.third.always
+holds    kernel.tiers_up.third.bends
+holds    kernel.tiers_up.third.bits
+holds    kernel.tiers_up.third.carried
+holds    kernel.tiers_up.third.counted_once
+holds    kernel.tiers_up.third.exact
+holds    kernel.tiers_up.third.fourth
+pending  kernel.tiers_up.third.fourth_owed: file_not_held
+holds    kernel.tiers_up.third.fourth_owed.led_to.fourth
+holds    kernel.tiers_up.third.joint_answer
+holds    kernel.tiers_up.third.pair.third_owed.led_to.waters
+holds    kernel.tiers_up.third.plants
+holds    kernel.tiers_up.third.shared_bit
+holds    kernel.tiers_up.third.time
+holds    kernel.tiers_up.third.waters
+holds    kernel.tiers_up.third.waters.led_to.fourth_owed
+holds    kernel.tiers_up.trial.counted.ring_owed.led_to.ice
+holds    kernel.tiers_up.trial.counted.ring_owed.led_to.liquid
+holds    kernel.tiers_up.trial.fine.ice.led_to.ice
+holds    kernel.tiers_up.trial.fine.liquid.led_to.liquid
+holds    kernel.tiers_up.trial.ice
+holds    kernel.tiers_up.trial.liquid
+holds    kernel.tiers_up.trial.misses
+holds    kernel.tiers_up.trial.trial.misses.qualifies.liquid
+holds    kernel.tiers_up.trio.bits
+holds    kernel.tiers_up.trio.cost
+pending  kernel.tiers_up.trio.cube: file_not_held
+holds    kernel.tiers_up.trio.fit
+holds    kernel.tiers_up.trio.grown.thins.led_to.liquid
+holds    kernel.tiers_up.trio.hole
+holds    kernel.tiers_up.trio.ice
+holds    kernel.tiers_up.trio.liquid
+holds    kernel.tiers_up.trio.plants
+holds    kernel.tiers_up.trio.row_owed
+holds    kernel.tiers_up.trio.step
+holds    kernel.tiers_up.trio.sums
+holds    kernel.tiers_up.trio.third.waters.led_to.fit
+holds    kernel.tiers_up.trio.unseen
+pending  kernel.tiers_up.use.f12.arms.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.arms.floor: no_method_yet
+pending  kernel.tiers_up.use.f12.arms.pairs: no_method_yet
+pending  kernel.tiers_up.use.f12.arms.shape: no_method_yet
+pending  kernel.tiers_up.use.f12.arms.third: no_method_yet
+pending  kernel.tiers_up.use.f12.arms.water: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.bars: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.conduct_ice: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.conduct_liquid_cold: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.conduct_liquid_warm: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.diffusion: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.heat_ice: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.heat_liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.lattice: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.melting_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.no_front: no_method_yet
+pending  kernel.tiers_up.use.f12.bench.zones_lose: no_method_yet
+pending  kernel.tiers_up.use.f12.cells.clock: no_method_yet
+pending  kernel.tiers_up.use.f12.cells.fold: no_method_yet
+pending  kernel.tiers_up.use.f12.cells.place_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.cells.slow: no_method_yet
+pending  kernel.tiers_up.use.f12.cells.speed: no_method_yet
+pending  kernel.tiers_up.use.f12.cells.tilt: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.foretold: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.heard: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.ice_growth: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.known: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.ring_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.runs_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.counted.water: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.against_reference: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.ice_at_rest: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.liquid_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.reprint: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.seven_columns: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.smooth_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing.step: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing_trial.constants_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing_trial.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.crossing_trial.held_out: no_method_yet
+pending  kernel.tiers_up.use.f12.deep.far: no_method_yet
+pending  kernel.tiers_up.use.f12.deep.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.deep.push: no_method_yet
+pending  kernel.tiers_up.use.f12.deep.third: no_method_yet
+pending  kernel.tiers_up.use.f12.deep.time: no_method_yet
+pending  kernel.tiers_up.use.f12.exact.basis_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.exact.charge: no_method_yet
+pending  kernel.tiers_up.use.f12.exact.electrons: no_method_yet
+pending  kernel.tiers_up.use.f12.exact.shape: no_method_yet
+pending  kernel.tiers_up.use.f12.exact.time: no_method_yet
+pending  kernel.tiers_up.use.f12.fields.far: no_method_yet
+pending  kernel.tiers_up.use.f12.fields.folds: no_method_yet
+pending  kernel.tiers_up.use.f12.fields.fresh: no_method_yet
+pending  kernel.tiers_up.use.f12.fields.slabs: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.heats: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.melting: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.own: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.steam: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.step: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.unseen: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.warm_ice: no_method_yet
+pending  kernel.tiers_up.use.f12.fine.warmer: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.bench_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.fresh: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.ice_at_rest: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.step: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.thins: no_method_yet
+pending  kernel.tiers_up.use.f12.grown.visited: no_method_yet
+pending  kernel.tiers_up.use.f12.heavy.bulk: no_method_yet
+pending  kernel.tiers_up.use.f12.heavy.pair: no_method_yet
+pending  kernel.tiers_up.use.f12.heavy.ruling: no_method_yet
+pending  kernel.tiers_up.use.f12.inner.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.inner.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.inner.rule: no_method_yet
+pending  kernel.tiers_up.use.f12.inner.slope_is_mean: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.cube: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.gap_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.ice_at_rest: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.ice_melts: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.reach: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.seat: no_method_yet
+pending  kernel.tiers_up.use.f12.joined.unseen: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.form: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.known: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.lone: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.pair: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.push: no_method_yet
+pending  kernel.tiers_up.use.f12.lag.three: no_method_yet
+pending  kernel.tiers_up.use.f12.law.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.law.molecule: no_method_yet
+pending  kernel.tiers_up.use.f12.law.reprint: no_method_yet
+pending  kernel.tiers_up.use.f12.law.six_columns: no_method_yet
+pending  kernel.tiers_up.use.f12.law.transfer_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.next_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.rows: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.shape_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.squares: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.third: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.time: no_method_yet
+pending  kernel.tiers_up.use.f12.limit.two_ways: no_method_yet
+pending  kernel.tiers_up.use.f12.looks.clocks: no_method_yet
+pending  kernel.tiers_up.use.f12.looks.heat: no_method_yet
+pending  kernel.tiers_up.use.f12.looks.level: no_method_yet
+pending  kernel.tiers_up.use.f12.looks.speed: no_method_yet
+pending  kernel.tiers_up.use.f12.looks.third: no_method_yet
+pending  kernel.tiers_up.use.f12.looks.tip3p: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.bath_middle: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.bounds: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.counts: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.cube_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.known: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.mean: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.spread_spring: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.three_values: no_method_yet
+pending  kernel.tiers_up.use.f12.motion.three_waters: no_method_yet
+pending  kernel.tiers_up.use.f12.natural.cut: no_method_yet
+pending  kernel.tiers_up.use.f12.natural.rule: no_method_yet
+pending  kernel.tiers_up.use.f12.natural.shift: no_method_yet
+pending  kernel.tiers_up.use.f12.natural.time: no_method_yet
+pending  kernel.tiers_up.use.f12.natural.two_ways: no_method_yet
+pending  kernel.tiers_up.use.f12.next.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.next.rule: no_method_yet
+pending  kernel.tiers_up.use.f12.next.shift: no_method_yet
+pending  kernel.tiers_up.use.f12.next.time: no_method_yet
+pending  kernel.tiers_up.use.f12.next.water: no_method_yet
+pending  kernel.tiers_up.use.f12.nucleus.binding_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.nucleus.charge: no_method_yet
+pending  kernel.tiers_up.use.f12.nucleus.closing: no_method_yet
+pending  kernel.tiers_up.use.f12.nucleus.mass: no_method_yet
+pending  kernel.tiers_up.use.f12.nucleus.time: no_method_yet
+pending  kernel.tiers_up.use.f12.nucleus.words: no_method_yet
+pending  kernel.tiers_up.use.f12.pair.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.pair.record: no_method_yet
+pending  kernel.tiers_up.use.f12.pair.steps: no_method_yet
+pending  kernel.tiers_up.use.f12.pair.third_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.pair.time: no_method_yet
+pending  kernel.tiers_up.use.f12.pair_trial.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.pair_trial.energies: no_method_yet
+pending  kernel.tiers_up.use.f12.pair_trial.map_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.pair_trial.pass: no_method_yet
+pending  kernel.tiers_up.use.f12.pair_trial.shears: no_method_yet
+pending  kernel.tiers_up.use.f12.pair_trial.steps: no_method_yet
+pending  kernel.tiers_up.use.f12.pulls.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.pulls.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.pulls.own: no_method_yet
+pending  kernel.tiers_up.use.f12.pulls.pair: no_method_yet
+pending  kernel.tiers_up.use.f12.pulls.time: no_method_yet
+pending  kernel.tiers_up.use.f12.row.clock: no_method_yet
+pending  kernel.tiers_up.use.f12.row.conduct_ice: no_method_yet
+pending  kernel.tiers_up.use.f12.row.conduct_liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.row.heat_ice: no_method_yet
+pending  kernel.tiers_up.use.f12.row.heat_liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.row.heat_of_melting: no_method_yet
+pending  kernel.tiers_up.use.f12.row.lattice: no_method_yet
+pending  kernel.tiers_up.use.f12.row.melting: no_method_yet
+pending  kernel.tiers_up.use.f12.shared.answer: no_method_yet
+pending  kernel.tiers_up.use.f12.shared.line: no_method_yet
+pending  kernel.tiers_up.use.f12.shared.passes: no_method_yet
+pending  kernel.tiers_up.use.f12.shared.turning: no_method_yet
+pending  kernel.tiers_up.use.f12.sheet.book: no_method_yet
+pending  kernel.tiers_up.use.f12.sheet.critical: no_method_yet
+pending  kernel.tiers_up.use.f12.sheet.flow: no_method_yet
+pending  kernel.tiers_up.use.f12.sheet.known: no_method_yet
+pending  kernel.tiers_up.use.f12.sheet.runs_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.sheet.water: no_method_yet
+pending  kernel.tiers_up.use.f12.spread.energy: no_method_yet
+pending  kernel.tiers_up.use.f12.spread.heats: no_method_yet
+pending  kernel.tiers_up.use.f12.spread.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.spread.walk: no_method_yet
+pending  kernel.tiers_up.use.f12.summed.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.summed.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.summed.push: no_method_yet
+pending  kernel.tiers_up.use.f12.third.always: no_method_yet
+pending  kernel.tiers_up.use.f12.third.bends: no_method_yet
+pending  kernel.tiers_up.use.f12.third.carried: no_method_yet
+pending  kernel.tiers_up.use.f12.third.counted_once: no_method_yet
+pending  kernel.tiers_up.use.f12.third.exact: no_method_yet
+pending  kernel.tiers_up.use.f12.third.fourth: no_method_yet
+pending  kernel.tiers_up.use.f12.third.fourth_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.third.joint_answer: no_method_yet
+pending  kernel.tiers_up.use.f12.third.shared_bit: no_method_yet
+pending  kernel.tiers_up.use.f12.third.time: no_method_yet
+pending  kernel.tiers_up.use.f12.third.waters: no_method_yet
+pending  kernel.tiers_up.use.f12.trial.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.trial.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.trial.misses: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.cube: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.hole: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.row_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.step: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.sums: no_method_yet
+pending  kernel.tiers_up.use.f12.trio.unseen: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.arms_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.cost: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.counted_once: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.far_third: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.fit: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.ice: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.ice_at_rest: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.liquid: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.reach: no_method_yet
+pending  kernel.tiers_up.use.f12.whole.unseen: no_method_yet
+pending  kernel.tiers_up.use.f12.wide.bond: no_method_yet
+pending  kernel.tiers_up.use.f12.wide.exact: no_method_yet
+pending  kernel.tiers_up.use.f12.wide.limit_owed: no_method_yet
+pending  kernel.tiers_up.use.f12.wide.three: no_method_yet
+pending  kernel.tiers_up.use.f12.wide.time: no_method_yet
+pending  kernel.tiers_up.use.f12.wide.water: no_method_yet
+pending  kernel.tiers_up.use.f8.arms.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.arms.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.bench.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.bench.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.cells.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.cells.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.counted.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.crossing.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.crossing.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.deep.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.deep.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.exact.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.exact.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.fields.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.fields.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.fine.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.fine.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.grown.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.grown.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.inner.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.inner.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.joined.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.joined.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.lag.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.lag.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.law.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.law.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.law.tip3p_back: no_method_yet
+pending  kernel.tiers_up.use.f8.limit.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.limit.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.looks.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.looks.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.motion.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.motion.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.natural.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.natural.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.next.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.next.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.nucleus.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.nucleus.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.pair.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.pair.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.pulls.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.pulls.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.row.program: no_method_yet
+pending  kernel.tiers_up.use.f8.shared.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.shared.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.sheet.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.sheet.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.spread.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.spread.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.summed.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.summed.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.third.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.third.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.trio.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.trio.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.whole.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.whole.known: no_method_yet
+pending  kernel.tiers_up.use.f8.whole.plants: no_method_yet
+pending  kernel.tiers_up.use.f8.wide.bits: no_method_yet
+pending  kernel.tiers_up.use.f8.wide.plants: no_method_yet
+holds    kernel.tiers_up.whole.arms.pairs.led_to.arms_owed
+holds    kernel.tiers_up.whole.arms_owed
+holds    kernel.tiers_up.whole.bits
+holds    kernel.tiers_up.whole.cost
+holds    kernel.tiers_up.whole.counted_once
+holds    kernel.tiers_up.whole.far_third
+holds    kernel.tiers_up.whole.fit
+holds    kernel.tiers_up.whole.ice
+holds    kernel.tiers_up.whole.ice_at_rest
+holds    kernel.tiers_up.whole.joined.gap_owed.led_to.liquid
+holds    kernel.tiers_up.whole.joined.reach.led_to.reach
+holds    kernel.tiers_up.whole.known
+holds    kernel.tiers_up.whole.liquid
+holds    kernel.tiers_up.whole.plants
+holds    kernel.tiers_up.whole.reach
+holds    kernel.tiers_up.whole.unseen
+holds    kernel.tiers_up.whole.whole.ice.qualifies.ice_melts
+holds    kernel.tiers_up.wide.bits
+holds    kernel.tiers_up.wide.bond
+holds    kernel.tiers_up.wide.exact
+holds    kernel.tiers_up.wide.exact.basis_owed.led_to.water
+holds    kernel.tiers_up.wide.limit_owed
+holds    kernel.tiers_up.wide.plants
+holds    kernel.tiers_up.wide.third.waters.led_to.three
+holds    kernel.tiers_up.wide.three
+holds    kernel.tiers_up.wide.time
+holds    kernel.tiers_up.wide.water
+688 records: 391 hold, 297 pending, 0 fail
+
+real	0m2.505s
+user	0m2.080s
+sys	0m0.399s

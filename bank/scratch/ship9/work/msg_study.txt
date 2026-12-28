@@ -1,0 +1,47 @@
+Study: six statements of the triples' own pull on the field's own answer
+
+fields.folds: the kernel forms what two neighbours pull on a water's
+arms past each alone, and it forms it on what the field alone makes
+three bent waters answer. Of triples left out of the forming it misses
+0.231 kJ/mol a bohr rms where the three stand closest and 0.007 where
+they stand farthest, by 1,770 solved triples. S4m's numbers miss 0.440
+and 0.028 on trial.
+
+fields.fresh: through a water's level that form misses 0.001 ± 0.037
+kJ/mol a molecule of ice at 240 K and −0.026 ± 0.041 of the liquid at
+300 K, by 644 fresh draws. The miss's slopes in the logarithm of the
+volume, 0.10 ± 0.18 and 0.22 ± 0.18, stand in the statement.
+
+fields.far: where three waters all stand over 12 bohr apart, that pull
+is the field's. On 19 solved triples it is 0.00174 kJ/mol a bohr rms,
+and the field's answer misses 0.000418 of it. The answer's 80 numbers
+are formed on all the triples, these among them, and the statement says
+so.
+
+fields.slabs: over every water of 16 slabs a phase the arms' answer to
+all neighbours holds −2.835 ± 0.010 kJ/mol a molecule in ice and −1.851
+± 0.011 in the liquid. The statement tells what the moved rest adds, and
+that the trial before the build answered on ten states and this module
+on twenty. No walk takes the answer.
+
+The two that every tier has say that the gate reads 10 of 10 and catches
+12 of 12 planted faults.
+
+evidence/s4f_read.json holds the folds, the fresh draws, the far
+triples, the slabs' sums and the two counts of states, read again on the
+module and the kept files. The maker of the statements stops the group
+where a number that it reads again is printed otherwise in the results.
+The moved rest's part and the trial's numbers are the results' own and
+are not read again there.
+
+pulls.own leads to fields.folds. fields.fresh qualifies summed.ice and
+summed.liquid, whose own pull is formed on 482 triples: by the fresh
+draws that form misses −0.31 ± 0.08 and −0.16 ± 0.10 kJ/mol a molecule,
+beside the doubts of 0.058 and 0.047 that the reading tells.
+fields.slabs qualifies shared.line, whose lists are read again on the
+new pull.
+
+The store's checker reads 688 records: 391 hold, 297 pending, 0 fail.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

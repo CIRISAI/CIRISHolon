@@ -1,0 +1,3 @@
+ten states of the arms less twenty on one summed pull, kJ/mol a molecule, by ln of the lengths' factor
+  ice240, 320 molecules: 0.0564 at -0.015, 0.0430 at 0, 0.0326 at 0.015; the slope in ln V -0.265
+  liq300, 288 molecules: 0.0213 at -0.015, 0.0162 at 0, 0.0122 at 0.015; the slope in ln V -0.101

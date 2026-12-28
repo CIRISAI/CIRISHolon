@@ -1,0 +1,7 @@
+1536 of 1536 units stand, 64 of 64 sums are whole; kJ/mol a molecule, the slope in ln V
+  the level                   ice240: -2.835 ± 0.010, slope 6.770 ± 0.031; liq300: -1.851 ± 0.011, slope 4.077 ± 0.030
+  the pairs' words            ice240: -1.209 ± 0.003, slope 1.639 ± 0.005; liq300: -1.003 ± 0.004, slope 1.400 ± 0.009
+  the triples' of two pulls   ice240: -0.082 ± 0.004, slope 0.107 ± 0.010; liq300: 0.064 ± 0.003, slope -0.318 ± 0.009
+  the triples' own            ice240: -1.462 ± 0.004, slope 4.512 ± 0.013; liq300: -0.894 ± 0.006, slope 2.800 ± 0.017
+  what the lists' line leaves ice240: 0.030 ± 0.001, slope -0.087 ± 0.007; liq300: -0.036 ± 0.002, slope 0.112 ± 0.012
+slabs4f.json is written

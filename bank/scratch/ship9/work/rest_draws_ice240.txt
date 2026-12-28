@@ -1,0 +1,4 @@
+ice240 the moved rest adds (twenty states): 0.0887 ± 0.0009 over the slabs, ± 0.0007 over the 1280 reads; slope -0.110 ± 0.002
+ice240 ten states less twenty (S4r's rest): 0.0365 ± 0.0008 over the slabs, ± 0.0007 over the 1280 reads; slope -0.224 ± 0.006
+ice240 the trial's line less ten states here: 0.0000 ± 0.0000 over the slabs, ± 0.0000 over the 1280 reads; slope -0.000 ± 0.000
+ice240 the trial less this build: -0.0522 ± 0.0005 over the slabs, ± 0.0005 over the 1280 reads; slope -0.113 ± 0.004

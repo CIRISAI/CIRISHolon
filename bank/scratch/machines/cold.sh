@@ -1,0 +1,9 @@
+#!/bin/bash
+# the cold liquid (41, 31, 46, 51), the thick slabs of the published water (32), its ring of copies (36), air far apart (34) and with opposed spins (38)
+S=/tmp/claude-0/s/584917408965/scratchpad; R=/home/user/cirisai/cirisholon; G="git -C $R -c gc.auto=0 -c maintenance.auto=false"; W=$S/tmp/walks; mkdir -p $W/cold $W/pubthick $W/ring $S/tmp/air/far/got
+sp=""; for n in 31 32 34 36 38 41 46 51; do sp="$sp claude/water-runs-$n:refs/remotes/origin/water-runs-$n"; done; $G fetch -q origin $sp 2>/dev/null
+for n in 31 41 46 51; do for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/crowd/props/ten/ 2>/dev/null | grep "t2[45]0_"); do $G show origin/water-runs-$n:$f > $W/cold/$(basename $f); done; done
+for f in $($G ls-tree --name-only origin/water-runs-32 engine/kernel/water_runs/crowd/props/pub/ 2>/dev/null); do $G show origin/water-runs-32:$f > $W/pubthick/$(basename $f); done
+for f in $($G ls-tree -r --name-only origin/water-runs-36 engine/kernel/water_runs/ringliq/ 2>/dev/null | grep "txt$\|jsonl$\|json$"); do $G show origin/water-runs-36:$f > $W/ring/$(basename $f); done
+for n in 34 38; do for f in $($G ls-tree --name-only origin/water-runs-$n engine/kernel/water_runs/air/far/ 2>/dev/null | grep "jsonl$"); do $G show origin/water-runs-$n:$f > $S/tmp/air/far/got/$(basename $f); done; done
+echo "$(date -u +%H:%M) cold walks $(ls $W/cold/*.txt 2>/dev/null | wc -l) of 16, ended $(grep -l '^ended' $W/cold/*.txt 2>/dev/null | wc -l); thick published $(ls $W/pubthick/*.txt 2>/dev/null | wc -l) of 4, ended $(grep -l '^ended' $W/pubthick/*.txt 2>/dev/null | wc -l); ring files $(ls $W/ring 2>/dev/null | wc -l); air far $(cat $S/tmp/air/far/got/far_*.jsonl 2>/dev/null | wc -l) of 48, spins light $(cat $S/tmp/air/far/got/light_*.jsonl 2>/dev/null | wc -l) of 98, deep $(cat $S/tmp/air/far/got/deep_*.jsonl 2>/dev/null | wc -l) of 16"

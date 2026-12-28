@@ -368,7 +368,7 @@ Each walk's own means, density in g/cm3 and energy in kJ/mol:
 - The mean own widths are 0.0272 A and 0.1374, 0.0829, 0.1022 rad, the first edition's within 0.0001.
 - The largest distance of a kind's mean heat from the bath is 0.34 K, on `liquid3b/sl300_4`'s turning about z.
 - The free energy that the spread adds, with the second edition's classical slabs (`V_s - V` 2.975 ± 0.006) and
-  the springs' own counts 0.163: 3.007 ± 0.004 kJ/mol a molecule.
+  the springs' own counts 0.165: 3.009 ± 0.004 kJ/mol a molecule.
 - The cost with four walks at once is 8.5 s a ps, as under factor baths.
 
 ## Not done

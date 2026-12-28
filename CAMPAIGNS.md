@@ -36,7 +36,10 @@ The sources are opened in
   the named target, and the organised share measured at each tier (`OBJECT.md`, "Two portions").
 - **32. The selection rule blind on an unread carrier.** Does the rule in compression form pick the right summaries on
   a carrier it has not read? Deliverable: a frozen stake on an unread carrier, and a sweep over several consumers on
-  the reasoning traces.
+  the reasoning traces. Owed beside it, for a renderer that coarsens by the rule: the energy of three- and four-body
+  changes among coarse members alone, which `engine/crates/holon-render/src/acuity.rs` counts and does not post, with
+  a planted case of one fine member shared by two composites that the drift gate has to name; and a gate on a reduced
+  checkpoint, that a zoomed-out client restored from it gives every reading bit for bit.
 - **33. A generated scene certified end to end.** Deliverable: the generator run on a held-out scene with its bars
   frozen first, tables certifying end to end.
 - **103. Packets that jump, and what traps a wave.** Deliverable: the families with one shared group velocity, staked
@@ -251,7 +254,11 @@ The sources are opened in
   three ways are the kernel walk's three axes. Credits opened in `conformance/sources/SOURCES2.md` (Baez and Huerta's
   five-bit code, Hamilton and McMaken's charge formula, Wilczek and Zee, Harari and Shupe, Bilson-Thompson: convergent). Records so far: `conformance/omega/FRAME_SIXTEEN1_RESULTS.md` (eight read moments leave
   `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2`; five signs with even parity give one generation's weak isospin and hypercharge
-  with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV).
+  with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV); `lean/CIRISHolon/CornerHands.lean` (the hand
+  of each corner derived from the beat; with those hands one setting of the second weak bit in `65,536` gives a family,
+  and in it the product of a word's five signs is the hand of its corner, where even parity has `+1` for every word).
+  Owed: which of the two the walk's read takes at a coloured corner, or that a word is a label and not a corner
+  (issue #559).
 - **94. The sector offset from one rule; the record's energy as an identity.** Deliverable: the adjoint statement in
   the kernel walk. Padmanabhan's identity is opened in `conformance/sources/SOURCES2.md` (`E = 2 T S` on the Komar
   energy). Records so far:

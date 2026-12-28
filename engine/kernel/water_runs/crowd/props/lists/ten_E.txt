@@ -1,0 +1,4 @@
+ten t260_1 260 140 10 --count 1200 --seed 7417 --from 60
+ten t260_2 260 140 11 --count 1200 --seed 7418 --from 60
+ten t260_3 260 140 12 --count 1200 --seed 7419 --from 60
+ten t260_4 260 140 13 --count 1200 --seed 7420 --from 60

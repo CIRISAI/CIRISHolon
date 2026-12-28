@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.hands.use.a12.which_allow",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.hands.which_allow"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "How much it says that the beat's hands allow a family: 40 lists in 256 do."
+}

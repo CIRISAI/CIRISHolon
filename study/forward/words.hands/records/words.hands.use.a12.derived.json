@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.hands.use.a12.derived",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.hands.derived"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "Which hand each of the sixteen's corners has on the whole beat, derived and not read from a run."
+}

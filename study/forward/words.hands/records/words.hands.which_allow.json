@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.hands.which_allow",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T22:54:07+00:00",
+ "says": "A list of hands for the eight corners allows a family exactly when the electric charge's own two sums vanish, the sum of the charge and the sum of its cube, and then one setting of the second weak bit gives it. 40 of the 256 lists of hands pass. The beat's list passes. No list of a single frame's passes, nor the parity taken for a hand.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerHands.lean hands_allow_iff, one_setting, beat_passes, frame_no_family, parity_no_family, hands_40"
+ },
+ "when": "Over every list of hands for the eight corners, with the paper's charges. The second weak bit enters neither sum. That the beat's list passes is a weak test, met by 40 lists in 256. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822"
+    },
+    "at": "CIRISAI/CIRISHolon cf9ac4f84ad271df84765cbeb9f6411cdacc91ca lean/CIRISHolon/CornerHands.lean"
+   },
+   "how": "hands_allow_iff, one_setting, charge_free, beat_passes, frame_no_family, parity_no_family and hands_40, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the beat's list and the frames'"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "a word's charge"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "hands_allow_iff",
+  "label": "CIRISHolon.CornerHands"
+ }
+}

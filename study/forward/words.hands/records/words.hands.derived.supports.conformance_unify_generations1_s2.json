@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.hands.derived.supports.conformance_unify_generations1_s2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.hands.derived"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "conformance.unify.generations1.s2"
+ },
+ "because": "The run found one frame's handedness to be the sign of one axis at the corners. The theorem proves it for each of the three frames, and derives the whole beat's, which is another list."
+}

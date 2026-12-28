@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.hands.read_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-28T22:54:07+00:00",
+ "says": "Does the walk's read give a word's five signs the product +1 at every corner, or the hand of the word's corner?",
+ "about": {
+  "what": "model",
+  "name": "the second weak bit that the walk's read gives a state at a coloured corner"
+ },
+ "when": "The read that the library has gives +1. No function of the beat bit and the beat's value at the corner gives the hand, so a read that takes it has to see how the beat turns beside the corner. If a word is a label that a walker carries, and not a corner, all sixteen have one hand and the paper's rule stands as it is. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.one_setting"
+   },
+   "how": "the two rules part at the six coloured corners"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822"
+    },
+    "at": "CIRISAI/CIRISHolon cf9ac4f84ad271df84765cbeb9f6411cdacc91ca lean/CIRISHolon/CornerHands.lean"
+   },
+   "how": "value_does_not_tell and read_today, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  }
+ ],
+ "wrong_if": "A record holds the second weak bit that the walk itself gives a state at a coloured corner.",
+ "decided_by": "The interacting walk's own read of a state beside a coloured corner, its form fixed before it is run.",
+ "native": {
+  "id": "value_does_not_tell",
+  "label": "CIRISHolon.CornerHands"
+ }
+}

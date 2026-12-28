@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.hands.one_setting.qualifies.paper_clean_thm_4_10",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.hands.one_setting"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "paper.clean.thm.4_10"
+ },
+ "because": "The paper counts the settings with one hand for all sixteen. With the hand that each corner has on the beat the one setting is another."
+}

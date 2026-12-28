@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.hands.one_setting.led_to.read_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.hands.one_setting"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "words.hands.read_owed"
+ },
+ "because": "The hands say which rule the sixteen need, and leave open which one the walk's read gives."
+}

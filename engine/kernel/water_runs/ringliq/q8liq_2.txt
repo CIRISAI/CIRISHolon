@@ -9,3 +9,4 @@ q8liq_2: 600 molecules, law q, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a 
    8 ps  0.9920 g/cm3  U -47.386  K 9.941 (springs 9.740) kJ/mol  speeds 298.9 K  push -114.8 MPa  384 s  the H's spread 0.1365 A
    9 ps  0.9992 g/cm3  U -47.414  K 9.917 (springs 9.973) kJ/mol  speeds 297.8 K  push -78.8 MPa  431 s  the H's spread 0.1364 A
   10 ps  1.0209 g/cm3  U -47.511  K 9.960 (springs 9.669) kJ/mol  speeds 300.1 K  push -52.2 MPa  488 s  the H's spread 0.1366 A
+  11 ps  1.0105 g/cm3  U -47.461  K 9.937 (springs 9.399) kJ/mol  speeds 300.7 K  push -62.7 MPa  552 s  the H's spread 0.1364 A

@@ -79,6 +79,16 @@ pub const RATE_MAX: f64 = 1000.0;
 /// The plane of the baths' keys: a bath's key is a side's with bit 32 of its number set, so no draw of a side
 /// shares a word with a bath's.
 pub const PLANE: u64 = 1 << 32;
+/// The kept sheet's words (`engine/kernel/briefs/KEPT.md`, B2, tier S5e), past the page's 512 bytes and taken where
+/// [`Spread::sums`] is set: four sums of `w^2 num`, of `num`, of `den` and of `w^2`, a kind each, and the count of
+/// the passes that took them. `g_digest` eats them after the page's words.
+pub const KSUM: usize = 512;
+pub const NSUM: usize = 544;
+pub const DSUM: usize = 576;
+pub const ASUM: usize = 608;
+pub const PASSES: usize = 640;
+/// The bytes of the kept words.
+pub const KEPT: usize = 136;
 /// The root of three, the nearest double.
 pub const ROOT3: f64 = 1.7320508075688772;
 const GOLD: u64 = 0x9E37_79B9_7F4A_7C15;
@@ -95,13 +105,16 @@ pub struct Spread {
     pub draws: Vec<f64>,
     pub own: Vec<f64>,
     pub homes: Vec<[f64; 3]>,
+    /// The module mirrored is the kept sheet's fork, `src_s5e/` (KEPT.md, B1). No word of the page: where it is clear
+    /// every bit is S5g's.
+    pub sums: bool,
     pub noise: Vec<f64>,
 }
 
 impl Default for Spread {
     fn default() -> Spread {
         Spread {
-            page: vec![0; WORDS],
+            page: vec![0; WORDS + KEPT],
             kept: Vec::new(),
             plus: Vec::new(),
             minus: Vec::new(),
@@ -109,6 +122,7 @@ impl Default for Spread {
             draws: Vec::new(),
             own: Vec::new(),
             homes: Vec::new(),
+            sums: false,
             noise: Vec::new(),
         }
     }
@@ -621,6 +635,7 @@ impl Mirror {
     /// The end of a spread pass (B5, B7): `F5` from the two sides, and the molecules' own sums.
     fn g_finish(&mut self, read: bool) {
         let own = self.spread.i(OWN) != 0 && read;
+        let sums = self.spread.sums;
         let forget = self.spread.f(FORGET);
         for m in 0..self.n5 {
             let fr = self.g_frame(&self.spread.kept, m);
@@ -635,7 +650,7 @@ impl Mirror {
                     self.f5[3 * m + a][i] = 0.5 * (gp[a][i] + gm[a][i]);
                 }
             }
-            if !own {
+            if !(own || (sums && read)) {
                 continue;
             }
             let dp3 = sub(pm, pp);
@@ -653,12 +668,35 @@ impl Mirror {
                     den[1 + k] = c[3 + k] * c[3 + k];
                 }
             }
+            if sums {
+                // KEPT.md B3: the four sums a kind, in the table's order
+                let g = &mut self.spread;
+                for q in 0..4 {
+                    let a = w[q] * w[q];
+                    g.put_f(KSUM + 8 * q, g.f(KSUM + 8 * q) + (a * num[q]));
+                    g.put_f(NSUM + 8 * q, g.f(NSUM + 8 * q) + num[q]);
+                    g.put_f(DSUM + 8 * q, g.f(DSUM + 8 * q) + den[q]);
+                    g.put_f(ASUM + 8 * q, g.f(ASUM + 8 * q) + a);
+                }
+            }
+            if !own {
+                continue;
+            }
             for q in 0..4 {
                 let o = &mut self.spread.own;
                 o[8 * m + q] = (o[8 * m + q] * forget) + num[q];
                 o[8 * m + 4 + q] = (o[8 * m + 4 + q] * forget) + den[q];
             }
         }
+        if sums && read {
+            let g = &mut self.spread;
+            g.put_long(PASSES, g.long(PASSES) + 1);
+        }
+    }
+
+    /// The referee mirrors the kept sheet's fork (KEPT.md, B9): the sums of B2 are taken and `g_read` gives them.
+    pub fn g_kept(&mut self, on: bool) {
+        self.spread.sums = on;
     }
 
     /// `$g_pass` (B6): the pass of the law under the spread. Returns the size that `$m_step` sums.
@@ -892,6 +930,8 @@ impl Mirror {
             23..=26 => g.f(SHIFT + 8 * (k as usize - 23)),
             27 => g.f(HOLD),
             28 | 29 => g.f(NOISE + 8 * (k as usize - 28)),
+            30..=45 if g.sums => g.f(KSUM + 8 * (k as usize - 30)),
+            46 if g.sums => g.long(PASSES) as f64,
             _ => 0.0,
         }
     }
@@ -912,6 +952,12 @@ impl Mirror {
         let mut eat = |x: u64| h = (h ^ x).wrapping_mul(0x100_0000_01b3);
         for o in (MODE..WORDS).step_by(8) {
             eat(u64::from_le_bytes(g.page[o..o + 8].try_into().unwrap()));
+        }
+        if g.sums {
+            // KEPT.md B5: the seventeen kept words
+            for o in (KSUM..KSUM + KEPT).step_by(8) {
+                eat(u64::from_le_bytes(g.page[o..o + 8].try_into().unwrap()));
+            }
         }
         if self.g_started() {
             let n = self.n5;

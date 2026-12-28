@@ -324,12 +324,34 @@ this line had changed, were mended and run by themselves. `smoke.mjs`: 115 lines
 `--law`: start to end, exit 0. After it the steam's top and the refusal's card were changed, and all but the walks of ice
 and liquid was run once more: exit 0.
 
+## 11. The final law's first sheet
+
+The sheet is machine 53's (claude/water-runs-53, d042ef43e, `water_runs/sheet/final/out`), the record aa5b41eeeec36cc5
+(`final_law.bin`, the same bytes as in `kernel_s5a.wasm` of 7b423fdea9). Sections 1 to 10 are law 7's record.
+
+| read | bar | reading |
+|---|---|---|
+| states of the zoom, 22 (`own_runs.txt`) | all | all held |
+| heat against the cell's | 1% | within 0.4% |
+| weight, ice | 3% | 0.9 to 1.8% heavy |
+| weight, liquid to 450 K; over it | 4.5%; 6% | -0.8 to 2.6%; 1.4 to 3.0% |
+| energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a fifth of the motion's | -10 to 21 J/mol a molecule; 24 to 120 J/mol |
+| oxygens off their sites, 15 ps | under a sixth | 0 to 4 of 360 |
+
+**What the sheet asked of the page.** Its critical point is 641 K, so the heaviest steam is read 15 K under it. Under
+70 MPa it is ice at 260 K, so the cold pressed liquid is read at 270 K. Its law has a digest and no number, and the page
+would have called it law 0. The page prints the errors times `widen.json`'s factor. The one red of the whole run was a
+state typed for law 7 in the smoke test, steam of 0.6 kg/m³ at 370 K, which this water does not have; the test takes the
+laid water's own steam where it boils.
+
+@FINAL@
+
 ## For the research lead
 
 - The page opens on the kernel's own water.
 - **The final sheet:** `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. Without the law's record a
   new sheet turns the smoke test red, for the zoom's law and the sheet's must be one. After it, the numbers of
-  `PAGE_RESULTS.md` ("The page now"), `CAMPAIGNS_PARAGRAPH.md` and the statement's words on law 7 are to be written again,
+  `PAGE_RESULTS.md` ("The page now"), `CAMPAIGNS_PARAGRAPH.md` and the statement's words on the law are to be written again,
   and `holonc.py --write` run: they are not made by `lay.sh`.
 - `page.water_cube.json`, `PAGE_RESULTS.md` and the CI block's words are written for the page as it stands.
   `CAMPAIGNS_PARAGRAPH.md` holds the paragraph for `CAMPAIGNS.md`, which is not edited here. The statement's three
@@ -339,6 +361,6 @@ and liquid was run once more: exit 0.
 
 ## Not done
 
-- **The final law's sheet** waits for its files.
+- **A second sheet of the final law** may come; it is laid by the same command.
 - **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.
 - Nothing is on the site, and nothing is on `main`.

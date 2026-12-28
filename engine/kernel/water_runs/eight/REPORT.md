@@ -207,6 +207,19 @@ neighbours, so there is no far triple to read, and the triples stand by what the
   asks for 20). The push at rest halves, where it moved by a sixth before. Every push here is over laid and held
   twins together.
 
+**F4 of the third forming**, the same seeds, sides and clock (`node f4.mjs trial3`).
+
+| ice at 240 K, nothing pushes on its sides | side, Å | density, g/cm3 | energy, kJ/mol a molecule |
+|---|---|---|---|
+| law 7 | 22.099 ± 0.004 (seeds 0.011) | 0.9350 ± 0.0002 (seeds 0.0005) | -53.659 ± 0.012 (seeds 0.026) |
+| the formed law | 22.108 ± 0.004 (seeds 0.004) | 0.9342 ± 0.0002 (seeds 0.0002) | -53.658 ± 0.011 (seeds 0.003) |
+| the formed law less law 7 | 0.009 ± 0.006 | -0.0008 ± 0.0003 | 0.001 ± 0.017 |
+
+On one walk's places, over eight walks, the formed law less law 7 is 0.0114 ± 0.0001 kJ/mol a molecule and
+7.30 ± 0.13 MPa on the sides, outward: 1.05, 2.91 and 7.30 over the three formings. By 9.4 GPa that is 0.08% off the
+density, and the walks read 0.09 ± 0.03%. **Ice's own rows make the law's ice lighter, by under a tenth of a percent.
+They do not hold the 2%.**
+
 ## The turning's spring: I6, I7 and I8
 
 `node ../ice/spring.mjs read`, on the five waters of ice at rest, every solve standing, the travels' step with them.

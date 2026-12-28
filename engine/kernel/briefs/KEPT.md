@@ -234,5 +234,13 @@ melt. Not split, and why: `R4`, 105 minutes at most, which stops by its own bar 
 `R6`, 100 minutes, whose reading is the slope of one growth. A unit writes its record at its end. One that is stopped
 has no `.done` and begins again; the lock of a dead process is taken over.
 
-**A rehearsal** is a folder at another scale: `begin.sh rehearsal LAW EDITION 0.03`. Every file of it says so, and
-where a span of a block or two gives no error a stand-in takes the place and is told.
+**A rehearsal** is a folder at another scale: `begin.sh rehearsal LAW EDITION 0.03`. Its readings and
+its sheet say so. A block or two give no error: there a stand-in takes the place and is told, and no error of a trial
+stands under 30 MPa, 0.5 kJ/mol or 3% of a density, what one block scatters by.
+
+**Law 7's folder first.** `begin.sh` asks for `water_runs/sheet/root7`: the units `L:<phase>:<T>:7` lie at its ice's
+side, and the melting reads its units `F`.
+
+**What the page asks of a sheet.** It begins at 200 K, for the page's cold top stands at 213 K. It holds the liquid's
+density at 300 K, which the builder writes where the fluid takes its wider form; `finish.sh` asks for that form where
+the builder has not taken it, and ends where it does not stand. The page takes the folder `FOLDER/out`.

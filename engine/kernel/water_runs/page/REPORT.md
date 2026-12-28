@@ -1,4 +1,4 @@
-# Line page (machine 8): report
+# Line page (machines 8 and 54): report
 
 The site's water cube on the kernel's own water, issue #553. This file is kept current. Each number names how it was
 got. The machine is a cloud machine of four processors; no cost here is a quiet-machine cost unless it says so.
@@ -111,7 +111,7 @@ that opens with no server. No text is kept twice.
 slosh). The engine on single ticks stays in the folder byte for byte. The page does not load it. It is what
 `live5h/check.mjs` reads the new engine against, and the smoke test's lines on it stand.
 
-**The molecules stay the model in JavaScript, named as that.** Section 3 holds the measurement. Under either water
+**The molecules stay the model in JavaScript, named as that.** (Under the own water this was so until section 7.) Section 3 holds the measurement. Under either water
 the zoom ends in molecules of TIP4P/2005, a published model of real water, run at the cell's weight and temperature.
 The page says so beside the molecules and under the zoom's buttons, and says that the kernel's own law moves
 molecules at about three quarters of this model's speed and is not built into the page.
@@ -244,25 +244,74 @@ After that run one line of the page was changed: at a phone's width the badge ov
 water ran off the screen, and now ends in "ps/s" there. The smoke test and the phone's dive of that scene were run
 again, green (`shots/dive_sc_phone.txt`; the phone's row in section 5 is that run).
 
+## 7. The own water's molecules under the kernel's own law: built, green
+
+Under "The kernel's own water" the zoom's ice, liquid and heavier steam are walked by the kernel, in a worker
+(`docs/water-cube/cube-own.js`). The module is `kernel_s5g.wasm`, byte for byte. The law is a file, `own-law.bin`, the
+25,376 bytes at 0xAF60000. The walk is at classical places. The spread walk costs 2.2 times as much and was left out.
+A liquid of 360 molecules walked under the law starts the view (`own-liquid.bin`, `make_own_liquid.mjs`).
+
+**Pace.** 0.16 to 0.19 picoseconds a second in Chromium here, for 360 molecules, beside a picture drawn on the same
+processors; 1.00 is asked. The page prints the pace it reaches and says that it is the visitor's device's.
+
+**19 states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page shows.
+
+| read | bar | reading |
+|---|---|---|
+| heat against the cell's | 1% | within 0.4% |
+| weight, ice | 3% | 1.4 to 2.5% heavy |
+| weight, liquid to 450 K; over it | 4.5%; 6% | -2.7 to 3.5%; -0.4 to 2.9% |
+| weight, steam | the box's own | equal |
+| energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a tenth of what the motion alone swings | @DRIFT@ |
+| ice keeps its crystal, 15 ps | under a sixth of the oxygens off | 0 to 3 of 360 |
+
+**Two things were set after a first reading, and both are said here.** The liquid's bar was 3% and was missed at 414 K,
+at 3.5%. It had left out how much a mean over 4 ps of so few molecules swings; with that it is 4.5%. And the energy was
+first read by `m_energy`, which takes the motion half a step late and swings by 600 J/mol a molecule. It is now read by
+`o_level`, both at one look (`S5O_RESULTS.md`), and a bar on the swing stands beside the drift's.
+
+**What falls to the model.** The module stops where its box passes about 68 angstrom a side, so the page keeps to 65:
+steam from 13.1 kg/m³ up. The own steam at 1 atm weighs about 0.6 kg/m³ and is shown by the model, with the reason. No run of
+the model stood at the own steam's weights, and the zoom would have shown nothing there; 8 states along its line were
+run, and it stays a gas (`model_steam.mjs`, `model_steam.txt`).
+
+**Dives in Chromium**, own water: the liquid (phone and wide), ice (wide), steam by the model (phone). All green, ledgers
+0, no errors. `shots/dive_phone_own.png`, `shots/dive_wide_own.png`.
+
+## 8. The page's words (task 4)
+
+"Whose water this is" says what was computed, from what, what comes from outside, and each miss, its numbers from
+`waters.js`. "Side by side, under 1 atm" has 8 rows, both columns read by the kernel's reader from the two sheets
+(`live5h/waters.mjs`, `side`). Surface tension is out: neither sheet holds it.
+
+## 9. A place for the air's law (task 3): built, waits for the numbers
+
+`node air.mjs --lay DIR` takes the six pairs' files and `virials.json`, runs the two tests and writes `air-law.js`. Until
+then the page names the published model. `node air.mjs --try` runs both tests on made-up numbers: the energy of dry air
+at 100 atm moves by 0.10 J/mol a molecule in 2 ps (bar 2), a push is the energy's slope within 1.6e-8 kJ/mol/angstrom,
+the second virial of a single push is the plain integral's, and four planted faults are caught. **These stand to be
+replaced by the exact text of the function:** the damping, the order of the five sites, the unit of the charge terms.
+
+## 10. The faults planted, and the run of the whole
+
+`plants.mjs`: @PLANTS@ caught. `t_smoke_plants.mjs`: @OLD@. `smoke.mjs`: @SMOKE@ lines hold. `lay.sh` on law 7's readings with
+`--law`: start to end, exit 0.
+
 ## For the research lead
 
 - The page opens on the kernel's own water.
-- The engine on single ticks (`walk-engine.js`, `cube-engine.js`, `kernel_s5f.wasm`) stays in the folder byte for
-  byte and is not loaded by the new page. The smoke test's items 3, 4, 6 and 9 read it, and W6a reads the engine
-  on beats against it.
-- Molecules under law 7: section 3.
-- `standard/registry/page.water_cube.json`, `engine/kernel/PAGE_RESULTS.md`, `CAMPAIGNS.md` and the CI block
-  describe the page on `kernel_s5f`. They are not edited here. They go with the page when it ships.
-- `python3 standard/tools/holonc.py --check --vectors` reads 96 declarations holding, 15 pending and 1 failing:
-  `page.water_cube.json`, `quote_not_found`. It fails the same way on the zoom's commit alone. That commit rewrote
-  the cube port README's sentence "Molecules are shown for ordinary ice, ice VI and ice VII, for liquid water, for
-  steam and for the air over the water, ...", which the statement quotes. The statement is not edited here.
-- The page loads 2.12 MB and 2.68 MB of sheets and 0.30 MB of kernel, where it loaded 2.12 and 0.12 MB.
+- **The final sheet:** `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. Without the law's record a
+  new sheet turns the smoke test red, for the zoom's law and the sheet's must be one. After it, the numbers of
+  `PAGE_RESULTS.md` ("The page now"), `CAMPAIGNS_PARAGRAPH.md` and the statement's words on law 7 are to be written again,
+  and `holonc.py --write` run: they are not made by `lay.sh`.
+- `page.water_cube.json`, `PAGE_RESULTS.md` and the CI block's words are written for the page as it stands.
+  `CAMPAIGNS_PARAGRAPH.md` holds the paragraph for `CAMPAIGNS.md`, which is not edited here. The statement's three
+  certificates are still of the engine on single ticks, which the page no longer loads. The statement says so.
+- The page loads 2.12 MB and 2.68 MB of sheets, 0.30 MB of the cube's kernel and 1.82 MB of the molecules', where the
+  page on the site loads 2.12 and 0.12 MB.
 
 ## Not done
 
-- **Law 8's sheet.** `lay.sh` is run on its readings when they are announced.
-- **Dives into the own water's ice and steam.** Section 4 says what stands behind them.
-- **The cube port's planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes
-  `waters.js` and `sheet5v.bin`, which they do not read.
+- **The final law's sheet**, and **the air's law**: both wait for their files.
+- **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.
 - Nothing is on the site, and nothing is on `main`.

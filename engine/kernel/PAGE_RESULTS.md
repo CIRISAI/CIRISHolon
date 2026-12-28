@@ -2,6 +2,40 @@
 
 Built in build mode from its brief, `engine/kernel/briefs/PAGE.md`; no stake. Queue item 3 of `BUILD_MODE.md`: the published water cube page, `docs/water-cube/`, run on the kernel's flow module in place of its JavaScript prototype. Nothing in `engine/kernel/` changed but this file and the brief: the module is the flow's own, `engine/kernel/kernel_s5f.wasm` (117,268 bytes, sha256 `22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76`), and the sheet is the phases' own, `engine/kernel/sheet5.bin`. The runs are of 2026-12-24 on x86-64 Linux, Node 22; the times are one rented machine's.
 
+## The page now: two waters
+
+This section is the page as it stands, built in build mode by the water programme's page line. The sections after it are the record of the page on single ticks, `kernel_s5f.wasm` and `walk-engine.js`. The page no longer loads those two files. They stay beside it byte for byte: the check still reads them against the referee's pins, and the page's engine is read against them.
+
+**The page runs two waters side by side.** One is real water, on its table of published values (`sheet5.bin`). The other is the kernel's own water, on the sheet the kernel's walks gave (`sheet5v.bin`): here law 7, in counts. Both run on `docs/water-cube/kernel_s5h.wasm`, which is `engine/kernel/kernel_s5h.wasm` byte for byte, by the cells' own beats (`beat-engine.js`). A switch chooses which is drawn. In 30 s of real water under a cold top the engine on beats ends within 0.118 K and 0.462 kg/m³ of the engine on single ticks, root mean square over the cells.
+
+**The own water's molecules are moved by the kernel.** Under the own water the zoom's ice, liquid and heavier steam are walked by `docs/water-cube/kernel_s5g.wasm`, byte for byte the kernel's, under the law the sheet was made with (`own-law.bin`, 25,376 bytes), at classical places, in steps of 5 fs. 19 states were walked before the page showed any (`water_runs/page/own_runs.txt`), and all 19 held: the box's heat is the cell's within 1%, its weight within 3% for ice, 4.5% for the liquid to 450 K and 6% over that, and with its bath off the energy keeps itself.
+
+**What the module's box cannot hold is the model's, and the page says so.** The box holds steam from 13.1 kg/m³ up. The own water's steam at 1 atm weighs about 0.6 kg/m³, so it is shown by TIP4P/2005, a published model of real water. Real water's molecules are that model too, and so is the air, by a published model of its own.
+
+**The pace is the visitor's machine's.** The page shows the picoseconds a second it reaches. In Chromium on a rented machine of four processors, which draws the picture on the same processors, 360 molecules reach 0.16 to 0.19 picoseconds a second.
+
+**Where the own water misses real water, the page says it.** Both columns are read by the kernel from the two sheets, at 1 atm:
+
+| | real | the kernel's, law 7 in counts | off by |
+|---|---|---|---|
+| Ice weighs, where it melts | 917 kg/m³ | 886 kg/m³ | −3.3% |
+| Water weighs, at 300 K | 997 kg/m³ | 992 kg/m³ | −0.5% |
+| Ice melts at | 273 K | 253 K | −20 K |
+| Water boils at | 373 K | 366 K | −7 K |
+| Water and steam are one above | 647 K | 680 K | +33 K |
+| and above | 218 atm | 297 atm | +36.4% |
+| Heat that boils 1 kg away | 2,256 kJ | 2,150 kJ | −4.7% |
+| Heat that warms 1 kg by 1 K | 4.18 kJ | 3.49 kJ | −16.6% |
+
+Surface tension is not on the page: neither sheet holds it.
+
+| check | reading |
+|---|---|
+| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | @SMOKE@ lines, all hold |
+| `node engine/kernel/live5h/plants.mjs` | @PLANTS@ planted faults, all caught |
+| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | @OLD@ |
+| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | start to end, exit 0 |
+
 ## The finding
 
 **The water on the page is the kernel's.** `docs/water-cube/kernel_s5f.wasm` is `engine/kernel/kernel_s5f.wasm` byte for byte, with the sheet of water's phases booted into it, and the JavaScript prototype no longer runs on the page. The page's engine (`docs/water-cube/walk-engine.js`, 48,549 characters, built from `cube_k.mjs`, `cube_fields.mjs` and `page/walk_worker_tail.js` beside the cube port) turns the page's controls into the module's calls and reads the module's arrays in place. It makes 27 of the module's 128 exports.

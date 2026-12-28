@@ -8,7 +8,8 @@
 //   heat     the mean temperature at the places under the bath, against the cell's (bar: BAR_T kelvins);
 //   weight   the mean weight, against the cell's: ice and the liquid's middle half (bars: BAR_RHO, a share);
 //   energy   with the bath off, the energy of a molecule: the drift of a straight line through it over FREE (bar:
-//            BAR_E, a share of its energy of motion, 3 k T);
+//            BAR_E, a share of its energy of motion, 3 k T), and its whole swing (bar: a tenth of what the energy of
+//            motion alone swings by, six times its sqrt(2 / (6 N)));
 //   shape    ice: the oxygens that left their sites (bar: fewer than a sixth, which are the outermost half layers
 //            of the two free faces: a free face of ice loosens this near its melting, and the inside holds); liquid: the largest piece; steam: the largest clump.
 // The bars. Heat: 360 stiff molecules at T swing by T sqrt(2/2160) = 0.030 T; over PS ps a mean of them stands within
@@ -38,7 +39,7 @@ export function run(K, name, d, ps = PS, free = FREE) {
   let T = 0, n = 0; const t0 = process.cpuUsage().user; for (let s = 0; s < steps(ps); s += 10) { A.step(10); T += A.temperature(); n++; if (R.watch) R.stepped(10); } const cost = (process.cpuUsage().user - t0) / 1e6 / ps; T /= n;
   const r = R.readings(), rho = r.rho; A.loose(); const E = []; for (let s = 0; s < steps(free); s++) { A.step(1); E.push(A.energy() / A.nm); }
   let sx = 0, sy = 0, m = E.length, mid = (m - 1) / 2; E.forEach((e, i) => { sx += (i - mid) ** 2; sy += (i - mid) * e; }); const drift = sy / sx * m, lo = Math.min(...E), hi = Math.max(...E), kin = 3 * A5.KB * d.T;
-  const ok = { heat: Math.abs(T / d.T - 1) <= BAR_T, weight: Math.abs(rho / d.rho - 1) <= BAR_RHO(part, d.T), energy: Math.abs(drift) <= BAR_E * kin, shape: part === 'ice' ? r.left < A.nm / 6 : part === 'water' ? r.largest >= 0.95 : r.largest < 0.5 };
+  const ok = { heat: Math.abs(T / d.T - 1) <= BAR_T, weight: Math.abs(rho / d.rho - 1) <= BAR_RHO(part, d.T), energy: Math.abs(drift) <= BAR_E * kin && hi - lo <= 0.6 * Math.sqrt(2 / (6 * A.nm)) * kin, shape: part === 'ice' ? r.left < A.nm / 6 : part === 'water' ? r.largest >= 0.95 : r.largest < 0.5 };
   const miss = Object.keys(ok).filter((k) => !ok[k]);
   return { ok, miss, T, rho, drift, text: `${miss.length ? 'MISS' : 'ok  '}  ${name}: ${A.nm} molecules, ${A.side.toFixed(1)} by ${A.side.toFixed(1)} by ${(A.hi - A.lo).toFixed(1)} angstrom, ${ps} ps; heat ${T.toFixed(1)} K of ${d.T}; weight ${rho.toPrecision(5)} kg/m3 of ${d.rho} (${(100 * (rho / d.rho - 1)).toFixed(1)}%); energy with the bath off drifts ${(1000 * drift).toFixed(1)} J/mol a molecule in ${free} ps and swings ${(1000 * (hi - lo)).toFixed(0)}, of ${(1000 * kin).toFixed(0)}; `
     + (part === 'ice' ? `${r.left} of ${A.nm} oxygens off their sites, ${r.turned} hydrogens turned` : `largest piece ${(100 * r.largest).toFixed(0)}%`) + `; ${cost.toFixed(1)} s of processor a picosecond` + (miss.length ? `; missed: ${miss.join(', ')}` : '') };

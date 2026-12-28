@@ -131,7 +131,9 @@ export class OwnAtoms {
     K.u8.set(new Uint8Array(V.buffer), K_V);
   }
   temperature() { const { X } = this.K; return this.steps ? X.m_temp() * (2 + (X.m_e_test() - X.m_e_pot()) / X.m_e_kin()) / 3 : X.m_temp(); }   // at the places
-  energy() { return this.K.X.m_energy(); }                       // kJ/mol of the whole box, places and motion together
+  // kJ/mol of the whole box, places and motion together, both at one look (S5O_RESULTS.md: the step's own reading,
+  // m_energy, takes the motion half a step late, and swings ten times as much)
+  energy() { return this.K.X.o_level(); }
   density() { return this.d.phase === "steam" ? this.nm * HEAVY_A3 / (this.side * this.side * (this.hi - this.lo)) : this.rhoN ? this.rhoSum / this.rhoN : this.weight(); }
   // the weight now, kg/m3: of a liquid its middle half's, about the middle of its molecules; of ice by how far its
   // inner layers stand apart

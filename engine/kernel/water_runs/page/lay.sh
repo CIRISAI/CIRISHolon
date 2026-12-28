@@ -35,7 +35,7 @@ echo "== 2. waters.js"
 if [ -n "$law" ]; then
   echo "== 2b. the zoom's molecules under the law's record"
   node "$here/set_law.mjs" "$law"; node "$here/make_own_liquid.mjs"
-  runs="$(mktemp -d)"; node -e 'import(process.argv[1]).then((m) => m.RUNS.forEach((r, i) => console.log(i + " " + r[0])))' "$here/own_runs.mjs" | xargs -P 4 -I{} sh -c 'l="{}"; node "$0" --only "${l#* }" > "$1/${l%% *}.txt"' "$here/own_runs.mjs" "$runs" || true
+  runs="$(mktemp -d)"; node -e 'import(process.argv[2]).then((m) => m.RUNS.forEach((r, i) => console.log(i + " " + r[0])))' list "$here/own_runs.mjs" | xargs -P 4 -I{} sh -c 'l="{}"; node "$0" --only "${l#* }" > "$1/${l%% *}.txt"' "$here/own_runs.mjs" "$runs" || true
   node "$here/own_runs.mjs" --join "$runs"/*.txt
 fi
 echo "== 3. the smoke test"

@@ -1,1 +1,9 @@
 sha256=bb72b4b67132bfe803d6f7a47050ec7f2c73399f4a26bbb50841e83774f133f4
+law7
+i240w220: 600 molecules at 240 K, the places at 234.4 K, 2 walks of 50 ps past 10: 0.9396 ± 0.0002 g/cm3, -53.702 ± 0.017 kJ/mol a molecule, by blocks of 10 ps; side 22, the push on it 67 ± 7 MPa
+i240w222: 600 molecules at 240 K, the places at 234.5 K, 2 walks of 50 ps past 10: 0.9302 ± 0.0001 g/cm3, -53.617 ± 0.022 kJ/mol a molecule, by blocks of 10 ps; side 22.2, the push on it -67 ± 1 MPa
+the ice at 240 K with its free ends: nothing pushes on its sides at 22.10 ± 0.01 angstrom, 0.9349 ± 0.0003 g/cm3, -53.660 ± 0.014 kJ/mol a molecule
+formed
+i240w220: 600 molecules at 240 K, the places at 234.4 K, 2 walks of 50 ps past 10: 0.9391 ± 0.0002 g/cm3, -53.794 ± 0.022 kJ/mol a molecule, by blocks of 10 ps; side 22, the push on it 70 ± 5 MPa
+i240w222: 600 molecules at 240 K, the places at 234.4 K, 2 walks of 50 ps past 10: 0.9300 ± 0.0002 g/cm3, -53.547 ± 0.011 kJ/mol a molecule, by blocks of 10 ps; side 22.2, the push on it -61 ± 5 MPa
+the ice at 240 K with its free ends: nothing pushes on its sides at 22.11 ± 0.01 angstrom, 0.9343 ± 0.0003 g/cm3, -53.663 ± 0.014 kJ/mol a molecule

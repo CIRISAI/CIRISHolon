@@ -54,3 +54,9 @@ git checkout FETCH_HEAD -- engine/kernel/water_runs/ice/shares/1
 ```
 
 No two shares write one file, so the folders never meet.
+
+## Folder 8
+
+`shares/8/` is machine 31's: 24 strained second neighbours' steps, solved ahead of the list's order, and then
+`share_8.list`, what share 0 had left when machine 9 had pushed nothing for half an hour (02:20 UTC, 28 December).
+A unit that another machine solves too is read once.

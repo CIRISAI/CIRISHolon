@@ -11,7 +11,7 @@ takes a number from here. The forming is on trial.
 | the law's miss at ice's places, one table | read on 1379 lines |
 | the first forming with ice's rows | F1 to F4 read; F2 misses its bar |
 | the turning's spring, I6 to I8 | two of five waters |
-| the second forming, at half more of the list | F1 to F3 read; F4 walks |
+| the second forming, at half more of the list | F1 to F4 read; F2 misses its bar |
 | the forming at the whole list | waits for the list |
 
 ## The law's miss at ice's own places
@@ -120,7 +120,7 @@ beside it.
 | the formed law less law 7 | 0.014 ± 0.007 | -0.0006 ± 0.0004 | -0.071 ± 0.022 |
 
 - **The formed law's ice is law 7's ice.** Both laws read on one walk's places, over eight walks, differ by
-  −0.0085 ± 0.0001 kJ/mol a molecule in energy and 1.05 ± 0.06 MPa in the push on the sides. By law 7's stiffness
+  −0.0085 ± 0.0001 kJ/mol a molecule in energy and 1.05 ± 0.06 MPa in the push on the sides, outward. By law 7's stiffness
   at 235 K, 9.4 GPa, 1 MPa is 0.01% of the density.
 - The walks' own difference in energy, −0.071 ± 0.022, is eight times the difference on one walk's places. It is the
   walks' slow drift, which blocks of 10 ps do not see, and no reading of the laws: two seeds of law 7 stand 0.05
@@ -147,6 +147,19 @@ rows, and 190 rows are held out by the same rule.
 
 The two columns are read on different held-out rows: the rule keeps a held place held, and new places join it. The
 gain grows with the rows, and the liquid does not pay for it.
+
+**F4 of the second forming**, the same seeds and sides (`node f4.mjs trial2`). Law 7's walks are the first forming's,
+bit for bit the same start and clock.
+
+| ice at 240 K, nothing pushes on its sides | side, Å | density, g/cm3 | energy, kJ/mol a molecule |
+|---|---|---|---|
+| law 7 | 22.099 ± 0.004 (seeds 0.011) | 0.9350 ± 0.0002 (seeds 0.0005) | -53.659 ± 0.012 (seeds 0.026) |
+| the formed law | 22.106 ± 0.005 (seeds 0.013) | 0.9343 ± 0.0003 (seeds 0.0007) | -53.660 ± 0.012 (seeds 0.001) |
+| the formed law less law 7 | 0.008 ± 0.006 | -0.0007 ± 0.0003 | -0.000 ± 0.017 |
+
+On one walk's places, over eight walks, the formed law less law 7 is −0.0078 ± 0.0001 kJ/mol a molecule and
+2.91 ± 0.08 MPa on the sides, outward, where the first forming read 1.05. By 9.4 GPa that is 0.03% off the density,
+under what these walks see. The solves ask for some 60 to 75 MPa.
 
 ## The turning's spring: I6, I7 and I8
 

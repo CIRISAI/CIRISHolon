@@ -1,0 +1,5 @@
+# the first list of 360 fours and 480 more, ice at 240 K and the liquid at 300 K in turn, another seed
+import json,sys
+src=open('../cloud/fours.py').read().split("def one(P):")[0]; src=src.replace("default_rng(1228)","default_rng(1229)").replace("range(360)","range(360,840)").replace("nm=('rest','ice240','liq300')[i%3]","nm=('ice240','liq300')[i%2]").replace("kind='star' if (i//3)%4==3 else 'path'","kind='star' if (i//2)%4==3 else 'path'"); assert src.count('1229')==1 and src.count('range(360,840)')==1 and src.count("('ice240','liq300')[i%2]")==1 and src.count('(i//2)%4==3')==1
+exec(src); A='/tmp/claude-0/s/584917408965/scratchpad/tmp/gap/iceread/engine/kernel/water_runs'; new=places(A); old=json.load(open('../cloud/list.json')); full=[dict(i=r['i'],name=r['name'],kind=r['kind'],stars=r['stars'],paths=r['paths'],P=[[[round(v,7) for v in a] for a in w] for w in r['P']]) for r in old+new]
+json.dump(full,open('list2.json','w'),separators=(',',':')); from collections import Counter; print(len(full),Counter((r['name'],r['kind']) for r in full))

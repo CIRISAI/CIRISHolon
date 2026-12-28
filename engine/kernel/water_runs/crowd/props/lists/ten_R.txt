@@ -1,0 +1,8 @@
+ten i100w2204_1 100 60 11 --ice --side 22.04 --seed 7529 --from 10
+ten i100w2204_2 100 60 12 --ice --side 22.04 --seed 7530 --from 10
+ten i100w2220_1 100 60 11 --ice --side 22.20 --seed 7531 --from 10
+ten i100w2220_2 100 60 12 --ice --side 22.20 --seed 7532 --from 10
+ten j100w2204_1 100 80 11 --ice --side 22.04 --count 1200 --seed 7533 --from 20
+ten j100w2204_2 100 80 12 --ice --side 22.04 --count 1200 --seed 7534 --from 20
+ten j100w2220_1 100 80 11 --ice --side 22.20 --count 1200 --seed 7535 --from 20
+ten j100w2220_2 100 80 12 --ice --side 22.20 --count 1200 --seed 7536 --from 20

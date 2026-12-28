@@ -267,7 +267,7 @@ point where nothing pushes takes an error of 0.0003 g/cm3.
 
 | reading | at a step of zero | slope, g/cm3 a fs | chi squared, one degree | beside |
 |---|---|---|---|---|
-| density where nothing pushes | 0.9241 ± 0.0004 | -0.00086 | 25.0 | T4's 0.925 ± 0.002; the trial's 0.92513 ± 0.00055 |
+| density where nothing pushes | 0.9241 ± 0.0004 | -0.00086 | 25.0 | T4 0.925 ± 0.002; trial 0.92513 ± 0.00055 |
 | density at 22.0 A | 0.9299 ± 0.0001 | -0.00093 | 1.3 | the trial's 0.93011 ± 0.00068 |
 | density at 22.3 A | 0.9203 ± 0.0004 | -0.00072 | 2.9 | the trial's 0.91958 ± 0.00038 |
 

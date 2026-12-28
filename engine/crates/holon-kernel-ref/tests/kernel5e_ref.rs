@@ -49,7 +49,7 @@ fn near(a: f64, b: f64, bar: f64, what: &str) {
 
 /// The seventeen kept readings.
 fn kept(s: &Module) -> [f64; 17] {
-    std::array::from_fn(|k| s.u.m.g_read(28 + k as i32))
+    std::array::from_fn(|k| s.u.m.g_read(30 + k as i32))
 }
 
 #[test]
@@ -67,7 +67,7 @@ fn b_the_sums_move_no_place() {
     let a = all();
     let digest = FIELDS.iter().position(|f| *f == "g_digest").expect("a field");
     let mut same = 0;
-    for name in &NAMES[..6] {
+    for name in &NAMES[..7] {
         let steps = pins::spread::script(name);
         let mut plain = pins::spread::module(&a.l);
         let old = run_steps(&mut plain, &steps, &a.h, |_, _| ());
@@ -86,7 +86,7 @@ fn b_the_sums_move_no_place() {
             }
         }
         // the readings past 27 are 0.0 where the sums are clear
-        assert!((28..46).all(|k| plain.u.m.g_read(k) == 0.0), "{name}: a kept reading stands where sums is clear");
+        assert!((30..48).all(|k| plain.u.m.g_read(k) == 0.0), "{name}: a kept reading stands where sums is clear");
     }
     println!("E0 (b): {same} fields of S5g's six scripts under the sums; every field but the spread's digest is S5g's");
 }

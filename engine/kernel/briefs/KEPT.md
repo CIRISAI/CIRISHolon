@@ -90,22 +90,24 @@ The lead's choices on the design's eight open points stand in `water_runs/notes/
 with two functions changed. `build_s5e.sh` is `build_s5g.sh` on it and writes `kernel_s5e.wasm`. The memory is S5g's
 5,300 pages.
 
-**B2. The words.** Past S5g's last word, which ends at byte 368 of `$GW5`:
+**B2. The words.** Past the 512 bytes of S5g's words in `$GW5`, whose bytes 368 to 383 hold the rates of the
+baths' noise since the tier's third edition:
 
 | bytes | word | each pass of B3 adds, over the molecules ascending | `g_read` |
 |---|---|---|---|
-| 368 | four f64 | `(w_q · w_q) · num_q` | 28 to 31 |
-| 400 | four f64 | `num_q` | 32 to 35 |
-| 432 | four f64 | `den_q` | 36 to 39 |
-| 464 | four f64 | `w_q · w_q` | 40 to 43 |
-| 496 | one i64 | 1, once a pass | 44 |
+| 512 | four f64 | `(w_q · w_q) · num_q` | 30 to 33 |
+| 544 | four f64 | `num_q` | 34 to 37 |
+| 576 | four f64 | `den_q` | 38 to 41 |
+| 608 | four f64 | `w_q · w_q` | 42 to 45 |
+| 640 | one i64 | 1, once a pass | 46 |
 
 **B3. `g_finish(read)`.** For each molecule, after `F5`: where `read` is set, `num` and `den` are formed as S5g
 forms them under `g_own` (zero where a width is not over zero). Then, `q` from 0 to 3, the four sums of B2 take
 theirs in the table's order, each `sum = sum + x`. Then, under `g_own` alone, the molecule's eight own sums forget and
 take theirs as in S5g. After the last molecule, where `read` is set, the count gains 1. `g_start` clears the words.
-**B4. `g_read(k)`**: 28 to 43 the f64 at `368 + 8 (k − 28)`; 44 the count as an f64; 0.0 past 44.
-**B5. The digest** reads the page's 63 words past the refusals, as S5g's, so it holds the sums.
+**B4. `g_read(k)`**: 30 to 45 the f64 at `512 + 8 (k − 30)`; 46 the count as an f64; 0.0 past 46. 28 and 29 are
+the rates of the noise.
+**B5. The digest** reads the page's 63 words past the refusals, as S5g's, and then the 17 kept words.
 **B6. The module of the pass.** `row5e.mjs fold DIR` lays `row5s.mjs`'s folder, then `src_s5n/9v_count5.wat` and
 `src_s5e/`'s three files. `build_s5v.sh OUT --law DIR` puts the book's page past page 5,300.
 **B7. The host's arithmetic**, `kept5e.mjs`, for a read of `n` passes and `N` molecules, `Δ` over the read:

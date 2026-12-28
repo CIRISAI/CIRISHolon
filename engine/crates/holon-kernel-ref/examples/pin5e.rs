@@ -6,7 +6,7 @@
 //! cargo run --release -p holon-kernel-ref --example pin5e -- --print   # every script, and nothing written
 //! ```
 //!
-//! The scripts are `pin5g`'s six, each with the kept sums read at its end, and `sums`, which reads them after a
+//! The scripts are `pin5g`'s seven, each with the kept sums read at its end, and `sums`, which reads them after a
 //! step, under given widths, under the molecules' own, under the classical walk's looks, under a beat and after a new
 //! start. Every script runs on a new instance whose referee has `sums` set (`Mirror::g_kept`). The records' fields
 //! are `pin5g`'s. `tests/kernel5e_ref.rs` takes this file as a module. It refuses to run without `--release`.
@@ -24,10 +24,10 @@ pub mod spread;
 pub use spread::{hashes, run_steps, Laid, Run, FIELDS, KERNEL, WIDTHS};
 
 /// The scripts, in the order of the pins.
-pub const NAMES: [&str; 7] = ["zero", "spread", "three", "own", "spring", "refuse", "sums"];
+pub const NAMES: [&str; 8] = ["zero", "spread", "three", "own", "spring", "refuse", "noise", "sums"];
 /// The first and the last of the kept readings of `g_read`, and the first past them.
-pub const FIRST: i32 = 28;
-pub const LAST: i32 = 44;
+pub const FIRST: i32 = 30;
+pub const LAST: i32 = 46;
 
 fn call(name: &'static str, args: &[Arg]) -> Step {
     Step { name, args: args.to_vec(), reads: Reads::Plain }

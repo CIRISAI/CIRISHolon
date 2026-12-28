@@ -19,12 +19,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 // past g_base(): the words' offsets, and the regions
 export const WORD = { refusals: 0, why: 4, mode: 8, kind: 12, baths: 16, every: 20, own: 24, n: 28, started: 320 };
 export const KEPT = 0x10000, PLUS = 0x30000, MINUS = 0x50000, SIDE = 0x70000, DRAW = 0x90000, OWN = 0xB0000;
-export const HOME = 0xD0000, PAGES = 5300, FIRST = 5058;
+export const HOME = 0xD0000, NOISE = 0xE0000, PAGES = 5300, FIRST = 5058;
 // the readings of g_read by their names
 export const READ = { looks: 0, gap: 1, gap2: 2, vs: 3, v: 4, heats: [5, 6, 7, 8], sums: [9, 10, 11, 12], count: 13,
   widths: [14, 15, 16, 17], action: 18, moments: [19, 20, 21], mass: 22, shifts: [23, 24, 25, 26], hold: 27,
+  rates: [28, 29],
   // the kept sums, a kind each: of w^2 num, of num, of den, of w^2; and the count of their passes (KEPT.md B2)
-  kept: [28, 29, 30, 31], springs: [32, 33, 34, 35], squares: [36, 37, 38, 39], wide: [40, 41, 42, 43], passes: 44 };
+  kept: [30, 31, 32, 33], springs: [34, 35, 36, 37], squares: [38, 39, 40, 41], wide: [42, 43, 44, 45], passes: 46 };
 
 const file = join(here, 'pins5e.json');
 export const pins = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
@@ -130,14 +131,16 @@ export function column(m, nz, kelvin, { side = BOX[0], rise = BOX[1], head = BOX
 export const freeWidths = ({ X }, kelvin) => [READ.mass, ...READ.moments]
   .map((k) => X.g_wide(0.0, X.g_read(k), kelvin));
 // the spread begun on the scene that stands: { kind, seed, widths: four squares, 'free' or 'own', kelvin, keep, hold,
-// every, mode }
+// every, mode, bath: the two rates of the baths' noise, a ps, travel's and the turnings' }
 export function spread(m, { kind = 1, seed = 1, widths = [0, 0, 0, 0], kelvin = 300, keep = 200, hold = 1.0,
-  every = 0, mode = 1 } = {}) {
+  every = 0, mode = 1, bath = [0, 0] } = {}) {
   const { X } = m;
   need(X.g_start(kind, seed) === X.m_n(), 'g_start', m);
   if (widths === 'own') need(X.g_own(1, kelvin, keep) === 0, 'g_own', m);
   else need(X.g_widths(...(widths === 'free' ? freeWidths(m, kelvin) : widths)) === 0, 'g_widths', m);
   need(X.g_baths(1, hold) === 0, 'g_baths', m);
+  // a module of the second edition has no g_noise, and its baths are the rates of zero
+  if (X.g_noise || bath.some((x) => x !== 0)) need(X.g_noise(...bath) === 0, 'g_noise', m);
   need(X.g_every(every) === 0, 'g_every', m);
   need(X.g_mode(mode) === 0, 'g_mode', m);
   return m;

@@ -25,7 +25,7 @@ pub use seven::five::{Run, KERNEL};
 pub use seven::Laid;
 
 /// The scripts, in the order of the pins.
-pub const NAMES: [&str; 6] = ["zero", "spread", "three", "own", "spring", "refuse"];
+pub const NAMES: [&str; 7] = ["zero", "spread", "three", "own", "spring", "refuse", "noise"];
 /// A record's fields.
 pub const FIELDS: [&str; 9] =
     ["ret", "m_steps", "m_state_digest", "m_e_pot", "m_e_kin", "g_digest", "g_refusals", "g_why", "side"];
@@ -76,6 +76,9 @@ fn widths(w: [f64; 4]) -> Step {
 }
 fn baths(hold: f64) -> Step {
     call("g_baths", &[I(1), F(hold)])
+}
+fn noise(g0: f64, g1: f64) -> Step {
+    call("g_noise", &[F(g0), F(g1)])
 }
 fn own(on: i32, t: f64, keep: f64) -> Step {
     call("g_own", &[I(on), F(t), F(keep)])
@@ -173,6 +176,24 @@ pub fn script(name: &str) -> Vec<Step> {
             reads(&mut v, 5..9);
         }
         "refuse" => refuse(&mut v),
+        // the third edition (water_runs/notes/BATHS.md, B8'): the four baths draw noise, 40 steps at rates of 10 and
+        // 40 a ps; then one kind's rate at 0.0, the classical walk, the drift free, and the rates' bounds
+        "noise" => {
+            v.push(noise(10.0, 40.0));
+            liquid(&mut v);
+            v.push(one("k_steps", 2));
+            v.extend([start(1, 31), widths(WIDTHS), baths(0.25), noise(10.0, 40.0)]);
+            v.extend([one("g_every", 4), one("g_mode", 1)]);
+            v.extend([1, 7, 32].map(|n| one("k_steps", n)));
+            reads(&mut v, (5..14).chain(23..30));
+            v.extend([noise(0.0, 40.0), one("k_steps", 3), noise(10.0, 0.0), one("k_steps", 3)]);
+            reads(&mut v, (5..14).chain(23..30));
+            v.extend([noise(10.0, 40.0), one("g_mode", 2), one("k_steps", 5), one("k_hold", 0), one("k_steps", 2)]);
+            v.extend([noise(-1.0, 0.0), noise(0.0, 2000.0), noise(f64::NAN, 1.0), noise(1.0, f64::NAN)]);
+            v.extend([noise(1000.0, 1000.0), one("k_steps", 1), baths(0.0), one("k_steps", 1)]);
+            v.extend([noise(0.0, 0.0), one("k_steps", 2), call("g_digest", &[])]);
+            reads(&mut v, (5..14).chain(23..30));
+        }
         _ => panic!("no script {name}"),
     }
     v
@@ -262,6 +283,7 @@ pub fn export(s: &mut Module, h: &Hashes, t: &Step) -> Cell {
             "g_widths" => m.g_widths(f(0), f(1), f(2), f(3)),
             "g_own" => m.g_own(i(0), f(1), f(2)),
             "g_baths" => m.g_baths(i(0), f(1)),
+            "g_noise" => m.g_noise(f(0), f(1)),
             "g_every" => m.g_every(i(0)),
             "g_spring" => m.g_spring(f(0)),
             "g_fill" => m.g_fill(i(0), i(1)),

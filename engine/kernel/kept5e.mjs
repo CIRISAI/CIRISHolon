@@ -11,7 +11,7 @@ export const KB = 0.0083144626, ACCEL = 100.0;
 export const WAYS = [3, 1, 1, 1];
 // g_read by its names (scripts5e.mjs, READ)
 export const READ = { looks: 0, gap: 1, heats: [9, 10, 11, 12], count: 13, action: 18, moments: [19, 20, 21], mass: 22,
-  first: 28, passes: 44 };
+  first: 30, passes: 46 };
 
 // ---- marks --------------------------------------------------------------------------------------------------------
 // what the page holds now: the sixteen sums, their passes, the looks, the gap's sum, the four heats' sums and count

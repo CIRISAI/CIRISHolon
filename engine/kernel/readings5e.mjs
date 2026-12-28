@@ -1,115 +1,98 @@
 // The readings of the kept sheet's pass, in the shape that the sheet's builder takes (examples/sheet5v.rs), and the
 // record of every row: its K, its widths, its springs and S7's ratio (briefs/KEPT.md, task 6).
-// usage: node readings5e.mjs [--row DIR] [--out DIR] [--B FILE] [--classical FILE] [--plant classical_B]
-//   --row DIR        the pass's folder, water_runs/sheet/pass
-//   --out DIR        water_runs/sheet/out: readings.json, rows.json and rows.txt
-//   --B FILE         virial5e.mjs's rows, water_runs/sheet/B.json
-//   --classical FILE law 7's classical readings, s5s_runs/press/readings.json: the flow's three conductivities are
-//                    taken from it, and its rows stand beside this pass's in rows.txt
-// What is read here and how:
-//   the walk's own temperature of a row is the places' own, the mean over the read's blocks of its unit's `kept`;
-//   `cool`, the walk's own temperature over the bath's, is formed from the liquid's rows and the hottest box of this
-//   pass and written to <row>/warm.json, where row5j.mjs's reading takes it for R2, R3 and R6;
-//   an energy is the unit's E(), which holds K, less 6 k (t - T'), as row5j.mjs takes it from a row's energy;
+// usage: node readings5e.mjs [--row DIR] [--out DIR] [--root DIR] [--plant classical_B]
+//   --row DIR    the law's folder, water_runs/sheet/pass: every unit of its list, read
+//   --out DIR    <row>/out: readings.json, rows.json and rows.txt
+//   --root DIR   law 7's units F, water_runs/sheet/root7 (melt5e.mjs)
+// What is read here and how. Every number is walked under the folder's own law, but for law 7's classical melting and
+// its units F, where the path of the free energies starts, and the spans, the boxes and the slabs of places5e.json:
+//   a record of another law, edition or scale than the folder's is refused (pass5e.mjs, getter);
+//   a row stands at its bath's temperature, where the baths of the fourth edition hold the places; its energy is the
+//   unit's E(), which holds K, less 3 k (t - T), what the looks' heat of the travel stands over the bath's;
 //   R1 is the warm ice's, R1w.json; W4's share is 1 less the slope of its cells' rise by its side, R1w's;
 //   R2 and W4 hand their rows under the melting; R7 is the fronts' where their bar is met, else the free energies';
-//   B is the own widths' and the flow is the classical pass's, and `flow_from` says so.
+//   B is the unit B's, own widths; the flow's three conductivities are the units R5, R4 and W3, walks of this law with no
+//   spread, at the classical walk's own temperature, which its unit `warm` reads.
 // No number of this file is read from water, and real water is set beside none.
 import fs from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { melting } from './melt5e.mjs';
+import * as M5 from './melt5e.mjs';
+import * as P5 from './pass5e.mjs';
 import { KB } from './kept5e.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2);
 const flag = (name, or) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : or);
 const SHEET = join(here, 'water_runs', 'sheet'), ROW = resolve(flag('--row', join(SHEET, 'pass')));
-const OUT = resolve(flag('--out', join(SHEET, 'out'))), PLANT = flag('--plant', null);
-const classical = JSON.parse(fs.readFileSync(resolve(flag('--classical', join(here, 's5s_runs', 'press',
-  'readings.json'))), 'utf8'));
+const OUT = resolve(flag('--out', join(ROW, 'out'))), PLANT = flag('--plant', null), FOLDER = P5.folderOf(ROW);
+if (!FOLDER) throw new Error(`${ROW} holds no law.json: begin.sh makes a law's folder`);
+const TRIAL = FOLDER.scale !== 1 ? `a trial at ${FOLDER.scale} of the spans: no number of it is a reading` : null;
 const P = JSON.parse(fs.readFileSync(join(SHEET, 'places5e.json'), 'utf8'));
 const mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
 const sem = (v) => (v.length < 2 ? NaN : Math.sqrt(v.reduce((a, x) => a + ((x - mean(v)) ** 2), 0)
   / (v.length * (v.length - 1))));
 const parts = (v) => (v.length < 10 ? v : Array.from({ length: Math.floor(v.length / 5) },
   (_, i) => mean(v.slice(5 * i, (5 * i) + 5))));
-const fileOf = (u) => join(ROW, `${u.replaceAll(':', '_')}.json`), fx = (x, k = 3) => (Number.isFinite(x) ? x.toFixed(k) : 'none');
-const done = (u) => !u.startsWith('W') || fs.existsSync(fileOf(u).replace(/json$/, 'done'));
-const get = (u) => (fs.existsSync(fileOf(u)) && done(u) ? JSON.parse(fs.readFileSync(fileOf(u), 'utf8')) : null);
+const fx = (x, k = 3) => (Number.isFinite(x) ? x.toFixed(k) : 'none');
+const get = P5.getter(ROW);
 const out = [], say = (s) => { out.push(s); console.log(s); };
+say(`the folder's law ${FOLDER.digest}, edition ${FOLDER.edition}, module ${FOLDER.sha256.slice(0, 12)}${TRIAL ? `; ${TRIAL}` : ''}`);
 
 // ---- a row's record from its unit's `kept` ------------------------------------------------------------------------
 // the blocks of the read at a bath: the last `nb` of the last bath at T
 function keptOf(j, T, nb) {
   const seg = j.kept.segments.filter((s) => s.T === T).at(-1), B = seg.blocks.slice(-nb), four = [0, 1, 2, 3];
   const of = (f) => mean(B.map(f)), by = (key) => four.map((q) => of((b) => b[key][q]));
-  return { t: of((b) => b.t), t_err: sem(parts(B.map((b) => b.t))), K: of((b) => b.K), K_err: sem(parts(B.map((b) => b.K))),
+  return { t: T, leap: of((b) => b.leap), K: of((b) => b.K), K_err: sem(parts(B.map((b) => b.K))),
     springs: by('k'), widths: by('a'), heats: by('heats'), still: by('still'), phi: of((b) => b.phi),
     own: of((b) => b.own), ratio: seg.ratio, blocks: B.length };
 }
 const rows = [];   // every row's record
 const note = (unit, of, T, k, more = {}) => rows.push({ unit, of, T, ...k, ...more });
 
-// ---- the walk's own temperature over the bath's -------------------------------------------------------------------
-const liquid = ['R3:5:0', 'R3:5:1', 'R3:10:0', 'R3:10:1'].map(get).filter(Boolean);
-function cooled() {
-  const at = new Map();
-  for (const j of liquid) for (const x of j.temps) {
-    const k = keptOf(j, x.T, x.read.length);
-    at.set(x.T, [...(at.get(x.T) ?? []), k.t / x.t]);
-  }
-  const hot = get('W1:0.03');
-  if (hot) { const r = hot.rows[0], k = keptOf(hot, r.T, r.blocks.length); at.set(r.T, [k.t / r.t]); }
-  return [...at].sort((a, b) => a[0] - b[0]).map(([t, c]) => ({ name: `the walk at ${t} K`, t, c: mean(c),
-    c_err: c.length > 1 ? sem(c) : 0.0 }));
-}
-const places = cooled();
-if (places.length >= 3) fs.writeFileSync(join(ROW, 'warm.json'), `${JSON.stringify({ unit: 'warm', scale: 1,
-  how: 'the places\' own temperature over the bath\'s, from the pass\'s own rows (readings5e.mjs)', places })}\n`);
-const cool = places.map((p) => [p.t, p.c, p.c_err]);
-say(`the walk's own temperature over the bath's: ${cool.map(([t, c]) => `${t} K ${fx(c, 4)}`).join(', ')}`);
+// ---- how much cooler than its bath the classical walk stands -----------------------------------------------------------
+const warm = get('warm'), cool = (warm?.places ?? []).map((p) => [p.t, p.c, p.c_err]);
+if (cool.length) say(`the classical walk's own temperature over its bath's: ${cool.map(([t, c]) => `${fx(t, 0)} K ${fx(c, 4)}`).join(', ')}`);
 
 // ---- the melting --------------------------------------------------------------------------------------------------
-const free = melting(ROW);
+const free = M5.melting(ROW, resolve(flag('--root', P5.ROOT)));
+M5.lines(free).forEach((l) => say(l));
 if (free.T !== null) {
-  fs.writeFileSync(join(ROW, 'melt.json'), `${JSON.stringify({ unit: 'melt', scale: 1, T: free.T, err: free.err,
-    how: 'the free energies: what the spread adds to ice less what it adds to the liquid, on law 7\'s classical 284 '
-      + '± 4 K; the error is that of the spread\'s move', moved: free.moved,
-    rows: free.rows.map((r) => ({ T: r.t, d: r.d, err: r.err })) })}\n`);
-  for (const r of free.rows) {
-    say(`F ${r.T} K: the spread adds ${fx(r.ice.add)} ± ${fx(r.ice.err)} kJ/mol to a molecule of ice and `
-      + `${fx(r.liq.add)} ± ${fx(r.liq.err)} to one of the liquid`);
-  }
-  say(`by the free energies the ice melts at ${fx(free.T, 1)} ± ${fx(free.err, 1)} K, ${fx(free.moved, 1)} K from the `
-    + `classical 284 K; bar: the error of the move at most 3 K, ${free.err <= 3.0 ? 'met' : 'MISSED'}`);
+  M5.write(ROW, free, FOLDER.scale);
+  say(`the bar on the free energies: the error of the move at most 3 K, ${free.err <= 3.0 ? 'met' : 'MISSED'}`);
 }
 
 // ---- the row's reading, row5j.mjs's -------------------------------------------------------------------------------
 process.argv.push('--row', ROW);
 const R5 = await import('./row5e.mjs'), { quieter } = await import('./press5v.mjs');
 const fronts = fs.readdirSync(ROW).map((f) => /^R6_([\d.]+)\.json$/.exec(f)?.[1]).filter(Boolean).map(Number);
-const R = R5.reading(get, fronts);
+const R = R5.reading((u) => (u === 'warm' ? null : u === 'melt' ? (free.T !== null ? JSON.parse(fs.readFileSync(join(ROW, 'melt.json'), 'utf8')) : null)
+  : P5.atBath(get(u))), fronts);
 for (const b of R.bars) say(`${b.part} ${b.ok ? 'met' : 'MISSED'}: ${b.what}. ${b.text}`);
 const frontsMet = R.bars.some((b) => b.part === 'R7' && b.ok);
-const melt = frontsMet ? [R.T_m.mean, R.T_m.err, 'the fronts'] : free.T !== null && free.err <= 3.0
-  ? [free.T, Math.hypot(free.err, 4.0), 'the free energies'] : [284.0, 4.0, 'law 7\'s classical one: no bar of this pass is met'];
+let melt = frontsMet ? [R.T_m.mean, R.T_m.err, 'the fronts'] : free.T !== null && free.err <= 3.0
+  ? [free.T, Math.hypot(free.err, M5.CLASSICAL.err), 'the free energies'] : null;
+// Where neither bar is met no other law's melting takes the place. A trial goes on with what the free energies say
+if (!melt && !TRIAL) { say('R7 MISSED: neither the fronts nor the free energies meet their bar, and no sheet is formed'); process.exitCode = 1; }
+if (!melt) melt = free.T !== null && free.T > 200 && free.T < 330 ? [free.T, 5.0, 'the free energies, their bar missed'] : [270.0, 5.0, 'the middle of the temperatures walked: a trial\'s'];
 say(`R7, where the ice melts: ${fx(melt[0], 1)} ± ${fx(melt[1], 1)} K, by ${melt[2]}`);
-const walks = (t) => {
-  if (!cool.length) return t;
+// the classical walk's temperature over its bath's at t
+const cooler = (t) => {
+  if (!cool.length) return 1.0;
   const k = cool.findIndex((q) => t <= q[0]), [a, b] = k < 0 ? [cool.at(-1), cool.at(-1)] : [cool[Math.max(0, k - 1)], cool[k]];
-  return t * (a === b ? a[1] : a[1] + (((t - a[0]) / (b[0] - a[0])) * (b[1] - a[1])));
+  return (a === b ? a[1] : a[1] + (((t - a[0]) / (b[0] - a[0])) * (b[1] - a[1])));
 };
 
 // ---- the boxes, the slabs, the ice --------------------------------------------------------------------------------
 const W1 = [], W2 = [], missing = [];
-let sha = null, mass = null, law = null;
+let sha = null, mass = null;
 for (const key of Object.keys(P.places)) {
   const j = get(`W1:${key}`);
   if (!j) { missing.push(`W1:${key}`); continue; }
-  sha ??= j.kernel_sha256; mass ??= j.mass; law ??= j.law;
+  sha ??= j.kernel_sha256; mass ??= j.mass;
   for (const r of j.rows) {
     const k = keptOf(j, r.T, r.blocks.length), p = quieter(r);
-    const e = (r.e.mean / j.n) - (6.0 * KB * (r.t - k.t)), bar = P.bars.filter(([from]) => Number(key) >= from)
+    const e = (r.e.mean / j.n) - (3.0 * KB * (r.t - k.t)), bar = P.bars.filter(([from]) => Number(key) >= from)
       .map(([, mpa, part]) => mpa ?? part * Math.abs(p.mean)).at(-1);
     W1.push({ T: k.t, rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err], e: [e, r.e.err / j.n] });
     note(j.unit, 'W1', r.T, k, { rho: [r.rho.mean, r.rho.err], p: [p.mean, p.err], e: [e, r.e.err / j.n],
@@ -138,7 +121,8 @@ for (const [u, of] of [['R2:5:0', 'R2'], ['R3:5:0', 'R3']]) {
   if (j) for (const x of j.temps) note(u, of, x.T, keptOf(j, x.T, x.read.length), { e: [(x.e / j.n), x.e_err / j.n] });
 }
 // the warm ice: R1w.json, and the share that a held side's rise takes of a free growth
-const loose = get('R1w');
+const loose = fs.existsSync(P5.fileOf(ROW, 'R1w')) ? JSON.parse(fs.readFileSync(P5.fileOf(ROW, 'R1w'), 'utf8')) : null;
+if (loose) P5.mayWalk(FOLDER, { unit: 'R1w', digest: loose.digest, edition: loose.edition, scale: loose.scale });
 let R1 = null, share = null;
 if (loose) {
   const all = [...loose.sides, ...loose.talls], x = loose.sides.map((q) => Math.log(q.side));
@@ -154,9 +138,14 @@ if (loose) {
 } else missing.push('R1w');
 
 // ---- the second virial --------------------------------------------------------------------------------------------
-const Bfile = resolve(flag('--B', join(SHEET, 'B.json')));
-const Brows = fs.existsSync(Bfile) ? JSON.parse(fs.readFileSync(Bfile, 'utf8')).filter((q) => q.T <= 750) : [];
-const B = PLANT === 'classical_B' ? classical.B.map((q) => ({ T: q.T, B: q.B })) : Brows.map((q) => ({ T: q.T, B: q.B }));
+const Brows = (get('B')?.rows ?? []).filter((q) => q.T <= 750);
+if (!Brows.length) missing.push('B');
+const B = Brows.map((q) => ({ T: q.T, B: PLANT === 'classical_B' ? q.classical : q.B }));
+if (B.length) {
+  const past = Brows.filter((q) => q.T >= 400 && q.B[1] > 0.02 * Math.abs(q.B[0]));
+  say(`B, own widths: ${Brows.map((q) => `${q.T} K ${fx(q.B[0], 1)} ± ${fx(q.B[1], 1)}`).join(', ')} cm3/mol; the bar, 2% from 400 K on: `
+    + `${past.length ? `MISSED at ${past.map((q) => q.T).join(' ')} K` : 'met'}`);
+}
 // S5 on the pass: the thinnest box's push stands on rho R T (1 + B rho) with the B handed
 const thin = get('W1:0.03');
 if (thin && B.length) {
@@ -173,18 +162,29 @@ if (thin && B.length) {
   });
   say(`S5 on the pass ${worst <= 3.0 ? 'met' : 'MISSED'}: W1:0.03's push on rho R T (1 + B rho) with the B handed, `
     + `within three joint errors: ${lines.join('; ')}; ${fx(worst, 2)} errors at most`);
-  if (worst > 3.0) process.exitCode = 1;
+  if (worst > 3.0 && !TRIAL) process.exitCode = 1;
+}
+
+// ---- the flow's three conductivities, walks of this law with no spread ------------------------------------------------------
+const WMK = 16.6054, gas = get('W3');
+for (const [u, x] of [['R5', R.alpha_s], ['R4', R.alpha_l], ['W3', gas]]) if (!x) missing.push(u);
+if (!cool.length) missing.push('warm');
+const held = (a) => { const c = cooler(a.T); return [(a.kappa * WMK) / c, ((a.kappa * WMK) / c) * a.rel_err]; };
+const flow = R.alpha_s && R.alpha_l && gas ? { kIce: held(R.alpha_s), kLiq: held(R.alpha_l),
+  kVap: [gas.conduct.kappa / cooler(gas.conduct.t), gas.conduct.err / cooler(gas.conduct.t)], cIce: null, cLiq: null, cVap: null } : null;
+if (flow) {
+  const told = ([k, e]) => `${fx(k)} ± ${fx(e)} (${fx((100 * e) / k, 0)}%, ${e <= 0.1 * k ? 'its bar of 10% met' : 'its bar of 10% MISSED'})`;
+  say(`the conductivities, W/m/K: ice ${told(flow.kIce)}, the liquid ${told(flow.kLiq)}, steam ${told(flow.kVap)}`);
 }
 
 // ---- the readings -------------------------------------------------------------------------------------------------
 const under = (q) => q.T < melt[0];
-const readings = { law: `law ${law?.k ?? 7} of the module ${(sha ?? '').slice(0, 12)}, the spread walk`, T0: P.t0, mass,
+const readings = { law: `the law ${FOLDER.digest} on the module ${(sha ?? '').slice(0, 12)}, the spread walk${TRIAL ? `, ${TRIAL}` : ''}`, T0: P.t0, mass,
   W1, B, R3: (R.el ?? []).map((q, i) => ({ T: q.t, rho: [R.rho[i].mean, R.rho[i].err], e: [q.mean, q.err] })), W2, R1,
   R2: (R.es ?? []).map((q) => ({ T: q.t, e: [q.mean, q.err] })).filter(under),
   W4: { share, rows: W4rows.filter(under) }, R7: [melt[0], melt[1]],
-  flow: classical.flow, flow_from: 'law 7\'s classical pass, s5s_runs/press/readings.json: the three conductivities '
-    + 'are not walked under the spread',
-  region: { Tmin: 225, Tmax: 750, pmax: 100, ...P.region }, cool, melting_by: melt[2] };
+  flow, flow_from: 'the units R5, R4 and W3 of this pass: walks of this law with no spread',
+  region: { Tmin: 225, Tmax: 750, pmax: 100, ...P.region }, melting_by: melt[2], edition: FOLDER.edition, digest: FOLDER.digest };
 if (free.T !== null) readings.ice_over = free.rows.map((r) => ({ T: r.t, d: r.d, err: r.err }));
 fs.mkdirSync(OUT, { recursive: true });
 if (!R.el) missing.push('R3'); if (!R.es) missing.push('R2');
@@ -200,9 +200,9 @@ for (const r of rows) {
 const bad = rows.filter((r) => r.still.some((x) => Number.isFinite(x) && Math.abs(x - 1.0) > 0.05));
 say(`S7 on the pass: ${rows.length - bad.length} of ${rows.length} rows hold every kind's ratio within 0.05 of 1`
   + `${bad.length ? `; past it: ${bad.map((r) => `${r.unit} ${r.T} K`).join(', ')}` : ''}`);
-const warm = rows.filter((r) => r.heats.some((x, q) => Math.abs(x - r.T) > 1.0));
-say(`the heats: ${rows.length - warm.length} of ${rows.length} rows hold every kind's mean heat within 1 K of the bath's`
-  + `${warm.length ? `; past it: ${warm.map((r) => `${r.unit} ${r.T} K`).join(', ')}` : ''}`);
+const hot = rows.filter((r) => r.heats.some((x, q) => Math.abs(x - r.T) > 1.0));
+say(`the heats: ${rows.length - hot.length} of ${rows.length} rows hold every kind's mean heat within 1 K of the bath's`
+  + `${hot.length ? `; past it: ${hot.map((r) => `${r.unit} ${r.T} K`).join(', ')}` : ''}`);
 fs.writeFileSync(join(OUT, 'rows.json'), `${JSON.stringify(rows)}\n`);
 fs.writeFileSync(join(OUT, 'rows.txt'), `${out.join('\n')}\n`);
 if (missing.length) { console.log(`readings5e: no readings yet, none of ${missing.join(' ')}`); process.exit(2); }

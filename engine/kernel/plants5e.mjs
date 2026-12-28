@@ -42,9 +42,14 @@ const PLANTS = [
     'if (own && zero) {', 'H1'],
   ['row', 'the mode left off in a unit', "this.g('g_mode', 0, ASK.mode); s.mode = ASK.mode;", 's.mode = ASK.mode;',
     'S5'],
+  ['row', 'a law is heard on one side only', 'mean([1, -1].map((sg) => {', 'mean([1].map((sg) => {', 'N4'],
+  ['law', 'the last numbers of the record are not laid', 'rec.copy(to, at[0]);', 'rec.copy(to, at[0], 0, BYTES - 16);', 'N1'],
+  ['pass', 'a record of another law is taken', 'if (digest !== undefined && digest !== folder.digest)', 'if (digest === null)', 'N2'],
+  ['pass', 'a share loses its short units', 'b.sum += w; b.at.push(i);', 'b.sum += w; if (w > 20) b.at.push(i);', 'N3'],
+  ['melt', 'the two ends of a law are added with one sign', '0.5 * (x7.apart[0] - xn.apart[0])', '0.5 * (x7.apart[0] + xn.apart[0])', 'N5'],
 ];
 const FILES = { kernel: join(here, 'src_s5e', '9z_spread5.wat'), kept: join(here, 'kept5e.mjs'),
-  row: join(here, 'row5e.mjs') };
+  row: join(here, 'row5e.mjs'), law: join(here, 'law5e.mjs'), pass: join(here, 'pass5e.mjs'), melt: join(here, 'melt5e.mjs') };
 let missed = 0;
 for (const [where, name, from, to, tests] of PLANTS) {
   if (only.length && !only.includes(name)) continue;
@@ -63,7 +68,7 @@ for (const [where, name, from, to, tests] of PLANTS) {
     args.push('--kernel', wasm);
   } else if (where === 'kept') {
     made = join(build, `plant_kept5e_${process.pid}.mjs`); fs.writeFileSync(made, planted); env.KEPT5E = made;
-  } else { made = join(here, `row5e_planted_${process.pid}.mjs`); fs.writeFileSync(made, planted); args.push('--row5e', made); }
+  } else { made = join(here, `${where}5e_planted_${process.pid}.mjs`); fs.writeFileSync(made, planted); args.push(`--${where}5e`, made); }
   const g = spawnSync(process.execPath, args, { encoding: 'utf8', env });
   if (made) fs.rmSync(made, { force: true });
   const red = g.stdout.split('\n').filter((l) => l.startsWith('FAIL')).map((l) => l.slice(5).split(':')[0]);

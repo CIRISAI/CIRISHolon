@@ -1,17 +1,18 @@
-// Steam's second virial coefficient under law 7 on the spread (briefs/KEPT.md, choice 12): two waters at every
+// Steam's second virial coefficient under a law on the spread (briefs/KEPT.md, choice 12): two waters at every
 // distance and turn, as virial5s.mjs draws them. At each place a pair's weight is exp(-(W + Phi)/kT): W the mean of
 // the pair's energy with both waters laid to the two sides of their places by their own widths, over DRAWS draws of
 // coins, and Phi the own part of the springs' counts (kept5e.mjs).
-// usage: node virial5e.mjs [module.wasm] [--pairs n] [--seed n] [--classical FILE] [--to FILE]
-//   --pairs n         pairs drawn, 120,000
-//   --classical FILE  the classical readings, whose B of a million pairs the spread's move is added to;
-//                     s5s_runs/press/readings.json
-//   --to FILE         [{ T, B: [cm3/mol, its error], free: [...], moved: [...], classical: [...], first: [...] }]
+// usage: node virial5e.mjs [B] [--module FILE] [--pairs n] [--big n] [--seed n] [--to FILE | --out DIR [--scale S]]
+//   --pairs n     pairs drawn with their widths, 120,000
+//   --big n       pairs drawn by the same shells for the classical coefficient, 1,000,000: the spread's move is added
+//                 to it. The numbers are those of the module's own law, whichever it holds
+//   --to FILE     [{ T, B: [cm3/mol, its error], free: [...], moved: [...], classical: [...] }]
+//   B --out DIR   the pass's unit B: DIR/B.json with the rows, the law's digest and the edition; --scale times the pairs
 // A water's own springs here are the pair's own curvatures at its place: the second difference of the pair's energy
 // along each travel and about each of the water's own axes, by a step of STEP, the travel's the mean of three. The
 // walk forms them from the two sides' pushes; the two agree to the second order of a width. A spring that is not
 // over 0 leaves the free width and no count. `free` is the same with the free widths for all, the first order's
-// spread, and `first` the classical readings' own first order. A pair under 2.2 angstrom, one whose energy is
+// spread. A pair under 2.2 angstrom, one whose energy is
 // 60 kJ/mol or over, and one past 6 angstrom keep the classical weight. No number of this file is read from water.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -20,12 +21,15 @@ import { draws } from './grow5y.mjs';
 import * as G from './grow5s.mjs';
 import * as S from './scripts5s.mjs';
 import * as E from './kept5e.mjs';
+import * as P5 from './pass5e.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2);
 const flag = (name, or) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : or);
-const PAIRS = Number(flag('--pairs', 120000)), DRAWS = 8, STEP = 0.004, LOT = 2048;
-const m = G.opened(new WebAssembly.Module(readFileSync(argv.find((a) => a.endsWith('.wasm'))
-  ?? join(here, 'water_runs', 'sheet', 'kernel_row5e.wasm'))));
+const SCALE = Number(flag('--scale', 1)), PAIRS = Number(flag('--pairs', 120000)) * SCALE, BIG = Number(flag('--big', 1000000)) * SCALE, DRAWS = 8, STEP = 0.004, LOT = 2048;
+const WASM = flag('--module', join(here, 'water_runs', 'sheet', 'kernel_row5e.wasm')), EDITION = flag('--edition', null);
+const m = G.opened(new WebAssembly.Module(readFileSync(WASM)));
+const DIGEST = `0x${BigInt.asUintN(64, m.X.s_hash()).toString(16).padStart(16, '0')}`, OUT = argv[0] === 'B' ? flag('--out') : null;
+if (OUT) P5.mayWalk(P5.folderOf(OUT), { unit: 'B', digest: DIGEST, edition: EDITION, scale: SCALE });
 const { head } = S.lawOf(m), { E: KJ, L: A } = G.unitsOf(m), GAS = E.KB, NA = 0.602214076, HBAR = 0.0635077993;
 const TEMPS = [300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800];
 const SHELLS = [[2.2, 2.5, 0.05], [2.5, 3.2, 0.5], [3.2, 4.2, 0.2], [4.2, 6.0, 0.13], [6.0, 8.0, 0.05],
@@ -125,15 +129,26 @@ function spreadOf(list, a, coins) {
 const WHAT = ['classical', 'own', 'free', 'moved', 'movedFree'];
 const sums = Object.fromEntries(WHAT.map((k) => [k, SHELLS.map(() => TEMPS.map(() => [0, 0]))]));
 const drawn = SHELLS.map(() => 0), coin = () => (draw.u() < 0.5 ? -1 : 1);
-for (let done = 0; done < PAIRS; done += LOT) {
+// a lot of pairs by the shells: their places, and each one's shell and weight
+function lotOf(draw_) {
   const list = [], where = [];
   SHELLS.forEach(([from, to, part], s) => {
     for (let i = 0; i < Math.round(LOT * part); i++) {
-      const r = from + ((to - from) * draw.u()), dir = draw.unit(3);
-      list.push([...water([0, 0, 0], draw.unit(4)), ...water(dir.map((x) => (x * r) / A), draw.unit(4))]);
+      const r = from + ((to - from) * draw_.u()), dir = draw_.unit(3);
+      list.push([...water([0, 0, 0], draw_.unit(4)), ...water(dir.map((x) => (x * r) / A), draw_.unit(4))]);
       where.push([s, r * r * (to - from)]);
     }
   });
+  return { list, where };
+}
+// the classical coefficient of many pairs, drawn by a seed of its own
+const bigSums = SHELLS.map(() => TEMPS.map(() => [0, 0])), bigDrawn = SHELLS.map(() => 0), bigDraw = draws(1000 + Number(flag('--seed', 5)));
+for (let done = 0; done < BIG; done += LOT) {
+  const { list, where } = lotOf(bigDraw), u = energies(list);
+  where.forEach(([s, w], i) => { bigDrawn[s] += 1; TEMPS.forEach((T, t) => { const y = (Math.exp(-u[i] / (GAS * T)) - 1) * w; bigSums[s][t][0] += y; bigSums[s][t][1] += y * y; }); });
+}
+for (let done = 0; done < PAIRS; done += LOT) {
+  const { list, where } = lotOf(draw);
   const u = energies(list), near = [...where.keys()].filter((i) => where[i][0] < NEAR && u[i] < WALL);
   const some = near.map((i) => list[i]), k = springs(some, near.map((i) => u[i]));
   const coins = some.map(() => Array.from({ length: DRAWS }, () => [0, 1].map(() => Array.from({ length: 6 }, coin))));
@@ -158,28 +173,27 @@ for (let done = 0; done < PAIRS; done += LOT) {
     });
   });
 }
-const total = (v, t) => v.reduce(([a, b], s, k) => {
-  const mean = s[t][0] / drawn[k];
-  return [a + mean, b + (((s[t][1] / drawn[k]) - (mean * mean)) / drawn[k])];
+const total = (v, t, n = drawn) => v.reduce(([a, b], s, k) => {
+  const mean = s[t][0] / n[k];
+  return [a + mean, b + (((s[t][1] / n[k]) - (mean * mean)) / n[k])];
 }, [0, 0]);
 // past the last shell: the dipoles' mean, mu^4/(3 (kT)^2 r^6), and the pull's, C6/(kT r^6)
 const mu2 = ((2 * head.q * (up - head.seat)) ** 2) * KJ * (A ** 3), pull = head.c6 * KJ * (A ** 6);
 const last = (T) => ((((mu2 / (GAS * T)) ** 2) / 3) + (pull / (GAS * T))) / (3 * (SHELLS.at(-1)[1] ** 3));
-const big = JSON.parse(readFileSync(flag('--classical', join(here, 's5s_runs', 'press', 'readings.json')), 'utf8')).B;
 const K = -2 * Math.PI * NA, rows = TEMPS.map((T, t) => {
   const of = (what, whole = true) => {
-    const [a, va] = total(sums[what], t);
+    const [a, va] = what === 'big' ? total(bigSums, t, bigDrawn) : total(sums[what], t);
     return [K * (a + (whole ? last(T) - ((SHELLS[0][0] ** 3) / 3) : 0)), -K * Math.sqrt(va)];
   };
-  const pairs = big.find((q) => q.T === T), [moved, movedFree] = [of('moved', false), of('movedFree', false)];
-  const on = (mv) => (pairs ? [pairs.B[0] + mv[0], Math.hypot(pairs.B[1], mv[1])] : null);
-  return { T, B: on(moved) ?? of('own'), free: on(movedFree) ?? of('free'), moved, classical: pairs?.B ?? of('classical'),
-    first: pairs?.counted ?? null, here: { classical: of('classical'), own: of('own'), free: of('free') } };
+  const pairs = of('big'), [moved, movedFree] = [of('moved', false), of('movedFree', false)];
+  const on = (mv) => [pairs[0] + mv[0], Math.hypot(pairs[1], mv[1])];
+  return { T, B: on(moved), free: on(movedFree), moved, classical: pairs, here: { classical: of('classical'), own: of('own'), free: of('free') } };
 });
-console.log(`steam's second virial coefficient under law 7, cm3/mol; ${drawn.reduce((a, b) => a + b)} pairs, the `
-  + `spread's move on them added to the classical of the readings; the masses ${KINDS.map((x) => x.toFixed(4)).join(' ')}`);
-console.log('    T, K    classical         own widths          free widths        the first order');
+console.log(`steam's second virial coefficient under the law ${DIGEST}, cm3/mol; ${drawn.reduce((a, b) => a + b)} pairs, the `
+  + `spread's move on them added to the classical of ${bigDrawn.reduce((a, b) => a + b)}; the masses ${KINDS.map((x) => x.toFixed(4)).join(' ')}`);
+console.log('    T, K    classical         own widths          free widths');
 const two = ([y, e]) => `${y.toFixed(1).padStart(9)} ± ${e.toFixed(1).padEnd(6)}`;
-for (const r of rows) console.log(`  ${String(r.T).padStart(5)}  ${two(r.classical)} ${two(r.B)} ${two(r.free)} `
-  + `${r.first ? two(r.first) : ''}`);
+for (const r of rows) console.log(`  ${String(r.T).padStart(5)}  ${two(r.classical)} ${two(r.B)} ${two(r.free)}`);
 if (flag('--to')) writeFileSync(flag('--to'), `${JSON.stringify(rows)}\n`);
+if (OUT) writeFileSync(P5.fileOf(OUT, 'B'), `${JSON.stringify({ unit: 'B', digest: DIGEST, edition: EDITION, scale: SCALE, kernel_sha256: P5.shaOf(WASM),
+  pairs: [drawn.reduce((a, b) => a + b), bigDrawn.reduce((a, b) => a + b)], rows })}\n`);

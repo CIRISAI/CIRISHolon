@@ -2,6 +2,7 @@
 // classical end, the thin end, the book under the spread, the host's refusals and the cost.
 // usage: node gate5e.mjs [--kernel FILE] [--pass FILE] [--row5e FILE] [--only E0,S1,...] [--no-cost]
 //   --kernel  the fork's module, kernel_s5e.wasm          --pass   the pass's module, water_runs/sheet/kernel_row5e.wasm
+//   --law5e, --pass5e, --melt5e   those files, or a planted copy
 //   --row5e   the law's program, row5e.mjs; the arithmetic is kept5e.mjs, or the file that KEPT5E names
 // A line a test: PASS or FAIL, the test, its bar and its reading. The exit code is 1 where a line fails.
 // The springs' scene is T2's of SPREAD.md: 120 waters free of each other, each in its own spring, 240 K, a step of
@@ -214,6 +215,71 @@ function cost() {
     + `is ${(b / a).toFixed(2)} of kernel_s5s.wasm's, ${a.toFixed(1)} ms, at most 2.2; the median of five processes each`);
 }
 
+// ---- N1 to N5: another law's numbers, its folder and its list (KEPT.md, part 8) ---------------------------------------
+const node = (args, env = {}) => { const g = spawnSync(process.execPath, args, { encoding: 'utf8', env: { ...process.env, ...env } }); return { code: g.status, text: g.stdout + g.stderr }; };
+const TRIED = join(SHEET, 'rehearsal'), LAWS = resolve(flag('--law5e', join(here, 'law5e.mjs'))), PASSES = resolve(flag('--pass5e', join(here, 'pass5e.mjs')));
+function numbers() {
+  const g = node([LAWS, 'test', join(TRIED, 'law.bin')]), l = g.text.split('\n').filter((x) => /^(PASS|FAIL)/.test(x));
+  say(g.code === 0 && l.length === 7, 'N1 the record', `another law's record is laid in its one place and the module says its digest; 40 steps of 240 waters `
+    + `under the spread are its own module's by bits; a byte left as law 7's is caught three ways: ${l.filter((x) => x.startsWith('PASS')).length} of 7 lines${g.code === 0 ? '' : `: ${g.text.slice(-200)}`}`);
+}
+async function folders() {
+  const P5 = await import(pathToFileURL(PASSES).href), its = P5.folderOf(TRIED), at = join(scratch, 'folder');
+  fs.mkdirSync(at, { recursive: true });
+  for (const f of ['clock.json', 'R1.json']) fs.copyFileSync(join(TRIED, f), join(at, f));
+  fs.writeFileSync(join(at, 'law.json'), JSON.stringify(its));
+  const tail = ['--out', at, '--bath', '10,40'], own = ['--edition', its.edition, '--scale', String(its.scale)];
+  const asks = [['law', ['--wasm', PASS, ...own]], ['edition', ['--wasm', join(TRIED, 'kernel.wasm'), '--edition', 'another', '--scale', String(its.scale)]],
+    ['scale', ['--wasm', join(TRIED, 'kernel.wasm'), '--edition', its.edition, '--scale', '0.5']]];
+  const got = asks.map(([w, a]) => [w, node([ROW5E, 'R2:5:0', ...tail, ...a])]);
+  const no = got.every(([w, g]) => g.code !== 0 && new RegExp(`R2:5:0 is refused: the .*${w}`).test(g.text));
+  // a record of another law under the folder's name is refused by the readings, and one with no .done is not read
+  const put = (u, digest, done) => { fs.writeFileSync(P5.fileOf(at, u), JSON.stringify({ unit: u, digest, edition: its.edition, scale: its.scale })); if (done) fs.writeFileSync(P5.fileOf(at, u).replace(/json$/, 'done'), ''); };
+  put('W4', P5.LAW7, true); put('W3', its.digest, false); put('R4', its.digest, true);
+  const get = P5.getter(at); let refused = false, why = got.filter(([w, g]) => !new RegExp(`R2:5:0 is refused: the .*${w}`).test(g.text)).map(([, g]) => g.text.slice(0, 300)).join();
+  try { get('W4'); } catch { refused = true; }
+  say(no && refused && get('W3') === null && get('R4') !== null, 'N2 a refusal', 'a unit of another law, edition or scale than the folder\'s is refused before its first step '
+    + `(${got.map(([w, g]) => `${w} ${g.code !== 0 ? 'refused' : 'TAKEN'}`).join(', ')}), its record by the readings, and a record that was not ended is not read${why}`);
+}
+async function shares() {
+  const P5 = await import(pathToFileURL(PASSES).href), P = JSON.parse(fs.readFileSync(PLACES, 'utf8'));
+  const lines = P5.unitsOf(P, P5.sidesAbout(22.2), '0x1', [250, 270]).map(({ unit, min }) => `${unit} # ${min} min`), all = [...lines].sort().join();
+  const whole = Array.from({ length: 13 }, (_, i) => i + 1).every((of) => Array.from({ length: of }, (_, s) => P5.shareOf(lines, s, of).lines).flat().sort().join() === all);
+  const t = Array.from({ length: 12 }, (_, s) => P5.shareOf(lines, s, 12).longest), sum = lines.reduce((s, l) => s + Number(/# (\d+)/.exec(l)[1]), 0);
+  const longest = Math.max(...lines.map((l) => Number(/# (\d+)/.exec(l)[1])));
+  say(whole && Math.max(...t) <= Math.max(longest, sum / 48) + 1, 'N3 the shares', `${lines.length} units, ${(sum / 60).toFixed(1)} processor hours: by 1 to 13 machines every unit falls in one share; by 12 the `
+    + `longest share has ${Math.max(...t)} minutes, the longest unit ${longest}`);
+}
+async function hears(R) {
+  // the walk's own potential by the two sides' places is the walk's V_s; the other law's is not, and heard of itself a law adds nothing
+  // (one width a kind is set for the step that is compared: a molecule's own width moves on after each pass)
+  const c = new R.Own(), side = 22.2, rise = 7.83, other = join(TRIED, 'kernel.wasm');
+  R.ASK.every = 20; R.ASK.mode = 1; R.ASK.gate = true;
+  c.lay(5, side, rise); c.bath(1, 250.0); c.run(1);
+  const own = await R.heardBy(c, '7', side, rise, undefined, PASS), law = await R.heardBy(c, '7', side, rise, undefined, other);
+  if (c.X.g_own(0, 250.0, 200) !== 0 || c.X.g_widths(0.0009, 0.02, 0.008, 0.012) !== 0) throw new Error('g_widths refused');
+  c.k('k_steps', 1);
+  const vs = c.X.m_e_pot() / c.n, off = Math.abs(own.mine() - vs), self = own.theirs() - own.mine(), its = law.theirs() - law.mine();
+  // the energies of the pairs and the rest differ by the numbers of the law alone: the other way round is the same number
+  say(off < 1e-9 && self === 0 && Math.abs(its) > 1e-3, 'N4 a law heard', `600 waters of ice at 250 K under the spread: the potential of the two sides' places is the walk's own within ${off.toExponential(1)} `
+    + `kJ/mol a molecule; law 7 heard of itself adds ${self}, and the other law ${its.toFixed(4)}`);
+}
+async function melted() {
+  const M5 = await import(pathToFileURL(resolve(flag('--melt5e', join(here, 'melt5e.mjs')))).href), P5 = await import('./pass5e.mjs'), at = join(scratch, 'melt'), root = join(scratch, 'root'), err = 0.01;
+  for (const d of [at, root]) fs.mkdirSync(d, { recursive: true });
+  const law = (d, digest) => fs.writeFileSync(join(d, 'law.json'), JSON.stringify({ digest, edition: 'e', scale: 1 }));
+  law(at, '0x1'); law(root, P5.LAW7);
+  const put = (d, digest, unit, row) => { fs.writeFileSync(P5.fileOf(d, unit), JSON.stringify({ unit, digest, edition: 'e', scale: 1, row })); fs.writeFileSync(P5.fileOf(d, unit).replace(/json$/, 'done'), ''); };
+  // what is planted: the spread adds 0.5 more to the ice, the law 0.3 less by two ends that differ by 0.2
+  for (const T of [250, 270]) for (const p of ['ice', 'liq']) {
+    const ice = p === 'ice';
+    put(root, P5.LAW7, `F:${p}:${T}:c`, { gap: [ice ? 3.4 : 3.0, err], four: 1 }); put(root, P5.LAW7, `F:${p}:${T}:s`, { gap: [ice ? 3.2 : 2.8, err], phi: [ice ? -0.9 : -1.0, err], four: 1 });
+    put(at, P5.LAW7, `L:${p}:${T}:7`, { other: '0x1', apart: [ice ? -1.2 : -1.0, err], four: 1 }); put(at, '0x1', `L:${p}:${T}:n`, { apart: [ice ? 1.4 : 1.0, err], four: 1 });
+  }
+  const { w } = M5.eased(), m = M5.melting(at, root), want = 284.0 * (1.0 - ((0.5 - 0.3 - w) / 7.08));
+  say(m.T !== null && Math.abs(m.T - want) < 1e-6, 'N5 the melting', `from planted ends, the ice's 0.5 kJ/mol by the spread and -0.3 by the law, the melting is ${m.T?.toFixed(4)} K, by hand ${want.toFixed(4)}`);
+}
+
 if (wanted('E0')) bits();
 if (['S1', 'S2', 'S7'].some(wanted)) springTests();
 if (wanted('S3')) oneFunction();
@@ -228,6 +294,13 @@ if (wanted('S5') || wanted('S6')) {
   }
 }
 if (wanted('H1')) await refusals();
+// the folder's module stands on no branch: it is laid of the folder's record
+if (['N1', 'N2', 'N4'].some(wanted)) node([join(here, 'law5e.mjs'), 'stand', TRIED]);
+if (wanted('N1')) numbers();
+if (wanted('N2')) await folders();
+if (wanted('N3')) await shares();
+if (wanted('N4')) { try { await hears(await program()); } catch (e) { say(false, 'N4', e.message); } }
+if (wanted('N5')) await melted();
 if (wanted('S8') && !argv.includes('--no-cost')) cost();
 fs.rmSync(scratch, { recursive: true, force: true });
 console.log(bad ? `gate5e: ${bad} lines fail` : 'gate5e: green');

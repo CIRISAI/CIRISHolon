@@ -116,20 +116,13 @@ It reads law 7's `map5s.json` and any file of
 ## 5. Done when
 | test | green iff |
 |---|---|
-| Q0 bits | the module is its pins on the 48 places' states, gains, turnings, the line and the record; S4m's M0 is
-green on it |
-| Q1 the state | on 200 pulls a growth is the slope of `A20` with the pull, by the gate's own differences, within 1e-7
-bohr; A20 is S4m's by bits |
-| Q2 shared once | for 200 drawn sets of 2 to 6 linear arms with a shared pull, the gate's own exact joint energy is
-the sum of the arms' levels less half of what two share within 1e-12; equal arms hold `G₁ / (1 − e)` within 1e-12 |
-| Q3 the passes | e is under 0.2 at all 48 places, by the record's spread and by a laid one of 0.35 and 0.70 a bohr,
-and G by the ratio stands within 0.01 kJ/mol of G with the added pull stretched by hand to its end |
-| Q4 the solves | 3,792 units stand with no refusal; the two ways to cut a triple's part give the shared answer's mean
-of each phase within 0.02 kJ/mol; the kernel's means stand within 0.015 kJ/mol of the trial's, slopes within 0.15 |
-| Q5 the line | it leaves 0.06 kJ/mol rms of the 48 places' numbers, the shared answer, the turning and the spread, at
-the most, and each phase's mean within 0.02; F at either end moves a phase's mean by 0.02 at the most |
-| Q6 the words | the words of a body's rows under 14 bohr summed, form 0, are the line on its molecules within 1e-9
-kJ/mol; the numbers 0, 1, 1, 1 give S4r's words by bits, form 1 |
+| Q0 bits | the module is its pins on the 48 places' states, gains, turnings, the line and the record; S4m's M0 is green on it |
+| Q1 the state | on 200 pulls a growth is the slope of `A20` with the pull, by the gate's own differences, within 1e-7 bohr; A20 is S4m's by bits |
+| Q2 shared once | for 200 drawn sets of 2 to 6 linear arms with a shared pull, the gate's own exact joint energy is the sum of the arms' levels less half of what two share within 1e-12; equal arms hold `G₁ / (1 − e)` within 1e-12 |
+| Q3 the passes | e is under 0.2 at all 48 places, by the record's spread and by a laid one of 0.35 and 0.70 a bohr, and G by the ratio stands within 0.01 kJ/mol of G with the added pull stretched by hand to its end |
+| Q4 the solves | 3,792 units stand with no refusal; the two ways to cut a triple's part give the shared answer's mean of each phase within 0.02 kJ/mol; the kernel's means stand within 0.015 kJ/mol of the trial's, slopes within 0.15 |
+| Q5 the line | it leaves 0.06 kJ/mol rms of the 48 places' numbers, the shared answer, the turning and the spread, at the most, and each phase's mean within 0.02; F at either end moves a phase's mean by 0.02 at the most |
+| Q6 the words | the words of a body's rows under 14 bohr summed, form 0, are the line on its molecules within 1e-9 kJ/mol; the numbers 0, 1, 1, 1 give S4r's words by bits, form 1 |
 | Q7 the rest | the refusals; no imports; memory's minimum its maximum |
 
 What the build changed here. Q6 asked one form of a triple's words to do both of its parts. S4m's own pull and S4r's
@@ -146,11 +139,11 @@ two words exchanged; the added pull at rest not taken off; the half of the sprea
 ## 6. First measurements
 | number | on trial | as the build reads it |
 |---|---|---|
-| FQ1 the shared answer at its end, ice and the liquid; slopes in ln V | −0.26, −0.15; 1.32, 0.71 | `S4S_RESULTS.md` |
-| FQ2 the turning's | −0.240, −0.173; 0.42, 0.24 | `S4S_RESULTS.md` |
-| FQ3 the line: 1, pairs, triples of two pulls, own | −0.21, 0.572, 1.538, 1.515 | `S4S_RESULTS.md` |
-| FQ4 the rms change of the arms' word, pairs and triples of law 7's file | none | reported as read |
-| FQ5 a unit of one and of two neighbours, s of a processor | 12.5, 37 | reported as read |
+| FQ1 the shared answer at its end, ice and the liquid; slopes in ln V | −0.26, −0.15; 1.32, 0.71 | −0.256 ± 0.016, −0.151 ± 0.023; 1.25, 0.65 |
+| FQ2 the turning's | −0.240, −0.173; 0.42, 0.24 | −0.277 ± 0.009, −0.180 ± 0.017; 0.50, 0.24; ice misses by 0.037 |
+| FQ3 the line: 1, pairs, triples of two pulls, own | −0.21, 0.572, 1.538, 1.515 | −0.179, 0.563, 1.621, 1.558, the spread at 0 |
+| FQ4 the rms change of the arms' word, pairs and triples of law 7's file | none | 0.179 and 0.182 kJ/mol rms |
+| FQ5 a unit of one and of two neighbours, s of a processor | 12.8, 36.3 |
 
 A missed row of part 6 is told as a miss, and no bar of part 5 moves after it is read.
 

@@ -1,6 +1,6 @@
-Tools: every check of a merge on one commit, for a run machine
+Fresh triples of the final law's liquid at 260 K, four lists
 
-all.sh builds the referee crate in a clean worktree, runs its test programs and the kernel's blocks of the gate script four at a time, then the ladder, the claims, the other gates, holon-unify's suite and the light gates. split.mjs cuts the script into its blocks, and one.sh runs one of them.
+6,400 draws from the 72 frames of claude/water-runs-40, two volumes a draw.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QhnFA8vgfGMmhr6W3U6Na1

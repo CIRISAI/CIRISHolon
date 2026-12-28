@@ -1,0 +1,1982 @@
+{
+ "what": "What sets of more than three waters hold, read on whole crowds: a middle water of a slab of the final law and its 16 nearest; every set past triples that holds the middle water, as solved by the mean field and as the law's forms give it",
+ "units": {
+  "energy": "kJ/mol a middle water, the sets counted whole",
+  "slope": "the same in the logarithm of the volume, from two volumes 0.06 apart in it",
+  "density_percent": "the slope a molecule over a stiffness in kJ/mol, by hand"
+ },
+ "solver": {
+  "program": "pyscf 2.15.1, outside the kernel: on trial",
+  "functions": "aug-cc-pVDZ on the oxygens and cc-pVDZ on the hydrogens, density fitted; every set in the whole crowd's own functions",
+  "script": "crowd17.py",
+  "script_sha256": "4581c4941122e6a2b880ee2221b283aa35b10de62dd4593f35bca0a30a95065b",
+  "list_sha256": "6dfb15e3b9af48951781ce34245310339f2c14962e6246a57d27992aa816544b"
+ },
+ "forms": {
+  "two_rounds": "the law's own: the field's answer and two rounds of the dipoles' answer to each other, at the law's strength",
+  "end": "the same solved to the end",
+  "three_atoms": "a water's bending shared by its three atoms, solved to the end, at the law's strength; on trial"
+ },
+ "files": {
+  "whole17_0.jsonl": {
+   "branch": "claude/water-runs-47",
+   "commit": "4131ce5505e75f965a817f82f1cc091eb4ea4ce9",
+   "sha256": "c3a770d91cf87ebdde02ba5df07db4691b4e8e04774f29a9ba7fd7147c7aced5",
+   "lines": 27
+  },
+  "whole17_1.jsonl": {
+   "branch": "claude/water-runs-48",
+   "commit": "1be32e80c459668f2efd2de06295a7322f02ac0e",
+   "sha256": "8b69c962bee527ab26ab3b0b44506ae3203fc581f8f5b6318933bbcdcec0737c",
+   "lines": 28
+  },
+  "whole17_7.jsonl": {
+   "branch": "claude/water-runs-50",
+   "commit": "2092c0f665127ee2cca04bc79abfcb01e9d4f8d5",
+   "sha256": "89bc6050fa77277fb9545348904ca5d577cd618b7cbc76b2461aab2c4a0abfc3",
+   "lines": 24
+  },
+  "whole17_2.jsonl": {
+   "branch": "claude/water-runs-52",
+   "commit": "29ddfd6a1d7d868ee373e578294d557d9d79e6cd",
+   "sha256": "a22f42328458f69adff4ae80c2142673cab0c4446f35a1feca410d91bc3723a5",
+   "lines": 22
+  },
+  "whole17_3.jsonl": {
+   "branch": "claude/water-runs-43",
+   "commit": "2942b324d49b0a78c3f2bb7fd23e990c43fe99f2",
+   "sha256": "dc04656e854fbf72d58bb2d342e313544a6be09015ebd551c6cd1670d0b405b2",
+   "lines": 17
+  },
+  "whole17_b0.jsonl": {
+   "branch": "claude/water-runs-49",
+   "commit": "874ce68b6379f4bdd54450374c4eef641bb518af",
+   "sha256": "6c391b1c5d1f3403e32afe722bb6c93fe1aee1f32425bd8490fa122a9daa5a6b",
+   "lines": 12
+  },
+  "whole17_b1.jsonl": {
+   "branch": "claude/water-runs-42",
+   "commit": "1b0f7ff890b07f9bed48c5c3ae83f028fb1cdc8c",
+   "sha256": "ce102eaf58e2a365b55b94b8ff0abd6fbe6064b1a30794728fdf5a1c5f62b2b4",
+   "lines": 12
+  },
+  "whole17_b2.jsonl": {
+   "branch": "claude/water-runs-44",
+   "commit": "dd6c2072e27090e6ce25d57ec35305e113e9386f",
+   "sha256": "65899f76606458452b554c839a44d702f6c8028b6237cb9a5acc06df3f4a4798",
+   "lines": 12
+  },
+  "whole17_b3.jsonl": {
+   "branch": "claude/water-runs-32",
+   "commit": "922a55535d9d720eab8d68d06dd285cad069c082",
+   "sha256": "d02e5d7e28ece6d31bbc462b0a38b3c0df20236ec73db491f6dc990aa8a73971",
+   "lines": 12
+  },
+  "whole17_c0.jsonl": {
+   "branch": "claude/water-runs-23",
+   "commit": "7efef06ed15d51e08518b1323469f74aad8de21e",
+   "sha256": "4169638c489dc90dedfdeb666f3ef974deb4a6444577cd5fb2d9b2fa784466fe",
+   "lines": 13
+  }
+ },
+ "phases": {
+  "ice240": {
+   "solved_crowds": 14,
+   "listed_crowds": 120,
+   "law_two_rounds_over_all": [
+    -0.5915,
+    2.4287
+   ],
+   "solved_mean": [
+    -0.8828,
+    2.8914
+   ],
+   "solved_less_two_rounds": {
+    "energy": [
+     0.3078,
+     0.1472
+    ],
+    "slope": [
+     -1.663,
+     0.61
+    ]
+   },
+   "by_the_line": {
+    "what": "the solved crowds on a line of the two rounds and of the three atoms' answer, carried to every listed crowd, less the two rounds there; the error by leaving one crowd out",
+    "energy": [
+     0.2659,
+     0.0582
+    ],
+    "slope": [
+     -1.354,
+     0.286
+    ]
+   },
+   "a_molecule": {
+    "what": "a quarter of the slope, as a set of four is counted by each of its four waters",
+    "slope": [
+     -0.3385,
+     0.0716
+    ],
+    "density_percent": [
+     -0.192,
+     0.041
+    ],
+    "over": 176
+   }
+  },
+  "liq300": {
+   "solved_crowds": 72,
+   "listed_crowds": 120,
+   "law_two_rounds_over_all": [
+    0.1765,
+    -0.4299
+   ],
+   "solved_mean": [
+    0.2219,
+    -1.0997
+   ],
+   "solved_less_two_rounds": {
+    "energy": [
+     0.1023,
+     0.0462
+    ],
+    "slope": [
+     -0.884,
+     0.201
+    ]
+   },
+   "by_the_line": {
+    "what": "the solved crowds on a line of the two rounds and of the three atoms' answer, carried to every listed crowd, less the two rounds there; the error by leaving one crowd out",
+    "energy": [
+     0.0919,
+     0.0352
+    ],
+    "slope": [
+     -0.842,
+     0.152
+    ]
+   },
+   "a_molecule": {
+    "what": "a quarter of the slope, as a set of four is counted by each of its four waters",
+    "slope": [
+     -0.2106,
+     0.0379
+    ],
+    "density_percent": [
+     -0.554,
+     0.1
+    ],
+    "over": 38
+   }
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    0.72976,
+    0.59518
+   ],
+   "two_rounds": [
+    1.15236,
+    0.95318
+   ],
+   "end": [
+    1.17594,
+    0.97304
+   ],
+   "three_atoms": [
+    1.1037,
+    0.9032
+   ]
+  },
+  {
+   "i": 1,
+   "phase": "ice240",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -0.1745,
+    -0.12136
+   ],
+   "two_rounds": [
+    0.47424,
+    0.39387
+   ],
+   "end": [
+    0.38478,
+    0.33127
+   ],
+   "three_atoms": [
+    -0.34462,
+    -0.30459
+   ]
+  },
+  {
+   "i": 2,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    -0.73176,
+    -0.63413
+   ],
+   "two_rounds": [
+    -1.0423,
+    -0.8519
+   ],
+   "end": [
+    -1.31881,
+    -1.05047
+   ],
+   "three_atoms": [
+    -2.15051,
+    -1.7929
+   ]
+  },
+  {
+   "i": 7,
+   "phase": "ice240",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -1.25503,
+    -0.99577
+   ],
+   "two_rounds": [
+    -1.53722,
+    -1.20758
+   ],
+   "end": [
+    -2.22873,
+    -1.69844
+   ],
+   "three_atoms": [
+    -2.1643,
+    -1.76858
+   ]
+  },
+  {
+   "i": 13,
+   "phase": "ice240",
+   "file": "whole17_0.jsonl",
+   "past": [
+    -0.32826,
+    -0.23666
+   ],
+   "two_rounds": [
+    0.10351,
+    0.11479
+   ],
+   "end": [
+    -0.06921,
+    -0.00426
+   ],
+   "three_atoms": [
+    -0.77435,
+    -0.6249
+   ]
+  },
+  {
+   "i": 14,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    1.88446,
+    1.53092
+   ],
+   "two_rounds": [
+    1.39994,
+    1.1605
+   ],
+   "end": [
+    1.36472,
+    1.13847
+   ],
+   "three_atoms": [
+    1.69922,
+    1.38562
+   ]
+  },
+  {
+   "i": 15,
+   "phase": "ice240",
+   "file": "whole17_2.jsonl",
+   "past": [
+    -0.36987,
+    -0.31314
+   ],
+   "two_rounds": [
+    -1.06238,
+    -0.82407
+   ],
+   "end": [
+    -1.40618,
+    -1.0679
+   ],
+   "three_atoms": [
+    -0.91621,
+    -0.76656
+   ]
+  },
+  {
+   "i": 20,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -0.17952,
+    -0.13853
+   ],
+   "two_rounds": [
+    -0.11809,
+    -0.10431
+   ],
+   "end": [
+    -0.16352,
+    -0.13608
+   ],
+   "three_atoms": [
+    0.2765,
+    0.20014
+   ]
+  },
+  {
+   "i": 26,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    -0.92122,
+    -0.77163
+   ],
+   "two_rounds": [
+    -1.55359,
+    -1.24787
+   ],
+   "end": [
+    -1.89764,
+    -1.49179
+   ],
+   "three_atoms": [
+    -1.6129,
+    -1.33526
+   ]
+  },
+  {
+   "i": 27,
+   "phase": "ice240",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -2.86219,
+    -2.3645
+   ],
+   "two_rounds": [
+    -3.62887,
+    -2.94171
+   ],
+   "end": [
+    -4.3203,
+    -3.43954
+   ],
+   "three_atoms": [
+    -3.79204,
+    -3.1523
+   ]
+  },
+  {
+   "i": 28,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    0.39453,
+    0.28532
+   ],
+   "two_rounds": [
+    -0.20141,
+    -0.14235
+   ],
+   "end": [
+    -0.43559,
+    -0.30605
+   ],
+   "three_atoms": [
+    -0.51236,
+    -0.42538
+   ]
+  },
+  {
+   "i": 33,
+   "phase": "ice240",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -2.29175,
+    -1.89619
+   ],
+   "two_rounds": [
+    -2.72989,
+    -2.18964
+   ],
+   "end": [
+    -3.30243,
+    -2.5967
+   ],
+   "three_atoms": [
+    -3.64081,
+    -2.99643
+   ]
+  },
+  {
+   "i": 39,
+   "phase": "ice240",
+   "file": "whole17_0.jsonl",
+   "past": [
+    0.06218,
+    0.01433
+   ],
+   "two_rounds": [
+    -1.06871,
+    -0.83935
+   ],
+   "end": [
+    -1.43154,
+    -1.09665
+   ],
+   "three_atoms": [
+    0.1063,
+    0.07589
+   ]
+  },
+  {
+   "i": 40,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    1.01918,
+    0.81102
+   ],
+   "two_rounds": [
+    0.95448,
+    0.77231
+   ],
+   "end": [
+    0.87587,
+    0.71757
+   ],
+   "three_atoms": [
+    0.27081,
+    0.23231
+   ]
+  },
+  {
+   "i": 46,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    0.62997,
+    0.52224
+   ],
+   "two_rounds": [
+    0.90671,
+    0.72605
+   ],
+   "end": [
+    0.84249,
+    0.67995
+   ],
+   "three_atoms": [
+    1.3271,
+    1.04562
+   ]
+  },
+  {
+   "i": 48,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    0.86989,
+    0.71615
+   ],
+   "two_rounds": [
+    1.12126,
+    0.8999
+   ],
+   "end": [
+    1.19766,
+    0.95493
+   ],
+   "three_atoms": [
+    1.42894,
+    1.16276
+   ]
+  },
+  {
+   "i": 50,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -1.59293,
+    -1.33778
+   ],
+   "two_rounds": [
+    -1.67907,
+    -1.35695
+   ],
+   "end": [
+    -2.08235,
+    -1.64397
+   ],
+   "three_atoms": [
+    -3.07577,
+    -2.52591
+   ]
+  },
+  {
+   "i": 52,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    -0.24377,
+    -0.25197
+   ],
+   "two_rounds": [
+    -0.48808,
+    -0.387
+   ],
+   "end": [
+    -0.71099,
+    -0.54585
+   ],
+   "three_atoms": [
+    -0.99521,
+    -0.84638
+   ]
+  },
+  {
+   "i": 53,
+   "phase": "ice240",
+   "file": "whole17_1.jsonl",
+   "past": [
+    0.33635,
+    0.2875
+   ],
+   "two_rounds": [
+    0.35793,
+    0.301
+   ],
+   "end": [
+    0.09838,
+    0.11525
+   ],
+   "three_atoms": [
+    0.36412,
+    0.27551
+   ]
+  },
+  {
+   "i": 54,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    0.32703,
+    0.23559
+   ],
+   "two_rounds": [
+    -0.09066,
+    -0.06433
+   ],
+   "end": [
+    -0.22791,
+    -0.16167
+   ],
+   "three_atoms": [
+    0.76551,
+    0.5916
+   ]
+  },
+  {
+   "i": 56,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    1.7488,
+    1.40957
+   ],
+   "two_rounds": [
+    0.96806,
+    0.79037
+   ],
+   "end": [
+    0.9612,
+    0.78659
+   ],
+   "three_atoms": [
+    1.81712,
+    1.49208
+   ]
+  },
+  {
+   "i": 58,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    0.07267,
+    0.03426
+   ],
+   "two_rounds": [
+    0.44659,
+    0.38954
+   ],
+   "end": [
+    0.37131,
+    0.33718
+   ],
+   "three_atoms": [
+    -1.3963,
+    -1.14649
+   ]
+  },
+  {
+   "i": 60,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -2.82802,
+    -2.3294
+   ],
+   "two_rounds": [
+    -2.14406,
+    -1.70913
+   ],
+   "end": [
+    -2.7066,
+    -2.10943
+   ],
+   "three_atoms": [
+    -3.43055,
+    -2.85719
+   ]
+  },
+  {
+   "i": 62,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    0.32622,
+    0.26369
+   ],
+   "two_rounds": [
+    -0.36541,
+    -0.28893
+   ],
+   "end": [
+    -0.42931,
+    -0.33262
+   ],
+   "three_atoms": [
+    0.72295,
+    0.58927
+   ]
+  },
+  {
+   "i": 64,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    0.91455,
+    0.72021
+   ],
+   "two_rounds": [
+    0.8005,
+    0.63093
+   ],
+   "end": [
+    0.90399,
+    0.70604
+   ],
+   "three_atoms": [
+    0.69477,
+    0.54671
+   ]
+  },
+  {
+   "i": 66,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -1.80136,
+    -1.48538
+   ],
+   "two_rounds": [
+    -1.07115,
+    -0.8335
+   ],
+   "end": [
+    -1.36704,
+    -1.04313
+   ],
+   "three_atoms": [
+    -2.31256,
+    -1.9294
+   ]
+  },
+  {
+   "i": 68,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    0.82357,
+    0.6481
+   ],
+   "two_rounds": [
+    0.56718,
+    0.47279
+   ],
+   "end": [
+    0.41061,
+    0.36122
+   ],
+   "three_atoms": [
+    0.87489,
+    0.70398
+   ]
+  },
+  {
+   "i": 70,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -0.11984,
+    -0.12516
+   ],
+   "two_rounds": [
+    -0.07997,
+    -0.06427
+   ],
+   "end": [
+    -0.10049,
+    -0.07589
+   ],
+   "three_atoms": [
+    0.03963,
+    0.01459
+   ]
+  },
+  {
+   "i": 72,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    0.15075,
+    0.1185
+   ],
+   "two_rounds": [
+    -0.28874,
+    -0.2126
+   ],
+   "end": [
+    -0.45408,
+    -0.32909
+   ],
+   "three_atoms": [
+    0.2319,
+    0.1871
+   ]
+  },
+  {
+   "i": 74,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    -2.37903,
+    -2.02867
+   ],
+   "two_rounds": [
+    -3.48221,
+    -2.77935
+   ],
+   "end": [
+    -4.21649,
+    -3.29718
+   ],
+   "three_atoms": [
+    -4.57139,
+    -3.77212
+   ]
+  },
+  {
+   "i": 76,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -0.25912,
+    -0.25421
+   ],
+   "two_rounds": [
+    -0.17088,
+    -0.14755
+   ],
+   "end": [
+    -0.23686,
+    -0.19762
+   ],
+   "three_atoms": [
+    -0.52503,
+    -0.44595
+   ]
+  },
+  {
+   "i": 78,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    -0.44579,
+    -0.36695
+   ],
+   "two_rounds": [
+    0.01632,
+    0.02698
+   ],
+   "end": [
+    -0.05272,
+    -0.02088
+   ],
+   "three_atoms": [
+    -0.66495,
+    -0.5496
+   ]
+  },
+  {
+   "i": 80,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -1.23682,
+    -0.99323
+   ],
+   "two_rounds": [
+    -0.96177,
+    -0.76934
+   ],
+   "end": [
+    -1.12745,
+    -0.88813
+   ],
+   "three_atoms": [
+    -1.44156,
+    -1.19064
+   ]
+  },
+  {
+   "i": 82,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    0.10993,
+    0.08069
+   ],
+   "two_rounds": [
+    0.34682,
+    0.28559
+   ],
+   "end": [
+    0.33971,
+    0.28062
+   ],
+   "three_atoms": [
+    -0.08774,
+    -0.0834
+   ]
+  },
+  {
+   "i": 84,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    -0.35971,
+    -0.28515
+   ],
+   "two_rounds": [
+    -1.14969,
+    -0.8992
+   ],
+   "end": [
+    -1.29703,
+    -1.00122
+   ],
+   "three_atoms": [
+    -0.42867,
+    -0.35886
+   ]
+  },
+  {
+   "i": 86,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    0.58215,
+    0.44741
+   ],
+   "two_rounds": [
+    0.22867,
+    0.20864
+   ],
+   "end": [
+    0.06913,
+    0.09808
+   ],
+   "three_atoms": [
+    0.06566,
+    0.05428
+   ]
+  },
+  {
+   "i": 88,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    2.15187,
+    1.76446
+   ],
+   "two_rounds": [
+    2.38766,
+    1.94963
+   ],
+   "end": [
+    2.56574,
+    2.07989
+   ],
+   "three_atoms": [
+    2.66679,
+    2.16683
+   ]
+  },
+  {
+   "i": 90,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    0.42571,
+    0.34574
+   ],
+   "two_rounds": [
+    0.2802,
+    0.24054
+   ],
+   "end": [
+    0.2036,
+    0.18734
+   ],
+   "three_atoms": [
+    1.05448,
+    0.85673
+   ]
+  },
+  {
+   "i": 92,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    1.26388,
+    1.01219
+   ],
+   "two_rounds": [
+    1.11007,
+    0.8993
+   ],
+   "end": [
+    1.14614,
+    0.9252
+   ],
+   "three_atoms": [
+    1.248,
+    1.01053
+   ]
+  },
+  {
+   "i": 94,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    0.85145,
+    0.65871
+   ],
+   "two_rounds": [
+    0.93078,
+    0.7542
+   ],
+   "end": [
+    0.90641,
+    0.73678
+   ],
+   "three_atoms": [
+    -0.09444,
+    -0.09085
+   ]
+  },
+  {
+   "i": 96,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -2.28224,
+    -1.87341
+   ],
+   "two_rounds": [
+    -2.67462,
+    -2.11847
+   ],
+   "end": [
+    -3.27678,
+    -2.54401
+   ],
+   "three_atoms": [
+    -3.51368,
+    -2.86271
+   ]
+  },
+  {
+   "i": 98,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    0.44892,
+    0.36314
+   ],
+   "two_rounds": [
+    0.15932,
+    0.15161
+   ],
+   "end": [
+    0.10116,
+    0.11124
+   ],
+   "three_atoms": [
+    0.62278,
+    0.51277
+   ]
+  },
+  {
+   "i": 100,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    0.90106,
+    0.72844
+   ],
+   "two_rounds": [
+    1.049,
+    0.83759
+   ],
+   "end": [
+    1.13789,
+    0.90174
+   ],
+   "three_atoms": [
+    0.73838,
+    0.62981
+   ]
+  },
+  {
+   "i": 102,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    1.92543,
+    1.54063
+   ],
+   "two_rounds": [
+    1.7481,
+    1.42292
+   ],
+   "end": [
+    1.90898,
+    1.53766
+   ],
+   "three_atoms": [
+    1.42301,
+    1.1749
+   ]
+  },
+  {
+   "i": 104,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    0.34249,
+    0.2383
+   ],
+   "two_rounds": [
+    0.18305,
+    0.15021
+   ],
+   "end": [
+    0.07083,
+    0.07257
+   ],
+   "three_atoms": [
+    0.36843,
+    0.26079
+   ]
+  },
+  {
+   "i": 106,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -0.93647,
+    -0.75872
+   ],
+   "two_rounds": [
+    -1.38639,
+    -1.1009
+   ],
+   "end": [
+    -1.66523,
+    -1.29856
+   ],
+   "three_atoms": [
+    -1.47798,
+    -1.22017
+   ]
+  },
+  {
+   "i": 108,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    -0.76042,
+    -0.69062
+   ],
+   "two_rounds": [
+    -1.14494,
+    -0.88879
+   ],
+   "end": [
+    -1.51227,
+    -1.14701
+   ],
+   "three_atoms": [
+    -2.2094,
+    -1.81744
+   ]
+  },
+  {
+   "i": 110,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    -1.1318,
+    -0.9386
+   ],
+   "two_rounds": [
+    -1.21451,
+    -0.95483
+   ],
+   "end": [
+    -1.51425,
+    -1.1664
+   ],
+   "three_atoms": [
+    -1.63745,
+    -1.35432
+   ]
+  },
+  {
+   "i": 112,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    0.12793,
+    0.09475
+   ],
+   "two_rounds": [
+    0.31815,
+    0.2514
+   ],
+   "end": [
+    0.27736,
+    0.2215
+   ],
+   "three_atoms": [
+    0.27022,
+    0.20587
+   ]
+  },
+  {
+   "i": 114,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    0.3676,
+    0.26878
+   ],
+   "two_rounds": [
+    0.5527,
+    0.41978
+   ],
+   "end": [
+    0.56032,
+    0.42466
+   ],
+   "three_atoms": [
+    0.79072,
+    0.62074
+   ]
+  },
+  {
+   "i": 116,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    1.42319,
+    1.16335
+   ],
+   "two_rounds": [
+    1.36518,
+    1.11468
+   ],
+   "end": [
+    1.41278,
+    1.15007
+   ],
+   "three_atoms": [
+    1.40894,
+    1.16035
+   ]
+  },
+  {
+   "i": 118,
+   "phase": "liq300",
+   "file": "whole17_0.jsonl",
+   "past": [
+    1.28176,
+    1.05455
+   ],
+   "two_rounds": [
+    1.15763,
+    0.96568
+   ],
+   "end": [
+    1.24771,
+    1.03375
+   ],
+   "three_atoms": [
+    1.65635,
+    1.36825
+   ]
+  },
+  {
+   "i": 120,
+   "phase": "liq300",
+   "file": "whole17_1.jsonl",
+   "past": [
+    0.64792,
+    0.51794
+   ],
+   "two_rounds": [
+    0.57097,
+    0.50291
+   ],
+   "end": [
+    0.52546,
+    0.47366
+   ],
+   "three_atoms": [
+    0.28825,
+    0.1977
+   ]
+  },
+  {
+   "i": 122,
+   "phase": "liq300",
+   "file": "whole17_2.jsonl",
+   "past": [
+    2.7068,
+    2.19712
+   ],
+   "two_rounds": [
+    2.47306,
+    2.02242
+   ],
+   "end": [
+    2.59484,
+    2.11238
+   ],
+   "three_atoms": [
+    3.18302,
+    2.59723
+   ]
+  },
+  {
+   "i": 124,
+   "phase": "liq300",
+   "file": "whole17_3.jsonl",
+   "past": [
+    -0.79795,
+    -0.6677
+   ],
+   "two_rounds": [
+    -1.19072,
+    -0.96142
+   ],
+   "end": [
+    -1.34628,
+    -1.07204
+   ],
+   "three_atoms": [
+    -1.32583,
+    -1.09468
+   ]
+  },
+  {
+   "i": 126,
+   "phase": "liq300",
+   "file": "whole17_7.jsonl",
+   "past": [
+    -0.78677,
+    -0.64116
+   ],
+   "two_rounds": [
+    -0.78419,
+    -0.58326
+   ],
+   "end": [
+    -1.088,
+    -0.79701
+   ],
+   "three_atoms": [
+    -1.92001,
+    -1.60342
+   ]
+  },
+  {
+   "i": 192,
+   "phase": "liq300",
+   "file": "whole17_b3.jsonl",
+   "past": [
+    -1.56506,
+    -1.30515
+   ],
+   "two_rounds": [
+    -1.6104,
+    -1.28815
+   ],
+   "end": [
+    -2.06843,
+    -1.6145
+   ],
+   "three_atoms": [
+    -2.30233,
+    -1.93721
+   ]
+  },
+  {
+   "i": 194,
+   "phase": "liq300",
+   "file": "whole17_b2.jsonl",
+   "past": [
+    1.67241,
+    1.37928
+   ],
+   "two_rounds": [
+    1.69693,
+    1.37376
+   ],
+   "end": [
+    1.78448,
+    1.43728
+   ],
+   "three_atoms": [
+    2.47707,
+    2.02789
+   ]
+  },
+  {
+   "i": 196,
+   "phase": "liq300",
+   "file": "whole17_b1.jsonl",
+   "past": [
+    2.20474,
+    1.84268
+   ],
+   "two_rounds": [
+    2.48418,
+    2.03077
+   ],
+   "end": [
+    2.64278,
+    2.14624
+   ],
+   "three_atoms": [
+    3.33833,
+    2.76717
+   ]
+  },
+  {
+   "i": 198,
+   "phase": "liq300",
+   "file": "whole17_b0.jsonl",
+   "past": [
+    -0.16183,
+    -0.17165
+   ],
+   "two_rounds": [
+    -1.07892,
+    -0.85144
+   ],
+   "end": [
+    -1.38513,
+    -1.06737
+   ],
+   "three_atoms": [
+    -0.59169,
+    -0.47743
+   ]
+  },
+  {
+   "i": 200,
+   "phase": "liq300",
+   "file": "whole17_b3.jsonl",
+   "past": [
+    0.13686,
+    0.08809
+   ],
+   "two_rounds": [
+    0.06059,
+    0.03974
+   ],
+   "end": [
+    -0.0137,
+    -0.01436
+   ],
+   "three_atoms": [
+    0.04159,
+    0.01966
+   ]
+  },
+  {
+   "i": 202,
+   "phase": "liq300",
+   "file": "whole17_b2.jsonl",
+   "past": [
+    0.48097,
+    0.3767
+   ],
+   "two_rounds": [
+    0.09198,
+    0.09852
+   ],
+   "end": [
+    0.01009,
+    0.04309
+   ],
+   "three_atoms": [
+    0.63759,
+    0.51494
+   ]
+  },
+  {
+   "i": 204,
+   "phase": "liq300",
+   "file": "whole17_b1.jsonl",
+   "past": [
+    -0.13986,
+    -0.13736
+   ],
+   "two_rounds": [
+    -0.21265,
+    -0.16287
+   ],
+   "end": [
+    -0.28498,
+    -0.21357
+   ],
+   "three_atoms": [
+    -0.53029,
+    -0.44837
+   ]
+  },
+  {
+   "i": 206,
+   "phase": "liq300",
+   "file": "whole17_b0.jsonl",
+   "past": [
+    1.00716,
+    0.77763
+   ],
+   "two_rounds": [
+    1.57239,
+    1.27086
+   ],
+   "end": [
+    1.56907,
+    1.26878
+   ],
+   "three_atoms": [
+    0.74771,
+    0.5529
+   ]
+  },
+  {
+   "i": 208,
+   "phase": "liq300",
+   "file": "whole17_b3.jsonl",
+   "past": [
+    1.02169,
+    0.86273
+   ],
+   "two_rounds": [
+    1.38957,
+    1.13954
+   ],
+   "end": [
+    1.51055,
+    1.22618
+   ],
+   "three_atoms": [
+    1.4875,
+    1.23811
+   ]
+  },
+  {
+   "i": 210,
+   "phase": "liq300",
+   "file": "whole17_b2.jsonl",
+   "past": [
+    1.28176,
+    1.05455
+   ],
+   "two_rounds": [
+    1.15763,
+    0.96568
+   ],
+   "end": [
+    1.24771,
+    1.03375
+   ],
+   "three_atoms": [
+    1.65635,
+    1.36825
+   ]
+  },
+  {
+   "i": 212,
+   "phase": "liq300",
+   "file": "whole17_b1.jsonl",
+   "past": [
+    0.15482,
+    0.12315
+   ],
+   "two_rounds": [
+    -0.08512,
+    -0.04961
+   ],
+   "end": [
+    -0.19948,
+    -0.12995
+   ],
+   "three_atoms": [
+    -0.27962,
+    -0.23394
+   ]
+  },
+  {
+   "i": 214,
+   "phase": "liq300",
+   "file": "whole17_b0.jsonl",
+   "past": [
+    2.71788,
+    2.19407
+   ],
+   "two_rounds": [
+    2.1364,
+    1.71522
+   ],
+   "end": [
+    2.22488,
+    1.77851
+   ],
+   "three_atoms": [
+    2.62372,
+    2.14312
+   ]
+  },
+  {
+   "i": 216,
+   "phase": "liq300",
+   "file": "whole17_b3.jsonl",
+   "past": [
+    0.39062,
+    0.23688
+   ],
+   "two_rounds": [
+    -0.69998,
+    -0.55412
+   ],
+   "end": [
+    -1.12355,
+    -0.85342
+   ],
+   "three_atoms": [
+    -0.89974,
+    -0.76869
+   ]
+  },
+  {
+   "i": 218,
+   "phase": "liq300",
+   "file": "whole17_b2.jsonl",
+   "past": [
+    -0.23016,
+    -0.20403
+   ],
+   "two_rounds": [
+    0.80167,
+    0.66048
+   ],
+   "end": [
+    0.70406,
+    0.59098
+   ],
+   "three_atoms": [
+    -0.89839,
+    -0.74708
+   ]
+  },
+  {
+   "i": 220,
+   "phase": "liq300",
+   "file": "whole17_b1.jsonl",
+   "past": [
+    0.61472,
+    0.47787
+   ],
+   "two_rounds": [
+    0.09977,
+    0.07758
+   ],
+   "end": [
+    0.01783,
+    0.0197
+   ],
+   "three_atoms": [
+    -0.06006,
+    -0.07747
+   ]
+  },
+  {
+   "i": 222,
+   "phase": "liq300",
+   "file": "whole17_b0.jsonl",
+   "past": [
+    -1.08008,
+    -0.95105
+   ],
+   "two_rounds": [
+    -2.13335,
+    -1.71536
+   ],
+   "end": [
+    -2.6169,
+    -2.05848
+   ],
+   "three_atoms": [
+    -2.20891,
+    -1.83449
+   ]
+  },
+  {
+   "i": 224,
+   "phase": "liq300",
+   "file": "whole17_b3.jsonl",
+   "past": [
+    -0.03969,
+    -0.05335
+   ],
+   "two_rounds": [
+    0.43535,
+    0.35989
+   ],
+   "end": [
+    0.4263,
+    0.3538
+   ],
+   "three_atoms": [
+    -0.51495,
+    -0.42201
+   ]
+  },
+  {
+   "i": 226,
+   "phase": "liq300",
+   "file": "whole17_b2.jsonl",
+   "past": [
+    1.53247,
+    1.22506
+   ],
+   "two_rounds": [
+    1.44334,
+    1.17292
+   ],
+   "end": [
+    1.50218,
+    1.21633
+   ],
+   "three_atoms": [
+    0.9658,
+    0.79408
+   ]
+  },
+  {
+   "i": 228,
+   "phase": "liq300",
+   "file": "whole17_b1.jsonl",
+   "past": [
+    1.41741,
+    1.09761
+   ],
+   "two_rounds": [
+    1.11398,
+    0.91902
+   ],
+   "end": [
+    1.14728,
+    0.94582
+   ],
+   "three_atoms": [
+    1.72402,
+    1.3949
+   ]
+  },
+  {
+   "i": 229,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -1.40742,
+    -1.16992
+   ],
+   "two_rounds": [
+    -2.39022,
+    -1.89015
+   ],
+   "end": [
+    -2.94541,
+    -2.28075
+   ],
+   "three_atoms": [
+    -2.21532,
+    -1.83119
+   ]
+  },
+  {
+   "i": 230,
+   "phase": "liq300",
+   "file": "whole17_b0.jsonl",
+   "past": [
+    0.378,
+    0.30356
+   ],
+   "two_rounds": [
+    0.70504,
+    0.5736
+   ],
+   "end": [
+    0.67245,
+    0.55042
+   ],
+   "three_atoms": [
+    0.64815,
+    0.5092
+   ]
+  },
+  {
+   "i": 231,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -1.59171,
+    -1.28888
+   ],
+   "two_rounds": [
+    -3.0149,
+    -2.41308
+   ],
+   "end": [
+    -3.60843,
+    -2.835
+   ],
+   "three_atoms": [
+    -2.09147,
+    -1.71833
+   ]
+  },
+  {
+   "i": 232,
+   "phase": "liq300",
+   "file": "whole17_b3.jsonl",
+   "past": [
+    -1.08613,
+    -0.95113
+   ],
+   "two_rounds": [
+    -2.01284,
+    -1.62893
+   ],
+   "end": [
+    -2.5243,
+    -1.9949
+   ],
+   "three_atoms": [
+    -2.71862,
+    -2.28711
+   ]
+  },
+  {
+   "i": 233,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -1.54276,
+    -1.28021
+   ],
+   "two_rounds": [
+    -1.67906,
+    -1.33969
+   ],
+   "end": [
+    -2.07454,
+    -1.62013
+   ],
+   "three_atoms": [
+    -2.0935,
+    -1.74571
+   ]
+  },
+  {
+   "i": 234,
+   "phase": "liq300",
+   "file": "whole17_b2.jsonl",
+   "past": [
+    1.13073,
+    0.92276
+   ],
+   "two_rounds": [
+    1.59135,
+    1.27727
+   ],
+   "end": [
+    1.7459,
+    1.38817
+   ],
+   "three_atoms": [
+    1.01315,
+    0.83132
+   ]
+  },
+  {
+   "i": 235,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    -2.76505,
+    -2.26019
+   ],
+   "two_rounds": [
+    -2.29622,
+    -1.85
+   ],
+   "end": [
+    -2.88781,
+    -2.2744
+   ],
+   "three_atoms": [
+    -3.80562,
+    -3.16657
+   ]
+  },
+  {
+   "i": 236,
+   "phase": "liq300",
+   "file": "whole17_b1.jsonl",
+   "past": [
+    -0.77465,
+    -0.67125
+   ],
+   "two_rounds": [
+    -0.84372,
+    -0.67712
+   ],
+   "end": [
+    -1.11185,
+    -0.86538
+   ],
+   "three_atoms": [
+    -2.57495,
+    -2.12849
+   ]
+  },
+  {
+   "i": 237,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    0.3573,
+    0.2711
+   ],
+   "two_rounds": [
+    -0.15267,
+    -0.10378
+   ],
+   "end": [
+    -0.29841,
+    -0.20623
+   ],
+   "three_atoms": [
+    -0.33281,
+    -0.27731
+   ]
+  },
+  {
+   "i": 238,
+   "phase": "liq300",
+   "file": "whole17_b0.jsonl",
+   "past": [
+    1.63206,
+    1.28882
+   ],
+   "two_rounds": [
+    1.06379,
+    0.86844
+   ],
+   "end": [
+    1.11473,
+    0.90627
+   ],
+   "three_atoms": [
+    1.45499,
+    1.1772
+   ]
+  },
+  {
+   "i": 239,
+   "phase": "ice240",
+   "file": "whole17_c0.jsonl",
+   "past": [
+    0.25904,
+    0.20899
+   ],
+   "two_rounds": [
+    0.04322,
+    0.03396
+   ],
+   "end": [
+    -0.30675,
+    -0.21629
+   ],
+   "three_atoms": [
+    -0.00222,
+    0.00466
+   ]
+  }
+ ]
+}

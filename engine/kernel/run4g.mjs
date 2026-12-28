@@ -1,6 +1,7 @@
 // The runs of the electrons' lag behind the nuclei (briefs/LAG.md, part 6: FG3 and FG4).
 // usage: node run4g.mjs pairs --space 1|2 [--set near|all] [--of k/n]
 //        node run4g.mjs triples [--of k/n]
+//        node run4g.mjs show
 //        node run4g.mjs list
 //        node run4g.mjs read
 //        node run4g.mjs fit
@@ -82,6 +83,16 @@ if (what === 'pairs') {
 } else if (what === 'triples') {
   run(join(out, 'triples_1.jsonl'), triples(), 1, [[7, 7], [7, 3], [7, 5], [7, 6], [7, 1], [7, 2], [7, 4]],
     'triples');
+} else if (what === 'show') {
+  // the demo: a lone water's lag and a bonded pair's own part, by the count's masses
+  const KJ = 2625.4996394799, U = 1822.888486209, p = LIQUID[465];
+  const lag = (v, h) => KJ * v.reduce((s, x, m) => s + (x / (2.0 * U * (m % 3 ? h : 16.0))), 0.0);
+  const q = solve(p.x, 1, [[3, 3], [3, 1], [3, 2], [1, 1]]);
+  const pair = (h) => (lag(q['33'], h) - lag(q['31'], h)) - lag(q['32'], h);
+  console.log(`a lone water of the liquid's list, aug-cc-pVDZ: ${lag(q['11'], 1).toFixed(4)} kJ/mol, `
+    + `${lag(q['11'], 2).toFixed(4)} with deuterium`);
+  console.log(`a bonded pair, the oxygens ${p.r.toFixed(3)} A apart, each water in the pair's functions: its own `
+    + `part ${pair(1).toFixed(5)} kJ/mol, ${pair(2).toFixed(5)} with deuterium`);
 } else if (what === 'read') {
   // kJ/mol: a place's lag by the count's masses, hydrogen's 1 or 2
   const KJ = 2625.4996394799, U = 1822.888486209;
@@ -203,7 +214,7 @@ if (what === 'pairs') {
   console.log(`all: ${all().length} pairs`);
   console.log(`triples: ${triples().map((t) => `${t.i}:${t.r.map((v) => v.toFixed(2)).join('/')}`).join(' ')}`);
 } else {
-  console.log('usage: node run4g.mjs pairs --space 1|2 [--set near|all] [--of k/n] | triples [--of k/n] | list '
-    + '| read | fit');
+  console.log('usage: node run4g.mjs pairs --space 1|2 [--set near|all] [--of k/n] | triples [--of k/n] | show '
+    + '| list | read | fit');
   process.exit(2);
 }

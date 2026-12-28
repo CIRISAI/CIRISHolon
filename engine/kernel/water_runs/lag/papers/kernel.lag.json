@@ -1,0 +1,346 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.lag",
+  "name": "the electrons' lag behind the moving nuclei, in the kernel",
+  "plain": "A moving nucleus drags its electrons, and to first order the cost is the square of the state's slope over twice the nucleus's mass. S4g moves each nucleus to each side along each axis, solves the mean field at both places and reads the slope from the determinant of the filled orbitals' overlap. A lone water costs 7.0757 kJ/mol. Two waters cost less than twice that, by 0.09 kJ/mol at 2.5 angstrom, and three hold no part of their own. Heard on law 7's walked places, the lag binds the liquid by 0.119 kJ/mol a molecule and ice by 0.147, and deuterium halves it.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to three sets of nuclei with their electrons in up to 276 functions, each nucleus at two places a step apart along each axis, with the mean field's filled orbitals at each place",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4g.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.deep_third",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.limit_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.pair_solve",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4G_RESULTS.md",
+      "quote": "lone water costs 7.0757 kJ/mol, and 6.5929 with deuterium."
+    },
+    {
+      "path": "engine/kernel/S4G_RESULTS.md",
+      "quote": "**The electrons' lag binds the liquid by 0.119 kJ/mol a molecule and ice by 0.147, and it halves with deuterium.**"
+    },
+    {
+      "path": "engine/kernel/S4G_RESULTS.md",
+      "quote": "the three's own part is 3.2% of the pairs' sum at the most"
+    },
+    {
+      "path": "engine/kernel/S4G_RESULTS.md",
+      "quote": "**The far terms come out as charges.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the energy, the step, the determinant, the lag, a nucleus's three squares and the stages that stand after a call"
+    },
+    {
+      "id": "whole",
+      "reads": "a hydrogen pair moved whole along each axis at three steps"
+    },
+    {
+      "id": "halved",
+      "reads": "a lone water's lag at the step and at half of it"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LAG.md",
+            "quote": "the module equals its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energy, the step, the determinant, the lag, the body's three sums and the stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4g.json, by holon-kernel-ref's examples/pin4g.rs)",
+            "over": "120 records of eight scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "whole/known",
+      "readers": [
+        {
+          "id": "known",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LAG.md",
+            "quote": "the three axes sum to twice the kinetic energy within `2^-20` of it"
+          },
+          "budget": {
+            "quantity": "the three axes' sum for a hydrogen pair moved whole, less twice its electrons' kinetic energy, as a part of it",
+            "bound": 9.5367431640625e-7,
+            "unit": "relative"
+          },
+          "reads": [
+            "whole"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "halved/step",
+      "readers": [
+        {
+          "id": "step",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LAG.md",
+            "quote": "a water's lag in aug-cc-pVDZ at `2^-8` is its lag at `2^-7` within 0.5%"
+          },
+          "budget": {
+            "quantity": "a lone water's lag at half the step, less its lag at the step, as a part of it",
+            "bound": 0.005,
+            "unit": "relative"
+          },
+          "reads": [
+            "halved"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/LAG.md",
+            "quote": "the module equals its pins at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energy, the step, the determinant, the lag, the body's three sums and the stages, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4g.json, by holon-kernel-ref's examples/pin4g.rs)",
+            "over": "120 records of eight scripts"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "known",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LAG.md",
+            "quote": "the three axes sum to twice the kinetic energy within `2^-20` of it"
+          },
+          "budget": {
+            "quantity": "the three axes' sum for a hydrogen pair moved whole, less twice its electrons' kinetic energy, as a part of it",
+            "bound": 9.5367431640625e-7,
+            "unit": "relative"
+          },
+          "reads": [
+            "whole"
+          ]
+        },
+        {
+          "id": "step",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/LAG.md",
+            "quote": "a water's lag in aug-cc-pVDZ at `2^-8` is its lag at `2^-7` within 0.5%"
+          },
+          "budget": {
+            "quantity": "a lone water's lag at half the step, less its lag at the step, as a part of it",
+            "bound": 0.005,
+            "unit": "relative"
+          },
+          "reads": [
+            "halved"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4g on its own module: the mean field, single determinants; aug-cc-pVDZ and aug-cc-pVTZ, declared; the count's masses 1, 2 and 16 u; a step of 2^-7 bohr to each side; the squares' bar 2^-17 hartree; closed shells of up to three molecules; binary64, one operation at a time; the runs of 2026-12-27 and 2026-12-28 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4G_RESULTS.md",
+          "quote": "120 of 120 records, 22 fields a record",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ad99791f68f82ad0975dfbf5fea38a51a9cc0e92dc7bfadfe5416a3db182afa8"
+          }
+        },
+        {
+          "gate": "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "whole/known",
+        "of": "reader",
+        "reader": "known"
+      },
+      "bound": {
+        "value": 3.4e-10,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4G_RESULTS.md",
+          "quote": "2.191937591 against 2.191937592, 3.4e-10 of it",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ad99791f68f82ad0975dfbf5fea38a51a9cc0e92dc7bfadfe5416a3db182afa8"
+          }
+        },
+        {
+          "gate": "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "halved/step",
+        "of": "reader",
+        "reader": "step"
+      },
+      "bound": {
+        "value": 0.0032,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4G_RESULTS.md",
+          "quote": "| G4 the step | halved, it moves a water's lag by under 0.5% | 0.32% |",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ad99791f68f82ad0975dfbf5fea38a51a9cc0e92dc7bfadfe5416a3db182afa8"
+          }
+        },
+        {
+          "gate": "the kernel, S4g: the committed kernel_s4g.wasm meets the referee's pins (pins4g.sha256; S4g 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4g.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 18,
+      "caught": 18,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4G_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "ad99791f68f82ad0975dfbf5fea38a51a9cc0e92dc7bfadfe5416a3db182afa8"
+          },
+          "quote": "**Every planted fault is caught**: 18 of 18, the text without a fault green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "lag_of_a_lone_water": {
+      "value": 7.0757,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4G_RESULTS.md",
+        "quote": "lone water costs 7.0757 kJ/mol, and 6.5929 with deuterium."
+      }
+    },
+    "lag_of_the_liquid_a_molecule": {
+      "value": -0.119,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4G_RESULTS.md",
+        "quote": "| the liquid, a bath of 300 K, 1.017 g/cm³ where nothing pushes | −0.119 ± 0.005 | −0.058 ± 0.002 |"
+      }
+    },
+    "lag_of_ice_a_molecule": {
+      "value": -0.147,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4G_RESULTS.md",
+        "quote": "| ice, a bath of 240 K, 0.944 g/cm³ | −0.147 ± 0.004 | −0.071 ± 0.002 |"
+      }
+    },
+    "push_of_the_liquid": {
+      "value": -2.9,
+      "unit": "MPa",
+      "source": {
+        "path": "engine/kernel/S4G_RESULTS.md",
+        "quote": "| the liquid's push, MPa, toward a denser liquid | −2.9 ± 0.2 | −1.3 ± 0.1 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "The lag past the mean field.",
+    "A limit of spaces.",
+    "The far part past 7.4 angstrom.",
+    "Any constant of measured water."
+  ],
+  "owed": [
+    "The form as a term of the law's nuclei's tier, weighed by one over the hydrogen's mass.",
+    "The lag past the mean field.",
+    "The turnings in the form."
+  ]
+}

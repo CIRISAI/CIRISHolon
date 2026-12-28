@@ -77,7 +77,9 @@ aug-cc-pVDZ and 8.5 s in aug-cc-pVTZ, and a pair's 108 in 32 s in aug-cc-pVDZ.
   `exchange`, two hydrogen pairs whose filled orbitals change places; `sides`, a water and a hydrogen pair, each
   part in the functions of both; `far`, the pair 200 bohr off; `three`, three hydrogen pairs; `refuse`.
 - **B7. The runs**, `run4g.mjs`, a slice of a list a process, a line a solve in `s4g_runs/`: the lone water; the
-  pairs; the triples; the fit; the hearing on kept places.
+  pairs; the triples; the fit. `walk4g.mjs` walks law 7's liquid and ice by `kernel_s5s.wasm` and keeps a frame a
+  ps. `hear4g.mjs` gives a molecule half of each of its pairs' parts by the form. The liquid is law 7's filled box
+  of 1,200 waters: a box of 240 has no room between the floor and the top at 22.9 Å.
 
 ## 5. Done when
 
@@ -108,6 +110,10 @@ for its square; `h²` for `2h²`; the second place at `x0 + h`; a place not put 
 | FG4 three waters' own part against their pairs' | under 10% of the pairs' sum | none | the hearing takes triples |
 | FG5 the liquid at 300 K | −0.12 ± 0.04 kJ/mol a molecule | none | reported as read |
 | FG6 ice at 240 K | more than the liquid by a tenth to a third | none | reported as read |
+
+**Read** (`S4G_RESULTS.md`): FG1 7.0757 kJ/mol, 0.17% over, met. FG2 21.5 s, met. FG3 −0.046 to −0.063 kJ/mol on
+five pairs. FG4 3.2% at the most: the hearing takes pairs alone. FG5 −0.119 ± 0.005 kJ/mol a molecule, met. FG6 ice
+more by 24%, met.
 
 **What is not claimed.** The lag past the mean field. A limit of spaces. No number is tuned to measured water.
 

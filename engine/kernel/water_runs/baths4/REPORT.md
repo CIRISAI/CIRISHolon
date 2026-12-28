@@ -22,12 +22,45 @@ with 4 cores, Node 22, wasm-tools 1.264.0.
 |---|---|---|---|
 | N0 | by bits, every record | the second edition's 288 records of six scripts by bits | met |
 | N1 | by bits | 85 records of the script `noise` by bits at the module's first run; 2,160 baths' draws are their keys' | met |
-| N2 heats | each within 1.5 K of 300 K | 300.54, 303.03, 300.18, 301.37 K | **missed** |
-| N2 fourth moments | 3 within 3 errors | 2.990 ± 0.012, 3.007 ± 0.022, 3.002 ± 0.017, 3.031 ± 0.018 | met |
-| N3 | `BATHS2.md` | the walks are under way | |
-| N4, the gate's own walk | each heat within 1 K of 300 K | 300.18, 299.96, 299.85, 299.95 K | met |
-| N5 | at most 1.10 | not read yet | |
+| N2 heats | each within 1.5 K of 300 K | 299.85 ± 0.33, 300.83 ± 0.32, 300.04 ± 0.32, 301.22 ± 0.26 K, four seeds of 70 ps | met |
+| N2 fourth moments | 3 within 3 errors | 3.000 ± 0.003, 3.001 ± 0.006, 2.994 ± 0.006, 2.997 ± 0.005 | met |
+| N3 density where nothing pushes, 5 fs | 0.925 ± 0.002 g/cm3 | 0.9264 ± 0.0005 at a side of 22.140 ± 0.011 A | met |
+| N3 density at 22.0 A, 5 fs | 0.9301 ± 0.0020 g/cm3 | 0.9311 ± 0.0004 | met |
+| N3 energy at 22.0 A, 5 fs | -54.90 ± 0.05 kJ/mol | -54.991 ± 0.017 | **missed** |
+| N3 the three agree at 22.0 A | two joint errors, pair by pair | at most 1.3 in the density and 1.2 in the energy | met |
+| N4 | each heat within 1 K of the bath | the gate's walk 299.85 to 300.18 K; seven walks within 0.10 K of 240 K | met |
+| N5 | at most 1.10 | 1.071 of the second edition's module, 69.0 against 64.4 ms | met |
 | N6 | 1 within 1e-9 | 1 within 2.3e-15 at the nine points; the draw at the step's end reads the note's table | met |
+
+**N2 is walked longer than its first text.** One seed of 20 ps read 300.54, 303.03, 300.18 and 301.37 K, a miss. A
+turning's own error over 20 ps is 1.4 K beside a bar of 1.5 K. By the leading session's word the length went to four
+seeds of 70 ps after that reading, in `heats5g.mjs`, and the bar stands. The turnings about x and z stand 0.8 and
+1.2 K over the bath, 2.6 and 4.7 errors. N6 holds a spring at the bath exactly, so this is the step on what is no
+spring in the turnings.
+
+### N3's walks
+
+600 molecules of `map5g.json`, 240 K, coins, the widths' squares `0.000908,0.02083,0.00776,0.01161`, 60 ps past 10 ps
+hot, read from 10 ps. Four seeds have their error by the walks, and one seed by blocks of 10 ps. The logs are in
+`s5g_runs/walks`, `n3_half` and `n3_double`. Edition 3b's walks stand in `s5g_runs/mend`.
+
+| walk | side, A | density, g/cm3 | energy, kJ/mol | push, MPa |
+|---|---|---|---|---|
+| 5 fs, 10 and 40 a ps, seeds 1001 to 1004 | 22.0 | 0.9311 ± 0.0004 | -54.991 ± 0.017 | +63 ± 5 |
+| 5 fs, 10 and 40 a ps, seed 1001 | 22.3 | 0.9210 ± 0.0004 | -54.852 ± 0.024 | -71 ± 9 |
+| 2.5 fs, 10 and 40 a ps, seed 1001 | 22.0 | 0.9319 ± 0.0005 | -54.990 ± 0.015 | +73 ± 7 |
+| 5 fs, 20 and 80 a ps, seed 1001 | 22.0 | 0.9313 ± 0.0006 | -54.965 ± 0.014 | +48 ± 10 |
+
+- The four seeds at 22.0 A read -55.039, -54.963, -54.988 and -54.973 kJ/mol, and 0.9310, 0.9300, 0.9313 and
+  0.9320 g/cm3. One walk's scatter is 0.034 kJ/mol, 0.0008 g/cm3 and 11 MPa.
+- Seeds 1002 to 1004 were walked after seed 1001 was read. Seed 1001 alone misses the energy's bar by more.
+- The energy holds still under the step and the rates: -54.991, -54.990 and -54.965 kJ/mol. Edition 3 read -55.436,
+  -55.318 and -55.812 there.
+- The level stands 0.091 kJ/mol under the bar's centre, the trial host's -54.896 ± 0.018, which is one walk over 6 to
+  35 ps. These four seeds read -54.984 over 5 to 35 ps, so the window is not the cause. The cause is not known. More
+  seeds of the trial's host read whether its one walk stands high.
+- T4 of the gate holds the same walks to its older bar, -55.03 ± 0.05 kJ/mol, and meets it. `BATHS2.md` states N3's
+  bar again and says nothing of T4's. Which of the two the control is held to is the leading session's.
 
 ## Choices made in the build, each for the leading session to overrule
 
@@ -37,3 +70,7 @@ with 4 cores, Node 22, wasm-tools 1.264.0.
 3. A kind whose rate is zero beside one whose rate is not has its factor in the middle too.
 4. The potential plus the mean kinetic energy, and the host's "places at" that reads it, take the velocities before
    and after the draw. The places' own heat is the bath's by `Bath.lean`, and "places at" is no reading of it here.
+
+## The planted faults
+
+The sixteen faults are being read by the whole gate, three groups at once.

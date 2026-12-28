@@ -2,6 +2,10 @@
 
 **A3 and A4 stand** (27 December 2026), under factor baths. A1 to A9 stand: every walk has ended and is read below.
 
+- **A11, the seeds' scatter, edition 3b (baths with noise):** over four seeds the control ice reads
+  0.9307 ± 0.0004 g/cm3, -55.049 ± 0.022 kJ/mol and +67 ± 4 MPa at 22.0 A; 0.9208 ± 0.0004, -54.816 ± 0.039 and
+  -68 ± 6 MPa at 22.3 A; 0.9258 ± 0.0004 g/cm3 where nothing pushes. The seeds scatter by 0.0008 g/cm3, 0.043 and
+  0.079 kJ/mol, 8 and 13 MPa: 2 to 5 of one walk's blocks' errors in the energy, 2 to 3 in the push at 22.3 A.
 - **A9, the step:** the coins' density where nothing pushes reads 0.9195, 0.9230 ± 0.0003 and 0.9217 ± 0.0004
   g/cm3 at 5, 2.5 and 1.25 fs. The line to a step of zero reads 0.9241 ± 0.0004 g/cm3, inside T4's bar, with a
   chi squared of 25.0: the push at 22.3 A scatters (-33, -69, -32 MPa). At a given side the lines read
@@ -292,6 +296,45 @@ widths are now the walk's: 0.0271 A and 0.1366, 0.0825, 0.1016 rad. `V_s - V` is
 the first edition reads 3.383 ± 0.007 at the free widths. The free energy that the spread adds to the liquid,
 with the first edition's spread slabs (`V_s - V` 2.710 ± 0.004, the springs' own counts 0.163): 3.006 ± 0.004
 kJ/mol a molecule. This replaces A6's 3.210 ± 0.004.
+
+## A11. The seeds' scatter on the control ice (edition 3b, baths with noise)
+Edition 3b is `kernel_s5g.wasm` sha256 `a29303dca3890320859f57f627a683eb2bb73e21ec525fe2d05829174346f68e`, taken
+with its hosts, pins and sources from `claude/water-runs-15` at commit `97254e567`; `sha256sum -c pins5g.sha256`
+reads OK on all six. Under `--mode spread` its four baths draw noise at 10 and 40 a ps. The walks: `a/seeds3b`,
+coins, the trial's four widths, 5 fs, 240 K, 60 ps past 10 ps hot, read past 10 ps, seeds 1002, 1003 and 1004
+(`queue_a4.sh`). A walk's error is of its five blocks of 10 ps. Seed 1001's row is machine 15's
+(`water_runs/baths/REPORT.md` on its branch). No bar: a measurement.
+
+| side, A | seed | density, g/cm3 | energy, kJ/mol | push, MPa |
+|---|---|---|---|---|
+| 22.0 | 1001, machine 15 | 0.9305 ± 0.0003 | -55.072 ± 0.016 | 56 ± 9 |
+| 22.0 | 1002 | 0.9296 ± 0.0006 | -54.991 ± 0.021 | 68.5 ± 4.4 |
+| 22.0 | 1003 | 0.9309 ± 0.0003 | -55.043 ± 0.011 | 74.8 ± 5.5 |
+| 22.0 | 1004 | 0.9316 ± 0.0008 | -55.090 ± 0.014 | 70.5 ± 5.5 |
+| 22.3 | 1001, machine 15 | 0.9206 ± 0.0004 | -54.741 ± 0.026 | -68 ± 4 |
+| 22.3 | 1002 | 0.9198 ± 0.0006 | -54.757 ± 0.032 | -59.8 ± 6.2 |
+| 22.3 | 1003 | 0.9210 ± 0.0004 | -54.871 ± 0.021 | -86.2 ± 5.9 |
+| 22.3 | 1004 | 0.9218 ± 0.0008 | -54.896 ± 0.016 | -59.3 ± 5.1 |
+
+The scatter is the standard deviation of the four seeds' means, and the mean's error is its half.
+
+| side, A | reading | mean of four seeds | scatter over the seeds | a walk's blocks' error | scatter over it |
+|---|---|---|---|---|---|
+| 22.0 | density, g/cm3 | 0.9307 ± 0.0004 | 0.0008 | 0.0003 to 0.0008 | 1.0 to 2.8 |
+| 22.0 | energy, kJ/mol | -55.049 ± 0.022 | 0.043 | 0.011 to 0.021 | 2.0 to 3.9 |
+| 22.0 | push, MPa | 67 ± 4 | 8.1 | 4.4 to 9 | 0.9 to 1.8 |
+| 22.3 | density, g/cm3 | 0.9208 ± 0.0004 | 0.0008 | 0.0004 to 0.0008 | 1.0 to 2.1 |
+| 22.3 | energy, kJ/mol | -54.816 ± 0.039 | 0.079 | 0.016 to 0.032 | 2.5 to 4.9 |
+| 22.3 | push, MPa | -68 ± 6 | 12.6 | 4 to 6.2 | 2.0 to 3.2 |
+
+- The blocks' errors of one walk are too small. The seeds scatter by 2 to 5 of them in the energy, by 2 to 3
+  in the push at 22.3 A and by 1 to 3 in the density.
+- Where nothing pushes, a seed by its own two sides: 0.9260 (1001, machine 15), 0.9244, 0.9263 and 0.9263
+  g/cm3 at 22.160, 22.139 and 22.163 A for seeds 1002 to 1004. The scatter is 0.0009 g/cm3.
+- Where nothing pushes, by the four seeds' means at the two sides: 22.149 ± 0.008 A and 0.9258 ± 0.0004 g/cm3.
+  T4's bar 0.925 ± 0.002 holds it, and the trial reads 0.92513 ± 0.00055.
+- The energy at 22.0 A over four seeds, -55.049 ± 0.022 kJ/mol, stands inside T4's bar -55.03 ± 0.05.
+- The largest distance of a kind's mean heat from the bath on the six walks is 0.13 K.
 
 ## Not done
 - Real water is not set beside these numbers by this line.

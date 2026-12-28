@@ -1,0 +1,50 @@
+forming trial2: law 7's rows and the ice line's, 8004 pairs and 28609 triples
+| draw | kind | places laid | places held out |
+|---|---|---|---|
+| ice Ih at rest, at -2% and +2% in volume | pairs | 12, 36 rows, 12 twins | 3, 9 rows |
+| ice Ih at rest, at -2% and +2% in volume | triples | 17, 51 rows, 17 twins | 11, 33 rows |
+| ice Ih at 240 K, at -2% and +2% in volume | pairs | 13, 39 rows, 13 twins | 2, 6 rows |
+| ice Ih at 240 K, at -2% and +2% in volume | triples | 24, 71 rows, 24 twins | 5, 15 rows |
+| a water of ice at rest turned and moved among its four neighbours | pairs | 81, 81 rows, 0 twins | 20, 20 rows |
+| a water of ice at rest turned and moved among its four neighbours | triples | 378, 378 rows, 0 twins | 95, 95 rows |
+| the liquid at 300 K, the ice line's control | pairs | 11, 11 rows, 0 twins | 7, 7 rows |
+| the liquid at 300 K, the ice line's control | triples | 24, 24 rows, 0 twins | 5, 5 rows |
+the formed record 0x5ab180928e617b3e, the trial's module sha256 bb72b4b67132bfe803d6f7a47050ec7f2c73399f4a26bbb50841e83774f133f4; the forming 7.4 s of processor
+| what the folds leave out, kJ/mol rms | law 7 | formed |
+|---|---|---|
+| pairs, a shell | 0.148 0.072 0.043 0.042 0.034 0.026 0.012 0.005 0.004 0.002 0.003 0.004 | 0.146 0.068 0.042 0.042 0.034 0.026 0.013 0.006 0.004 0.002 0.003 0.004 |
+| thirds, a shell | 0.111 0.082 0.053 0.029 0.018 0.010 0.004 | 0.107 0.081 0.053 0.029 0.018 0.010 0.004 |
+| wide, a shell | 0.014 0.012 0.010 0.006 0.005 0.003 0.001 | 0.010 0.012 0.010 0.006 0.004 0.003 0.001 |
+| rows | kind | n | law 7's miss, kJ/mol rms | the formed law's | the ratio |
+|---|---|---|---|---|---|
+| held out, ice whole | pairs | 35 | 0.0347 | 0.0329 | 0.946 ± 0.009 |
+| held out, ice whole | triples | 143 | 0.0567 | 0.0491 | 0.865 ± 0.013 |
+| held out, ice whole | together | 178 | 0.0531 | 0.0463 | 0.872 ± 0.012 |
+| held out, ice_rest | pairs | 9 | 0.0177 | 0.0158 | 0.894 ± 0.122 |
+| held out, ice_rest | triples | 33 | 0.0421 | 0.0330 | 0.784 ± 0.054 |
+| held out, ice_rest | together | 42 | 0.0382 | 0.0302 | 0.789 ± 0.047 |
+| held out, ice_240 | pairs | 6 | 0.0549 | 0.0527 | 0.959 ± 0.011 |
+| held out, ice_240 | triples | 15 | 0.0423 | 0.0397 | 0.938 ± 0.083 |
+| held out, ice_240 | together | 21 | 0.0463 | 0.0438 | 0.947 ± 0.045 |
+| held out, spring | pairs | 20 | 0.0326 | 0.0307 | 0.943 ± 0.009 |
+| held out, spring | triples | 95 | 0.0628 | 0.0547 | 0.871 ± 0.014 |
+| held out, spring | together | 115 | 0.0587 | 0.0514 | 0.875 ± 0.013 |
+| held out, liquid_300 | pairs | 7 | 0.0275 | 0.0265 | 0.964 ± 0.015 |
+| held out, liquid_300 | triples | 5 | 0.0453 | 0.0448 | 0.989 ± 0.051 |
+| held out, liquid_300 | together | 12 | 0.0360 | 0.0353 | 0.981 ± 0.027 |
+| laid, ice whole | pairs | 156 | 0.0283 | 0.0264 | 0.935 ± 0.005 |
+| laid, ice whole | triples | 500 | 0.0656 | 0.0577 | 0.880 ± 0.007 |
+| laid, ice whole | together | 656 | 0.0589 | 0.0520 | 0.883 ± 0.007 |
+| laid, liquid_300 | pairs | 11 | 0.0363 | 0.0343 | 0.946 ± 0.027 |
+| laid, liquid_300 | triples | 24 | 0.0766 | 0.0739 | 0.965 ± 0.011 |
+| laid, liquid_300 | together | 35 | 0.0666 | 0.0642 | 0.963 ± 0.011 |
+| a draw's twins, laid and held | law | energy, kJ/mol a molecule | push, MPa |
+|---|---|---|---|
+| ice_rest, 43 | law 7 | -0.039 ± 0.047 | 70 ± 13 |
+| ice_rest, 43 | formed | -0.015 ± 0.042 | 58 ± 13 |
+| ice_240, 44 | law 7 | 0.161 ± 0.050 | 72 ± 22 |
+| ice_240, 44 | formed | 0.149 ± 0.047 | 63 ± 20 |
+| the liquid's fresh twins, the rows that S5 reads | n | law 7's miss, kJ/mol rms | the formed law's | F3 |
+|---|---|---|---|---|
+| pairs | 334 | 0.0370 | 0.0367 | 0.991 |
+| triples | 594 | 0.0509 | 0.0500 | 0.981 |

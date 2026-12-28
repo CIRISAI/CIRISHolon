@@ -1,0 +1,24 @@
+600 waters of ice on water_runs/crowd/law10.wasm, 120 K, side 22.04, own widths, seed 7529, 15 ps, read past 5 ps
+springs, travel kJ/mol/A^2 and the turnings kJ/mol/rad^2: 302.21 130.79 273.49 254.31; the least of any molecule 50.55
+the squares that the walk lays: 0.0016891 0.0274872 0.0107573 0.0146622
+120 K: the squares 0.0016891,0.0274872,0.0107573,0.0146622; widths 0.0411 0.1658 0.1037 0.1211; by the mean spring 0.0016887,0.0273506,0.0107164,0.0145744
+50 K: the squares 0.0029548,0.0320572,0.0129277,0.0170278; widths 0.0544 0.1790 0.1137 0.1305; by the mean spring 0.0029462,0.0317934,0.0128335,0.0168600
+100 K: the squares 0.0019488,0.0287862,0.0113697,0.0153348; widths 0.0441 0.1697 0.1066 0.1238; by the mean spring 0.0019479,0.0286159,0.0113157,0.0152258
+600 waters of ice on water_runs/crowd/law10.wasm, 120 K, side 22.04, own widths, seed 7530, 15 ps, read past 5 ps
+springs, travel kJ/mol/A^2 and the turnings kJ/mol/rad^2: 301.98 130.78 273.29 254.37; the least of any molecule 46.37
+the squares that the walk lays: 0.0016893 0.0274923 0.0107603 0.0146587
+120 K: the squares 0.0016893,0.0274923,0.0107603,0.0146587; widths 0.0411 0.1658 0.1037 0.1211; by the mean spring 0.0016888,0.0273509,0.0107191,0.0145731
+50 K: the squares 0.0029557,0.0320676,0.0129327,0.0170217; widths 0.0544 0.1791 0.1137 0.1305; by the mean spring 0.0029469,0.0317939,0.0128377,0.0168582
+100 K: the squares 0.0019490,0.0287927,0.0113733,0.0153306; widths 0.0441 0.1697 0.1066 0.1238; by the mean spring 0.0019480,0.0286163,0.0113188,0.0152243
+600 waters of ice on water_runs/crowd/law10.wasm, 120 K, side 22.2, own widths, seed 7531, 15 ps, read past 5 ps
+springs, travel kJ/mol/A^2 and the turnings kJ/mol/rad^2: 295.63 129.75 271.18 251.53; the least of any molecule 43.07
+the squares that the walk lays: 0.0016925 0.0275646 0.0107885 0.0147208
+120 K: the squares 0.0016925,0.0275646,0.0107885,0.0147208; widths 0.0411 0.1660 0.1039 0.1213; by the mean spring 0.0016921,0.0274291,0.0107468,0.0146331
+50 K: the squares 0.0029728,0.0321706,0.0129786,0.0171126; widths 0.0545 0.1794 0.1139 0.1308; by the mean spring 0.0029646,0.0319070,0.0128817,0.0169438
+100 K: the squares 0.0019540,0.0288736,0.0114062,0.0154007; widths 0.0442 0.1699 0.1068 0.1241; by the mean spring 0.0019532,0.0287043,0.0113510,0.0152916
+600 waters of ice on water_runs/crowd/law10.wasm, 120 K, side 22.2, own widths, seed 7532, 15 ps, read past 5 ps
+springs, travel kJ/mol/A^2 and the turnings kJ/mol/rad^2: 296.16 129.90 271.56 251.98; the least of any molecule 45.10
+the squares that the walk lays: 0.0016923 0.0275523 0.0107828 0.0147103
+120 K: the squares 0.0016923,0.0275523,0.0107828,0.0147103; widths 0.0411 0.1660 0.1038 0.1213; by the mean spring 0.0016918,0.0274176,0.0107417,0.0146236
+50 K: the squares 0.0029712,0.0321520,0.0129693,0.0170978; widths 0.0545 0.1793 0.1139 0.1308; by the mean spring 0.0029631,0.0318903,0.0128736,0.0169302
+100 K: the squares 0.0019536,0.0288595,0.0113995,0.0153889; widths 0.0442 0.1699 0.1068 0.1241; by the mean spring 0.0019527,0.0286913,0.0113451,0.0152809

@@ -98,7 +98,7 @@ if (first?.sides_at) WET.sides.splice(0, WET.sides.length, ...first.sides_at);
 // together crawls, and is read before it stands. So the liquid's boxes, slabs and columns first stand on the law's walk
 // with no spread, which drags on nothing, and the spread begins there. A span in ps by the unit's kind; a slab settles
 // at its own temperature, after its melting. --settle PS names another span, 0 none
-const SETTLES = { W1: 40.0, W2: 60.0, R3: 20.0 }, SETTLE = Number(flag('--settle', SETTLES[(UNIT ?? '').slice(0, 2)] ?? 0));
+const SETTLE = Number(flag('--settle', P5.FLOWS.test(UNIT) ? P5.SETTLES[UNIT.slice(0, 2)] : 0));
 const HELD = NOISE.every((x) => x > 0) && MODE !== 'zero';
 const fnv32 = (s) => { let h = 0x811c9dc5; for (const c of Buffer.from(s, 'utf8')) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; };
 
@@ -446,15 +446,16 @@ if (isMe) {
     lay: layFolder, list: () => {
       if (!FOLDER || !first?.sides_at) throw new Error('list: the folder has its law.json and its R1.json from `lay` first');
       const dir = `${SHEET}/${relative(RUNS, HOME)}`, mod = `${dir}/${FOLDER.module}`, seven = `${SHEET}/kernel_row5e.wasm`;
-      const tail = (u) => `${P5.CLASSICAL.includes(u) ? '--spread off' : `--bath ${NOISE.join(',')}`} --edition ${EDITION} --scale ${FOLDER.scale}`;
+      const tail = (u) => `${P5.CLASSICAL.includes(u) ? '--spread off' : `--bath ${P5.bathOf(u, NOISE).join(',')}`} --edition ${EDITION} --scale ${FOLDER.scale}`;
       const line = (u) => (u === 'B' ? `virial5e.mjs B --module ${mod} --out ${dir} --edition ${EDITION} --scale ${FOLDER.scale}`
         : u.startsWith('W') ? `press5v.mjs ${u} --module ${mod} --law row5e.mjs --row ${dir} --places ${SHEET}/places5e.json --out ${dir} ${tail(u)}`
           : u.startsWith('L') ? `row5e.mjs ${u} --out ${dir} --wasm ${u.endsWith('7') ? seven : mod} --other ${u.endsWith('7') ? mod : seven} ${tail(u)}`
             : `row5e.mjs ${u} --out ${dir} --wasm ${mod} ${tail(u)}`);
       // --frees: the eight units F alone, which law 7's own folder root7 holds for every law
+      // --flows: the units alone that settle first
       const all = argv.includes('--frees') ? FREES.map((unit) => ({ unit, min: P5.minutesOf(unit) }))
         : units(JSON.parse(fs.readFileSync(resolve(flag('--places', join(RUNS, 'places5e.json'))), 'utf8')));
-      all.forEach(({ unit, min }) => console.log(`nice -n 19 node ${line(unit)} # ${min} min`));
+      all.filter(({ unit }) => !argv.includes('--flows') || P5.FLOWS.test(unit)).forEach(({ unit, min }) => console.log(`nice -n 19 node ${line(unit)} # ${min} min`));
     } };
   if (VERBS[UNIT]) await VERBS[UNIT]();
   else if (UNIT.startsWith('R1w:')) await wet(UNIT.slice(4));

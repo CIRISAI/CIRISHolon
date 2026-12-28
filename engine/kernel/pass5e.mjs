@@ -28,6 +28,14 @@ export function mayWalk(folder, { unit, digest, edition, scale }) {
   if (scale !== undefined && scale !== folder.scale) no('scale', scale, folder.scale);
 }
 
+// ---- the settling -------------------------------------------------------------------------------------------------
+// The units of the liquid in which something has to flow (briefs/KEPT.md, part 9): the boxes up to 0.88 g/cm3, the
+// slabs and the columns. They settle first on the law's walk with no spread, SETTLES ps by their kind, and their bath
+// draws at 1 a ps for travel, where the others' draws at 10. A record of one that was made otherwise does not stand
+export const SETTLES = { W1: 40.0, W2: 60.0, R3: 20.0 }, FLOWS = /^(W1:0\.[0-8]|W2:|R3:)/, GENTLE = 1;
+export const bathOf = (unit, noise) => (FLOWS.test(unit) ? [GENTLE, noise[1]] : noise);
+export const settled = (j) => !FLOWS.test(j.unit) || j.scale !== 1 || (j.kept?.settle > 0 && j.kept.noise[0] === GENTLE);
+
 // ---- the ice's sides ----------------------------------------------------------------------------------------------
 // R1w's five sides about the side where nothing pushes, by steps of 0.3 angstrom, none under the least column's
 export function sidesAbout(star, least = 21.3) {
@@ -44,7 +52,8 @@ const BOXES = { '0.03': [240, 25200], '0.10': [360, 25200], '0.22': [600, 25200]
   '0.65': [600, 17600], '0.78': [960, 17600], '0.88': [1200, 17600], '0.96': [1200, 25200], '1.00': [1200, 32800],
   '1.04': [1200, 26800], '0.98': [1200, 31200], '1.07': [1200, 31200], '0.981': [1200, 31200], '1.071': [1200, 31200] };
 export const CLASSICAL = ['W3', 'R4', 'R5', 'warm'];
-export function minutesOf(unit) {
+export function minutesOf(unit) { return walked(unit) + settling(unit); }
+function walked(unit) {
   const [kind, a, b, c] = unit.split(':');
   const [n, steps] = WALKED[unit] ?? { B: () => [0, 0], W1: () => BOXES[a], W2: () => [600, 33200], R6: () => [960, 41200],
     R1w: () => [b ? 1200 : 600, 13200], R2: () => [120 * a, 16800], F: () => [600, 18000], L: () => [600, 18000],
@@ -53,6 +62,8 @@ export function minutesOf(unit) {
   return kind === 'B' ? 8 : Math.round((steps * n * ms) / (600 * 60000));
 }
 // the liquid's tall columns stand in two parts of three temperatures, each with a melt of its own: R3:10:<k>:a and :b
+const settling = (unit) => { const kind = unit.slice(0, 2), n = { W1: BOXES[unit.split(':')[1]]?.[0], W2: 600, R3: 120 * unit.split(':')[1] }[kind];
+  return FLOWS.test(unit) ? Math.round((SETTLES[kind] * 200 * n * 45) / (600 * 60000)) : 0; };
 export const HALVES = { a: [500, 440, 380], b: [320, 280, 250] };
 // every unit of a law, the longest first
 export function unitsOf(P, wets, digest, frees) {
@@ -91,6 +102,7 @@ export function getter(dir) {
     // a unit L:<phase>:<T>:7 walks under law 7 and hears the folder's law
     const seven = /^L:.*:7$/.test(u);
     if (seven && j.digest !== LAW7) throw new Error(`${u} is refused: it walked under ${j.digest} and not law 7`);
+    if (!settled(j)) throw new Error(`${u} is refused: it was read before it had settled, its bath at ${j.kept?.noise?.[0]} a ps`);
     mayWalk(folder, { unit: j.unit, digest: seven ? j.row.other : j.digest, edition: j.edition, scale: j.scale });
     return j;
   };
@@ -112,6 +124,8 @@ export function atBath(j) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [verb, file, share = 0, of = 1] = process.argv.slice(2);
+  // stands FILE: whether a record's .done and .json stand and it is one that settled, the exit
+  if (verb === 'stands') process.exit(fs.existsSync(file) && fs.existsSync(file.replace(/json$/, 'done')) && settled(JSON.parse(fs.readFileSync(file, 'utf8'))) ? 0 : 1);
   const lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean);
   if (verb === 'share') {
     const s = shareOf(lines, Number(share), Number(of));
@@ -120,5 +134,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else if (verb === 'shares') {
     const n = Number(share);
     for (let i = 0; i < n; i++) { const s = shareOf(lines, i, n); console.log(`share ${i}: ${s.lines.length} units, ${s.whole} processor minutes, ${s.longest} minutes four at once`); }
-  } else { console.log('usage: node pass5e.mjs share LIST SHARE OF | shares LIST OF'); process.exit(2); }
+  } else { console.log('usage: node pass5e.mjs share LIST SHARE OF | shares LIST OF | stands FILE'); process.exit(2); }
 }

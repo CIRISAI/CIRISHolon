@@ -66,7 +66,8 @@ for (const src of ['rest', 'i240', 'l300']) {
       if (l.rest) out[l.which].push([0, 0.0, ...l.rest[1], ...l.rest[0].x]);
     } else if (!strainedSource) out[l.which].push([0, share, ...l.rest[1], ...l.rest[0].x]);
   }
-  const draw = { name: NAMES[src][1], twins: Math.max(twins.pairs, twins.thirds), ln: strainedSource ? LN : 0.0 };
+  const draw = { name: NAMES[src][1], twins: Math.max(twins.pairs, twins.thirds), ln: strainedSource ? LN : 0.0,
+    ...(strainedSource ? { of: 'oxygens' } : {}) };   // what goes apart by ln: map5a.mjs reads this word
   const file = { draw, scaled: 'the oxygens, about the first water\'s', centers: logs.length ? [Math.min(...logs),
     Math.max(...logs)] : null, stand: count, twinsOf: twins, ...out };
   writeFileSync(join(here, 'rows', `${NAMES[src][0]}.json`), JSON.stringify(file) + '\n');

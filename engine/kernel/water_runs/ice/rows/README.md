@@ -21,3 +21,5 @@
   join by `--add`; of the four files' rows the check refuses the twins on this point and nothing else. A map that
   takes these twins reads a twin's logarithm of its own rows, or takes them as rows alone. `centers` in a file has
   the least and the most of its twins.
+- **`of`**: a strained draw's head says `"of": "oxygens"`, the word by which law 8's host (`map5a.mjs`, machine
+  31's) reads a twin's logarithm from the oxygens' distance.

@@ -13,7 +13,9 @@ at 500 K and 1 ps at 290 K, then walks 200 ps with seeds 1001 to 1004. The first
 100 ps are read. The classical walks' module is `kernel_s5g.wasm`, the second edition, sha256
 `78735eee2dfeab9b0470dc678b2075f49dcfc0310280e5f861808264c4128496` (`c290`), and edition 3b, sha256
 `a29303dca3890320859f57f627a683eb2bb73e21ec525fe2d05829174346f68e` (`c290L`): with the baths' rates at zero
-edition 3b's step is the second edition's by bits. The spread walks' module is edition 3b (`logs/*.sha256`). changed by this line. A walk's lines are `NAME.txt` beside this file.
+edition 3b's step is the second edition's by bits. The spread walks' module is edition 3b
+(`logs/*.sha256`). This line takes edition 3b's files as they are and changes no file of the tier. A walk's
+lines are `NAME.txt` beside this file.
 
 How an error is formed: the spread of the four walks' own means over the root of four (`cold_table.mjs`, which
 reads the lines by `walk5g.mjs`'s `groupsOf`). A walk's slope is by least squares on its lines of the part read.

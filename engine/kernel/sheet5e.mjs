@@ -14,6 +14,9 @@ import { SHEET } from './pass5e.mjs';
 
 const dir = resolve(process.argv[2] ?? join(SHEET, 'pass')), out = join(dir, 'out'), fx = (x, k = 1) => (Number.isFinite(x) ? x.toFixed(k) : 'none');
 const own = JSON.parse(readFileSync(join(out, 'sheet5v.json'), 'utf8')), P = JSON.parse(readFileSync(join(SHEET, 'places5e.json'), 'utf8'));
+// the second virial handed is the own widths' of the unit B: the classical one, handed with a spread pass, ends this host
+const R = JSON.parse(readFileSync(join(out, 'readings.json'), 'utf8')), drawn = JSON.parse(readFileSync(join(dir, 'B.json'), 'utf8')).rows;
+for (const q of R.B) if (q.B[0] !== drawn.find((r) => r.T === q.T)?.B[0]) { console.log(`sheet5e: the second virial at ${q.T} K is not the own widths' of the unit B`); process.exit(1); }
 const num = (k) => own.numbers[k]?.value, told = [];
 for (const k of ['ice melts at 1 atm', 'the liquid boils at 1 atm', 'critical temperature', 'critical pressure', 'critical density', 'heat of melting']) {
   const q = own.numbers[k];

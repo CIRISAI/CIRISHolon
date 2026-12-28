@@ -103,7 +103,9 @@ export function formed(rows, ridge = RIDGE) {
   }
   const c = new Array(MANY).fill(0);
   for (let k = MANY - 1; k >= 0; k--) {
-    c[k] = (A[k][MANY] - upTo(MANY - 1 - k, (j) => A[k][k + 1 + j] * c[k + 1 + j]).reduce((s, x) => s + x, 0)) / A[k][k];
+    let left = A[k][MANY];
+    for (let j = k + 1; j < MANY; j++) left -= A[k][j] * c[j];
+    c[k] = left / A[k][k];
   }
   return c.map((v, k) => v / size[k]);
 }
@@ -162,7 +164,8 @@ export function sloped(c, { apart, a, b }) {
 // B(T) in cm^3/mol at each temperature. Coming in along a line, the first place where u is over MOST, or where it turns
 // down again from over TURNED, is the wall, and from there in u has no end. `quantum` is 0 where the nuclei are
 // classical, and `spin` is 0 where the turns' part is left out
-export function virial(c, temperatures, { quantum = 1, tilts = 12, about = 8, step = STEP, tail = true, spin = 1 } = {}) {
+export function virial(c, temperatures, how = {}) {
+  const { quantum = 1, tilts = 12, about = 8, step = STEP, tail = true, spin = 1 } = how;
   const places = [];
   for (let r = INNER + step / 2; r < WALL; r += step) places.push([r, step]);
   if (tail) {

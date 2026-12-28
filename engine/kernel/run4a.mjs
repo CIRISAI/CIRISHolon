@@ -130,12 +130,14 @@ function read(run) {
   }
   if (!got.length) return;
   const s = got.map((l) => l.seconds[0] + l.seconds[1]);
-  console.log(`FA1, a place in both modules on one thread, four side by side: the median ${middle(s).toFixed(0)} s, the `
-    + `most ${Math.max(...s).toFixed(0)}; foretold 140, bar 240`);
-  if (of.has(302)) console.log(`FA2, place 302 whole: ${kj(wholeOf(of.get(302)) / KJ)} kJ/mol; foretold -1.09 within 0.03`);
+  console.log(`FA1, a place in both modules on one thread, four side by side: the median ${middle(s).toFixed(0)} s, `
+    + `the most ${Math.max(...s).toFixed(0)}; foretold 140, bar 240`);
+  if (of.has(302)) {
+    console.log(`FA2, place 302 whole: ${wholeOf(of.get(302)).toFixed(3)} kJ/mol; foretold -1.09 within 0.03`);
+  }
   const e = got.map(wholeOf);
-  console.log(`the energies go from ${Math.min(...e).toFixed(3)} to ${Math.max(...e).toFixed(3)} kJ/mol; the step's own `
-    + `share is ${rms(got.map((l) => KJ * partsOf(l.said, l.level).step)).toFixed(3)} rms`);
+  console.log(`the energies go from ${Math.min(...e).toFixed(3)} to ${Math.max(...e).toFixed(3)} kJ/mol; the step's `
+    + `own share is ${rms(got.map((l) => KJ * partsOf(l.said, l.level).step)).toFixed(3)} rms`);
 }
 
 // ---- the law
@@ -159,8 +161,8 @@ export function lawOf(run) {
 const under = (e) => (r) => r.e < e && !r.far;
 function law(run) {
   const { rows, over, numbers, left } = lawOf(run), own = rows.map((r) => said(numbers, r) - r.e);
-  console.log(`S4a law: ${rows.length} places, ${over} past ${Law.MOST} kJ/mol left out, ${Law.MANY} numbers, the ridge `
-    + `${Law.RIDGE}`);
+  console.log(`S4a law: ${rows.length} places, ${over} past ${Law.MOST} kJ/mol left out, ${Law.MANY} numbers, the `
+    + `ridge ${Law.RIDGE}`);
   const say = (name, v) => v.length && console.log(`  ${name.padEnd(34)}${String(v.length).padStart(5)}`
     + `${rms(v.map((r) => r.off)).toFixed(4).padStart(10)} kJ/mol rms held out`);
   console.log(`  under 2 kJ/mol, all places seen    ${rms(own.filter((_, k) => under(2)(rows[k]))).toFixed(4)} rms`);
@@ -169,8 +171,8 @@ function law(run) {
   say('2 to 40', left.filter((r) => !r.far && r.e >= 2));
   say('the far ones', left.filter((r) => r.far));
   const { e, x } = Law.least(numbers), deg = (v) => (v * 180 / Math.PI).toFixed(0);
-  console.log(`FA4, the least of the law: ${e.toFixed(3)} kJ/mol at ${x[0].toFixed(3)} angstrom, the tilts ${deg(x[1])} `
-    + `and ${deg(x[2])} degrees, the turn ${deg(x[3])}; foretold -1.24 near 4.0 within 0.05`);
+  console.log(`FA4, the least of the law: ${e.toFixed(3)} kJ/mol at ${x[0].toFixed(3)} angstrom, the tilts `
+    + `${deg(x[1])} and ${deg(x[2])} degrees, the turn ${deg(x[3])}; foretold -1.24 near 4.0 within 0.05`);
   const file = run.out ?? join(run.dir, 'law.json');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify({ what: 'the law of two N2, kJ/mol by r in angstrom: these numbers times the '

@@ -1,0 +1,14 @@
+CAUGHT half_left_on: red Q0,Q2,Q3,Q5,Q7
+CAUGHT half_taken_twice: red Q0,Q2,Q3,Q7
+CAUGHT square_without_its_half: red Q0,Q3
+CAUGHT second_lowest_state: red Q0,Q1
+CAUGHT turns_not_kept: red Q0,Q1,Q5
+CAUGHT rest_left_out_of_a_growth: red Q0,Q1
+CAUGHT ratio_with_signs_exchanged: red Q0,Q2,Q3,Q7
+CAUGHT turning_inward: red Q0,Q3
+CAUGHT turning_free_left_in: red Q0,Q3,Q5
+CAUGHT line_without_its_constant: red Q0,Q6
+CAUGHT two_words_exchanged: red Q0,Q6
+CAUGHT pull_at_rest_left_on: red Q0,Q3,Q5
+CAUGHT spread_counted_twice: red Q0,Q3
+S4s plants: 13/13

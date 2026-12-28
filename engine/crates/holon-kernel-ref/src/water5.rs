@@ -116,6 +116,9 @@ pub mod pull4;
 // S4m (kernel/briefs/SUMMED.md): the level in the summed pull of all neighbours, on twenty states, and the own pull
 // as slopes and curves. It reads the form and the pulls and none of the fields below.
 pub mod sum4;
+// S4s (kernel/briefs/SHARED.md): the arms' shared answer, the state in a pull, the added pull, the turning's pull and the
+// line on the words of pairs and triples. It reads the form, the pulls and the sums and none of the fields below.
+pub mod shared4;
 // S5o (kernel/briefs/LOOKS.md): the three parts of the force, each with a clock of its own, read from three looks at
 // its power. A child module, as the bench is.
 pub mod look5;

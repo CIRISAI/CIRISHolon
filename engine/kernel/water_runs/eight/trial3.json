@@ -6,7 +6,7 @@
   "pairs": 8382,
   "thirds": 28695
  },
- "cost": 7.7791380000000006,
+ "cost": 7.4183939999999975,
  "F2": {
   "held out, ice whole, pairs": {
    "law7": 0.031070406097369482,
@@ -133,7 +133,87 @@
    "formed": 0.05233711186623378,
    "ratio": 0.9479822286556728,
    "err": 0.017853826270588492
-  }
+  },
+  "held out, ice's twins, pairs": {
+   "law7": 0.027499300465715335,
+   "formed": 0.02055770497009909,
+   "ratio": 0.7475719244469271,
+   "err": 0.07007347843455011
+  },
+  "held out, ice's twins, triples": {
+   "law7": 0.042186147521243555,
+   "formed": 0.03353634777603398,
+   "ratio": 0.7949611364523432,
+   "err": 0.03692759211557259
+  },
+  "held out, ice's twins, together": {
+   "law7": 0.034294202912718945,
+   "formed": 0.026657960916186062,
+   "ratio": 0.7773314044951669,
+   "err": 0.03494193987078232
+  },
+  "held out, ice's twins, pairs near, a bond": {
+   "law7": 0.0362037646138286,
+   "formed": 0.026898441521289194,
+   "ratio": 0.7429736053198984,
+   "err": 0.07446416650168156
+  },
+  "held out, ice's twins, pairs far, a second neighbour": {
+   "law7": 0.0059464414704031784,
+   "formed": 0.00560715919250433,
+   "ratio": 0.9429436446002982,
+   "err": 0.08761278017648373
+  },
+  "held out, ice's twins, triples, both given": {
+   "law7": 0.05347052916655894,
+   "formed": 0.04345287802156003,
+   "ratio": 0.8126509817437142,
+   "err": 0.03687143140372986
+  },
+  "held out, ice's twins, triples, both taken": {
+   "law7": 0.0324483889999769,
+   "formed": 0.02101035397667719,
+   "ratio": 0.6475006810566819,
+   "err": 0.09557054967018852
+  },
+  "held out, ice's twins, triples, one given, one taken": {
+   "law7": 0.0348013275705565,
+   "formed": 0.029862670453982405,
+   "ratio": 0.858089979281353,
+   "err": 0.11057734890485924
+  },
+  "held out, ice's twins, triples, no one middle": null,
+  "held out, ice whole, pairs near, a bond": {
+   "law7": 0.03566464395024301,
+   "formed": 0.031378735148284265,
+   "ratio": 0.8798275174725375,
+   "err": 0.061017842666905825
+  },
+  "held out, ice whole, pairs far, a second neighbour": {
+   "law7": 0.0059464414704031784,
+   "formed": 0.00560715919250433,
+   "ratio": 0.9429436446002982,
+   "err": 0.09364582062807424
+  },
+  "held out, ice whole, triples, both given": {
+   "law7": 0.057394710912179854,
+   "formed": 0.048193179362564745,
+   "ratio": 0.8396797996997589,
+   "err": 0.027468832191353175
+  },
+  "held out, ice whole, triples, both taken": {
+   "law7": 0.05030247632896021,
+   "formed": 0.03451811012814687,
+   "ratio": 0.6862109511748641,
+   "err": 0.03726088093293886
+  },
+  "held out, ice whole, triples, one given, one taken": {
+   "law7": 0.0583895748942296,
+   "formed": 0.051884901978784946,
+   "ratio": 0.8885987279882135,
+   "err": 0.013345700590902196
+  },
+  "held out, ice whole, triples, no one middle": null
  },
  "sums": {
   "ice_rest law 7": {

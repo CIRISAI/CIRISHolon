@@ -168,6 +168,45 @@ On one walk's places, over eight walks, the formed law less law 7 is −0.0078 �
 2.91 ± 0.08 MPa on the sides, outward, where the first forming read 1.05. By 9.4 GPa that is 0.03% off the density,
 under what these walks see. The solves ask for some 60 to 75 MPa.
 
+## The third forming, on the whole list
+
+`node form.mjs trial3`, on 2,320 solves; all it prints stands in `trial3.txt`. 545 pairs and 610 triples join law 7's
+rows, and 286 rows of ice and 19 of the liquid are held out by the same rule. The record is `0x828430e4e656cb62`, the
+module's sha256 `79e970c5e605804f41cda4ccb18bc6d28fcb321b58fa81ce2531ae13692e796d`.
+
+| number | its bar | the second forming | the third |
+|---|---|---|---|
+| F1 s of a processor | | 7.4 | 7.4 |
+| F2 held-out ice, both kinds | under 0.7 | 0.872 ± 0.012 on 178 rows | 0.856 ± 0.015 on 286 rows: **missed by 0.16** |
+| of it ice's twins, at rest and at 240 K | | | 0.777 ± 0.035 on 117 rows |
+| of it ice at rest | | 0.789 ± 0.047 | 0.721 ± 0.043 on 66 rows |
+| of it ice at 240 K | | 0.947 ± 0.045 | 0.831 ± 0.059 on 51 rows |
+| of it the turned and moved water | | 0.875 ± 0.013 | 0.876 ± 0.017 on 169 rows |
+| F3 pairs and triples | at most 1.1 | 0.991, 0.981 | 0.950, 0.980: met |
+| the solves' push outward past the law, at rest, MPa | | 70 to 58, each ± 13 | 70 ± 14 to 31 ± 13 |
+| the same at 240 K, MPa | | 72 to 63, ± 22 and ± 20 | 45 ± 27 to 30 ± 26 |
+
+**F2 by kind of row**, the held-out rows' miss under law 7 and under the formed law, kJ/mol rms:
+
+| kind | ice's twins: rows | law 7 | formed | ratio | all of ice: rows | ratio |
+|---|---|---|---|---|---|---|
+| pairs | 69 | 0.0275 | 0.0206 | 0.748 ± 0.070 | 121 | 0.880 ± 0.059 |
+| of them near, a bond | 39 | 0.0362 | 0.0269 | 0.743 ± 0.074 | 91 | 0.880 ± 0.061 |
+| of them far, a second neighbour | 30 | 0.0059 | 0.0056 | 0.943 ± 0.088 | 30 | 0.943 ± 0.094 |
+| triples | 48 | 0.0422 | 0.0335 | 0.795 ± 0.037 | 165 | 0.851 ± 0.012 |
+| of them both bonds given | 18 | 0.0535 | 0.0435 | 0.813 ± 0.037 | 36 | 0.840 ± 0.027 |
+| of them both taken | 15 | 0.0324 | 0.0210 | 0.648 ± 0.096 | 31 | 0.686 ± 0.037 |
+| of them one given, one taken | 15 | 0.0348 | 0.0299 | 0.858 ± 0.111 | 98 | 0.889 ± 0.013 |
+
+A pair is near under 3.5 Å between its oxygens. Every triple of ice in the list is one water with two bonded
+neighbours, so there is no far triple to read, and the triples stand by what the middle water gives.
+
+- **The far pairs have nothing left to gain**: law 7 misses them by 0.006 kJ/mol. The near pairs and the triples hold
+  the miss.
+- **The draws' held sums enter for the first time**, with 49 and 48 twins of pairs laid of each ice (`FINE.md` B10
+  asks for 20). The push at rest halves, where it moved by a sixth before. Every push here is over laid and held
+  twins together.
+
 ## The turning's spring: I6, I7 and I8
 
 `node ../ice/spring.mjs read`, on the five waters of ice at rest, every solve standing, the travels' step with them.

@@ -1,0 +1,4 @@
+600 waters, law 7 of kernel_s5s.wasm bf46a3374203, C6 57.66, C9 319.5, 240 K, side 22.2, 5.0 fs x 1, j 1, the density by its cells, hot 10, beside 79e970c5e605
+   2.5 ps  0.9292 g/cm3  -53.116 kJ/mol  240.0 K  places at 234.6 K  push -106 MPa  beside 0.0098 kJ/mol, 6.40 on the sides  91 s
+   5.0 ps  0.9315 g/cm3  -53.398 kJ/mol  240.1 K  places at 234.8 K  push -45 MPa  beside 0.0116 kJ/mol, 7.78 on the sides  110 s
+   7.5 ps  0.9339 g/cm3  -53.456 kJ/mol  239.5 K  places at 234.1 K  push -45 MPa  beside 0.0108 kJ/mol, 7.12 on the sides  129 s

@@ -121,6 +121,29 @@ for (const [what, set, fs] of SETS) for (const [kind, ws] of [['pairs', ['pairs'
   F2[`${what}, ${kind}`] = ratio(out.filter((p) => p.set === set && fs.includes(p.f) && ws.includes(p.which)), what,
     kind);
 }
+// by kind of row: a pair of ice is a bond or a second neighbour, its oxygens nearer or further than 3.5 angstrom. A
+// triple of ice here is one water with two bonded neighbours, near ones all, told by the bonds that the middle gives
+const BOND = 3.5 / 0.529177210903, GIVEN = 2.45 / 0.529177210903;
+const apartBy = (x, i, j) => Math.hypot(x[j] - x[i], x[j + 1] - x[i + 1], x[j + 2] - x[i + 2]);
+function kindOf(p) {
+  const x = p.lines[0].slice(LINE);
+  if (p.which === 'pairs') return apartBy(x, 0, 9) < BOND ? 'pairs near, a bond' : 'pairs far, a second neighbour';
+  const mid = [0, 1, 2].filter((w) => [0, 1, 2].every((o) => o === w || apartBy(x, 9 * w, 9 * o) < BOND));
+  if (mid.length !== 1) return 'triples, no one middle';
+  const gives = [0, 1, 2].filter((o) => o !== mid[0] && [3, 6].some((h) => apartBy(x, (9 * mid[0]) + h, 9 * o) < GIVEN));
+  return ['triples, both taken', 'triples, one given, one taken', 'triples, both given'][gives.length];
+}
+const TWINS = ['ice_rest', 'ice_240'], KINDS5 = ['pairs near, a bond', 'pairs far, a second neighbour',
+  'triples, both given', 'triples, both taken', 'triples, one given, one taken', 'triples, no one middle'];
+for (const [what, fs] of [["held out, ice's twins", TWINS], ['held out, ice whole', ICE]]) {
+  const mine = out.filter((p) => p.set === 'held' && fs.includes(p.f));
+  if (fs === TWINS) for (const [kind, ws] of [['pairs', ['pairs']], ['triples', ['thirds']], ['together', M.KINDS]]) {
+    F2[`${what}, ${kind}`] = ratio(mine.filter((p) => ws.includes(p.which)), what, kind);
+  }
+  for (const kind of KINDS5) {
+    F2[`${what}, ${kind}`] = ratio(mine.filter((p) => kindOf(p) === kind), what, kind);
+  }
+}
 // ---- each draw's energy and push, before and after ----------------------------------------------------------------
 // over a draw's twins that stand, laid and held together: the sum of what a molecule meets times the miss, and 19.6
 // MPa a kJ/mol of the miss's slope in the logarithm. The error is each kind of place's scatter

@@ -9,7 +9,7 @@ forming trial3: law 7's rows and the ice line's, 8382 pairs and 28695 triples
 | a water of ice at rest turned and moved among its four neighbours | triples | 453, 453 rows, 0 twins | 117, 117 rows |
 | the liquid at 300 K, the ice line's control | pairs | 46, 46 rows, 0 twins | 14, 14 rows |
 | the liquid at 300 K, the ice line's control | triples | 25, 25 rows, 0 twins | 5, 5 rows |
-the formed record 0x828430e4e656cb62, the trial's module sha256 79e970c5e605804f41cda4ccb18bc6d28fcb321b58fa81ce2531ae13692e796d; the forming 7.8 s of processor
+the formed record 0x828430e4e656cb62, the trial's module sha256 79e970c5e605804f41cda4ccb18bc6d28fcb321b58fa81ce2531ae13692e796d; the forming 7.4 s of processor
 | what the folds leave out, kJ/mol rms | law 7 | formed |
 |---|---|---|
 | pairs, a shell | 0.148 0.072 0.043 0.042 0.034 0.026 0.012 0.005 0.004 0.002 0.003 0.004 | 0.138 0.063 0.042 0.043 0.035 0.027 0.013 0.006 0.004 0.002 0.003 0.004 |
@@ -38,6 +38,19 @@ the formed record 0x828430e4e656cb62, the trial's module sha256 79e970c5e605804f
 | laid, liquid_300 | pairs | 46 | 0.0389 | 0.0358 | 0.921 ± 0.046 |
 | laid, liquid_300 | triples | 25 | 0.0766 | 0.0736 | 0.961 ± 0.012 |
 | laid, liquid_300 | together | 71 | 0.0552 | 0.0523 | 0.948 ± 0.018 |
+| held out, ice's twins | pairs | 69 | 0.0275 | 0.0206 | 0.748 ± 0.070 |
+| held out, ice's twins | triples | 48 | 0.0422 | 0.0335 | 0.795 ± 0.037 |
+| held out, ice's twins | together | 117 | 0.0343 | 0.0267 | 0.777 ± 0.035 |
+| held out, ice's twins | pairs near, a bond | 39 | 0.0362 | 0.0269 | 0.743 ± 0.074 |
+| held out, ice's twins | pairs far, a second neighbour | 30 | 0.0059 | 0.0056 | 0.943 ± 0.088 |
+| held out, ice's twins | triples, both given | 18 | 0.0535 | 0.0435 | 0.813 ± 0.037 |
+| held out, ice's twins | triples, both taken | 15 | 0.0324 | 0.0210 | 0.648 ± 0.096 |
+| held out, ice's twins | triples, one given, one taken | 15 | 0.0348 | 0.0299 | 0.858 ± 0.111 |
+| held out, ice whole | pairs near, a bond | 91 | 0.0357 | 0.0314 | 0.880 ± 0.061 |
+| held out, ice whole | pairs far, a second neighbour | 30 | 0.0059 | 0.0056 | 0.943 ± 0.094 |
+| held out, ice whole | triples, both given | 36 | 0.0574 | 0.0482 | 0.840 ± 0.027 |
+| held out, ice whole | triples, both taken | 31 | 0.0503 | 0.0345 | 0.686 ± 0.037 |
+| held out, ice whole | triples, one given, one taken | 98 | 0.0584 | 0.0519 | 0.889 ± 0.013 |
 | a draw's twins, laid and held | law | energy, kJ/mol a molecule | push, MPa |
 |---|---|---|---|
 | ice_rest, 90 | law 7 | -0.014 ± 0.041 | 70 ± 14 |

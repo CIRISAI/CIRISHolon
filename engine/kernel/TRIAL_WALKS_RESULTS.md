@@ -84,8 +84,9 @@ on 24 frames of 432 waters of ice at 150 to 300 K and on 100 frames of 256 water
 molecules' arms classical points. Against them, in ice the two laws' push agrees within 0.2% of the volume, and in the
 liquid law 7 would stand 2.4 ± 1.0% less dense, by first-order weighing.
 
-So ice's gap is not in the law at rest. The good density of the liquid holds a part that cancels: the law alone pushes
-the liquid apart, and the arms' quantum motion draws it together. The frames are from
+So ice's gap is not in the law at rest. In the liquid the arms' own quantum motion draws the molecules together by 1.1
+± 0.8% on the same frames, and with the law's push the two leave 1.3 ± 1.3%. The reading settles neither that two
+errors cancel in the liquid's density nor that they do not. The frames are from
 `github.com/paesanilab/Quantum-phase-diagram-of-water` and `github.com/AMLS-PRG/hybrid-ab-initio-empirical`. No commit
 named below holds this reading.
 

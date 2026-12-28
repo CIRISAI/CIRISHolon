@@ -18,8 +18,8 @@ const PLANTS = [
   ['half_left_on', 'the half of what two share left on', HALF, '(f64.mul (f64.const 0.0) (local.get $give))'],
   ['half_taken_twice', 'the half taken twice', HALF, '(f64.mul (f64.const 1.0) (local.get $give))'],
   ['square_without_its_half', 'the square\'s part without its half',
-    '(f64.mul (f64.mul (f64.const 0.5) (f64.mul (local.get $g) (f64.load offset=0xE08 (local.get $o))))',
-    '(f64.mul (f64.mul (f64.const 1.0) (f64.mul (local.get $g) (f64.load offset=0xE08 (local.get $o))))'],
+    '(f64.mul (f64.const 0.5)\n              (f64.mul (local.get $g)',
+    '(f64.mul (f64.const 1.0)\n              (f64.mul (local.get $g)'],
   ['second_lowest_state', 'the state\'s second lowest vector', '(call $t_means (local.get $at))',
     '(call $t_means (i32.add (local.get $at) (i32.const 1)))'],
   ['turns_not_kept', 'the turns not kept', '(br_if $kept (i32.lt_u (local.get $r) (i32.const 20))))',
@@ -42,8 +42,9 @@ const PLANTS = [
   ['pull_at_rest_left_on', 'the added pull at rest not taken off',
     '(call $t_slope (local.get $e) (i32.shl (local.get $a) (i32.const 1)) (local.get $h))',
     '(f64.mul (f64.const 0.0) (call $t_slope (local.get $e) (i32.shl (local.get $a) (i32.const 1)) (local.get $h)))'],
-  ['spread_halved', 'the neighbours\' spread halved', '(f64.sub (local.get $b) (local.get $a)))  ;; SA word 48',
-    '(f64.mul (f64.const 0.5) (f64.sub (local.get $b) (local.get $a))))  ;; SA word 48'],
+  ['spread_counted_twice', 'the half of the neighbours\' spread left on',
+    '(f64.mul (f64.const 0.5)\n        (call $t_give',
+    '(f64.mul (f64.const 0.0)\n        (call $t_give'],
 ];
 const run = (cmd, args) => new Promise((done) => {
   execFile(cmd, args, { encoding: 'utf8', cwd: here, maxBuffer: 1 << 26 }, (err, out, bad) => done({ err, out,

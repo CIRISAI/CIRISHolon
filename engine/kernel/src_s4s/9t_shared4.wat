@@ -455,39 +455,53 @@
 (func $t_growth (result f64)
   (f64.add (f64.load offset=0xD48 (global.get $TWRK4)) (f64.load offset=0xD50 (global.get $TWRK4))))
 
-;; $t_gain() -> f64 (export "t_gain"): THE SHARED ANSWER OF THE MOLECULE (SHARED.md B5; referee `Shared::t_gain`): the
-;; states in S, in S + B and in (S + B) + (g D), g the arms' growth in the second over that in the first; the spread's
-;; own part, A20(S + B) - A20(S), whole, into SA word 48; what g D gives at the third state, and $t_once of them.
-;; Result: G, hartree; 0.0 with code 5 where S4m's head does not stand, 14 where e is past a half. Reads SA. Writes
-;; PQ, SA and what $t_a20 does.
-(func $t_gain (export "t_gain") (result f64)
-  (local $a f64) (local $b f64) (local $x f64) (local $g f64) (local $give f64) (local $k i32) (local $o i32)
-  (if (call $t_headless) (then (return (f64.const 0.0))))
-  (local.set $a (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xDC0))))  ;; S
-  (local.set $x (call $t_growth))
-  (call $t_fixed)
-  (call $t_both (f64.const 0.0))
-  (local.set $b (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xF00))))  ;; PQ
-  (f64.store offset=0xEC0 (global.get $TWRK4) (f64.sub (local.get $b) (local.get $a)))  ;; SA word 48
-  (local.set $a (local.get $b))
-  (local.set $g (f64.div (call $t_growth) (local.get $x)))
-  (local.set $x (call $t_growth))
-  (f64.store offset=0xEC8 (global.get $TWRK4) (local.get $g))
-  (call $t_both (local.get $g))
-  (local.set $b (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xF00))))  ;; PQ
+;; $t_give(p, g) -> f64: WHAT g TIMES A PULL GIVES at the last state: the sum over k of ((g p_k) d_k) + ((0.5
+;; (g p_(3 + k))) q_k) (referee `Shared::give`).
+;;   p: three slopes and three curves. Result: hartree. Reads SA.
+(func $t_give (param $p i32) (param $g f64) (result f64)
+  (local $k i32) (local $o i32) (local $give f64)
   ;; one pass: coordinate k / 8
   (loop $coordinate
     (local.set $o (i32.add (global.get $TWRK4) (local.get $k)))
     (local.set $give
       (f64.add (local.get $give)
         (f64.add
-          (f64.mul (f64.mul (local.get $g) (f64.load offset=0xDF0 (local.get $o)))
+          (f64.mul (f64.mul (local.get $g) (f64.load offset=0 (i32.add (local.get $p) (local.get $k))))
             (f64.load offset=0xD48 (local.get $o)))
-          (f64.mul (f64.mul (f64.const 0.5) (f64.mul (local.get $g) (f64.load offset=0xE08 (local.get $o))))
+          (f64.mul
+            (f64.mul (f64.const 0.5)
+              (f64.mul (local.get $g) (f64.load offset=24 (i32.add (local.get $p) (local.get $k)))))
             (f64.load offset=0xD60 (local.get $o))))))
     (local.set $k (i32.add (local.get $k) (i32.const 8)))
     (br_if $coordinate (i32.lt_u (local.get $k) (i32.const 24))))
-  (call $t_once (local.get $a) (local.get $b) (local.get $give) (local.get $x) (call $t_growth)))
+  (local.get $give))
+
+;; $t_gain() -> f64 (export "t_gain"): THE SHARED ANSWER OF THE MOLECULE (SHARED.md B5; referee `Shared::t_gain`): the
+;; states in S, in S + B and in (S + B) + (g D), g the arms' growth in the second over that in the first; the spread's
+;; own part, (A20(S + B) - A20(S)) - (0.5 what B gives there), into SA word 48; what g D gives at the third state, and
+;; $t_once of them. Result: G, hartree; 0.0 with code 5 where S4m's head does not stand, 14 where e is past a half.
+;; Reads SA. Writes PQ, SA and what $t_a20 does.
+(func $t_gain (export "t_gain") (result f64)
+  (local $a f64) (local $b f64) (local $x f64) (local $g f64)
+  (if (call $t_headless) (then (return (f64.const 0.0))))
+  (local.set $a (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xDC0))))  ;; S
+  (local.set $x (call $t_growth))
+  (call $t_fixed)
+  (call $t_both (f64.const 0.0))
+  (local.set $b (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xF00))))  ;; PQ
+  (f64.store offset=0xEC0 (global.get $TWRK4)  ;; SA word 48
+    (f64.sub (f64.sub (local.get $b) (local.get $a))
+      (f64.mul (f64.const 0.5)
+        (call $t_give (i32.add (global.get $TWRK4) (i32.const 0xE90)) (f64.const 1.0)))))  ;; B
+  (local.set $a (local.get $b))
+  (local.set $g (f64.div (call $t_growth) (local.get $x)))
+  (local.set $x (call $t_growth))
+  (f64.store offset=0xEC8 (global.get $TWRK4) (local.get $g))
+  (call $t_both (local.get $g))
+  (local.set $b (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xF00))))  ;; PQ
+  (call $t_once (local.get $a) (local.get $b)
+    (call $t_give (i32.add (global.get $TWRK4) (i32.const 0xDF0)) (local.get $g))  ;; D
+    (local.get $x) (call $t_growth)))
 
 ;; $t_turn(f) -> f64 (export "t_turn"): WHAT THE TURNING'S PULL ADDS (SHARED.md B6; referee `Shared::t_turn`): T is -f
 ;; on the two arms' slopes. With U = (S + B) + D, (A20(U + T) - A20(U)) - A20(T), hartree.

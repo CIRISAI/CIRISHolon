@@ -66,40 +66,38 @@ Bohr and hartree inside, kJ/mol where a line is told. The order of every operati
   head says what a line is). A unit is a place and a set of its neighbours: none, one, two. Ten bodies a unit: the
   neighbours at rest and longer, each at the molecule's five shapes: at rest, arm 1 at −h and +h, arm 2 at −h and +h,
   h = 0.2265398977419864. 3,792 units, 33 hours of a processor. Machines share them by slices.
-- **B3, the added pull** of a place: for a set, the two slopes (E₊ − E₋)/2h and the two curves (E₊ + E₋ − 2 E₀)/h² of
-  what the set holds past its parts, longer less at rest, summed over the sixteen and over the pairs of neighbours.
-  What a set holds past its parts is the second number of a line: a pair less its two waters, a triple with every part
-  in the triple's functions. The first number, each body in its own functions, is read beside it.
+- **B3, the added pull** of a place: for a set, the two slopes (E₊ − E₋)/2h and the two curves (E₊ + E₋ − 2 E₀)/h²
+  of what the set holds past its parts, longer less at rest, summed over the sixteen and over the pairs of
+  neighbours. What a set holds past its parts is the second number of a line: a pair less its two waters, a triple
+  with every part in the triple's functions. The first number, each body in its own functions, is read beside it.
   The two kinds stand apart in a place's words, and D is their sum. **The neighbours' own spread.** An arm quivers
-about
-  its mean with the mean square v = 0.131² = 0.017161 bohr², and the energy's curve in a neighbour's arm answers to
-  that too. `t_spread(r2, r3, v, d)` lays its shares, s2 = r2 v/d of the pairs' slopes and s3 = r3 v/d of the triples'
-  slopes and curves, d the mean growth of the sixteen neighbours' arms in the place's solves, 0.044 to 0.059 bohr. The
-  pull B that they make does not grow with d. r2 and r3 come from solves of eight places. Until those stand both are
-0,
-  and with 0 every number is by bits what it is with no spread.
+  about its mean with the mean square v = 0.131² = 0.017161 bohr², and the energy's curve in a neighbour's arm
+  answers to that too. `t_spread(r2, r3, v, d)` lays its shares, s2 = r2 v/d of the pairs' slopes and s3 = r3 v/d of
+  the triples' slopes and curves, d the mean growth of the sixteen neighbours' arms in the place's solves, 0.044 to
+  0.059 bohr. The pull B that they make does not grow with d. r2 and r3 come from solves of eight places. Until
+  those stand both are 0, and with 0 every number is by bits what it is with no spread.
 - **B4, the state**, `t_state(g, c)`: S4m's `A20` with its lowest vector, by the same ten sweeps with the turns kept;
   the mean growth of each arm and the mean of its square, from the record's `X` and `XX` and the rest's move.
-- **B5, the shared answer**, `t_gain`: with S the sum of S4m, `A20(S + B) − A20(S)` is the spread's own part, and it
-is
-  counted whole: B does not grow with the neighbours' answer, so no two waters share it. It is a number of its own.
-The
-  added pull D stands on arms that S holds, and with B they stand g times as long, g the sum of a molecule's two
-  growths in S + B over that in S. `G₁ = A20(S + B + g D) − A20(S + B) − ½ g (D_g · d + ½ D_c · q)`, d and q the
-growths
-  and squares of the state in S + B + g D. With e the sum of the two growths there over that in S + B, less 1: `G = G₁
-/
-  (1 − e)`. With B = 0, g is 1. Springs k with a shared pull K between equal arms hold this exactly, e =
-  K/k (Q2). A place with e past 0.5 is refused.
-- **B6, the turning's pull**, `t_turn(F)`: `A20(U + T) − A20(U) − A20(T)`, U = S + B + D, T an outward slope F on each
-arm. F
-  = K/r: K the kinetic energy of a molecule's turning in the spread walk, 3/2 R T and the turnings' share of V_s − V,
-  and r the rigid arm. On trial 3.61 kJ/mol a bohr in ice at 240 K and 3.23 in the liquid at 300 K; the record holds
-  one number, their middle, 3.40, and Q5 reads both ends.
+- **B5, the shared answer**, `t_gain`: with S the sum of S4m, the spread's own part is `A20(S + B) − A20(S) − ½ (B_g
+  · d + ½ B_c · q)`, d and q those of the state in S + B, and it is a number of its own. It is halved as D is. Take
+  c x₁ x₂² of two arms. One water's level holds it as B, the pull of the other's v. The other's level holds it as
+  the curve of D, whose mean square q has v in it. Two levels hold one energy, so half comes off each. Two quantum
+  arms solved to their end (`s4s_runs/two_arms.mjs`) say the same: with K, c of −0.02, −0.02; −0.04, −0.05; −0.005,
+  −0.05 hartree a bohr squared and cubed, the joint answer an arm is −0.0401, −0.0983, −0.0642 kJ/mol. With the
+  spread halved the brief's lines give −0.0405, −0.1008, −0.0646; with it whole, −0.0519, −0.1306, −0.0943; with
+  none, −0.0281, −0.0655, −0.0339. The added pull D stands on arms that S holds, and with B they stand g times as
+  long, g the sum of a molecule's two growths in S + B over that in S. `G₁ = A20(S + B + g D) − A20(S + B) − ½ g
+  (D_g · d + ½ D_c · q)`, d and q the growths and squares of the state in S + B + g D. With e the sum of the two
+  growths there over that in S + B, less 1: `G = G₁ / (1 − e)`. With B = 0, g is 1. Springs k with a shared pull K
+  between equal arms hold this exactly, e = K/k (Q2). A place with e past 0.5 is refused.
+- **B6, the turning's pull**, `t_turn(F)`: `A20(U + T) − A20(U) − A20(T)`, U = S + B + D, T an outward slope F on
+  each arm. F = K/r: K the kinetic energy of a molecule's turning in the spread walk, 3/2 R T and the turnings'
+  share of V_s − V, and r the rigid arm. On trial 3.61 kJ/mol a bohr in ice at 240 K and 3.23 in the liquid at 300
+  K; the record holds one number, their middle, 3.40, and Q5 reads both ends.
 - **B7, the line**, `t_line`: least squares of a molecule's number on 1, its pairs' words, its triples' words, its
   triples' own words (S4m's parts of `acc`, kept apart by three sums). Four lines are added: the level's own over
-  every molecule of the kept frames at three volumes, 1,248; the shared answer's, the turning's and the spread's over
-  the 48 places. The record holds the four numbers, each line's own, F, r2, r3, v and the digest.
+  every molecule of the kept frames at three volumes, 1,248; the shared answer's, the turning's and the spread's
+  over the 48 places. The record holds the four numbers, each line's own, F, r2, r3, v and the digest.
 - **B8, the words**, `run4s.mjs words --file MAP.json --out FILE`: a pair's word is the second number times its two
   waters' answers; a triple's the third times its waters' words of two pulls and the fourth times their own words. A
   pair whose word in the file is not S4r's, by more than 1e-3 kJ/mol, keeps the file's, and their count is told. A
@@ -143,8 +141,7 @@ it is told beside. This was settled before the line was read.
 **Planted faults**, one edit each: the half left on; the half taken twice; the square's part without its half; the
 state's second lowest vector; the turns not kept; the rest's move left out of a growth; the ratio with the signs
 exchanged; the turning's pull inward; the turning's own free part left in; a line's constant left out; the triples'
-two words exchanged; the added pull at rest not taken off;
-the spread halved.
+two words exchanged; the added pull at rest not taken off; the half of the spread left on.
 
 ## 6. First measurements
 | number | on trial | as the build reads it |

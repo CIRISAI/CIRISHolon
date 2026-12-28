@@ -27,7 +27,7 @@
 //! | 28 to 31; 32 to 35 | the added pull by pairs; by triples: two slopes and two curves each |
 //! | 36, 37, 38; 39 | the pairs' words, the triples' words of two pulls, their own words; how many rows |
 //! | 40, 41; 42 to 47 | the shares `s2` and `s3`; the spread's pull `B`: three slopes and three curves |
-//! | 48, 49 | `A20(S + B) - A20(S)`; the ratio `g` |
+//! | 48, 49 | what `B` adds; the ratio `g` |
 //!
 //! **3. The state** ([`Shared::state`]) of a pull `v`: `sum4.rs` part 4's matrix and its ten sweeps, with a second
 //! matrix `V`, 1.0 on its diagonal at first, that takes each turn: for `r` 0 to 19, `u = V[r][p]`, `w = V[r][q]`,
@@ -46,13 +46,15 @@
 //! to that too. `t_spread(r2, r3, v, d)`, `d` the mean growth of the neighbours' arms in the place's solves: `s2 =
 //! (r2 v) / d`, `s3 = (r3 v) / d`; where not `d > 0.0`, code 6. `B_g[a] = (s2 pairs) + (s3 triples)` of the parts'
 //! slopes, `B_c[a] = s3 triples` of their curves, and the angle's two are 0.0. It does not grow with the neighbours'
-//! answer, so no two waters share it, and it is counted whole.
+//! mean answer.
 //!
 //! **5. The shared answer** ([`Shared::t_gain`]). `x` of a state is `d_0 + d_1`. The states in `S`, in `(S + B) +
 //! (0.0 D)` and in `(S + B) + (g D)`, `g = x(S + B) / x(S)`: `D` stands on the arms that `S` holds, and they stand
-//! in `S + B`. Word 48 is `A20(S + B) - A20(S)`. `give = sum_k (((g D_g[k]) d_k) + ((0.5 (g D_c[k])) q_k))` at the
-//! third state, `k` 0 to 2. [`Shared::t_once`] of `a = A20(S + B)`, `b` the third's, `give`, `x = x(S + B)` and
-//! `y` the third's: `e = (y / x) - 1.0`; where not `e <= 0.5`, code 14; `G1 = (b - a) - (0.5 give)`; `G = G1 /
+//! in `S + B`. `give(P, g) = sum_k (((g P_g[k]) d_k) + ((0.5 (g P_c[k])) q_k))` at the last state, `k` 0 to 2.
+//! Word 48 is `(A20(S + B) - A20(S)) - (0.5 give(B, 1.0))`: one water's quiver on the other's mean stands in both
+//! waters' levels, in one as `B` and in the other in the curve of `D`. `give` is `give(D, g)` at the third state.
+//! [`Shared::t_once`] of `a = A20(S + B)`, `b` the third's, `give`, `x = x(S + B)` and `y` the third's: `e = (y / x)
+//! - 1.0`; where not `e <= 0.5`, code 14; `G1 = (b - a) - (0.5 give)`; `G = G1 /
 //! (1.0 - e)`.
 //!
 //! **6. The turning's pull** ([`Shared::t_turn`]). `T` is `-F` on the two arms' slopes and 0.0 elsewhere. With `U =
@@ -343,6 +345,13 @@ impl Shared {
         std::array::from_fn(|k| (self.said[S + k] + self.said[B + k]) + (g * self.said[D + k]))
     }
 
+    /// What `g` times a pull gives at the last state (part 5).
+    fn give(&self, p: &[f64; 6], g: f64) -> f64 {
+        (0..3).fold(0.0f64, |s, k| {
+            s + (((g * p[k]) * self.said[1 + k]) + ((0.5 * (g * p[3 + k])) * self.said[4 + k]))
+        })
+    }
+
     pub fn t_gain(&mut self, f: &mut Form, s: &Sum) -> f64 {
         if !Shared::head(s) {
             f.refuse(5);
@@ -355,14 +364,11 @@ impl Shared {
         let a = self.state(s, &v);
         let x = self.said[1] + self.said[2];
         let g = x / still;
-        self.said[FIXED] = a - first;
+        self.said[FIXED] = (a - first) - (0.5 * self.give(&self.six_at(B), 1.0));
         self.said[FIXED + 1] = g;
         let v = self.both(g);
         let b = self.state(s, &v);
-        let mut give = 0.0f64;
-        for k in 0..3 {
-            give = give + (((g * d[k]) * self.said[1 + k]) + ((0.5 * (g * d[3 + k])) * self.said[4 + k]));
-        }
+        let give = self.give(&d, g);
         let y = self.said[1] + self.said[2];
         self.t_once(f, a, b, give, x, y)
     }

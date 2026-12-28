@@ -38,8 +38,8 @@ export function fragment(b) {
   for (let i = 0; i < b.length; i += 32) lines.push(`  "${Array.from(b.subarray(i, i + 32), (x) => (
     `\\${x.toString(16).padStart(2, '0')}`)).join('')}"`);
   return ';; written by run4s.mjs line --lay: $TNUM4, the record of the shared answer (briefs/SHARED.md B7): what '
-    + `stands,\n;; the line's four numbers, the four lists' own, the turning's slope, the spread's three, `
-    + `digest.\n`
+    + `stands,\n;; the line's four numbers, the four lists' own, the turning's slope, the spread's three,\n;; `
+    + 'the digest.\n'
     + `(data (i32.const 0x${TNUM4.toString(16).toUpperCase()})\n${lines.join('\n')})\n`;
 }
 // the module, booted; with `record` those bytes stand in the stead of its own

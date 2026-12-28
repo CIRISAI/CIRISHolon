@@ -5,8 +5,8 @@
 //! state of the matrix; (c) what the added pull gives, counted once and carried, is the joint answer of equal linear
 //! arms;
 //! (d) the line leaves nothing of a list that is a line; (e) `t_pair` and `t_triple` are S4m's calls by bits, and
-//! their three words are what those calls hold; (f) the spread's pull is counted whole, and with nothing of the
-//! neighbours' answer it is the answer to the sum with it less the answer to the sum.
+//! their three words are what those calls hold; (f) the spread's pull is counted once, what it adds is
+//! the answer to it less half of what it gives.
 //!
 //! ```text
 //! cargo test --release -p holon-kernel-ref --test kernel4s_ref -- --nocapture --test-threads=1
@@ -126,7 +126,7 @@ fn e_the_words_are_the_calls() {
 }
 
 #[test]
-fn f_the_spread_is_counted_whole() {
+fn f_the_spread_is_counted_once() {
     let at = laid();
     let (mut f, mut s, mut h) = at.fresh(&[0u8; RECORD]);
     for p in at.places.iter().filter(|p| !p.units.is_empty()) {
@@ -134,10 +134,13 @@ fn f_the_spread_is_counted_whole() {
         assert_eq!((bare[48], bare[49]), (0.0, 1.0), "a spread of nothing adds something");
         let (_, w, _, _) = pins::answered(&mut f, &mut s, &mut h, p, [0.35, 0.70, 0.017161]);
         let with: [f64; 6] = std::array::from_fn(|k| p.sum[k] + w[42 + k]);
-        let one = s.answer(&with) - s.answer(&p.sum);
-        assert_eq!(w[48].to_bits(), one.to_bits(), "the spread's part is not the answer to it");
-        // broken: half of it
-        assert!((w[48] - (0.5 * one)).abs() > 1e-7, "the spread adds nothing");
+        h.t_state(&mut f, &s, with);
+        let q = h.said;
+        let give = (0..3).fold(0.0f64, |a, k| a + (w[42 + k] * q[1 + k]) + (0.5 * w[45 + k] * q[4 + k]));
+        let one = (s.answer(&with) - s.answer(&p.sum)) - (0.5 * give);
+        assert!((w[48] - one).abs() < 1e-15, "the spread's part is not the answer to it, counted once");
+        // broken: counted whole
+        assert!((w[48] - (one + (0.5 * give))).abs() > 1e-7, "the spread adds nothing");
         // the slopes are the parts' by their shares
         let s2 = 0.35 * 0.017161 / p.grown;
         for a in 0..2 {

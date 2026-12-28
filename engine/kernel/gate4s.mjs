@@ -174,20 +174,21 @@ const GATES = [
       const { D, B } = addedBy(place.units, spread.slice(0, 2).map((r) => (r * spread[2]) / d)), U = plus(S, B);
       pull = Math.max(pull, most(D.map((v, k) => v - L[k])), most(B.map((v, k) => v - M[k])));
       const s = stateOf(m, S), u = stateOf(m, U), g = x(u) / x(s), b = stateOf(m, plus(U, D, g));
-      whole = Math.max(whole, Math.abs((u.a - s.a) - still));
+      whole = Math.max(whole, Math.abs(((u.a - s.a) - (0.5 * gives(B, u))) - still));
       first = Math.max(first, Math.abs(((b.a - u.a) - (0.5 * g * gives(D, b))) - one));
       const all = m.X.t_state(...plus(plus(U, D), T)), free = m.X.t_state(...T), rest = m.X.t_state(...plus(U, D));
       turning = Math.max(turning, Math.abs(((all - rest) - free) - turn));
       // D stands on the arms that S holds; stretched by f it stands on those that it gives itself
       let f = g, z = b;
       for (let q = 0; q < 60; q++) { f = x(z) / x(s); z = stateOf(m, plus(U, D, f)); }
-      es.push(e); off.push(KJ * (((z.a - s.a) - (0.5 * f * gives(D, z))) - (G + still)));
+      es.push(e); off.push(KJ * (((z.a - s.a) - (0.5 * gives(plus(B, D, f), z))) - (G + still)));
     }
     const ok = Math.max(...es) < 0.2 && most(off) < 0.01 && KJ * Math.max(pull, first, whole, turning) < 1e-9;
     return { ok, say: `${at.places.length} places, by the record's spread and by a laid one: e is `
       + `${Math.max(...es).toFixed(3)} at the most, bar 0.2; the ratio stands within ${most(off).toExponential(1)} `
       + 'kJ/mol of the pull stretched by hand, bar 0.01; the module\'s added pull, first pass, spread and '
-      + `turning miss this file's own by ${[pull, first, whole, turning].map((v) => e1(KJ * v)).join(', ')} kJ/mol, bar 1e-9` };
+      + `turning miss this `
+      + `file's own by ${[pull, first, whole, turning].map((v) => e1(KJ * v)).join(', ')} kJ/mol, bar 1e-9` };
   }],
   ['Q4', 'the solves', () => {
     const lines = V.linesOf(V.RUNS, 'solve'), units = V.solvesOf(lines), sets = places.map(V.setsOf), m = fresh();

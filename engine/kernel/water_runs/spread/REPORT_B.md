@@ -1,12 +1,14 @@
 # Line spread B (machine 13): the kernel's spread walk on law 7, the brief's part 6
 
 **Where it stands.** B2 and B3 stand: law 7's liquid in a bath of 300 K reads 0.9982 ± 0.0007 g/cm3 under the
-spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4 stands: the
-ice of law 7 at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003 g/cm3 under the classical
-walk. B5 stands: the own widths over the count's are 0.998 to
+spread walk and 1.0091 ± 0.0009 g/cm3 under the classical walk, four slabs of 50 ps each. B1 stands. B4
+stands: the ice of law 7 at 240 K rests at 0.9024 ± 0.0003 g/cm3 under the spread walk and 0.9349 ± 0.0003
+g/cm3 under the classical walk. B5 stands: the own widths over the count's are 0.998 to
 1.013. **B2's and B4's spread densities are read under factor baths** and carry the baths' bias that the
 leading line found on the published ice (0.9252 g/cm3 at 5 fs, 0.9281 at 2.5 fs, 0.9310 by a line to a step of
-zero, on trial). B10 sizes that bias on law 7 and is walking: slab 1 and the ice's two sides at a step of 2.5 fs.
+zero, on trial). B10 stands: on law 7's ice at a held side the 2.5 fs walk is denser by 0.0021 ± 0.0006 g/cm3 at 22.1 A
+and 0.0012 ± 0.0005 at 22.3 A, so the bias at 5 fs is 0.0042 and 0.0024 g/cm3 there; the density where nothing
+pushes differs by 0.0002 ± 0.0004 g/cm3, no bias; one slab of the liquid shows none within 0.0038 g/cm3.
 The slabs again at 120 ps follow (`b_queue3.txt`). B7 and B9 wait for the third edition (`b_queue_b7.txt`).
 
 Two editions of `kernel_s5g.wasm` walk here. The first is sha256
@@ -102,7 +104,7 @@ walk's ice at rest stands 3.48% under the classical walk's, 0.0325 ± 0.0004 g/c
 | s240w221_1| 22.1 | 0.9110 ± 0.0005 | -48.556 ± 0.033 | 110 ± 2 | 240.00 240.02 240.00 240.02 | 3.8359 ± 0.0060 |
 | s240w223_1 | 22.3 | 0.9030 ± 0.0004 | -48.358 ± 0.019 | 8 ± 3 | 239.99 240.04 239.97 240.02 | 3.7790 ± 0.0050 |
 | c240w221_1 | 22.1 | 0.9349 ± 0.0001 | -53.700 ± 0.040 | 0 ± 3 | 240.01 240.00 239.95 240.05 | 4.1128 ± 0.0046 |
-| c240w223_1| 22.3 | 0.9255 ± 0.0003 | -53.427 ± 0.035 | -123 ± 6 | 240.01 240.00 239.94 240.05 | 4.0467 ± 0.0072 |
+|c240w223_1| 22.3 | 0.9255 ± 0.0003 | -53.427 ± 0.035 | -123 ± 6 | 240.01 240.00 239.94 240.05 | 4.0467 ± 0.0072 |
 
 - The mean own widths, travel in angstrom and the turnings about x, y, z in rad. The spread walk: 0.0302, 0.1450,
   0.0887, 0.1065 at 22.1 A and 0.0302, 0.1452, 0.0888, 0.1066 at 22.3 A. The classical walk: 0.0302, 0.1438,
@@ -146,11 +148,44 @@ past 10 ps are read; an error is the spread of the six parts' ratios over the ro
   count's of the middle.
 - The root of the named molecules' mean square of the own widths gives the same ratios within 0.0001.
 
-## B10, the size of the baths' bias on law 7: walking
+## B10, the size of the baths' bias on law 7: stands
 The lead's task and bar, written before the walks: slab 1 of the liquid (the seed and hot start of `s300_1`) and
 the ice at 240 K at its two sides, the spread walk at a step of 2.5 fs, 60 ps, each beside its twin of 5 fs:
 density, potential, `V_s - V`, the four heats. A difference over two joint errors is the bias, and its size at
-5 fs is twice the difference. Lines: `b/half/`.
+5 fs is twice the difference. Lines: `b/half/`, on the second edition. 50 ps are read of each; an error is of
+five blocks of 10 ps, and a joint error is the root of the two errors' squares. `s300_1` is of the first
+edition, whose spread walk is the second's by the digits printed.
+
+| reading | 5 fs | 2.5 fs | 2.5 fs less 5 fs | in joint errors | the bias at 5 fs |
+|---|---|---|---|---|---|
+| ice 22.1 A, density, g/cm3 | 0.9110 ± 0.0005 | 0.9131 ± 0.0003 | +0.0021 ± 0.0006 | 3.6 | -0.0042 |
+| ice 22.1 A, potential, kJ/mol | -48.556 ± 0.033 | -48.433 ± 0.032 | +0.123 ± 0.046 | 2.7 | -0.25 |
+| ice 22.1 A, V_s - V, kJ/mol | 3.8359 ± 0.0060 | 3.8138 ± 0.0040 | -0.0221 ± 0.0072 | 3.1 | +0.044 |
+| ice 22.1 A, push, MPa | 110 ± 2 | 104 ± 4 | -6 ± 4 | 1.3 | none |
+| ice 22.3 A, density, g/cm3 | 0.9030 ± 0.0004 | 0.9042 ± 0.0002 | +0.0012 ± 0.0005 | 2.7 | -0.0024 |
+| ice 22.3 A, potential, kJ/mol | -48.358 ± 0.019 | -48.398 ± 0.040 | -0.040 ± 0.044 | 0.9 | none |
+| ice 22.3 A, V_s - V, kJ/mol | 3.7790 ± 0.0050 | 3.7885 ± 0.0059 | +0.0095 ± 0.0077 | 1.2 | none |
+| ice 22.3 A, push, MPa | 8 ± 3 | 15 ± 2 | +7 ± 4 | 1.9 | none |
+| ice at rest, side, A | 22.316 ± 0.004 | 22.334 ± 0.005 | +0.018 ± 0.006 | 2.8 | -0.036 |
+| ice at rest, density, g/cm3 | 0.9024 ± 0.0003 | 0.9026 ± 0.0003 | +0.0002 ± 0.0004 | 0.5 | none |
+| ice at rest, potential, kJ/mol | -48.342 ± 0.019 | -48.392 ± 0.026 | -0.050 ± 0.032 | 1.6 | none |
+| liquid slab 1, density, g/cm3 | 0.9967 ± 0.0028 | 0.9954 ± 0.0026 | -0.0013 ± 0.0038 | 0.3 | none |
+| liquid slab 1, potential, kJ/mol | -39.579 ± 0.057 | -39.622 ± 0.074 | -0.043 ± 0.093 | 0.5 | none |
+| liquid slab 1, V_s - V, kJ/mol | 2.2667 ± 0.0044 | 2.2757 ± 0.0067 | +0.0090 ± 0.0080 | 1.1 | none |
+
+"The bias at 5 fs" is the 5 fs reading less a step of zero's by the lead's rule, twice the difference, where the
+difference is over two joint errors.
+
+- **The ice at a held side is too light at 5 fs:** by 0.0042 g/cm3 at 22.1 A and 0.0024 g/cm3 at 22.3 A. The
+  density is by the rise of the cells, so the slab stands taller at 5 fs than at 2.5 fs at the same side.
+- **The density where nothing pushes shows no bias:** 0.9024 and 0.9026 g/cm3, 0.5 joint errors apart. The side at
+  rest stands 0.018 A further out at 2.5 fs.
+- At 22.1 A the potential and `V_s - V` move by 2.7 and 3.1 joint errors; at 22.3 A neither moves by two.
+- **The liquid's one slab shows no bias** within its joint error of 0.0038 g/cm3. A bias of the ice's size at a
+  held side, 0.002 to 0.004 g/cm3, is not told apart from none by one slab.
+- The four heats at 2.5 fs: the liquid 299.98, 300.07, 300.11, 299.90 K; the ice 239.97, 240.05, 240.01, 240.00 K
+  at 22.1 A and 240.00, 239.89, 239.90, 240.11 K at 22.3 A. Each within 0.11 K of its bath.
+- The mean own widths are the 5 fs walks' within 0.0001.
 
 ## B7, B9
 They wait for the third edition of the module (noise in the baths, `g_noise`), as the lead rules. On it B2 and

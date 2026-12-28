@@ -3354,6 +3354,27 @@ async function motion(mod) {
       "The mean of the road's two ends is kept in the walk as the mean of two sides.");
     link("motion.three_values", "qualifies", "motion.spread_spring", "Two sides are exact for a spring and short at a well's fourth power.");
   }
+  const bathLean = path.join(ROOT, "lean/CIRISHolon/Bath.lean");
+  if (fs.existsSync(bathLean)) {
+    statement("motion.bath_middle", { found: since(bathLean, TODAY), kind: "proof",
+      about: "lean/CIRISHolon/Bath.lean mid_keeps, mid_place, end_place, end_place_iff",
+      says: "One spring walked by the kernel's step with the bath's draw in the middle of the move has its places " +
+        "at the step at V/w² exactly, at every step and every rate of the bath. With the draw at the step's end " +
+        "the places stand at (1 + e)²/(2(1 + e) − (w t)²) of that, which is 1 only where 1 − e² = (w t)².",
+      when: "The spring has the frequency w and the mass 1, t is the step and V is the bath's kT over the mass. " +
+        "The bath's draw takes the velocity to e times itself and adds a draw of its own, and a rate of the bath " +
+        "is a value of e. The places are the mean of x² among the three moments that a whole step keeps. The first " +
+        "result holds where w is not 0, and the second where t and V are not 0 too and e is not 1. The theorem " +
+        "says nothing of a well that is no spring, nor of how a walk comes to the moments that its step keeps.",
+      grounds: [file("proof", bathLean, `mid_keeps, mid_place, end_place and end_place_iff, ${LEAN_PROVED}`)],
+      wrong_if: LEAN_REFUSED,
+      native: { id: "mid_place", label: "CIRISHolon.Bath" },
+      use: { f12: ["premise", "With the bath's draw in the middle of the move the places of a spring in the cube's " +
+        "water hold the bath's temperature at the step, whatever the step and the bath's rate."] } });
+    if (fs.existsSync(spreadLean)) link("motion.bath_middle", "qualifies", "motion.spread_spring",
+      "The lay-off starts from the classical walker's width, and a walk in steps holds that width at the step " +
+      "where the bath's draw is in the middle of the move.");
+  }
   const [one] = pick(text, /every read stands within ([\d.]+)% of its closed form/, "S5N_RESULTS.md");
   const [waters, free, said] = pick(text, /([\d,]+) waters that never meet read −([\d.]+) kJ\/mol a molecule, and the exact number is −([\d.]+)/,
     "S5N_RESULTS.md");

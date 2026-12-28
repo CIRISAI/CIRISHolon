@@ -23519,6 +23519,11 @@
 {"from":"kernel.tiers_up.looks.tip3p","to":"sha-256:c68db594e86017a7f1c28b80ad112b447efff5f838d179adb4088b6bd3c9e023","kind":"run","role":"the module that ran","source":"kernel.tiers_up.looks.tip3p"}
 {"from":"kernel.tiers_up.looks.tip3p","to":"task:F12","kind":"use","role":"limit","source":"kernel.tiers_up.use.f12.looks.tip3p"}
 {"from":"kernel.tiers_up.looks.trio.cost.led_to.speed","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.looks.trio.cost.led_to.speed"}
+{"from":"kernel.tiers_up.motion.bath_middle","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.motion.bath_middle"}
+{"from":"kernel.tiers_up.motion.bath_middle","to":"kernel.tiers_up.motion.spread_spring","kind":"link","role":"qualifies","source":"kernel.tiers_up.motion.bath_middle.qualifies.spread_spring"}
+{"from":"kernel.tiers_up.motion.bath_middle","to":"sha-256:4b6ead8b8fd274a8876a6442dfb682a0f2ca5a19671dedc9e2ca41182df8f4da","kind":"proof","role":"mid_keeps, mid_place, end_place and end_place_iff, with no sorry; the axioms ...","source":"kernel.tiers_up.motion.bath_middle"}
+{"from":"kernel.tiers_up.motion.bath_middle","to":"task:F12","kind":"use","role":"premise","source":"kernel.tiers_up.use.f12.motion.bath_middle"}
+{"from":"kernel.tiers_up.motion.bath_middle.qualifies.spread_spring","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.motion.bath_middle.qualifies.spread_spring"}
 {"from":"kernel.tiers_up.motion.bits","to":"kernel.tiers_up.motion.plants","kind":"control","role":"record","source":"kernel.tiers_up.motion.bits"}
 {"from":"kernel.tiers_up.motion.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.motion.bits"}
 {"from":"kernel.tiers_up.motion.bits","to":"sha-256:2aaa2c819b75802d1b30df582fe0f3664ea648682b4b349fa1d24d710ca4d300","kind":"run","role":"what the referee computes at every record","source":"kernel.tiers_up.motion.bits"}
@@ -24289,6 +24294,7 @@
 {"from":"kernel.tiers_up.use.f12.looks.speed","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.looks.speed"}
 {"from":"kernel.tiers_up.use.f12.looks.third","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.looks.third"}
 {"from":"kernel.tiers_up.use.f12.looks.tip3p","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.looks.tip3p"}
+{"from":"kernel.tiers_up.use.f12.motion.bath_middle","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.motion.bath_middle"}
 {"from":"kernel.tiers_up.use.f12.motion.bounds","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.motion.bounds"}
 {"from":"kernel.tiers_up.use.f12.motion.cost","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.motion.cost"}
 {"from":"kernel.tiers_up.use.f12.motion.counts","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.use.f12.motion.counts"}
@@ -29074,6 +29080,7 @@
 {"from":"sha-256:4b21063bdb0fa00a84d95bd826eea750510a121868426d7740e379b3ba5af358","to":"path:conformance/omega/KERNEL_READ1_STAKE.md","kind":"file","role":"named at 0ab4fec0e7d7","source":"holon/files.jsonl"}
 {"from":"sha-256:4b3ec49b92726111781122167f2b0b5f6533a1fea158f81c662306df414b3c49","to":"path:conformance/unify/PARTNER_READ1_RESULTS.md","kind":"file","role":"named at e386291c3766","source":"holon/files.jsonl"}
 {"from":"sha-256:4b57a4432bc1bcb7548c8026c236ae917cab9774b2424b53d20b18bb5c7fe722","to":"path:conformance/omega/array_drive1/a8/lineAB.log","kind":"file","role":"named at d86d782c6fa4","source":"holon/files.jsonl"}
+{"from":"sha-256:4b6ead8b8fd274a8876a6442dfb682a0f2ca5a19671dedc9e2ca41182df8f4da","to":"path:lean/CIRISHolon/Bath.lean","kind":"file","role":"named at c9aa6ea54e05","source":"kernel.tiers_up.motion.bath_middle"}
 {"from":"sha-256:4b7ae12730492b659ea1a74fbedf647e4ad4aed983e7aff332bd8148f128fa48","to":"path:conformance/selector/make_s4core.py","kind":"file","role":"named at be7092f34da3","source":"holon/files.jsonl"}
 {"from":"sha-256:4b7b06a12cc4e6d9279352f818a802d0f4e18c78167bda5ec49d692abf3370a4","to":"path:conformance/unify/COSMO_POINT1_STAKE.md","kind":"file","role":"named at 87f292184aba","source":"holon/files.jsonl"}
 {"from":"sha-256:4b86811f35da662e346e47d02f7f27aeb72428ceb607c30d6d7ec85a996eee26","to":"path:conformance/scene/REGIONNORM1_PREREG.md","kind":"file","role":"named at 28a2bf1ff7cb","source":"holon/files.jsonl"}

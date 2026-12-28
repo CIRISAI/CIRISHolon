@@ -1,6 +1,12 @@
 # Spread A (machine 12): the kernel's spread walk on the published water, the control
 
-**A3 and A4 stand** (27 December 2026). A1 to A8 stand: every walk of the note has ended and is read below.
+**A3 and A4 stand** (27 December 2026), under factor baths. A1 to A9 stand: every walk has ended and is read below.
+
+- **A9, the step:** the coins' density where nothing pushes reads 0.9195, 0.9230 ± 0.0003 and 0.9217 ± 0.0004
+  g/cm3 at 5, 2.5 and 1.25 fs. The line to a step of zero reads 0.9241 ± 0.0004 g/cm3, inside T4's bar, with a
+  chi squared of 25.0: the push at 22.3 A scatters (-33, -69, -32 MPa). At a given side the lines read
+  0.9299 ± 0.0001 g/cm3 at 22.0 A and 0.9203 ± 0.0004 at 22.3 A, the trial's within 0.0007.
+- **A6's free energy is read again** on the second edition: the spread adds 3.006 ± 0.004 kJ/mol to the liquid.
 
 - **A3, T4, coins: the energy is met and the density is missed.** At 22.0 A the walk reads
   -55.037 +- 0.004 kJ/mol against the bar -55.03 +- 0.05. Where nothing pushes it reads 0.9195 +- 0.0002 g/cm3 at
@@ -201,7 +207,8 @@ Each walk's own means, density in g/cm3 and energy in kJ/mol:
   0.047 ± 0.090 kJ/mol. A4's difference in the ice (0.096 kJ/mol) is under this reading's error.
 - The mean own widths: 0.0272 A and 0.1374, 0.0829, 0.1023 rad on the spread walk; 0.0274 A and 0.1486, 0.0876,
   0.1084 rad as read on the classical walk.
-- The free energy that the spread adds, `liquid/sl300` beside `liquid/cl300`, by `read`: 3.210 ± 0.004 kJ/mol a
+- This reading does not stand (first edition, the twin at the free widths; see A6 again below).
+  The free energy that the spread adds, `liquid/sl300` beside `liquid/cl300`, by `read`: 3.210 ± 0.004 kJ/mol a
   molecule, of `V_s - V` 3.383 ± 0.007 on the classical walk and 2.710 ± 0.004 on the spread walk and the
   springs' own counts 0.163. The spread walk's density stands 1.07% under the classical walk's.
 
@@ -230,6 +237,61 @@ under the classical.
 | the liquid, three values, own widths | 8.60 | 5.10 | 1.69 |
 
 Every ratio stands under the brief's 2.2. The classical walk here reads the two sides at every 20th step.
+
+## A9. The step on the control (second edition, factor baths)
+Coins and the trial's four widths at sides 22.0 and 22.3 A, seed 1001, on the module `78735eee…`: `a/step25` at
+2.5 fs, 60 ps past 10 ps hot; `a/step125` at 1.25 fs, 30 ps past 10 ps hot; `a/step25_three`, three values at
+2.5 fs, 60 ps. Each row reads past 10 ps, its error by blocks of 10 ps: five blocks at 60 ps, two at 30 ps. The
+5 fs rows are A3's, on the first edition. The density where nothing pushes is by the line through the two sides.
+
+| step, kind | side, A | density, g/cm3 | energy, kJ/mol | push, MPa | largest heat off, K |
+|---|---|---|---|---|---|
+| 5 fs, coins | 22.0 | 0.9252 ± 0.0002 | -55.037 ± 0.004 | 69 ± 5 | 0.02 |
+| 5 fs, coins | 22.3 | 0.9167 ± 0.0001 | -54.793 ± 0.019 | -33 ± 4 | 0.08 |
+| 2.5 fs, coins | 22.0 | 0.9280 ± 0.0004 | -55.013 ± 0.027 | 81 ± 5 | 0.03 |
+| 2.5 fs, coins | 22.3 | 0.9187 ± 0.0002 | -54.883 ± 0.027 | -69 ± 3 | 0.09 |
+| 1.25 fs, coins | 22.0 | 0.9287 ± 0.0001 | -54.963 ± 0.009 | 76 ± 6 | 0.16 |
+| 1.25 fs, coins | 22.3 | 0.9187 ± 0.0005 | -54.818 ± 0.042 | -32 ± 4 | 0.21 |
+| 2.5 fs, three values | 22.0 | 0.9266 ± 0.0001 | -55.057 ± 0.018 | 61 ± 3 | 0.15 |
+| 2.5 fs, three values | 22.3 | 0.9170 ± 0.0003 | -54.923 ± 0.011 | -67 ± 6 | 0.17 |
+
+| step, kind | side where nothing pushes, A | density there, g/cm3 | energy there, kJ/mol |
+|---|---|---|---|
+| 5 fs, coins, sides 22.0 and 22.3 A | 22.203 | 0.9195 | |
+| 2.5 fs, coins | 22.162 ± 0.006 | 0.9230 ± 0.0003 | -54.943 ± 0.019 |
+| 1.25 fs, coins | 22.211 ± 0.009 | 0.9217 ± 0.0004 | -54.861 ± 0.022 |
+| 2.5 fs, three values | 22.142 ± 0.008 | 0.9221 ± 0.0003 | -54.993 ± 0.011 |
+
+The line to a step of zero is a weighted line in the step through the three steps' readings, coins. The 5 fs
+point where nothing pushes takes an error of 0.0003 g/cm3.
+
+| reading | at a step of zero | slope, g/cm3 a fs | chi squared, one degree | beside |
+|---|---|---|---|---|
+| density where nothing pushes | 0.9241 ± 0.0004 | -0.00086 | 25.0 | T4's 0.925 ± 0.002; the trial's 0.92513 ± 0.00055 |
+| density at 22.0 A | 0.9299 ± 0.0001 | -0.00093 | 1.3 | the trial's 0.93011 ± 0.00068 |
+| density at 22.3 A | 0.9203 ± 0.0004 | -0.00072 | 2.9 | the trial's 0.91958 ± 0.00038 |
+
+- The bar, written by the leading session before the run: the line's value at a step of zero stands inside
+  T4's bar. 0.9241 g/cm3 stands 0.0009 from 0.925: met.
+- The three points where nothing pushes do not lie on a line: chi squared is 25.0 on one degree, and 1.25 fs
+  reads under 2.5 fs. With the error widened by the root of 25.0 the value is 0.9241 ± 0.0020 g/cm3.
+- The cause is the push at 22.3 A: -33, -69 and -32 MPa at 5, 2.5 and 1.25 fs. The trial's is -72.3 ± 2.7 MPa.
+  Its blocks' errors of 3 to 4 MPa do not hold a spread of 37 MPa from step to step, one seed a step.
+- The densities at a given side do lie on lines. At a step of zero they stand at the trial's: 0.0002 g/cm3
+  under it at 22.0 A and 0.0007 over it at 22.3 A.
+- Coins against three values at 2.5 fs: the density where nothing pushes differs by 0.0009 ± 0.0004 g/cm3, 2.1
+  joint errors, and the energy at 22.0 A by 0.044 ± 0.032 kJ/mol, 1.4 joint errors. At 5 fs (A4) they are 7.8
+  and 9.9 joint errors. The kinds' difference falls with the step.
+- The heats stand within 0.21 K of the bath on the six walks. The cost with four walks at once is 16.0 s a ps
+  at 2.5 fs and 31.2 s a ps at 1.25 fs, against 8.5 s a ps at 5 fs.
+
+## A6 again on the second edition: the classical slabs' gap
+`a/liquid_ed2/cl300_1` to `_4`, hot starts of 10 to 13 ps, on `78735eee…`. Their densities, energies and heats
+are the first edition's in every digit printed: 1.0067 ± 0.0007 g/cm3, -51.795 ± 0.085 kJ/mol. Their own
+widths are now the walk's: 0.0271 A and 0.1366, 0.0825, 0.1016 rad. `V_s - V` is 2.975 ± 0.006 kJ/mol, where
+the first edition reads 3.383 ± 0.007 at the free widths. The free energy that the spread adds to the liquid,
+with the first edition's spread slabs (`V_s - V` 2.710 ± 0.004, the springs' own counts 0.163): 3.006 ± 0.004
+kJ/mol a molecule. This replaces A6's 3.210 ± 0.004.
 
 ## Not done
 - Real water is not set beside these numbers by this line.

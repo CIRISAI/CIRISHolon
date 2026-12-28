@@ -11,21 +11,23 @@
 //! **1. The record**, [`RECORD`] bytes, in words of eight: the i32 of what stands @0, 1 where the line stands; the
 //! line's four numbers, words 1 to 4: the constant, hartree, and the numbers of the pairs' words, of the triples'
 //! words of two pulls and of the triples' own words; the four of the level's line, 5 to 8, of the shared answer's, 9
-//! to 12, and of the turning's, 13 to 16; the turning's slope, word 17; the FNV-1a 64 of the bytes before it, word
-//! 18.
+//! to 12, and of the turning's, 13 to 16, and of the spread's, 17 to 20; the turning's slope, word 21; the spread's
+//! `r2`, `r3` and `v`, 22 to 24; the FNV-1a 64 of the bytes before it, word 25.
 //!
 //! **2. The said words**, [`SAID`] of them, which `t_said` reads:
 //!
 //! | word | holds |
 //! |---|---|
 //! | 0; 1 to 3; 4 to 6 | the last state's `A20`; its mean growths past the rigid water; the means of their squares |
-//! | 7, 8 | `A20(S)`, `A20(S + D)` |
-//! | 9 | what the added pull gives at the state in `S + D` |
+//! | 7, 8 | `A20(S + B)`, `A20((S + B) + g D)` |
+//! | 9 | what `g D` gives at the second of the two |
 //! | 10, 11, 12 | `G1`, `e`, `G` |
-//! | 13, 14, 15 | `A20(S + D + T)`, `A20(T)`, the turning's |
+//! | 13, 14, 15 | `A20(U + T)`, `A20(T)`, the turning's |
 //! | 16 to 21; 22 to 27 | the sum `S`; the added pull `D`: three slopes and three curves each |
 //! | 28 to 31; 32 to 35 | the added pull by pairs; by triples: two slopes and two curves each |
 //! | 36, 37, 38; 39 | the pairs' words, the triples' words of two pulls, their own words; how many rows |
+//! | 40, 41; 42 to 47 | the shares `s2` and `s3`; the spread's pull `B`: three slopes and three curves |
+//! | 48, 49 | `A20(S + B) - A20(S)`; the ratio `g` |
 //!
 //! **3. The state** ([`Shared::state`]) of a pull `v`: `sum4.rs` part 4's matrix and its ten sweeps, with a second
 //! matrix `V`, 1.0 on its diagonal at first, that takes each turn: for `r` 0 to 19, `u = V[r][p]`, `w = V[r][q]`,
@@ -40,25 +42,35 @@
 //! (slope(longer) - slope(rest))` and its curve `+ (curve(longer) - curve(rest))`. Then `D_g[a] = pairs + triples`
 //! and `D_c[a]` the same, and the angle's two stay 0.0.
 //!
-//! **5. The shared answer** ([`Shared::t_gain`]). `x` of a state is `d_0 + d_1`. `give = sum_k ((D_g[k] d_k) + ((0.5
-//! D_c[k]) q_k))` at the state in `S + D`, `k` 0 to 2. [`Shared::t_once`] of `A20(S)`, `A20(S + D)`, `give`, `x(S)`,
-//! `x(S + D)`: `e = (x(S + D) / x(S)) - 1.0`; where not `e <= 0.5`, code 14; `G1 = (A20(S + D) - A20(S)) - (0.5
-//! give)`; `G = G1 / (1.0 - e)`.
+//! **The spread's pull.** An arm quivers about its mean with the mean square `v`, and what a neighbour adds answers
+//! to that too. `t_spread(r2, r3, v, d)`, `d` the mean growth of the neighbours' arms in the place's solves: `s2 =
+//! (r2 v) / d`, `s3 = (r3 v) / d`; where not `d > 0.0`, code 6. `B_g[a] = (s2 pairs) + (s3 triples)` of the parts'
+//! slopes, `B_c[a] = s3 triples` of their curves, and the angle's two are 0.0. It does not grow with the neighbours'
+//! answer, so no two waters share it, and it is counted whole.
 //!
-//! **6. The turning's pull** ([`Shared::t_turn`]). `T` is `-F` on the two arms' slopes and 0.0 elsewhere.
-//! `(A20((S + D) + T) - A20(S + D)) - A20(T)`, the answers formed in the order `S + D`, `(S + D) + T`, `T`.
+//! **5. The shared answer** ([`Shared::t_gain`]). `x` of a state is `d_0 + d_1`. The states in `S`, in `(S + B) +
+//! (0.0 D)` and in `(S + B) + (g D)`, `g = x(S + B) / x(S)`: `D` stands on the arms that `S` holds, and they stand
+//! in `S + B`. Word 48 is `A20(S + B) - A20(S)`. `give = sum_k (((g D_g[k]) d_k) + ((0.5 (g D_c[k])) q_k))` at the
+//! third state, `k` 0 to 2. [`Shared::t_once`] of `a = A20(S + B)`, `b` the third's, `give`, `x = x(S + B)` and
+//! `y` the third's: `e = (y / x) - 1.0`; where not `e <= 0.5`, code 14; `G1 = (b - a) - (0.5 give)`; `G = G1 /
+//! (1.0 - e)`.
+//!
+//! **6. The turning's pull** ([`Shared::t_turn`]). `T` is `-F` on the two arms' slopes and 0.0 elsewhere. With `U =
+//! (S + B) + (1.0 D)`, `(A20(U + T) - A20(U)) - A20(T)`, the answers formed in the order `U`, `U + T`, `T`.
 //!
 //! **7. A molecule's words.** `t_pair(i)` is `a_pair(i)`, and what it gives joins the pairs' words. `t_triple(i,
 //! far)` is `a_triple(i, far)` with its word in two parts, `p1`, `p2`, `o` and `q` as `sum4.rs` part 5 has them: `two
 //! = (A(p1 + p2) - A(p1)) - A(p2)`, `own = A(q) - A(p1 + p2)`; with `far`, `two = 0.0`, `own = A(q) - A(p1)`.
 //!
-//! **8. The line** ([`Shared::t_line`]). Three lists of rows, the level's 0, the shared answer's 1, the turning's 2.
+//! **8. The line** ([`Shared::t_line`]). Four lists of rows, the level's 0, the shared answer's 1, the turning's 2,
+//! the spread's 3.
 //! A row is a number `y` on `x = (1.0, pairs, two, own)`: `N[i][j] + (x_i x_j)`, `R[i] + (x_i y)`. Each is taken to
 //! its four numbers by elimination: for `j` 0 to 3, `i` from `j + 1`: `f = N[i][j] / N[j][j]`,
 //! `N[i][k] - (f N[j][k])`
 //! for `k` from `j`, `R[i] - (f R[j])`; then for `i` 3 down to 0
 //! `b_i = (R[i] - sum_(k > i) (N[i][k] b_k)) / N[i][i]`.
-//! A list of under four rows, or a pivot that is not over 0.0, is code 5. The line is `(level + shared) + turning`.
+//! A list of under four rows, or a pivot that is not over 0.0, is code 5. The line is `((level + shared) + turning) +
+//! spread`.
 //!
 //! **9. The words of rows** ([`Shared::t_words`]). With `c1`, `c2`, `c3` the line's numbers past its constant: a
 //! pair's word is `c1 (A(water 0) + A(water 1))` where `pull4.rs` part 8 lets both waters answer, and that part's own
@@ -74,27 +86,31 @@
 //! **10. The calls.** `t_open() -> i32` (the sums, `S`, `D` and its parts at 0), `t_pair(i) -> f64`, `t_triple(i,
 //! far) -> f64`, `t_take() -> i32` (`S` is the molecule's sum), `t_lay(k, x) -> i32` (`k` 0 to 5 `S`, 6 to 11 `D`),
 //! `t_state(g0, g1, g2, c0, c1, c2) -> f64`, `t_energies()` (the ten energies' place), `t_unit(kind) -> i32`,
+//! `t_spread(r2, r3, v, d) -> i32`,
 //! `t_once(a, b, give, x, y) -> f64`, `t_gain() -> f64`, `t_turn(f) -> f64`, `t_said(k) -> f64`, `t_begin() -> i32`
-//! (the lists of rows are empty), `t_row(which, y, pairs, two, own) -> i32`, `t_line(f) -> i32` (the record, with `f`
-//! as the turning's slope), `t_by(pairs, two, own) -> f64` (the line on a molecule's words), `t_words(n, form) ->
-//! i32`, `t_number(i) -> f64`, `t_hash() -> i64`. Code 6 is a place past its list or a row of the other kind, 5 a
-//! call whose numbers do not stand, 12 rows past the room's, 14 an `e` past a half. A refused call writes nothing
-//! else.
+//! (the lists of rows are empty), `t_row(which, y, pairs, two, own) -> i32`, `t_line(f, r2, r3, v) -> i32` (the
+//! record, with `f` as the turning's slope and the spread's three), `t_by(pairs, two, own) -> f64` (the line on a
+//! molecule's words), `t_words(n, form) -> i32`, `t_number(i) -> f64`, `t_hash() -> i64`. Code 6 is a place past its
+//! list or a row of the other kind, 5 a call whose numbers do not stand, 12 rows past the room's, 14 an `e` past a
+//! half. A refused call writes nothing else.
 
 use super::form5::{dot, Form, ROOM, ROW};
 use super::pull4::{self, Pull, Pulls};
 use super::sum4::{self, Sum, DEL, LEVELS, STATES, SWEEPS, XK};
 use super::*;
 
-pub const RECORD: usize = 152;
-pub const AT_FNV: usize = 18;
-pub const SAID: usize = 40;
+pub const RECORD: usize = 208;
+pub const AT_FNV: usize = 25;
+pub const SAID: usize = 50;
 pub const NEAR: f64 = 14.0;
 const FORMS: i32 = 0x3F_FFF0;
 const S: usize = 16;
 const D: usize = 22;
 const PARTS: usize = 28;
 const WORDS: usize = 36;
+const SHARES: usize = 40;
+const B: usize = 42;
+const FIXED: usize = 48;
 
 fn word(rec: &[u8], k: usize) -> f64 {
     get_f64(rec, 8 * k)
@@ -152,18 +168,18 @@ pub fn lowest(h: &mut [[f64; STATES]; STATES]) -> (f64, [f64; STATES]) {
     (h[at][at], std::array::from_fn(|n| v[n][at]))
 }
 
-/// The record, the said words, the ten energies and the three lists of rows.
+/// The record, the said words, the ten energies and the four lists of rows.
 pub struct Shared {
     pub rec: Vec<u8>,
     pub said: [f64; SAID],
     pub energies: [f64; 10],
-    lists: [[f64; 21]; 3],
+    lists: [[f64; 21]; 4],
 }
 
 impl Shared {
     pub fn new(rec: &[u8]) -> Shared {
         assert_eq!(rec.len(), RECORD, "a record of the shared answer");
-        Shared { rec: rec.to_vec(), said: [0.0; SAID], energies: [0.0; 10], lists: [[0.0; 21]; 3] }
+        Shared { rec: rec.to_vec(), said: [0.0; SAID], energies: [0.0; 10], lists: [[0.0; 21]; 4] }
     }
     fn six_at(&self, from: usize) -> [f64; 6] {
         std::array::from_fn(|k| self.said[from + k])
@@ -309,18 +325,43 @@ impl Shared {
         all
     }
 
+    pub fn t_spread(&mut self, f: &mut Form, r2: f64, r3: f64, v: f64, d: f64) -> i32 {
+        if !(d > 0.0) {
+            return f.refuse(6);
+        }
+        self.said[SHARES] = (r2 * v) / d;
+        self.said[SHARES + 1] = (r3 * v) / d;
+        0
+    }
+    /// The spread's pull (part 4), and `(S + B) + (g D)`.
+    fn both(&mut self, g: f64) -> [f64; 6] {
+        let (s2, s3) = (self.said[SHARES], self.said[SHARES + 1]);
+        for a in 0..2 {
+            self.said[B + a] = (s2 * self.said[PARTS + a]) + (s3 * self.said[(PARTS + 4) + a]);
+            self.said[(B + 3) + a] = s3 * self.said[(PARTS + 6) + a];
+        }
+        std::array::from_fn(|k| (self.said[S + k] + self.said[B + k]) + (g * self.said[D + k]))
+    }
+
     pub fn t_gain(&mut self, f: &mut Form, s: &Sum) -> f64 {
         if !Shared::head(s) {
             f.refuse(5);
             return 0.0;
         }
         let (sum, d) = (self.six_at(S), self.six_at(D));
-        let a = self.state(s, &sum);
+        let first = self.state(s, &sum);
+        let still = self.said[1] + self.said[2];
+        let v = self.both(0.0);
+        let a = self.state(s, &v);
         let x = self.said[1] + self.said[2];
-        let b = self.state(s, &std::array::from_fn(|k| sum[k] + d[k]));
+        let g = x / still;
+        self.said[FIXED] = a - first;
+        self.said[FIXED + 1] = g;
+        let v = self.both(g);
+        let b = self.state(s, &v);
         let mut give = 0.0f64;
         for k in 0..3 {
-            give = give + ((d[k] * self.said[1 + k]) + ((0.5 * d[3 + k]) * self.said[4 + k]));
+            give = give + (((g * d[k]) * self.said[1 + k]) + ((0.5 * (g * d[3 + k])) * self.said[4 + k]));
         }
         let y = self.said[1] + self.said[2];
         self.t_once(f, a, b, give, x, y)
@@ -331,9 +372,8 @@ impl Shared {
             f.refuse(5);
             return 0.0;
         }
-        let (sum, d) = (self.six_at(S), self.six_at(D));
         let t = [-by, -by, 0.0, 0.0, 0.0, 0.0];
-        let both: [f64; 6] = std::array::from_fn(|k| sum[k] + d[k]);
+        let both = self.both(1.0);
         let b = self.state(s, &both);
         let c = self.state(s, &std::array::from_fn(|k| both[k] + t[k]));
         let free = self.state(s, &t);
@@ -351,11 +391,11 @@ impl Shared {
     }
 
     pub fn t_begin(&mut self) -> i32 {
-        self.lists = [[0.0; 21]; 3];
+        self.lists = [[0.0; 21]; 4];
         0
     }
     pub fn t_row(&mut self, f: &mut Form, which: i32, y: f64, words: [f64; 3]) -> i32 {
-        if !(0..3).contains(&which) {
+        if !(0..4).contains(&which) {
             return f.refuse(6);
         }
         let l = &mut self.lists[which as usize];
@@ -393,8 +433,8 @@ impl Shared {
         }
         Some(b)
     }
-    pub fn t_line(&mut self, f: &mut Form, by: f64) -> i32 {
-        let mut b = [[0.0f64; 4]; 3];
+    pub fn t_line(&mut self, f: &mut Form, by: f64, r: [f64; 3]) -> i32 {
+        let mut b = [[0.0f64; 4]; 4];
         for (w, l) in self.lists.iter().enumerate() {
             match Shared::least(l) {
                 Some(x) => b[w] = x,
@@ -402,12 +442,13 @@ impl Shared {
             }
         }
         for k in 0..4 {
-            put_f64(&mut self.rec, 8 * (1 + k), (b[0][k] + b[1][k]) + b[2][k]);
-            for w in 0..3 {
+            put_f64(&mut self.rec, 8 * (1 + k), ((b[0][k] + b[1][k]) + b[2][k]) + b[3][k]);
+            for w in 0..4 {
                 put_f64(&mut self.rec, 8 * ((5 + (4 * w)) + k), b[w][k]);
             }
         }
-        put_f64(&mut self.rec, 8 * 17, by);
+        put_f64(&mut self.rec, 8 * 21, by);
+        (0..3).for_each(|k| put_f64(&mut self.rec, 8 * (22 + k), r[k]));
         put_i32(&mut self.rec, 0, 1);
         put_i32(&mut self.rec, 4, 0);
         let d = self.t_hash();

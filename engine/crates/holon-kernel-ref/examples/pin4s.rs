@@ -8,9 +8,10 @@
 //!
 //! The records are `src_s4r/9n_pulls4.wat`'s and `s4m_runs/record4m.bin`; the six pulls of `states` are the last of
 //! `s4m_runs/script4m.bin`. The rest is `s4s_runs/script4s.bin`'s, which `run4s.mjs script` writes: 8-byte floats,
-//! how many places; a place's `S` of six, its three words, how many pairs and triples of neighbours, and ten energies
-//! for each; how many rows the level's list has, a number and three words each; how many pairs and triples of a molecule,
-//! 18 words and 28, the last the far mark; how many rows of words, 27 coordinates and the solve each.
+//! the spread's `r2`, `r3` and `v`; how many places; a place's `S` of six, its three words, the mean growth `d` of
+//! its neighbours' arms, how many pairs and triples of neighbours, and ten energies
+//! for each; how many rows the level's list has, a number and three words each; how many pairs and triples of a
+//! molecule, 18 words and 28, the last the far mark; how many rows of words, 27 coordinates and the solve each.
 //!
 //! `tests/kernel4s_ref.rs` takes this file as a module.
 
@@ -24,6 +25,8 @@ use holon_kernel_ref::water5x::parse_map_wat;
 pub const KERNEL: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../kernel");
 /// The turning's slope, kJ/mol a bohr (`SHARED.md`, B6).
 pub const TURN: f64 = 3.40;
+/// Two numbers that a test lays in the place of the spread's, 1 / bohr, whatever the record holds.
+pub const LAID: [f64; 2] = [0.35, 0.70];
 
 pub fn bits(x: f64) -> String {
     format!("\"0x{:016x}\"", x.to_bits())
@@ -38,6 +41,7 @@ pub fn digest(v: &[f64]) -> u64 {
 pub struct Place {
     pub sum: [f64; 6],
     pub words: [f64; 3],
+    pub grown: f64,
     /// The kind of a set, 0 a pair and 1 a triple, and its ten energies.
     pub units: Vec<(i32, [f64; 10])>,
 }
@@ -47,6 +51,7 @@ pub struct Laid {
     pub pulls: Vec<u8>,
     pub record: Vec<u8>,
     pub six: Vec<[f64; 6]>,
+    pub spread: [f64; 3],
     pub places: Vec<Place>,
     pub level: Vec<[f64; 4]>,
     pub pairs: Vec<Vec<f64>>,
@@ -74,11 +79,13 @@ impl Laid {
             at += n;
             w[at - n..at].to_vec()
         };
+        let spread: [f64; 3] = take(3).try_into().unwrap();
         let many = take(1)[0] as usize;
         let places = (0..many)
             .map(|_| {
                 let sum = take(6).try_into().unwrap();
                 let words = take(3).try_into().unwrap();
+                let grown = take(1)[0];
                 let n = take(2);
                 let mut units = Vec::new();
                 for kind in 0..2 {
@@ -86,7 +93,7 @@ impl Laid {
                         units.push((kind, take(10).try_into().unwrap()));
                     }
                 }
-                Place { sum, words, units }
+                Place { sum, words, grown, units }
             })
             .collect();
         let many = take(1)[0] as usize;
@@ -107,7 +114,7 @@ impl Laid {
             })
             .collect();
         assert_eq!(at, w.len(), "script4s.bin has a tail");
-        Laid { pulls, record, six, places, level, pairs, triples, rows }
+        Laid { pulls, record, six, spread, places, level, pairs, triples, rows }
     }
     /// A form with the pulls' record, the summed pull, and the shared answer on a record.
     pub fn fresh(&self, record: &[u8]) -> (Form, Sum, Shared) {
@@ -132,7 +139,7 @@ pub fn answered(
     s: &mut Sum,
     h: &mut Shared,
     p: &Place,
-    by: f64,
+    r: [f64; 3],
 ) -> (f64, [f64; SAID], f64, [f64; SAID]) {
     h.t_open(s);
     (0..6).for_each(|k| assert_eq!(h.t_lay(f, k, p.sum[k as usize]), 0));
@@ -140,24 +147,26 @@ pub fn answered(
         h.energies = *e;
         assert_eq!(h.t_unit(f, *kind), 0);
     }
+    assert_eq!(h.t_spread(f, r[0], r[1], r[2], p.grown), 0);
     let gain = h.t_gain(f, s);
     let one = h.said;
-    let turn = h.t_turn(f, s, by / KJ);
+    let turn = h.t_turn(f, s, TURN / KJ);
     (gain, one, turn, h.said)
 }
 
-/// The three lists of the script's places and rows, and their line.
+/// The four lists of the script's places and rows, and their line.
 pub fn lined(f: &mut Form, s: &mut Sum, h: &mut Shared, at: &Laid) {
     h.t_begin();
     for p in &at.places {
-        let (gain, _, turn, _) = answered(f, s, h, p, TURN);
+        let (gain, one, turn, _) = answered(f, s, h, p, at.spread);
         h.t_row(f, 1, gain, p.words);
         h.t_row(f, 2, turn, p.words);
+        h.t_row(f, 3, one[48], p.words);
     }
     for r in &at.level {
         h.t_row(f, 0, r[0], [r[1], r[2], r[3]]);
     }
-    assert_eq!(h.t_line(f, TURN / KJ), 0, "a list has no line");
+    assert_eq!(h.t_line(f, TURN / KJ, at.spread), 0, "a list has no line");
 }
 
 /// The words of the script's rows: the word and its two parts, a row.
@@ -195,11 +204,12 @@ fn refusals(at: &Laid, line: &[u8]) -> String {
     tell("past the room: t_words", whole, line, &|f, s, h| h.t_words(f, s, 2049, 0) as f64);
     tell("another form: t_words", whole, line, &|f, s, h| h.t_words(f, s, 2, 2) as f64);
     tell("another kind: t_unit", whole, line, &|f, _, h| h.t_unit(f, 2) as f64);
-    tell("another list: t_row", whole, line, &|f, _, h| h.t_row(f, 3, 0.0, [0.0; 3]) as f64);
-    tell("no rows: t_line", whole, line, &|f, _, h| h.t_line(f, 0.0) as f64);
+    tell("another list: t_row", whole, line, &|f, _, h| h.t_row(f, 4, 0.0, [0.0; 3]) as f64);
+    tell("no rows: t_line", whole, line, &|f, _, h| h.t_line(f, 0.0, [0.0; 3]) as f64);
     tell("past the pull: t_lay", whole, line, &|f, _, h| h.t_lay(f, 12, 0.0) as f64);
-    tell("past the words: t_said", whole, line, &|f, _, h| h.t_said(f, 40));
-    tell("past the record: t_number", whole, line, &|f, _, h| h.t_number(f, 18));
+    tell("past the words: t_said", whole, line, &|f, _, h| h.t_said(f, 50));
+    tell("no growth: t_spread", whole, line, &|f, _, h| h.t_spread(f, 0.1, 0.1, 0.1, 0.0) as f64);
+    tell("past the record: t_number", whole, line, &|f, _, h| h.t_number(f, 25));
     tell("a half of e: t_once", whole, line, &|f, _, h| h.t_once(f, -1.0, -2.0, -0.5, 1.0, 1.5));
     tell("past a half of e: t_once", whole, line, &|f, _, h| h.t_once(f, -1.0, -2.0, -0.5, 1.0, 1.625));
     tell("no growth: t_once", whole, line, &|f, _, h| h.t_once(f, 0.0, 0.0, 0.0, 0.0, 0.0));
@@ -218,14 +228,13 @@ pub fn pins_json(at: &Laid) -> String {
             format!("[{}]", list(&h.said[..7]))
         })
         .collect();
-    let places: Vec<String> = at
-        .places
-        .iter()
-        .map(|p| {
-            let (gain, one, turn, two) = answered(&mut f, &mut s, &mut h, p, TURN);
+    let [places, laid] = [at.spread, [LAID[0], LAID[1], at.spread[2]]].map(|r| {
+        let rows = at.places.iter().map(|p| {
+            let (gain, one, turn, two) = answered(&mut f, &mut s, &mut h, p, r);
             format!("[{}, {}, {}, {}]", bits(gain), hex(digest(&one)), bits(turn), hex(digest(&two)))
-        })
-        .collect();
+        });
+        rows.collect::<Vec<String>>()
+    });
     lined(&mut f, &mut s, &mut h, at);
     h.t_open(&mut s);
     let mut said = Vec::new();
@@ -240,17 +249,19 @@ pub fn pins_json(at: &Laid) -> String {
     let by = h.t_by(&mut f, [sums[36], sums[37], sums[38]]);
     let rows: Vec<String> = [0, 1].iter().map(|&k| list(&words(&mut f, &s, &mut h, at, k))).collect();
     assert_eq!(f.refused, 0, "a script is refused, code {}", f.why);
-    let numbers: Vec<f64> = (0..18).map(|i| h.t_number(&mut f, i)).collect();
+    let numbers: Vec<f64> = (0..25).map(|i| h.t_number(&mut f, i)).collect();
     format!(
         "{{\n  \"tier\": \"S4s\", \"brief\": \"engine/kernel/briefs/SHARED.md\",\n  \"states\": [\n    {}\n  ],\n  \
-         \"places\": [\n    {}\n  ],\n  \"numbers\": [{}],\n  \"record\": {},\n  \"molecule\": {{ \"answers\": {}, \
+         \"places\": [\n    {}\n  ],\n  \"laid\": [\n    {}\n  ],\n  \"numbers\": [{}],\n  \
+         \"record\": {},\n  \"molecule\": {{ \"answers\": {}, \
          \"said\": [{}], \"by\": {} }},\n  \"words\": [\n    [{}],\n    [{}]\n  ],\n  \"refused\": {}\n}}\n",
         states.join(",\n    "),
         places.join(",\n    "),
+        laid.join(",\n    "),
         list(&numbers),
         hex(h.t_hash()),
         hex(digest(&said)),
-        list(&sums[16..]),
+        list(&sums[16..40]),
         bits(by),
         rows[0],
         rows[1],
@@ -264,15 +275,16 @@ One JSON object. Every f64 is the string `"0x"` and the 16 hex digits of its bit
 u64: the FNV-1a 64 of the numbers' bytes, little ends first. The contract is `engine/kernel/briefs/SHARED.md`, B3 to
 B8. The order of the operations is in the head of `water5/shared4.rs`. The rows are `s4s_runs/script4s.bin`'s, which
 `run4s.mjs script` writes. A place's calls are `t_open`, six of `t_lay`, a `t_unit` a set of neighbours, pairs first,
-`t_gain` and `t_turn` of 3.40 kJ/mol a bohr. The lists take the places in turn, the shared answer's row and then the
-turning's, and then the level's rows. A refused call is made on an instance of its own, a pair in row 0 and a triple
-in row 1.
+`t_spread`, `t_gain` and `t_turn` of 3.40 kJ/mol a bohr. The lists take the places in turn, the shared answer's row,
+the turning's and the spread's, and then the level's rows. A refused call is made on an instance of its own, a pair in row 0 and a
+triple in row 1.
 
 | field | holds |
 |---|---|
 | `states` | of the six pulls of `s4m_runs/script4m.bin`: `t_said` 0 to 6 after `t_state` |
-| `places` | of the 48 places: `t_gain`; the digest of `t_said` 0 to 39; `t_turn`; the digest of `t_said` after it |
-| `numbers` | `t_number` 0 to 17 after `t_line` |
+| `places` | of the 48 places: `t_gain`; the digest of `t_said` 0 to 49; `t_turn`; the digest of `t_said` after it |
+| `laid` | the same with the spread's two numbers 0.35 and 0.70 a bohr |
+| `numbers` | `t_number` 0 to 24 after `t_line` |
 | `record` | `t_hash` of it, which `src_s4s/9m_shared4.wat` holds |
 | `molecule` | the digest of what `t_pair` and then `t_triple` give; `t_said` 16 to 39; `t_by` of the three words |
 | `words` | of the 22 rows: words 28, 29 and 30 of each after `t_words`, by the waters' own pulls and by S4r's word |

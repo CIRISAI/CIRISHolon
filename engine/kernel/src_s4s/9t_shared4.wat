@@ -5,9 +5,10 @@
 ;; WHAT IT IS (the frame's words).
 ;;   A water's arms grow when its neighbours pull them. A longer arm pulls harder, and every arm grows in the pull of
 ;;   the others, so all of them answer together. This fragment takes what the neighbours' longer arms add to one
-;;   water's pull, lets that water answer it, takes off half of what two waters would both count, and carries the
-;;   passes to their end. It adds what a turning water's own swing pulls. Then it lays all of it on the words of the
-;;   pairs and the triples by one line of three numbers and a constant.
+;;   water's pull, by their mean length and by their quiver about it, lets that water answer it, takes off half of
+;;   what two waters would both count, and carries the passes to their end. It adds what a turning water's own swing
+;;   pulls. Then it lays all of it on the words of the pairs and the triples by one line of three numbers and a
+;;   constant.
 ;;
 ;; WHY IT EXISTS.
 ;;   S4m's water answers neighbours whose arms stand at rest. On trial the shared answer adds -0.26 kJ/mol a molecule
@@ -26,10 +27,11 @@
 ;;          name. Bit for bit.
 ;;
 ;; MEMORY IT OWNS (bases are globals of 00_memory.wat).
-;;   $TNUM4   152 bytes: the record. i32 @0, 1 where the line stands; the line's four numbers @8, the level's
-;;            four @40, the shared answer's @72, the turning's @104; the turning's slope @136; the digest @144, FNV-1a
-;;            64 of the bytes before it. 9m_shared4.wat is its data.
-;;   $TWRK4   5,376 bytes, the work, laid below.
+;;   $TNUM4   208 bytes: the record. i32 @0, 1 where the line stands; the line's four numbers @8, the level's
+;;            four @40, the shared answer's @72, the turning's @104, the spread's @136; the turning's slope @168;
+;;            the spread's two numbers and an arm's mean square @176; the digest @200, FNV-1a 64 of the bytes before
+;;            it. 9m_shared4.wat is its data.
+;;   $TWRK4   5,616 bytes, the work, laid below.
 ;;   Written but owned by others: what a_pair, a_triple and r_pull write (9s_summed4.wat, 9r_pulls4.wat): the sum SU,
 ;;   the count ST, the own pull OW, the pulls PP, P1, P2 and the states HM of $MWRK4.
 ;;   Read but owned by others: the room $SROWS5 (9e_form5.wat); the pulls PU of $RWRK4 and the record $RNUM4
@@ -40,16 +42,17 @@
 ;;   at      name  f64    holds
 ;;   0x0000  VT    400    the turns of a state's sweeps, twenty rows
 ;;   0x0C80  UL    20     the lowest state on the twenty
-;;   0x0D40  SA    40     the said words, shared4.rs part 2: the state @0; the shared answer @56; the turning @104; S
+;;   0x0D40  SA    50     the said words, shared4.rs part 2: the state @0; the shared answer @56; the turning @104; S
 ;;                        @128; D @176; its parts by pairs @224 and by triples @256; the three words @288; the
-;;                        rows @312
-;;   0x0E80  EN    10     the ten energies that the host lays
+;;                        rows @312; the spread's two shares @320, its pull B @336, what it adds @384, the
+;;                        ratio g @392
 ;;   0x0F00  PQ    6      a pull that is answered
 ;;   0x0F40  TW    2      a triple's word of two pulls and its own word
-;;   0x1000  LI    63     the three lists of rows: four rows of five each, and how many
-;;   0x1200  LW    20     one list as it is solved
-;;   0x12C0  BE    12     the three lists' four numbers
+;;   0x1000  LI    84     the four lists of rows: four rows of five each, and how many
+;;   0x12C0  BE    16     the four lists' four numbers
 ;;   0x1400  RO    32     a row of the room with another water first
+;;   0x1500  LW    20     one list as it is solved
+;;   0x15A0  EN    10     the ten energies that the host lays
 ;;
 ;; CALLS.     99_water5.wat: $m_zero, $m_copy, $m_fnv. 9f_fit5u.wat: $uf_lines, $uf_less, $uf_dot. 9e_form5.wat:
 ;;            $sf_threes, $sf_thirds. 9l_law7.wat: $s_refuse. 9r_pulls4.wat: $r_two, $r_lacks, $r_sums, $r_pulls,
@@ -69,9 +72,10 @@
 ;;   t_gain       the shared answer of the molecule
 ;;   t_turn       what the turning's pull adds
 ;;   t_said       a said word
-;;   t_begin      the three lists of rows are empty
+;;   t_spread     the shares of the added pull that the neighbours' own spread adds
+;;   t_begin      the four lists of rows are empty
 ;;   t_row        a molecule's number joins a list with its words
-;;   t_line       the three lists' lines, their sum, the record
+;;   t_line       the four lists' lines, their sum, the record
 ;;   t_by         the line on a molecule's words
 ;;   t_words      the arms' word of each row of the room
 ;;   t_number     word i of the record. t_hash   its digest formed again
@@ -329,7 +333,7 @@
 ;; $t_energies() -> i32 (export "t_energies"): the byte address of EN: ten f64, hartree, the neighbours at rest and
 ;; then longer, each at the molecule's five shapes.
 (func $t_energies (export "t_energies") (result i32)
-  (i32.add (global.get $TWRK4) (i32.const 0xE80)))  ;; EN
+  (i32.add (global.get $TWRK4) (i32.const 0x15A0)))  ;; EN
 
 ;; $t_slope(e, a, h) -> f64: (e+ - e-) / (2.0 h) of arm a / 16 of the five energies at e (referee `t_unit`).
 (func $t_slope (param $e i32) (param $a i32) (param $h f64) (result f64)
@@ -356,7 +360,7 @@
   (if (i32.ge_u (local.get $kind) (i32.const 2)) (then (return (call $s_refuse (i32.const 6)))))
   (if (call $r_lacks (i32.const 0)) (then (return (call $s_refuse (i32.const 5)))))
   (local.set $h (f64.load offset=208 (global.get $RNUM4)))
-  (local.set $e (i32.add (global.get $TWRK4) (i32.const 0xE80)))  ;; EN
+  (local.set $e (i32.add (global.get $TWRK4) (i32.const 0x15A0)))  ;; EN
   ;; one pass: arm a / 8
   (loop $arm
     (local.set $o
@@ -409,14 +413,41 @@
   (f64.store offset=40 (local.get $o) (local.get $x))
   (local.get $x))
 
-;; $t_both(): S + D, word by word, at PQ. No result. Reads SA. Writes PQ.
-(func $t_both
+;; $t_spread(r2, r3, v, d) -> i32 (export "t_spread"): THE SHARES OF THE ADDED PULL THAT THE NEIGHBOURS' OWN SPREAD
+;; ADDS (SHARED.md B3; referee `Shared::t_spread`): s2 = (r2 v) / d and s3 = (r3 v) / d, into SA words 40 and 41.
+;;   r2, r3: the pairs' number and the triples', 1 / bohr. v: an arm's mean square about its mean, bohr squared. d:
+;;   the mean growth of the neighbours' arms in the place's solves, bohr. Result: 0; -1 with code 6 for a d not over
+;;   0.0.
+(func $t_spread (export "t_spread") (param $r2 f64) (param $r3 f64) (param $v f64) (param $d f64) (result i32)
+  (if (i32.eqz (f64.gt (local.get $d) (f64.const 0.0))) (then (return (call $s_refuse (i32.const 6)))))
+  (f64.store offset=0xE80 (global.get $TWRK4) (f64.div (f64.mul (local.get $r2) (local.get $v)) (local.get $d)))
+  (f64.store offset=0xE88 (global.get $TWRK4) (f64.div (f64.mul (local.get $r3) (local.get $v)) (local.get $d)))
+  (i32.const 0))
+
+;; $t_fixed(): THE SPREAD'S PULL B, into SA words 42 to 47: a slope is (s2 pairs') + (s3 triples'), a curve
+;; s3 triples', of the parts of D; the angle's stay 0.0 (referee `Shared::fixed`). No result.
+(func $t_fixed
+  (local $a i32) (local $o i32)
+  ;; one pass: arm a / 8
+  (loop $arm
+    (local.set $o (i32.add (global.get $TWRK4) (local.get $a)))
+    (f64.store offset=0xE90 (local.get $o)
+      (f64.add (f64.mul (f64.load offset=0xE80 (global.get $TWRK4)) (f64.load offset=0xE20 (local.get $o)))
+        (f64.mul (f64.load offset=0xE88 (global.get $TWRK4)) (f64.load offset=0xE40 (local.get $o)))))
+    (f64.store offset=0xEA8 (local.get $o)
+      (f64.mul (f64.load offset=0xE88 (global.get $TWRK4)) (f64.load offset=0xE50 (local.get $o))))
+    (local.set $a (i32.add (local.get $a) (i32.const 8)))
+    (br_if $arm (i32.lt_u (local.get $a) (i32.const 16)))))
+
+;; $t_both(g): (S + B) + (g D), word by word, at PQ. No result. Reads SA. Writes PQ.
+(func $t_both (param $g f64)
   (local $k i32) (local $o i32)
   ;; one pass: word k / 8
   (loop $word
     (local.set $o (i32.add (global.get $TWRK4) (local.get $k)))
     (f64.store offset=0xF00 (local.get $o)  ;; PQ
-      (f64.add (f64.load offset=0xDC0 (local.get $o)) (f64.load offset=0xDF0 (local.get $o))))  ;; S, D
+      (f64.add (f64.add (f64.load offset=0xDC0 (local.get $o)) (f64.load offset=0xE90 (local.get $o)))  ;; S, B
+        (f64.mul (local.get $g) (f64.load offset=0xDF0 (local.get $o)))))  ;; D
     (local.set $k (i32.add (local.get $k) (i32.const 8)))
     (br_if $word (i32.lt_u (local.get $k) (i32.const 48)))))
 
@@ -425,30 +456,41 @@
   (f64.add (f64.load offset=0xD48 (global.get $TWRK4)) (f64.load offset=0xD50 (global.get $TWRK4))))
 
 ;; $t_gain() -> f64 (export "t_gain"): THE SHARED ANSWER OF THE MOLECULE (SHARED.md B5; referee `Shared::t_gain`): the
-;; states in S and in S + D, what D gives at the second, and $t_once of them.
+;; states in S, in S + B and in (S + B) + (g D), g the arms' growth in the second over that in the first; the spread's
+;; own part, A20(S + B) - A20(S), whole, into SA word 48; what g D gives at the third state, and $t_once of them.
 ;; Result: G, hartree; 0.0 with code 5 where S4m's head does not stand, 14 where e is past a half. Reads SA. Writes
 ;; PQ, SA and what $t_a20 does.
 (func $t_gain (export "t_gain") (result f64)
-  (local $a f64) (local $b f64) (local $x f64) (local $give f64) (local $k i32) (local $o i32)
+  (local $a f64) (local $b f64) (local $x f64) (local $g f64) (local $give f64) (local $k i32) (local $o i32)
   (if (call $t_headless) (then (return (f64.const 0.0))))
   (local.set $a (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xDC0))))  ;; S
   (local.set $x (call $t_growth))
-  (call $t_both)
+  (call $t_fixed)
+  (call $t_both (f64.const 0.0))
+  (local.set $b (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xF00))))  ;; PQ
+  (f64.store offset=0xEC0 (global.get $TWRK4) (f64.sub (local.get $b) (local.get $a)))  ;; SA word 48
+  (local.set $a (local.get $b))
+  (local.set $g (f64.div (call $t_growth) (local.get $x)))
+  (local.set $x (call $t_growth))
+  (f64.store offset=0xEC8 (global.get $TWRK4) (local.get $g))
+  (call $t_both (local.get $g))
   (local.set $b (call $t_a20 (i32.add (global.get $TWRK4) (i32.const 0xF00))))  ;; PQ
   ;; one pass: coordinate k / 8
   (loop $coordinate
     (local.set $o (i32.add (global.get $TWRK4) (local.get $k)))
     (local.set $give
       (f64.add (local.get $give)
-        (f64.add (f64.mul (f64.load offset=0xDF0 (local.get $o)) (f64.load offset=0xD48 (local.get $o)))
-          (f64.mul (f64.mul (f64.const 0.5) (f64.load offset=0xE08 (local.get $o)))
+        (f64.add
+          (f64.mul (f64.mul (local.get $g) (f64.load offset=0xDF0 (local.get $o)))
+            (f64.load offset=0xD48 (local.get $o)))
+          (f64.mul (f64.mul (f64.const 0.5) (f64.mul (local.get $g) (f64.load offset=0xE08 (local.get $o))))
             (f64.load offset=0xD60 (local.get $o))))))
     (local.set $k (i32.add (local.get $k) (i32.const 8)))
     (br_if $coordinate (i32.lt_u (local.get $k) (i32.const 24))))
   (call $t_once (local.get $a) (local.get $b) (local.get $give) (local.get $x) (call $t_growth)))
 
 ;; $t_turn(f) -> f64 (export "t_turn"): WHAT THE TURNING'S PULL ADDS (SHARED.md B6; referee `Shared::t_turn`): T is -f
-;; on the two arms' slopes. (A20((S + D) + T) - A20(S + D)) - A20(T), hartree.
+;; on the two arms' slopes. With U = (S + B) + D, (A20(U + T) - A20(U)) - A20(T), hartree.
 ;;   f: the outward pull on each arm, hartree a bohr. Result: 0.0 with code 5 where S4m's head does not stand. Reads
 ;; SA. Writes PQ, SA words 0 to 6 and 13 to 15, and what $t_a20 does.
 (func $t_turn (export "t_turn") (param $f f64) (result f64)
@@ -456,7 +498,8 @@
   (if (call $t_headless) (then (return (f64.const 0.0))))
   (local.set $p (i32.add (global.get $TWRK4) (i32.const 0xF00)))  ;; PQ
   (local.set $f (f64.neg (local.get $f)))
-  (call $t_both)
+  (call $t_fixed)
+  (call $t_both (f64.const 1.0))
   (local.set $b (call $t_a20 (local.get $p)))
   (f64.store offset=0 (local.get $p) (f64.add (f64.load offset=0 (local.get $p)) (local.get $f)))
   (f64.store offset=8 (local.get $p) (f64.add (f64.load offset=8 (local.get $p)) (local.get $f)))
@@ -472,9 +515,9 @@
   (f64.store offset=16 (local.get $o) (local.get $t))
   (local.get $t))
 
-;; $t_said(k) -> f64 (export "t_said"): said word k, shared4.rs part 2; past 39, 0.0 and code 6. Reads SA.
+;; $t_said(k) -> f64 (export "t_said"): said word k, shared4.rs part 2; past 49, 0.0 and code 6. Reads SA.
 (func $t_said (export "t_said") (param $k i32) (result f64)
-  (if (i32.ge_u (local.get $k) (i32.const 40))
+  (if (i32.ge_u (local.get $k) (i32.const 50))
     (then
       (drop (call $s_refuse (i32.const 6)))
       (return (f64.const 0.0))))
@@ -492,7 +535,7 @@
 ;; rows go to 0 (referee `Shared::t_open`). Result: 0. Writes SU, ST, SA from word 16.
 (func $t_open (export "t_open") (result i32)
   (drop (call $a_open))
-  (call $m_zero (i32.add (global.get $TWRK4) (i32.const 0xDC0)) (i32.const 192))
+  (call $m_zero (i32.add (global.get $TWRK4) (i32.const 0xDC0)) (i32.const 272))
   (i32.const 0))
 
 ;; $t_pair(i) -> f64 (export "t_pair"): ONE NEIGHBOUR'S PULL JOINS, and what the water answers it alone joins the
@@ -591,19 +634,19 @@
 ;; ---------------------------------------------------------------------------------------------
 ;; the line (shared4.rs, part 8)
 
-;; $t_begin() -> i32 (export "t_begin"): the three lists are empty. Result: 0. Writes LI.
+;; $t_begin() -> i32 (export "t_begin"): the four lists are empty. Result: 0. Writes LI.
 (func $t_begin (export "t_begin") (result i32)
-  (call $m_zero (i32.add (global.get $TWRK4) (i32.const 0x1000)) (i32.const 504))
+  (call $m_zero (i32.add (global.get $TWRK4) (i32.const 0x1000)) (i32.const 672))
   (i32.const 0))
 
 ;; $t_row(which, y, a, b, c) -> i32 (export "t_row"): A MOLECULE'S NUMBER JOINS A LIST on x = (1.0, a, b, c): row i of
 ;; the list takes x_i x_j in its first four words and x_i y in its fifth (referee `Shared::t_row`).
-;;   which: 0 the level's, 1 the shared answer's, 2 the turning's. y: the number. a, b, c: the pairs' words, the
-;;   triples' of two pulls, their own. Result: 0; -1 with code 6 for another list. Writes LI, PQ.
+;;   which: 0 the level's, 1 the shared answer's, 2 the turning's, 3 the spread's. y: the number. a, b, c: the
+;;   pairs' words, the triples' of two pulls, their own. Result: 0; -1 with code 6 for another list. Writes LI, PQ.
 (func $t_row (export "t_row") (param $which i32) (param $y f64) (param $a f64) (param $b f64) (param $c f64)
   (result i32)
   (local $l i32) (local $i i32) (local $j i32) (local $x i32) (local $f f64)
-  (if (i32.ge_u (local.get $which) (i32.const 3)) (then (return (call $s_refuse (i32.const 6)))))
+  (if (i32.ge_u (local.get $which) (i32.const 4)) (then (return (call $s_refuse (i32.const 6)))))
   (local.set $l
     (i32.add (i32.add (global.get $TWRK4) (i32.const 0x1000)) (i32.mul (local.get $which) (i32.const 168))))
   (local.set $x (i32.add (global.get $TWRK4) (i32.const 0xF00)))  ;; PQ: x, y
@@ -634,7 +677,7 @@
 (func $t_least (param $l i32) (param $b i32) (result i32)
   (local $n i32) (local $i i32) (local $j i32) (local $k i32) (local $f f64) (local $s f64)
   (if (i32.eqz (f64.ge (f64.load offset=160 (local.get $l)) (f64.const 4.0))) (then (return (i32.const 0))))
-  (local.set $n (i32.add (global.get $TWRK4) (i32.const 0x1200)))  ;; LW
+  (local.set $n (i32.add (global.get $TWRK4) (i32.const 0x1500)))  ;; LW
   (call $m_copy (local.get $n) (local.get $l) (i32.const 160))
   ;; one pass: column j
   (loop $column
@@ -697,10 +740,11 @@
     (br_if $back (local.get $i)))
   (i32.const 1))
 
-;; $t_line(f) -> i32 (export "t_line"): THE LINE AND ITS RECORD (SHARED.md B7; referee `Shared::t_line`): the three
-;; lists' four numbers, each, and (level + shared) + turning; f is the turning's slope that the third list stands on.
+;; $t_line(f, r2, r3, v) -> i32 (export "t_line"): THE LINE AND ITS RECORD (SHARED.md B7; referee `Shared::t_line`):
+;; the four lists' four numbers, each, and ((level + shared) + turning) + spread; f is the turning's slope that the
+;; third list stands on, and r2, r3 and v the spread's numbers that the fourth does.
 ;; Result: 0; -1 with code 5 where a list has no line, and the record is what it was. Writes LW, BE, TNUM4.
-(func $t_line (export "t_line") (param $f f64) (result i32)
+(func $t_line (export "t_line") (param $f f64) (param $r2 f64) (param $r3 f64) (param $v f64) (result i32)
   (local $w i32) (local $b i32) (local $k i32) (local $n i32)
   (local.set $b (i32.add (global.get $TWRK4) (i32.const 0x12C0)))  ;; BE
   ;; one pass: list w
@@ -711,21 +755,26 @@
             (i32.add (local.get $b) (i32.shl (local.get $w) (i32.const 5)))))
       (then (return (call $s_refuse (i32.const 5)))))
     (local.set $w (i32.add (local.get $w) (i32.const 1)))
-    (br_if $list (i32.lt_u (local.get $w) (i32.const 3))))
+    (br_if $list (i32.lt_u (local.get $w) (i32.const 4))))
   (local.set $n (global.get $TNUM4))
   ;; one pass: number k / 8
   (loop $number
     (f64.store offset=8 (i32.add (local.get $n) (local.get $k))
       (f64.add
-        (f64.add (f64.load offset=0 (i32.add (local.get $b) (local.get $k)))
-          (f64.load offset=32 (i32.add (local.get $b) (local.get $k))))
-        (f64.load offset=64 (i32.add (local.get $b) (local.get $k)))))
+        (f64.add
+          (f64.add (f64.load offset=0 (i32.add (local.get $b) (local.get $k)))
+            (f64.load offset=32 (i32.add (local.get $b) (local.get $k))))
+          (f64.load offset=64 (i32.add (local.get $b) (local.get $k))))
+        (f64.load offset=96 (i32.add (local.get $b) (local.get $k)))))
     (local.set $k (i32.add (local.get $k) (i32.const 8)))
     (br_if $number (i32.lt_u (local.get $k) (i32.const 32))))
-  (call $m_copy (i32.add (local.get $n) (i32.const 40)) (local.get $b) (i32.const 96))
-  (f64.store offset=136 (local.get $n) (local.get $f))
+  (call $m_copy (i32.add (local.get $n) (i32.const 40)) (local.get $b) (i32.const 128))
+  (f64.store offset=168 (local.get $n) (local.get $f))
+  (f64.store offset=176 (local.get $n) (local.get $r2))
+  (f64.store offset=184 (local.get $n) (local.get $r3))
+  (f64.store offset=192 (local.get $n) (local.get $v))
   (i64.store offset=0 (local.get $n) (i64.const 1))
-  (i64.store offset=144 (local.get $n) (call $t_hash))
+  (i64.store offset=200 (local.get $n) (call $t_hash))
   (i32.const 0))
 
 ;; $t_by(a, b, c) -> f64 (export "t_by"): THE LINE ON A MOLECULE'S WORDS, hartree: ((n0 + (n1 a)) + (n2 b)) + (n3 c)
@@ -860,16 +909,16 @@
       (br $next)))
   (i32.const 0))
 
-;; $t_number(i) -> f64 (export "t_number"): word i of the record before its digest, i under 18; past it 0.0 and code 6
+;; $t_number(i) -> f64 (export "t_number"): word i of the record before its digest, i under 25; past it 0.0 and code 6
 ;; (referee `Shared::t_number`). Reads TNUM4.
 (func $t_number (export "t_number") (param $i i32) (result f64)
-  (if (i32.ge_u (local.get $i) (i32.const 18))
+  (if (i32.ge_u (local.get $i) (i32.const 25))
     (then
       (drop (call $s_refuse (i32.const 6)))
       (return (f64.const 0.0))))
   (f64.load offset=0 (i32.add (global.get $TNUM4) (i32.shl (local.get $i) (i32.const 3)))))
 
-;; $t_hash() -> i64 (export "t_hash"): THE SEAL FORMED AGAIN: the FNV-1a 64 of the 144 bytes before the digest
+;; $t_hash() -> i64 (export "t_hash"): THE SEAL FORMED AGAIN: the FNV-1a 64 of the 200 bytes before the digest
 ;; (referee `Shared::t_hash`). Reads TNUM4.
 (func $t_hash (export "t_hash") (result i64)
-  (call $m_fnv (global.get $TNUM4) (i32.const 144)))
+  (call $m_fnv (global.get $TNUM4) (i32.const 200)))

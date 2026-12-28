@@ -11,8 +11,8 @@
 ;;   RLEF4     0x13C42000, 9,728 bytes: what the forming tells of the kinds 4 to 22, 64 f64 a kind
 ;;   MNUM4     0x13C90000, 133,528 bytes: the record of the summed pull (9s_summed4.wat lists it)
 ;;   MWRK4     0x13CB1000, 40,960 bytes: the work of one own pull and one answer on twenty states
-;;   TNUM4     0x13CC0000, 152 bytes: the record of the shared answer (9t_shared4.wat lists it)
-;;   TWRK4     0x13CC1000, 5,376 bytes: the work of a state, a molecule's said words, the lists of the line
+;;   TNUM4     0x13CC0000, 208 bytes: the record of the shared answer (9t_shared4.wat lists it)
+;;   TWRK4     0x13CC1000, 5,616 bytes: the work of a state, a molecule's said words, the lists of the line
 ;;
 ;; 5,069 pages end at 0x13CD0000. No boot and no init clears a word of the regions above. The fine law's first lines
 ;; follow as they stand.

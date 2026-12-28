@@ -35,29 +35,32 @@ const digest = (v) => R.hexOf(W.fnv(new Uint8Array(Float64Array.from(v).buffer))
 const same = (v, p) => v.length === p.length && v.every((x, k) => bits(x) === p[k]);
 const e1 = (x) => x.toExponential(1), most = (v) => v.reduce((a, x) => Math.max(a, Math.abs(x)), 0.0);
 const fresh = (rec = null) => V.opened(wasmPath, rec);
+const LAID = [0.35, 0.70, V.SPREAD.v];   // two numbers of a test in the place of the spread's, pins4s.json's `laid`
 const word = (m, i, k) => m.d.getFloat64(m.X.s_room() + (R.ROW * i) + (8 * k), true);
-// the module with the script's three lists taken to their line, formed once; the pins carry the same calls
+// the module with the script's four lists taken to their line, formed once; the pins carry the same calls
 let whole = null;
 const formed = () => { if (!whole) { const m = fresh(); whole = { m, ...lined(m, at) }; } return whole; };
-// a place laid: its sum and every set's ten energies
-function lay(m, { S, units }) {
+// a place laid: its sum, every set's ten energies and the spread's shares
+function lay(m, { S, units, d }, spread = at.spread) {
   need(m.X.t_open() === 0, 't_open');
   S.forEach((v, k) => m.X.t_lay(k, v));
   const to = m.X.t_energies();
   for (const { kind, e } of units) { e.forEach((v, k) => m.d.setFloat64(to + (8 * k), v, true));
     need(m.X.t_unit(kind) === 0, 't_unit'); }
+  need(m.X.t_spread(...spread, d) === 0, 't_spread');
 }
 const stateOf = (m, v) => { const a = m.X.t_state(...v); return { a, d: said(m, 1, 3), q: said(m, 4, 3) }; };
 const plus = (a, b, f = 1.0) => a.map((v, k) => v + (f * b[k]));
 const gives = (D, { d, q }) => R.sum(upTo(3, (k) => (D[k] * d[k]) + (0.5 * D[3 + k] * q[k])));
-// this file's own added pull of a place's units
-function addedBy(units) {
-  const h = R.recordOf(fresh()).word(26), D = [0, 0, 0, 0, 0, 0];
-  for (const { e } of units) for (let a = 0; a < 2; a++) {
+// this file's own added pull of a place's units: D, and the spread's pull B of the shares s2 and s3
+function addedBy(units, [s2, s3]) {
+  const h = R.recordOf(fresh()).word(26), D = [0, 0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0, 0];
+  for (const { kind, e } of units) for (let a = 0; a < 2; a++) {
     const more = upTo(5, (k) => e[5 + k] - e[k]), lo = more[1 + (2 * a)], hi = more[2 + (2 * a)];
-    D[a] += (hi - lo) / (2.0 * h); D[3 + a] += ((hi + lo) - (2.0 * more[0])) / (h * h);
+    const slope = (hi - lo) / (2.0 * h), curve = ((hi + lo) - (2.0 * more[0])) / (h * h);
+    D[a] += slope; D[3 + a] += curve; B[a] += (kind ? s3 : s2) * slope; B[3 + a] += kind ? s3 * curve : 0.0;
   }
-  return D;
+  return { D, B };
 }
 // this file's own least squares: the columns are made square to each other in turn, twice, and carried back
 function leastBy(rows, y) {
@@ -83,15 +86,15 @@ const GATES = [
     const tail = new Float64Array(old.buffer.slice(old.byteOffset + old.length - 288, old.byteOffset + old.length));
     pins.states.forEach((p, i) => { m.X.t_state(...tail.slice(6 * i, (6 * i) + 6));
       if (!same(said(m, 0, 7), p)) bad.push(`state ${i}`); });
-    at.places.forEach((place, i) => {
-      lay(m, place);
+    for (const [name, spread] of [['places', at.spread], ['laid', LAID]]) at.places.forEach((place, i) => {
+      lay(m, place, spread);
       const G = m.X.t_gain(), one = said(m, 0, V.SAID), turn = m.X.t_turn(V.TURN / KJ), two = said(m, 0, V.SAID);
-      const p = pins.places[i];
-      if (bits(G) !== p[0] || digest(one) !== p[1]) bad.push(`place ${i}'s shared answer`);
-      if (bits(turn) !== p[2] || digest(two) !== p[3]) bad.push(`place ${i}'s turning`);
+      const p = pins[name][i];
+      if (bits(G) !== p[0] || digest(one) !== p[1]) bad.push(`${name} ${i}'s shared answer`);
+      if (bits(turn) !== p[2] || digest(two) !== p[3]) bad.push(`${name} ${i}'s turning`);
     });
     const f = formed().m, { pairs, triples } = at.molecule, out = [];
-    if (!same(upTo(18, (i) => f.X.t_number(i)), pins.numbers)) bad.push('the line\'s numbers');
+    if (!same(upTo(25, (i) => f.X.t_number(i)), pins.numbers)) bad.push('the line\'s numbers');
     if (R.hexOf(f.X.t_hash()) !== pins.record) bad.push('the line\'s record');
     if (R.hexOf(m.X.t_hash()) !== pins.record) bad.push('the module\'s own record');
     f.X.t_open();
@@ -115,7 +118,8 @@ const GATES = [
       say = 'S4m\'s M0 is green on this module';
     }
     return { ok: !bad.length, say: bad.length ? bad.join('; ') : `${pins.states.length} states, ${at.places.length} `
-      + `places, the line and its record, a molecule of ${out.length} calls and ${at.rows.length} rows by both forms `
+      + `places by the record's spread and by a laid one, the line and its record, `
+      + `a molecule of ${out.length} calls and ${at.rows.length} rows by both forms `
       + `are the pins'; ${say}` };
   }],
   ['Q1', 'the state', () => {
@@ -161,26 +165,29 @@ const GATES = [
       + `arms by the ratio miss it by ${e1(ends)}, bar 1e-12; ${m.X.s_refused()} are refused` };
   }],
   ['Q3', 'the passes', () => {
-    const m = fresh(), es = [], off = []; let pull = 0.0, first = 0.0, turning = 0.0;
-    for (const place of at.places) {
-      lay(m, place);
-      const G = m.X.t_gain(), one = m.X.t_said(10), e = m.X.t_said(11), D = said(m, 22, 6), { S } = place;
-      const turn = m.X.t_turn(V.TURN / KJ), own = addedBy(place.units), T = [-V.TURN / KJ, -V.TURN / KJ, 0, 0, 0, 0];
-      pull = Math.max(pull, most(D.map((v, k) => v - own[k])));
-      const s = stateOf(m, S), b = stateOf(m, plus(S, own)), x = (z) => z.d[0] + z.d[1];
-      first = Math.max(first, Math.abs(((b.a - s.a) - (0.5 * gives(own, b))) - one));
-      const all = m.X.t_state(...plus(plus(S, own), T)), free = m.X.t_state(...T);
-      turning = Math.max(turning, Math.abs(((all - b.a) - free) - turn));
-      let f = 1.0, z = b;
-      for (let q = 0; q < 60; q++) { f = x(z) / x(s); z = stateOf(m, plus(S, own, f)); }
-      es.push(e); off.push(KJ * (((z.a - s.a) - (0.5 * f * gives(own, z))) - G));
+    const m = fresh(), es = [], off = [], T = [-V.TURN / KJ, -V.TURN / KJ, 0, 0, 0, 0], x = (z) => z.d[0] + z.d[1];
+    let pull = 0.0, first = 0.0, whole = 0.0, turning = 0.0;
+    for (const spread of [at.spread, LAID]) for (const place of at.places) {
+      lay(m, place, spread);
+      const G = m.X.t_gain(), one = m.X.t_said(10), e = m.X.t_said(11), L = said(m, 22, 6), M = said(m, 42, 6);
+      const still = m.X.t_said(48), turn = m.X.t_turn(V.TURN / KJ), { S, d } = place;
+      const { D, B } = addedBy(place.units, spread.slice(0, 2).map((r) => (r * spread[2]) / d)), U = plus(S, B);
+      pull = Math.max(pull, most(D.map((v, k) => v - L[k])), most(B.map((v, k) => v - M[k])));
+      const s = stateOf(m, S), u = stateOf(m, U), g = x(u) / x(s), b = stateOf(m, plus(U, D, g));
+      whole = Math.max(whole, Math.abs((u.a - s.a) - still));
+      first = Math.max(first, Math.abs(((b.a - u.a) - (0.5 * g * gives(D, b))) - one));
+      const all = m.X.t_state(...plus(plus(U, D), T)), free = m.X.t_state(...T), rest = m.X.t_state(...plus(U, D));
+      turning = Math.max(turning, Math.abs(((all - rest) - free) - turn));
+      // D stands on the arms that S holds; stretched by f it stands on those that it gives itself
+      let f = g, z = b;
+      for (let q = 0; q < 60; q++) { f = x(z) / x(s); z = stateOf(m, plus(U, D, f)); }
+      es.push(e); off.push(KJ * (((z.a - s.a) - (0.5 * f * gives(D, z))) - (G + still)));
     }
-    const ok = Math.max(...es) < 0.2 && most(off) < 0.01 && KJ * pull < 1e-9 && KJ * first < 1e-9
-      && KJ * turning < 1e-9;
-    return { ok, say: `${es.length} places: e is ${Math.max(...es).toFixed(3)} at the most, bar 0.2; the ratio `
-      + `stands within ${most(off).toExponential(1)} kJ/mol of the pull stretched by hand, bar 0.01; the module's `
-      + 'added pull, first pass and turning miss this file\'s own by '
-      + `${[pull, first, turning].map((v) => e1(KJ * v)).join(', ')} kJ/mol, bar 1e-9` };
+    const ok = Math.max(...es) < 0.2 && most(off) < 0.01 && KJ * Math.max(pull, first, whole, turning) < 1e-9;
+    return { ok, say: `${at.places.length} places, by the record's spread and by a laid one: e is `
+      + `${Math.max(...es).toFixed(3)} at the most, bar 0.2; the ratio stands within ${most(off).toExponential(1)} `
+      + 'kJ/mol of the pull stretched by hand, bar 0.01; the module\'s added pull, first pass, spread and '
+      + `turning miss this file's own by ${[pull, first, whole, turning].map((v) => e1(KJ * v)).join(', ')} kJ/mol, bar 1e-9` };
   }],
   ['Q4', 'the solves', () => {
     const lines = V.linesOf(V.RUNS, 'solve'), units = V.solvesOf(lines), sets = places.map(V.setsOf), m = fresh();
@@ -190,6 +197,7 @@ const GATES = [
       return { ok: false, say: `${stand} of ${want} units stand, ${refused} are refused` }; }
     const read = (own) => { const G = [], one = []; places.forEach((_, p) => { m.X.t_open();
       at.places[p].S.forEach((v, k) => m.X.t_lay(k, v)); V.added(m, units.get(p), sets[p], own);
+      m.X.t_spread(...at.spread, at.places[p].d);
       G.push(KJ * m.X.t_gain()); one.push(KJ * m.X.t_said(10)); }); return { G, one }; };
     const [a, b] = [false, true].map(read), end = V.phases(places, a.G), cut = V.phases(places, b.G);
     const one = V.phases(places, a.one), TRIAL = { ice240: [-0.243, 1.17], liq300: [-0.146, 0.62] };
@@ -203,15 +211,17 @@ const GATES = [
   }],
   ['Q5', 'the line', () => {
     const { m, line: N, places: P } = formed(), words = P.map((p) => p.words);
-    const left = P.map((p) => KJ * ((p.G + p.turn) - on(N, 8, p.words) - on(N, 12, p.words)));
+    const left = P.map((p) => KJ * ((p.G + p.turn + p.still) - on(N, 8, p.words) - on(N, 12, p.words)
+      - on(N, 16, p.words)));
     const mean = V.phases(places, left), base = V.phases(places, P.map((p) => KJ * p.turn)), moves = [];
     for (const F of Object.values(V.ENDS)) {
       const t = V.phases(places, at.places.map((p) => { lay(m, p); return KJ * m.X.t_turn(F / KJ); }));
       moves.push(...V.FRAMES.map((n) => t[n].mean - base[n].mean));
     }
-    // this file's own lines on the three lists
-    const rows = [at.level.map((r) => r.slice(1)), words, words], ys = [at.level.map((r) => r[0]), P.map((p) => p.G),
-      P.map((p) => p.turn)];
+    // this file's own lines on the four lists
+    const rows = [at.level.map((r) => r.slice(1)), words, words, words];
+    const ys = [at.level.map((r) => r[0]), P.map((p) => p.G),
+      P.map((p) => p.turn), P.map((p) => p.still)];
     const own = rows.map((w, l) => leastBy(w.map((v) => [1.0, ...v]), ys[l]));
     const tied = Math.max(...rows.map((w, l) => most(w.map((v) => KJ * (on(own[l], 0, v) - on(N, 4 * (1 + l), v))))),
       most(words.map((v) => KJ * (R.sum(own.map((b) => on(b, 0, v))) - on(N, 0, v)))));
@@ -266,7 +276,8 @@ const GATES = [
     if (WebAssembly.Module.imports(mod).length) bad.push('imports');
     const names = WebAssembly.Module.exports(mod).map((e) => e.name);
     for (const n of ['t_open', 't_pair', 't_triple', 't_take', 't_lay', 't_state', 't_energies', 't_unit', 't_once',
-      't_gain', 't_turn', 't_said', 't_begin', 't_row', 't_line', 't_by', 't_words', 't_number', 't_hash']) {
+      't_spread', 't_gain', 't_turn', 't_said', 't_begin', 't_row', 't_line', 't_by', 't_words', 't_number',
+      't_hash']) {
       if (!names.includes(n)) bad.push(`no export ${n}`); }
     if (m0.X.memory.buffer.byteLength !== V.PAGES * 65536) bad.push('the memory\'s pages');
     try { m0.X.memory.grow(1); bad.push('the memory grows'); } catch { /* its minimum is its maximum */ }
@@ -286,11 +297,12 @@ const GATES = [
       'past the room: t_words': [summed, line, (X) => X.t_words(2049, 0)],
       'another form: t_words': [summed, line, (X) => X.t_words(2, 2)],
       'another kind: t_unit': [summed, line, (X) => X.t_unit(2)],
-      'another list: t_row': [summed, line, (X) => X.t_row(3, 0, 0, 0, 0)],
-      'no rows: t_line': [summed, line, (X) => X.t_line(0)],
+      'another list: t_row': [summed, line, (X) => X.t_row(4, 0, 0, 0, 0)],
+      'no rows: t_line': [summed, line, (X) => X.t_line(0, 0, 0, 0)],
       'past the pull: t_lay': [summed, line, (X) => X.t_lay(12, 0)],
-      'past the words: t_said': [summed, line, (X) => X.t_said(40)],
-      'past the record: t_number': [summed, line, (X) => X.t_number(18)],
+      'past the words: t_said': [summed, line, (X) => X.t_said(50)],
+      'past the record: t_number': [summed, line, (X) => X.t_number(25)],
+      'no growth: t_spread': [summed, line, (X) => X.t_spread(0.1, 0.1, 0.1, 0)],
       'a half of e: t_once': [summed, line, (X) => X.t_once(-1, -2, -0.5, 1, 1.5)],
       'past a half of e: t_once': [summed, line, (X) => X.t_once(-1, -2, -0.5, 1, 1.625)],
       'no growth: t_once': [summed, line, (X) => X.t_once(0, 0, 0, 0, 0)] };

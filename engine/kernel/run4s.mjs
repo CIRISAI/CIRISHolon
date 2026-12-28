@@ -8,7 +8,7 @@
 //        node run4s.mjs tell          what of the solves stands, and what the shared answer and the turning are in
 //                                     each phase, by both ways to cut a triple's part
 //        node run4s.mjs script        s4s_runs/script4s.bin, the file that the pins are read of
-//        node run4s.mjs line [--lay]  the three lists and their line; --lay writes s4s_runs/record4s.bin and
+//        node run4s.mjs line [--lay]  the four lists and their line; --lay writes s4s_runs/record4s.bin and
 //                                     src_s4s/9m_shared4.wat, and build_s4s.sh follows
 //        node run4s.mjs words --file MAP.json --out FILE [--form]     the arms' word of every row of a file of law
 //                                     7's rows, or law 8's, for its host's --arms; --form takes S4r's own form for a
@@ -175,14 +175,19 @@ function lists() {
     || (p.w - q.w) || (p.ln - q.ln)));
   return { list, own: V.placesOf().map((_, p) => all.find((l) => l.at === p)) };
 }
-// what the module says of a place: { gone, D, G, one, e, turn, x: the arms' two growths alone and shared }
-function answered(m, own, units, sets, cut = false, by = V.TURN) {
+// what the module says of a place, d its neighbours' growth: the added pull, the shared answer, the spread's part,
+// the turning, and the arms' two growths alone and shared
+function answered(m, own, units, sets, d, cut = false, by = V.TURN) {
+  const { r2, r3, v: square } = V.SPREAD;
   m.X.t_open();
   own.sum.forEach((v, k) => m.X.t_lay(k, v));
+  V.need(m.X.t_spread(r2, r3, square, d) === 0, 't_spread');
   const gone = V.added(m, units, sets, cut), G = m.X.t_gain(), both = V.said(m, 1, 2), D = V.said(m, 22, 6);
-  const parts = V.said(m, 28, 8), [level, , give, one, e] = V.said(m, 7, 5), turn = m.X.t_turn(by / KJ);
+  const parts = V.said(m, 28, 8), [low, , give, one, e] = V.said(m, 7, 5), still = m.X.t_said(48);
+  const level = low - still;
+  const turn = m.X.t_turn(by / KJ);
   m.X.t_state(...own.sum);
-  return { gone, D, parts, G, one, e, give, level, turn, alone: V.said(m, 1, 2), both };
+  return { gone, D, parts, still, G, one, e, give, level, turn, alone: V.said(m, 1, 2), both };
 }
 const f3 = (x) => x.toFixed(3), pm = (a, b) => `${f3(a)} ± ${f3(b)}`;
 function tell() {
@@ -197,7 +202,7 @@ function tell() {
   const paired = whole.filter((p) => whole.some((q) => q !== p && places[q].name === places[p].name
     && places[q].frame === places[p].frame && places[q].w === places[p].w));
   const ways = [false, true].map((cut) => new Map(whole.map((p) => [p, answered(m, own[p], units.get(p), sets[p],
-    cut)])));
+    V.grownOf(places[p]), cut)])));
   const some = paired.map((p) => places[p]);
   const names = V.FRAMES.filter((n) => some.filter((p) => p.name === n).length > 2);
   const say = (what, f, cut = 0, unit = KJ) => { const y = paired.map((p) => unit * f(ways[cut].get(p)));
@@ -209,6 +214,7 @@ function tell() {
     say('the shared answer, first pass', (a) => a.one);
     say('the shared answer at its end', (a) => a.G);
     say('  by each body\'s own functions', (a) => a.G, 1);
+    say('the neighbours\' spread', (a) => a.still);
     say('the turning', (a) => a.turn);
     say('e', (a) => a.e, 0, 1.0);
     say('an arm alone, bohr', (a) => 0.5 * (a.alone[0] + a.alone[1]), 0, 1.0);
@@ -230,12 +236,13 @@ function tell() {
 // ---- the script and the line (B7) ---------------------------------------------------------------------------------
 function script() {
   const places = V.placesOf(), units = V.solvesOf(V.linesOf(V.RUNS, 'solve')), { own, list } = lists(), words = [];
-  words.push(places.length);
+  words.push(V.SPREAD.r2, V.SPREAD.r3, V.SPREAD.v, places.length);
   places.forEach((place, p) => {
     const sets = setsOf(place).filter((s) => s.length), e = sets.map((s) => V.tenOf(units.get(p) ?? new Map(), s));
     const stand = sets.map((s, i) => [s.length, e[i]]).filter(([, x]) => x);
     if (stand.length !== sets.length) console.log(`place ${p} lacks ${sets.length - stand.length} units`);
-    words.push(...own[p].sum, ...own[p].words, stand.filter(([n]) => n === 1).length, stand.filter(([n]) => n === 2)
+    words.push(...own[p].sum, ...own[p].words, V.grownOf(place),
+      stand.filter(([n]) => n === 1).length, stand.filter(([n]) => n === 2)
       .length, ...stand.flatMap(([, x]) => x));
   });
   words.push(list.length, ...list.flatMap((l) => [l.level, ...l.words]));
@@ -257,28 +264,31 @@ function script() {
   writeFileSync(V.SCRIPT, new Uint8Array(Float64Array.from(words).buffer));
   console.log(`script4s.bin holds ${words.length} words, ${list.length} rows of the level's list`);
 }
-// a script's places answered and its three lists formed on a module: { places: [{ G, turn, words }], line }
+// a script's places answered and its four lists formed on a module: { places: [{ G, turn, still, words }], line }
 export function lined(m, at, by = V.TURN) {
   m.X.t_begin();
-  const places = at.places.map(({ S, words, units }) => {
+  const places = at.places.map(({ S, words, d, units }) => {
     m.X.t_open();
     S.forEach((v, k) => m.X.t_lay(k, v));
     const to = m.X.t_energies();
     for (const { kind, e } of units) { e.forEach((v, k) => m.d.setFloat64(to + (8 * k), v, true)); m.X.t_unit(kind); }
-    const G = m.X.t_gain(), level = m.X.t_said(7), e = m.X.t_said(11), turn = m.X.t_turn(by / KJ);
-    m.X.t_row(1, G, ...words); m.X.t_row(2, turn, ...words);
-    return { G, turn, level, e, words };
+    m.X.t_spread(...at.spread, d);
+    const G = m.X.t_gain(), still = m.X.t_said(48), level = m.X.t_said(7) - still;
+    const e = m.X.t_said(11), turn = m.X.t_turn(by / KJ);
+    m.X.t_row(1, G, ...words); m.X.t_row(2, turn, ...words); m.X.t_row(3, still, ...words);
+    return { G, turn, still, level, e, words };
   });
   at.level.forEach(([y, ...words]) => m.X.t_row(0, y, ...words));
-  V.need(m.X.t_line(by / KJ) === 0, `t_line is refused, code ${m.X.s_reason()}`);
-  return { places, line: upTo(16, (k) => m.X.t_number(1 + k)) };
+  V.need(m.X.t_line(by / KJ, ...at.spread) === 0, `t_line is refused, code ${m.X.s_reason()}`);
+  return { places, line: upTo(20, (k) => m.X.t_number(1 + k)) };
 }
 function line() {
   const m = V.opened(), at = V.readScript(), got = lined(m, at), N = got.line, places = V.placesOf();
   const four = (o) => `${(KJ * N[o]).toFixed(4)} kJ/mol, `
     + N.slice(o + 1, o + 4).map((x) => x.toFixed(4)).join(', ');
   console.log('the constant, and the numbers of the pairs\' words, the triples\' of two pulls, their own');
-  ['the line', 'the level', 'the shared answer', 'the turning'].forEach((w, i) => console.log(`  ${w.padEnd(18)} `
+  const parts = ['the line', 'the level', 'the shared answer', 'the turning', 'the spread'];
+  parts.forEach((w, i) => console.log(`  ${w.padEnd(18)} `
     + four(4 * i)));
   const on = (o, w) => N[o] + (N[o + 1] * w[0]) + (N[o + 2] * w[1]) + (N[o + 3] * w[2]);
   const left = (f) => got.places.map((p) => KJ * f(p)), tellIt = (what, v) => { const ph = V.phases(places, v);
@@ -287,8 +297,9 @@ function line() {
   console.log('left by the line at the 48 places');
   tellIt('the shared answer', left((p) => p.G - on(8, p.words)));
   tellIt('the turning', left((p) => p.turn - on(12, p.words)));
-  tellIt('both', left((p) => (p.G + p.turn) - on(8, p.words) - on(12, p.words)));
-  tellIt('the level and both', left((p) => (p.level + p.G + p.turn) - on(0, p.words)));
+  tellIt('the two, with the spread', left((p) => (p.G + p.turn + p.still) - on(8, p.words) - on(12, p.words)
+    - on(16, p.words)));
+  tellIt('all with the level', left((p) => (p.level + p.G + p.turn + p.still) - on(0, p.words)));
   const l = at.level.map(([y, ...w]) => KJ * (y - on(4, w))), { list } = lists();
   console.log(`  of the level's own list, ${l.length} rows: ${R.rms(l).toFixed(4)} kJ/mol rms; the means `
     + V.FRAMES.map((n) => `${n} ${R.mean(l.filter((_, i) => list[i].name === n)).toFixed(4)}`).join(', '));
@@ -340,7 +351,8 @@ async function words() {
 // ---- the demo -----------------------------------------------------------------------------------------------------
 function molecule() {
   const p = Number(argv[1] ?? 0), place = V.placesOf()[p], { own } = lists(), sets = setsOf(place), m = V.opened();
-  const a = answered(m, own[p], V.solvesOf(V.linesOf(V.RUNS, 'solve')).get(p) ?? new Map(), sets);
+  const a = answered(m, own[p], V.solvesOf(V.linesOf(V.RUNS, 'solve')).get(p) ?? new Map(), sets,
+    V.grownOf(place));
   const two = (v) => v.map((x) => (KJ * x).toFixed(2)).join(' and ');
   console.log(`a molecule of ${V.PHASE[place.name]}, ${own[p].near} neighbours under 14 bohr`);
   console.log(`  they pull its arms by ${two(own[p].sum.slice(0, 2))} kJ/mol a bohr with their own arms at rest`);

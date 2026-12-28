@@ -2,9 +2,11 @@
 //! other S4s test. A test that reads a formula also breaks it, and the broken one stands past the bar.
 //!
 //! (a) `pins4s.json` is what this referee computes; (b) the state's answer is S4m's by bits, and its vector is a
-//! state of the matrix; (c) what the added pull gives, counted once and carried, is the joint answer of equal linear arms;
+//! state of the matrix; (c) what the added pull gives, counted once and carried, is the joint answer of equal linear
+//! arms;
 //! (d) the line leaves nothing of a list that is a line; (e) `t_pair` and `t_triple` are S4m's calls by bits, and
-//! their three words are what those calls hold.
+//! their three words are what those calls hold; (f) the spread's pull is counted whole, and with nothing of the
+//! neighbours' answer it is the answer to the sum with it less the answer to the sum.
 //!
 //! ```text
 //! cargo test --release -p holon-kernel-ref --test kernel4s_ref -- --nocapture --test-threads=1
@@ -72,7 +74,7 @@ fn c_counted_once() {
 fn d_a_line_is_found() {
     let at = laid();
     let (mut f, _, mut h) = at.fresh(&[0u8; RECORD]);
-    let b = [[-1e-4, 0.57, 1.54, 1.52], [2e-4, 0.1, -0.2, 0.3], [-3e-4, 0.0, 0.4, 0.05]];
+    let b = [[-1e-4, 0.57, 1.54, 1.52], [2e-4, 0.1, -0.2, 0.3], [-3e-4, 0.0, 0.4, 0.05], [1e-4, 0.01, 0.02, 0.03]];
     h.t_begin();
     for r in &at.level {
         for (w, b) in b.iter().enumerate() {
@@ -80,9 +82,9 @@ fn d_a_line_is_found() {
             assert_eq!(h.t_row(&mut f, w as i32, y, [r[1], r[2], r[3]]), 0);
         }
     }
-    assert_eq!(h.t_line(&mut f, 0.0), 0);
+    assert_eq!(h.t_line(&mut f, 0.0, [0.0; 3]), 0);
     for k in 0..4 {
-        let want = b[0][k] + b[1][k] + b[2][k];
+        let want = b[0][k] + b[1][k] + b[2][k] + b[3][k];
         let got = h.t_number(&mut f, 1 + k as i32);
         // a list's numbers are a rounding of its squares, 1e-16, over the least of them that is its own
         assert!((got - want).abs() < 1e-8, "number {k}: {got} for {want}");
@@ -121,4 +123,25 @@ fn e_the_words_are_the_calls() {
     assert!(((w[1] + w[2]) - triples).abs() < 1e-15, "the triples' two words are not their calls'");
     assert_eq!(w[3], (at.pairs.len() + at.triples.len()) as f64, "the count");
     assert!(w[1].abs() > 1e-6 && w[2].abs() > 1e-6, "one of the triples' words is nothing");
+}
+
+#[test]
+fn f_the_spread_is_counted_whole() {
+    let at = laid();
+    let (mut f, mut s, mut h) = at.fresh(&[0u8; RECORD]);
+    for p in at.places.iter().filter(|p| !p.units.is_empty()) {
+        let (_, bare, _, _) = pins::answered(&mut f, &mut s, &mut h, p, [0.0; 3]);
+        assert_eq!((bare[48], bare[49]), (0.0, 1.0), "a spread of nothing adds something");
+        let (_, w, _, _) = pins::answered(&mut f, &mut s, &mut h, p, [0.35, 0.70, 0.017161]);
+        let with: [f64; 6] = std::array::from_fn(|k| p.sum[k] + w[42 + k]);
+        let one = s.answer(&with) - s.answer(&p.sum);
+        assert_eq!(w[48].to_bits(), one.to_bits(), "the spread's part is not the answer to it");
+        // broken: half of it
+        assert!((w[48] - (0.5 * one)).abs() > 1e-7, "the spread adds nothing");
+        // the slopes are the parts' by their shares
+        let s2 = 0.35 * 0.017161 / p.grown;
+        for a in 0..2 {
+            assert!((w[42 + a] - ((s2 * w[28 + a]) + (2.0 * s2 * w[32 + a]))).abs() < 1e-16);
+        }
+    }
 }

@@ -10,10 +10,13 @@ export const { here, KJ, upTo, need, rms } = R, { sum, mean } = R;
 export const RUNS = join(here, 's4s_runs'), WASM = join(here, 'kernel_s4s.wasm'), WAT = join(here, 'src_s4s');
 export const RECORD_FILE = join(RUNS, 'record4s.bin'), PLACES = join(RUNS, 'places.json'), SCRIPT = join(RUNS,
   'script4s.bin');
-export const TNUM4 = 0x13CC0000, TWRK4 = 0x13CC1000, RECORD = 152, DIGEST = 144, PAGES = 5069, SAID = 40;
+export const TNUM4 = 0x13CC0000, TWRK4 = 0x13CC1000, RECORD = 208, DIGEST = 200, PAGES = 5069, SAID = 50;
 export const FRAMES = ['ice240', 'liq300'], PHASE = { ice240: 'ice at 240 K', liq300: 'the liquid at 300 K' };
 export const SPREADS = [-0.015, 0.0, 0.015];     // the logarithm of the lengths' factor, a third of the volume's
 export const TURN = 3.40;                        // kJ/mol a bohr, B6's one number
+// the neighbours' own spread (B3): the pairs' number and the triples', 1 / bohr, 0 until the eight places' solves are
+// read, and an arm's mean square about its mean, bohr squared
+export const SPREAD = { r2: 0.0, r3: 0.0, v: 0.131 * 0.131 };
 export const ENDS = { ice240: 3.61, liq300: 3.23 };   // on trial, of each phase's own walk
 export const BOHR = 0.529177210903, NEAR = 14.0;
 
@@ -21,12 +24,12 @@ export const BOHR = 0.529177210903, NEAR = 14.0;
 export const readRecord = (file = RECORD_FILE) => { need(existsSync(file), `no record at ${file}: run4s.mjs line`);
   const b = new Uint8Array(readFileSync(file)); need(b.length === RECORD, `${file} is no record`); return b; };
 export const recordOf = (m) => m.u8.slice(TNUM4, TNUM4 + RECORD);
-// a record whose line is four numbers and whose three lists are nothing
+// a record whose line is four numbers and whose four lists are nothing
 export function recordBy(line, by = 0.0) {
   const b = new Uint8Array(RECORD), d = new DataView(b.buffer);
   d.setInt32(0, 1, true);
   line.forEach((v, k) => d.setFloat64(8 * (1 + k), v, true));
-  d.setFloat64(136, by, true);
+  d.setFloat64(168, by, true);
   d.setBigUint64(DIGEST, W.fnv(b.subarray(0, DIGEST)), true);
   return b;
 }
@@ -35,7 +38,8 @@ export function fragment(b) {
   for (let i = 0; i < b.length; i += 32) lines.push(`  "${Array.from(b.subarray(i, i + 32), (x) => (
     `\\${x.toString(16).padStart(2, '0')}`)).join('')}"`);
   return ';; written by run4s.mjs line --lay: $TNUM4, the record of the shared answer (briefs/SHARED.md B7): what '
-    + `stands,\n;; the line's four numbers, the three lists' own, the turning's slope, the digest.\n`
+    + `stands,\n;; the line's four numbers, the four lists' own, the turning's slope, the spread's three, `
+    + `digest.\n`
     + `(data (i32.const 0x${TNUM4.toString(16).toUpperCase()})\n${lines.join('\n')})\n`;
 }
 // the module, booted; with `record` those bytes stand in the stead of its own
@@ -91,6 +95,8 @@ export function added(m, units, sets, own = false) {
   }
   return gone;
 }
+// how long the arms of a place's sixteen neighbours stand on the mean in its solves, bohr
+export const grownOf = ({ arms }) => mean(arms.slice(1).flatMap((a) => a.slice(0, 2)));
 const water = (x, k) => upTo(3, (i) => x.slice((9 * k) + (3 * i), (9 * k) + (3 * i) + 3));
 const apart = (a, b) => Math.hypot(...a.map((v, c) => v - b[c]));
 export const SOLVED_NEAR = 6.8;   // bohr
@@ -122,19 +128,21 @@ export function phases(places, y) {
 }
 
 // ---- the gate's script (run4s.mjs script) -------------------------------------------------------------------------
-// 8-byte floats: how many places; a place's S of six, its three words, how many pairs and triples of neighbours, and
-// ten energies for each; how many rows the level's list has, y and three words each; how many pairs and triples of a
-// molecule, 18 words and 28, the last the far mark; how many rows of words, 28 each, 27 coordinates and the solve
+// 8-byte floats: the spread's r2, r3 and v; how many places; a place's S of six, its three words, its neighbours' d,
+// how many pairs and triples of neighbours, and ten energies for each; how many rows the level's list has, y and
+// three words each; how many pairs and triples of a molecule, 18 words and 28, the last the far mark; how many rows
+// of words, 28 each, 27 coordinates and the solve
 export function readScript(file = SCRIPT) {
   const b = readFileSync(file), w = new Float64Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
   let at = 0;
   const take = (n) => { at += n; return Array.from(w.subarray(at - n, at)); }, one = () => take(1)[0];
-  const places = upTo(one(), () => { const S = take(6), words = take(3), [np, nt] = take(2);
-    return { S, words, units: [...upTo(np, () => ({ kind: 0, e: take(10) })), ...upTo(nt, () => ({ kind: 1,
+  const spread = take(3);
+  const places = upTo(one(), () => { const S = take(6), words = take(3), d = one(), [np, nt] = take(2);
+    return { S, words, d, units: [...upTo(np, () => ({ kind: 0, e: take(10) })), ...upTo(nt, () => ({ kind: 1,
       e: take(10) }))] }; });
   const level = upTo(one(), () => take(4)), [np, nt] = take(2), pairs = upTo(np, () => take(18));
   const triples = upTo(nt, () => { const v = take(28); return { x: v.slice(0, 27), far: v[27] }; });
   const rows = upTo(one(), () => { const v = take(28); return { x: v.slice(0, 27), words: { 27: v[27] } }; });
   need(at === w.length, 'script4s.bin has a tail');
-  return { places, level, molecule: { pairs, triples }, rows };
+  return { spread, places, level, molecule: { pairs, triples }, rows };
 }

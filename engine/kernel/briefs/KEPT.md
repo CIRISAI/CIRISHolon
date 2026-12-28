@@ -272,6 +272,13 @@ travel, and the waits were the classical pass's, which drags on nothing. At 0.35
 - **The test**, `settled5e.mjs`, written before the walks: at each temperature the walls and the molecules stand within
   2.5 joint errors, and the outer half's share of the molecules is the same in the reading's two halves within 2.5
   joint errors. Law 7's classical pass meets it in 39 of 41 rows, the first pass in 13 of 19.
+- **The dense boxes' rate, a second reading.** At 1 a ps three rows of the dense boxes miss by the push, W1:0.78 at 535 K
+  and W1:0.98 at both. Over 19 rows of 0.65 g/cm3 and more the push's mean square is some 2.2 where 1 is asked; the thin
+  ones at 0.1 a ps have 0.6 and law 7's classical dense ones 0.07. The errors leave out a part of the baths' noise. The
+  ten dense boxes are walked at 0.1 a ps too, `dense/dense.list`. THE RULE, written before any of the ten is whole: they
+  take the pass's ten boxes' place all together, where fewer of their rows miss the test and their push's mean square is
+  the lower; else the pass's ten stay, all of them. A row is never replaced alone. The first sheet is formed of the pass
+  as it stands, its misses told.
 - **The columns** have no walls to compare. At each temperature the tall ones' density inside is the short ones' within
   0.02 g/cm3. `finish.sh` runs the whole test and prints its misses; the drift of the units L is told beside them.
 - **The refusal.** A record of these units made otherwise does not stand: `walk.sh` walks it again and the readings

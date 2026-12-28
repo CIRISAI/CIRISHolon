@@ -1,0 +1,2 @@
+600 waters, law 7 on kernel_s5g.wasm, classical, 220 K, side 22.1, 5.0 fs, coins, seed 1001, widths own over 200 steps, four baths held over 1 ps, the gap every 20 steps, the density by its cells
+   2.5 ps  0.9393 g/cm3  -54.017 kJ/mol  220.3 K  places at 215.3 K  heats 220.0 219.6 218.4 222.1 K  gap 4.4347 kJ/mol  widths 0.0314 0.1474 0.0908 0.1082  springs 0.5400 kJ/mol  push 1 MPa  35 s

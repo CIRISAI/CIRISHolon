@@ -53,12 +53,16 @@ Module: the second edition, `78735eee`. Four slabs, hot starts of 10, 11, 12 and
   0.0084 g/cm3. The potential's slope is 0.13 of its errors from zero. Both tests pass because the errors are wide.
 - The slabs stand apart. A slab's density over 37.5 ps moves by 0.01 to 0.03 g/cm3 from one such part to the next:
 
-| slab | density by eighths of 37.5 ps, g/cm3 | potential by eighths, kJ/mol |
-|---|---|---|
-| 1 | 0.9997 0.9976 0.9891 0.9641 0.9843 0.9861 0.9972 0.9970 | −46.72 −47.34 −47.83 −47.70 −47.75 −47.98 −47.84 −47.59 |
-| 2 | 1.0097 1.0049 0.9882 0.9773 0.9769 0.9760 0.9801 0.9652 | −46.68 −47.58 −47.86 −47.95 −47.96 −48.05 −48.13 −48.19 |
-| 3 | 1.0104 1.0018 1.0034 0.9944 0.9906 0.9957 0.9930 0.9743 | −46.86 −47.52 −47.74 −47.82 −47.92 −47.66 −47.52 −47.81 |
-| 4 | 1.0026 1.0064 1.0045 1.0192 1.0140 0.9969 0.9954 0.9945 | −46.77 −47.70 −47.65 −47.60 −47.54 −47.50 −47.47 −47.74 |
+| slab | density by eighths of 37.5 ps, g/cm3, then potential by eighths, kJ/mol |
+|---|---|
+| 1 | 0.9997 0.9976 0.9891 0.9641 0.9843 0.9861 0.9972 0.9970 |
+| 1 | −46.72 −47.34 −47.83 −47.70 −47.75 −47.98 −47.84 −47.59 |
+| 2 | 1.0097 1.0049 0.9882 0.9773 0.9769 0.9760 0.9801 0.9652 |
+| 2 | −46.68 −47.58 −47.86 −47.95 −47.96 −48.05 −48.13 −48.19 |
+| 3 | 1.0104 1.0018 1.0034 0.9944 0.9906 0.9957 0.9930 0.9743 |
+| 3 | −46.86 −47.52 −47.74 −47.82 −47.92 −47.66 −47.52 −47.81 |
+| 4 | 1.0026 1.0064 1.0045 1.0192 1.0140 0.9969 0.9954 0.9945 |
+| 4 | −46.77 −47.70 −47.65 −47.60 −47.54 −47.50 −47.47 −47.74 |
 
 - The first quarter is the densest in the mean, 1.0041 g/cm3, and its potential is 0.63 kJ/mol above the later
   quarters': the hot start's structure leaves over the first 75 ps.

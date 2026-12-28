@@ -1,2 +1,8 @@
 r300_4: 600 molecules, law 7, 8 copies at 300 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 104, hbar 0.0635077992885752 kJ/mol ps, loose at the start 2 1 1 0
    1 ps  0.9906 g/cm3  U -43.204  K 9.139 (springs 24.969) kJ/mol  speeds 212.6 K  push -52.5 MPa  67 s  the H's spread 0.1140 A  loose 0
+   2 ps  0.9845 g/cm3  U -42.300  K 9.485 (springs 15.983) kJ/mol  speeds 266.0 K  push -105.2 MPa  142 s  the H's spread 0.1284 A  loose 0
+   3 ps  0.9783 g/cm3  U -41.928  K 9.592 (springs 11.981) kJ/mol  speeds 286.7 K  push -67.0 MPa  208 s  the H's spread 0.1331 A  loose 0
+   4 ps  0.9774 g/cm3  U -42.001  K 9.666 (springs 10.352) kJ/mol  speeds 295.3 K  push -100.7 MPa  276 s  the H's spread 0.1355 A  loose 0
+   5 ps  0.9756 g/cm3  U -41.855  K 9.696 (springs 9.701) kJ/mol  speeds 297.4 K  push -112.9 MPa  343 s  the H's spread 0.1362 A  loose 0
+   6 ps  0.9936 g/cm3  U -41.702  K 9.718 (springs 9.728) kJ/mol  speeds 298.7 K  push -52.4 MPa  407 s  the H's spread 0.1369 A  loose 0
+   7 ps  1.0028 g/cm3  U -41.678  K 9.697 (springs 9.846) kJ/mol  speeds 298.5 K  push -46.5 MPa  475 s  the H's spread 0.1369 A  loose 0

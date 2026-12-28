@@ -5,12 +5,13 @@
 // for (every other scene); the pictures then carry the scene's name.
 // URL is the page on a server (serve.mjs). For each water and each size it opens the page on that water, presses the
 // part's button (Water where none is named), and waits until the molecules stand and have run, or until the page
-// says why it shows none. DIR gets dive_<size>_<water>_mid.png, in the kernel's heat clock, and
-// dive_<size>_<water>.png at the end. It prints what the page says at the end, and is red where the page reports an
+// says why it shows none. DIR gets dive_<size>_<water>_mid.jpg, in the kernel's heat clock, and
+// dive_<size>_<water>.jpg at the end. It prints what the page says at the end, and is red where the page reports an
 // error, a kernel's ledger is not 0, or a dive ends neither in molecules nor in the page's own refusal.
 // The picture is drawn in software here and is slow, so the drawing is held while the dive runs and let go for a
 // picture.
 const path = require('path'), { chromium } = require('playwright');
+const PNG = process.env.PICTURES === 'png', EXT = PNG ? '.png' : '.jpg', KIND = PNG ? { type: 'png' } : { type: 'jpeg', quality: 80 };   // PICTURES=png asks for whole ones
 const [, , url, dir] = process.argv, opt = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 if (!url || !dir) { console.log('usage: node dive.cjs URL DIR [--only own,real] [--part water]'); process.exit(2); }
 const only = opt('--only', 'own,real').split(','), part = opt('--part', 'water'), scene = opt('--scene', ''), sizes = opt('--sizes', 'phone,wide').split(','), tag = scene ? `_${scene}` : part !== 'water' ? `_${part}` : '';
@@ -23,7 +24,7 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     const p = await b.newPage({ viewport: SIZES[size], deviceScaleFactor: 2 }), bad = []; p.setDefaultTimeout(180000);
     p.on('pageerror', (e) => bad.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/GL Driver Message/.test(m.text())) bad.push(m.text()); });
     await p.addInitScript(hold);
-    const shot = async (name) => { await p.evaluate(() => { window.__draw = true; }); await p.waitForTimeout(2500); await p.screenshot({ path: path.join(dir, name), timeout: 170000 }); await p.evaluate(() => { window.__draw = false; }); };
+    const shot = async (name) => { await p.evaluate(() => { window.__draw = true; }); await p.waitForTimeout(2500); await p.screenshot({ ...KIND, path: path.join(dir, name + EXT), timeout: 170000 }); await p.evaluate(() => { window.__draw = false; }); };
     await p.goto(`${url}?water=${water}${size === 'wide' ? '&ui=1' : ''}`);
     await p.waitForFunction((k) => window.__walks && window.__walks[k].num && window.__walks[k].num.time > 2, water, { polling: 200 });
     if (scene) {
@@ -35,9 +36,9 @@ const SIZES = { phone: { width: 390, height: 844 }, wide: { width: 1280, height:
     await p.click(`[data-part="${part}"]`);
     const see = () => p.evaluate(() => ({ lam: window.__zoom.lam, stage: window.__zoom.stage, dive: window.__zoom.dive, ready: window.__mol.ready, own: !!(window.__mol.host.info && window.__mol.host.info.own), failed: window.__mol.failed, n: window.__mol.n, card: document.getElementById('mol-card').textContent }));
     let s, mid = false; const end = Date.now() + 170000;
-    do { await p.waitForTimeout(300); s = await see(); if (!mid && s.lam > 6) { mid = true; await shot(`dive_${size}_${water}${tag}_mid.png`); } } while (Date.now() < end && !(s.ready && s.n > 0) && s.stage !== 'refused' && s.stage !== 'failed' && !s.failed);
+    do { await p.waitForTimeout(300); s = await see(); if (!mid && s.lam > 6) { mid = true; await shot(`dive_${size}_${water}${tag}_mid`); } } while (Date.now() < end && !(s.ready && s.n > 0) && s.stage !== 'refused' && s.stage !== 'failed' && !s.failed);
     if (s.ready) await p.waitForTimeout(s.own ? 12000 : 4000);
-    await shot(`dive_${size}_${water}${tag}.png`);
+    await shot(`dive_${size}_${water}${tag}`);
     const words = await p.evaluate(() => ['z-size', 'z-eng', 'z-what', 'm-what', 'm-num', 'm-clock', 'mol-card', 'mol-say'].map((id) => { const e = document.getElementById(id); return e && e.textContent.trim() ? `${id}: ${e.textContent.trim().replace(/\s+/g, ' ')}` : null; }).filter(Boolean).join('\n      '));
     const led = await p.evaluate((k) => window.__walks[k].num.ledgers.join(' '), water);
     const ends = s.ready && s.n > 0 ? `in ${s.n} atoms' worth of molecules, moved by ${s.own ? "the kernel's module" : 'the page\'s model'}` : s.stage === 'refused' ? "in the page's own refusal" : `nowhere (stage ${s.stage}${s.failed ? ', ' + s.failed : ''})`;

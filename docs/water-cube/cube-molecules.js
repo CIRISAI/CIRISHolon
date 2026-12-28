@@ -50,7 +50,7 @@ export const RANGES = {
   steam: { tLo: 208, tHi: 640, line: [[208, 1e-5], [273.16, 0.0055], [373.15, 0.65], [450, 5.2], [500, 14], [585, 58], [600, 76], [620, 112], [640, 58]] },
   // the same line for the kernel's own steam, which is heavier than real steam at one heat: 5% over its weight beside
   // its own liquid (waters.js, own.states; set_law.mjs writes it; the runs: engine/kernel/water_runs/page/model_steam.txt)
-  ownSteam: { line: [[250,0.001],[275,0.00591],[300,0.0259],[325,0.0905],[350,0.257],[375,0.622],[400,1.33],[425,2.56],[450,4.57],[475,7.64],[500,12.2],[508,13.8]] },
+  ownSteam: { line: [[250,0.00103],[275,0.00605],[300,0.0266],[325,0.0928],[350,0.264],[375,0.639],[400,1.37],[425,2.64],[450,4.71],[475,7.9],[500,12.6],[506,13.8]] },
   air: { tLo: 208, tHi: 640, pLo: 0.001, pHi: 100 },
   fluid: { tLo: 650, tHi: 690, rhoLo: 1, rhoHi: 1300, split: 322 },
 };

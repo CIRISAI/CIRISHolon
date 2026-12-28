@@ -30,7 +30,7 @@ export const OWN_KERNEL = { file: "kernel_s5g.wasm", size: 1819241, sha256: "315
 // --law writes this line.
 export const LAW = { file: "own-law.bin", size: 25376, at: 0xAF60000, digest: "0xaa5b41eeeec36cc5", of: "the law 0xaa5b41eeeec36cc5 on the module 78f55aabf1a8, the spread walk" };
 // what the sheet weighs, [K, kg/m3] (waters.js, own.states, whose words are in live5h/waters.mjs). set_law.mjs writes it.
-export const SHEET = {"ice":[[205,919.7],[230,917.3],[268.4,913.6]],"heavy":927.6,"water":[[266,1015],[300,1008.3],[414,930.5],[450,897.3],[473,873.8],[523,814.1],[565,746]],"pressed":[[270,1046.8],[300,1037.1],[450,933]],"dense":97.6};
+export const SHEET = {"ice":[[205,919.7],[230,917.3],[268.4,913.6]],"heavy":927.6,"water":[[266,1020.7],[300,1012],[414,932.2],[450,898],[473,873.3],[523,808.9],[565,735.9]],"pressed":[[270,1051.4],[300,1039.6],[450,935.6]],"dense":114.6};
 export const OWN_LIQUID = "own-liquid.bin";
 export const OWN_DT = 0.005, LMOST = 65, SIDE_WATER = 21.0, OWN_SETTLE = { ice: 200, water: 400, steam: 400 };
 const K_R = 0x1E90000, K_V = 0x1EAA000, K_TYPE = 0x1E8F900, K_ICE = 0x49B2000, K_FLOOR = 656, K_CEIL = 664;

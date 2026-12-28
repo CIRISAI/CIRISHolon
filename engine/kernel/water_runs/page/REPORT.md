@@ -77,7 +77,7 @@ its ice grows 0.7 times as thick (conductivity 1.57 against 2.2 W/m/K, 39 agains
 The page's table reads 995 kg/m³ for the own water at 300 K: the pool's mean under its own weight. The sheet's 991.6
 kg/m³ is at 1 atm.
 
-**Pictures**, `live7c/`: `phone_own.png`, `phone_real.png`, `desk_own.png`, `desk_real.png`, `desk_own_boil.png`.
+The pictures of this step are not kept in the tree.
 The built file, 3.54 MB, stays out of the tree, as the live cube's README says.
 
 ## 2. The design of the site's page (task 2)
@@ -222,8 +222,7 @@ earlier tries began sooner, with the middle cell at 631 K and at 644 K. The page
 between 620 K and 650 K no run checked the model. That is the page's rule at work, and it is what a visitor meets
 who dives while the pool is still heating.
 
-Pictures, `shots/`: `dive_phone_own.png`, `dive_phone_real.png`, `dive_wide_own.png`, `dive_wide_real.png`,
-`dive_phone_real_sc.png`, `dive_wide_real_sc.png`, and each with `_mid` half way down. Two faults were seen in the
+The pictures kept are named in section 12. Two faults were seen in the
 first pictures and mended: on a wide screen the size card lay over the paragraph "Whose water this is", which is
 now put away while zoomed; the phone's dive is taken with the panels closed, as a visitor has them.
 
@@ -289,7 +288,7 @@ run, and it stays a gas (`model_steam.mjs`, `model_steam.txt`).
 
 **Dives in Chromium**, own water: the liquid (phone and wide), ice, the boil scene's steam by the kernel, air. On a phone the words of a refusal were covered by
 the size panel; they have the room to themselves now, and `dive.cjs` is red when anything covers them. All green, ledgers
-0, no errors. `shots/dive_phone_own.png`, `shots/dive_wide_own.png`.
+0, no errors.
 
 ## 8. The page's words (task 4)
 

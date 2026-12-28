@@ -1,3 +1,16 @@
+# the pictures kept: the twelve that REPORT.md names. The checks write the others here too
 builder.log
-desk_*.png
-phone_*.png
+*.png
+*.jpg
+!whole_phone.jpg
+!whole_wide.jpg
+!words_phone.jpg
+!boil_phone.jpg
+!desk_own_boil.jpg
+!dive_phone_own.jpg
+!dive_wide_own.jpg
+!dive_wide_own_mid.jpg
+!dive_wide_own_freeze.jpg
+!dive_wide_own_boil.jpg
+!dive_phone_own_air.jpg
+!dive_wide_real.jpg

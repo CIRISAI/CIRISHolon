@@ -1,11 +1,12 @@
 // The page in Chromium: node browser.cjs FILE.html|URL DIR [--only phone,desk,frame]
 // A URL is the page on a server (serve.mjs beside the report), and the frame is then passed over, for it is the one
 // file's. It opens the file with no server at a phone's size (390 x 844) and a desktop's (1280 x 900), and in a sandboxed
-// frame that refuses workers. It presses the page's own buttons and reads what the page says. DIR gets phone_own.png,
-// phone_real.png, desk_own.png and desk_real.png. The picture is drawn in software here and is slow, so the drawing
+// frame that refuses workers. It presses the page's own buttons and reads what the page says. DIR gets phone_own.jpg,
+// phone_real.jpg, desk_own.jpg and desk_real.jpg. The picture is drawn in software here and is slow, so the drawing
 // is held while the water runs and let go for a picture. The driver's own word that a screenshot reads the picture
 // back is passed over.
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright');
+const PNG = process.env.PICTURES === 'png', EXT = PNG ? '.png' : '.jpg', KIND = PNG ? { type: 'png' } : { type: 'jpeg', quality: 80 };   // PICTURES=png asks for whole ones
 const [, , file, dir] = process.argv, at = process.argv.indexOf('--only'), only = at > 0 ? process.argv[at + 1].split(',') : ['phone', 'desk', 'frame'];
 if (!file || !dir) { console.log('usage: node browser.cjs FILE.html DIR [--only phone,desk,frame]'); process.exit(2); }
 // a boil loses a read of the sheet now and then: the kernel leaves that cell as it was for the tick, and the page
@@ -34,7 +35,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
   const both = (p) => p.waitForFunction(() => window.__walks && window.__walks.own && window.__walks.real && window.__walks.own.num && window.__walks.real.num, null, { polling: 100 });
   const words = (p) => p.evaluate(() => [...document.querySelectorAll('#cmp tr')].map((r) => [...r.children].map((c) => c.textContent).join(' | ')).join('\n      ') + '\n      ' + document.getElementById('v-pace').textContent + ' / ' + document.getElementById('phase-badge').textContent + ' / ' + document.getElementById('scene-say').textContent);
   const until = async (p, f, ms) => { const end = Date.now() + ms; let n; do { await p.waitForTimeout(200); n = await nums(p); } while (!f(n) && Date.now() < end); return n; };
-  const shot = async (p, name) => { await p.evaluate(() => { window.__draw = true; }); await p.waitForTimeout(3000); await p.screenshot({ path: path.join(dir, name), timeout: 110000 }); await p.evaluate(() => { window.__draw = false; }); };
+  const shot = async (p, name) => { await p.evaluate(() => { window.__draw = true; }); await p.waitForTimeout(3000); await p.screenshot({ ...KIND, path: path.join(dir, name + EXT), timeout: 110000 }); await p.evaluate(() => { window.__draw = false; }); };
   // a control or a line of words that runs over its panel
   const over = (p) => p.evaluate(() => [...document.querySelectorAll('.panel button, .panel p, .panel td, .panel th, .panel .val, .panel label, .ui-open')].filter((e) => { const r = e.getBoundingClientRect(); if (!r.width) return false; const row = e.closest('.scenes'); return (!row && (r.right > innerWidth + 1 || r.left < -1)) || e.scrollWidth > e.clientWidth + 2; }).map((e) => (e.id || e.tagName) + ':' + e.textContent.slice(0, 40)));
 
@@ -47,7 +48,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     say(await p.evaluate(() => document.body.classList.contains('own')), `${name}: opens on the kernel's own water`);
     console.log('      ' + await words(p));
     let wide = await over(p); say(!wide.length, `${name}: nothing runs over`, wide.join('; '));
-    await shot(p, `${name}_own.png`);
+    await shot(p, `${name}_own`);
     const t0 = await p.evaluate(() => { const k = window.__walks.real.num.time; document.querySelector('[data-water=real]').click(); return k; });
     await p.waitForTimeout(400); say(await p.evaluate(() => /^REAL/.test(document.getElementById('phase-badge').textContent)), `${name}: the switch turns to real water at ${t0.toFixed(1)} s, with no reload`);
     if (name === 'desk') {
@@ -58,7 +59,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     n = await until(p, (q) => q.own.time > 100 && q.real.time > 100 && q.own.pools > 1 && q.real.pools > 1, 60000);
     say(n.real.ice > 0.3 && (FREEZES ? n.own.ice > 0.1 : n.own.ice === 0), `${name}: freeze, at ${n.real.time.toFixed(0)} s: real water ${(100 * n.real.ice).toFixed(1)}% ice, the kernel's own ${(100 * n.own.ice).toFixed(1)}%`);
     await p.click('[data-pace="1"]'); console.log('      ' + await words(p));
-    if (name === 'phone') await shot(p, 'phone_real.png');
+    if (name === 'phone') await shot(p, 'phone_real');
     await p.evaluate(() => { document.querySelector('[data-water=own]').click(); const s = document.getElementById('sl-temp'); s.value = s.min; s.dispatchEvent(new Event('input')); }); await p.click('[data-pace="20"]');
     // a water that is all ice already can make no more: there the ice must stay, through the same 40 s
     const ice0 = FREEZES ? n.own.ice : 0.005; n = await until(p, (q) => q.own.ice > ice0 + 0.005, 40000);
@@ -67,7 +68,7 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     n = await until(p, (q) => q.own.pools > pools && q.own.time > 125 && q.real.time > 125, 60000);
     say(n.real.vapour > 0.001 && n.own.vapour > 0.0005, `${name}: boil, at ${n.own.time.toFixed(0)} s: steam ${(100 * n.real.vapour).toFixed(2)}% of real water, ${(100 * n.own.vapour).toFixed(2)}% of the kernel's own`);
     await p.click('[data-pace="1"]'); console.log('      ' + await words(p));
-    if (name === 'desk') { await p.click('[data-water=real]'); await p.waitForTimeout(500); await shot(p, 'desk_real.png'); await p.click('[data-water=own]'); await p.waitForTimeout(500); await shot(p, 'desk_own_boil.png'); }
+    if (name === 'desk') { await p.click('[data-water=real]'); await p.waitForTimeout(500); await shot(p, 'desk_real'); await p.click('[data-water=own]'); await p.waitForTimeout(500); await shot(p, 'desk_own_boil'); }
     n = await nums(p); say(['own', 'real'].every((k) => n[k].ledgers === '0 0 0 0 0' && n[k].off <= OFF && !n[k].failed), `${name}: ledgers ${n.own.ledgers} and ${n.real.ledgers}, off the sheets ${n.own.off} and ${n.real.off}`);
     say(!bad.length, `${name}: ${bad.length} errors or warnings`, bad.join(' ; ')); await p.close();
   }

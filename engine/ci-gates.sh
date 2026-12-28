@@ -1071,14 +1071,14 @@ cargo run -q --release -p holon-kernel-ref --example pin5g 2>/dev/null >/dev/nul
 # standard/registry/kernel.water_final.json). It bears the name S5a in its files; the rigid TIP3P water of the block
 # above of that name is another module. No referee is new: the text is S5g's, and staged with law 7's numbers
 # kernel/build_s5a.sh writes kernel_s5g.wasm byte for byte, on which S5s's pins are read. pins5a.sha256 holds the
-# module, kernel_s5a.wasm, 1,819,241 bytes, its rows, its numbers and the files of words. The numbers are a trial's:
-# the arms' words wait on tier S4f. gate5a.mjs reads sixteen tests, and its slabs are formed and heard by two
-# processes at once. L8 and W4, the costs, are quiet-machine runs (--no-cost), and the last line leaves them out.
+# module, kernel_s5a.wasm, 1,819,241 bytes, its rows, its numbers, the files of words and the solves past second
+# order. gate5a.mjs reads seventeen tests, and its slabs are formed and heard by two processes at once. L8 and W4, the
+# costs, are quiet-machine runs (--no-cost), and the last line leaves them out; W4 stands red in S5A_RESULTS.md.
 (cd kernel && sha256sum -c --quiet pins5a.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
        || { a_out=$(cd kernel && node gate5a.mjs --no-cost 2>/dev/null || true); \
-            grep -q '^S5a kernel gates: 14/14 (762 records)$' <<<"$a_out"; }; } \
-  && ok "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 16 of 16, the costs L8 and W4 quiet-machine runs)" \
+            grep -q '^S5a kernel gates: 15/15 (762 records)$' <<<"$a_out"; }; } \
+  && ok "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (pins5a.sha256; gate5a.mjs 15 of 15 without the costs L8 and W4, which are quiet-machine runs)" \
   || no "the kernel, the final law's tier: the committed kernel_s5a.wasm is the spread walk's text on its rows' record (cd engine/kernel; sha256sum -c pins5a.sha256; node gate5a.mjs --no-cost)"
 
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,

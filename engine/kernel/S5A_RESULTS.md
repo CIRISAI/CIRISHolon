@@ -2,113 +2,147 @@
 
 Built in build mode from its brief, `engine/kernel/briefs/EIGHT.md`; no stake. The module
 `engine/kernel/kernel_s5a.wasm` (`build_s5a.sh`; 1,819,241 bytes, 0 imports, 5,300 pages) has the sha256
-`6b7449b973812813b4dd50ae6fba336b64782f2c0cc16cb4bf95876f1e43dc20`. `kernel_s5s.wasm`, `kernel_s5g.wasm`, their texts
-and law 7's rows are byte for byte what they were.
+`28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192`, and its record of the law the digest
+`0xaa5b41eeeec36cc5`. `kernel_s5s.wasm`, `kernel_s5g.wasm`, their texts and law 7's rows are byte for byte what they
+were. No measured value of water enters a number of this file.
 
-**The numbers in the module are a trial's.** The arms' words wait on tier S4f. The words, the line and the record are
-laid again when it sends them, and every number of this file that is the law's own is read again then.
+**One test is red, W4, the walk's cost, and no number of the law hangs on it.** It is told below with its control.
 
 ## The finding
 
-**The spread walk runs on a law whose rows hold six words apart**, and no instruction of the kernel changes for it.
-Staged with law 7's numbers the build writes `kernel_s5g.wasm` byte for byte. The module parts from it in the record's
-25,376 bytes alone. The record has the digest `0xb7e9f229253e99f1`.
+**The spread walk runs on the final law, whose rows hold each part of the answer apart**, and no instruction of the
+kernel changes for it. Staged with law 7's numbers the build writes `kernel_s5g.wasm` byte for byte. The module parts
+from it in the record's 25,376 bytes alone.
 
-**A pair's line is the sum of six words**: the solve, its limit, its step, the arms' answer, the inner electrons with
-the light, and the electrons' lag. Each is laid by its own file, in any order, and laid again without a trace of the
-last. Each file is bound to the rows' bodies, and a file of other rows is refused.
+**A pair's line is the sum of six words, and a triple's of three.** Each word is laid by its own file, in any order,
+and laid again without a trace of the last. Each file is bound to the rows' bodies, and a file of other rows is
+refused.
 
 | the word | where it comes from | the rows |
 |---|---|---|
 | the inner electrons and the light | S4i's 600 solves, and its two numbers past them | 7,837 pairs |
 | the lag | S4g's form, over the masses that the head declares | 7,160 pairs; 677 of the wall or past 7.5 Å have none |
-| the arms | three words, S4s's form, by a line held on slabs | 7,220 pairs, 28,085 triples; 617 pairs keep law 7's |
+| the arms | S4f's three words, by a line held on slabs | 7,132 pairs, 28,085 triples; 705 pairs keep law 7's |
+| past second order | 1,230 solves of three waters by CCSD(T) | 28,085 triples, and C9 |
 
-**The line of the arms' three words is held on whole slabs.** 32 slabs of 600 waters, 16 of ice at 240 K and 16 of the
-liquid at 300 K, ask for an energy and its slope in the volume. The line is the least of the misses over their errors
-and of its own move from the lists' line: 0.7074 of the pairs' word, 1.2837 of the triples' of two pulls and 1.5001 of
-their own, with a constant of −0.154 kJ/mol a molecule that no word carries. It leaves 72 of 64 numbers, where the
-lists' line leaves 288.
+**The line of the arms' three words is three free numbers with no constant.** 32 slabs of 600 waters, 16 of ice at
+240 K and 16 of the liquid at 300 K, ask for an energy and its slope in the volume. Plain least squares gives
+0.8621 ± 0.0139 of the pairs' word, 1.3256 ± 0.0500 of the triples' of two pulls and 1.4992 ± 0.0118 of their own. It
+leaves 19.7 of 64 numbers. A constant left free comes to −0.005 ± 0.079 kJ/mol a molecule. The first trial's line had
+one of −0.154, which no word of the law carried. It is gone, for a law of waters is nothing where the waters stand
+apart.
 
-**The formed law gives the slabs what they ask for within twice the error**, less one constant for both phases, in
-kJ/mol a molecule. An error is the scatter of 16 slabs over the root of 16:
+**The formed law gives the slabs what they ask for within half an error**, kJ/mol a molecule. An error is the scatter
+of 16 slabs over the root of 16:
 
 | the slabs | the energy | its slope, a unit of ln V |
 |---|---|---|
-| ice at 240 K | 0.0114 ± 0.0062 | 0.002 ± 0.033 |
-| the liquid at 300 K | −0.0114 ± 0.0075 | −0.061 ± 0.036 |
+| ice at 240 K | −0.0010 ± 0.0028 | 0.003 ± 0.016 |
+| the liquid at 300 K | 0.0014 ± 0.0049 | 0.006 ± 0.019 |
 
-The ice's energy stands at 1.8 of its error, near the bar. The constant that is taken off is −0.194, and the line's
-own is −0.154.
+The line is formed on these same slabs, so the table says that three numbers are enough, and it foretells nothing.
 
-**The rows foretell triples that they do not hold.** 1,288 triples of the spread walk's slabs, solved after the rows,
-are missed by 0.82 to 1.19 of what the folds leave out, shell by shell.
+**What three waters hold past second order is two strengths and a small rest.** The kernel solved 956 fresh triples by
+CCSD(T) in aug-cc-pVDZ, and 274 of the law's own rows stand beside them. The three parts are formed together:
+
+- **the field's own third**, what the charges and the bending of three waters hold less their pairs': 2.88% less than
+  by second order;
+- **the far third, C9**: at 0.7440 of law 7's strength, 237.66 hartree bohr^9;
+- **the near third's 748 numbers**, held by the map's own rows.
+
+The form leaves 0.0029 of the solves' 0.0445 kJ/mol rms. Left out by 588 whole groups in ten folds it misses by
+0.0079. Over the folds the first strength runs from −0.0287 to −0.0273 and the second from 0.7385 to 0.7600. On the 32
+slabs the word binds a molecule harder:
+
+| the slabs | the energy, kJ/mol a molecule | its slope, a unit of ln V |
+|---|---|---|
+| ice at 240 K | −0.0822 ± 0.0007 | 0.110 ± 0.003 |
+| the liquid at 300 K | −0.0815 ± 0.0009 | 0.088 ± 0.003 |
+
+These errors are the slabs' scatter alone; the word's own error is not in them.
+
+**The rows foretell triples that they do not hold.** 1,288 triples of the spread walk's slabs and 9,586 more, solved
+after the rows and never formed on, are missed by 0.49 to 1.19 of what the folds leave out, shell by shell. This is
+read on the thirds by second order alone, formed with no word of the arms and none past second order.
+
+## The walks
+
+The walks of ice and of the liquid on this record are the leading session's. Their table is laid here when they stand.
 
 ## The tests
 
-`PATH` holds `wasm-tools`. `node gate5a.mjs`, 16 of 16 in two whole runs one after the other, 762 records
-and answers.
+`PATH` holds `wasm-tools`. `node gate5a.mjs`, 16 of 17 in two whole runs one after the other, 762 records
+and answers. W4 is red in both.
 
 | test | reading |
 |---|---|
 | L0 the text | with law 7's numbers `kernel_s5g.wasm` by bytes; law 7's pins hold on that text, 333 records and 429 answers of the forming; the module parts from it in the record alone |
 | L1 the old file | law 7's rows in the new host: 33 rooms, the digest and the fragment by bits; the committed rows form the module's record by bits |
-| L2 a word alone | 0.1 kJ/mol in one word moves one line by 0.1 within 1.5e-9 and no other byte |
-| L3 the words' hosts | every row's inner and lag is the gate's own 32-bit number; the kept rows have law 7's word |
-| L4 the line | the host's line within 2.1e-13 of the gate's own solve, the bar 1e-9; the arms' words are the line's by bits |
-| L5 the words' rows | 8 files of other rows or counts refused; three files in six orders give one file by bits |
+| L2 a word alone | 0.1 kJ/mol in one word moves one line by 0.1 within 1.5e-9 and no other byte, three of the pairs and one of the triples |
+| L3 the words' hosts | every row's inner and lag is the gate's own 32-bit number; the 705 kept rows have law 7's word |
+| L4 the line | the host's line within 2.7e-14 of the gate's own solve, the bar 1e-9; on S4f's own sums 0.9092, 1.2445, 1.4023; the arms' words are the line's by bits |
+| L5 the words' rows | 11 files of other rows or counts refused; four files in 24 orders give one file by bits |
 | L6 the mass | every lag at two masses of hydrogen is the gate's own 32-bit number |
 | L7 a draw by name | forty twins of an ice's bonds join, are checked, laid twice and held in the forming |
-| L8 the cost of the forming | 1.03 and 1.03 of law 7's in the two runs, 7.2 and 6.8 s of a processor; the bar 1.2 |
-| L9 the slabs | the table above; the bar twice the error |
-| L10 the wall | the least of a descent 282.6, 134.8, 57.6 and 25.1 kJ/mol at 0.7, 0.9, 1.1 and 1.25 Å; the bars 40, 40, 30, 10 |
-| L11 fresh triples | 0.92, 0.94, 0.83, 0.99, 0.82, 1.19 and 0.96 of the folds' to 2.9, 3.2, 3.6, 4.0, 4.6, 5.6 Å and past; the bar 1.5 |
-| W1 the slope | the push and the moment on three molecules are the spread potential's slope within 3.3e-8 of the largest; the bar 1e-5 |
-| W2 the way back | 120 waters turn back within 3.1e-10 Å over 40 beats, three clocks; the bar 1e-6 |
-| W3 the heats | one walk of 20 ps each in a bath of 300 K: 300.05, 299.94, 299.83 and 299.72 K under the noise and its steer, 300.17, 300.12, 299.94 and 299.67 at rates of zero; the bar 1 K |
-| W4 the walk's cost | 1.005 and 1.026 of `kernel_s5g.wasm`'s in the two runs, 60.9 and 61.7 ms a step of 600 molecules; the bar 1.05 |
+| L8 the cost of the forming | 0.92 and 0.94 of law 7's in the two runs, 7.3 and 7.4 s of a processor; the bar 1.2 |
+| L9 the slabs | the first table above; the bar twice the error |
+| L10 the wall | the least of a descent 282.9, 134.9, 57.5 and 25.0 kJ/mol at 0.7, 0.9, 1.1 and 1.25 Å; the bars 40, 40, 30, 10 |
+| L11 fresh triples | to 2.9, 3.2, 3.6, 4.0, 4.6, 5.6 Å and past: 0.92, 0.94, 0.83, 0.99, 0.82, 1.19 and 0.96 of the folds' on the 1,288; 0.92, 0.85, 0.88, 0.85, 0.83, 0.68 and 0.49 on the 9,586; the bar 1.5 |
+| L12 past second order | the word and 274 far thirds formed again from 1,230 solves with no difference; its columns are the law's near third of 40 triples within 2.0e-14 kJ/mol; C9 is the gate's own line within 5.3e-10 of itself, the bar 1e-6 |
+| W1 the slope | the push and the moment on three molecules are the spread potential's slope within 5.2e-8 of the largest; the bar 1e-5 |
+| W2 the way back | 120 waters turn back within 1.3e-9 Å over 40 beats, three clocks; the bar 1e-6 |
+| W3 the heats | one walk of 20 ps each in a bath of 300 K: 299.96, 299.95, 299.80 and 299.77 K under the noise and its steer, 299.92, 300.06, 299.70 and 299.94 at rates of zero; the bar 1 K |
+| W4 the walk's cost | **red**: 1.056 and 1.065 of `kernel_s5g.wasm`'s in the two runs; the bar 1.05 |
 
-W4 is a quiet-machine run. The two modules have the same instructions, so its ratio is the machine's scatter and the
-numbers' own.
+**What W4 says.** One reading is the median of five processes, and the stopwatch scatters wider than the bar. After the
+two runs eight readings of each kind were taken in turn on the same machine. `kernel_s5g.wasm` beside a copy of itself
+reads 0.995 ± 0.021, from 0.867 to 1.082. This law beside it reads 1.030 ± 0.016, from 0.952 to 1.102. The two modules
+have the same instructions, but a walk under another law stands at other places and can ask for a little more work. So
+a few percent of true cost are not ruled out, and the bar is neither moved nor called met.
 
-**Every planted fault is caught**: 21 of 21 caught, and the tier with no fault is green. Each of the eleven faults of
-the brief's part 8 turns the test red that the brief names for it. The first run of twenty caught 19. One bath for all
-passed W3, for the fault edits the factor that holds a bath at rates of zero, and W3 walked under the noise alone. W3
-walks both since then, and a fault of the noise's steer joined.
+**C9 stands 1.7e-4 under its strength times law 7's**, 237.665 against 237.706. The law fades its far third from 12.1
+to 14 bohr, and the line that the kernel forms C9 by has no fade. 25 of the 274 rows have a side past 12.1 bohr. On
+the other 249 the line gives 237.706.
+
+**Every planted fault is caught**: 26 of 26 caught, and the tier with no fault is green in the tests without the
+costs.
+Each fault for which the brief's part 8 names a test turns that test red.
 
 ## First measurements
 
 | number | before its run | bar | read |
 |---|---|---|---|
-| F5 the line by the slabs heard here | 0.71, 1.28, 1.50 | 0.05 each | **missed**: 0.7400, 1.3594, 1.4998; the second stands 0.076 off |
-| F6 the seconds of one `--hold` with its words heard | 60 s of a processor | 180 | 68 s |
-| F7 the law on S4f's words | | L9, L10, L11 | not read: the words are not sent |
+| F5 the line heard here, on the first trial's parts | 0.71, 1.28, 1.50 | 0.05 each | **missed**: 0.7400, 1.3594, 1.4998; the second stands 0.076 off |
+| F5 the line heard here, on S4f's words | 0.8643, 1.3304, 1.4986 | twice its own errors | met: 0.8621, 1.3256, 1.4992 |
+| F6 the seconds of one `--hold` with its words heard | 60 s of a processor | 180 | 61 s |
+| F7 the law on S4f's words | | L9, L10, L11 | met |
 
-**What F5 says.** The trial's summed words were cut apart here with S4s's module for the triples' word of two pulls.
-The sums of that word are 0.009 kJ/mol a molecule from the trial's own in both phases, and those of the pairs' word
-0.05 to 0.06, some 5%. No run says whether the cut or the hearing does it. The arms' words in the rows are the
-trial's by its own line, and no word of the line heard here is laid.
+**What F5 says on S4f's words.** The two lines part because the trial read a slab's energy at the frame itself, and
+this tier reads the mean of its two volumes, as S4f's own sums are made. Read the trial's way this host gives 0.8644,
+1.3307 and 1.4985. No run says what parted the lines on the first trial's words.
+
+**An outside check, on trial, by the leading session.** It solved 36 of the 956 places again with an outside program
+in the same space, and reports that the field, second order, CCSD and CCSD(T) agree with the kernel's within 1e-4
+kJ/mol each. No number of it is in the law.
 
 F1 to F4 are the first edition's own bars, for rows of ice. The final law holds no such rows, and they are read in
 `water_runs/eight/REPORT.md`.
 
 ## Not claimed
 
-- The final law. The record is a trial's.
-- A density, an energy or a pressure of a walk under it: no walk past 22 ps of 120 waters is made here.
+- What a wider space adds to the far third. The kernel solves three waters past second order in aug-cc-pVDZ alone.
+- A density, an energy or a pressure of a walk under this law: no walk past 22 ps of 120 waters is made here.
 - A row of ice: the pairs and the triples are law 7's rows, drawn from the liquid, steam and the wall.
-- The constant of the line in any energy. It moves no push.
+- That the 9,586 fresh triples judge the arms' word or the word past second order. They are second order's.
 
 ## Run it
 
 ```
 bash build_s5a.sh                                          the module
-node words5a.mjs --inner s5a_runs/inner.json               the inner electrons' words
-node words5a.mjs --lag s5a_runs/lag.json                   the lag
-node words5a.mjs --hold s5a_runs/slabs.json --parts s5a_runs/parts.json
-                                                           the line, heard on the slabs
-node map5a.mjs --arms s5a_runs/arms.json --inner s5a_runs/inner.json --lag s5a_runs/lag.json
-node map5a.mjs --lay                                       the words laid, the rows formed
-node gate5a.mjs                                            16 tests
+bash lay5a.sh                                              the law from its words: the solves past second order, the
+                                                           line on the slabs, the rows, the record, the pins
+node words5a.mjs --hold s4f_runs/slabs4f.json --parts s4f_runs/words4f.json
+                                                           the line alone, heard on the slabs
+node gate5a.mjs                                            17 tests
 node plants5a.mjs                                          the planted faults
 ```

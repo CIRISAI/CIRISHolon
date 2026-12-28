@@ -1813,13 +1813,17 @@ not moved, and the tier ships with that test red, 13 of 14. Its cost stands at i
 and missed in the other. No number of law 7, of its sheet or of the page moves by this build. The line's trials and
 its older editions stand on the branch `claude/water-runs-32`.
 The final law has its tier (`engine/kernel/S5A_RESULTS.md`), built from its brief with no stake
-(`engine/kernel/briefs/EIGHT.md`, part 8): S5g's walk on a record formed of rows whose pairs hold six words apart, the
-solve, its limit, its step, the arms' answer, the inner electrons with the light, and the lag. Staged with law 7's
-numbers it is `kernel_s5g.wasm` byte for byte, and its gate reads 16 of 16. The line of the arms' three words is held
-on 32 whole slabs of ice and liquid, on their energy and its slope in the volume: 0.7074, 1.2837 and 1.5001 on the
-trial's sums. The same line by the slabs heard in this tier reads 0.7400, 1.3594 and 1.4998, and its second number
-misses its bar of 0.05 by standing 0.076 off. The record in the module is a trial's. **Owed**: the arms' words of
-tier S4f, and the record laid again by them. It stands on the branch `claude/water-runs-31`.
+(`engine/kernel/briefs/EIGHT.md`, part 8): S5g's walk on a record whose rows hold each part of the answer apart. A
+pair has the solve, its limit, its step, the arms' answer, the inner electrons with the light, and the lag; a triple
+has its third, the arms' answer and what stands past second order. Staged with law 7's numbers it is
+`kernel_s5g.wasm` byte for byte. The arms' words are S4f's by a line of three free numbers with no constant, 0.8621,
+1.3256 and 1.4992, held on 32 whole slabs of ice and liquid. The word past second order is formed on 1,230 solves: the
+field's own third is 2.88% less than by second order, C9 stands at 0.744 of law 7's, and whole groups left out are
+missed by 0.0079 kJ/mol. 10,874 fresh triples, never formed on, are missed by no more than 1.19 of what the folds
+leave out. Every test of the law is green and 26 of 26 planted faults are caught. The walk's cost misses its bar of
+1.05 in both whole runs, by a stopwatch that scatters wider than the bar when a module is set beside itself. The
+record's digest is `0xaa5b41eeeec36cc5`. **Owed**: the walks of ice and liquid on it, and what a wider space adds to
+the far third. It stands on the branch `claude/water-runs-31`.
 Under law 7 the kernel foretells how heavy water differs from ordinary water (`engine/kernel/HEAVY_RESULTS.md`). The
 hydrogen's mass is turned to the deuteron's, 2 by the hadron's count, and no measured number of heavy water enters a
 program. Two lone molecules hold each other 1240.7 ± 1.0 cm⁻¹ deep, where 1244 ± 10 is measured. Heavy steam at 300 K

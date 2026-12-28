@@ -72,7 +72,7 @@ export const BATH = 0.05, COLDEST = 200.0, LOOKS_FIRST = 25;
 // lattice heated at once to 750 K under the spread falls at its 44th step
 export const START = 4.0;
 const SHEET = 'water_runs/sheet';
-const VALUED = ['--out', '--scale', '--wasm', '--layings', '--fronts', '--press', '--places', '--nice', '--workers',
+const VALUED = ['--out', '--settle', '--scale', '--wasm', '--layings', '--fronts', '--press', '--places', '--nice', '--workers',
   '--only', '--row', '--module', '--law', '--spread', '--keep', '--hold', '--bath', '--edition', '--other', '--t0', '--join', '--block', '--steps'];
 export const UNIT = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1])) ?? '';
 // a unit of another edition or scale than its folder's is refused here, and one of another law before its column is laid
@@ -94,6 +94,11 @@ if (first?.sides_at) WET.sides.splice(0, WET.sides.length, ...first.sides_at);
 // The baths of the fourth edition draw in the middle of a move, and a spring's places then hold the bath's heat at any
 // step and any rate (Bath.lean, mid_keeps and mid_place; SPREADK4.md, N6): the walk's own temperature is its bath's,
 // under any law. Baths that draw nothing leave the places cooler, as the leapfrog does, and there the walk says how much
+// THE SETTLING (briefs/KEPT.md, part 9). Baths that draw drag on every flow: a column that has to spread or to draw
+// together crawls, and is read before it stands. So the liquid's boxes, slabs and columns first stand on the law's walk
+// with no spread, which drags on nothing, and the spread begins there. A span in ps by the unit's kind; a slab settles
+// at its own temperature, after its melting. --settle PS names another span, 0 none
+const SETTLES = { W1: 40.0, W2: 60.0, R3: 20.0 }, SETTLE = Number(flag('--settle', SETTLES[(UNIT ?? '').slice(0, 2)] ?? 0));
 const HELD = NOISE.every((x) => x > 0) && MODE !== 'zero';
 const fnv32 = (s) => { let h = 0x811c9dc5; for (const c of Buffer.from(s, 'utf8')) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; };
 
@@ -126,11 +131,15 @@ Own.prototype.bath = function bath(on, T) {
     if (!own && !zero && /^(W2|R6)/.test(UNIT)) {
       throw new Error(`${UNIT} holds two phases: one width for all is refused, each molecule keeps its own`);
     }
-    if (!zero && X.m_steps() === 0n) {
-      const n = EVERY * Math.round(START / (EVERY * CLOCK.tau));
+    if (own && SETTLE > 0 && /^W2/.test(UNIT) && !this.melted) { this.melted = true; bath0.call(this, on, T); return; }
+    const first = own && SETTLE > 0 ? SETTLE * SCALE : (!zero && X.m_steps() === 0n ? START : 0);
+    if (first > 0) {
       bath0.call(this, on, T);
-      if (k0.call(this, 'k_steps', n) !== 0) throw new Error(`k_steps refused: code ${X.k_why()}`);
-      this.steps += n;
+      for (let left = EVERY * Math.round(first / (EVERY * CLOCK.tau)); left > 0;) {
+        const n = Math.min(left, 800); left -= n;
+        if (k0.call(this, 'k_steps', n) !== 0) throw new Error(`k_steps refused: code ${X.k_why()}`);
+        this.steps += n;
+      }
     }
     this.sp = { seed: fnv32(UNIT), steps: 0, segments: [], ratio: null };
     this.g('g_start', this.n, 1, this.sp.seed);
@@ -195,7 +204,7 @@ Own.prototype.seal = function seal() {
     throw new Error(`${UNIT}: ${passes} passes of the spread over ${s.steps} steps`);
   }
   return { ...its, kept: { spread: MODE, seed: s.seed, keep: KEEP, hold: HOLD, bath: MODE === 'zero' ? 0.5 : BATH,
-    noise: MODE === 'zero' ? [0, 0] : NOISE, edition: EDITION,
+    noise: MODE === 'zero' ? [0, 0] : NOISE, settle: SETTLE, edition: EDITION,
     every: ASK.every, mode: s.mode, passes, steps: s.steps, g_digest: S5.hex64(this.X.g_digest()),
     mass: s.body.mass, hbar: s.body.hbar, segments: s.segments.map(({ T, own, looks, sum, blocks }) => ({ T, own,
       ratio: looks ? sum / looks : null, blocks })) } };

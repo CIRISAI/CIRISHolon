@@ -173,7 +173,7 @@ try {
 async function air() {
   const law = (await import(new URL('air-law.js', HERE))).default, MOL = await import(new URL('cube-molecules.js', HERE)), page = at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : read('index.html').toString('utf8');
   const d = MOL.startOf('air', { T: 300, p: 101325, xw: 0.03 }), told = ['air-whose', 'air-long', 'air-short', 'air-borrow'].filter((id) => !page.includes(`id="${id}"></span>`));
-  line(told.length === 0 && page.includes('under it. ${airSays}`;') && !!d.air === !!law && (law ? /solved from the electrons.*outside program.*No tier of the kernel/.test(MOL.airSays) : /published model/.test(MOL.airSays)), `W8 the page says whose the air is: ${MOL.airSays}`);
+  line(told.length === 0 && page.includes('under it. ${airSays}`;') && !!d.air === !!law && (law ? /solved from their electrons.*outside program, pyscf.*on trial.*no part of the kernel.*water vapour/.test(MOL.airSays) : /published model/.test(MOL.airSays)), `W8 the page says whose the air is: ${MOL.airSays}`);
   if (law) for (const [ok, t] of (await import(new URL('engine/kernel/water_runs/page/air.mjs', ROOT))).lines(law)) line(ok, `W8 ${t}`);
 }
 
@@ -183,7 +183,7 @@ async function molecules() {
   // a
   const kernel = read(O.OWN_KERNEL.file), law = read(O.LAW.file), says = '0x' + law.readBigUInt64LE(law.length - 8).toString(16).padStart(16, '0'), log = fs.readFileSync(new URL('engine/kernel/water_runs/page/own_runs.txt', ROOT), 'utf8');
   line(Buffer.compare(kernel, fs.readFileSync(new URL('engine/kernel/' + O.OWN_KERNEL.file, ROOT))) === 0 && kernel.length === O.OWN_KERNEL.size && sha(kernel) === O.OWN_KERNEL.sha256, `W7a ${O.OWN_KERNEL.file} is engine/kernel/${O.OWN_KERNEL.file} (${kernel.length} bytes, sha256 ${sha(kernel)}), and cube-own.js names that digest`);
-  line(law.length === O.LAW.size && says === O.LAW.digest && O.LAW.of === W.own.law, `W7a ${O.LAW.file} holds the law ${says}, which cube-own.js names, and it goes with the sheet of waters.js (${W.own.law})` + (O.LAW.of === W.own.law ? '' : `; cube-own.js says ${O.LAW.of}`));
+  line(law.length === O.LAW.size && says === O.LAW.digest && (process.env.REHEARSAL ? O.LAW.of === `a rehearsal beside ${W.own.law}` : O.LAW.of === W.own.law), `W7a ${O.LAW.file} holds the law ${says}, which cube-own.js names, and it ${process.env.REHEARSAL ? 'is laid as a rehearsal, beside another law\'s sheet' : `goes with the sheet of waters.js (${W.own.law})`}` + (O.LAW.of === W.own.law || process.env.REHEARSAL ? '' : `; cube-own.js says ${O.LAW.of}`));
   const lines = log.split('\n').filter((l) => /^(ok {2}|MISS)/.test(l)), lost = RUN.RUNS.filter(([n]) => !lines.some((l) => l.startsWith(`ok    ${n}: `)));
   line(log.includes(says) && lost.length === 0 && lines.length === RUN.RUNS.length, `W7a own_runs.txt: ${lines.length} states run under that law, and each held` + (lost.length ? ` (not ${lost.map(([n]) => n).join(', ')})` : ''));
   // b

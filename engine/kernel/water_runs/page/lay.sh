@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One command that lays a new sheet of the kernel's own water into the site's page and checks the page after it.
-#   bash engine/kernel/water_runs/page/lay.sh READINGS.json [--law RECORD.bin] [--no-browser]
+#   bash engine/kernel/water_runs/page/lay.sh READINGS.json [--law RECORD.bin] [--rehearsal] [--no-browser]
 # READINGS.json is a pass's readings in the shape the referee's builder takes (examples/sheet5v.rs), such as
 # engine/kernel/s5s_runs/press/counted/readings_counted.json. A folder that holds sheet5v.json and sheet5v.bin is
 # taken as it stands, and the builder is not run.
@@ -9,7 +9,8 @@
 #   2. waters.mjs: docs/water-cube/waters.js and docs/water-cube/sheet5v.bin, from them;
 #      With --law, the law's record goes to the zoom's molecules too (set_law.mjs), a liquid is walked under it
 #      (make_own_liquid.mjs), and every state the page shows is run (own_runs.mjs, four side by side). RECORD.bin is
-#      the 25,376 bytes that the sheet's walks were made with. A sheet of another law without --law is red in step 3;
+#      the 25,376 bytes that the sheet's walks were made with. A sheet of another law without --law is red in step 3.
+#      --rehearsal lays a law beside a sheet that is not its own, to try the way; a real run never carries it;
 #   3. docs/water-cube/smoke.mjs, which runs smoke-waters.mjs;
 #   4. live5h/check.mjs: the engine on beats against the engine on ticks, both waters, and its cost;
 #   5. live5h/plants.mjs: the planted faults of smoke-waters.mjs, in two halves side by side;
@@ -18,8 +19,8 @@
 # CARGO_TARGET_DIR is taken where it is set.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../../.." && pwd)"; live="$root/engine/kernel/live5h"; site="$root/docs/water-cube"
-src="${1:?usage: lay.sh READINGS.json|DIR [--law RECORD.bin] [--no-browser]}"; shift; browser=1; law=""
-while [ $# -gt 0 ]; do case "$1" in --no-browser) browser=0;; --law) law="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift;; *) echo "lay.sh does not know $1"; exit 2;; esac; shift; done
+src="${1:?usage: lay.sh READINGS.json|DIR [--law RECORD.bin] [--no-browser]}"; shift; browser=1; law=""; rehearsal=""
+while [ $# -gt 0 ]; do case "$1" in --no-browser) browser=0;; --rehearsal) rehearsal=--rehearsal; export REHEARSAL=1;; --law) law="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift;; *) echo "lay.sh does not know $1"; exit 2;; esac; shift; done
 PAGE="$site/index.html"
 own="$live/own"; mkdir -p "$own" "$here/shots"
 
@@ -34,7 +35,7 @@ echo "== 2. waters.js"
 (cd "$live" && node waters.mjs --own "$own" | cut -c1-160)
 if [ -n "$law" ]; then
   echo "== 2b. the zoom's molecules under the law's record"
-  node "$here/set_law.mjs" "$law"; node "$here/make_own_liquid.mjs"
+  node "$here/set_law.mjs" "$law" $rehearsal; node "$here/make_own_liquid.mjs"
   runs="$(mktemp -d)"; node -e 'import(process.argv[2]).then((m) => m.RUNS.forEach((r, i) => console.log(i + " " + r[0])))' list "$here/own_runs.mjs" | xargs -P 4 -I{} sh -c 'l="{}"; node "$0" --only "${l#* }" > "$1/${l%% *}.txt"' "$here/own_runs.mjs" "$runs" || true
   node "$here/own_runs.mjs" --join "$runs"/*.txt
 fi

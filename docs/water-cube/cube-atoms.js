@@ -64,33 +64,31 @@ function erfc(x) {   // W. J. Cody's rational forms are not needed: this is the 
 
 // ---- the air's law, solved from the electrons ----
 // Where a start brings an air law (d.air, the numbers of air-law.js), nitrogen, oxygen and argon push each other by it,
-// and no longer by the Lennard-Jones centres and charges above. Water with any of them stays with those. One record a
-// pair of kinds: { kind: "N2 O2", s, names, c }. Its energy is the sum over k of c[k] times the k-th name's sum:
-//   [[[a, b], ...], "e", rate]    exp(-rate (r - 3.0)) over the pairs of sites named
-//   [[[a, b], ...], "r", 6 or 8]  the damped (4/r)^n over them
-//   [[a, b], "q", 1]              the charges' 1/r between two sites
-// in kJ/mol and angstroms. The sites lie on the molecule's line (airSites). airTerm is the function of the solves.
+// and no longer by the Lennard-Jones centres and charges above. Water with any of them stays with those.
+// The law is { half, damping, pairs: { "N2 O2": { s, exps, powers, over }, ... } }, each table a matrix [i][j] over the
+// sites of the first kind and of the second. The energy, kJ/mol, with D the angstroms between two sites, is the sum of
+//   exps[a][i][j] exp(-a (D - 3.0)) - powers[n][i][j] damp(D, n) (4 / D)^n + over[i][j] / D
+// where damp(D, n) is 1 - exp(-x) times the sum of x^k / k! to k = n, with x = damping D.
 export const AIR_KINDS = ["N2 N2", "N2 O2", "O2 O2", "N2 Ar", "O2 Ar", "Ar Ar"], AIR_CUT = 15, AIR_EASE = 12;
-export const AIR_BOND = { N2: 1.1036, O2: 1.2103 };                     // the solves' own atoms' distance
 const AIR_SP = { N2: 1, O2: 2, Ar: 3 };
-// a molecule's sites along its line from its middle: its two atoms, the second pair s past the middle, the middle
-export const airSites = (kind, s) => (kind === "Ar" ? [0] : [-0.5 * AIR_BOND[kind], 0.5 * AIR_BOND[kind], -s, s, 0]);
-export function airTerm(what, n, r) {
-  if (what === "e") return Math.exp(-n * (r - 3.0));
-  if (what === "q") return COUL / r;
-  const b = 3.0 * r; let t = 1, u = 1; for (let k = 1; k <= n; k++) { t *= b / k; u += t; }   // the damping: one less the first n + 1 terms of the exponential's own series
-  return (1 - Math.exp(-b) * u) * (4 / r) ** n;
+// Two atoms of two molecules nearer than this, angstrom: the solves say nothing there, and the sums turn over and fall.
+// Two middles at a start stand at least AIR_START apart, so that no two atoms begin so near.
+export const AIR_NEAR = 2.0, AIR_START = 4.2;
+// a molecule's sites along its line from its middle, its first atom ahead: the two atoms, the pair s times as far, the middle
+export const airSites = (kind, s, half) => (kind === "Ar" ? [0] : [half[kind], -half[kind], s * half[kind], -s * half[kind], 0]);
+const airDamp = (x, n) => { let t = 1, u = 1; for (let k = 1; k <= n; k++) { t *= x / k; u += t; } return 1 - Math.exp(-x) * u; };
+// a pair of kinds as the engine asks it: its sites, and for each two of them their energy at r
+export function airPairs(law, kind) {
+  const L = law.pairs[kind], [A, B] = kind.split(" "), za = airSites(A, L.s, law.half), zb = airSites(B, L.s, law.half), exps = Object.entries(L.exps).map(([a, m]) => [Number(a), m]), powers = Object.entries(L.powers).map(([n, m]) => [Number(n), m]);
+  const terms = za.map((_, i) => zb.map((__, j) => { const e = exps.map(([a, m]) => [a, m[i][j]]), p = powers.map(([n, m]) => [n, m[i][j]]), o = L.over[i][j];
+    return Object.assign((r) => { let u = o / r; for (const [a, c] of e) u += c * Math.exp(-a * (r - 3.0)); for (const [n, c] of p) if (c) u -= c * airDamp(law.damping * r, n) * (4 / r) ** n; return u; }, { key: JSON.stringify([e, p, o]) }); }));
+  return { A, B, za, zb, terms, atomsA: A === "Ar" ? 1 : 2, atomsB: B === "Ar" ? 1 : 2 };
 }
-// each site of one kind with each site of the other: the list of [c, what, n] that it takes
-export function airPairs(L) {
-  const [A, B] = L.kind.split(" "), za = airSites(A, Array.isArray(L.s) ? L.s[0] : L.s), zb = airSites(B, Array.isArray(L.s) ? L.s[1] : L.s), terms = za.map(() => zb.map(() => []));
-  L.names.forEach(([where, what, n], k) => { for (const [a, b] of Array.isArray(where[0]) ? where : [where]) terms[a][b].push([L.c[k], what, n]); });
-  return { A, B, za, zb, terms };
-}
-// the energy of two molecules by the law itself, no table and no cut, kJ/mol: middles R apart, lines along ua and ub
-export function airEnergy(P, R, ua, ub) {
-  let e = 0; for (let i = 0; i < P.za.length; i++) for (let j = 0; j < P.zb.length; j++) { if (!P.terms[i][j].length) continue;
-    const r = Math.hypot(R[0] + P.za[i] * ua[0] - P.zb[j] * ub[0], R[1] + P.za[i] * ua[1] - P.zb[j] * ub[1], R[2] + P.za[i] * ua[2] - P.zb[j] * ub[2]); for (const [c, what, n] of P.terms[i][j]) e += c * airTerm(what, n, r); }
+// the energy of two molecules by the law itself, no table and no cut, kJ/mol: R the first's middle from the second's,
+// lines along ua and ub; Infinity where two atoms are nearer than AIR_NEAR and near is asked
+export function airEnergy(P, R, ua, ub, near = false) {
+  let e = 0; for (let i = 0; i < P.za.length; i++) for (let j = 0; j < P.zb.length; j++) {
+    const r = Math.hypot(R[0] + P.za[i] * ua[0] - P.zb[j] * ub[0], R[1] + P.za[i] * ua[1] - P.zb[j] * ub[1], R[2] + P.za[i] * ua[2] - P.zb[j] * ub[2]); if (near && r < AIR_NEAR && i < P.atomsA && j < P.atomsB) return Infinity; e += P.terms[i][j](r); }
   return e;
 }
 // The engine's tables of it: for each two sites the energy over the distance squared, as cubics that meet with one
@@ -98,21 +96,21 @@ export function airEnergy(P, R, ua, ub) {
 // that is counted.
 const AIR_N = 8192, AIR_LO = 0.36;
 export class AirLaw {
-  constructor(laws) {
-    this.hi = (AIR_CUT + 3) ** 2; this.dk = (this.hi - AIR_LO) / AIR_N; this.of = []; const made = new Map();
-    for (const kind of AIR_KINDS) { const L = laws.find((l) => l.kind === kind); if (!L) throw new Error("the air's law has no pair " + kind);
-      const P = airPairs(L), rows = []; P.terms.forEach((row, i) => row.forEach((T, j) => { if (!T.length) return; const key = JSON.stringify(T); if (!made.has(key)) made.set(key, this.table(T)); rows.push([P.za[i], P.zb[j], made.get(key)]); }));
-      const a = AIR_SP[P.A], b = AIR_SP[P.B]; this.of[4 * a + b] = { rows, swap: false }; if (a !== b) this.of[4 * b + a] = { rows: rows.map(([x, y, t]) => [y, x, t]), swap: true }; }
+  constructor(law) {
+    this.hi = (AIR_CUT + 3) ** 2; this.dk = (this.hi - AIR_LO) / AIR_N; this.of = []; const made = new Map(), table = (T) => { if (!made.has(T.key)) made.set(T.key, this.table(T)); return made.get(T.key); };   // sites that are alike share one
+    for (const kind of AIR_KINDS) { if (!law.pairs[kind]) throw new Error("the air's law has no pair " + kind);
+      const P = airPairs(law, kind), rows = []; P.terms.forEach((row, i) => row.forEach((T, j) => rows.push([P.za[i], P.zb[j], table(T), i < P.atomsA && j < P.atomsB])));
+      const a = AIR_SP[P.A], b = AIR_SP[P.B]; this.of[4 * a + b] = rows; if (a !== b) this.of[4 * b + a] = rows.map(([x, y, t, near]) => [y, x, t, near]); }
   }
   table(T) {
-    const e = (s) => { const r = Math.sqrt(s); let u = 0; for (const [c, what, n] of T) u += c * airTerm(what, n, r); return u; }, F = new Float64Array(2 * (AIR_N + 2)), h = this.dk;
+    const e = (s) => T(Math.sqrt(s)), F = new Float64Array(2 * (AIR_N + 2)), h = this.dk;
     for (let k = 0; k <= AIR_N + 1; k++) { const s = AIR_LO + k * h, q = 1e-3 * h; F[2 * k] = e(s); F[2 * k + 1] = h * (e(s + q) - e(s - q)) / (2 * q); }
     return F;
   }
 }
 
 // ---- the engine ----
-// new Atoms({ box: [Lx, Ly, Lz], mols: [{ sp, x: [[x, y, z] an atom] }], T, seed, rc, thermostat, air: the air's laws })
+// new Atoms({ box: [Lx, Ly, Lz], mols: [{ sp, x: [[x, y, z] an atom] }], T, seed, rc, thermostat, air: the air's law })
 export class Atoms {
   constructor(o) {
     const mols = o.mols, nm = mols.length; this.nm = nm; this.box = Float64Array.from(o.box);
@@ -232,22 +230,22 @@ export class Atoms {
     this.epot = ecoul + eljs + this.eair; this.ecoul = ecoul; this.eljRaw = eraw; this.vir = vir;
   }
   // two molecules of the air by its law: D, the first's middle from the second's. A point z along a molecule's line
-  // hands its push to the two atoms, (1/2 - z/b) and (1/2 + z/b) of it. Gives the push's share of the virial
+  // hands its push to the two atoms, (1/2 + z/b) to the first and (1/2 - z/b) to the second. Gives the push's share of the virial
   airPush(i, j, Dx, Dy, Dz) {
     const D2 = Dx * Dx + Dy * Dy + Dz * Dz, cut = this.airCut, ease = this.airEase; if (D2 >= cut * cut) return 0;
-    const { x, f, a0, sp, air } = this, { rows } = air.of[4 * sp[i] + sp[j]], A = 3 * a0[i], B = 3 * a0[j], two = sp[i] < 3, twoB = sp[j] < 3, bi = two ? SPECIES[sp[i]].bonds[0][2] : 1, bj = twoB ? SPECIES[sp[j]].bonds[0][2] : 1;
-    const ax = two ? (x[A + 3] - x[A]) / bi : 0, ay = two ? (x[A + 4] - x[A + 1]) / bi : 0, az = two ? (x[A + 5] - x[A + 2]) / bi : 0, bx = twoB ? (x[B + 3] - x[B]) / bj : 0, by = twoB ? (x[B + 4] - x[B + 1]) / bj : 0, bz = twoB ? (x[B + 5] - x[B + 2]) / bj : 0;
+    const { x, f, a0, sp, air } = this, rows = air.of[4 * sp[i] + sp[j]], A = 3 * a0[i], B = 3 * a0[j], two = sp[i] < 3, twoB = sp[j] < 3, bi = two ? SPECIES[sp[i]].bonds[0][2] : 1, bj = twoB ? SPECIES[sp[j]].bonds[0][2] : 1;
+    const ax = two ? (x[A] - x[A + 3]) / bi : 0, ay = two ? (x[A + 1] - x[A + 4]) / bi : 0, az = two ? (x[A + 2] - x[A + 5]) / bi : 0, bx = twoB ? (x[B] - x[B + 3]) / bj : 0, by = twoB ? (x[B + 1] - x[B + 4]) / bj : 0, bz = twoB ? (x[B + 2] - x[B + 5]) / bj : 0;
     let e = 0, Fx = 0, Fy = 0, Fz = 0, Ax = 0, Ay = 0, Az = 0, Bx = 0, By = 0, Bz = 0;                                  // the push, and its sums weighed by z
-    for (const [za, zb, T] of rows) {
-      const dx = Dx + za * ax - zb * bx, dy = Dy + za * ay - zb * by, dz = Dz + za * az - zb * bz; let u = (dx * dx + dy * dy + dz * dz - AIR_LO) / air.dk; if (u < 0) u = 0; const n = u | 0, w = u - n, k = 2 * n;
+    for (const [za, zb, T, atoms] of rows) {
+      const dx = Dx + za * ax - zb * bx, dy = Dy + za * ay - zb * by, dz = Dz + za * az - zb * bz, s = dx * dx + dy * dy + dz * dz; if (atoms && s < AIR_NEAR * AIR_NEAR) throw new Error("two atoms of the air came nearer than 2 angstrom, where its law was not solved"); let u = (s - AIR_LO) / air.dk; if (u < 0) u = 0; const n = u | 0, w = u - n, k = 2 * n;
       const y0 = T[k], m0 = T[k + 1], y1 = T[k + 2], m1 = T[k + 3], c2 = 3 * (y1 - y0) - 2 * m0 - m1, c3 = 2 * (y0 - y1) + m0 + m1;
       e += y0 + w * (m0 + w * (c2 + w * c3)); const g = -2 * (m0 + w * (2 * c2 + 3 * w * c3)) / air.dk, fx = g * dx, fy = g * dy, fz = g * dz;
       Fx += fx; Fy += fy; Fz += fz; Ax += za * fx; Ay += za * fy; Az += za * fz; Bx += zb * fx; By += zb * fy; Bz += zb * fz;
     }
     if (D2 > ease * ease) { const r = Math.sqrt(D2), t = (r - ease) / (cut - ease), S = 1 - t * t * t * (10 - 15 * t + 6 * t * t), G = 30 * t * t * (1 - t) * (1 - t) / (cut - ease) * e / r;
       Fx = Fx * S + G * Dx; Fy = Fy * S + G * Dy; Fz = Fz * S + G * Dz; Ax *= S; Ay *= S; Az *= S; Bx *= S; By *= S; Bz *= S; e *= S; }
-    if (two) { const q = 1 / bi; f[A] += 0.5 * Fx - q * Ax; f[A + 1] += 0.5 * Fy - q * Ay; f[A + 2] += 0.5 * Fz - q * Az; f[A + 3] += 0.5 * Fx + q * Ax; f[A + 4] += 0.5 * Fy + q * Ay; f[A + 5] += 0.5 * Fz + q * Az; } else { f[A] += Fx; f[A + 1] += Fy; f[A + 2] += Fz; }
-    if (twoB) { const q = 1 / bj; f[B] -= 0.5 * Fx - q * Bx; f[B + 1] -= 0.5 * Fy - q * By; f[B + 2] -= 0.5 * Fz - q * Bz; f[B + 3] -= 0.5 * Fx + q * Bx; f[B + 4] -= 0.5 * Fy + q * By; f[B + 5] -= 0.5 * Fz + q * Bz; } else { f[B] -= Fx; f[B + 1] -= Fy; f[B + 2] -= Fz; }
+    if (two) { const q = 1 / bi; f[A] += 0.5 * Fx + q * Ax; f[A + 1] += 0.5 * Fy + q * Ay; f[A + 2] += 0.5 * Fz + q * Az; f[A + 3] += 0.5 * Fx - q * Ax; f[A + 4] += 0.5 * Fy - q * Ay; f[A + 5] += 0.5 * Fz - q * Az; } else { f[A] += Fx; f[A + 1] += Fy; f[A + 2] += Fz; }
+    if (twoB) { const q = 1 / bj; f[B] -= 0.5 * Fx + q * Bx; f[B + 1] -= 0.5 * Fy + q * By; f[B + 2] -= 0.5 * Fz + q * Bz; f[B + 3] -= 0.5 * Fx - q * Bx; f[B + 4] -= 0.5 * Fy - q * By; f[B + 5] -= 0.5 * Fz - q * Bz; } else { f[B] -= Fx; f[B + 1] -= Fy; f[B + 2] -= Fz; }
     this.eair += e; return Fx * Dx + Fy * Dy + Fz * Dz;
   }
   // The held distances. After a move every molecule's atoms are put back on their distances along the lines the
@@ -541,14 +539,14 @@ export function boxFor(d) {
   const L = gasBox(N_GAS, d.T, d.p); return [L, L, L];
 }
 // A start. d: { phase: 'ice' | 'water' | 'steam' | 'air', T, rho (kg/m3: the ice's, the water's or the steam's own),
-// crystal ('Ih', 'VI', 'VII'), p (Pa) and xw (the vapour's share of the molecules) for air, air (its laws, AirLaw above,
+// crystal ('Ih', 'VI', 'VII'), p (Pa) and xw (the vapour's share of the molecules) for air, air (its law, AirLaw above,
 // or none: the model's), seed }.
 export function begin(d, liquidBytes) {
   const seed = d.seed === undefined ? 1 : d.seed; let S, C = null, counts = [0, 0, 0, 0];
   if (d.phase === 'ice') { C = crystal(d.crystal, d.rho, seed); S = C; counts[0] = C.mols.length; }
   else if (d.phase === 'water') { S = liquid(liquidBytes, d.rho); counts[0] = S.mols.length; }
   else if (d.phase === 'steam') { counts[0] = N_GAS; const L = Math.cbrt(N_GAS * 18.0154 / (NA * d.rho / 1000)); S = gas(counts, [L, L, L], seed); }
-  else if (d.phase === 'air') { counts = airCounts(d.xw); const L = gasBox(N_GAS, d.T, d.p); S = gas(counts, [L, L, L], seed); }
+  else if (d.phase === 'air') { counts = airCounts(d.xw); const L = gasBox(N_GAS, d.T, d.p); S = gas(counts, [L, L, L], seed, d.air ? AIR_START : 3.4); }
   else throw new Error('no start for ' + d.phase);
   const thin = S.box[0] > 40;
   const A = new Atoms({ box: S.box, mols: S.mols, T: d.T, seed: seed + 100, energies: d.energies === true, air: d.air || null, skin: thin ? Math.min(8, 0.1 * S.box[0]) : 1.0 });

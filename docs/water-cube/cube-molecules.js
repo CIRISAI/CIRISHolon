@@ -119,14 +119,14 @@ export function startOf(part, src, seed = 1) {
   if (isFluid(part, src.T)) return { phase: src.rho >= RANGES.fluid.split ? "water" : "steam", T: src.T, rho: src.rho, seed };
   if (part === "water") return { phase: "water", T: src.T, rho: src.rho, seed };
   if (part === "steam") return { phase: "steam", T: src.T, rho: src.rho, seed };
-  return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed, air: AIR ? AIR.pairs : null };
+  return { phase: "air", T: src.T, p: src.p, xw: Math.max(0, Math.min(1, src.xw || 0)), seed, air: AIR };
 }
 // the widest side of the box a start will have, in angstroms (the zoom's last window is that wide)
 export const boxWidth = (d) => Math.max(...boxFor(d));
 export { boxFor, airCounts, N_GAS };
 // whether the air's molecules move by the law solved from the electrons (air-law.js), and what the page says of the air
 export const AIR_SOLVED = !!AIR;
-export const airSays = AIR ? "The air is nitrogen, oxygen and argon. How they push each other was solved from the electrons, by the kernel's method. An outside program did the solving. No tier of the kernel does it yet. Water and air together still go by a published model of Martin-Calvo and co-workers."
+export const airSays = AIR ? "The air is nitrogen, oxygen and argon. How two of them push each other was solved from their electrons, by the kernel's method, in an outside program, pyscf. These numbers are on trial, and no part of the kernel solves them yet. They leave out what water vapour does to air: water among the air still goes by a published model of Martin-Calvo and co-workers."
   : "The air's molecules are a published model by Martin-Calvo and co-workers.";
 
 // The molecules' host. The engine runs in a worker of its own (the module cube-atoms.js, which runs itself there);

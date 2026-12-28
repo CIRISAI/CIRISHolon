@@ -66,14 +66,14 @@ owed and is made when a core is free of the pass.
 | the count gained at every molecule | `9z_spread5.wat` | E0 bits |
 | `K` left out | `kept5e.mjs` | S1; S3 |
 | `K` whole, its half left out | `kept5e.mjs` | S1; S3 |
-| the count's part left out | `kept5e.mjs` | running |
-| the half of `k a` left out of the count's part | `kept5e.mjs` | running |
-| the term of `M` left out | `kept5e.mjs` | running |
-| the host's spring in the place of the walk's own | `kept5e.mjs` | running |
-| one width for all in a slab is taken | `row5e.mjs` | running |
-| the mode left off in a unit | `row5e.mjs` | running |
+| the count's part left out | `kept5e.mjs` | S2 |
+| the half of `k a` left out of the count's part | `kept5e.mjs` | S2 |
+| the term of `M` left out | `kept5e.mjs` | S3 |
+| the host's spring in the place of the walk's own | `kept5e.mjs` | S3 |
+| one width for all in a slab is taken | `row5e.mjs` | H1 |
+| the mode left off in a unit | `row5e.mjs` | S5 |
 
-The classical `B` handed with a spread pass is a fault of the readings; it is planted when the readings stand.
+All 14 are caught. The classical `B` handed with a spread pass is a fault of the readings; it is planted when the readings stand.
 
 ## 4. The pass
 
@@ -94,8 +94,8 @@ of width, the four heats, the count's own part and S7's ratio.
 
 | unit | state |
 |---|---|
-| `R3:5:0`, `R3:5:1`, `R3:10:0` | walking since 23:48 UTC, 26 December |
-| the other 49 | waiting |
+| `R3:5:0`, `R3:5:1`, `R3:10:0`, `R3:10:1` | walking since 23:48 UTC, 27 December |
+| the other 48 | waiting |
 
 Short trials of each kind of unit, at 3% of the spans, on this machine:
 
@@ -110,13 +110,29 @@ These are trials of 6 ps and no reading of the pass.
 
 ## 5. The second virial, own widths
 
-`virial5e.mjs` on 4,094 pairs (a trial; 120,000 pairs are being drawn): the own widths' `B` stands between the
-classical and the first order's at every temperature, as the brief's estimate has it. At 400 K: classical -385.5 ±
-1.4, own widths -339.2 ± 3.7, free widths -338.9 ± 3.7, the first order -332.2 ± 1.6 cm3/mol.
+`node virial5e.mjs --to water_runs/sheet/B.json`: 120,773 pairs. The spread's move on these pairs is added to the classical
+pass's `B` of a million pairs. The bar, written in the brief: the error at most 2% from 400 K on. It is met: 0.8% at
+most, at 750 K. The sheet takes the own-width column up to 750 K.
+
+| T, K | classical | own widths | free widths | the first order |
+|---|---|---|---|---|
+| 300 | -1378.6 ± 6.3 | -1064.5 ± 8.3 | -1061.1 ± 8.3 | -998.1 ± 8.8 |
+| 350 | -659.4 ± 2.6 | -551.3 ± 3.0 | -550.4 ± 3.0 | -535.3 ± 3.1 |
+| 400 | -385.5 ± 1.4 | -337.5 ± 1.6 | -337.2 ± 1.6 | -332.2 ± 1.6 |
+| 450 | -253.9 ± 1.0 | -228.7 ± 1.0 | -228.6 ± 1.0 | -226.5 ± 1.0 |
+| 500 | -180.3 ± 0.7 | -165.4 ± 0.8 | -165.4 ± 0.8 | -164.3 ± 0.8 |
+| 550 | -134.6 ± 0.6 | -125.1 ± 0.6 | -125.1 ± 0.6 | -124.5 ± 0.6 |
+| 600 | -104.1 ± 0.5 | -97.6 ± 0.5 | -97.5 ± 0.5 | -97.2 ± 0.5 |
+| 650 | -82.5 ± 0.5 | -77.8 ± 0.5 | -77.8 ± 0.5 | -77.6 ± 0.5 |
+| 700 | -66.5 ± 0.4 | -63.1 ± 0.4 | -63.1 ± 0.4 | -62.9 ± 0.4 |
+| 750 | -54.4 ± 0.4 | -51.7 ± 0.4 | -51.7 ± 0.4 | -51.6 ± 0.4 |
+| 800 | -46.2 ± 1.0 | -44.1 ± 1.0 | -44.1 ± 1.0 |  |
+
+All in cm3/mol. The own widths' `B` stands between the classical and the first order's at every temperature.
 
 A water's springs in a pair are the pair's own curvatures at its place, by a second difference with a step of
-0.004. The brief's choice 12 has them from the two sides' pushes over three rounds; the two agree to the second
-order of a width, and the curvature needs no round. This is a choice moved after the brief, said here.
+0.004 bohr and rad. The brief's choice 12 has them from the two sides' pushes over three rounds; the two agree to
+the second order of a width, and the curvature needs no round. This is a choice moved after the brief, said here.
 
 ## 6. What moved after the brief, said openly
 

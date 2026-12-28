@@ -60,7 +60,8 @@ no spring, and Q2 and Q3 read what that leaves.
 Bohr and hartree inside, kJ/mol where a line is told. The order of every operation is in the head of
 `water5/shared4.rs`.
 - **B1, the module.** `kernel_s4s.wasm`, by `build_s4s.sh`: S4m's fragments, `src_s4s/00_memory.wat` in the place of
-  S4m's, `9t_shared4.wat` and the record `9m_shared4.wat`. Exports begin with `j_`. S4m's records hold by bits.
+  S4m's, `9t_shared4.wat` and the record `9m_shared4.wat`. Exports begin with `t_`: law 5's text holds
+  `j_own`, `j_sheet`, `j_points` and `j_hash`. S4m's records hold by bits.
 - **B2, the solves**, `node run4s.mjs solve a/b --places s4s_runs/places.json --runs s4s_runs` (it stands, and its
   head says what a line is). A unit is a place and a set of its neighbours: none, one, two. Ten bodies a unit: the
   neighbours at rest and longer, each at the molecule's five shapes: at rest, arm 1 at −h and +h, arm 2 at −h and +h,
@@ -69,24 +70,28 @@ Bohr and hartree inside, kJ/mol where a line is told. The order of every operati
   what the set holds past its parts, longer less at rest, summed over the sixteen and over the pairs of neighbours.
   What a set holds past its parts is the second number of a line: a pair less its two waters, a triple with every part
   in the triple's functions. The first number, each body in its own functions, is read beside it.
-- **B4, the state**, `j_state(g, c)`: S4m's `A20` with its lowest vector, by the same ten sweeps with the turns kept;
+- **B4, the state**, `t_state(g, c)`: S4m's `A20` with its lowest vector, by the same ten sweeps with the turns kept;
   the mean growth of each arm and the mean of its square, from the record's `X` and `XX` and the rest's move.
-- **B5, the shared answer**, `j_gain`: with S the sum of S4m and D the added pull, `G₁ = A20(S + D) − A20(S) − ½ (D_g
+- **B5, the shared answer**, `t_gain`: with S the sum of S4m and D the added pull, `G₁ = A20(S + D) − A20(S) − ½ (D_g
   · d + ½ D_c · q)`, d and q the growths and squares of the state in S + D. With e the sum of the two growths in S + D
   over that in S, less 1: `G = G₁ / (1 − e)`. Springs k with a shared pull K between equal arms hold this exactly, e =
   K/k (Q2). A place with e past 0.5 is refused.
-- **B6, the turning's pull**, `j_turn(F)`: `A20(S + D + T) − A20(S + D) − A20(T)`, T an outward slope F on each arm. F
+- **B6, the turning's pull**, `t_turn(F)`: `A20(S + D + T) − A20(S + D) − A20(T)`, T an outward slope F on each arm. F
   = K/r: K the kinetic energy of a molecule's turning in the spread walk, 3/2 R T and the turnings' share of V_s − V,
   and r the rigid arm. On trial 3.61 kJ/mol a bohr in ice at 240 K and 3.23 in the liquid at 300 K; the record holds
   one number, their middle, 3.40, and Q5 reads both ends.
-- **B7, the line**, `j_line`: least squares of a molecule's number on 1, its pairs' words, its triples' words, its
+- **B7, the line**, `t_line`: least squares of a molecule's number on 1, its pairs' words, its triples' words, its
   triples' own words (S4m's parts of `acc`, kept apart by three sums). Three lines are added: the level's own over
   every molecule of the kept frames at three volumes, 1,248; the shared answer's and the turning's over the 48 places.
   The record holds the four numbers, each line's own, and the digest.
 - **B8, the words**, `run4s.mjs words --file MAP.json --out FILE`: a pair's word is the second number times its two
   waters' answers; a triple's the third times its waters' words of two pulls and the fourth times their own words. A
-  pair whose word in the file is not S4r's, by more than 1e-3 kJ/mol, keeps the file's, and their count is told. The
-  constant is a molecule's, has no push, and is told for the energies. It reads law 7's `map5s.json` and any file of
+  pair whose word in the file is not S4r's, by more than 1e-3 kJ/mol, keeps the file's, and their count is told. A
+  triple's words are formed in one of two ways, `t_words(n, form)`. Form 0 is each water's own pull of S4m, the words
+  that the line is formed on, and it is the one that `words` takes. Form 1 is S4r's own form of a triple, `--form`.
+  The two are no one number: at the frames' own volume the own words are −1.971 ± 0.025 kJ/mol a molecule of ice by
+  form 0 and −1.940 ± 0.019 by form 1, −1.249 ± 0.038 and −1.338 ± 0.026 of the liquid. A pair from 14 bohr on is in
+  no molecule's sum, so it keeps S4r's word. The constant is a molecule's, has no push, and is told for the energies. It reads law 7's `map5s.json` and any file of
   `map5a.mjs`'s form.
 - **B9, the hosts**: `solve`, `level` (S4m's reading of the kept frames `s4s_runs/frames_*.json` with the three words
   apart), `line [--lay]`, `words`, `molecule`, `tell`.
@@ -101,9 +106,15 @@ Bohr and hartree inside, kJ/mol where a line is told. The order of every operati
 | Q2 shared once | for 200 drawn sets of 2 to 6 linear arms with a shared pull, the gate's own exact joint energy is the sum of the arms' levels less half of what two share within 1e-12; equal arms hold `G₁ / (1 − e)` within 1e-12 |
 | Q3 the passes | e is under 0.2 at all 48 places, and G by the ratio stands within 0.01 kJ/mol of G with the added pull stretched by hand to its end |
 | Q4 the solves | 3,792 units stand with no refusal; the two ways to cut a triple's part give the shared answer's mean of each phase within 0.02 kJ/mol; the kernel's means stand within 0.015 kJ/mol of the trial's, slopes within 0.15 |
-| Q5 the line | it leaves 0.06 kJ/mol rms of the 48 places' numbers at the most, and each phase's mean within 0.02; F at either end moves a phase's mean by 0.02 at the most |
-| Q6 the words | the words of a frame's rows summed are the line on its molecules within 1e-9 kJ/mol; the numbers 0, 1, 1, 1 give S4r's words by bits |
+| Q5 the line | it leaves 0.06 kJ/mol rms of the 48 places' numbers, the shared answer and the turning, at the most, and each phase's mean within 0.02; F at either end moves a phase's mean by 0.02 at the most |
+| Q6 the words | the words of a body's rows under 14 bohr summed, form 0, are the line on its molecules within 1e-9 kJ/mol; the numbers 0, 1, 1, 1 give S4r's words by bits, form 1 |
 | Q7 the rest | the refusals; no imports; memory's minimum its maximum |
+
+What the build changed here. Q6 asked one form of a triple's words to do both of its parts. S4m's own pull and S4r's own
+form differ, so each part takes the form that it holds for. The body is 24 waters cut from a frame of ice, all of their
+276 pairs and 2,024 triples, in the place of a whole frame of 600, which takes the same calls. Q5's numbers of the
+48 places are what the two lists of 48 hold; the level's own list is 1,248 molecules, and what the line leaves of it is
+told beside. This was settled before the line was read.
 
 **Planted faults**, one edit each: the half left on; the half taken twice; the square's part without its half; the
 state's second lowest vector; the turns not kept; the rest's move left out of a growth; the ratio with the signs

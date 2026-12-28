@@ -1,16 +1,30 @@
-// The gate of law 8's rows and its text (briefs/EIGHT.md, part 5): L0, L1, L2, L5, L6, L7 and L8.
-// usage: node gate5a.mjs [kernel_s5a.wasm] [--no-cost] [--host map5a.mjs] [--numbers FILE]
+// The gate of the final law's tier (briefs/EIGHT.md, parts 5 and 8): its rows and their host, L0 to L8; the law they
+// form, L9 to L11; the walk on its record, W1 to W4.
+// usage: node gate5a.mjs [kernel_s5a.wasm] [--no-cost] [--host map5a.mjs] [--words words5a.mjs] [--numbers FILE]
+//          [--fault short]
 //   the module is the first argument that is no flag
-//   --no-cost leaves L8's time unread
-//   --host names the map's host, map5a.mjs beside this file; the planted faults hand in an edited copy
+//   --no-cost leaves the times of L8 and W4 unread
+//   --host names the map's host and --words the words', the ones beside this file; the planted faults hand in an
+//   edited copy
 //   --numbers names the fragment of law 7's numbers that L0 stages, src_s5s/9n_numbers5.wat
-//   L0 the text         staged with law 7's numbers the build writes kernel_s5s.wasm; law 7's pins hold on the module
+//   --fault short is the planted fault of W2, a velocity turned back a thousandth short
+//   L0 the text         staged with law 7's numbers the build writes kernel_s5g.wasm; law 7's pins hold on it; the
+//                       module parts from it in the record's bytes alone
 //   L1 the old file     law 7's rows in the new host: its rooms, its record and its fragment by bits
 //   L2 a word alone     one pair's inner, and one pair's lag, move one line by 0.1 kJ/mol and no other byte
+//   L3 the words' hosts every inner and every lag of map5a.json is this file's own number; the kept rows' arms
+//   L4 the line         the host's line is this file's own solve, and the arms' words are the line's by bits
 //   L5 the words' rows  the binding, a file of other rows refused, three files in six orders
 //   L6 the mass         every row's lag is this file's own 32-bit number at two masses of hydrogen
 //   L7 a draw by name   forty twins of ice's bonds join, are checked, laid twice and held in the forming
 //   L8 the cost         the forming of every row beside law 7's own
+//   L9 the slabs        the law on 32 slabs of 600 waters beside what the slabs ask for
+//   L10 the wall        the least of a descent at four approaches
+//   L11 fresh triples   1,288 thirds that no row holds, beside what the folds leave
+//   W1 the slope        the pushes and the moments of the spread walk are its potential's slope
+//   W2 the way back     forty beats turn back
+//   W3 the heats        the four baths' heats under the noise and the steer
+//   W4 the cost         a step beside kernel_s5g.wasm's
 // The module's record, law 7's hosts and the kernel's own readings are used as they stand. The sums, the digests and
 // the 32-bit numbers that a test is held to are formed here. A test runs in a guard: a stop is that test's red, and
 // the tests after it still run.
@@ -23,16 +37,22 @@ import * as G from './grow5s.mjs';
 import * as G5 from './grow5y.mjs';
 import * as M7 from './map5s.mjs';
 import * as S from './scripts5s.mjs';
+import * as K from './look5o.mjs';
+import * as V from './scripts5g.mjs';
+import * as C from './step_time5g.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), t0 = performance.now();
 const take = (f) => { const i = args.indexOf(f); return i < 0 ? null : args.splice(i, 2)[1]; };
 const hostPath = resolve(take('--host') ?? join(here, 'map5a.mjs'));
+const wordsPath = resolve(take('--words') ?? join(here, 'words5a.mjs')), fault = take('--fault');
 const numbers = resolve(take('--numbers') ?? join(here, 'src_s5s', '9n_numbers5.wat'));
 const COST = !args.includes('--no-cost');
 const wasmPath = resolve(args.find((a) => !a.startsWith('--')) ?? join(here, 'kernel_s5a.wasm'));
 const ALL = { L0: 'the text', L1: 'the old file', L2: 'a word alone', L5: 'the words\' rows', L6: 'the mass',
-  L7: 'a draw by name', L8: 'the cost' };
-const GATES = Object.keys(ALL).filter((g) => COST || g !== 'L8'), fails = {}, reads = {};
+  L3: 'the words\' hosts', L4: 'the line', L7: 'a draw by name', L8: 'the cost', L9: 'the slabs', L10: 'the wall',
+  L11: 'fresh triples', W1: 'the slope', W2: 'the way back', W3: 'the heats', W4: 'the walk\'s cost' };
+const TIMES = ['L8', 'W4'], GATES = Object.keys(ALL).filter((g) => COST || !TIMES.includes(g));
+const fails = {}, reads = {};
 const want = (g, ok, msg) => { if (!ok && !(g in fails)) fails[g] = msg; return ok; };
 const read = (g, msg) => { (reads[g] ??= []).push(msg); };
 const test = async (g, body) => {
@@ -43,10 +63,11 @@ const sha = (b) => createHash('sha256').update(b).digest('hex'), sci = (x) => x.
 const sum = (v) => v.reduce((a, b) => a + b, 0.0);
 const same = (a, b) => a.length === b.length && Buffer.compare(Buffer.from(a.buffer, a.byteOffset, a.length),
   Buffer.from(b.buffer, b.byteOffset, b.length)) === 0;
-for (const f of [wasmPath, hostPath, numbers]) {
+for (const f of [wasmPath, hostPath, wordsPath, numbers]) {
   if (!existsSync(f)) { console.log(`gate5a: ${f} is absent`); process.exit(1); }
 }
 const M = await import(pathToFileURL(hostPath).href), { KJ } = M7;
+const W = await import(pathToFileURL(wordsPath).href);
 const mod = new WebAssembly.Module(readFileSync(wasmPath));
 const law7 = new WebAssembly.Module(readFileSync(join(here, 'kernel_s5s.wasm')));
 const tmp = join(here, 'build', `gate5a_${process.pid}`);
@@ -100,36 +121,46 @@ const written = (file, name) => {
 };
 
 // ---- L0: the text -------------------------------------------------------------------------------------------------
-let records = 0;
+let records = 0, seven = null;                          // the module staged with law 7's numbers
 await test('L0', () => {
-  const older = run('sha256sum', ['-c', '--quiet', 'pins5s.sha256']);
-  want('L0', older.status === 0, `pins5s.sha256 does not hold: ${String(older.stdout).trim().split('\n')[0]}`);
+  for (const pins of ['pins5s.sha256', 'pins5g.sha256', 'pins5a.sha256']) {
+    const r = run('sha256sum', ['-c', '--quiet', pins]);
+    want('L0', r.status === 0, `${pins} does not hold: ${String(r.stdout).trim().split('\n')[0]}`);
+  }
   // a build stages under its module's name, so each gate's two modules have names of their own
   const dir = join(tmp, 'numbers7'), out = join(tmp, `staged7_${process.pid}.wasm`), own = join(tmp,
     `own_${process.pid}.wasm`);
   mkdirSync(dir);
   writeFileSync(join(dir, '9n_numbers5.wat'), readFileSync(numbers));
   done(run('bash', ['build_s5a.sh', out, dir]), 'build_s5a.sh on law 7\'s numbers');
-  const built = bytes(out), was = bytes(join(here, 'kernel_s5s.wasm'));
+  const built = bytes(out), was = bytes(join(here, 'kernel_s5g.wasm'));
   want('L0', same(built, was), `staged with law 7's numbers the build writes ${sha(built).slice(0, 16)}, and `
-    + `kernel_s5s.wasm is ${sha(was).slice(0, 16)}`);
+    + `kernel_s5g.wasm is ${sha(was).slice(0, 16)}`);
+  seven = new WebAssembly.Module(built);
   done(run('bash', ['build_s5a.sh', own]), 'build_s5a.sh');
   want('L0', same(bytes(own), bytes(wasmPath)), `src_s5a/ builds ${sha(bytes(own)).slice(0, 16)}, and the module is `
     + sha(bytes(wasmPath)).slice(0, 16));
-  const pinned = run('sha256sum', ['-c', '--quiet', 'pins5a.sha256']);
-  want('L0', pinned.status === 0, `pins5a.sha256 does not hold: ${String(pinned.stdout).trim().split('\n')[0]}`);
-  read('L0', `staged with law 7's numbers the build writes kernel_s5s.wasm's ${was.length} bytes; src_s5a/ builds `
-    + 'the module; pins5s.sha256 and pins5a.sha256 hold');
+  // the record of law 7 has one place in the text, and past it the module is that text
+  const m = S.fresh(seven);
+  m.X.m_boot(); m.X.k_reset();
+  const record = Buffer.from(m.u8.slice(S.SNUM5, S.SNUM5 + S.RECORD_BYTES)), text = Buffer.from(was);
+  const at = text.indexOf(record), mine = bytes(wasmPath), end = at + S.RECORD_BYTES;
+  want('L0', at > 0 && text.indexOf(record, at + 1) < 0, 'law 7\'s record has no one place in kernel_s5g.wasm');
+  want('L0', mine.length === was.length && same(mine.subarray(0, at), was.subarray(0, at)) && same(mine.subarray(end),
+    was.subarray(end)), 'the module parts from kernel_s5g.wasm past the record\'s bytes');
+  read('L0', `staged with law 7's numbers the build writes kernel_s5g.wasm's ${was.length} bytes; src_s5a/ builds `
+    + `the module, which parts from it in the record's ${S.RECORD_BYTES} bytes alone; pins5s.sha256, pins5g.sha256 `
+    + 'and pins5a.sha256 hold');
 });
 for (const nm of S.NAMES) await test('L0', () => {
-  const { recs } = S.run(mod, nm, S.pins.hashes), apart = S.apart(nm, recs);
+  const { recs } = S.run(seven, nm, S.pins.hashes), apart = S.apart(nm, recs);
   want('L0', apart === null, apart);
   records += recs.length;
 });
 await test('L0', () => {
-  const its = S.formings(mod);
+  const its = S.formings(seven);
   want('L0', its.apart === null, its.apart);
-  read('L0', `law 7's pins hold on the module at ${records} records of ${S.NAMES.length} scripts and `
+  read('L0', `law 7's pins hold on that text at ${records} records of ${S.NAMES.length} scripts and `
     + `${its.count} answers of the forming`);
   records += its.count;
 });
@@ -210,6 +241,108 @@ await test('L2', () => {
   }
   read('L2', `a word at 0.1 kJ/mol moves its row's line by 0.1 within, kJ/mol: ${told.join(', ')}; no other byte of `
     + 'a room or of the file moves');
+});
+
+// ---- L3: the words' hosts -----------------------------------------------------------------------------------------
+const BOHR = 0.529177210903, json = (f) => JSON.parse(readFileSync(f, 'utf8'));
+const runs = (f) => join(here, 's5a_runs', f);
+const apartOf = (c, a, b) => Math.hypot(c[3 * a] - c[3 * b], c[(3 * a) + 1] - c[(3 * b) + 1], c[(3 * a) + 2]
+  - c[(3 * b) + 2]) * BOHR;
+await test('L3', () => {
+  const file = M.readRows(join(here, 'map5a.json')), n = file.counts.pairs, { H, O } = file.head.mass;
+  const [near, light] = json(join(here, 's4i_runs', 'rule.json')).numbers, form = json(join(here, 's4g_runs',
+    'form.json'));
+  const kinds = [['far', 0, 3, 0], ...[4, 5].map((h) => ['', 0, h, 1]), ...[1, 2].map((h) => ['', h, 3, 1]),
+    ...[[1, 4], [1, 5], [2, 4], [2, 5]].map(([a, b]) => ['', a, b, 2])];
+  const by = (part, c) => sum(kinds.map(([, a, b, k]) => (part.strengths[k] * Math.exp((2.0 - apartOf(c, a, b))
+    * part.rates[k])) + (part.far[k] / apartOf(c, a, b))));
+  const its = { inner: W.innerWords(file).pairs, lag: W.lagWords(file).pairs }, off = { inner: 0, lag: 0, host: 0 };
+  // S4i's 600 solved pairs keep their solve, found by the row's own 28 bytes of places
+  const solved = new Map(readFileSync(join(here, 's4i_runs', 'pairs_liquid.jsonl'), 'utf8').trim().split('\n')
+    .map((l) => JSON.parse(l)).map(({ x, said }) => [Buffer.from(Float32Array.from(M7.packed(file.head, x)).buffer)
+      .toString('hex'), KJ * V.fromBits(said[0])]));
+  const bodyOf = (i) => Buffer.from(file.rows.pairs.subarray(PAIR * i, (PAIR * i) + 28)).toString('hex');
+  let none = 0, found = 0;
+  for (let i = 0; i < n; i++) {
+    const { c, solve, limit, step } = M.rowOf(file, 'pairs', i), R = apartOf(c, 0, 3);
+    const its600 = solved.get(bodyOf(i)), contacts = [[0, 4], [0, 5], [3, 1], [3, 2]].map(([a, b]) =>
+      Math.exp(6.0 - (3.0 * apartOf(c, a, b))));
+    const inner = its600 ?? (near * sum(contacts)) + (light * Math.exp(9.0 - (3.0 * R)));
+    const held = solve + limit + step <= 25.0 && R <= 7.5;
+    // squares by masses of 1 and 16 u, over the masses that the head declares
+    const lag = held ? Math.fround((by(form.hydrogens, c) / H) + ((16.0 * by(form.oxygens, c)) / O)) : 0.0;
+    none += !held; found += its600 !== undefined;
+    off.inner += Math.fround(inner) !== pairWord(file, i, 'inner');
+    off.lag += lag !== pairWord(file, i, 'lag');
+    const [h, o] = its.lag[i];
+    off.host += Math.fround(its.inner[i]) !== Math.fround(inner) || Math.fround((h / H) + (o / O)) !== lag;
+  }
+  want('L3', off.inner === 0 && off.lag === 0, `${off.inner} rows' inner and ${off.lag} rows' lag in map5a.json are `
+    + 'not this file\'s own number');
+  want('L3', off.host === 0, `words5a.mjs gives another inner or another lag than this file at ${off.host} rows`);
+  want('L3', found === solved.size, `${found} of ${solved.size} solved pairs of S4i stand among the rows`);
+  want('L3', none > 0 && none < n / 4, `${none} rows have no lag`);
+  // the kept rows hold law 7's word, and the others the parts' by the line
+  const old = M7.readRows(join(here, 'map5s.json')), { kept } = json(runs('parts.json'));
+  const was = new DataView(old.rows.pairs.buffer, old.rows.pairs.byteOffset);
+  const other = kept.filter((i) => pairWord(file, i, 'arms') !== was.getFloat32((52 * i) + 40, true)).length;
+  want('L3', kept.length > 0 && other === 0, `${other} of ${kept.length} kept rows have another word than law 7's`);
+  read('L3', `${n} rows' inner, ${found} by S4i's solves and the rest by its rule, and lag by S4g's form `
+    + `are this file's own 32-bit numbers, ${none} of `
+    + `them with no lag; ${kept.length} rows keep law 7's word of the arms`);
+});
+
+// ---- L4: the line -------------------------------------------------------------------------------------------------
+// this file's own solve: the weighted rows made square to each other one after another
+function ownLine({ error, lists_line: from, slabs }) {
+  const rows = slabs.flatMap((s) => [0, 1].map((q) => [1 - q, s.pairs[q], s.both[q], s.own[q], s.wanted[q]].map((x) =>
+    x / error[q])));
+  from.forEach((x, k) => { const w = k ? 0.3 * x : 0.1; rows.push([0, 1, 2, 3].map((j) => (j === k ? 1.0 / w : 0.0))
+    .concat(x / w)); });
+  const q = [0, 1, 2, 3, 4].map((c) => rows.map((r) => r[c])), R = [[], [], [], []];
+  for (let a = 0; a < 4; a++) {
+    const size = Math.hypot(...q[a]);
+    q[a] = q[a].map((x) => x / size);
+    R[a][a] = size;
+    for (let b = a + 1; b < 5; b++) {
+      R[a][b] = sum(q[a].map((x, i) => x * q[b][i]));
+      q[b] = q[b].map((x, i) => x - (R[a][b] * q[a][i]));
+    }
+  }
+  const x = [0, 0, 0, 0];
+  for (let a = 3; a >= 0; a--) x[a] = (R[a][4] - sum([1, 2, 3].filter((b) => b > a).map((b) => R[a][b] * x[b])))
+    / R[a][a];
+  return x;
+}
+const slabsAt = runs('slabs.json'), partsAt = runs('parts.json'), armsAt = runs('arms.json');
+await test('L4', () => {
+  const trial = json(join(here, 'water_runs', 'own', 'trial31', 'slabs9.json')), told = [];
+  for (const [name, at] of [['the trial\'s sums', trial], ['the sums that stand', json(slabsAt)]]) {
+    const mine = ownLine(at), { line } = W.lineOf(at), off = Math.max(...mine.map((x, i) => Math.abs(x - line[i])));
+    want('L4', off <= 1e-9, `on ${name} the host's line stands ${sci(off)} from this file's own solve`);
+    if (at === trial) {
+      want('L4', [0.7074, 1.2837, 1.5001].every((x, i) => Math.abs(x - line[i + 1]) <= 1e-4), `on the trial's sums `
+        + `the line is ${line.slice(1).join(', ')}`);
+    }
+    told.push(`on ${name} ${mine.slice(1).map((x) => x.toFixed(4)).join(', ')} within ${sci(off)}`);
+  }
+  const arms = json(armsAt), parts = json(partsAt), kept = new Set(parts.kept), [a, b, c] = arms.line;
+  const mine = ownLine(json(slabsAt)), file = M.readRows(join(here, 'map5a.json'));
+  want('L4', arms.line.every((x, i) => Math.abs(x - mine[i + 1]) <= 1e-4), `the arms' words are by the line `
+    + `${arms.line.join(', ')}, and the sums ask for ${mine.slice(1).join(', ')}`);
+  let off = 0;
+  arms.pairs.forEach((x, i) => {
+    off += (!kept.has(i) && x !== a * parts.pairs[i]) || Math.fround(x) !== pairWord(file, i, 'arms');
+  });
+  const thirds = new DataView(file.rows.thirds.buffer, file.rows.thirds.byteOffset);
+  const where = 56 + (4 * M.WORDS.thirds.indexOf('arms'));
+  arms.thirds.forEach((x, i) => {
+    off += x !== (b * parts.both[i]) + (c * parts.own[i]) || Math.fround(x) !== thirds.getFloat32((THIRD * i) + where,
+      true);
+  });
+  want('L4', off === 0, `${off} rows' word of the arms is not the line's of the parts`);
+  read('L4', `the host's line is this file's own solve, ${told.join(' and ')}; the arms' words of `
+    + `${arms.pairs.length} pairs and ${arms.thirds.length} triples are the line's by bits`);
 });
 
 // ---- L5: the words' rows ------------------------------------------------------------------------------------------
@@ -405,15 +538,184 @@ await test('L8', () => {
   want('L8', ratio <= BAR, cost);
 });
 
+// ---- L9: the slabs ------------------------------------------------------------------------------------------------
+// the law less the law with no word of the arms, beside what the arms' words have to give on each slab
+await test('L9', async () => {
+  const { slabs } = json(slabsAt), arms = json(armsAt), parts = json(partsAt), file = M.readRows(join(here,
+    'map5a.json'));
+  const [none, law] = await W.heardAll([W.armsBy(file, parts, [0, 0, 0]), arms], { wasm: wasmPath, from: join(here,
+    'map5a.json'), slabs, shares: 2 });
+  const off = slabs.map((s, i) => [0, 1].map((q) => (law[i][q] - none[i][q]) - s.wanted[q])), told = [];
+  const phases = [...new Set(slabs.map((s) => s.phase))], of = (p, q) => off.filter((_, i) => slabs[i].phase === p)
+    .map((x) => x[q]);
+  const middle = (v) => sum(v) / v.length, constant = middle(phases.map((p) => middle(of(p, 0))));
+  for (const p of phases) for (const [q, what, less] of [[0, 'energy', constant], [1, 'slope', 0.0]]) {
+    const v = of(p, q), at = middle(v) - less, e = Math.sqrt(sum(v.map((x) => (x - less - at) ** 2)) / (v.length
+      * (v.length - 1)));
+    want('L9', v.length === 16 && Math.abs(at) <= 2.0 * e, `on ${p} the law's ${what} stands ${at.toFixed(4)} ± `
+      + `${e.toFixed(4)} from what the slabs ask for, ${(Math.abs(at) / e).toFixed(1)} of its error, the bar 2`);
+    told.push(`${p} ${what} ${at.toFixed(q ? 3 : 4)} ± ${e.toFixed(q ? 3 : 4)}`);
+  }
+  read('L9', `${slabs.length} slabs of 600 waters, the law less what they ask for, kJ/mol a molecule and `
+    + 'that a unit of '
+    + `ln V: ${told.join(', ')}, less a constant of ${constant.toFixed(3)}; the bar twice the error`);
+});
+
+// ---- L10: the wall ------------------------------------------------------------------------------------------------
+// the law that the host forms of the committed rows, which L1 holds to the module's record
+const formedLaw = (file, streams) => {
+  const m = G.opened(mod);
+  m.X.k_reset();
+  M.formed(m, file, streams ? { streams } : {});
+  G.taken(m, m.X.s_law(7, 0, m.X.s_hash()) === 0, 's_law');
+  return m;
+};
+await test('L10', () => {
+  const m = formedLaw(M.readRows(join(here, 'map5a.json'))), told = [];
+  for (const [d, bar] of [[0.7, 40.0], [0.9, 40.0], [1.1, 30.0], [1.25, 10.0]]) {
+    const [least] = G.wallAt(m, d, { draw: G5.draws(41), each: 1, from: 1000 });
+    want('L10', least.law > bar, `at an approach of ${d} angstrom a descent ends at ${least.law.toFixed(1)} kJ/mol, `
+      + `the oxygens ${least.R.toFixed(2)} angstrom apart; the bar is ${bar}`);
+    told.push(`${least.law.toFixed(1)} at ${d}`);
+  }
+  read('L10', `the least of a descent, kJ/mol at an approach in angstrom: ${told.join(', ')}; the bars 40, 40, 30, `
+    + '10');
+});
+
+// ---- L11: fresh triples -------------------------------------------------------------------------------------------
+await test('L11', () => {
+  // the fresh thirds are solves, so the rows are formed with no word of the arms and with no shift of the wider space
+  const file = M.readRows(join(here, 'map5a.json')), zeros = (k) => Array(k).fill(0.0);
+  M.armed(file, { rows: M.boundOf(file), by: 'none', head: file.head, pairs: zeros(file.counts.pairs),
+    thirds: zeros(file.counts.thirds) });
+  const m = formedLaw(file, ['thirds', 'deep', 'pairs']), { rows } = json(runs('fresh.json'));
+  const left = M.leftOf(m, 'thirds').shells;
+  const middle = (c) => [[0, 3], [0, 6], [3, 6]].map(([a, b]) => apartOf(c, a, b)).sort((a, b) => a - b)[1];
+  const e = G.thirdsBy(m, rows.map(([, ...c]) => ({ c }))), ends = M.SHELLS.thirds, shells = ends.map(() => []);
+  rows.forEach(([line, ...c], i) => shells[ends.findIndex((x) => middle(c) < x)].push((KJ * e[i]) - line));
+  const told = shells.map((v, s) => {
+    const rms = Math.sqrt(sum(v.map((x) => x * x)) / v.length), r = rms / left[s];
+    want('L11', v.length >= 8 && r < 1.5, `the ${v.length} triples to ${ends[s]} angstrom miss by ${rms.toFixed(4)} `
+      + `kJ/mol, ${r.toFixed(2)} of what the folds leave out`);
+    return `${r.toFixed(2)} to ${ends[s] === Infinity ? 'the last' : ends[s]}`;
+  });
+  want('L11', rows.length === 1288, `${rows.length} fresh rows stand`);
+  read('L11', `${rows.length} triples of the spread walk's slabs, the miss over what the folds leave out, a shell: `
+    + `${told.join(', ')}; the bar 1.5`);
+});
+
+// ---- W1: the slope ------------------------------------------------------------------------------------------------
+// gate5g.mjs's own test of T1 on this record: 120 waters at 300 K, their free widths, three molecules moved and
+// turned
+const dot = (a, b) => (a[0] * b[0]) + (a[1] * b[1]) + (a[2] * b[2]), less = (a, b) => a.map((x, i) => x - b[i]);
+const over = (a, b) => [0, 1, 2].map((i) => (a[(i + 1) % 3] * b[(i + 2) % 3]) - (a[(i + 2) % 3] * b[(i + 1) % 3]));
+const sitesOf = (r, q) => [0, 1, 2].map((s) => [0, 1, 2].map((x) => r[(9 * q) + (3 * s) + x]));
+const liquid = (steps) => {
+  const m = V.column(V.seven(mod), 1, 300.0);
+  V.need(m.X.o_beat(0.005, 1, 1) === 0 && m.X.k_steps(steps) === 0, 'the start', m);
+  return m;
+};
+await test('W1', () => {
+  for (const kind of [1, 2]) {
+    const m = liquid(200), { X } = m, w = [0, 1, 2].map((s) => m.d.getFloat64(0x1E8F900 + 32 + (8 * s), true));
+    const H = 1e-4;
+    V.spread(m, { kind, seed: 77, widths: 'free', kelvin: 300.0, hold: 1.0, every: 0, mode: 1 });
+    V.need(X.k_steps(40) === 0, 'k_steps', m);
+    const pass = () => { V.need(X.o_beat(0.0025, 1, 1) === 0, 'o_beat', m); return X.m_e_pot(); };
+    const r0 = V.nine(m, V.R5), e0 = pass(), f0 = V.nine(m, V.F5);
+    let worst = 0.0, most = 0.0;
+    for (const q of [0, 57, 119]) {
+      const p = sitesOf(r0, q), c = [0, 1, 2].map((x) => sum(p.map((s, i) => w[i] * s[x])) / sum(w));
+      const arms = p.map((x) => less(x, c)), f = sitesOf(f0, q), push = [0, 1, 2].map((x) => sum(f.map((s) => s[x])));
+      const moment = arms.map((d, s) => over(d, f[s])).reduce((u, v) => u.map((x, i) => x + v[i]));
+      const slope = (place) => {
+        const [a, b] = [-H, H].map((h) => { const r = Float64Array.from(r0); place(r, h); V.lay(m, V.R5, r);
+          return pass(); });
+        return (a - b) / (2.0 * H);
+      };
+      for (let axis = 0; axis < 3; axis++) {
+        const unit = [0, 1, 2].map((x) => (x === axis ? 1.0 : 0.0));
+        const travel = slope((r, h) => { for (let s = 0; s < 3; s++) r[(9 * q) + (3 * s) + axis] += h; });
+        const turn = slope((r, h) => arms.forEach((d, s) => {
+          const kd = over(unit, d), on = dot(unit, d);
+          for (let x = 0; x < 3; x++) r[(9 * q) + (3 * s) + x] = c[x] + (d[x] * Math.cos(h)) + (kd[x] * Math.sin(h))
+            + (unit[x] * on * (1.0 - Math.cos(h)));
+        }));
+        worst = Math.max(worst, Math.abs(travel - push[axis]), Math.abs(turn - moment[axis]));
+        most = Math.max(most, Math.abs(push[axis]), Math.abs(moment[axis]));
+      }
+    }
+    V.lay(m, V.R5, r0);
+    want('W1', Object.is(pass(), e0), 'a pass made again at one step is another pass');
+    want('W1', worst <= 1e-5 * most, `kind ${kind}: a push or a moment stands ${sci(worst)} from the slope, the `
+      + `largest ${most.toFixed(1)}`);
+    read('W1', `the pushes and the moments on three molecules are the spread potential's slope within `
+      + `${sci(worst / most)} of the largest, by ${kind === 1 ? 'coins' : 'three values'}`);
+  }
+});
+
+// ---- W2: the way back ---------------------------------------------------------------------------------------------
+// gate5s.mjs's own test of S6 on this record, the spread off. A step leaves the velocity half a step past its look,
+// so the walk back starts from the sites of the last look and the velocities of the step after it, turned
+await test('W2', () => {
+  const told = [], turn = fault === 'short' ? -0.999 : -1.0;
+  for (const [beat, n] of [[0.005, 1], [0.01, 4], [0.005, 2]]) {
+    const m = G.column(G.opened(mod), 1, ...G.MELT), { X } = m, tau = beat / n;
+    G.bathed(m, 500.0, 0.5, G.HOT); G.bathed(m, 300.0, 0.5, G.HOT); K.free(m);
+    K.need(m, X.o_beat(tau, n, 1) === 0, 'o_beat');
+    const from = V.nine(m, V.R5);
+    X.o_beats(40);
+    const at = V.nine(m, V.R5);
+    X.m_advance(1);
+    const turned = V.nine(m, V.V5).map((x) => turn * x);
+    V.lay(m, V.R5, at);
+    K.need(m, X.o_beat(tau, n, 1) === 0, 'o_beat');
+    V.lay(m, V.V5, turned);
+    X.o_beats(40);
+    const most = (v) => v.reduce((a, x, i) => Math.max(a, Math.abs(x - from[i])), 0.0);
+    const [off, gone] = [most(V.nine(m, V.R5)), most(at)];
+    want('W2', off <= 1e-6 && gone > 0.1, `at ${1000 * beat} fs in ${n} a site stands ${sci(off)} angstrom off where `
+      + `it stood, ${gone.toFixed(2)} at the turn`);
+    told.push(`${1000 * beat} fs in ${n} within ${sci(off)}`);
+  }
+  read('W2', `120 waters, 40 beats out and 40 back, the spread off, angstrom: ${told.join(', ')}`);
+});
+
+// ---- W3: the heats ------------------------------------------------------------------------------------------------
+await test('W3', () => {
+  const m = liquid(200), { X } = m, steps = (ps) => V.need(X.k_steps(Math.round(ps / 0.005)) === 0, 'k_steps', m);
+  V.spread(m, { kind: 1, seed: 5, widths: 'own', kelvin: 300.0, keep: 200, hold: 0.25, every: 20, mode: 1,
+    bath: C.RATES });
+  steps(2.0);
+  const from = V.marks(m);
+  steps(20.0);
+  const heats = V.heats(m, from), told = heats.map((h) => h.toFixed(2)).join(', ');
+  want('W3', heats.every((h) => Math.abs(h - 300.0) <= 1.0), `the four heats are ${told} K in a bath of 300 K`);
+  read('W3', `120 waters at 300 K, their own widths, the noise at ${C.RATES.join(' and ')} a ps, a hold of `
+    + '0.25 ps, 20 ps '
+    + `past 2: the heats of travel and of the three turnings are ${told} K, the bar 1 K`);
+});
+
+// ---- W4: the walk's cost ------------------------------------------------------------------------------------------
+let step = 'not read (--no-cost)';
+await test('W4', () => {
+  const BAR = 1.05, c = C.costs(wasmPath, join(here, 'kernel_s5g.wasm'), 1, [0, 0], true);
+  step = `a step of 600 molecules under the spread walk ${c.is.toFixed(1)} ms, `
+    + `kernel_s5g.wasm's ${c.was.toFixed(1)} ms: `
+    + `${c.ratio.toFixed(3)} of it, the bar ${BAR}; the medians of five processes`;
+  want('W4', c.ratio <= BAR, step);
+});
+
 // ---- the lines ----------------------------------------------------------------------------------------------------
 rmSync(tmp, { recursive: true, force: true });
 for (const g of GATES) {
   const all = (reads[g] ?? []).join('; ');
-  if (g === 'L8') { console.log(`L8 ${ALL[g]}: ${g in fails ? 'FAIL' : 'PASS'} (see the cost)`); continue; }
+  if (TIMES.includes(g)) { console.log(`${g} ${ALL[g]}: ${g in fails ? 'FAIL' : 'PASS'} (see the costs)`); continue; }
   console.log(`${g} ${ALL[g]}: ${g in fails ? `FAIL (${fails[g]}${all && `; read: ${all}`})` : `PASS (${all})`}`);
 }
 const green = GATES.filter((g) => !(g in fails)).length, seconds = ((performance.now() - t0) / 1000).toFixed(0);
 console.log(`the gate took ${seconds} s`);
 console.log(`S5a kernel gates: ${green}/${GATES.length} (${records} records)`);
 console.log(`cost: ${cost}`);
+console.log(`the walk's cost: ${step}`);
 process.exit(green === GATES.length ? 0 : 1);

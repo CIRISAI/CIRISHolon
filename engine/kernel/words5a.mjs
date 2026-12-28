@@ -7,8 +7,8 @@
 //                                        is laid alone as a law and the slabs' molecules are asked. --out writes the
 //                                        arms' words by that line for map5a.mjs --arms, and --told what was read
 //        node words5a.mjs --by a,b,c --parts PARTS --out WORDS     the arms' words by a line that is given
-//   --file map5a.json   the rows' file, whose binding, inner and lag are taken; --wasm FILE  the module that forms and
-//                       is asked, kernel_s5a.wasm; --shares n  the forming and the slabs in n processes, 4
+//   --file map5a.json   the rows' file, whose binding, inner and lag are taken; --wasm FILE  the module that forms
+//                       and is asked, kernel_s5a.wasm; --shares n  the forming and the slabs in n processes, 4
 //
 // PARTS is { rows, by, head: { q, bend }, kept, pairs, both, own }, kJ/mol a row: `pairs` of the pairs' rows, `both`,
 // a triple's of two pulls, and `own`, its own pull's, of the triples'. `kept` are the numbers of the pairs that keep
@@ -63,8 +63,8 @@ export function innerWords(file) {
 }
 
 // ---- the lag ------------------------------------------------------------------------------------------------------
-// S4g's form is of squares over masses of 1 and 16 u, solved with the oxygens 2.4 to 7.5 angstrom apart. Two numbers a
-// pair, kJ/mol times u, and nothing where the pair is the wall's or stands past the form's last solve
+// S4g's form is of squares over masses of 1 and 16 u, solved with the oxygens 2.4 to 7.5 angstrom apart. Two numbers
+// a pair, kJ/mol times u, and nothing where the pair is the wall's or stands past the form's last solve
 export const FORM_MASS = { H: 1.0, O: 16.0 }, WALL = 25.0, REACH = 7.5;
 export const lagged = (p, c) => p.solve + p.limit + p.step <= WALL
   && Math.hypot(c[9] - c[0], c[10] - c[1], c[11] - c[2]) * BOHR <= REACH;
@@ -92,7 +92,8 @@ export function armsBy(file, parts, [a, b, c]) {
   need(parts.pairs.length === file.counts.pairs && [parts.both, parts.own].every((v) => v.length
     === file.counts.thirds), 'the parts have another count than the rows');
   const kept = new Set(parts.kept), old = M7.readRows(SEVEN);
-  return { rows: parts.rows, by: `${parts.by}; the line ${[a, b, c].join(', ')}`, head: parts.head,
+  return { rows: parts.rows, by: `${parts.by}; the line ${[a, b, c].join(', ')}`, line: [a, b, c],
+    head: parts.head,
     pairs: parts.pairs.map((x, i) => (kept.has(i) ? M7.rowOf(old, 'pairs', i).arms : a * x)),
     thirds: parts.both.map((x, i) => (b * x) + (c * parts.own[i])) };
 }
@@ -192,14 +193,16 @@ export async function heardAll(laws, { wasm, from, slabs, shares = 4 }) {
   }));
   return out;
 }
-// the three words of the parts heard on the slabs, each laid alone less the law with none; and then the law by the line
+// the three words of the parts heard on the slabs, each laid alone less the law with none, and the law by the
+// line
 export async function held(slabsFile, parts, { wasm, from, shares }) {
   const at = json(slabsFile), file = M.readRows(from);
   if (!parts) return { ...lineOf(at), slabs: at.slabs };
   const opts = { wasm, from, slabs: at.slabs, shares }, laws = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]].map((l) =>
     armsBy(file, parts, l));
   const [none, ...alone] = await heardAll(laws, opts), less = (a, i) => a[i].map((x, q) => x - none[i][q]);
-  const slabs = at.slabs.map((s, i) => ({ ...s, ...Object.fromEntries(WORDS.map((w, k) => [w, less(alone[k], i)])) }));
+  const slabs = at.slabs.map((s, i) => ({ ...s, ...Object.fromEntries(WORDS.map((w, k) => [w,
+    less(alone[k], i)])) }));
   const got = lineOf({ ...at, slabs }), arms = armsBy(file, parts, got.line.slice(1));
   const [law] = await heardAll([arms], opts);
   return { ...got, slabs, arms, leaves: leftBy(slabs, law.map((_, i) => less(law, i))) };
@@ -229,7 +232,8 @@ async function main(args) {
     need(existsSync(file), `${file} is absent`);
     const got = await held(file, partsFile ? json(partsFile) : null, { wasm, from, shares: +after('--shares', 4) });
     say(`${basename(file)}: ${got.slabs.length} slabs, their words ${partsFile ? 'heard here' : 'by the file'}`);
-    say(`the line: the constant ${f(got.line[0])} kJ/mol a molecule, ${got.line.slice(1).map((x) => f(x)).join(', ')} `
+    say(`the line: the constant ${f(got.line[0])} kJ/mol a molecule, `
+      + `${got.line.slice(1).map((x) => f(x)).join(', ')} `
       + 'of the pairs\' words, the triples\' of two pulls and their own');
     say(`it leaves ${f(got.chi, 0)} of ${got.numbers} numbers, and the lists' line ${f(got.lists, 0)}`);
     if (got.leaves) {

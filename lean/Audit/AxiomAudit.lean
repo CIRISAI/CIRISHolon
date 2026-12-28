@@ -900,6 +900,76 @@ assert_standard_axioms CIRISHolon.FirstOrder.centred_slope_near_mean
 assert_no_sorry CIRISHolon.FirstOrder.deriv_eq_mean
 assert_standard_axioms CIRISHolon.FirstOrder.deriv_eq_mean
 
+-- The hand of each corner derived from the beat, the one setting of the second weak bit that makes the
+-- sixteen a family with those hands, which hands allow one at all, and what a read has to see for it
+-- (CIRISHolon.CornerHands). Its thirty-three main theorems; the sweep above holds every name.
+assert_no_sorry CIRISHolon.CornerHands.frame_leaves
+assert_standard_axioms CIRISHolon.CornerHands.frame_leaves
+assert_no_sorry CIRISHolon.CornerHands.beat_leaves
+assert_standard_axioms CIRISHolon.CornerHands.beat_leaves
+assert_no_sorry CIRISHolon.CornerHands.velocity_det
+assert_standard_axioms CIRISHolon.CornerHands.velocity_det
+assert_no_sorry CIRISHolon.CornerHands.frame_det
+assert_standard_axioms CIRISHolon.CornerHands.frame_det
+assert_no_sorry CIRISHolon.CornerHands.hand_is_the_beats
+assert_standard_axioms CIRISHolon.CornerHands.hand_is_the_beats
+assert_no_sorry CIRISHolon.CornerHands.frameHand_is_the_frames
+assert_standard_axioms CIRISHolon.CornerHands.frameHand_is_the_frames
+assert_no_sorry CIRISHolon.CornerHands.rate_det_neg
+assert_standard_axioms CIRISHolon.CornerHands.rate_det_neg
+assert_no_sorry CIRISHolon.CornerHands.corners_derived
+assert_standard_axioms CIRISHolon.CornerHands.corners_derived
+assert_no_sorry CIRISHolon.CornerHands.family_is_smGen
+assert_standard_axioms CIRISHolon.CornerHands.family_is_smGen
+assert_no_sorry CIRISHolon.CornerHands.mem_picks
+assert_standard_axioms CIRISHolon.CornerHands.mem_picks
+assert_no_sorry CIRISHolon.CornerHands.reading_iff
+assert_standard_axioms CIRISHolon.CornerHands.reading_iff
+assert_no_sorry CIRISHolon.CornerHands.hand_reading
+assert_standard_axioms CIRISHolon.CornerHands.hand_reading
+assert_no_sorry CIRISHolon.CornerHands.hand_reading_mirror
+assert_standard_axioms CIRISHolon.CornerHands.hand_reading_mirror
+assert_no_sorry CIRISHolon.CornerHands.charge_free
+assert_standard_axioms CIRISHolon.CornerHands.charge_free
+assert_no_sorry CIRISHolon.CornerHands.told_all
+assert_standard_axioms CIRISHolon.CornerHands.told_all
+assert_no_sorry CIRISHolon.CornerHands.hands_allow_iff
+assert_standard_axioms CIRISHolon.CornerHands.hands_allow_iff
+assert_no_sorry CIRISHolon.CornerHands.one_setting
+assert_standard_axioms CIRISHolon.CornerHands.one_setting
+assert_no_sorry CIRISHolon.CornerHands.mirror_is_the_other_hand
+assert_standard_axioms CIRISHolon.CornerHands.mirror_is_the_other_hand
+assert_no_sorry CIRISHolon.CornerHands.beat_passes
+assert_standard_axioms CIRISHolon.CornerHands.beat_passes
+assert_no_sorry CIRISHolon.CornerHands.frame_fails
+assert_standard_axioms CIRISHolon.CornerHands.frame_fails
+assert_no_sorry CIRISHolon.CornerHands.frame_no_family
+assert_standard_axioms CIRISHolon.CornerHands.frame_no_family
+assert_no_sorry CIRISHolon.CornerHands.parity_no_family
+assert_standard_axioms CIRISHolon.CornerHands.parity_no_family
+assert_no_sorry CIRISHolon.CornerHands.hands_40
+assert_standard_axioms CIRISHolon.CornerHands.hands_40
+assert_no_sorry CIRISHolon.CornerHands.paper_rule_sums
+assert_standard_axioms CIRISHolon.CornerHands.paper_rule_sums
+assert_no_sorry CIRISHolon.CornerHands.hand_rule_sums
+assert_standard_axioms CIRISHolon.CornerHands.hand_rule_sums
+assert_no_sorry CIRISHolon.CornerHands.paper_rule_no_family
+assert_standard_axioms CIRISHolon.CornerHands.paper_rule_no_family
+assert_no_sorry CIRISHolon.CornerHands.product_is_the_hand
+assert_standard_axioms CIRISHolon.CornerHands.product_is_the_hand
+assert_no_sorry CIRISHolon.CornerHands.hand_rule_is_the_turning
+assert_standard_axioms CIRISHolon.CornerHands.hand_rule_is_the_turning
+assert_no_sorry CIRISHolon.CornerHands.hand_weak
+assert_standard_axioms CIRISHolon.CornerHands.hand_weak
+assert_no_sorry CIRISHolon.CornerHands.rules_agree
+assert_standard_axioms CIRISHolon.CornerHands.rules_agree
+assert_no_sorry CIRISHolon.CornerHands.written_once
+assert_standard_axioms CIRISHolon.CornerHands.written_once
+assert_no_sorry CIRISHolon.CornerHands.value_does_not_tell
+assert_standard_axioms CIRISHolon.CornerHands.value_does_not_tell
+assert_no_sorry CIRISHolon.CornerHands.read_today
+assert_standard_axioms CIRISHolon.CornerHands.read_today
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

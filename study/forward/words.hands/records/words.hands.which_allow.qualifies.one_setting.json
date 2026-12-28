@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.hands.which_allow.qualifies.one_setting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.hands.which_allow"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "words.hands.one_setting"
+ },
+ "because": "Of the 256 lists of hands 40 allow a family, so the beat's passing is a weak test by itself."
+}

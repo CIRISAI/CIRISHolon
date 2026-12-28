@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.hands.use.a12.read_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.hands.read_owed"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "Until then the hand rule is what the sixteen need, and not what the walk is shown to do."
+}

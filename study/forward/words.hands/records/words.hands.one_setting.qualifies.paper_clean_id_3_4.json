@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.hands.one_setting.qualifies.paper_clean_id_3_4",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.hands.one_setting"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "paper.clean.id.3_4"
+ },
+ "because": "Sixteen states at the corners are a generation by the hand rule. By the paper's rule they are one where a word is a label and not a corner."
+}

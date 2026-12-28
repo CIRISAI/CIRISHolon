@@ -31783,6 +31783,7 @@
 {"from":"sha-256:bc461703ab4c104ba8c487f2cc272775abede4affb566b94038c18cf1a9758fa","to":"path:lean/CIRISHolon/NuMember.lean, masses_at_m1, lines 158-170","kind":"file","role":"named at 664868fe","source":"predict.de_nu1.sum_sigma_given_link"}
 {"from":"sha-256:bc56dce4d14555b3b7de44269ce484138faf3e7a9988d761ab58790d2b2474ea","to":"path:conformance/scene/presencegen2/presencegen2.py","kind":"file","role":"named at f07a5ee61d7e","source":"holon/files.jsonl"}
 {"from":"sha-256:bc7099e73201c02451cf0adfd7ed95b5494b4e2be7530671d9d74c652d97aac1","to":"path:conformance/gravity/GRAVITY_BRIDGE5_PREREG.md","kind":"file","role":"named at d8352b056779","source":"holon/files.jsonl"}
+{"from":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","to":"path:lean/CIRISHolon/CornerHands.lean","kind":"file","role":"named at cf9ac4f84ad2","source":"words.hands.derived"}
 {"from":"sha-256:bc8f23c295c0fc671a900c706c0b3ebf5315a46540615f8f77af38078a7a880c","to":"path:engine/crates/holon-unify/tests/order_limit.rs","kind":"file","role":"named at bbba937dd4e2","source":"holon/files.jsonl"}
 {"from":"sha-256:bca03caac6f307a0540de274578b9071a8d51ec56bb173077949e45de77dbac4","to":"path:conformance/omega/ARRAY_DRIVE1_AMEND2.md","kind":"file","role":"named at d86d782c6fa4","source":"holon/files.jsonl"}
 {"from":"sha-256:bca7d58b83f36cb84cb8fc325d75401a59501a125a7f60873864727e8778a96d","to":"path:conformance/unify/hand1_runs/DRIVE2_COST.txt","kind":"file","role":"named at c7f4476cb496","source":"holon/files.jsonl"}
@@ -37095,6 +37096,40 @@
 {"from":"weak.reties.thm.tower.rank_one_every_class","to":"theorem:Tower.rank_one_every_class","kind":"proof","role":"lean/CIRISHolon/Tower.lean, rank_one_every_class, line 393, at c82d662e4b61","source":"weak.reties.thm.tower.rank_one_every_class"}
 {"from":"weak.reties.thm.tower.rank_one_every_class","to":"theorem:Tower.rank_one_every_class","kind":"source","role":"lean/CIRISHolon/Tower.lean, rank_one_every_class, line 393, at c82d662e4b61","source":"weak.reties.thm.tower.rank_one_every_class"}
 {"from":"weak.reties.thm.tower.rank_one_every_class","to":"task:A10","kind":"use","role":"premise","source":"weak.reties.r3.use.a10.rank_one_every_class"}
+{"from":"words.hands.derived","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.derived"}
+{"from":"words.hands.derived","to":"conformance.unify.generations1.s2","kind":"link","role":"supports","source":"words.hands.derived.supports.conformance_unify_generations1_s2"}
+{"from":"words.hands.derived","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"proof","role":"frame_leaves, beat_leaves, velocity_det, hand_is_the_beats, corners_derived ...","source":"words.hands.derived"}
+{"from":"words.hands.derived","to":"paper.clean.def.1_5","kind":"rests_on","role":"record","source":"words.hands.derived"}
+{"from":"words.hands.derived","to":"paper.clean.def.1_7","kind":"rests_on","role":"record","source":"words.hands.derived"}
+{"from":"words.hands.derived","to":"task:A12","kind":"use","role":"premise","source":"words.hands.use.a12.derived"}
+{"from":"words.hands.derived.supports.conformance_unify_generations1_s2","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.derived.supports.conformance_unify_generations1_s2"}
+{"from":"words.hands.one_setting","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.one_setting"}
+{"from":"words.hands.one_setting","to":"paper.clean.id.3_4","kind":"link","role":"qualifies","source":"words.hands.one_setting.qualifies.paper_clean_id_3_4"}
+{"from":"words.hands.one_setting","to":"paper.clean.thm.4_10","kind":"link","role":"qualifies","source":"words.hands.one_setting.qualifies.paper_clean_thm_4_10"}
+{"from":"words.hands.one_setting","to":"words.hands.read_owed","kind":"link","role":"led_to","source":"words.hands.one_setting.led_to.read_owed"}
+{"from":"words.hands.one_setting","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"proof","role":"hand_reading, hand_reading_mirror, product_is_the_hand, written_once, ...","source":"words.hands.one_setting"}
+{"from":"words.hands.one_setting","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"words.hands.one_setting"}
+{"from":"words.hands.one_setting","to":"paper.clean.thm.4_9","kind":"rests_on","role":"record","source":"words.hands.one_setting"}
+{"from":"words.hands.one_setting","to":"words.hands.derived","kind":"rests_on","role":"record","source":"words.hands.one_setting"}
+{"from":"words.hands.one_setting","to":"task:A12","kind":"use","role":"premise","source":"words.hands.use.a12.one_setting"}
+{"from":"words.hands.one_setting.led_to.read_owed","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.one_setting.led_to.read_owed"}
+{"from":"words.hands.one_setting.qualifies.paper_clean_id_3_4","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.one_setting.qualifies.paper_clean_id_3_4"}
+{"from":"words.hands.one_setting.qualifies.paper_clean_thm_4_10","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.one_setting.qualifies.paper_clean_thm_4_10"}
+{"from":"words.hands.read_owed","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.read_owed"}
+{"from":"words.hands.read_owed","to":"words.hands.one_setting","kind":"rests_on","role":"record","source":"words.hands.read_owed"}
+{"from":"words.hands.read_owed","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"source","role":"value_does_not_tell and read_today, with no sorry; the axioms are propext, ...","source":"words.hands.read_owed"}
+{"from":"words.hands.read_owed","to":"task:A12","kind":"use","role":"limit","source":"words.hands.use.a12.read_owed"}
+{"from":"words.hands.use.a12.derived","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.derived"}
+{"from":"words.hands.use.a12.one_setting","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.one_setting"}
+{"from":"words.hands.use.a12.read_owed","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.read_owed"}
+{"from":"words.hands.use.a12.which_allow","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.which_allow"}
+{"from":"words.hands.which_allow","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.which_allow"}
+{"from":"words.hands.which_allow","to":"words.hands.one_setting","kind":"link","role":"qualifies","source":"words.hands.which_allow.qualifies.one_setting"}
+{"from":"words.hands.which_allow","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"proof","role":"hands_allow_iff, one_setting, charge_free, beat_passes, frame_no_family, ...","source":"words.hands.which_allow"}
+{"from":"words.hands.which_allow","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"words.hands.which_allow"}
+{"from":"words.hands.which_allow","to":"words.hands.derived","kind":"rests_on","role":"record","source":"words.hands.which_allow"}
+{"from":"words.hands.which_allow","to":"task:A12","kind":"use","role":"limit","source":"words.hands.use.a12.which_allow"}
+{"from":"words.hands.which_allow.qualifies.one_setting","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.which_allow.qualifies.one_setting"}
 {"from":"words.so10.forced.choice.classes","to":"experiment:words.so10.forced","kind":"experiment","role":"forward","source":"words.so10.forced.choice.classes"}
 {"from":"words.so10.forced.choice.classes","to":"place:CIRISAI/CIRISHolon@21dca5a84dd1:conformance/unify/SO10_FORCED_STAKE.md#section 1 part 2, rules CLASS, PREFIX and WIDE","kind":"source","role":"place","source":"words.so10.forced.choice.classes"}
 {"from":"words.so10.forced.choice.gates","to":"experiment:words.so10.forced","kind":"experiment","role":"forward","source":"words.so10.forced.choice.gates"}

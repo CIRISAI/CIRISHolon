@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.hands.use.a12.one_setting",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.hands.one_setting"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "The second weak bit that a state at a corner has to have, if the sixteen states are one family and each has the hand of its corner."
+}

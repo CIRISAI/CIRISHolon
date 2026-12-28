@@ -1,0 +1,2 @@
+600 waters, law 7 on crowd1.wasm, spread, 240 K, side 22.2, 5.0 fs, coins, seed 1002, widths own over 200 steps, four baths held over 1 ps, the baths' noise 10 and 40 a ps, the gap every 20 steps, the density by its cells
+   2.5 ps  0.9401 g/cm3  -48.263 kJ/mol  240.4 K  places at 231.9 K  heats 240.6 241.6 241.0 241.4 K  gap 3.9541 kJ/mol  widths 0.0302 0.1447 0.0883 0.1063  springs 0.4121 kJ/mol  push 150 MPa  55 s

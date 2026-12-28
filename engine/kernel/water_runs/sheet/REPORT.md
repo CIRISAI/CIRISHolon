@@ -17,7 +17,7 @@ the kernel's own water under law 7; real water is not set beside any of them her
 | the pass's module | `water_runs/sheet/kernel_row5e.wasm` | the book laid over the fork, 5,301 pages |
 | the gate, the faults, the cost | `gate5e.mjs`, `plants5e.mjs`, `step_time5e.mjs` | green; the faults in part 3 |
 | the pair's second virial | `virial5e.mjs`, `water_runs/sheet/B.json` | part 5 |
-| the pass | `water_runs/sheet/pass.list`, `walk.sh`, `places5e.json`, `pass/` | walking, part 4 |
+| the pass | `water_runs/sheet/pass.list`, `walk.sh`, `places5e.json`, `pass/` | held for the baths, part 4 |
 
 The fork keeps 17 words: four sums a kind (travel, and the turnings about the molecule's own x, y, z) and the count
 of their passes. `g_read(28)` to `g_read(44)` give them. No place, velocity or push moves by them.
@@ -92,10 +92,35 @@ A unit's file gains `kept`: the seed, the passes and the steps, and for every ba
 places' own temperature, the temperature of the own widths, `K` a molecule, each kind's mean spring and mean square
 of width, the four heats, the count's own part and S7's ratio.
 
-| unit | state |
-|---|---|
-| `R3:5:0`, `R3:5:1`, `R3:10:0`, `R3:10:1` | walking since 23:48 UTC, 27 December |
-| the other 48 | waiting |
+**The pass is held.** The leading session's word of 27 December, 23:22 and 23:57 UTC: the spread walk's baths
+change, and no unit walks before the tier's fourth edition is named (machine 15, `claude/water-runs-15`; the notes
+`BATHS.md` and `BATHS2.md`). The two messages reached this machine at 00:06 UTC on 28 December. Four units had begun
+at 23:48 on the second edition's baths: `R3:5:0`, `R3:5:1`, `R3:10:0` and `R3:10:1`. They are stopped and their
+lines are taken out; no record of them stands. All 52 units wait.
+
+What stands ready for the fourth edition:
+
+- Every line of `pass.list` carries `--bath 10,40`, the rates a ps of travel's bath and of the turnings'. A unit calls
+  `g_noise` with them after `g_baths` and writes them as `kept.noise`. A module without the call refuses the unit;
+  `--bath 0,0` walks the second edition's baths on it.
+- The fork's own change to `9z_spread5.wat` is 89 lines, the 17 kept words and their sums in the pass. A three-way
+  join of the third edition's source into it leaves six places to settle by hand: four in the opening comment and two
+  at the file's end. The kept sums are read in the pass, which the new step does not move.
+- When the edition is named: its sources into `src_s5e/`, the referee's flag beside its `g_noise`, the pins, the
+  module, the gate read again whole with its faults, then the pass.
+
+**How another machine walks a share.** A line of `pass.list` is one whole unit, so a share by line number is whole
+units. From `engine/kernel` on this branch: `bash water_runs/sheet/walk.sh 4 SHARE OF` walks the lines whose number,
+from 0, leaves SHARE when divided by OF, four at once. It needs `water_runs/sheet/kernel_row5e.wasm`,
+`places5e.json`, `pass/clock.json`, `pass/R1.json` and `pass/warm.json`, all on the branch, and Node alone. A unit's
+record goes to `water_runs/sheet/pass/<unit>.json` with `<unit>.txt` and, for a unit of `press5v.mjs`, `<unit>.done`;
+those three are what a machine commits. `R1w` (the ten columns read together), `melt5e.mjs` and `readings5e.mjs` run
+on one machine once every record stands in one folder.
+
+**A unit's cost.** A step of the spread walk costs 91 ms of one processor for 600 molecules (S8), 2.04 of the
+classical step. On the second edition `R3:5:0` read its first temperature, 500 K, within 16 minutes of its start, beside two
+others. No whole unit of the pass is timed. By the spans of the classical pass at 2.04 times its cost the 52 units
+take 60 processor hours; the fourth edition's second SHAKE adds up to a tenth (`BATHS2.md`, N5's bar).
 
 Short trials of each kind of unit, at 3% of the spans, on this machine:
 
@@ -142,7 +167,9 @@ the second order of a width, and the curvature needs no round. This is a choice 
 3. S4's third part, the builder's bytes on the classical readings, is read with the sheet and not in the gate.
 4. E0's line on `pin5g`'s records is the referee's test `kernel5e_ref` (b), and the gate reads the files' digests.
 5. `B`'s springs are the pair's curvatures (part 5).
-6. The second whole run of the gate is owed (part 2).
+6. The second whole run of the gate is owed (part 2); it is made on the fourth edition.
+7. Every unit takes `--bath`, the leading session's word after the brief (part 4). On the module as it stands the
+   gate's lines that walk a unit need `--bath 0,0`.
 
 ## 7. Where the sheet's files stand
 

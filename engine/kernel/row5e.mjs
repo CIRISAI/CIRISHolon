@@ -20,6 +20,8 @@
 //                  call of the spread; a,b,c,d, one width a kind for all, in angstrom^2 and rad^2
 //   --keep N       the steps a molecule's own sums are kept over; 200
 //   --hold PS      the four baths' hold; 1
+//   --bath g0,g1   the rates a ps at which the four baths draw noise, travel's and the turnings' (g_noise, the
+//                  tier's fourth edition); 10,40. A module without the call takes 0,0 alone
 // No number of this file is read from water.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -40,13 +42,14 @@ const WASM = process.argv[process.argv.indexOf('--wasm') + 1], SCALE = Number(fl
 export const MODE = flag('--spread', 'own'), KEEP = Number(flag('--keep', 200)), HOLD = Number(flag('--hold', 1));
 // the bath's time under the spread, ps; the coldest bath at which the spread begins, K; the looks before the walk's
 // own temperature is taken from the walk
+export const NOISE = flag('--bath', '10,40').split(',').map(Number);
 export const BATH = 0.05, COLDEST = 200.0, LOOKS_FIRST = 25;
 // a column that has taken no step walks START ps as it stood under its first bath before the spread begins: a
 // lattice heated at once to 750 K under the spread falls at its 44th step
 export const START = 4.0;
 const SHEET = 'water_runs/sheet';
 const VALUED = ['--out', '--scale', '--wasm', '--layings', '--fronts', '--press', '--places', '--nice', '--workers',
-  '--only', '--row', '--module', '--law', '--spread', '--keep', '--hold', '--t0', '--join', '--block', '--steps'];
+  '--only', '--row', '--module', '--law', '--spread', '--keep', '--hold', '--bath', '--t0', '--join', '--block', '--steps'];
 export const UNIT = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1])) ?? '';
 // the planted faults name a planted copy of the arithmetic by KEPT5E
 const E = await import(process.env.KEPT5E ?? './kept5e.mjs');
@@ -109,7 +112,13 @@ Own.prototype.bath = function bath(on, T) {
     this.k('m_set_bath', on, T, BATH);
     if (own) this.g('g_own', 0, 1, T * ratio, KEEP);
     else if (!last) this.g('g_widths', 0, ...MODE.split(',').map(Number));
-    if (!last) this.g('g_baths', 0, 1, HOLD);
+    if (!last) {
+      this.g('g_baths', 0, 1, HOLD);
+      if (NOISE[0] !== 0 || NOISE[1] !== 0) {
+        if (!X.g_noise) throw new Error(`${UNIT}: the module has no g_noise and --bath asks ${NOISE.join(',')}`);
+        this.g('g_noise', 0, NOISE[0], NOISE[1]);
+      }
+    }
   }
   if (!last) { this.g('g_every', 0, ASK.every); this.g('g_mode', 0, ASK.mode); s.mode = ASK.mode; }
   s.seg = { T, own: T * ratio, looks: 0, sum: 0.0, blocks: [] }; s.segments.push(s.seg);
@@ -154,6 +163,7 @@ Own.prototype.seal = function seal() {
     throw new Error(`${UNIT}: ${passes} passes of the spread over ${s.steps} steps`);
   }
   return { ...its, kept: { spread: MODE, seed: s.seed, keep: KEEP, hold: HOLD, bath: MODE === 'zero' ? 0.5 : BATH,
+    noise: MODE === 'zero' ? [0, 0] : NOISE,
     every: ASK.every, mode: s.mode, passes, steps: s.steps, g_digest: S5.hex64(this.X.g_digest()),
     mass: s.body.mass, hbar: s.body.hbar, segments: s.segments.map(({ T, own, looks, sum, blocks }) => ({ T, own,
       ratio: looks ? sum / looks : null, blocks })) } };
@@ -315,8 +325,10 @@ if (isMe) {
     // a line a unit, its command whole, from engine/kernel; the record is water_runs/sheet/pass/<unit>.json
     list: () => units(JSON.parse(fs.readFileSync(resolve(flag('--places', join(RUNS, 'places5e.json'))), 'utf8')))
       .forEach((u) => console.log(u.startsWith('W') ? `nice -n 19 node press5v.mjs ${u} --module ${SHEET}/`
-        + `kernel_row5e.wasm --law row5e.mjs --row ${SHEET}/pass --places ${SHEET}/places5e.json --out ${SHEET}/pass`
-        : `nice -n 19 node row5e.mjs ${u} --out ${SHEET}/pass --wasm ${SHEET}/kernel_row5e.wasm`)) };
+        + `kernel_row5e.wasm --law row5e.mjs --row ${SHEET}/pass --places ${SHEET}/places5e.json --out ${SHEET}/pass `
+        + `--bath ${NOISE.join(',')}`
+        : `nice -n 19 node row5e.mjs ${u} --out ${SHEET}/pass --wasm ${SHEET}/kernel_row5e.wasm `
+        + `--bath ${NOISE.join(',')}`)) };
   if (VERBS[UNIT]) await VERBS[UNIT]();
   else if (UNIT.startsWith('R1w:')) await wet(UNIT.slice(4));
   else if (UNIT.startsWith('F:')) free(UNIT.slice(2));

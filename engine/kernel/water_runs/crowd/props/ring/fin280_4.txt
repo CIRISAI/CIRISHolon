@@ -1,2 +1,6 @@
 fin280_4: 600 molecules, law 7, 8 copies at 280 K, 5 fs, 8 inner steps, bath 1 a ps, side 29.5 A, heights times 1, seed 58, hbar 0.0635077992885752 kJ/mol ps
    1 ps  0.9873 g/cm3  U -42.851  K 8.716 (springs 23.502) kJ/mol  speeds 201.5 K  push -78.8 MPa  45 s  the H's spread 0.1169 A
+   2 ps  0.9655 g/cm3  U -42.237  K 9.094 (springs 14.812) kJ/mol  speeds 249.2 K  push -135.7 MPa  90 s  the H's spread 0.1314 A
+   3 ps  0.9664 g/cm3  U -42.069  K 9.283 (springs 11.080) kJ/mol  speeds 270.4 K  push -94.5 MPa  135 s  the H's spread 0.1381 A
+   4 ps  0.9700 g/cm3  U -41.908  K 9.297 (springs 10.035) kJ/mol  speeds 275.9 K  push -100.6 MPa  180 s  the H's spread 0.1398 A
+   5 ps  0.9845 g/cm3  U -42.030  K 9.369 (springs 9.150) kJ/mol  speeds 280.6 K  push -61.9 MPa  226 s  the H's spread 0.1412 A

@@ -2,6 +2,8 @@
 // The fluid's terms are of the density r, g/cm3, and of u = 300/T; s = r/(r + 0.1) is the share of a fluid's count
 // that its bound waters hold, which rises fast in thin steam and stands near 1 in the liquid. Ice's are of T and of
 // the volume a molecule, in cubic angstrom, from 31.
+// REGION names the part of the fluid that a density stands in: the function's error is formed for each part.
+export const REGION = (r) => (r < 0.2 ? 'thin' : r < 0.8 ? 'mid' : 'liquid');
 export const TERMS = {
   1: () => 1.0,
   r: (q) => q.r, r2: (q) => q.r * q.r, r3: (q) => q.r ** 3,
@@ -35,13 +37,13 @@ export function lay(terms, rows, y) {
 // every group left out once: the root mean square of what the function laid on the others misses its rows by. A
 // group is the rows of one walk, which share their spectrum's noise, so they are left out together.
 export function left(terms, rows, y, group) {
-  const names = [...new Set(rows.map(group))]; let s = 0.0, n = 0, most = 0.0;
+  const names = [...new Set(rows.map(group))], each = rows.map(() => 0.0); let s = 0.0, n = 0, most = 0.0;
   for (const g of names) {
     const keep = rows.map((q, i) => i).filter((i) => group(rows[i]) !== g);
     if (keep.length <= terms.length) return null;
     const f = lay(terms, keep.map((i) => rows[i]), keep.map((i) => y[i]));
     if (!f) return null;
-    rows.forEach((q, i) => { if (group(q) === g) { const d = value(f, q) - y[i]; s += d * d; n++; most = Math.max(most, Math.abs(d)); } });
+    rows.forEach((q, i) => { if (group(q) === g) { const d = value(f, q) - y[i]; s += d * d; n++; most = Math.max(most, Math.abs(d)); each[i] = d; } });
   }
-  return { rms: Math.sqrt(s / n), most };
+  return { rms: Math.sqrt(s / n), most, each };
 }

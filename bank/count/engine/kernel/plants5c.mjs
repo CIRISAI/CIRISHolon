@@ -8,7 +8,7 @@
 //   --walks DIR FILE  G1 and G2 too: DIR is the folder of `node row5s.mjs fold DIR`, and FILE the walks that
 //                     `node gate5c.mjs --walk MODULE --heard FILE` kept. Each fault is built once more on law 7 and
 //                     weighs the kept sums. Without it the gate runs with --no-walk, and the tests named G1 and G2
-//                     in a row are not asked of it. --ps N is the span of FILE's walks where it is not 60 ps.
+//                     in a row are not asked of it. --ps N is the span of FILE's walks where it is not 120 ps.
 // A row is the fault's name, the brief's words, the tests that are red for it, and the edit: each text as it stands
 // and the text in its place. Two modules are gated side by side, and with --one a single one at a time.
 import fs from 'node:fs';

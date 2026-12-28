@@ -4,11 +4,15 @@ Worktree: /tmp/claude-0/s/584917408965/scratchpad/wt/page (uncommitted, nothing 
 Scratch: /tmp/claude-0/s/584917408965/scratchpad/tmp/gap/build/zoom (logs/, trial1/, shots_phone/, shots_wide/,
 shots_tree/).
 
-State at this edit (23:35 UTC): steps 1 to 6 done. The runs' check and the page's gate are green on the final
-files, the fluid's seven planted faults are caught on the final files, and the phone dive and the wide dive end in
-molecules of supercritical water and their pictures were looked at. WAITING IN THE QUEUE AT THIS EDIT, NOT BEGUN:
-a third dive, by the tree's own `t_zoom.cjs` (its first try ended at once: my script gave the page no time to
-start).
+State at this edit (00:13 UTC on 2026-12-28): steps 1 to 6 done. The runs' check and the page's gate are green on
+the final files, the fluid's seven planted faults are caught on the final files, and the phone dive and the wide
+dive end in molecules of supercritical water and their pictures were looked at. WAITING IN THE QUEUE AT THIS EDIT,
+NOT BEGUN: a third dive, by the tree's own `t_zoom.cjs` at 1000 x 760, with one read of the engine after it in
+the same slot (runner pid 8299, waiting since 22:52 UTC behind two older waiters; its list is trial1/worker.sh,
+its marks go to logs/worker.txt, the dive's log to logs/dive_tree_run.txt, its pictures to shots_tree/, the
+read's log to logs/boil_9_690_100.txt). The dive's first try ended at once, because my script read the page's
+state before the page had started (logs/dive_tree_failed_no_wait.txt); a 13 s run with a wait of 8 s first reads
+the page with no page error (logs/dive_tree_hook.txt).
 
 ## Found first (the lead should know)
 
@@ -130,8 +134,13 @@ in the log, and a later look (d_later.png).
 ## What reads wrongly on the page (none mended; each is the lead's to decide)
 
 (a) **The fluid's badge is cut on a phone** (found first, 4). At 390 px the last letter goes; at 360 px about
-    six letters go. Ways out: let the badge wrap on narrow windows, a smaller type there, a shorter badge, or a
-    true ellipsis on the text.
+    six letters go. The pill's style asks for an ellipsis (`.ui-open`: `text-overflow: ellipsis`), and none is
+    drawn, because the pill is a flex box and the words are a span in it. A trial of the page's own style and
+    button alone (trial1/badge.cjs, 2 s; pictures in shots_badge/, the three at 390 px looked at): as it is, the
+    words ask 342 px and the pill leaves 327 px; with `#phase-badge { min-width: 0; overflow: hidden;
+    text-overflow: ellipsis; }` the badge ends "... 0.25 ps A SE..."; with `@media (max-width: 430px) {
+    #ui-info-open { white-space: normal; border-radius: 14px; text-align: left; } }` it takes two lines, "SECOND"
+    on the second, in a pill 44 px high. Neither is applied.
 (b) **The fluid is named by temperature alone, and its words speak of 218 atm.** `isFluid(part, T)` in
     cube-molecules.js is true for water or steam at 650 K or more, whatever the pressure, and index.html line 975
     then names it "supercritical water" and line 1025 prints "Over 647 K and 218 atm water and steam are one
@@ -139,7 +148,10 @@ in the log, and a later look (d_later.png).
     range reaches down to 1 kg/m3, which is 2.95 atm at 650 K for real water; by IAPWS-95 a fluid lighter than
     185 kg/m3 at 650 K, 133 kg/m3 at 665 K or 107 kg/m3 at 690 K is under 218 atm (trial with the tree's
     k5/iapws95.mjs). For such a cell the page says "supercritical water" and "Over 647 K and 218 atm" beside a
-    pressure under 218 atm. Only a steam part gets there: a water part over 650 K weighs 322 kg/m3 or more and is
+    pressure under 218 atm. Three of the 17 runs are of such states (`atoms/more/fluid_real.txt`): 650 K and
+    100 kg/m3 (real water 179 atm, the model 160 atm), 650 K and 1 kg/m3 (2.95 atm) and 690 K and 1 kg/m3
+    (3.13 atm). The page's own rule, asked directly: steam at 650 K and 40 kg/m3 is "shown as the fluid, begun
+    from steam". Only a steam part gets there: a water part over 650 K weighs 322 kg/m3 or more and is
     over 225 atm. In both dives and in my three reads of the engine the fluid was over 218 atm; a read of a hot
     floor under a low pressure (the Boil scene with the floor at 690 K and the slider at 100 atm) was not run.
     Ways out: say "Over 647 K water and steam are one fluid", as the refusal's text does already, and name a cell
@@ -162,7 +174,10 @@ in the log, and a later look (d_later.png).
     at the slider's end a dive is refused for every cell over 690.0 K, with its reason. Runs at 700 K would give
     the range a margin; that is new work.
 (g) Thin hot steam is refused where cooler steam is shown: steam at 650 K to 690 K under 1 kg/m3 (under 3 atm) is
-    outside the fluid's range, while steam at 640 K and 0.005 kg/m3 is inside the steam's.
+    outside the fluid's range, while steam at 640 K and 0.005 kg/m3 is inside the steam's. The page's own rule,
+    asked directly: steam at 660 K and 0.5 kg/m3 is refused ("No molecules are shown for this fluid"), steam at
+    630 K and 0.005 kg/m3 is shown, and steam at 645 K and 30 kg/m3 is refused as steam (no run from 640 K to
+    650 K).
 (h) Older than the lead's edits, in every molecule view: the readout's first words still say "It is drawn by the
     kernel's heat clock ... The view is 27 cells across, each 1.86 nm wide" over a picture of molecules 2.97 nm
     wide.
@@ -174,9 +189,9 @@ in the log, and a later look (d_later.png).
 
 ## Files (the worktree; nothing committed)
 
-`git diff --stat`: 7 files changed, 116 insertions(+), 30 deletions(-).
+`git diff --stat`: 7 files changed, 117 insertions(+), 30 deletions(-).
 
-    conformance/water_observatory/cube_port/README.md                                          | 22
+    conformance/water_observatory/cube_port/README.md                                          | 23
     conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/atoms/check_runs.mjs | 16
     conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/atoms/runs.list      | 17
     conformance/water_observatory/cube_port/pages_wip/docs/water-cube-engine/t_smoke_plants.mjs   | 26

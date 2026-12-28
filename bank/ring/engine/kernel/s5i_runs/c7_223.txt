@@ -1,0 +1,22 @@
+c7_223: 600 molecules, law 7, the classical walk at 240 K, 5 fs, every look whole, the law's bath, side 22.3 A, hbar 0.0635077992885752 kJ/mol ps
+   1 ps  0.9472 g/cm3  U -52.853  K 6.016 kJ/mol  speeds 241.2 K  push -9.0 MPa  10 s
+   2 ps  0.9137 g/cm3  U -52.724  K 5.983 kJ/mol  speeds 239.9 K  push -195.2 MPa  18 s
+   3 ps  0.9392 g/cm3  U -53.162  K 6.007 kJ/mol  speeds 240.8 K  push -60.5 MPa  26 s
+   4 ps  0.9179 g/cm3  U -53.052  K 6.018 kJ/mol  speeds 241.3 K  push -168.9 MPa  34 s
+   5 ps  0.9360 g/cm3  U -53.277  K 5.974 kJ/mol  speeds 239.5 K  push -84.1 MPa  41 s  heard: 360 molecules, the count adds 4.962 kJ/mol to the free energy and 8.732 to the energy, of it 4 copies 0.848 and 0.774, 8 copies 0.957 and 0.932; as heard 5.189, the count's own 5.189
+   6 ps  0.9199 g/cm3  U -53.228  K 5.992 kJ/mol  speeds 240.2 K  push -121.2 MPa  50 s
+   7 ps  0.9305 g/cm3  U -53.348  K 5.989 kJ/mol  speeds 240.1 K  push -81.7 MPa  58 s
+   8 ps  0.9244 g/cm3  U -53.236  K 6.011 kJ/mol  speeds 241.0 K  push -148.6 MPa  66 s
+   9 ps  0.9274 g/cm3  U -53.302  K 5.983 kJ/mol  speeds 239.9 K  push -125.9 MPa  75 s
+  10 ps  0.9266 g/cm3  U -53.210  K 5.960 kJ/mol  speeds 238.9 K  push -116.8 MPa  83 s  heard: 360 molecules, the count adds 4.891 kJ/mol to the free energy and 8.617 to the energy, of it 4 copies 0.849 and 0.775, 8 copies 0.958 and 0.933; as heard 5.112, the count's own 5.112
+  11 ps  0.9263 g/cm3  U -53.372  K 5.985 kJ/mol  speeds 239.9 K  push -155.4 MPa  91 s
+  12 ps  0.9290 g/cm3  U -53.377  K 6.003 kJ/mol  speeds 240.6 K  push -114.4 MPa  99 s
+  13 ps  0.9229 g/cm3  U -53.417  K 5.985 kJ/mol  speeds 239.9 K  push -136.3 MPa  107 s
+  14 ps  0.9299 g/cm3  U -53.429  K 5.999 kJ/mol  speeds 240.5 K  push -75.3 MPa  116 s
+  15 ps  0.9207 g/cm3  U -53.368  K 5.964 kJ/mol  speeds 239.1 K  push -138.1 MPa  124 s  heard: 360 molecules, the count adds 4.907 kJ/mol to the free energy and 8.644 to the energy, of it 4 copies 0.849 and 0.775, 8 copies 0.958 and 0.932; as heard 5.130, the count's own 5.130
+  16 ps  0.9307 g/cm3  U -53.429  K 5.991 kJ/mol  speeds 240.2 K  push -72.5 MPa  132 s
+  17 ps  0.9200 g/cm3  U -53.381  K 5.975 kJ/mol  speeds 239.5 K  push -158.2 MPa  140 s
+  18 ps  0.9318 g/cm3  U -53.467  K 5.999 kJ/mol  speeds 240.5 K  push -64.6 MPa  148 s
+  19 ps  0.9194 g/cm3  U -53.444  K 6.010 kJ/mol  speeds 240.9 K  push -137.8 MPa  156 s
+  20 ps  0.9327 g/cm3  U -53.467  K 6.006 kJ/mol  speeds 240.8 K  push -74.2 MPa  164 s  heard: 360 molecules, the count adds 4.919 kJ/mol to the free energy and 8.665 to the energy, of it 4 copies 0.849 and 0.775, 8 copies 0.958 and 0.932; as heard 5.141, the count's own 5.141
+  21 ps  0.9182 g/cm3  U -53.359  K 5.979 kJ/mol  speeds 239.7 K  push -142.1 MPa  172 s

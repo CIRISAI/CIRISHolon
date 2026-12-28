@@ -33,7 +33,7 @@ readings wait for it.
 | the push there, MPa | −33 ± 4 | −72 ± 3 |
 | the side where nothing pushes, Å | 22.202 ± 0.009 | 22.141 ± 0.010 |
 | density there, g/cm³ | 0.9195 ± 0.0003 | 0.9251 ± 0.0006 |
-| the classical walk at 22.0 Å, g/cm³ | @@CQ@@ | 0.9497 ± 0.0012, 0.9513 and 0.9524 ± 0.0011 in three runs |
+| the classical walk at 22.0 Å, g/cm³ | 0.9513 ± 0.0004 | 0.9497 ± 0.0012, 0.9513 and 0.9524 ± 0.0011 in three runs |
 
 `node walk5g.mjs read --from 10` pools the logs of `s5g_runs/walks` past their first 10 ps, by blocks of 10 ps.
 The trial's 5 fs column is its own program run again at that step with its turnings as light as they are.
@@ -41,7 +41,7 @@ The trial's 5 fs column is its own program run again at that step with its turni
 ## The gate
 
 `node gate5g.mjs` reads @@GREEN@@ of 7, twice with equal lines but the cost's. `node plants5g.mjs` plants nine
-faults and the gate catches @@CAUGHT@@.
+faults and the gate catches nine of nine.
 
 | test | the bar | the reading | |
 |---|---|---|---|
@@ -92,15 +92,50 @@ it waits for S5c, which mends the count's step.
 
 ## The molecules' own widths
 
-@@OWN@@
+One walk of the published ice at 22.0 Å keeps each molecule's own four widths from its own springs (`oq240w220`,
+30 ps, read past 10 ps). The molecules' own widths, their mean a kind, are 0.0302 Å and 0.1454, 0.0885 and 0.1086 rad.
+They stand 1.003, 1.008, 1.005 and 1.008 of the trial's four, which its count gave. Part 6's bar is within 0.2 of 1,
+and it is met. The walk reads 0.9263 ± 0.0003 g/cm³, −54.958 ± 0.037 kJ/mol a molecule and a `V_s − V` of
+3.950 ± 0.009 kJ/mol, under the four factors. `node walk5g.mjs read` pools this walk with the two of the trial's
+widths in its line of the ice at rest; the gate reads T4 from the two of the trial's widths alone.
 
 ## Law 7
 
-@@LAW7@@
+One pair of walks of law 7's liquid stands under this module's four factors: 600 molecules in S5s's slab, a bath of
+300 K, 5 fs, three values, each molecule's own widths, 60 ps read past 20 ps by blocks of 10 ps
+(`node walk5g.mjs read --from 20`).
+
+| law 7's liquid, a bath of 300 K, one walk each | g/cm³ | kJ/mol a molecule | `V_s − V`, kJ/mol a molecule |
+|---|---|---|---|
+| the spread walk, `s300` | 0.9992 ± 0.0014 | −39.995 ± 0.029 | 2.287 ± 0.003 |
+| the classical walk beside it, `c300` | 1.0103 ± 0.0012 | −44.563 ± 0.013 | 2.594 ± 0.004 |
+
+The spread takes 1.09% off the density. The trial foretells 0.996 ± 0.003 g/cm³ beside a classical 1.007 ± 0.001. By
+the mean of two ends the spread adds 2.556 ± 0.003 kJ/mol a molecule to the free energy, the springs' own count of
+0.115 in it. The molecules' own widths, their mean a kind, are 0.0272 Å and 0.1375, 0.0833 and 0.1016 rad.
+
+**These are not law 7's readings.** They are one pair under the four factors, whose form misses T4's density on the
+ice. Three more pairs of the liquid and the ice at 240 K at two sides are not walked. Real water is not looked at:
+the walked number is not final.
 
 ## Planted faults
 
-@@PLANTS@@
+`node plants5g.mjs` builds the module with each fault and runs the gate without its walks and its cost. The gate
+catches nine of nine.
+
+| the fault | red |
+|---|---|
+| one side only | T0, T1, T2, T5 |
+| the moment not sent back | T0, T1 |
+| the turns about two axes with their widths changed over | T0, T4 |
+| the free width for all | T0, T2 |
+| the classical walk's own springs not read | T0, T2 |
+| one bath for all | T0, T5 |
+| a draw's key used twice | T0 |
+| the push with the spread stretched | T0, T4 |
+| the gap read at every pass | T0, T1 |
+
+T0 alone catches the key used twice: its draws are the gate's own whole numbers'.
 
 ## Reproduce
 

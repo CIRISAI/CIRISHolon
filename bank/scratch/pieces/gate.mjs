@@ -64,5 +64,13 @@ test("G8 the map's pairs' lines hold W15's rule", "law 7's map formed with W15's
   const e7 = HR.under(HR.law7(), frames), e = HR.under(rec, frames), d = frames.map((f, k) => (e[k] - e7[k]) - FR.wholeBox([rule], f)), bad = frames.map((f, k) => (e[k] - e7[k]) - FR.wholeBox([rule, two], f)), worst = Math.max(...d.map(Math.abs)), off = Math.max(...bad.map(Math.abs));
   return { pass: worst < 1e-4, read: `the record less the rule on three frames: ${d.map((x) => x.toExponential(1)).join(', ')} kJ/mol a molecule; the record's piece ${(e[0] - e7[0]).toFixed(4)} on the first`, fault: `the rule of two waters' arms counted in the rule and not in the record (${off.toExponential(1)} kJ/mol off)`, caught: !(off < 1e-4) };
 });
+// G9 the reader of a record's own walk finds a push planted on law 7's own boxes
+const WR = await import('./walk_read.mjs');
+test("G9 a record's walk read beside law 7's", "law 7's zero boxes of seeds 3 to 5 with 20 MPa planted on their walls' push, read beside seeds 0 to 2: +20 MPa within 3 of the reading's errors", () => {
+  const of = (b, add) => { const fs = L.framesOf(b).slice(0, 20); return { push: L.mean(fs.map((f) => 0.5 * (f.push[0] + f.push[1]))) + add, rho: L.mean(fs.map((f) => f.rho10)), e: L.mean(fs.map((f) => f.e10)) }; };
+  const zero = L.boxes().filter((b) => b.set === 'zero'), a = zero.filter((b) => b.seed < 3).map((b) => of(b, 0)), b = zero.filter((b) => b.seed >= 3).map((b) => of(b, 20));
+  const o = WR.readWalk({ zero: a }, { zero: b }).zero, bad = WR.readWalk({ zero: b }, { zero: a }).zero;
+  return { pass: Math.abs(o.dp - 20) < 3 * o.ep, read: `${o.dp.toFixed(2)} ± ${o.ep.toFixed(2)} MPa kept for +20 planted (three boxes each side, 10 ps kept each)`, fault: `law 7's boxes and the record's changed places (${bad.dp.toFixed(2)} MPa)`, caught: !(Math.abs(bad.dp - 20) < 3 * bad.ep) };
+});
 const ok = out.every((r) => r.pass && r.caught);
 console.log(ok ? `\ngate pieces: ok (${out.length} tests, each with its planted fault caught)` : `\ngate pieces: MISS (${out.filter((r) => !(r.pass && r.caught)).map((r) => r.name).join('; ')})`);

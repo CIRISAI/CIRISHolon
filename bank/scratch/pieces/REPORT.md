@@ -1,6 +1,6 @@
 # Line pieces: the small pieces heard on kept places (issue #551; tasks 1, 4, 5 of report electrons)
 
-State at 23:00 UTC: the gate is green; eighteen boxes stand (480 frames); the table is read. The queue is full (three slots, fourteen jobs of all lines, waits over an hour). One job of this line waits in it (`last.sh`): 1,440 more waters for the arms answering all at once, then the arms' words and the forming's doubt on the second batch of boxes. Rows that wait for it say so.
+State at 00:05 UTC on the next day: the gate is green (nine tests); eighteen boxes stand (480 frames); the table is read. The queue is full: its four slots are held and six jobs wait, the oldest first. This line's one job (`last.sh`) is the fifth by age and has waited over an hour. When it runs (about 32 min of a slot) it adds a last section to this file by itself: 1,440 more waters for the arms answering all at once, then the arms' words and the forming's doubt on the second batch of boxes. Rows that wait for it say so.
 
 Every number here is on trial (computed outside the tree). This line has no worktree: nothing is added to the tree.
 No number is chosen against measured water, and none is compared with it. Everything is classical, places at 294.7 K.
@@ -15,6 +15,9 @@ No number is chosen against measured water, and none is compared with it. Everyt
    −0.03 ± 0.02 kJ/mol; their push kept is not resolved (+46 ± 29 MPa on 720 waters), and first order does not hold them.
 5. The forming's own doubt of law 7 is ± 0.32 % of the density at one pressure; the triples carry ± 0.29 % of it.
    The small pieces not in law 7 that are resolved sum to +0.47 ± 0.07 %: the same size as the forming's doubt.
+6. W15's pairs enter the walk by a forming alone. Law 7's map formed with the rule's word in its pairs' rows reads the rule's
+   own on every kept frame within 4e-5 kJ/mol a molecule, and the kernel walks under the new record (`record_w15.bin`).
+   Its own walk between the walls is one command (`chainR.sh`); the queue was full, and it is not run.
 
 ## What is built (all in this folder)
 | file | what it does |
@@ -28,7 +31,9 @@ No number is chosen against measured water, and none is compared with it. Everyt
 | `doubt.mjs`, `doubt_read.mjs` | law 7 formed 30 times without one fold of its rows (`doubt_records.bin`), each heard on every kept frame |
 | `hear_own.mjs`, `drift.mjs`, `halves.mjs`, `walls.mjs`, `walls_arms.mjs` | the boxes' own readings: the walls' push (its slope is the stiffness), law 7's energy, the drift, the walls' test |
 | `hear_record.mjs` | a newly formed record of law 7's numbers heard as a piece: its energy less law 7's, before any walk of it |
-| `gate.mjs` | the gate, seven tests, each with a planted fault |
+| `form_rule.mjs`, `whole_rule.mjs` | law 7's map formed with a rule of the pairs' sums added to its pairs' rows: a new record (`record_w15.bin`, `record_w15_two.bin`); the rule heard on the whole box beside the record's piece |
+| `walk_record.mjs`, `t_boxrec.mjs`, `chainR.sh`, `walk_read.mjs` | a walk under a new record: `box.mjs` takes the record's file; the chain of six boxes a set between law 7's walls; its reader beside law 7's boxes |
+| `gate.mjs` | the gate, nine tests, each with a planted fault |
 | `table.mjs`, `finish.sh`, `report.py` | the table and this report |
 
 ## How a piece is heard (task 2)
@@ -43,7 +48,7 @@ own offset. b is the slope kept; f is what a quick squeeze answers. Errors leave
 first order is the piece and the sheet can carry it; where it is not, only a walk hears the piece.
 `node read.mjs FILE.jsonl` reads any file of lines {box, q, u: {piece: kJ/mol a molecule}, s: {piece: its slope in the spread}}.
 
-## Tests (the gate: `node gate.mjs` prints "gate pieces: ok (7 tests, each with its planted fault caught)")
+## Tests (the gate: `node gate.mjs` prints "gate pieces: ok (9 tests, each with its planted fault caught)")
 | test | bar (written before the run) | read | pass | planted fault, caught |
 |---|---|---|---|---|
 | G1 the reader finds a planted slope | within 3 of its errors of −0.2500 kJ/mol; 56.17 MPa a kJ/mol | −0.2252 ± 0.0144 (480 frames of 18 boxes); 56.17 | pass | densities mirrored: slope +0.2394 |
@@ -53,6 +58,8 @@ first order is the piece and the sheet can carry it; where it is not, only a wal
 | G5 law 7 formed whole; a kept frame's energy | 0 bytes of the record apart; the walk's energy within 0.001 kJ/mol | 0 bytes; −45.05526 for −45.05532 kJ/mol | pass | the densest set's walls: 1.527 off |
 | G6 the jackknife's doubt | equals the mean's standard error within 1e-12 | 0.816468 both | pass | the factor (g − 1)/g left out |
 | G7 a new record heard from a file | the record without fold 0, through a file, reads the doubt's own line on three frames within 1e-9 kJ/mol; law 7's own reads 0 | 0.0e+0; 0.0e+0 | pass | the record without fold 1 for fold 0: 6.1e-2 off |
+| G8 the map's pairs' lines hold W15's rule | law 7's map formed with W15's rule added to its pairs' rows reads, on three kept frames, law 7's energy and the rule's own within 1e-4 kJ/mol a molecule | 9.7e-6, 1.2e-5, 8.8e-6 | pass | the rule of two waters' arms counted in the rule and not in the record: 3.1e-2 off |
+| G9 a record's walk read beside law 7's | law 7's zero boxes of seeds 3 to 5 with 20 MPa planted on their walls' push, read beside seeds 0 to 2: +20 MPa within 3 of the reading's errors | +21.7 ± 3.6 MPa | pass | the two sides changed places: −21.7 MPa |
 | the walls do not reach the middle half (`walls.mjs`) | W15's pairs, the inner 150 less the outer 150 of the middle half: zero within 2 errors at 1.0119 g/cm3 and in its slope | −0.0010 ± 0.0016 kJ/mol (0.7); slope +0.008 ± 0.037 (0.2): +0.2 ± 1.0 MPa on the push kept | pass | the 150 at the walls for the outer 150: −0.036 kJ/mol, 16 errors |
 | the same for the arms, the densest set (`walls_arms.mjs`) | P1, W3 + O, the answer to every pair pull, W3 + R3: the inner 150 less the outer 150, each zero within 2 errors (6 boxes, 6 frames a box) | +0.007 ± 0.007 (1.0); +0.016 ± 0.011 (1.5); +0.006 ± 0.011 (0.6); −0.0004 ± 0.0076 (0.1) kJ/mol | pass | the 150 at the walls for the outer 150: −0.254 ± 0.019, 14 errors |
 | the places do not drift (outside the gate) | a box's second half less its first within 2 errors, for the layer's ln rho | −0.59 ± 0.28 %: 2.1 errors | miss | |
@@ -81,7 +88,7 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
 "Bend" is the curve's second number in its own errors. The last column is the answer to "the walk or only the sheet".
 | piece | in law 7 | energy, kJ/mol a molecule | push kept, MPa | density at one pressure, % | at still places, MPa | share kept | second order, kJ/mol | bend, errors | frames, boxes | enters |
 |---|---|---|---|---|---|---|---|---|---|---|
-| W15's pairs, the inner electrons and the light | no | −0.2398 ± 0.0012 ± 0.0019 | −7.1 ± 1.5 ± 0.3 | +0.31 ± 0.06 ± 0.01 | −38.1 ± 0.2 ± 0.3 | 0.19 | −0.0014 | -0.3 | 480, 18 | the sheet: first order holds; the walk when the pairs' lines carry it |
+| W15's pairs, the inner electrons and the light | no | −0.2398 ± 0.0012 ± 0.0019 | −7.1 ± 1.5 ± 0.3 | +0.31 ± 0.06 ± 0.01 | −38.1 ± 0.2 ± 0.3 | 0.19 | −0.0014 | -0.3 | 480, 18 | the walk by a new forming (the record stands); the sheet holds it too |
 |   of it the inner electrons | no | −0.3025 ± 0.0013 | −9.3 ± 1.6 | +0.40 ± 0.07 | −41.8 ± 0.2 | 0.22 | −0.0017 | -0.3 | 480, 18 |  |
 |   of it the light | no | +0.0669 ± 0.0001 | +2.0 ± 0.1 | −0.08 ± 0.01 | +2.8 ± 0.0 | 0.70 | −0.0000 | 0.1 | 480, 18 |  |
 | the arms' words of pairs | yes | −1.2969 ± 0.0079 | −36.7 ± 11.1 | +1.58 ± 0.48 | −94.0 ± 0.7 | 0.39 | −0.0383 | -0.5 | 240, 12 | in the walk |
@@ -91,7 +98,9 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
 | the arms, the answer to every pair pull at once | but for R3 | −1.2839 ± 0.0104 | −10.2 ± 13.9 | +0.44 ± 0.60 | −79.7 ± 1.0 | 0.13 | −0.0722 | -0.9 | 240, 12 | the walk: one answer a water in the stead of two words |
 |   of it past two pulls together | no | −0.0045 ± 0.0001 | −0.6 ± 0.2 | +0.03 ± 0.01 | −0.4 ± 0.0 | 1.75 | −0.0000 | 1.8 | 240, 12 | neither needs it alone; it comes with the one answer |
 | the arms, the rest shape moved (pair pulls) | no | +0.0482 ± 0.0001 | +0.4 ± 0.1 | −0.02 ± 0.00 | −0.8 ± 0.0 | -0.46 | −0.0000 | -0.1 | 240, 12 | the sheet for the energy; the walk at the next forming of the words |
-| two waters' arms at once | no | −0.0283 ± 0.0001 ± 0.0038 | −3.6 ± 0.2 ± 0.4 | +0.15 ± 0.01 ± 0.02 | −6.3 ± 0.0 ± 0.8 | 0.57 | −0.0001 | 0.1 | 480, 18 | the sheet by the rule; the walk as a pair's word at the next forming |
+| two waters' arms at once | no | −0.0283 ± 0.0001 ± 0.0038 | −3.6 ± 0.2 ± 0.4 | +0.15 ± 0.01 ± 0.02 | −6.3 ± 0.0 ± 0.8 | 0.57 | −0.0001 | 0.1 | 480, 18 | the walk by a new forming (the record stands); the rule is rough |
+| law 7's map formed with W15's rule in its pairs' rows (the whole box) | a new record | −0.2308 ± 0.0008 | −7.1 ± 1.0 | +0.30 ± 0.04 | n/a | n/a | −0.0014 | 0.1 | 480, 18 | record_w15.bin, ready to walk |
+|   the same with the rule of two waters' arms beside it | a new record | −0.2578 ± 0.0010 | −10.0 ± 1.2 | +0.43 ± 0.05 | n/a | n/a | −0.0017 | 0.0 | 480, 18 | record_w15_two.bin, ready to walk |
 | the arms, every pair and own pull at once, past the words | no | −0.0338 ± 0.0229 | +46.1 ± 29.2 | −1.98 ± 1.26 | −15.5 ± 5.1 | -2.97 | −0.0123 | 1.5 | 36, 12 | the walk alone: first order does not hold it |
 | the forming's own doubt, a fold of pairs and of triples left out | | ± 0.0676 | ± 7.4 | ± 0.32 | | | | | 320, 14 | the sheet's own error; new triples lower it |
 |   a fold of the pairs alone | | ± 0.0466 | ± 2.3 | ± 0.10 | | | | | 320, 14 |  |
@@ -135,6 +144,17 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
    line is straight (bends within 0.8 of their errors). The folds are heard on the whole box, the walls' layers with it.
 9. **Together.** The pieces not in law 7 that first order resolves move the density at one pressure by
    +0.31 (W15) +0.15 (two waters' arms) +0.03 (R3) −0.02 (the rest shape) = +0.47 ± 0.07 %.
+10. **W15's pairs in the walk** (a forming on trial). Law 7's map is formed anew with the rule's word added to every pair's row
+   (`form_rule.mjs`, 9 s of a processor; 2,931 of the record's 25,376 bytes change). The new record's energy less law 7's is
+   the rule's own on every one of the 480 kept frames: 4.6e-6 kJ/mol a molecule apart in the mean, 3.8e-5 at the furthest
+   (`whole_rule.mjs`). The pairs' lines of the law hold W15's word with no new function. Heard as a piece on the whole box the
+   record reads −0.2308 ± 0.0008 kJ/mol a molecule, −7.05 ± 0.97 MPa kept and +0.30 ± 0.04 % of the density: the middle
+   half's reading again (−7.1 ± 1.5 MPa). The kernel walks under the record: a box between the walls keeps −45.09511 kJ/mol
+   where the record laid anew reads −45.09514, and the record less law 7 is −0.23016 for the rule's −0.23017 (`t_boxrec.mjs`).
+   With the rule of two waters' arms beside it the record reads −0.2578 ± 0.0010 kJ/mol, −10.0 ± 1.2 MPa and +0.43 ± 0.05 %
+   (6.1e-5 kJ/mol from the two rules at the furthest frame). The record holds a rule's word from 156 pairs, and no solved
+   word of the map's own pairs: it is for a trial walk. Line w15's brief reads a triple's share of W15 on the nearest of 104
+   near triples: −0.007 kJ/mol beside its third of −8.5 kJ/mol.
 
 ## Each number, how it was got
 | number | value | how |
@@ -152,7 +172,11 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
 | cost, W15's pairs | 1.33 s for 16 frames | median of five processes (1.31 1.31 1.33 1.33 1.36) |
 | cost, the forming's doubt | 8 s a forming; 0.04 s a frame a law | one run each |
 | cost, a new record heard | 27 s of a processor for 480 frames | one run (`hear_record.mjs` on the record without fold 4 of the triples: +4.12 ± 0.30 MPa kept) |
-| cost, the gate | 9 s | one run |
+| W15's pairs in the map's pairs' lines | −0.2308 ± 0.0008 kJ/mol; −7.05 ± 0.97 MPa; +0.303 ± 0.044 % | `form_rule.mjs record_w15.bin w15rule.json`, then `hear_record.mjs`: the whole box, 480 frames of 18 boxes |
+| the record less the rule | 4.6e-6 in the mean, 3.8e-5 kJ/mol a molecule at the furthest of 480 frames | `whole_rule.mjs`: every pair under 9 A of the whole box |
+| cost, a forming with a rule | 9 s of a processor | one run (`form_rule.mjs`) |
+| cost, a box walked | 204 to 246 s of a processor for 10 ps kept; 306 to 377 s for 20 ps kept | `boxes.log`, 18 boxes |
+| cost, the gate | 10 s | one run |
 | cost, the arms all at once | 2.9 s a water with three spreads, 1.0 s without | `four_A.log`, `four_B.log` |
 
 ## What is not done, and why
@@ -166,35 +190,51 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
    The pair pulls' part keeps +0.4 ± 0.1 MPa.
 5. **The bar "errors under half of the trial's"** is missed: the trial's errors were understated.
 6. **The drift's bar** is missed by a hair (2.1 errors for 2).
-7. **Waiting in the queue when this was written** (`last.sh`, one job): 1,440 waters of the inner 150 at the two end sets for the
-   arms all at once; the arms' words on the six boxes of the second batch; the forming's doubt on its last four boxes.
+7. **The record's own walk between the walls is not run.** It is the direct reading of the push W15's pairs keep: six boxes a set,
+   204 to 246 s of a processor a box, each through the queue (`chainR.sh record_w15.bin w15 zero`, full paths), read by
+   `node walk_read.mjs w15 -0.1255 0.0173`. The reader's forecast at the first set is −7.1 ± 1.0 MPa on the walls' push. Six boxes
+   of the record beside law 7's six read it to about ± 2.5 MPa (G9 reads ± 3.6 on three boxes a side). The queue was full.
+   The record holds a rule's word, so the walk is the lead's to call.
+8. **Waiting in the queue when this was written** (`last.sh`, one job, process 15279): 1,440 waters of the inner 150 at the two end
+   sets for the arms all at once; the arms' words on the six boxes of the second batch; the forming's doubt on its last four boxes.
+   It ends with `late.sh`: the readings again, a last section of this file, and the words "last ended" in `train.log`.
+   Where no such words stand and no such process runs, the job is one command:
+   `(setsid nohup /tmp/claude-0/s/584917408965/scratchpad/bin/slot bash /tmp/claude-0/s/584917408965/scratchpad/tmp/gap/build/pieces/last.sh > /tmp/claude-0/s/584917408965/scratchpad/tmp/gap/build/pieces/last.out 2>&1 < /dev/null &)`.
    A background waiter for the doubt's log was stopped by the harness at its time limit; nothing of the doubt was lost.
 
 ## Ship note
 - Files added or changed in a worktree: none. This line has no worktree; all of it stands in this folder.
-- The gate's own words: `gate pieces: ok (7 tests, each with its planted fault caught)`.
+- The gate's own words: `gate pieces: ok (9 tests, each with its planted fault caught)`.
 - What the register should say (on trial; text in the tree's style):
 
   > Law 7's small pieces are heard on law 7's own kept places: 18 boxes of 600 waters between walls, 480 frames,
-  > classical, places at 294.7 K, read at 1.0119 g/cm³. Every box is one point with its own density. The push a piece
-  > keeps is the slope of its mean energy in the logarithm of the density. W15's pairs hold −0.240 ± 0.002 kJ/mol a
-  > molecule. They push −38.1 ± 0.4 MPa at still places. The places keep −7.1 ± 1.5 MPa of it. The density at one
-  > pressure rises by 0.31 ± 0.06 %. The arms' words of pairs keep −37 ± 11 MPa. Two pair pulls answered together
-  > keep +27 ± 4 MPa. The answer to every pair pull at once keeps −10 ± 14 MPa.
+  > classical, places at 294.7 K, read at 1.0119 g/cm³. Every box is one point with its own density. The push a
+  > piece keeps is the number density times the slope of its mean energy in the logarithm of the density.
+  > W15's pairs hold −0.240 ± 0.002 kJ/mol a molecule. They push −38.1 ± 0.4 MPa at still places. The places
+  > keep −7.1 ± 1.5 MPa of it. The density at one pressure rises by 0.31 ± 0.06 %.
+  > The arms' words of pairs keep −37 ± 11 MPa. Two pair pulls answered together keep +27 ± 4 MPa. The answer
+  > to every pair pull at once keeps −10 ± 14 MPa.
   > Law 7 formed ten times, each without one fold of its rows, moves the density at one pressure by ± 0.32 %.
   > The triples carry ± 0.29 % of it and the pairs ± 0.10 %.
+  > Law 7's map formed with W15's rule in its pairs' rows holds the rule within 0.00004 kJ/mol a molecule on each
+  > of the 480 kept frames.
 
 - What the statements should say:
 
-  > A small piece of the law moves the liquid's density at one pressure by the push it keeps over the stiffness.
-  > The push kept is the slope of the piece's mean energy on the law's own places in the logarithm of the density.
+  > A small piece of the law moves the logarithm of the liquid's density at one pressure by the push it keeps
+  > over the stiffness, with the other sign.
+  > The push kept is the number density times the slope of the piece's mean energy on the law's own places in the
+  > logarithm of the density.
   > The push at still places is no measure of it: the places keep 0.19 of W15's pairs' push at still places.
-  > The arms' answer is no straight line in the pull. A table of pairs keeps −37 ± 11 MPa at 1.0119 g/cm³ and 294.7 K.
+  > The arms' answer is no straight line in the pull. A table of pairs keeps −37 ± 11 MPa at 1.0119 g/cm³
+  > and 294.7 K.
   > The answer to every pair pull at once keeps −10 ± 14 MPa. A water answers the sum of at least three.
 
 ## For the lead
-1. **W15's pairs**: +0.31 ± 0.06 % in density at one pressure, by first order. The sheet can carry it now. The walk carries it
-   when the pairs' lines of the map hold it (line w15's solves).
+1. **W15's pairs**: +0.31 ± 0.06 % in density at one pressure, by first order. The sheet can carry it now. The walk
+   carries it by a forming alone: the pairs' lines hold the rule's word within 4e-5 kJ/mol a molecule on the kept places
+   (G8), `record_w15.bin` stands and the kernel walks under it. The solved words of line w15's pairs enter the map's rows
+   the same way (`form_rule.mjs` adds a word to a row's step). The record's own walk between the walls is not run.
 2. **New triples**: the forming's doubt (± 0.32 %) is the triples' (± 0.29 %). It is as large as every resolved small piece
    together (+0.47 ± 0.07 %). More twins of triples lower it; more pairs do little (± 0.10 %).
 3. **One answer a water** (a proposal; not built, not tested in a walk). Two collapses, each with its evidence here.
@@ -209,7 +249,9 @@ Errors: the places' (boxes left out in turn), then the rule's own where a rule s
    0.36 (eighths by twin left out, `ownform.py`). Formed with S4r's rows of moved arms beside its rows at rest, the law's slope is the pull,
    and no second form stands beside the law. Then the pair pull, the own pull and the law are one form.
 4. **The trial's kept pushes** in issue #551 carry errors some five times too small. This table's errors replace them.
-5. **Two hearers stand ready for what comes next.** `node say_rule.mjs RULE.json "name"` hears a new rule of the pairs' sums
+5. **What stands ready for what comes next.** `node say_rule.mjs RULE.json "name"` hears a new rule of the pairs' sums
    (line w15's 600 pairs give one) on the 480 frames at once. `node hear_record.mjs RECORD.bin "name"` hears a new forming of
    law 7's map (25,376 bytes of its record) as a piece, in 27 s of a processor: its energy, its push kept and the density's
-   move, before any walk of it. A forming with more triples, or with W15's words in the pairs' rows, is read this way first.
+   move, before any walk of it. `node form_rule.mjs OUT.bin RULE.json` forms the map with a rule's word in its pairs' rows.
+   `chainR.sh RECORD.bin NAME zero` walks a record between law 7's walls, six boxes through the queue, and
+   `node walk_read.mjs NAME SLOPE ERR` reads its walls' push beside law 7's boxes and beside the reader's forecast.

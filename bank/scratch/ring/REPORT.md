@@ -1,8 +1,8 @@
 # Line ring: the ring of copies in the kernel (S5i, brief 35, issue 549)
 
-State at 23:58 UTC, 27 December: the module and its referee are built and equal by bits (181 calls); the referee's
-nine tests pass under cargo; the gate without the ice and the cost is green, 4 of 4; two of four walks of the
-published ice stand (22.3 A), the third is walking; the planted faults and the other walks are in the queue. Nothing is
+State at 00:42 UTC, 28 December: the module and its referee are built and equal by bits (181 calls); the referee's
+nine tests pass under cargo; the gate without the ice and the cost is green, 4 of 4; the four walks of the
+published ice stand and read green; the whole gate is running; the planted faults and the other walks are in the queue. Nothing is
 committed.
 
 ## Built (worktree S/wt/b_ring, all uncommitted)
@@ -34,7 +34,7 @@ committed.
 | I5 three | 2, 1, 0, −1, 17 copies refused, nothing walks or reads after; 3, 4, 16 open | so | pass |
 | the gate without I3 and I4 (`node gate5i.mjs --no-cost --no-ice`, 23:22 UTC) | | `S5i kernel gates: 4/4 (181 records)`, 263 s | pass |
 | I4 cost, one process | at most 1.15 times four passes | 1.057 (148 ms a step, 140 ms four passes, 4.5 ms the ring's own) | pending (five processes) |
-| I3 the published ice | see the brief | 22.3 A, two beginnings (bath 2 a ps): 0.9206 ± 0.0018 and 0.9238 ± 0.0016 g/cm3, −87.5 ± 15.5 and −58.4 ± 13.5 MPa; pooled 0.9222 ± 0.0012 g/cm3, −73.0 ± 10.3 MPa (foretold −78 ± 8); level and alike within 3 joint errors; 22.0 A walking | pending |
+| I3 the published ice | two beginnings and two halves alike within 3 joint errors; rest density and pushes within 2 joint errors of 0.9268 ± 0.0010 g/cm3, +60 ± 8 and −78 ± 8 MPa | 22.0 A: 0.9325 ± 0.0009 g/cm3, +72.1 ± 7.9 MPa; 22.3 A: 0.9222 ± 0.0012 g/cm3, −73.0 ± 10.3 MPa; where nothing pushes 0.9273 ± 0.0009 g/cm3; no miss (read by `ice` on the four rows; the gate's own run is in the queue) | pass |
 | planted faults | 9 of 9 | each text matches once | queued |
 
 ## Changes made during the walks (each stated in the brief's part 8 before the walks it touches)

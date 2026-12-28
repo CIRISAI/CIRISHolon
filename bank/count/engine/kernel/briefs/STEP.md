@@ -181,3 +181,26 @@ the statements, the pass heard again by S5c, the sheet laid once with #547 and #
 5. **A trial on a short walk is no reading.** One part of 5 ps after 1 ps of preparation read the turnings 1.3 to
    3.2% over their pushes and travel 0.2% under. Its water had not settled. It is told here because it was seen
    before G1's walk.
+
+**After G1 and G2 were walked on 60 ps a step.**
+6. **G2 missed its bar on 60 ps, and the gate walks 120 ps a step.** On 60 ps the counts read 2.5668 ± 0.0058,
+   2.5836 ± 0.0056 and 2.5971 ± 0.0125 kJ/mol at 5, 2.5 and 1.25 fs, 1.17% apart at the most, over the bar of 1%.
+   Part 6 names 120 ps a step for that (FS3). The gate takes the span as a word, `--ps N`, and 120 ps is its own.
+   The first 60 ps of each longer walk are the shorter walk's by bits. On 120 ps the three read 2.5693 ± 0.0064,
+   2.5940 ± 0.0044 and 2.5950 ± 0.0071 kJ/mol, 0.99% apart at the most. The bar stands as it was written.
+7. **The pushes are read on every walk.** The gate reads them at every take of the three walks and tells each walk's
+   ear over its pushes beside G2. G1 stands on the first 10 ps at 5 fs, as B8 has it.
+8. **The plants' words.** `node plants5c.mjs [name ...] [--walks DIR FILE [--ps N]] [--one]`. `--one` gates a single
+   module at a time. `--ps N` names the span of `FILE`'s walks where it is not 120 ps.
+9. **FS3's range is missed by two of three.** The counts at 2.5 and 1.25 fs stand 0.004 and 0.005 kJ/mol over the
+   2.59 that was said before any run. FS1's range is missed by travel, +1.03% where 1.0 was said. Both bars hold.
+10. **What the walks show past the bars.** One walk's count moves by 5% between its parts of 5 ps, 2.511 to 2.635
+    kJ/mol at 5 fs. The errors under G2 are the parts' scatter over the root of their number, and a slow drift is
+    not in them. The count at 5 fs stands 0.95 and 0.99% under the two finer steps', and those two stand 0.04%
+    apart. The second 60 ps alone read −1.25%, −0.81% and +0.44%. The weight is a spring's, and that is its size in
+    the liquid at 5 fs.
+11. **The bath reads the sites, and the count hears rigid motions.** The sites' speeds between two looks are chords
+    of each water's turning. The four motions' own heats of speeds, row 0 of the count's sums, add to 0.36% less
+    than the bath's reading at 5 fs, 0.09% less at 2.5 fs and 0.02% less at 1.25 fs. `u_heat(4)` holds the springs'
+    part alone, and G1 and G2 count at the bath's reading over it. Counted at the motions' own heat over it, on
+    trial, the three steps stand 2.5775, 2.5960 and 2.5955 kJ/mol, 0.71% apart at the most.

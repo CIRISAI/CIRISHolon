@@ -5,8 +5,9 @@
 //   --heard FILE   with --walk: what the walks leave, each part's sums and the pushes' squares, is kept in FILE. A
 //                  walk that stands in FILE is not made again: its sums are laid into MODULE's count and weighed
 //                  there. So a planted count is weighed on the sums that the count with no fault heard
-//   --ps N         with --walk: each walk is heard N ps, a multiple of 5 from 10 on. Without it 60, G2's span.
-//                  The brief's part 6 names 120 for a G2 that 60 misses (FS3). A FILE of another span is refused
+//   --ps N         with --walk: each walk is heard N ps, a multiple of 5 from 10 on. Without it 120, G2's span:
+//                  60 ps read the three steps 1.17% apart, and the brief's part 6 names 120 ps for that (FS3).
+//                  A FILE of another span is refused
 //   --no-walk      G1 and G2 are left out and named so: the gate of every push
 //   --no-cost      part 6's bar of time is left unread
 // G0 is the referee's own test (cargo test --release -p holon-kernel-ref --test kernel5c_ref).
@@ -102,7 +103,7 @@ function forms(hb, tones, step, kT) {
 // parts of 5 ps, a take every 5 fs. Each bath gives places at 294.7 K by COUNTED.md's thermometer. The walk at 5 fs
 // is G1's too: the gate reads its pushes at every take, and G1 stands on the first two parts, 10 ps.
 const WALKS = [[5.0, 300.0], [2.5, 296.03], [1.25, 295.03]], PUSHED = 2, PART = 1000, KEEP = 0x4000;
-const HEAR = Number(flag('--ps') ?? 60.0);
+const HEAR = Number(flag('--ps') ?? 120.0);
 if (!(HEAR >= 10.0) || HEAR % 5.0) { console.log('gate5c: --ps takes a multiple of 5 from 10 on'); process.exit(1); }
 const key = ([fs]) => `${fs} fs`;
 async function walked(mod7, [fs, bath], heard) {

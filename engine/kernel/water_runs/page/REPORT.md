@@ -254,18 +254,18 @@ A liquid of 360 molecules walked under the law starts the view (`own-liquid.bin`
 **Pace.** 0.16 to 0.19 picoseconds a second in Chromium here, for 360 molecules, beside a picture drawn on the same
 processors; 1.00 is asked. The page prints the pace it reaches and says that it is the visitor's device's.
 
-**19 states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page shows.
+**@STATES@ states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page shows.
 
 | read | bar | reading |
 |---|---|---|
 | heat against the cell's | 1% | within 0.4% |
 | weight, ice | 3% | 1.4 to 2.5% heavy |
-| weight, liquid to 450 K; over it | 4.5%; 6% | -2.7 to 3.5%; -0.4 to 2.9% |
+| weight, liquid to 450 K; over it | 4.5%; 6% | @LIQUID@ |
 | weight, steam | the box's own | equal |
 | energy with the bath off, 1.5 ps: drift; swing | 1% of 3kT; a fifth of what the motion alone swings | @DRIFT@ |
 | ice keeps its crystal, 15 ps | under a sixth of the oxygens off | 0 to 3 of 360 |
 
-**Four things were set after a first reading, and all are said here.** The liquid's bar was 3% and was missed at 414 K,
+**Five things were set after a first reading, and all are said here.** The liquid's bar was 3% and was missed at 414 K,
 at 3.5%. It had left out how much a mean over 4 ps of so few molecules swings; with that it is 4.5%. And the energy was
 first read by `m_energy`, which takes the motion half a step late and swings by 600 J/mol a molecule. It is now read by
 `o_level`, both at one look (`S5O_RESULTS.md`), and a bar on the swing stands beside the drift's. That
@@ -273,7 +273,12 @@ bar was first a tenth of the motion's own swing. Ice at 205 K missed it, 98 J/mo
 leaves a seventh of the fastest turnings' swing by itself. It is now a fifth, and the half-step reading still fails it.
 And the liquid's largest piece had to hold 95% of the molecules at every heat. The final law's liquid at 565 K held 94
 and 93% in the rehearsal. At that heat the room beside the walls holds 3% of the molecules as steam, so the bar is 90%
-over 450 K.
+over 450 K. Last, the liquid's weight was read from one walk of 4 ps, and law 7's own run then missed at 250 K and twice at
+565 K, by 6.6 to 11.8%. Sixteen walks of 24 ps parted two things. The law walked classically is 2.3 to 2.6% over its
+spread sheet at 300 to 565 K, where 1.5% had been taken. And one walk of 4 ps swings by 1.4 to 2.8% beside that. The
+bars stand. The weight is now the mean of four walks of 8 ps from other chance speeds, eight walks at 250 K, where the
+liquid is slow. The lightest hot liquid the page shows was 5% under the sheet's and is now 2%: a box holds no liquid
+lighter than its own line.
 
 **What falls to the model.** The module stops where its box passes about 68 angstrom a side, so the page keeps to 65:
 steam from 13.1 kg/m³ up. The own steam at 1 atm weighs about 0.6 kg/m³ and is shown by the model, with the reason. No run of

@@ -44,7 +44,7 @@ export const gapOf = (T, rho) => Math.max(0.3, 1.5 + 0.034 * Math.max(0, T - 300
 // The states that were run: ordinary ice, the liquid and the steam, K and kg/m3. The corners lie a little outside what
 // the sheet weighs, for a cell holds its own weight and a mean of phases.
 const iceEnd = SHEET.ice[2], last = SHEET.water[SHEET.water.length - 1];
-export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) }, water: { tLo: SHEET.water[0][0], tHi: last[0], rhoLo: Math.floor(0.95 * last[1]), rhoHi: Math.ceil(SHEET.pressed[0][1] + 10) }, steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: 100 } };
+export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) }, water: { tLo: SHEET.water[0][0], tHi: last[0], rhoLo: Math.floor(0.98 * last[1]), rhoHi: Math.ceil(SHEET.pressed[0][1] + 10) }, steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: 100 } };
 export function ownRange(part, p) {
   const R = OWN_RANGES[part]; if (!R) return { why: "The kernel's module holds molecules of water and nothing else." };
   if (part === "ice" && p.kind !== 2) return { why: "The kernel's module lays ordinary ice and no other crystal." };

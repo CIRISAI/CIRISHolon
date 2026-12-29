@@ -1,0 +1,6 @@
+own: the slider's most air 60,000 atm, 6.08 GPa; the table's end 7.50 GPa
+ok    own, the check's fall, 1 g, 9 a side, 54 s: 100.0% ice, 207 to 211 K, the heaviest cell 1762 kg/m3, 6.68 GPa at most (at 23.8 s): 0.60 GPa of the room's 1.42 GPa; 0 reads off the table; refused 0, ledgers 0 0 0 0 0
+ok    own, the check's fall, 3 g, 9 a side, 54 s: 100.0% ice, 206 to 217 K, the heaviest cell 1764 kg/m3, 6.68 GPa at most (at 23.8 s): 0.60 GPa of the room's 1.42 GPa; 0 reads off the table; refused 0, ledgers 0 0 0 0 0
+ok    own, the hardest falls, 3 g, 15 a side, 200 s: 100.0% ice, 206 to 235 K, the heaviest cell 1769 kg/m3, 6.89 GPa at most (at 134.7 s): 0.81 GPa of the room's 1.42 GPa; 4 reads off the table, 4 of them in cells that hold under 1 kg/m3; refused 0, ledgers 0 0 0 0 0
+ok    own, the hardest slosh, 3 g, 9 a side, 88 s: 5.2% ice, 524 to 640 K, 6.70 GPa at most (at 87.8 s): 0.62 GPa of the room's 1.42 GPa; 0 reads off the table; refused 0, ledgers 0 0 0 0 0
+ok    own, the hardest slosh, 3 g, 15 a side, 88 s: 6.1% ice, 525 to 719 K, 6.98 GPa at most (at 24.1 s): 0.91 GPa of the room's 1.42 GPa; 0 reads off the table; refused 0, ledgers 0 0 0 0 0

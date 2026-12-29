@@ -1,0 +1,5 @@
+exit 1 after 40 s, 40 s of processor: falls_cold/205_bare.txt
+exit 0 after 95 s, 95 s of processor: falls_cold/208_bare.txt
+exit 0 after 170 s, 160 s of processor: falls_own.txt
+exit 0 after 221 s, 219 s of processor: falls_cold/208_bare_400.txt
+exit 0 after 231 s, 230 s of processor: falls_cold/209_bare_400.txt

@@ -8,3 +8,11 @@ m3v_400: vii molten whole, 588 waters, 400 K, 3.5 GPa, a 3.355 c 0, 7 x 7 x 6, s
    7.0 ps  walls 3.562 GPa  middle 1.4571 g/cm3  height 19.866 A  -38.345 kJ/mol  402.1 K  order 1.23  way2 2.640 A2  396 s
    8.0 ps  walls 3.520 GPa  middle 1.4459 g/cm3  height 19.878 A  -38.210 kJ/mol  399.4 K  order 1.23  way2 3.001 A2  421 s
    9.0 ps  walls 3.372 GPa  middle 1.4435 g/cm3  height 19.866 A  -38.341 kJ/mol  397.8 K  order 1.44  way2 3.212 A2  444 s
+  10.0 ps  walls 3.608 GPa  middle 1.4651 g/cm3  height 19.823 A  -38.258 kJ/mol  399.2 K  order 1.37  way2 3.494 A2  467 s
+  11.0 ps  walls 3.471 GPa  middle 1.4737 g/cm3  height 19.859 A  -38.319 kJ/mol  399.1 K  order 1.16  way2 3.809 A2  498 s
+  12.0 ps  walls 3.544 GPa  middle 1.4657 g/cm3  height 19.864 A  -38.348 kJ/mol  402.6 K  order 1.51  way2 4.132 A2  521 s
+  13.0 ps  walls 3.471 GPa  middle 1.4663 g/cm3  height 19.848 A  -38.303 kJ/mol  400.1 K  order 1.36  way2 4.659 A2  543 s
+  14.0 ps  walls 3.584 GPa  middle 1.4505 g/cm3  height 19.849 A  -38.359 kJ/mol  402.1 K  order 1.53  way2 5.055 A2  569 s
+way2 by ps apart: 0.564 0.906 1.218 1.518 1.832 2.117 2.420
+spreading 0.0748 A2 a ps
+ended

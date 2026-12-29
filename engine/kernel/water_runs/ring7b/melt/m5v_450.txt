@@ -7,3 +7,12 @@ m5v_450: vii molten whole, 588 waters, 450 K, 5.07 GPa, a 3.31 c 0, 7 x 7 x 6, s
    6.0 ps  walls 4.951 GPa  middle 1.5129 g/cm3  height 19.313 A  -35.431 kJ/mol  448.5 K  order 1.58  way2 2.710 A2  364 s
    7.0 ps  walls 4.930 GPa  middle 1.5340 g/cm3  height 19.268 A  -35.288 kJ/mol  449.0 K  order 1.50  way2 2.938 A2  391 s
    8.0 ps  walls 4.995 GPa  middle 1.5476 g/cm3  height 19.170 A  -35.342 kJ/mol  451.4 K  order 1.29  way2 3.546 A2  416 s
+   9.0 ps  walls 5.072 GPa  middle 1.5474 g/cm3  height 19.142 A  -35.095 kJ/mol  453.0 K  order 1.47  way2 3.720 A2  439 s
+  10.0 ps  walls 5.255 GPa  middle 1.5152 g/cm3  height 19.178 A  -35.324 kJ/mol  451.7 K  order 1.66  way2 3.837 A2  473 s
+  11.0 ps  walls 5.031 GPa  middle 1.5495 g/cm3  height 19.202 A  -35.463 kJ/mol  448.7 K  order 1.73  way2 4.101 A2  496 s
+  12.0 ps  walls 5.093 GPa  middle 1.5220 g/cm3  height 19.216 A  -35.404 kJ/mol  444.7 K  order 1.45  way2 4.458 A2  525 s
+  13.0 ps  walls 4.947 GPa  middle 1.5313 g/cm3  height 19.175 A  -35.286 kJ/mol  448.0 K  order 1.87  way2 4.612 A2  561 s
+  14.0 ps  walls 5.265 GPa  middle 1.5170 g/cm3  height 19.192 A  -35.183 kJ/mol  454.8 K  order 1.26  way2 4.972 A2  601 s
+way2 by ps apart: 0.599 0.994 1.345 1.661 1.965 2.270 2.594
+spreading 0.0774 A2 a ps
+ended

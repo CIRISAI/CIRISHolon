@@ -1,1 +1,2 @@
 r4_510_31: front, 1176 waters, 510 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 31, a ring of 4 copies, masses over 1, settled 1 ps as one copy and 2 ps as a ring
+one copy settled: -38.386 kJ/mol, middle 1.5858 g/cm3, 282 s

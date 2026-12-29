@@ -1,1 +1,7 @@
 cl_vi_2_225: vi, 960 waters, 225 K, 2.3 GPa, a 6.0335 c 5.5587, 4 x 4 x 3 x 2, seed 530, 2.5 fs, classical, settled 1 ps, walls held
+   1.0 ps  walls 2.272 sides 1.967 GPa  1.4360 g/cm3  gap 32.540 A  V -51.760 wall 0.120 K 0.000 E -46.027 kJ/mol  230.6 K  far 2.3525 A2 turn 0.915  Vs-V NaN phi 0.000  67 s
+   2.0 ps  walls 1.722 sides 1.765 GPa  1.4581 g/cm3  gap 32.540 A  V -53.434 wall 0.083 K 0.000 E -47.738 kJ/mol  223.4 K  far 0.3926 A2 turn 0.966  Vs-V NaN phi 0.000  116 s
+   3.0 ps  walls 1.620 sides 1.781 GPa  1.4632 g/cm3  gap 32.540 A  V -53.554 wall 0.074 K 0.000 E -47.868 kJ/mol  225.9 K  far 0.2396 A2 turn 0.967  Vs-V NaN phi 0.000  163 s
+   4.0 ps  walls 1.784 sides 1.765 GPa  1.4585 g/cm3  gap 32.540 A  V -53.374 wall 0.085 K 0.000 E -47.676 kJ/mol  225.7 K  far 0.3660 A2 turn 0.965  Vs-V NaN phi 0.000  200 s
+   5.0 ps  walls 1.726 sides 1.785 GPa  1.4592 g/cm3  gap 32.540 A  V -53.479 wall 0.080 K 0.000 E -47.787 kJ/mol  223.5 K  far 0.3051 A2 turn 0.965  Vs-V NaN phi 0.000  231 s
+ended

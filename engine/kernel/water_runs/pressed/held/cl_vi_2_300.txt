@@ -1,0 +1,1 @@
+cl_vi_2_300: vi, 960 waters, 300 K, 2.3 GPa, a 6.0335 c 5.5587, 4 x 4 x 3 x 2, seed 530, 2.5 fs, heard, settled 1 ps, walls held

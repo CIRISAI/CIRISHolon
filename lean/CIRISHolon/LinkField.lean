@@ -8,7 +8,7 @@ site phases leaves the one-walker beat's spectrum unchanged, and `Paid0.unit_gau
 the constraint the transformation generates. This file puts a field on the links of the walk's own grid `Z^3`
 (`StraightLine.Site`), lets the step carry its phase, and proves what follows for every such field.
 
-THE SETTING. `ψ : Site → V` is the field, `S : Spin V` the spin rule, `G` the additive group of angles. A link field
+THE OBJECTS. `ψ : Site → V` is the field, `S : Spin V` the spin rule, `G` the additive group of angles. A link field
 `u : Links G` puts an angle on the link from `x` to `x + e_a` for every axis `a` and site `x`. The charge is its
 action `c : Charge S G`: an angle turns a value, additively in the angle and in the value, and the turn commutes with
 the spin rule (`act_up`, `act_dn`). That is `WalkCurrent.Commutes`'s hypothesis, for the group the charge generates.
@@ -25,6 +25,9 @@ PROVED (no sorry, no new axiom, no native_decide):
                             field in the transformed links is the transformed step. `linkRun_gauge`: any list of
                             steps, so a frame and the beat. `onSite_gauge`: an on-site read that commutes with the
                             charge's action is covariant.
+  * `linkHop_linkHop`       TWO STEPS ALONG ONE AXIS ARE ONE STEP of the two sizes together, in any field on the
+                            links: the part that went forward in one and back in the other is zero by the spin
+                            rule, and the angle along a string is the sum over its pieces (`along_append`).
   * `pure_gauge_is_dress`   in the links of a site function alone the walk is the free walk dressed by the site
                             phases. It has the form of `LinkRead.beat_dress`, which is on a finite index type
                             and holds the read with the travel; `LinkTurn.pure_gauge_beat` holds the read
@@ -37,10 +40,15 @@ PROVED (no sorry, no new axiom, no native_decide):
                             function `x ↦ Σ_a x_a θ_a`. That function has period `L` along `a` exactly when
                             `L θ_a = 0` in the group of angles (`ramp_period`). Its dress of the fields has period
                             `L` exactly when the angle `L θ_a` turns no value (`ramp_dress_period`): for the phase
-                            that is `L θ_a` a whole number of turns (`phase_period`), which the real angles meet
-                            away from zero. So on a torus of side `L` a uniform angle is a gauge transformation
-                            exactly at the angles whose `L`-fold turns nothing; at every other angle it is the
-                            free walk on fields whose boundary is turned by `L θ` (`twisted`).
+                            that is `L θ_a` a whole number of turns (`phase_whole_turns`; for a value that is not
+                            zero, only then, `phase_turns_nothing_only`), which the real angles meet away from zero
+                            (`phase_period`, `phase_period_ne_zero`); on a side of two or more the angle `2π/L`
+                            turns every value that is not zero (`phase_period_turns`). So on a torus of side `L` a
+                            uniform angle is a gauge transformation exactly at the angles whose `L`-fold turns
+                            nothing: there the ramp removes it, and at every other angle no site function whose
+                            dress keeps the torus's fields removes it (`uniform_removed_only`) or takes it to
+                            links whose angles turn no value (`uniform_removed_only_act`); there it is the free
+                            walk on fields whose boundary is turned by `L θ` (`twisted`).
   * `twist_period`, `twist_average_zero`: THE TWIST'S PERIOD AND ITS AVERAGE. On the torus of side `L` the walks in
                             the uniform angles `θ` and `θ + θ₀`, with `L θ₀` turning no value, are conjugate by a
                             bijection of the torus's fields. So every quantity a conjugation keeps is periodic in
@@ -57,19 +65,24 @@ PROVED (no sorry, no new axiom, no native_decide):
                             step's two ends act alike on every forward part (`LinkJoin.links_needed_both`: on
                             every value). A step that leaves the links' field alone moves the Gauss
                             residual by exactly the current's divergence. The contact is covariant if and only if
-                            it keeps the pair's total charge; a contact that moves charge from one walker to the
-                            other and keeps their sum is covariant.
+                            its map at a shared site commutes with the two charges' actions at one common angle
+                            (`KeepsPair`): the pair's total charge as the actions read it, the total modulo four
+                            thirds at quarter turns for a third (`LinkJoin.fourSwap_keepsPair`). The exchange of
+                            the two walkers' labels, which moves charge from one to the other and keeps their
+                            sum, is of that kind (`LinkJoin.exchange_keepsPair`).
   * `covariant_list`        every list of covariant moves is covariant: the frame as a travel and then a read, the
                             beat with its reads.
   * `density_linkHop`, `coupled_local_law`, `linkRun_local_law`, `total_linkHop`, `total_linkRun`: THE CURRENT. For
                             every density that splits over the spin rule and is kept by the charge's action, the
                             step in ANY link field obeys `WalkCurrent.local_law` with the same current
                             `WalkCurrent.current`: `ρ_after(x) - ρ_before(x) = -(J_a(x) - J_a(x - e_a))`.
-  * `link_turns_what_current_counts`: THE CURRENT IS THE STEP'S RESPONSE TO THE LINK. The turn of every part is
-                            additive in the links (`turnFwd_add`, `turnBack_add`). Adding `θ` to the one link from
-                            `y` to `y + e_a` turns by `θ` exactly the forward parts that leave `y - k e_a`, `k < n`,
-                            and by `-θ` exactly the back parts that leave `y + (k + 1) e_a`, `k < n`: the terms of
-                            `WalkCurrent.current` at `y`, with their signs, and no other part.
+  * `link_turns_what_current_counts`: A LINK TURNS EXACTLY THE PARTS THE CURRENT COUNTS. The turn of every part
+                            is additive in the links (`turnFwd_add`, `turnBack_add`). Adding `θ` to the one link
+                            from `y` to `y + e_a` turns by `θ` exactly the forward parts that leave `y - k e_a`,
+                            `k < n`, and by `-θ` exactly the back parts that leave `y + (k + 1) e_a`, `k < n`: the
+                            terms of `WalkCurrent.current` at `y`, with their signs, and no other part. The
+                            step's response to that link's angle is `LinkJoin.current_is_response`, and its
+                            derivative at zero is `LinkJoin.current_is_derivative`.
   * `gauss_kept`, `keepsGauss_travel`, `keepsGauss_ampere`, `keepsGauss_faraday`, `keepsGauss_read`,
     `keepsGauss_list`: GAUSS'S LAW IS KEPT. With `E` the links' own field, the residual
                             `div E (x) - ρ(x)` is unchanged at every site by a step that takes its current off the
@@ -86,21 +99,29 @@ PROVED (no sorry, no new axiom, no native_decide):
 
 WHAT THIS DOES NOT GIVE. The charge here is an action that commutes with the spin rule: a label on the field's
 components (`LocalStateWords`: one index block a word). It is not shown that one component's corners carry different
-charges under one link field: the same phase at every site commutes with every translation, and in every field on
-the links the step and the transformation pass a corner's sign through unchanged (`LinkJoin.linkHop_corner`,
-`LinkJoin.gaugeField_corner`), so every corner of one component carries that component's charge. The links' own
-momentum as an operator, with the constraint the step commutes with, is `LinkGauss`; that the constraint generates
-this file's transformation is `LinkJoin.gauge_is_gaussMul`. The links' own action (what sets the curl term and the
-angles' change) is not derived here: `keepsGauss_ampere` and `keepsGauss_faraday` hold for every choice, and Gauss's
-law does not restrict it; the transformation does (`LinkJoin.ampere_gauge`, `LinkJoin.faraday_gauge`,
-`LinkJoin.reset_not_covariant`). No pole is found. The read's own hops on the link are `LinkTurn`, what is read on a
-torus across the twist is `LinkTwist`, the ledger in whole numbers is `LinkLedger`, and the kernel's own spin rule is
-`LinkKernel`.
+charges under one link field: the same phase at every site commutes with every translation, and in every field on the
+links the step carries a corner's wave part by part through the same links with the same action, for a spin rule and an
+action that pass numbers through (`LinkJoin.cornerWave_step`; the corner there is `Forced.corner` as `CornerHands` reads
+it, a momentum a cell, `LinkJoin.cornerWave_eq_exp`) and the transformation does not see it
+(`LinkJoin.gaugeField_pattern`), so every corner of one component carries that component's charge. The Ward identity
+here is the covariance form: the response `K_μν` of GANTT B7b, with the Ward identities at allowed momenta and the
+contact term that B11 names, is not stated. The links' own momentum as an operator, with the constraint the step
+commutes with, is `LinkGauss`; that the constraint generates this file's transformation is `LinkJoin.gauge_is_gaussMul`,
+for angles that vanish off a finite set of links, a site function that vanishes off a finite set of sites, and a charge
+counted in whole numbers; at a field on the links that is on finitely many of them it is
+`LinkJoin.gauge_is_gaussMul_fin`, for every angles and every site function. The links' own action (what sets the curl
+term and the angles' change) is not derived here: `keepsGauss_ampere` and `keepsGauss_faraday` hold for every choice,
+and Gauss's law does not restrict it; the transformation does (`LinkJoin.ampere_gauge_iff`,
+`LinkJoin.faraday_gauge_iff`, `LinkJoin.reset_not_covariant_at`). No pole is found. The read's own hops on the link are
+`LinkTurn`, what is read on a torus across the twist is `LinkTwist`, the ledger's scale and the flux of a region are
+`LinkLedger`, and the kernel's own spin rule, with its ledger in whole numbers, is `LinkKernel`.
 
 CREDIT. Link phases on a walk's steps with exact discrete gauge invariance: Arrighi, Bény and Farrelly (2020);
 Cedzich, Geib, Werner and Werner (2019); Márquez-Martín, Arnault, Di Molfetta and Pérez (2018); Eon, Di Molfetta,
 Magnifico and Arrighi (2023), convergent findings. A deposit that keeps Gauss's law at rounding: Villasenor and
-Buneman (1992), Esirkepov (2001). The uniform angle as a twist of the boundary: Byers and Yang (1961), Kohn (1964).
+Buneman (1992), Esirkepov (2001). The phase on a hop: Peierls (1933). The uniform angle as a twist of the boundary:
+Byers and Yang (1961), Kohn (1964). What was read of each source, and which has a row of `PRIOR_ART.md`, is in
+`conformance/unify/LINK_FIELD_PAID.md`, "Credit".
 -/
 import CIRISHolon.WalkCurrent
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -178,11 +199,62 @@ theorem along_succ (u : Links G) (a : Axis) (n : ℕ) (x : Site) :
   unfold along
   exact Finset.sum_range_succ _ _
 
+/-- The angle along a string of `n + m` links is the angle along its first `n` and then along the `m` after them. -/
+theorem along_append (u : Links G) (a : Axis) (n m : ℕ) (x : Site) :
+    along u a (n + m) x = along u a n x + along u a m (move a (n : ℤ) x) := by
+  unfold along
+  rw [Finset.sum_range_add]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ => ?_
+  have e : ((k : ℤ) + (n : ℤ)) = ((n + k : ℕ) : ℤ) := by
+    push_cast
+    ring
+  rw [move_move, e]
+
 /-- **One step in a link field.** The forward part arrives from `n` half-cells behind, turned by the angle of the
     `n` links it crossed; the back part arrives from `n` ahead, turned by minus the angle of the links it crossed. -/
 def linkHop (S : Spin V) (c : Charge S G) (u : Links G) (a : Axis) (n : ℕ) (ψ : Site → V) : Site → V :=
   fun x => S.up a (c.act (along u a n (move a (-(n : ℤ)) x)) (ψ (move a (-(n : ℤ)) x)))
     + S.dn a (c.act (-(along u a n x)) (ψ (move a (n : ℤ) x)))
+
+/-- **Two steps along one axis are one step of the two sizes together**, in any field on the links. The part that
+    went forward in one step and back in the other is zero, by the spin rule, and each part that went the same way
+    twice is turned by the angle of the whole string it crossed. -/
+theorem linkHop_linkHop (S : Spin V) (c : Charge S G) (u : Links G) (a : Axis) (m n : ℕ) (ψ : Site → V) :
+    linkHop S c u a m (linkHop S c u a n ψ) = linkHop S c u a (n + m) ψ := by
+  funext x
+  have hF : along u a (n + m) (move a (-((n + m : ℕ) : ℤ)) x)
+      = along u a m (move a (-(m : ℤ)) x) + along u a n (move a (-(n : ℤ)) (move a (-(m : ℤ)) x)) := by
+    have e1 : ((n : ℤ) + -((n + m : ℕ) : ℤ)) = -(m : ℤ) := by
+      push_cast
+      ring
+    have e2 : (-(n : ℤ) + -(m : ℤ)) = -((n + m : ℕ) : ℤ) := by
+      push_cast
+      ring
+    rw [along_append, move_move, move_move, add_comm, e1, e2]
+  have hB : along u a (n + m) x = along u a m x + along u a n (move a (m : ℤ) x) := by
+    rw [Nat.add_comm, along_append]
+  have e2 : (-(n : ℤ) + -(m : ℤ)) = -((n + m : ℕ) : ℤ) := by
+    push_cast
+    ring
+  have hsF : move a (-(n : ℤ)) (move a (-(m : ℤ)) x) = move a (-((n + m : ℕ) : ℤ)) x := by
+    rw [move_move, e2]
+  have hsB : move a (n : ℤ) (move a (m : ℤ) x) = move a ((n + m : ℕ) : ℤ) x := by
+    rw [move_move, Nat.cast_add]
+  show S.up a (c.act (along u a m (move a (-(m : ℤ)) x)) (linkHop S c u a n ψ (move a (-(m : ℤ)) x)))
+      + S.dn a (c.act (-(along u a m x)) (linkHop S c u a n ψ (move a (m : ℤ) x)))
+    = S.up a (c.act (along u a (n + m) (move a (-((n + m : ℕ) : ℤ)) x)) (ψ (move a (-((n + m : ℕ) : ℤ)) x)))
+      + S.dn a (c.act (-(along u a (n + m) x)) (ψ (move a ((n + m : ℕ) : ℤ) x)))
+  have i1 : linkHop S c u a n ψ (move a (-(m : ℤ)) x)
+      = S.up a (c.act (along u a n (move a (-(n : ℤ)) (move a (-(m : ℤ)) x)))
+          (ψ (move a (-(n : ℤ)) (move a (-(m : ℤ)) x))))
+        + S.dn a (c.act (-(along u a n (move a (-(m : ℤ)) x))) (ψ (move a (n : ℤ) (move a (-(m : ℤ)) x)))) := rfl
+  have i2 : linkHop S c u a n ψ (move a (m : ℤ) x)
+      = S.up a (c.act (along u a n (move a (-(n : ℤ)) (move a (m : ℤ) x)))
+          (ψ (move a (-(n : ℤ)) (move a (m : ℤ) x))))
+        + S.dn a (c.act (-(along u a n (move a (m : ℤ) x))) (ψ (move a (n : ℤ) (move a (m : ℤ) x)))) := rfl
+  rw [i1, i2, c.act_map_add, c.act_map_add, S.up_add, S.dn_add, c.act_up, c.act_dn, c.act_up, c.act_dn,
+    S.up_up, S.up_dn, S.dn_up, S.dn_dn, add_zero, zero_add, ← c.act_add, ← c.act_add, hF, hB, hsF, hsB, neg_add]
 
 /-- The step back in the same link field. -/
 def linkHopBack (S : Spin V) (c : Charge S G) (u : Links G) (a : Axis) (n : ℕ) (ψ : Site → V) : Site → V :=
@@ -316,11 +388,16 @@ theorem linkHop_gauge_planted (S : Spin V) (c : Charge S G) (g : Site → G) (u 
 
 /-- **The links are needed.** If the transformation of the sites alone passed through one step, the site angles at
     the two ends of every step would act alike on every forward part. So a site function whose angles differ along a
-    step is a symmetry only with its links. -/
-theorem links_needed (S : Spin V) (c : Charge S G) (g : Site → G) (u : Links G) (a : Axis) (n : ℕ) (hn : 0 < n)
+    step is a symmetry only with its links. A step of no half-cells has one end, and nothing is asked. -/
+theorem links_needed (S : Spin V) (c : Charge S G) (g : Site → G) (u : Links G) (a : Axis) (n : ℕ)
     (h : ∀ ψ : Site → V, linkHop S c u a n (gaugeField c g ψ) = gaugeField c g (linkHop S c u a n ψ))
     (x : Site) (v : V) :
     S.up a (c.act (g (move a (-(n : ℤ)) x)) v) = S.up a (c.act (g x) v) := by
+  by_cases hn : 0 < n
+  swap
+  · have h0 : n = 0 := by omega
+    subst h0
+    rw [Nat.cast_zero, neg_zero, move_zero]
   have hne : move a (n : ℤ) x ≠ move a (-(n : ℤ)) x := by
     intro hh
     have h' : (if a = a then x a + (n : ℤ) else x a) = (if a = a then x a + -(n : ℤ) else x a) := congrFun hh a
@@ -384,7 +461,7 @@ theorem pure_gauge_is_dress (S : Spin V) (c : Charge S G) (g : Site → G) (l : 
 /-- **An on-site charge does not see the corner.** The same angle at every site acts on a translate of a field as
     on the field: it commutes with every translation, so it acts alike on every translation eigenspace. The corners
     of a zone are told apart by their translation eigenvalues alone. That every corner of one component carries
-    that component's charge in every field on the links is `LinkJoin.linkHop_corner`. -/
+    that component's charge in every field on the links is `LinkJoin.cornerWave_step`. -/
 theorem global_gauge_translate {S : Spin V} (c : Charge S G) (g : G) (a : Axis) (n : ℤ) (ψ : Site → V) (x : Site) :
     gaugeField c (fun _ => g) (fun y => ψ (move a n y)) x = gaugeField c (fun _ => g) ψ (move a n x) := rfl
 
@@ -452,9 +529,11 @@ theorem pairLinkHop2_gauge (S₁ S₂ : Spin V) (c₁ : Charge S₁ G) (c₂ : C
   rw [h1, h2]
   rfl
 
-/-- A map of the pair's value keeps the pair's charge: at two different sites it commutes with the two actions at
-    any two angles; where the two share a site it commutes with the two actions at one common angle. A contact that
-    moves charge from one walker to the other, keeping their sum, is of this kind. -/
+/-- A map of the pair's value passes the pair's turns: at two different sites it commutes with the two actions at
+    any two angles; where the two share a site it commutes with the two actions at one common angle. That is the
+    pair's total charge as the actions read it: at quarter turns for a third, the total modulo four thirds
+    (`LinkJoin.fourSwap_keepsPair`). The exchange of the two walkers' labels, which moves charge from one walker
+    to the other and keeps their sum, is of this kind (`LinkJoin.exchange_keepsPair`). -/
 def KeepsPair {S₁ S₂ : Spin V} (c₁ : Charge S₁ G) (c₂ : Charge S₂ G) (K : Site → Site → V → V) : Prop :=
   ∀ (x₁ x₂ : Site) (g₁ g₂ : G), (x₁ = x₂ → g₁ = g₂) →
     ∀ v, K x₁ x₂ (c₁.act g₁ (c₂.act g₂ v)) = c₁.act g₁ (c₂.act g₂ (K x₁ x₂ v))
@@ -465,8 +544,8 @@ theorem pairOnSite_gauge {S₁ S₂ : Spin V} (c₁ : Charge S₁ G) (c₂ : Cha
   funext x₁ x₂
   exact hK x₁ x₂ (g x₁) (g x₂) (fun h => by rw [h]) (Ψ x₁ x₂)
 
-/-- The contact keeps the pair's charge exactly when its map at a shared site commutes with the two actions at one
-    common angle: with the pair's total charge. -/
+/-- The contact passes the pair's turns exactly when its map at a shared site commutes with the two actions at one
+    common angle: with the pair's total turn. -/
 theorem contact_keepsPair_iff {S₁ S₂ : Spin V} (c₁ : Charge S₁ G) (c₂ : Charge S₂ G) (K₀ : V → V) :
     KeepsPair c₁ c₂ (contactMap K₀) ↔ ∀ g v, K₀ (c₁.act g (c₂.act g v)) = c₁.act g (c₂.act g (K₀ v)) := by
   have e : ∀ (x : Site) (w : V), contactMap K₀ x x w = K₀ w := fun x w => if_pos rfl
@@ -483,10 +562,14 @@ theorem contact_keepsPair_iff {S₁ S₂ : Spin V} (c₁ : Charge S₁ G) (c₂ 
     · have e' : ∀ w : V, contactMap K₀ x₁ x₂ w = w := fun w => if_neg hx
       rw [e', e']
 
-/-- **The contact is covariant exactly when it keeps the pair's total charge.** The transformation passes through
-    the contact, for every choice of site angles and every amplitude, if and only if the contact's map at a shared
-    site commutes with the two charges' actions at one common angle. A contact that changes the pair's total charge
-    is not covariant: the Ward identity convicts it. -/
+/-- **The contact is covariant exactly when its map commutes with the pair's total turn.** The transformation
+    passes through the contact, for every choice of site angles and every amplitude, if and only if the contact's
+    map at a shared site commutes with the two charges' actions at one common angle. A contact whose map does not
+    commute with them is not covariant. The actions read the total charge up to their period: at the phase with
+    real angles a relabelling is covariant exactly when it keeps the sum of the two charges
+    (`LinkJoin.relabel_keepsPair_phase`); at quarter turns for a third, a contact that moves four thirds is
+    covariant (`LinkJoin.fourSwap_keepsPair`, `LinkJoin.fourSwap_passes_quarter`) and does not keep the total
+    (`LinkJoin.fourSwap_not_keepsTotal`). -/
 theorem contact_covariant_iff {S₁ S₂ : Spin V} (c₁ : Charge S₁ G) (c₂ : Charge S₂ G) (K₀ : V → V) :
     (∀ (g : Site → G) (Ψ : Site → Site → V),
         pairOnSite (contactMap K₀) (pairGauge c₁ c₂ g Ψ) = pairGauge c₁ c₂ g (pairOnSite (contactMap K₀) Ψ))
@@ -607,7 +690,7 @@ theorem twisted {S : Spin V} (c : Charge S G) (θ : Axis → G) (a : Axis) (L : 
 /-- **At the angles whose `L`-fold turns no value the dress keeps the period**: there the uniform field is a gauge
     transformation of the torus of side `L`. The hypothesis is on the charge's action and not on the group of
     angles: the real angles and the whole numbers of quarter turns have no `θ ≠ 0` with `L θ = 0`, and both have
-    angles whose `L`-fold turns nothing (`phase_period`, `LinkLedger.quarter_period`). -/
+    angles whose `L`-fold turns nothing (`phase_period`, `LinkKernel.quarter_turns_nothing`). -/
 theorem ramp_keeps_periodic {S : Spin V} (c : Charge S G) (θ : Axis → G) (L : ℤ)
     (hθ : ∀ a v, c.act (L • θ a) v = v)
     (ψ : Site → V) (hψ : ∀ a x, ψ (move a L x) = ψ x) (a : Axis) (x : Site) :
@@ -639,6 +722,111 @@ theorem ramp_dress_period_planted {S : Spin V} (c : Charge S G) (θ : Axis → G
   intro a x
   show c.act (ramp θ (move a L x)) (ψ (move a L x)) = c.act (ramp θ x) (ψ x)
   rw [hψ, ramp_move, c.act_add]
+-/
+
+omit [AddCommGroup V] in
+/-- A site function that takes a uniform link off falls by the link's angle at every step along the axis. -/
+theorem removes_uniform_ramp (θ : Axis → G) (g : Site → G) (hoff : gaugeLinks g (uniform θ) = noLinks)
+    (a : Axis) (x : Site) (j : ℤ) : g (move a j x) + j • θ a = g x := by
+  have h1 : ∀ y : Site, g (move a 1 y) + θ a = g y := by
+    intro y
+    have h := congrFun (congrFun hoff a) y
+    have h' : θ a + g (move a 1 y) - g y = 0 := h
+    have e : g (move a 1 y) + θ a = (θ a + g (move a 1 y) - g y) + g y := by abel
+    rw [e, h', zero_add]
+  induction j using Int.induction_on with
+  | hz => rw [move_zero, zero_smul, add_zero]
+  | hp i ih =>
+    have e : move a ((i : ℤ) + 1) x = move a 1 (move a (i : ℤ) x) := by
+      rw [move_move, add_comm]
+    rw [e, add_smul, one_smul, ← ih]
+    have := h1 (move a (i : ℤ) x)
+    rw [← this]
+    abel
+  | hn i ih =>
+    have e : move a (-(i : ℤ)) x = move a 1 (move a (-(i : ℤ) - 1) x) := by
+      rw [move_move]
+      exact congrArg (fun k => move a k x) (by ring)
+    have := h1 (move a (-(i : ℤ) - 1) x)
+    rw [← e] at this
+    rw [sub_smul, one_smul, ← ih, ← this]
+    abel
+
+/-- **Only then, for every site function.** If a site function takes the uniform link `θ` off every link, and its
+    dress keeps the torus's fields the torus's, then `L θ` turns no value. So at every other angle no site phase of
+    the torus removes the uniform link: with `ramp_dress_period` and `uniform_is_pure`, a uniform link is a gauge
+    transformation of the torus of side `L` exactly when its `L`-fold turns no value. -/
+theorem uniform_removed_only {S : Spin V} (c : Charge S G) (θ : Axis → G) (L : ℤ) (g : Site → G)
+    (hoff : gaugeLinks g (uniform θ) = noLinks)
+    (hper : ∀ ψ : Site → V, OnTorus L ψ → OnTorus L (gaugeField c g ψ)) (a : Axis) (v : V) :
+    c.act (L • θ a) v = v := by
+  have h1 : c.act (g (move a L (fun _ => 0))) (c.act (L • θ a) v) = c.act (g (fun _ => 0)) (c.act (L • θ a) v) :=
+    hper (fun _ => c.act (L • θ a) v) (fun _ _ => rfl) a (fun _ => 0)
+  rw [← c.act_add, removes_uniform_ramp θ g hoff a (fun _ => 0) L] at h1
+  have h2 := congrArg (c.act (-(g (fun _ => 0)))) h1
+  rw [c.act_neg_act, c.act_neg_act] at h2
+  exact h2.symm
+
+/-- A site function that leaves on every link of a uniform angle an angle that turns no value: along the axis its
+    own turn with the link's falls back to its turn at the start. `removes_uniform_ramp` is the case in which the
+    angles left are zero. -/
+theorem removes_uniform_ramp_act {S : Spin V} (c : Charge S G) (θ : Axis → G) (g : Site → G)
+    (hoff : ∀ a x v, c.act (gaugeLinks g (uniform θ) a x) v = v) (a : Axis) (j : ℤ) :
+    ∀ (x : Site) (v : V), c.act (g (move a j x) + j • θ a) v = c.act (g x) v := by
+  have h1 : ∀ (y : Site) (v : V), c.act (g (move a 1 y) + θ a) v = c.act (g y) v := by
+    intro y v
+    have e : g (move a 1 y) + θ a = gaugeLinks g (uniform θ) a y + g y := by
+      show _ = (θ a + g (move a 1 y) - g y) + g y
+      abel
+    rw [e, c.act_add, hoff]
+  induction j using Int.induction_on with
+  | hz =>
+    intro x v
+    rw [move_zero, zero_smul, add_zero]
+  | hp i ih =>
+    intro x v
+    have e : g (move a ((i : ℤ) + 1) x) + ((i : ℤ) + 1) • θ a
+        = (g (move a 1 (move a (i : ℤ) x)) + θ a) + (i : ℤ) • θ a := by
+      rw [move_move, add_comm (1 : ℤ) (i : ℤ), add_smul, one_smul]
+      abel
+    rw [e, c.act_add, h1, ← c.act_add]
+    exact ih x v
+  | hn i ih =>
+    intro x v
+    have e1 : move a 1 (move a (-(i : ℤ) - 1) x) = move a (-(i : ℤ)) x := by
+      rw [move_move]
+      exact congrArg (fun k => move a k x) (by ring)
+    have h2 := h1 (move a (-(i : ℤ) - 1) x) (c.act ((-(i : ℤ) - 1) • θ a) v)
+    rw [e1, ← c.act_add, ← c.act_add] at h2
+    have e2 : g (move a (-(i : ℤ)) x) + θ a + (-(i : ℤ) - 1) • θ a
+        = g (move a (-(i : ℤ)) x) + (-(i : ℤ)) • θ a := by
+      rw [sub_smul, one_smul]
+      abel
+    rw [e2] at h2
+    rw [← h2]
+    exact ih x v
+
+/-- **Only then, for every site function that leaves on the links angles that turn no value.** If a site function
+    takes the uniform link `θ` to links whose angles turn no value, and its dress keeps the torus's fields the
+    torus's, then `L θ` turns no value. `uniform_removed_only` is the case in which the angles left are zero; a
+    site function that leaves a whole turn on every link is covered here and not there. -/
+theorem uniform_removed_only_act {S : Spin V} (c : Charge S G) (θ : Axis → G) (L : ℤ) (g : Site → G)
+    (hoff : ∀ a x v, c.act (gaugeLinks g (uniform θ) a x) v = v)
+    (hper : ∀ ψ : Site → V, OnTorus L ψ → OnTorus L (gaugeField c g ψ)) (a : Axis) (v : V) :
+    c.act (L • θ a) v = v := by
+  have h1 : c.act (g (move a L (fun _ => 0))) (c.act (L • θ a) v)
+      = c.act (g (fun _ => 0)) (c.act (L • θ a) v) :=
+    hper (fun _ => c.act (L • θ a) v) (fun _ _ => rfl) a (fun _ => 0)
+  rw [← c.act_add, removes_uniform_ramp_act c θ g hoff a L (fun _ => 0) v] at h1
+  have h2 := congrArg (c.act (-(g (fun _ => 0)))) h1
+  rw [c.act_neg_act, c.act_neg_act] at h2
+  exact h2.symm
+
+/- PLANTED FALSE (must fail): the "only" claimed with nothing asked of the dress on the torus's fields.
+theorem uniform_removed_only_planted {S : Spin V} (c : Charge S G) (θ : Axis → G) (L : ℤ) (g : Site → G)
+    (hoff : ∀ a x v, c.act (gaugeLinks g (uniform θ) a x) v = v) (a : Axis) (v : V) :
+    c.act (L • θ a) v = v := by
+  exact removes_uniform_ramp_act c θ g hoff a L (fun _ => 0) v
 -/
 
 theorem along_uniform (θ : Axis → G) (a : Axis) (n : ℕ) (x : Site) : along (uniform θ) a n x = n • θ a := by
@@ -684,8 +872,9 @@ theorem uniform_shift (S : Spin V) (c : Charge S G) (θ θ₀ : Axis → G) (l :
 /-- **The twist has the periods `θ₀` whose `L`-fold turns no value.** On the torus of side `L`, for every such `θ₀`,
     the dress by the ramp of `θ₀` is a bijection of the torus's fields, and it carries the walk in the uniform angle
     `θ` to the walk in `θ + θ₀`. So the two walks on the torus are conjugate, and everything a conjugation leaves
-    unchanged has the period `θ₀` in the twist (`LinkTwist`). For the phase the periods are the angles with `L θ₀` a
-    whole number of turns; for quarter turns, those with `L θ₀` a multiple of four. -/
+    unchanged has the period `θ₀` in the twist (`LinkTwist`). For the phase, the angles with `L θ₀` a whole number
+    of turns meet the hypothesis; for quarter turns, those with `L θ₀` a multiple of four, and no others
+    (`LinkKernel.quarter_turns_nothing_only`). -/
 theorem twist_period (S : Spin V) (c : Charge S G) (L : ℤ) (θ θ₀ : Axis → G)
     (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) :
     (∀ ψ : Site → V, OnTorus L ψ → OnTorus L (gaugeField c (ramp θ₀) ψ)) ∧
@@ -705,9 +894,9 @@ theorem twist_period (S : Spin V) (c : Charge S G) (L : ℤ) (θ θ₀ : Axis �
   rw [hψ, ramp_move, neg_add, c.act_add, hneg]
 
 /-- **The twist average of a second difference is zero**, exactly, for everything periodic in the twist. With `F j`
-    a quantity of the walk at the uniform angle `θ + j δ`, `N δ = θ₀` and `L θ₀` turning no value (`twist_period`), the second
-    difference in the twist summed over the `N` twists of one period vanishes. At one twist the second difference is
-    the twist's curvature, and no identity sets it to zero. -/
+    a quantity of the walk at the uniform angle `θ + j δ`, `N δ = θ₀` and `L θ₀` turning no value (`twist_period`),
+    the second difference in the twist summed over the `N` twists of one period vanishes. At one twist the second
+    difference is the twist's curvature, and no identity sets it to zero. -/
 theorem twist_average_zero {M : Type} [AddCommGroup M] (F : ℤ → M) (N : ℕ) (hF : ∀ j, F (j + N) = F j) :
     ∑ j ∈ Finset.range N, ((F ((j : ℤ) + 1) - F j) - (F j - F ((j : ℤ) - 1))) = 0 := by
   have h1 : ∑ j ∈ Finset.range N, (F ((j : ℤ) + 1) - F j) = F N - F 0 := by
@@ -862,7 +1051,7 @@ theorem current_gauge (S : Spin V) (c : Charge S G) (f : V → M) (hc : Invarian
     exact hc _ _
   rw [e1, e2]
 
-/-! ## 5. The current is the step's response to the link -/
+/-! ## 5. A link turns exactly the parts the current counts -/
 
 /-- The turn of the forward part that leaves `s`: the angle of the `n` links it crosses. -/
 def turnFwd (u : Links G) (a : Axis) (n : ℕ) (s : Site) : G := along u a n s
@@ -1245,8 +1434,12 @@ def phaseCharge (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z 
   act_up := fun g a v => (hup a _ v).symm
   act_dn := fun g a v => (hdn a _ v).symm
 
-/-- **The phase's period on a torus of side `L`.** The angle `2π/L` is not zero, and `L` times it turns no value:
-    the hypothesis of `twist_period` is met away from zero. -/
+/-- The phase's period on a torus of side `L` is not the zero angle. -/
+theorem phase_period_ne_zero (L : ℤ) (hL : L ≠ 0) : 2 * Real.pi / (L : ℝ) ≠ 0 :=
+  div_ne_zero (mul_ne_zero two_ne_zero Real.pi_ne_zero) (Int.cast_ne_zero.mpr hL)
+
+/-- **The phase's period on a torus of side `L`.** `L` times the angle `2π/L` turns no value, and that angle is not
+    zero (`phase_period_ne_zero`): the hypothesis of `twist_period` is met away from zero. -/
 theorem phase_period (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
     (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v) (L : ℤ) (hL : L ≠ 0) (v : V) :
     (phaseCharge S hup hdn).act (L • (2 * Real.pi / (L : ℝ))) v = v := by
@@ -1259,7 +1452,8 @@ theorem phase_period (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up 
   push_cast
   rw [Complex.exp_two_pi_mul_I, one_smul]
 
-/-- The phase's periods are the whole numbers of turns: `m` whole turns turn no value. -/
+/-- `m` whole turns turn no value. A value that is not zero is turned by every other angle
+    (`phase_turns_nothing_only`). -/
 theorem phase_whole_turns (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
     (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v) (m : ℤ) (v : V) :
     (phaseCharge S hup hdn).act ((m : ℝ) * (2 * Real.pi)) v = v := by
@@ -1268,6 +1462,47 @@ theorem phase_whole_turns (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), 
     push_cast
     ring
   rw [e, Complex.exp_int_mul_two_pi_mul_I, one_smul]
+
+/-- **The phase leaves a value that is not zero in place only at whole turns.** The converse of
+    `phase_whole_turns`, on a space with a value that is not zero. -/
+theorem phase_turns_nothing_only (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
+    (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v) (φ : ℝ) (v₀ : V) (hv : v₀ ≠ 0)
+    (h : (phaseCharge S hup hdn).act φ v₀ = v₀) : ∃ m : ℤ, φ = (m : ℝ) * (2 * Real.pi) := by
+  have h1 : Complex.exp ((φ : ℂ) * Complex.I) • v₀ = v₀ := h
+  have h2 : (Complex.exp ((φ : ℂ) * Complex.I) - 1) • v₀ = 0 := by rw [sub_smul, h1, one_smul, sub_self]
+  have h3 : Complex.exp ((φ : ℂ) * Complex.I) = 1 := by
+    rcases smul_eq_zero.mp h2 with h | h
+    · exact sub_eq_zero.mp h
+    · exact absurd h hv
+  obtain ⟨m, hm⟩ := Complex.exp_eq_one_iff.mp h3
+  refine ⟨m, ?_⟩
+  have h4 : ((φ : ℝ) : ℂ) = (((m : ℝ) * (2 * Real.pi) : ℝ) : ℂ) := by
+    apply mul_right_cancel₀ Complex.I_ne_zero
+    rw [hm]
+    push_cast
+    ring
+  exact_mod_cast h4
+
+/-- **On a side of two or more the phase's period turns every value that is not zero.** So the walks of the torus
+    in `θ` and in `θ + 2π/L` are walks in different links. On a side of one the period is a whole turn. -/
+theorem phase_period_turns (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
+    (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v) (L : ℤ) (hL : 2 ≤ |L|) (v₀ : V)
+    (hv : v₀ ≠ 0) : (phaseCharge S hup hdn).act (2 * Real.pi / (L : ℝ)) v₀ ≠ v₀ := by
+  intro h
+  obtain ⟨m, hm⟩ := phase_turns_nothing_only S hup hdn _ v₀ hv h
+  have hL0 : L ≠ 0 := by
+    rintro rfl
+    simp at hL
+  have hLr : (L : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hL0
+  have hpi : (2 * Real.pi) ≠ 0 := mul_ne_zero two_ne_zero Real.pi_ne_zero
+  have h2 : 2 * Real.pi = (m : ℝ) * (2 * Real.pi) * (L : ℝ) := by
+    rw [← hm]
+    field_simp
+  have h1 : (1 : ℝ) = (m : ℝ) * (L : ℝ) :=
+    mul_left_cancel₀ hpi (by linear_combination h2)
+  have h4 : (1 : ℤ) = m * L := by exact_mod_cast h1
+  rcases Int.isUnit_iff.mp (isUnit_of_mul_eq_one L m (by rw [mul_comm]; exact h4.symm)) with rfl | rfl <;>
+    norm_num at hL
 
 end Phase
 

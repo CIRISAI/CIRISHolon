@@ -1111,23 +1111,42 @@ assert_standard_axioms CIRISHolon.WordCurrent.sixteen_filling_neutral
 assert_no_sorry CIRISHolon.WordCurrent.sixteen_local_law
 assert_standard_axioms CIRISHolon.WordCurrent.sixteen_local_law
 
--- The joins of the link files, the read's hops on the link, the kernel's ledger and its own spin rule, and the
--- twist on the torus: the Gauss constraint generates the transformation of sites and links, and the step with the
--- links' own field is the step in the link field on every wave of the angles; the read built of hops is covariant in
--- every field on the links, with or without the links' own field; a contact that moves charge commutes with the
--- pair's Gauss constraint exactly when it keeps the total; every corner of one component carries that component's
--- charge; quarter turns keep whole numbers, the scaled step keeps Gauss's law, and a torus holds a neutral total;
--- the kernel's rule (1 ± σ_a)/2 is a spin rule whose whole numbers stay whole; the walks of the torus a period
--- apart are conjugate with the period on the charge's action, their levels are the same, and the curvature's
--- average over a period is zero as a second derivative (CIRISHolon.LinkTurn, CIRISHolon.LinkLedger,
--- CIRISHolon.LinkTwist, CIRISHolon.LinkKernel, CIRISHolon.LinkJoin, and three of CIRISHolon.LinkField). 115 main
--- statements; the sweep above holds every name.
+-- The joins of the link files, the read's hops on the link, the kernel's ledger and its own spin rule, and the twist
+-- on the torus: the Gauss constraint generates the transformation of sites and links on the waves of finitely many
+-- links, and the step with the links' own field is the step in the link field on every such wave; at a field on
+-- finitely many links both hold in every angles and for every site function; the read built of hops is covariant in
+-- every field on the links, and the beat with a read that takes a share commutes with the Gauss constraint; a linear
+-- contact over finitely many labels commutes with every number read off the pair's Gauss constraint exactly when it
+-- keeps the total; the field at a corner of the zone steps, in every link field, to the corner's wave on the two
+-- parts of the field's own step; the current is the step's response to a link's angle; quarter turns keep whole
+-- numbers, the scaled step keeps Gauss's law with a ledger of whole numbers, a torus holds a neutral total and the
+-- step keeps a torus's total; the kernel's rule (1 ± σ_a)/2 is a spin rule whose whole numbers stay whole; the walks
+-- of the torus a period apart are conjugate with the period on the charge's action, their levels are in bijection, on
+-- side 6 one quarter turn is told from none by a read blind to the dress, on one hop of the side and on three of the
+-- tier's own steps for the gate's two fields, and the curvature's average over a period is zero as a second
+-- derivative
+-- (CIRISHolon.LinkTurn, CIRISHolon.LinkLedger, CIRISHolon.LinkTwist, CIRISHolon.LinkKernel, CIRISHolon.LinkJoin,
+-- and ten of CIRISHolon.LinkField). 222 main statements; the sweep above holds every name.
 assert_no_sorry CIRISHolon.LinkField.ramp_dress_period
 assert_standard_axioms CIRISHolon.LinkField.ramp_dress_period
 assert_no_sorry CIRISHolon.LinkField.phase_period
 assert_standard_axioms CIRISHolon.LinkField.phase_period
 assert_no_sorry CIRISHolon.LinkField.phase_whole_turns
 assert_standard_axioms CIRISHolon.LinkField.phase_whole_turns
+assert_no_sorry CIRISHolon.LinkField.removes_uniform_ramp
+assert_standard_axioms CIRISHolon.LinkField.removes_uniform_ramp
+assert_no_sorry CIRISHolon.LinkField.uniform_removed_only
+assert_standard_axioms CIRISHolon.LinkField.uniform_removed_only
+assert_no_sorry CIRISHolon.LinkField.phase_period_ne_zero
+assert_standard_axioms CIRISHolon.LinkField.phase_period_ne_zero
+assert_no_sorry CIRISHolon.LinkField.phase_turns_nothing_only
+assert_standard_axioms CIRISHolon.LinkField.phase_turns_nothing_only
+assert_no_sorry CIRISHolon.LinkField.phase_period_turns
+assert_standard_axioms CIRISHolon.LinkField.phase_period_turns
+assert_no_sorry CIRISHolon.LinkField.linkHop_linkHop
+assert_standard_axioms CIRISHolon.LinkField.linkHop_linkHop
+assert_no_sorry CIRISHolon.LinkField.uniform_removed_only_act
+assert_standard_axioms CIRISHolon.LinkField.uniform_removed_only_act
 assert_no_sorry CIRISHolon.LinkTurn.linkHop_parts
 assert_standard_axioms CIRISHolon.LinkTurn.linkHop_parts
 assert_no_sorry CIRISHolon.LinkTurn.covariant_carryFwd
@@ -1154,6 +1173,8 @@ assert_no_sorry CIRISHolon.LinkTurn.turn_noLinks
 assert_standard_axioms CIRISHolon.LinkTurn.turn_noLinks
 assert_no_sorry CIRISHolon.LinkTurn.dress_mulVec
 assert_standard_axioms CIRISHolon.LinkTurn.dress_mulVec
+assert_no_sorry CIRISHolon.LinkTurn.turn_is_gturn_at_twice
+assert_standard_axioms CIRISHolon.LinkTurn.turn_is_gturn_at_twice
 assert_no_sorry CIRISHolon.LinkLedger.quarterCharge
 assert_standard_axioms CIRISHolon.LinkLedger.quarterCharge
 assert_no_sorry CIRISHolon.LinkLedger.quarter_values
@@ -1214,6 +1235,14 @@ assert_no_sorry CIRISHolon.LinkTwist.dressBlind_levels
 assert_standard_axioms CIRISHolon.LinkTwist.dressBlind_levels
 assert_no_sorry CIRISHolon.LinkTwist.levels_twist_period
 assert_standard_axioms CIRISHolon.LinkTwist.levels_twist_period
+assert_no_sorry CIRISHolon.LinkTwist.twistLevelEquiv
+assert_standard_axioms CIRISHolon.LinkTwist.twistLevelEquiv
+assert_no_sorry CIRISHolon.LinkTwist.twistLevelEquiv_apply
+assert_standard_axioms CIRISHolon.LinkTwist.twistLevelEquiv_apply
+assert_no_sorry CIRISHolon.LinkTwist.curvature_average_cos
+assert_standard_axioms CIRISHolon.LinkTwist.curvature_average_cos
+assert_no_sorry CIRISHolon.LinkTwist.torusDress_add_val
+assert_standard_axioms CIRISHolon.LinkTwist.torusDress_add_val
 assert_no_sorry CIRISHolon.LinkKernel.pauli
 assert_standard_axioms CIRISHolon.LinkKernel.pauli
 assert_no_sorry CIRISHolon.LinkKernel.orth_pauli
@@ -1276,6 +1305,70 @@ assert_no_sorry CIRISHolon.LinkKernel.words_twist_period
 assert_standard_axioms CIRISHolon.LinkKernel.words_twist_period
 assert_no_sorry CIRISHolon.LinkKernel.twist_gate_side_six
 assert_standard_axioms CIRISHolon.LinkKernel.twist_gate_side_six
+assert_no_sorry CIRISHolon.LinkKernel.side_six_even_read
+assert_standard_axioms CIRISHolon.LinkKernel.side_six_even_read
+assert_no_sorry CIRISHolon.LinkKernel.side_six_two_passes
+assert_standard_axioms CIRISHolon.LinkKernel.side_six_two_passes
+assert_no_sorry CIRISHolon.LinkKernel.kernel_linear_is_number
+assert_standard_axioms CIRISHolon.LinkKernel.kernel_linear_is_number
+assert_no_sorry CIRISHolon.LinkKernel.kernel_additive_passes_I
+assert_standard_axioms CIRISHolon.LinkKernel.kernel_additive_passes_I
+assert_no_sorry CIRISHolon.LinkKernel.wholeR_deposit_xy
+assert_standard_axioms CIRISHolon.LinkKernel.wholeR_deposit_xy
+assert_no_sorry CIRISHolon.LinkKernel.wholeR_deposit_z
+assert_standard_axioms CIRISHolon.LinkKernel.wholeR_deposit_z
+assert_no_sorry CIRISHolon.LinkKernel.deposit_half
+assert_standard_axioms CIRISHolon.LinkKernel.deposit_half
+assert_no_sorry CIRISHolon.LinkKernel.whole_ledger_xy
+assert_standard_axioms CIRISHolon.LinkKernel.whole_ledger_xy
+assert_no_sorry CIRISHolon.LinkKernel.whole_ledger_z
+assert_standard_axioms CIRISHolon.LinkKernel.whole_ledger_z
+assert_no_sorry CIRISHolon.LinkKernel.kernel_torus_neutral
+assert_standard_axioms CIRISHolon.LinkKernel.kernel_torus_neutral
+assert_no_sorry CIRISHolon.LinkKernel.quarter_removed_only
+assert_standard_axioms CIRISHolon.LinkKernel.quarter_removed_only
+assert_no_sorry CIRISHolon.LinkKernel.torus_side_hop
+assert_standard_axioms CIRISHolon.LinkKernel.torus_side_hop
+assert_no_sorry CIRISHolon.LinkKernel.side_six_returns_zero
+assert_standard_axioms CIRISHolon.LinkKernel.side_six_returns_zero
+assert_no_sorry CIRISHolon.LinkKernel.side_six_returns_one
+assert_standard_axioms CIRISHolon.LinkKernel.side_six_returns_one
+assert_no_sorry CIRISHolon.LinkKernel.side_six_returns_two
+assert_standard_axioms CIRISHolon.LinkKernel.side_six_returns_two
+assert_no_sorry CIRISHolon.LinkKernel.twist_one_differs_side_six
+assert_standard_axioms CIRISHolon.LinkKernel.twist_one_differs_side_six
+assert_no_sorry CIRISHolon.LinkKernel.twist_gate_differs_side_six
+assert_standard_axioms CIRISHolon.LinkKernel.twist_gate_differs_side_six
+assert_no_sorry CIRISHolon.LinkKernel.gate_six_returns_two
+assert_standard_axioms CIRISHolon.LinkKernel.gate_six_returns_two
+assert_no_sorry CIRISHolon.LinkKernel.torusRun_three_twos
+assert_standard_axioms CIRISHolon.LinkKernel.torusRun_three_twos
+assert_no_sorry CIRISHolon.LinkKernel.gate_round_none
+assert_standard_axioms CIRISHolon.LinkKernel.gate_round_none
+assert_no_sorry CIRISHolon.LinkKernel.gate_round_one
+assert_standard_axioms CIRISHolon.LinkKernel.gate_round_one
+assert_no_sorry CIRISHolon.LinkKernel.gate_round_two
+assert_standard_axioms CIRISHolon.LinkKernel.gate_round_two
+assert_no_sorry CIRISHolon.LinkKernel.gate_round_three
+assert_standard_axioms CIRISHolon.LinkKernel.gate_round_three
+assert_no_sorry CIRISHolon.LinkKernel.gate_round_differs
+assert_standard_axioms CIRISHolon.LinkKernel.gate_round_differs
+assert_no_sorry CIRISHolon.LinkKernel.torus_total_linkHop
+assert_standard_axioms CIRISHolon.LinkKernel.torus_total_linkHop
+assert_no_sorry CIRISHolon.LinkKernel.torus_total_linkRun
+assert_standard_axioms CIRISHolon.LinkKernel.torus_total_linkRun
+assert_no_sorry CIRISHolon.LinkKernel.quarter_removed_only_act
+assert_standard_axioms CIRISHolon.LinkKernel.quarter_removed_only_act
+assert_no_sorry CIRISHolon.LinkKernel.four_turns_only
+assert_standard_axioms CIRISHolon.LinkKernel.four_turns_only
+assert_no_sorry CIRISHolon.LinkKernel.levelRead_blind
+assert_standard_axioms CIRISHolon.LinkKernel.levelRead_blind
+assert_no_sorry CIRISHolon.LinkKernel.levelRead_side_hop
+assert_standard_axioms CIRISHolon.LinkKernel.levelRead_side_hop
+assert_no_sorry CIRISHolon.LinkKernel.twist_curvature_at_levelRead
+assert_standard_axioms CIRISHolon.LinkKernel.twist_curvature_at_levelRead
+assert_no_sorry CIRISHolon.LinkKernel.side_six_returns_iff
+assert_standard_axioms CIRISHolon.LinkKernel.side_six_returns_iff
 assert_no_sorry CIRISHolon.LinkJoin.scaled
 assert_standard_axioms CIRISHolon.LinkJoin.scaled
 assert_no_sorry CIRISHolon.LinkJoin.pairing_bump
@@ -1320,8 +1413,6 @@ assert_no_sorry CIRISHolon.LinkJoin.relabel_keepsTotal
 assert_standard_axioms CIRISHolon.LinkJoin.relabel_keepsTotal
 assert_no_sorry CIRISHolon.LinkJoin.relabel_keepsTotal_iff
 assert_standard_axioms CIRISHolon.LinkJoin.relabel_keepsTotal_iff
-assert_no_sorry CIRISHolon.LinkJoin.keepsTotal_block
-assert_standard_axioms CIRISHolon.LinkJoin.keepsTotal_block
 assert_no_sorry CIRISHolon.LinkJoin.swap_keepsTotal
 assert_standard_axioms CIRISHolon.LinkJoin.swap_keepsTotal
 assert_no_sorry CIRISHolon.LinkJoin.labelBeat_commutes_gauss
@@ -1334,8 +1425,8 @@ assert_no_sorry CIRISHolon.LinkJoin.cornerSign_move
 assert_standard_axioms CIRISHolon.LinkJoin.cornerSign_move
 assert_no_sorry CIRISHolon.LinkJoin.corner_step
 assert_standard_axioms CIRISHolon.LinkJoin.corner_step
-assert_no_sorry CIRISHolon.LinkJoin.links_needed_whole
-assert_standard_axioms CIRISHolon.LinkJoin.links_needed_whole
+assert_no_sorry CIRISHolon.LinkJoin.links_needed_back
+assert_standard_axioms CIRISHolon.LinkJoin.links_needed_back
 assert_no_sorry CIRISHolon.LinkJoin.links_needed_both
 assert_standard_axioms CIRISHolon.LinkJoin.links_needed_both
 assert_no_sorry CIRISHolon.LinkJoin.current_is_response
@@ -1352,6 +1443,134 @@ assert_no_sorry CIRISHolon.LinkJoin.reset_keeps_gauss
 assert_standard_axioms CIRISHolon.LinkJoin.reset_keeps_gauss
 assert_no_sorry CIRISHolon.LinkJoin.reset_not_covariant
 assert_standard_axioms CIRISHolon.LinkJoin.reset_not_covariant
+assert_no_sorry CIRISHolon.LinkJoin.relabel_passes_quarter_iff
+assert_standard_axioms CIRISHolon.LinkJoin.relabel_passes_quarter_iff
+assert_no_sorry CIRISHolon.LinkJoin.smul_I_commutes_kernel
+assert_standard_axioms CIRISHolon.LinkJoin.smul_I_commutes_kernel
+assert_no_sorry CIRISHolon.LinkJoin.relabel_keepsPair_iff
+assert_standard_axioms CIRISHolon.LinkJoin.relabel_keepsPair_iff
+assert_no_sorry CIRISHolon.LinkJoin.relabel_keepsPair_faithful
+assert_standard_axioms CIRISHolon.LinkJoin.relabel_keepsPair_faithful
+assert_no_sorry CIRISHolon.LinkJoin.relabel_keepsPair_phase
+assert_standard_axioms CIRISHolon.LinkJoin.relabel_keepsPair_phase
+assert_no_sorry CIRISHolon.LinkJoin.gaussTurn_period
+assert_standard_axioms CIRISHolon.LinkJoin.gaussTurn_period
+assert_no_sorry CIRISHolon.LinkJoin.relabel_passes_period
+assert_standard_axioms CIRISHolon.LinkJoin.relabel_passes_period
+assert_no_sorry CIRISHolon.LinkJoin.fourSwap_not_keepsTotal
+assert_standard_axioms CIRISHolon.LinkJoin.fourSwap_not_keepsTotal
+assert_no_sorry CIRISHolon.LinkJoin.fourSwap_passes_quarter
+assert_standard_axioms CIRISHolon.LinkJoin.fourSwap_passes_quarter
+assert_no_sorry CIRISHolon.LinkJoin.fourSwap_sector_ne
+assert_standard_axioms CIRISHolon.LinkJoin.fourSwap_sector_ne
+assert_no_sorry CIRISHolon.LinkJoin.fourSwap_keepsPair
+assert_standard_axioms CIRISHolon.LinkJoin.fourSwap_keepsPair
+assert_no_sorry CIRISHolon.LinkJoin.pairing_add_fin
+assert_standard_axioms CIRISHolon.LinkJoin.pairing_add_fin
+assert_no_sorry CIRISHolon.LinkJoin.gaussAngle_add
+assert_standard_axioms CIRISHolon.LinkJoin.gaussAngle_add
+assert_no_sorry CIRISHolon.LinkJoin.gaussMul_gaussAngle_add
+assert_standard_axioms CIRISHolon.LinkJoin.gaussMul_gaussAngle_add
+assert_no_sorry CIRISHolon.LinkJoin.fluxHop_gaussAngle
+assert_standard_axioms CIRISHolon.LinkJoin.fluxHop_gaussAngle
+assert_no_sorry CIRISHolon.LinkJoin.fluxTwiceTurn_const
+assert_standard_axioms CIRISHolon.LinkJoin.fluxTwiceTurn_const
+assert_no_sorry CIRISHolon.LinkJoin.fluxAdd_gaussMul
+assert_standard_axioms CIRISHolon.LinkJoin.fluxAdd_gaussMul
+assert_no_sorry CIRISHolon.LinkJoin.fluxSub_gaussMul
+assert_standard_axioms CIRISHolon.LinkJoin.fluxSub_gaussMul
+assert_no_sorry CIRISHolon.LinkJoin.fluxShare_gaussMul
+assert_standard_axioms CIRISHolon.LinkJoin.fluxShare_gaussMul
+assert_no_sorry CIRISHolon.LinkJoin.fluxRead_wave
+assert_standard_axioms CIRISHolon.LinkJoin.fluxRead_wave
+assert_no_sorry CIRISHolon.LinkJoin.fluxShare_wave
+assert_standard_axioms CIRISHolon.LinkJoin.fluxShare_wave
+assert_no_sorry CIRISHolon.LinkJoin.fluxStepRead_wave
+assert_standard_axioms CIRISHolon.LinkJoin.fluxStepRead_wave
+assert_no_sorry CIRISHolon.LinkJoin.fluxBeatRead_wave
+assert_standard_axioms CIRISHolon.LinkJoin.fluxBeatRead_wave
+assert_no_sorry CIRISHolon.LinkJoin.labelContact_commutes_of
+assert_standard_axioms CIRISHolon.LinkJoin.labelContact_commutes_of
+assert_no_sorry CIRISHolon.LinkJoin.commutesAt_of_labelContact
+assert_standard_axioms CIRISHolon.LinkJoin.commutesAt_of_labelContact
+assert_no_sorry CIRISHolon.LinkJoin.keepsTotal_of_commutes
+assert_standard_axioms CIRISHolon.LinkJoin.keepsTotal_of_commutes
+assert_no_sorry CIRISHolon.LinkJoin.commutes_of_keepsTotal
+assert_standard_axioms CIRISHolon.LinkJoin.commutes_of_keepsTotal
+assert_no_sorry CIRISHolon.LinkJoin.smul_keepsTotal
+assert_standard_axioms CIRISHolon.LinkJoin.smul_keepsTotal
+assert_no_sorry CIRISHolon.LinkJoin.add_keepsTotal
+assert_standard_axioms CIRISHolon.LinkJoin.add_keepsTotal
+assert_no_sorry CIRISHolon.LinkJoin.exchange_keepsTotal
+assert_standard_axioms CIRISHolon.LinkJoin.exchange_keepsTotal
+assert_no_sorry CIRISHolon.LinkJoin.exchange_commutesAt
+assert_standard_axioms CIRISHolon.LinkJoin.exchange_commutesAt
+assert_no_sorry CIRISHolon.LinkJoin.smul_I_not_commutes_conj
+assert_standard_axioms CIRISHolon.LinkJoin.smul_I_not_commutes_conj
+assert_no_sorry CIRISHolon.LinkJoin.labelBeat_commutes_scalar
+assert_standard_axioms CIRISHolon.LinkJoin.labelBeat_commutes_scalar
+assert_no_sorry CIRISHolon.LinkJoin.linkHop_pattern
+assert_standard_axioms CIRISHolon.LinkJoin.linkHop_pattern
+assert_no_sorry CIRISHolon.LinkJoin.gaugeField_pattern
+assert_standard_axioms CIRISHolon.LinkJoin.gaugeField_pattern
+assert_no_sorry CIRISHolon.LinkJoin.cornerWave_move
+assert_standard_axioms CIRISHolon.LinkJoin.cornerWave_move
+assert_no_sorry CIRISHolon.LinkJoin.cornerWave_step
+assert_standard_axioms CIRISHolon.LinkJoin.cornerWave_step
+assert_no_sorry CIRISHolon.LinkJoin.cornerWave_step_cell
+assert_standard_axioms CIRISHolon.LinkJoin.cornerWave_step_cell
+assert_no_sorry CIRISHolon.LinkJoin.cornerWave_step_half
+assert_standard_axioms CIRISHolon.LinkJoin.cornerWave_step_half
+assert_no_sorry CIRISHolon.LinkJoin.cornerWave_eq_exp
+assert_standard_axioms CIRISHolon.LinkJoin.cornerWave_eq_exp
+assert_no_sorry CIRISHolon.LinkJoin.cornerSign_cells
+assert_standard_axioms CIRISHolon.LinkJoin.cornerSign_cells
+assert_no_sorry CIRISHolon.LinkJoin.cornerSign_eq_sq
+assert_standard_axioms CIRISHolon.LinkJoin.cornerSign_eq_sq
+assert_no_sorry CIRISHolon.LinkJoin.current_counts_turns
+assert_standard_axioms CIRISHolon.LinkJoin.current_counts_turns
+assert_no_sorry CIRISHolon.LinkJoin.overlap_turns
+assert_standard_axioms CIRISHolon.LinkJoin.overlap_turns
+assert_no_sorry CIRISHolon.LinkJoin.overlap_im
+assert_standard_axioms CIRISHolon.LinkJoin.overlap_im
+assert_no_sorry CIRISHolon.LinkJoin.current_is_derivative
+assert_standard_axioms CIRISHolon.LinkJoin.current_is_derivative
+assert_no_sorry CIRISHolon.LinkJoin.ampere_gauge_iff
+assert_standard_axioms CIRISHolon.LinkJoin.ampere_gauge_iff
+assert_no_sorry CIRISHolon.LinkJoin.faraday_gauge_iff
+assert_standard_axioms CIRISHolon.LinkJoin.faraday_gauge_iff
+assert_no_sorry CIRISHolon.LinkJoin.reset_not_covariant_at
+assert_standard_axioms CIRISHolon.LinkJoin.reset_not_covariant_at
+assert_no_sorry CIRISHolon.LinkJoin.reset_orbit_only
+assert_standard_axioms CIRISHolon.LinkJoin.reset_orbit_only
+assert_no_sorry CIRISHolon.LinkJoin.exchange_keepsPair
+assert_standard_axioms CIRISHolon.LinkJoin.exchange_keepsPair
+assert_no_sorry CIRISHolon.LinkJoin.overlap_im_off
+assert_standard_axioms CIRISHolon.LinkJoin.overlap_im_off
+assert_no_sorry CIRISHolon.LinkJoin.ampere_symmetric_passes
+assert_standard_axioms CIRISHolon.LinkJoin.ampere_symmetric_passes
+assert_no_sorry CIRISHolon.LinkJoin.fluxHop_wave_fin
+assert_standard_axioms CIRISHolon.LinkJoin.fluxHop_wave_fin
+assert_no_sorry CIRISHolon.LinkJoin.fluxRun_wave_fin
+assert_standard_axioms CIRISHolon.LinkJoin.fluxRun_wave_fin
+assert_no_sorry CIRISHolon.LinkJoin.pairing_gauge_fin
+assert_standard_axioms CIRISHolon.LinkJoin.pairing_gauge_fin
+assert_no_sorry CIRISHolon.LinkJoin.gauge_is_gaussMul_fin
+assert_standard_axioms CIRISHolon.LinkJoin.gauge_is_gaussMul_fin
+assert_no_sorry CIRISHolon.LinkJoin.gauss_generates_gauge_fin
+assert_standard_axioms CIRISHolon.LinkJoin.gauss_generates_gauge_fin
+assert_no_sorry CIRISHolon.LinkJoin.labelContact_commutes_iff_commutesAt
+assert_standard_axioms CIRISHolon.LinkJoin.labelContact_commutes_iff_commutesAt
+assert_no_sorry CIRISHolon.LinkJoin.reset_no_mend
+assert_standard_axioms CIRISHolon.LinkJoin.reset_no_mend
+assert_no_sorry CIRISHolon.LinkJoin.cornerSign_eq_exp
+assert_standard_axioms CIRISHolon.LinkJoin.cornerSign_eq_exp
+assert_no_sorry CIRISHolon.LinkJoin.linkShare_turn
+assert_standard_axioms CIRISHolon.LinkJoin.linkShare_turn
+assert_no_sorry CIRISHolon.LinkJoin.reset_mend_iff
+assert_standard_axioms CIRISHolon.LinkJoin.reset_mend_iff
+assert_no_sorry CIRISHolon.LinkJoin.const_of_links
+assert_standard_axioms CIRISHolon.LinkJoin.const_of_links
 
 /-! ### The gate, demonstrated FIRING
 

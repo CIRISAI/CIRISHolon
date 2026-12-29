@@ -34,14 +34,19 @@ PROVED (no sorry, no new axiom, no native_decide):
       `sixteen_filling_neutral`   the sixteen filled alike has no charge density; so has each hand's set.
       `sixteen_local_law`         the law for the sixteen's charges, in every link field.
 
-WHAT THIS DOES NOT GIVE. The charge is a label on the field's components. That the walk's own encounter keeps the
-label (A10) is the hypothesis `LinkField.pairRun_gauge` and `LinkGauss.pairBeat_commutes_gauss` take. The rate at which
+WHAT THIS DOES NOT GIVE. The charge is a label on the field's components. That the walk's own encounter commutes
+with the pair's total turn at a shared site (A10) is the hypothesis `LinkField.pairRun_gauge` takes
+(`LinkField.KeepsPair`).
+`LinkGauss.pairBeat_commutes_gauss` takes a contact that commutes with the function of the constraint in hand, with
+each walker's charge fixed. A contact that moves the label is `LinkJoin.labelContact_commutes_iff`. The rate at which
 the hand's own count changes in a field with `E . B` is not derived here: the counts `hand_charge_square` and
 `hand_count` are the coefficients it would carry. No pole is found.
 
 CREDIT. Charges in thirds from three bits: Harari (1979), Shupe (1979), convergent findings. The sums of the charge
-and of its cube as the conditions on a set of handed states: Adler (1969), Bell and Jackiw (1969); Bouchiat,
-Iliopoulos and Meyer (1972); Gross and Jackiw (1972).
+and of its cube as the conditions on a set of handed states: Bouchiat, Iliopoulos and Meyer (1972); Gross and
+Jackiw (1972); for the sum of the charge, Delbourgo and Salam (1972) and Eguchi and Freund (1976) (`PRIOR_ART.md`
+row C10). The change of a hand's count in a field with `E . B`: Adler (1969); Bell and Jackiw (1969). What was read
+of each source, and which has a row of `PRIOR_ART.md`, is in `conformance/unify/LINK_FIELD_PAID.md`, "Credit".
 -/
 import CIRISHolon.LinkField
 import CIRISHolon.CornerHands

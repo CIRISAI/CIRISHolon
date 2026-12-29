@@ -5,15 +5,17 @@ CIRISHolon.LinkGauss: the links' own momentum, and the Gauss constraint the step
 stated: on the one-walker beat the link is a fixed site function with no dynamics of its own, so there is no link
 momentum to constrain". This file gives the link its momentum and states the constraint.
 
-THE SETTING. A configuration of the links' own field is a flux on every link, `E : Flux A`, with `A` the additive
-group the charges live in (the integers, for charges counted in thirds). The amplitude is over the walker's site and
-the links' field together, `Ψ : Site → Flux A → V`. The step `fluxHop S q a n` moves the walker as
-`StraightLine.hop` does and moves the links' field with it: the forward part takes the charge `q` off each of the
-`n` links it crossed, the back part puts `q` on each (`fluxString`). The step acts on the links' field by shifts
-alone (the record's M-ELECTRIC-BASIS). It is the step of `LinkField.linkHop` with the link's angle and its flux
-exchanged: `LinkJoin.fluxHop_wave` proves that on every wave of the angles, and `LinkJoin.gauge_is_gaussMul` that
-`LinkField`'s transformation of sites and links is the multiplication by the Gauss function. The transform between
-the two amplitudes as a map of spaces is not formed.
+THE OBJECTS. A configuration of the links' own field is a flux on every link, `E : Flux A`, with `A` the additive group
+the charges live in (the integers, for charges counted in thirds). The amplitude is over the walker's site and the
+links' field together, `Ψ : Site → Flux A → V`. The step `fluxHop S q a n` moves the walker as `StraightLine.hop` does
+and moves the links' field with it: the forward part takes the charge `q` off each of the `n` links it crossed, the back
+part puts `q` on each (`fluxString`). The step acts on the links' field by shifts alone (the record's M-ELECTRIC-BASIS).
+It is the step of `LinkField.linkHop` with the link's angle and its flux exchanged: `LinkJoin.fluxHop_wave` proves that
+on every wave of angles that vanish off a finite set of links, and `LinkJoin.gauge_is_gaussMul` that there `LinkField`'s
+transformation of sites and links, by a site function that vanishes off a finite set of sites, is the multiplication by
+the Gauss function. At a field on finitely many links both hold in every angles and for every site function
+(`LinkJoin.fluxHop_wave_fin`, `LinkJoin.gauge_is_gaussMul_fin`). All are for charges counted in whole numbers. The
+transform between the two amplitudes as a map of spaces is not formed.
 
 THE GAUSS FUNCTION. `sector q x E` is, at every site `z`, the divergence of `E` at `z` minus the charge there
 (`q` at `z = x`, zero elsewhere). For a pair, `pairSector` subtracts both walkers' charges.
@@ -26,20 +28,23 @@ PROVED (no sorry, no new axiom, no native_decide):
                             `φ : (Site → A) → V → V` additive and commuting with the spin rule, multiplying the
                             amplitude at `(x, E)` by `φ (sector q x E)` commutes with the step.
                             `fluxRun_gaussMul`: any list of steps, so a frame and the beat.
-  * `fluxHop_gauge`         the transformation the Gauss function generates (any angle read off it, through the
-                            charge's action) commutes with the step: the local gauge transformation, with the
-                            links' momentum.
+  * `fluxHop_gauge`         turning the amplitude by any angle read off the Gauss function, through the charge's
+                            action, commutes with the step. Which of these turns are `LinkField`'s local
+                            transformation is `LinkJoin.gauge_is_gaussMul`.
   * `sector_kept`           an amplitude that vanishes off one Gauss sector still does after the step.
   * `fluxHopPerm`           the step is a bijection of the amplitudes (the record's M-NONBIJECTIVE-STEP).
   * `fluxRead_gaussMul`     an on-site read that commutes with `φ` commutes with the constraint.
   * THE PAIR, CONTACT INCLUDED. `pairHop1_mul`, `pairHop2_mul`, `pairDiag_mul`, `contact_commutes`,
-    `pairBeat_commutes_gauss`: for two walkers of charges `q₁`, `q₂` over one field on the links, each walker's
-                            step, every map of the pair's value at each pair of sites that commutes with `φ` (the
-                            reads), and the contact where the two share a site, commute with every function of
-                            the pair's Gauss constraint; so does every list of such steps, the beat among them.
-                            Each walker's charge is fixed here, so this contact changes no walker's charge. A
-                            contact that moves charge from one walker to the other is
-                            `LinkJoin.labelContact_commutes_iff`: it commutes exactly when it keeps the sum.
+    `pairBeat_commutes_gauss`: for two walkers of charges `q₁`, `q₂` over one field on the links, and every
+                            `φ` additive and commuting with both spin rules: each walker's step, every map of the
+                            pair's value at each pair of sites that commutes with `φ` (the reads), and the
+                            contact where the two share a site, where its map commutes with `φ`, commute with the
+                            multiplication by `φ` of the pair's Gauss function; so does every list of such steps,
+                            the beat among them. Each walker's charge is fixed here, so this contact changes no
+                            walker's charge. A contact that moves charge from one walker to the other is
+                            `LinkJoin`'s section 3: a linear contact over finitely many labels commutes with
+                            every scalar function of the constraint exactly when it takes the values of each
+                            total charge to values of that total charge (`LinkJoin.labelContact_commutes_iff`).
   * `dressed_pair`          a pair of opposite charges joined by its flux string solves Gauss's law at every site
                             (the record's M-BARE-CHARGE: a bare charge `q ≠ 0` does not, `bare_charge_sector`,
                             and the bare pair `n > 0` apart does not, `LinkJoin.bare_pair_sector`).
@@ -54,7 +59,8 @@ phase, so they are of this form, but `Encounter` is on the finite box `Z_3^3` wi
 
 CREDIT. Gauss's law as an operator that the step of a walk or a cellular automaton commutes with: Arrighi, Bény and
 Farrelly (2020); Eon, Di Molfetta, Magnifico and Arrighi (2023), convergent findings. The flux string of a moving
-charge: Kogut and Susskind (1975).
+charge: Kogut and Susskind (1975). What was read of each source, and which has a row of `PRIOR_ART.md`, is in
+`conformance/unify/LINK_FIELD_PAID.md`, "Credit".
 -/
 import CIRISHolon.LinkField
 
@@ -246,8 +252,9 @@ theorem fluxBeat_gaussMul (S : Spin V) (q : A) (φ : (Site → A) → V → V)
     fluxRun S q beat (gaussMul q φ Ψ) = gaussMul q φ (fluxRun S q beat Ψ) :=
   fluxRun_gaussMul S q φ hadd hup hdn beat Ψ
 
-/-- **The transformation the Gauss function generates commutes with the step**: for any angle read off the Gauss
-    function, turning the amplitude by it through the charge's action commutes with the step. -/
+/-- **Turning by an angle read off the Gauss function commutes with the step**: for any angle read off the Gauss
+    function, turning the amplitude by it through the charge's action commutes with the step. Which of these turns
+    are `LinkField`'s local transformation is `LinkJoin.gauge_is_gaussMul`. -/
 theorem fluxHop_gauge {G : Type} [AddCommGroup G] (S : Spin V) (c : Charge S G) (q : A) (γ : (Site → A) → G)
     (a : Axis) (n : ℕ) (Ψ : Site → Flux A → V) :
     fluxHop S q a n (gaussMul q (fun σ => c.act (γ σ)) Ψ)

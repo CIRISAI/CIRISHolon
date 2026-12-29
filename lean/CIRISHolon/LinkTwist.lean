@@ -1,12 +1,12 @@
 /-
 # The twist's period, for what is read on a torus
 
-`LinkField.twist_period` says the walks of the torus of side `L` in the uniform link angles `θ` and `θ + θ₀` are
-carried into each other by the ramp of `θ₀`, for every `θ₀` whose `L`-fold turns no value. `LinkField.twist_average_zero`
-says a second difference of anything with a period in the twist sums to zero over that period, and takes the period
-as its hypothesis. This file joins the two: it makes the torus's fields a type, the walk of the torus a map of it, the
-ramp's dress a bijection of it, and proves the period for every read of the walk that the dress, as a conjugation,
-leaves unchanged.
+`LinkField.twist_period` says the walks of the torus of side `L` in the uniform link angles `θ` and `θ + θ₀` are carried
+into each other by the ramp of `θ₀`, for every `θ₀` whose `L`-fold turns no value. `LinkField.twist_average_zero` says a
+second difference of anything with a period in the twist sums to zero over that period, and takes the period as its
+hypothesis. This file joins the two: it makes the torus's fields a type, the walk of the torus a map of it, the ramp's
+dress a bijection of it, and proves the period for every read of the walk that the dress, as a conjugation, leaves
+unchanged.
 
 THE HYPOTHESIS IS ON THE ACTION. A period `θ₀` is an angle with `c.act (L • θ₀ a) v = v` for every value `v`. It is
 not `L • θ₀ a = 0` in the group of angles: the real angles of `LinkField.phaseCharge` and the whole numbers of
@@ -27,27 +27,39 @@ quarter turns `k` with `4 ∣ L k` (`LinkKernel.kernel_twist_period`).
   linear structure asked: whether the walk of the torus is back at its start after `p` passes. It has the twist's
   period.
 * `returnsAt`, `dressBlind_returnsAt`, `returns_twist_sum_zero`: the same read as a number, `1` or `0`, and
-  `twist_sum_zero` at it.
-* `phase_twist_turns_nothing`, `phase_twist_period`, `phase_twist_periodic`: THE PHASE'S PERIOD IS `2π/L`. On a
+  `twist_sum_zero` at it. It is the witness that `DressBlind` has an instance. It moves with the twist on the walk
+  of one hop of the side at side 6 (`LinkKernel.twist_one_differs_side_six`); that it moves on the walk's own
+  frame at a given side is not stated.
+* `phase_twist_turns_nothing`, `phase_twist_period`, `phase_twist_periodic`: THE PHASE HAS THE PERIOD `2π/L`. On a
   complex space, with the angle `t` along one axis, every read blind to the dress of `2π/L` has the period `2π/L` in
-  `t`. The period is not zero.
-* `level`, `levels`, `twist_levels`, `dressBlind_levels`, `levels_twist_period`: THE WALK'S LEVELS. Where the
-  charge's action is complex-linear, the dress carries the fields the walk in `θ` multiplies by `μ`, one to one, onto
-  the fields the walk in `θ + θ₀` multiplies by `μ`. So the set of levels is a read blind to the dress, and the walks
-  a period apart have the same levels, each with as many fields.
-* `curvature_average_zero`, `phase_curvature_average_zero`: THE TWIST AVERAGE OF THE CURVATURE, AS A SECOND
-  DERIVATIVE. The second derivative of a function of period `T` integrates to zero over `0 .. T`; so the second
-  derivative in the twist of a read blind to the dress, where it has one that is continuous, integrates to zero over
-  one period of the twist. This is the statement in the form the amendment defines `K_xx(0,0)`, a second derivative
-  in the twist; `twist_sum_zero` is the same for finite second differences.
+  `t`. That angle is not zero (`LinkField.phase_period_ne_zero`), and on a side of two or more it turns every value
+  that is not zero (`LinkField.phase_period_turns`): the two walks compared are in different links. No shorter
+  period is excluded here.
+* `level`, `levels`, `twist_levels`, `twistLevelEquiv`, `dressBlind_levels`, `levels_twist_period`: THE WALK'S
+  LEVELS. Where the charge's action is complex-linear, the dress carries the fields the walk in `θ` multiplies by
+  `μ`, one to one, onto the fields the walk in `θ + θ₀` multiplies by `μ`. So the set of levels is a read blind to
+  the dress, and the walks a period apart have the same levels, each level's fields in bijection with the same
+  level's fields a period away (`twistLevelEquiv`).
+* `curvature_average_zero`, `phase_curvature_average_zero`, `curvature_average_cos`: THE TWIST AVERAGE OF THE
+  CURVATURE, AS A SECOND DERIVATIVE. The second derivative of a function of period `T`, with its derivative
+  differentiable and the second derivative continuous, integrates to zero over `0 .. T`; so the second derivative
+  in the twist of a read blind to the dress, under the same conditions, integrates to zero over one period of the
+  twist. This is the statement in the
+  form the amendment defines `K_xx(0,0)`, a second derivative in the twist; `twist_sum_zero` is the same for finite
+  second differences. `curvature_average_cos` is the theorem at a function with curvature: the cosine of `L` times
+  the twist has the period `2π/L` and the second derivative `-L²` at twist zero, and its curvature integrates to
+  zero over the period. The one number-valued read this file proves blind to the dress, `returnsAt`, takes the
+  values `0` and `1` alone. A read of the walk with a curvature that is not zero is proved blind in `LinkKernel`:
+  the least real part of the walk's levels, which on one hop of the side is the cosine of `L` times the twist
+  (`LinkKernel.levelRead_blind`, `LinkKernel.twist_curvature_at_levelRead`).
 
 ## WHAT THIS DOES NOT GIVE
 
 * That a trace or the energy of a filled sea is blind to the dress. `twist_levels` carries every level with its
   fields, which is what both are formed from; the sum over the levels is not formed here (the torus's fields are not
   given a module structure and no trace is defined), so for those two reads the step is `DressBlind`'s hypothesis.
-* That a read has a continuous second derivative in the twist: `phase_curvature_average_zero` takes it as its
-  hypothesis.
+* That a read's derivative in the twist is differentiable with a continuous derivative:
+  `phase_curvature_average_zero` takes the two as its hypotheses.
 * That an instrument's response is the second derivative this file integrates. `K_xx(0,0)` of RCA-GAUGE-CONE-1 is
   defined by its amendment 1; the comparison waits for a person (`GANTT.md`, B11).
 * Anything at one twist. At one twist the second difference, and the second derivative, is the twist's curvature, and
@@ -60,10 +72,12 @@ joint held is the walk at two twists a period apart, as one conjugacy; no one-tw
 
 ## CREDIT
 
-The twist of the boundary and its period: Byers and Yang (1961); Kohn (1964). The uniform angle as the pure gauge of
-a ramp: Peierls (1933). The reading of the static response on a torus as the twist's curvature is
-`conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md`, A4. That the hypothesis has to be on the action was found by this
-repository's Study review of the brief for charge on the links, 2026-12-29.
+The twist of the boundary, the uniform angle moved into it by a transformation, and its period: Byers and Yang
+(1961); Kohn (1964). The phase on a hop: Peierls (1933). The static response as the curvature of the energy in the
+twist: Kohn (1964); `conformance/unify/RCA_GAUGE_CONE1_AMENDMENT1.md`, A4, takes it for `K_xx(0, 0)` of
+RCA-GAUGE-CONE-1. That the hypothesis has to be on the action was found by this repository's Study review of the
+brief for charge on the links, 2026-12-29. What was read of each source, and which has a row of `PRIOR_ART.md`, is
+in `conformance/unify/LINK_FIELD_PAID.md`, "Credit".
 -/
 import CIRISHolon.LinkField
 import Mathlib.MeasureTheory.Integral.FundThmCalculus
@@ -79,7 +93,7 @@ variable {V : Type} [AddCommGroup V] {G : Type} [AddCommGroup G]
 /-! ### The torus's fields, its walk and the ramp's dress -/
 
 /-- The fields of the torus of side `L`: the fields of the grid with period `L` along every axis. -/
-def Torus (L : ℤ) (V : Type) [AddCommGroup V] : Type := {ψ : Site → V // OnTorus L ψ}
+def Torus (L : ℤ) (V : Type) : Type := {ψ : Site → V // OnTorus L ψ}
 
 /-- The walk of the torus in the uniform link angle `θ`. -/
 def torusRun (S : Spin V) (c : Charge S G) (L : ℤ) (θ : Axis → G) (l : List SubStep) (ψ : Torus L V) :
@@ -233,7 +247,8 @@ theorem alongAxis_add (a : Axis) (s t : ℝ) (b : Axis) : alongAxis a (s + t) b 
   · rw [if_pos hb, if_pos hb, if_pos hb]
   · rw [if_neg hb, if_neg hb, if_neg hb, add_zero]
 
-/-- `L` times the twist of `2π/L` along one axis turns no value: a period of the phase that is not zero. -/
+/-- `L` times the twist of `2π/L` along one axis turns no value: a period of the phase that is not zero
+    (`LinkField.phase_period_ne_zero`). -/
 theorem phase_twist_turns_nothing (S : Spin V)
     (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
     (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v) (L : ℤ) (hL : L ≠ 0) (a : Axis) :
@@ -276,7 +291,9 @@ theorem phase_twist_periodic (S : Spin V)
   rw [e]
   exact phase_twist_period S hup hdn L hL a (fun b => θ b + alongAxis a t b) l Φ hΦ
 
-/-- **The second derivative of a periodic function integrates to zero over its period.** -/
+/-- **The second derivative of a periodic function integrates to zero over its period.** Asked are that `deriv F`
+    is differentiable and its derivative continuous. `deriv F` is Lean's: the derivative of `F` where `F` has one
+    and `0` where it has none, so for a differentiable `F` this is the second derivative of `F`. -/
 theorem curvature_average_zero (F : ℝ → ℝ) (T : ℝ) (hper : ∀ t, F (t + T) = F t)
     (hd2 : Differentiable ℝ (deriv F)) (hc : Continuous (deriv (deriv F))) :
     ∫ t in (0 : ℝ)..T, deriv (deriv F) t = 0 := by
@@ -294,9 +311,46 @@ theorem curvature_average_planted (F : ℝ → ℝ) (T : ℝ)
     sub_self]
 -/
 
+/-- A function with curvature that the theorem covers: the cosine of `L` times the twist, of period `2π/L`. Its
+    second derivative integrates to zero over the period, and at twist zero it is `-L²`. -/
+theorem curvature_average_cos (L : ℤ) (hL : L ≠ 0) :
+    (∫ t in (0 : ℝ)..(2 * Real.pi / (L : ℝ)), deriv (deriv fun t : ℝ => Real.cos ((L : ℝ) * t)) t = 0)
+      ∧ deriv (deriv fun t : ℝ => Real.cos ((L : ℝ) * t)) 0 = -((L : ℝ) ^ 2) := by
+  have hLr : (L : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hL
+  have d1 : deriv (fun t : ℝ => Real.cos ((L : ℝ) * t)) = fun t => -((L : ℝ) * Real.sin ((L : ℝ) * t)) := by
+    funext t
+    have h : HasDerivAt (fun t : ℝ => Real.cos ((L : ℝ) * t)) (-Real.sin ((L : ℝ) * t) * (L : ℝ)) t := by
+      have := (Real.hasDerivAt_cos ((L : ℝ) * t)).comp t ((hasDerivAt_id t).const_mul (L : ℝ))
+      simpa using this
+    rw [h.deriv]
+    ring
+  have d2 : deriv (deriv fun t : ℝ => Real.cos ((L : ℝ) * t))
+      = fun t => -((L : ℝ) ^ 2 * Real.cos ((L : ℝ) * t)) := by
+    rw [d1]
+    funext t
+    have h : HasDerivAt (fun t : ℝ => -((L : ℝ) * Real.sin ((L : ℝ) * t)))
+        (-((L : ℝ) * (Real.cos ((L : ℝ) * t) * (L : ℝ)))) t := by
+      have := ((Real.hasDerivAt_sin ((L : ℝ) * t)).comp t ((hasDerivAt_id t).const_mul (L : ℝ))).const_mul (L : ℝ)
+      simpa using this.neg
+    rw [h.deriv]
+    ring
+  refine ⟨?_, ?_⟩
+  · refine curvature_average_zero _ _ (fun t => ?_) ?_ ?_
+    · show Real.cos ((L : ℝ) * (t + 2 * Real.pi / (L : ℝ))) = Real.cos ((L : ℝ) * t)
+      have e : (L : ℝ) * (t + 2 * Real.pi / (L : ℝ)) = (L : ℝ) * t + 2 * Real.pi := by
+        rw [mul_add, mul_div_cancel₀ _ hLr]
+      rw [e, Real.cos_add_two_pi]
+    · rw [d1]
+      exact ((Real.differentiable_sin.comp (differentiable_id.const_mul _)).const_mul _).neg
+    · rw [d2]
+      exact (continuous_const.mul (Real.continuous_cos.comp (continuous_const.mul continuous_id))).neg
+  · rw [d2]
+    simp
+
 /-- **The twist average of the curvature is zero.** For a real read of the torus's walk that is blind to the dress
-    of `2π/L` along `a`, the second derivative in the twist along `a`, where it is continuous, integrates to zero
-    over one period `0 .. 2π/L` of the twist. -/
+    of `2π/L` along `a`, with its derivative in the twist along `a` differentiable and the second derivative
+    continuous, the second derivative in the twist integrates to zero over one period `0 .. 2π/L` of the twist.
+    `LinkKernel.twist_curvature_at_levelRead` is this at a read of a walk whose curvature at twist zero is `-L²`. -/
 theorem phase_curvature_average_zero (S : Spin V)
     (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
     (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v) (L : ℤ) (hL : L ≠ 0) (a : Axis)
@@ -341,6 +395,19 @@ theorem torusDress_scale {S : Spin V} (c : Charge S G) (hlin : ∀ g (z : ℂ) v
   rw [hlin]
 
 omit [Module ℂ V] in
+/-- The dress adds: the dress of the sum of two fields is, site by site, the sum of the two dressed fields. With
+    `torusDress_scale` the dress is linear, so the bijection of a level onto the level a period away
+    (`twistLevelEquiv`) carries the level's size. -/
+theorem torusDress_add_val {S : Spin V} (c : Charge S G) (L : ℤ) (θ₀ : Axis → G)
+    (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (ψ φ χ : Torus L V) (h : χ.1 = fun x => ψ.1 x + φ.1 x) :
+    (torusDress c L θ₀ hθ₀ χ).1
+      = fun x => (torusDress c L θ₀ hθ₀ ψ).1 x + (torusDress c L θ₀ hθ₀ φ).1 x := by
+  funext x
+  show c.act (ramp θ₀ x) (χ.1 x) = c.act (ramp θ₀ x) (ψ.1 x) + c.act (ramp θ₀ x) (φ.1 x)
+  have hx : χ.1 x = ψ.1 x + φ.1 x := congrFun h x
+  rw [hx, c.act_map_add]
+
+omit [Module ℂ V] in
 /-- The dress takes the zero field to the zero field and no other field to it. -/
 theorem torusDress_zero_iff {S : Spin V} (c : Charge S G) (L : ℤ) (θ₀ : Axis → G)
     (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (ψ : Torus L V) :
@@ -362,7 +429,8 @@ theorem torusDress_zero_iff {S : Spin V} (c : Charge S G) (L : ℤ) (θ₀ : Axi
 
 /-- **The dress carries each level's fields onto the same level's fields a period away.** The fields of the torus
     that the walk in `θ` multiplies by `μ` are carried by the dress, one to one, onto the fields that the walk in
-    `θ + θ₀` multiplies by `μ`. So the walks a period apart have the same levels, each with as many fields. -/
+    `θ + θ₀` multiplies by `μ`. So the walks a period apart have the same levels, each level's fields in bijection
+    (`twistLevelEquiv`). -/
 theorem twist_levels (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
     (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) (μ : ℂ) :
     (torusDress c L θ₀ hθ₀) '' level L (torusRun S c L θ l) μ
@@ -381,6 +449,20 @@ theorem twist_levels (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.
     rw [← torusRun_twist S c L θ θ₀ hθ₀ l, Equiv.apply_symm_apply, torusDress_scale c hlin L θ₀ hθ₀,
       Equiv.apply_symm_apply]
     exact hφ
+
+/-- **The dress is a bijection of each level onto the same level a period away.** -/
+def twistLevelEquiv (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
+    (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) (μ : ℂ) :
+    level L (torusRun S c L θ l) μ ≃ level L (torusRun S c L (fun a => θ a + θ₀ a) l) μ :=
+  ((torusDress c L θ₀ hθ₀).image (level L (torusRun S c L θ l) μ)).trans
+    (Equiv.setCongr (twist_levels S c hlin L θ θ₀ hθ₀ l μ))
+
+/-- The bijection is the dress. -/
+theorem twistLevelEquiv_apply (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
+    (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) (μ : ℂ)
+    (ψ : level L (torusRun S c L θ l) μ) :
+    ((twistLevelEquiv S c hlin L θ θ₀ hθ₀ l μ ψ : level L (torusRun S c L (fun a => θ a + θ₀ a) l) μ) : Torus L V)
+      = torusDress c L θ₀ hθ₀ ψ := rfl
 
 /-- **The levels are a read that is blind to the dress.** For every map of the torus's fields, the levels of the
     map conjugated by the dress are the map's own. `DressBlind` is no empty hypothesis: this read, and

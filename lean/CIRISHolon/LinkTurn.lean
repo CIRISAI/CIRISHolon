@@ -5,7 +5,17 @@ CIRISHolon.LinkTurn: the read built of hops carries the link.
 on the read's hops too (`turnOp_dress`, `beat_dress`), and that a link left off the read's hops shows
 (`read_off_the_link_shows`). Both are for a longitudinal link: the phases of a site function. `LinkField` puts any
 field on the links of the grid `Z^3` and proves the step covariant under the local transformation of sites and links.
-This file joins the two.
+This file states the read's hops with the walk's on the grid, in every link field. The finite matrices and the grid
+are not joined.
+
+THE READ'S HOP. `m` is the read's hop in half-cells, and every statement here is for every `m`. The spine reads the turn
+at the momentum a cell: `Forced` takes `k = 2h` into `StraightLine.gturn`, and the engine's read takes `1 - cos (c k)`
+at the momentum `k` a cell for a travel of `c` half-cells (`engine/crates/holon-closure/examples/colour1.rs` for the
+form; `engine/kernel/SPEC_S1.md`, "One frame", and `coef` in `engine/crates/holon-closure/src/drift.rs` for the unit).
+On this grid of half-cells that read is the hop `m = 2c`, twice the travel's: on a wave of momentum `h` a half-cell the
+turn with the hop `2n` is `gturn` at `2h` on the sub-step of size `n` (`turn_is_gturn_at_twice`). Two comments upstream
+word it otherwise: `StraightLine.gturn`'s says `k` per half-cell, and `LinkRead.turnOp`'s `m` is the travel's size, with
+`T` the hop of a cell. This file's `m` is twice that `m`.
 
 PROVED (no sorry, no new axiom, no native_decide):
   * `linkHop_parts`         the step in a link field is the spin rule on two carried fields: the field carried
@@ -16,12 +26,15 @@ PROVED (no sorry, no new axiom, no native_decide):
   * `covariant_id`, `covariant_comp`, `covariant_add`, `covariant_sub`, `covariant_neg`, `covariant_onSite`:
                             covariant maps are closed under the identity, composition, sums, differences, and an
                             on-site additive map that commutes with the charge's action.
-  * `covariant_twiceTurn`   THE READ BUILT OF HOPS IS COVARIANT IN EVERY LINK FIELD. Twice the read's turn at a
-                            sub-step of `m` half-cells, `2 ψ - (carryFwd ψ + carryBack ψ)`, with the link on its
+  * `covariant_twiceTurn`   THE READ BUILT OF HOPS IS COVARIANT IN EVERY LINK FIELD. Twice the read's turn with the
+                            read's hop `m` half-cells, `2 ψ - (carryFwd ψ + carryBack ψ)`, with the link on its
                             hops. `covariant_turn`: the turn itself, `ψ - (1/2)(carryFwd ψ + carryBack ψ)`, on a
                             complex space whose charge is complex-linear. With no field on the links it is
                             `1 - (T^m + T^-m)/2` (`turn_noLinks`), the form of `LinkRead.turnOp`; here it is in
                             every link field and not in a longitudinal one alone.
+  * `turn_is_gturn_at_twice` THE READ'S HOP IS TWICE THE TRAVEL'S. On a wave of momentum `h` a half-cell along the
+                            axis, the turn with the read's hop `2n` half-cells and no field on the links is the
+                            spine's `StraightLine.gturn` on the sub-step of size `n`, at the momentum `2h` a cell.
   * `pure_gauge_beat`       THE BEAT WITH ITS READS, IN A PURE GAUGE, IS THE FREE BEAT DRESSED. Any list of
                             covariant moves (steps, reads built of hops with the link on them, on-site reads that
                             commute with the charge) in the links of a site function alone is the same list with
@@ -44,7 +57,8 @@ say what fails when one is left out. Reader: the read is a map built of the walk
 them; whether the reader is kept or fresh does not enter, because the statement is for one application of the read.
 Joint: covariance is a property of the pair (field, links); no part holds it.
 
-CREDIT. Hops that carry the link in a term of the form `1 - cos`: Wilson (1974, 1977), as `LinkRead` credits.
+CREDIT. Hops that carry the link in a term of the form `1 - cos`: Wilson (1974; the Erice lectures of 1975, printed
+1977), as `LinkRead` credits and `PRIOR_ART.md` row C65 cites.
 -/
 import CIRISHolon.LinkField
 import CIRISHolon.LinkRead
@@ -172,7 +186,7 @@ theorem covariant_onSite {S : Spin V} (c : Charge S G) (R : Site → V → V)
 
 /-! ## 2. The read built of hops -/
 
-/-- Twice the read's turn at a sub-step of `m` half-cells, with the link on its hops:
+/-- Twice the read's turn with the read's hop `m` half-cells, the link on its hops:
     `2 ψ - (the field carried forward + the field carried back)`. -/
 def twiceTurn {S : Spin V} (c : Charge S G) (u : Links G) (a : Axis) (m : ℕ) (ψ : Site → V) : Site → V :=
   fun x => (ψ x + ψ x) - (carryFwd c u a m ψ x + carryBack c u a m ψ x)
@@ -228,8 +242,8 @@ section Turn
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V] {G : Type} [AddCommGroup G]
 
-/-- The read's turn at a sub-step of `m` half-cells with the link on its hops: `ψ - (1/2)(carried forward + carried
-    back)`. With no field on the links it is `LinkRead.turnOp`'s form, `1 - (T^m + T^-m) / 2`. -/
+/-- The read's turn with the read's hop `m` half-cells and the link on its hops: `ψ - (1/2)(carried forward +
+    carried back)`. With no field on the links it is `LinkRead.turnOp`'s form, `1 - (T^m + T^-m) / 2`. -/
 def turn {S : Spin V} (c : Charge S G) (u : Links G) (a : Axis) (m : ℕ) (ψ : Site → V) : Site → V :=
   fun x => ψ x - (1 / 2 : ℂ) • (carryFwd c u a m ψ x + carryBack c u a m ψ x)
 
@@ -255,9 +269,33 @@ theorem turn_noLinks {S : Spin V} (c : Charge S G) (a : Axis) (m : ℕ) (ψ : Si
     turn c noLinks a m ψ x = ψ x - (1 / 2 : ℂ) • (ψ (move a (-(m : ℤ)) x) + ψ (move a (m : ℤ) x)) := by
   simp only [turn, carryFwd, carryBack, along_noLinks, neg_zero, c.act_zero]
 
+/-- The sum of a phase and its conjugate is twice the cosine. -/
+theorem exp_pair (t : ℝ) :
+    Complex.exp (-(t : ℂ) * Complex.I) + Complex.exp ((t : ℂ) * Complex.I) = 2 * ((Real.cos t : ℝ) : ℂ) := by
+  rw [Complex.ofReal_cos, Complex.two_cos]
+  exact add_comm _ _
+
+/-- **The read's hop is twice the travel's.** On a wave of momentum `h` a half-cell along the axis, the turn with
+    the read's hop `2n` half-cells and no field on the links is the spine's `StraightLine.gturn` on the sub-step
+    of size `n`, at the momentum `2h` a cell that `Forced` enters. -/
+theorem turn_is_gturn_at_twice {S : Spin V} (c : Charge S G) (a : Axis) (n : ℕ) (h : ℝ) (ψ : Site → V)
+    (x : Site)
+    (hb : ψ (move a (-((2 * n : ℕ) : ℤ)) x)
+      = Complex.exp (-(((n : ℝ) * (2 * h) : ℝ) : ℂ) * Complex.I) • ψ x)
+    (hf : ψ (move a ((2 * n : ℕ) : ℤ) x)
+      = Complex.exp ((((n : ℝ) * (2 * h) : ℝ) : ℂ) * Complex.I) • ψ x) :
+    turn c noLinks a (2 * n) ψ x = ((gturn (fun _ => 2 * h) ⟨a, n⟩ : ℝ) : ℂ) • ψ x := by
+  rw [turn_noLinks, hb, hf, ← add_smul, exp_pair, smul_smul]
+  have e : (1 / 2 : ℂ) * (2 * ((Real.cos ((n : ℝ) * (2 * h)) : ℝ) : ℂ))
+      = ((Real.cos ((n : ℝ) * (2 * h)) : ℝ) : ℂ) := by ring
+  rw [e]
+  show ψ x - ((Real.cos ((n : ℝ) * (2 * h)) : ℝ) : ℂ) • ψ x
+    = (((1 - Real.cos ((n : ℝ) * (2 * h)) : ℝ)) : ℂ) • ψ x
+  rw [Complex.ofReal_sub, Complex.ofReal_one, sub_smul, one_smul]
+
 end Turn
 
-/-! ## 4. `LinkRead.dress` is the same conjugation -/
+/-! ## 4. `LinkRead.dress` has the form of the same conjugation -/
 
 section Dress
 

@@ -19,14 +19,20 @@ PROVED (no sorry, no new axiom, no native_decide):
   * `covariant_twiceTurn`   THE READ BUILT OF HOPS IS COVARIANT IN EVERY LINK FIELD. Twice the read's turn at a
                             sub-step of `m` half-cells, `2 ψ - (carryFwd ψ + carryBack ψ)`, with the link on its
                             hops. `covariant_turn`: the turn itself, `ψ - (1/2)(carryFwd ψ + carryBack ψ)`, on a
-                            complex space whose charge is complex-linear. This is `LinkRead.turnOp` on the grid, for
-                            every link field and not for a longitudinal one alone.
+                            complex space whose charge is complex-linear. With no field on the links it is
+                            `1 - (T^m + T^-m)/2` (`turn_noLinks`), the form of `LinkRead.turnOp`; here it is in
+                            every link field and not in a longitudinal one alone.
+  * `pure_gauge_beat`       THE BEAT WITH ITS READS, IN A PURE GAUGE, IS THE FREE BEAT DRESSED. Any list of
+                            covariant moves (steps, reads built of hops with the link on them, on-site reads that
+                            commute with the charge) in the links of a site function alone is the same list with
+                            no links, dressed by the site phases. This is the form of `LinkRead.beat_dress`, the
+                            dressed walk with the dressed read, on the grid.
   * `turn_off_the_link`     a planted fault, as a theorem: the read's hops left bare. The transformation of the
                             sites passes such a read only if the site angles at the two ends of its hop act alike.
   * `dress_mulVec`          `LinkRead.dress` on a vector is the site phases, the matrix, and the site phases
-                            undone: the form `LinkField.pure_gauge_is_dress` gives the walk on the grid. So the two
-                            files state one thing on two carriers; this file does not join a finite torus's index
-                            type to the grid.
+                            undone: the same form `LinkField.pure_gauge_is_dress` and `pure_gauge_beat` give on
+                            the grid. It unfolds a matrix product and joins no carrier: a finite torus's index
+                            type and the grid are two carriers, and no theorem maps one to the other.
 
 WHAT THIS DOES NOT GIVE. A read built of hops does not keep the density: it takes (`LinkRead.taken`). Where what it
 takes is booked is not stated here; `LinkField`'s current and Gauss's law are for a read that keeps the density
@@ -38,7 +44,7 @@ say what fails when one is left out. Reader: the read is a map built of the walk
 them; whether the reader is kept or fresh does not enter, because the statement is for one application of the read.
 Joint: covariance is a property of the pair (field, links); no part holds it.
 
-CREDIT. Hops that carry the link in a term of the form `1 - cos`: Wilson (1974), as `LinkRead` credits.
+CREDIT. Hops that carry the link in a term of the form `1 - cos`: Wilson (1974, 1977), as `LinkRead` credits.
 -/
 import CIRISHolon.LinkField
 import CIRISHolon.LinkRead
@@ -206,6 +212,14 @@ theorem turn_off_the_link {S : Spin V} (c : Charge S G) (g : Site → G) (a : Ax
   rw [act_neg_value] at key
   exact neg_injective key
 
+/-- **The beat with its reads, in a pure gauge, is the free beat dressed.** Any list of covariant moves in the
+    links of the site function `g` alone, on the dressed field, is the dress of the same list with no links. -/
+theorem pure_gauge_beat {S : Spin V} (c : Charge S G) (l : List (Links G → (Site → V) → (Site → V)))
+    (hl : ∀ T ∈ l, Covariant c T) (g : Site → G) (ψ : Site → V) :
+    l.foldl (fun φ T => T (pureGauge g) φ) (gaugeField c g ψ)
+      = gaugeField c g (l.foldl (fun φ T => T noLinks φ) ψ) :=
+  covariant_list c l hl g noLinks ψ
+
 end Carry
 
 /-! ## 3. The turn itself, on a complex space -/
@@ -234,6 +248,12 @@ theorem covariant_turn {S : Spin V} (c : Charge S G) (hc : ∀ (g : G) (z : ℂ)
   rw [hf, hb]
   simp only [gaugeField]
   rw [sub_eq_add_neg, sub_eq_add_neg, c.act_map_add, act_neg_value, hc, c.act_map_add]
+
+/-- **With no field on the links the turn is `1 - (T^m + T^-m)/2`**: the field less half the sum of the field `m`
+    half-cells behind and the field `m` ahead. That is the form of `LinkRead.turnOp`. -/
+theorem turn_noLinks {S : Spin V} (c : Charge S G) (a : Axis) (m : ℕ) (ψ : Site → V) (x : Site) :
+    turn c noLinks a m ψ x = ψ x - (1 / 2 : ℂ) • (ψ (move a (-(m : ℤ)) x) + ψ (move a (m : ℤ) x)) := by
+  simp only [turn, carryFwd, carryBack, along_noLinks, neg_zero, c.act_zero]
 
 end Turn
 

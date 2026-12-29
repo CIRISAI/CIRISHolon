@@ -24,6 +24,12 @@ PROVED (no sorry, no new axiom, no native_decide):
   * `flux_of_union`         THE INNER FACES CANCEL. For two regions with no site in common the flux out of their
                             union is the sum of their fluxes. So a block's charge is the sum of its parts' charges
                             and its flux is the sum of their fluxes: the ledger closes at every level of a fold.
+  * `box`, `fluxOut_box`, `torus_total_divL`, `torus_neutral`: A TORUS HOLDS A NEUTRAL TOTAL. With the links' field
+                            of period `L` along every axis, the flux out of the box of one period is zero along
+                            each axis: the move by `L` carries the links that enter the box onto the links that
+                            leave it. So the links' divergence summed over the box is zero, and where Gauss's law
+                            holds on the box the charge in it sums to zero. A set of charges whose total is not
+                            zero has no ledger on a torus.
 
 WHAT THIS DOES NOT GIVE. No kernel is built here and no number is read. The factor a step multiplies by is a
 hypothesis (`hm`); for the walk's exact tier it is `engine/kernel/SPEC_S1.md`'s `2^(4t)`. A fold needs more than
@@ -33,8 +39,9 @@ RELATIONAL (`conformance/gravity/MISFITS.md`). One thing or the set: the set. Ga
 charge, and a region's charge to the links through its boundary: no site and no link holds it alone. Reader: none
 enters; the statements are identities of sums. Joint: `flux_of_union` is the joint of two regions, and it is proved.
 
-CREDIT. Link phases that are fourth roots of unity: the `Z_4` gauge theories of Wegner (1971) and of Horn, Weinstein
-and Yankielowicz (1979), convergent findings. The divergence theorem on a lattice region: standard. A deposit kept in
+CREDIT. Links valued in a finite cyclic group: Wegner (1971) for `Z_2`; Horn, Weinstein and Yankielowicz (1979) for
+`Z(N)`, of which the fourth roots of unity are `N = 4`, convergent findings. The divergence theorem on a lattice
+region: standard. That a torus's total charge is zero under Gauss's law: standard. A deposit kept in
 whole numbers so that a ledger closes to the unit: this repository's `engine/kernel/briefs/FLOW.md`.
 -/
 import CIRISHolon.LinkField
@@ -229,6 +236,104 @@ theorem flux_of_region_axis_planted (E : Axis → Site → M) (B : Finset Site) 
 -/
 
 end Region
+
+/-! ## 4. A torus holds a neutral total -/
+
+section Torus
+
+/-- The box of one period of the torus of side `L`: the sites with every coordinate in `0 .. L - 1`. -/
+def box (L : ℕ) : Finset Site := Fintype.piFinset fun _ : Axis => Finset.Ico (0 : ℤ) (L : ℤ)
+
+/-- A site is in the box exactly when every coordinate is in `0 .. L - 1`. -/
+theorem mem_box (L : ℕ) (x : Site) : x ∈ box L ↔ ∀ b : Axis, 0 ≤ x b ∧ x b < (L : ℤ) := by
+  unfold box
+  rw [Fintype.mem_piFinset]
+  simp only [Finset.mem_Ico]
+
+/-- A move along `a` adds its length to the `a` coordinate. -/
+theorem move_at (a : Axis) (n : ℤ) (x : Site) : move a n x a = x a + n := by
+  show (if a = a then x a + n else x a) = x a + n
+  rw [if_pos rfl]
+
+/-- A move along `a` leaves every other coordinate as it was. -/
+theorem move_off (a : Axis) (n : ℤ) (x : Site) (b : Axis) (h : b ≠ a) : move a n x b = x b := by
+  show (if b = a then x b + n else x b) = x b
+  rw [if_neg h]
+
+/-- A site moved along `a` is in the box exactly when its `a` coordinate lands in range and its other coordinates
+    are in range. -/
+theorem move_mem_box (L : ℕ) (a : Axis) (n : ℤ) (x : Site) :
+    move a n x ∈ box L ↔
+      (0 ≤ x a + n ∧ x a + n < (L : ℤ)) ∧ ∀ b : Axis, b ≠ a → 0 ≤ x b ∧ x b < (L : ℤ) := by
+  rw [mem_box]
+  constructor
+  · intro h
+    refine ⟨?_, fun b hb => ?_⟩
+    · have ha := h a
+      rwa [move_at] at ha
+    · have hb' := h b
+      rwa [move_off a n x b hb] at hb'
+  · rintro ⟨ha, hrest⟩ b
+    by_cases hb : b = a
+    · rw [hb, move_at]
+      exact ha
+    · rw [move_off a n x b hb]
+      exact hrest b hb
+
+/-- The box, read along one axis: the `a` coordinate in range, and the other coordinates in range. -/
+theorem mem_box_axis (L : ℕ) (a : Axis) (x : Site) :
+    x ∈ box L ↔ (0 ≤ x a ∧ x a < (L : ℤ)) ∧ ∀ b : Axis, b ≠ a → 0 ≤ x b ∧ x b < (L : ℤ) := by
+  have h := move_mem_box L a 0 x
+  rwa [move_zero, add_zero] at h
+
+/-- On a torus the links' field has no net flux out of one period. -/
+theorem fluxOut_box {M : Type} [AddCommGroup M] (E : Axis → Site → M) (L : ℕ)
+    (hE : ∀ (b a : Axis) (x : Site), E b (move a (L : ℤ) x) = E b x) (a : Axis) :
+    fluxOut E (box L) a = 0 := by
+  unfold fluxOut
+  rw [sub_eq_zero]
+  symm
+  -- the move by `L` along `a` carries the sites that enter (`y a = -1`) onto the sites that leave (`x a = L - 1`)
+  refine Finset.sum_nbij' (move a (L : ℤ)) (move a (-(L : ℤ))) ?_ ?_ ?_ ?_ ?_
+  · intro y hy
+    rw [mem_entering, move_mem_box, mem_box_axis L a] at hy
+    rw [mem_leaving, move_move, move_mem_box, move_mem_box]
+    obtain ⟨⟨h1, hrest⟩, h2⟩ := hy
+    have h3 : ¬ (0 ≤ y a ∧ y a < (L : ℤ)) := fun h => h2 ⟨h, hrest⟩
+    refine ⟨⟨by omega, hrest⟩, ?_⟩
+    rintro ⟨h4, -⟩
+    omega
+  · intro x hx
+    rw [mem_leaving, move_mem_box, mem_box_axis L a] at hx
+    rw [mem_entering, move_move, move_mem_box, move_mem_box]
+    obtain ⟨⟨h1, hrest⟩, h2⟩ := hx
+    have h3 : ¬ (0 ≤ x a + 1 ∧ x a + 1 < (L : ℤ)) := fun h => h2 ⟨h, hrest⟩
+    refine ⟨⟨by omega, hrest⟩, ?_⟩
+    rintro ⟨h4, -⟩
+    omega
+  · intro y _
+    exact move_fwd a (L : ℤ) y
+  · intro x _
+    exact move_back a (L : ℤ) x
+  · intro y _
+    exact (hE a a y).symm
+
+/-- **The total divergence over one period of a torus is zero.** -/
+theorem torus_total_divL {M : Type} [AddCommGroup M] (E : Axis → Site → M) (L : ℕ)
+    (hE : ∀ (b a : Axis) (x : Site), E b (move a (L : ℤ) x) = E b x) :
+    ∑ x ∈ box L, divL E x = 0 := by
+  rw [flux_of_region]
+  exact Finset.sum_eq_zero fun a _ => fluxOut_box E L hE a
+
+/-- **A torus holds a neutral total.** Where Gauss's law `div E = ρ` holds on one period of a torus, the total
+    charge of the period is zero. -/
+theorem torus_neutral {M : Type} [AddCommGroup M] (ρ : Site → M) (E : Axis → Site → M) (L : ℕ)
+    (hE : ∀ (b a : Axis) (x : Site), E b (move a (L : ℤ) x) = E b x)
+    (hG : ∀ x ∈ box L, divL E x = ρ x) : ∑ x ∈ box L, ρ x = 0 := by
+  rw [charge_of_region ρ E (box L) hG]
+  exact Finset.sum_eq_zero fun a _ => fluxOut_box E L hE a
+
+end Torus
 
 end
 

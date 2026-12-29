@@ -11,7 +11,9 @@ the links' field together, `Ψ : Site → Flux A → V`. The step `fluxHop S q a
 `StraightLine.hop` does and moves the links' field with it: the forward part takes the charge `q` off each of the
 `n` links it crossed, the back part puts `q` on each (`fluxString`). The step acts on the links' field by shifts
 alone (the record's M-ELECTRIC-BASIS). It is the step of `LinkField.linkHop` with the link's angle and its flux
-exchanged; the Fourier relation between the two is not proved here.
+exchanged: `LinkJoin.fluxHop_wave` proves that on every wave of the angles, and `LinkJoin.gauge_is_gaussMul` that
+`LinkField`'s transformation of sites and links is the multiplication by the Gauss function. The transform between
+the two amplitudes as a map of spaces is not formed.
 
 THE GAUSS FUNCTION. `sector q x E` is, at every site `z`, the divergence of `E` at `z` minus the charge there
 (`q` at `z = x`, zero elsewhere). For a pair, `pairSector` subtracts both walkers' charges.
@@ -35,11 +37,16 @@ PROVED (no sorry, no new axiom, no native_decide):
                             step, every map of the pair's value at each pair of sites that commutes with `φ` (the
                             reads), and the contact where the two share a site, commute with every function of
                             the pair's Gauss constraint; so does every list of such steps, the beat among them.
+                            Each walker's charge is fixed here, so this contact changes no walker's charge. A
+                            contact that moves charge from one walker to the other is
+                            `LinkJoin.labelContact_commutes_iff`: it commutes exactly when it keeps the sum.
   * `dressed_pair`          a pair of opposite charges joined by its flux string solves Gauss's law at every site
-                            (the record's M-BARE-CHARGE: the bare pair does not, `bare_charge_sector`).
+                            (the record's M-BARE-CHARGE: a bare charge `q ≠ 0` does not, `bare_charge_sector`,
+                            and the bare pair `n > 0` apart does not, `LinkJoin.bare_pair_sector`).
 
 WHAT THIS DOES NOT GIVE. The links' field moves only with the walkers: no term of its own (no curl term, no change
-of the angle from the flux) is in this step. What that term is, B7b's question, is not derived. The encounter's
+of the angle from the flux) is in this step. What that term is, B7b's question, is not derived. The reads here are
+on-site; the read built of hops, with its string, is `LinkJoin.fluxTwiceTurn_gaussMul`. The encounter's
 own contact and read are hypotheses here in the form the theorems need (maps at each pair of sites that commute with
 `φ`): `Encounter.meet` and `Encounter.read` act on spins and reader bits at a shared site and a charge acts as a
 phase, so they are of this form, but `Encounter` is on the finite box `Z_3^3` with matrices and this file is on
@@ -296,16 +303,17 @@ theorem dressed_pair (q : A) (a : Axis) (n : ℕ) (s : Site) :
   · rw [if_neg hz, if_neg hz]
     abel
 
-/- PLANTED FALSE (must fail): the pair with no flux string between them.
+/- PLANTED FALSE (must fail): the pair with no flux string between them. False for `q ≠ 0` and `n > 0`
+   (`LinkJoin.bare_pair_sector`); each rewrite below finds its pattern, and `abel` is the step that fails.
 theorem dressed_pair_planted (q : A) (a : Axis) (n : ℕ) (s : Site) :
     pairSector q (-q) s (move a (n : ℤ) s) (0 : Flux A) = 0 := by
   funext z
   show divL (0 : Flux A) z - (if z = s then q else 0) - (if z = move a (n : ℤ) s then -q else 0) = 0
   rw [divL_zero]
   by_cases hz : z = move a (n : ℤ) s
-  · rw [if_pos hz, if_pos hz]
+  · rw [if_pos hz]
     abel
-  · rw [if_neg hz, if_neg hz]
+  · rw [if_neg hz]
     abel
 -/
 

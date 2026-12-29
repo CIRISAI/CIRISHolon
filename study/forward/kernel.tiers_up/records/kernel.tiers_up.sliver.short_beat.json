@@ -1,0 +1,130 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.sliver.short_beat",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T05:33:39+00:00",
+ "says": "In a hard wave one beat 2^30 times shorter than a tick breaks the water cube's flow: within 0.4 s the highest pressure in the kernel's own water goes from 170.7 to 9427 atm. A beat of 1/256 of a tick does less than cutting one beat in half does. The page's engine now makes no beat under 1/64 of a tick.",
+ "about": {
+  "what": "model",
+  "name": "a beat of the water cube's kernel that follows a far shorter one"
+ },
+ "when": "15 cells a side, a tick of 13.72 ms, 1.3 s after the last of three hard drags. The kernel divides what the pressure missed by the length of the beat before. It cuts no such beat itself, but makes one where its host asks for a time a hair past the last beat, as the page did when its frames were slow. Real water breaks the same way, from 169.5 to 10763 atm. A still pool does not. The rule stands in the page's engine and not in the kernel. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+    },
+    "at": "CIRISAI/CIRISHolon 9c3f0656c34aa663bcf162adad4c0abb2a454732 engine/kernel/S6A_RESULTS.md"
+   },
+   "how": "the record, with the table by length"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "03a8870302780a2a30020f24da4c6c9aa41a72a8abf1d73db3c61816a451a9f0"
+    },
+    "at": "CIRISAI/CIRISHolon 9c3f0656c34aa663bcf162adad4c0abb2a454732 engine/kernel/live5h/slivers.mjs"
+   },
+   "how": "the program that lays the short beat"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7418ed8ef0492586afec0eb5d96103617c40827b2dfe4db4dd3bd8e28b3d121b"
+    },
+    "at": "CIRISAI/CIRISHolon 9c3f0656c34aa663bcf162adad4c0abb2a454732 engine/kernel/water_runs/page/shots/slivers.txt"
+   },
+   "how": "its output"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a2a46a00b58a2489b5413a5cf3a7361a373391eacf6f41cce1ad78afd33fcfa4"
+    },
+    "at": "CIRISAI/CIRISHolon 9c3f0656c34aa663bcf162adad4c0abb2a454732 docs/water-cube/beat-engine.js"
+   },
+   "how": "the engine with the rule"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7c13e0607156717da89964fc9561f9efb50b3e5cf14a36d591159516984ee497"
+    },
+    "at": "CIRISAI/CIRISHolon 9c3f0656c34aa663bcf162adad4c0abb2a454732 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the page's check, whose line W6f asks for such times"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a0e5fb7d100404d899506c21a786495419601f264dcd985b5820dc26be827f0a"
+    },
+    "at": "CIRISAI/CIRISHolon 9c3f0656c34aa663bcf162adad4c0abb2a454732 engine/kernel/water_runs/page/shots/browser_served.txt"
+   },
+   "how": "the page in Chromium with slow frames after hard drags"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cells.clock"
+   },
+   "how": "the beat that divides by the length of the one before"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/slivers.mjs, run again on these bytes, gives other lines, or docs/water-cube/smoke-waters.mjs reads its line W6f red.",
+ "numbers": [
+  {
+   "name": "the highest pressure after a beat of 1/2^30 of a tick",
+   "value": "9427.3",
+   "unit": "atm"
+  },
+  {
+   "name": "the highest pressure without it",
+   "value": "170.7",
+   "unit": "atm"
+  },
+  {
+   "name": "a cell's temperature apart after a beat cut in half, at most",
+   "value": "0.105",
+   "unit": "K"
+  },
+  {
+   "name": "a cell's temperature apart after a beat of 1/256 of a tick, at most",
+   "value": "0.052",
+   "unit": "K"
+  },
+  {
+   "name": "reads off the water's table after a beat of 1/2^30 of a tick",
+   "value": "10165",
+   "unit": "reads"
+  }
+ ],
+ "native": {
+  "id": "beat-engine.js, SLIVER"
+ }
+}

@@ -263,3 +263,6 @@ l2-p06 step: 429.28 s, 3.16 GB; 261 done, 57 left, 58 min
 vii-p06 step: 419.58 s, 3.15 GB; 262 done, 56 left, 58 min
 l5-t06 deep: 277.68 s, 1.27 GB; 263 done, 55 left, 60 min
 l5-p06 step: 351.83 s, 3.16 GB; 264 done, 54 left, 61 min
+l2-p08 step: 367.8 s, 3.16 GB; 265 done, 53 left, 64 min
+l5-p08 step: 364.04 s, 3.16 GB; 266 done, 52 left, 64 min
+vi-t04 deep: 272.25 s, 1.27 GB; 267 done, 51 left, 64 min

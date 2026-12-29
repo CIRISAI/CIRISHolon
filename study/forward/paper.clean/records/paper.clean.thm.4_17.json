@@ -1,0 +1,256 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.4_17",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Put the sixteen states at the corner momenta, as in Theorem 4.13, give each the hand of its corner, and write a state of hand minus as its antiparticle, its weak isospin, hypercharge and colour reversed. (i) Of the 65,536 settings of the second weak bit exactly one makes the sixteen one family of the Standard Model, colours included. It is the hand rule: the product of the word's five signs is the hand of its corner, $s_1 s_2 s_3 w_1 w_2 = \\operatorname{hand}(b)$. Exactly one setting makes them the family's mirror image: the hand rule with every bit turned. (ii) Under the hand rule the sixteen states, so written, are the sixteen allowed words of Definition 1.13, each once. The rule is the one parity at the origin and at the far corner and its opposite at the six coloured corners, and under it the weak isospin is nonzero exactly at the corners with $|b| \\le 1$. (iii) The one parity kept at all eight corners is, with the corners' hands, no family: over the sixteen $\\sum (12Y)^3 = 2592$ and $\\sum_{T_3 \\neq 0} 12Y = -24$. The hand rule gives zero for both. (iv) The second weak bit does not enter the electric charge. A list of eight hands has a setting that gives a family exactly when $\\sum Q = 0$ and $\\sum Q^3 = 0$ over the sixteen, each state counted with the hand of its corner, and it never has two. Of the 256 lists of hands 40 have one, and the beat's is among them. The hands one frame alone gives the corners have none, and neither has the corner's parity taken for its hand; for no setting do they give the mirror image.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 4.17 (The hand rule)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 1324, draft for the research lead of 2026-12-19, not posted. 16 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1324, {#thm:4.17}"
+    }
+   },
+   "how": "the paper states it (Theorem 4.17, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hand_reading, line 378 (theorem)"
+    }
+   },
+   "how": "CornerHands.hand_reading: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hand_reading_mirror, line 383 (theorem)"
+    }
+   },
+   "how": "CornerHands.hand_reading_mirror: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "product_is_the_hand, line 560 (theorem)"
+    }
+   },
+   "how": "CornerHands.product_is_the_hand: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "written_once, line 587 (theorem)"
+    }
+   },
+   "how": "CornerHands.written_once: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "rules_agree, line 579 (theorem)"
+    }
+   },
+   "how": "CornerHands.rules_agree: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hand_weak, line 576 (theorem)"
+    }
+   },
+   "how": "CornerHands.hand_weak: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "paper_rule_sums, line 540 (theorem)"
+    }
+   },
+   "how": "CornerHands.paper_rule_sums: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hand_rule_sums, line 548 (theorem)"
+    }
+   },
+   "how": "CornerHands.hand_rule_sums: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "paper_rule_no_family, line 556 (theorem)"
+    }
+   },
+   "how": "CornerHands.paper_rule_no_family: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "charge_free, line 399 (theorem)"
+    }
+   },
+   "how": "CornerHands.charge_free: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hands_allow_iff, line 433 (theorem)"
+    }
+   },
+   "how": "CornerHands.hands_allow_iff: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "one_setting, line 452 (theorem)"
+    }
+   },
+   "how": "CornerHands.one_setting: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hands_40, line 528 (theorem)"
+    }
+   },
+   "how": "CornerHands.hands_40: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "beat_passes, line 488 (theorem)"
+    }
+   },
+   "how": "CornerHands.beat_passes: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "frame_no_family, line 494 (theorem)"
+    }
+   },
+   "how": "CornerHands.frame_no_family: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "parity_no_family, line 510 (theorem)"
+    }
+   },
+   "how": "CornerHands.parity_no_family: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_16"
+   },
+   "how": "the paper's marker: uses thm:4.16"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_13"
+   },
+   "how": "the paper's marker: uses thm:4.13"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_10"
+   },
+   "how": "the paper's marker: uses thm:4.10"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "the paper's marker: uses def:1.13"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 4.17",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

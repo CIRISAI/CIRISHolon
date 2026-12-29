@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.4_16",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "At a corner $b$ each frame and the beat are the number $c$. At the momentum $k(b) + t\\,d$ their real parts stand still at $t = 0$ and their three parts leave zero at rates proportional to $d_1, d_2, d_3$. For the beat the rates are $r_a d_a$ with \\[r_a = c + u_a + u_a u_{a+1},\\] the three frames' rates added. The determinant of the beat's velocities, $c\\,r_1 r_2 r_3$, is $27$, $-3$, $-1$ and $1$ at the corners with no, one, two and three momenta at $\\pi$. So the hand of a corner, the sign of that determinant, is plus at the origin and at the far corner and minus at the six coloured corners. The product $r_1 r_2 r_3$ alone is negative exactly where $|b| \\ge 2$. One frame alone has the determinant $u_a$ of a single direction: $u_2$ for frame $0$, $u_3$ for frame $1$ and $u_1$ for frame $2$.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 4.16 (The hands of the corners)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 1309, draft for the research lead of 2026-12-19, not posted. 6 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1309, {#thm:4.16}"
+    }
+   },
+   "how": "the paper states it (Theorem 4.16, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "frame_leaves, line 137 (theorem)"
+    }
+   },
+   "how": "CornerHands.frame_leaves: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "beat_leaves, line 195 (theorem)"
+    }
+   },
+   "how": "CornerHands.beat_leaves: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "velocity_det, line 216 (theorem)"
+    }
+   },
+   "how": "CornerHands.velocity_det: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "hand_is_the_beats, line 248 (theorem)"
+    }
+   },
+   "how": "CornerHands.hand_is_the_beats: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "rate_det_neg, line 261 (theorem)"
+    }
+   },
+   "how": "CornerHands.rate_det_neg: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "path": "lean/CIRISHolon/CornerHands.lean",
+     "at": "frame_det, line 224 (theorem)"
+    }
+   },
+   "how": "CornerHands.frame_det: proved, no sorry in its code; module CIRISHolon.CornerHands in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_14"
+   },
+   "how": "the paper's marker: uses def:1.14"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_5"
+   },
+   "how": "the paper's marker: uses def:1.5"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.2_10"
+   },
+   "how": "the paper's marker: uses thm:2.10"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 4.16",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

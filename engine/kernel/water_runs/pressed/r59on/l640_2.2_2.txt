@@ -4,3 +4,5 @@ l640_2.2_2: liquid, 1176 waters, 640 K, 2.2 GPa, a 3.35, 7 x 7 x 12, seed 1867, 
    3.0 ps  walls 2.340 sides 2.220 GPa  middle 1.2393 layers 1.2245 g/cm3  height 49.591 A  -32.489 kJ/mol  642.9 K  order 0.12 0.03 0.16 0.03 0.08 0.15 0.16 0.11 0.15 0.12  186 s
    4.0 ps  walls 2.241 sides 2.183 GPa  middle 1.2306 layers 1.2219 g/cm3  height 49.647 A  -32.470 kJ/mol  639.2 K  order 0.08 0.12 0.11 0.13 0.13 0.07 0.10 0.12 0.09 0.06  244 s
    5.0 ps  walls 2.256 sides 2.188 GPa  middle 1.2411 layers 1.2244 g/cm3  height 49.598 A  -32.432 kJ/mol  643.5 K  order 0.06 0.16 0.14 0.07 0.10 0.12 0.07 0.11 0.16 0.05  288 s
+   6.0 ps  walls 2.333 sides 2.181 GPa  middle 1.2277 layers 1.2092 g/cm3  height 49.733 A  -32.510 kJ/mol  637.6 K  order 0.10 0.05 0.07 0.10 0.08 0.20 0.11 0.12 0.12 0.08  330 s
+ended

@@ -1,0 +1,1 @@
+vii7_370_5.07_2: vii, 980 waters, 370 K, 5.07 GPa, a 3.2982 c 3.2982, 7 x 7 x 5 x 2, seed 877, 5 fs, spread, settled 1.5 ps

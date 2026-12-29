@@ -2,3 +2,7 @@ vii7_300_3.5_1: vii, 490 waters, 300 K, 3.5 GPa, a 3.328 c 3.328, 7 x 7 x 5 x 1,
    1.0 ps  walls 3.513 sides 3.237 GPa  1.6035 g/cm3  gap 15.203 A  V -41.937 wall 0.347 K 3.023 E -31.084 kJ/mol  299.0 K  far 0.0838 A2 turn 0.968  Vs-V 3.109 phi 0.198  53 s
    2.0 ps  walls 3.478 sides 3.263 GPa  1.6072 g/cm3  gap 15.143 A  V -42.051 wall 0.339 K 3.042 E -31.186 kJ/mol  298.3 K  far 0.0747 A2 turn 0.971  Vs-V 3.142 phi 0.199  69 s
    3.0 ps  walls 3.423 sides 3.277 GPa  1.6125 g/cm3  gap 15.085 A  V -42.144 wall 0.327 K 3.053 E -31.281 kJ/mol  302.0 K  far 0.0698 A2 turn 0.973  Vs-V 3.153 phi 0.201  84 s
+   4.0 ps  walls 3.542 sides 3.208 GPa  1.6096 g/cm3  gap 15.090 A  V -42.173 wall 0.350 K 3.041 E -31.299 kJ/mol  296.3 K  far 0.0688 A2 turn 0.970  Vs-V 3.091 phi 0.201  99 s
+   5.0 ps  walls 3.486 sides 3.274 GPa  1.6059 g/cm3  gap 15.120 A  V -41.943 wall 0.340 K 3.034 E -31.087 kJ/mol  302.8 K  far 0.0742 A2 turn 0.966  Vs-V 3.088 phi 0.201  116 s
+   6.0 ps  walls 3.511 sides 3.229 GPa  1.6123 g/cm3  gap 15.084 A  V -42.012 wall 0.338 K 3.049 E -31.141 kJ/mol  300.3 K  far 0.0698 A2 turn 0.965  Vs-V 3.136 phi 0.200  133 s
+ended

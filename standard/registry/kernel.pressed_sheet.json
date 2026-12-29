@@ -1,0 +1,1752 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.pressed_sheet",
+  "name": "the pressed sheet: the cube's water from walks pressed to 60,000 atm, with ice VI and ice VII",
+  "plain": "S6b presses the spread walk between its own two walls, to 6.2 GPa. Under the final law (`kernel.water_final`) the water turns there to ice VI and to ice VII, and no measured weight, heat or push is in it. 214 walks give the liquid's weight at 46 places, the weight and the energy of ice VI at 9 and of ice VII at 10, and each ice's melting at three pressures. One sheet is laid of them, from 182 to 750 K and to 7.5 GPa. Under 212.6 MPa its function is that of the sheet before (`kernel.kept_sheet`). Ice VII at 300 K and 5.07 GPa weighs 1.690 g/cm³, where X-rays read 1.716, and it melts there at 469 ± 3 K, where measurements have 510. The liquid stays within 1.0% of the reference equation of real water from 0.21 to 1 GPa. The largest miss is the melting of both ices: ice VII melts 41 to 51 K too cold, and ice VI 15 to 22 K. Three readings lie outside the gate's bar, and the results name them. Ices II, III, V and VIII are not in it.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "214 walks of 480 to 1,176 rigid waters between two walls, each molecule with its own four widths, a walk kept as its rows and the digest of its last places; the 46 rows of the liquid, 9 of ice VI and 10 of ice VII and the six melting places read of them; the functions of those three by their numbers; and the sheet, 62,268 nodes and 62,050 elements in 4,226,392 bytes",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s5a.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.kept_sheet",
+      "relation": "function",
+      "basis": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "Under 212.6 MPa it is the present sheet's function."
+      }
+    },
+    {
+      "id": "kernel.water_final",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.spread_walk",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_sheet",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.open_to_air",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "**Pressed between the walk's own two walls, this law's water turns to ice VI and to ice VII, and no measured weight, heat or push is in it.**"
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "At 300 K and 5.07 GPa its ice VII weighs 1.690 ± 0.001 g/cm³, where X-rays read 1.716, and it melts there at 469 ± 3 K, where measurements have 510."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "214 walks, 2,702 ps together, give 46 weights of the liquid, 9 weights and 9 energies of ice VI, and 10 of each of ice VII."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "`sheet6b.bin` has 62,268 nodes and 62,050 elements, 4,226,392 bytes, from 182 to 750 K and to 7.5 GPa."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "From 0.21 to 1.0 GPa and 300 to 740 K it stands within 0.5% of the reference equation in the mean square and within 1.0% everywhere."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "**Ice VII melts too cold, the largest miss.** The sheet has it 51 K too cold at 3.5 GPa and 41 K at 5.07."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "**Ice VI melts too cold as well**, by 22, 19 and 15 K at 1.0, 1.5 and 2.0 GPa."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "With `--water` it reads the seven on this sheet, in 2 s: 6 of 7. P1 to P6 are green, and P7 is red on three readings, as declared."
+    }
+  ],
+  "views": [
+    {
+      "id": "functions",
+      "reads": "the volume, the entropy and the energy at the sheet's nodes and on its lines, beside the slopes of each phase's free energy"
+    },
+    {
+      "id": "join",
+      "reads": "the liquid's volume, energy and entropy at 212.6 MPa from either side"
+    },
+    {
+      "id": "join_stiffness",
+      "reads": "the liquid's stiffness at 212.6 MPa from either side"
+    },
+    {
+      "id": "older_temperature",
+      "reads": "the temperature that the kernel's reader finds under 212.6 MPa on the new sheet and on the kept one"
+    },
+    {
+      "id": "older_pressure",
+      "reads": "the pressure that it finds at the same places on the two sheets"
+    },
+    {
+      "id": "lines",
+      "reads": "the free energies of the two phases on each line of the sheet, and of three where three meet"
+    },
+    {
+      "id": "line_slopes",
+      "reads": "the slope of each line, beside the ratio of the steps in entropy and in volume across it"
+    },
+    {
+      "id": "middles_temperature",
+      "reads": "the temperature that the kernel's reader gives in the middle of every element, beside the function that the sheet is laid from"
+    },
+    {
+      "id": "middles_pressure",
+      "reads": "the pressure that it gives there, beside the same function"
+    },
+    {
+      "id": "phases",
+      "reads": "the phase that the kernel's reader finds at places of temperature and pressure, beside the free energies of the five phases"
+    },
+    {
+      "id": "rows",
+      "reads": "the weights and energies that the builder was given of a water whose functions are known, beside the functions that it formed"
+    },
+    {
+      "id": "ties",
+      "reads": "the melting places that it was given of such a water, beside the same functions"
+    }
+  ],
+  "reads": [
+    {
+      "id": "functions/slopes",
+      "readers": [
+        {
+          "id": "slopes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "its slopes equal the nodes' and the lines' `v`, `s` and `u` within 1e-6 of themselves at 500 places a phase"
+          },
+          "budget": {
+            "quantity": "a phase's volume, entropy or energy at a node or on a line, less the slope of the free energy that the gate forms from the sheet's numbers, as a part of itself: the largest over the phases, on this sheet",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "functions"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "functions/slopes_declared",
+      "readers": [
+        {
+          "id": "slopes_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "its slopes equal the nodes' and the lines' `v`, `s` and `u` within 1e-6 of themselves at 500 places a phase"
+          },
+          "budget": {
+            "quantity": "a phase's volume, entropy or energy at a node or on a line, less the slope of the free energy that the gate forms from the sheet's numbers, as a part of itself: the largest over the phases, on the sheets of seven declared waters",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "functions"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "join/no_step",
+      "readers": [
+        {
+          "id": "no_step",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's volume, energy or entropy at 212.6 MPa, where the kept sheet's function gives way, as a part of itself: the largest at 40 temperatures, on this sheet",
+            "bound": 1e-09,
+            "unit": "relative"
+          },
+          "reads": [
+            "join"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "join/no_step_declared",
+      "readers": [
+        {
+          "id": "no_step_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's volume, energy or entropy at 212.6 MPa, where the kept sheet's function gives way, as a part of itself: the largest at 40 temperatures, on the sheets of seven declared waters",
+            "bound": 1e-09,
+            "unit": "relative"
+          },
+          "reads": [
+            "join"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "join_stiffness/no_kink",
+      "readers": [
+        {
+          "id": "no_kink",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's stiffness at 212.6 MPa, as a part of itself: the largest at 40 temperatures, on this sheet",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "join_stiffness"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "join_stiffness/no_kink_declared",
+      "readers": [
+        {
+          "id": "no_kink_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's stiffness at 212.6 MPa, as a part of itself: the largest at 40 temperatures, on the sheets of seven declared waters",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "join_stiffness"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "older_temperature/kept_sheet",
+      "readers": [
+        {
+          "id": "kept_sheet",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader finds less the one that it finds on the kept sheet, in kelvin: the largest over 4,000 places of volume and energy under 212.6 MPa, on this sheet",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "older_temperature"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "older_temperature/kept_sheet_declared",
+      "readers": [
+        {
+          "id": "kept_sheet_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader finds less the one that it finds on the kept sheet, in kelvin: the largest over 4,000 places of volume and energy under 212.6 MPa, on the sheets of seven declared waters",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "older_temperature"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "older_pressure/kept_sheet_in_pressure",
+      "readers": [
+        {
+          "id": "kept_sheet_in_pressure",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader finds less the one that it finds on the kept sheet, over twice the kept sheet's own distance from its function: the largest over the same 4,000 places, on this sheet",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "older_pressure"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "older_pressure/kept_sheet_in_pressure_declared",
+      "readers": [
+        {
+          "id": "kept_sheet_in_pressure_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader finds less the one that it finds on the kept sheet, over twice the kept sheet's own distance from its function: the largest over the same 4,000 places, on the sheets of seven declared waters",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "older_pressure"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "lines/equal_free_energies",
+      "readers": [
+        {
+          "id": "equal_free_energies",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "the free energy of one phase less the other's on the line between the two, in RT: the largest over the lines, on this sheet",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "lines"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "lines/equal_free_energies_declared",
+      "readers": [
+        {
+          "id": "equal_free_energies_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "the free energy of one phase less the other's on the line between the two, in RT: the largest over the lines, on the sheets of seven declared waters",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "lines"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "line_slopes/ratio_of_steps",
+      "readers": [
+        {
+          "id": "ratio_of_steps",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "a line's slope less the ratio of the steps in entropy and in volume across it, as a part of itself: the largest over the lines, on this sheet",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "line_slopes"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "line_slopes/ratio_of_steps_declared",
+      "readers": [
+        {
+          "id": "ratio_of_steps_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "a line's slope less the ratio of the steps in entropy and in volume across it, as a part of itself: the largest over the lines, on the sheets of seven declared waters",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "line_slopes"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "middles_temperature/function",
+      "readers": [
+        {
+          "id": "function",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader gives in the middle of an element less the function's there, in kelvin: the largest over the elements, on this sheet",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "middles_temperature"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "middles_temperature/function_declared",
+      "readers": [
+        {
+          "id": "function_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader gives in the middle of an element less the function's there, in kelvin: the largest over the elements, on the sheets of seven declared waters",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "middles_temperature"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "middles_pressure/function_in_pressure",
+      "readers": [
+        {
+          "id": "function_in_pressure",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader gives in the middle of an element less the function's there, over the larger of 0.5% of the pressure and 0.2 MPa: the largest over the elements, on this sheet",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "middles_pressure"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "middles_pressure/function_in_pressure_declared",
+      "readers": [
+        {
+          "id": "function_in_pressure_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader gives in the middle of an element less the function's there, over the larger of 0.5% of the pressure and 0.2 MPa: the largest over the elements, on the sheets of seven declared waters",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "middles_pressure"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "phases/least_free_energy",
+      "readers": [
+        {
+          "id": "least_free_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 2,000 places the reader's phase is the one of the least free energy, but within a hair of a line"
+          },
+          "budget": {
+            "quantity": "the phase that the kernel's reader finds at a temperature and a pressure, but within a hair of a line",
+            "agrees_with": "the phase of the least free energy, by the gate's own functions of steam, the liquid, ice Ih, ice VI and ice VII",
+            "over": "2,000 places of this sheet, 452 of them under 200 K"
+          },
+          "reads": [
+            "phases"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "phases/least_free_energy_declared",
+      "readers": [
+        {
+          "id": "least_free_energy_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 2,000 places the reader's phase is the one of the least free energy, but within a hair of a line"
+          },
+          "budget": {
+            "quantity": "the phase that the kernel's reader finds at a temperature and a pressure, but within a hair of a line",
+            "agrees_with": "the phase of the least free energy, by the gate's own functions of steam, the liquid, ice Ih, ice VI and ice VII",
+            "over": "2,000 places on each sheet of seven declared waters"
+          },
+          "reads": [
+            "phases"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "rows/rows_declared",
+      "readers": [
+        {
+          "id": "rows_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "every row within 3 of its errors, the ties within 2"
+          },
+          "budget": {
+            "quantity": "a weight or an energy that the builder was given less the function that it formed, in the reading's own errors: the largest, on the sheets of seven declared waters",
+            "bound": 3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "rows"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "ties/ties_declared",
+      "readers": [
+        {
+          "id": "ties_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "every row within 3 of its errors, the ties within 2"
+          },
+          "budget": {
+            "quantity": "a melting place that the builder was given less the function's, in the reading's own errors: the largest, on the sheets of seven declared waters",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ties"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "slopes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "its slopes equal the nodes' and the lines' `v`, `s` and `u` within 1e-6 of themselves at 500 places a phase"
+          },
+          "budget": {
+            "quantity": "a phase's volume, entropy or energy at a node or on a line, less the slope of the free energy that the gate forms from the sheet's numbers, as a part of itself: the largest over the phases, on this sheet",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "functions"
+          ]
+        },
+        {
+          "id": "slopes_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "its slopes equal the nodes' and the lines' `v`, `s` and `u` within 1e-6 of themselves at 500 places a phase"
+          },
+          "budget": {
+            "quantity": "a phase's volume, entropy or energy at a node or on a line, less the slope of the free energy that the gate forms from the sheet's numbers, as a part of itself: the largest over the phases, on the sheets of seven declared waters",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "functions"
+          ]
+        },
+        {
+          "id": "no_step",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's volume, energy or entropy at 212.6 MPa, where the kept sheet's function gives way, as a part of itself: the largest at 40 temperatures, on this sheet",
+            "bound": 1e-09,
+            "unit": "relative"
+          },
+          "reads": [
+            "join"
+          ]
+        },
+        {
+          "id": "no_step_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's volume, energy or entropy at 212.6 MPa, where the kept sheet's function gives way, as a part of itself: the largest at 40 temperatures, on the sheets of seven declared waters",
+            "bound": 1e-09,
+            "unit": "relative"
+          },
+          "reads": [
+            "join"
+          ]
+        },
+        {
+          "id": "no_kink",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's stiffness at 212.6 MPa, as a part of itself: the largest at 40 temperatures, on this sheet",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "join_stiffness"
+          ]
+        },
+        {
+          "id": "no_kink_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "volume, energy and entropy have no step at the join: 1e-9 of themselves; the stiffness 1e-6; at 40 temperatures"
+          },
+          "budget": {
+            "quantity": "the step of the liquid's stiffness at 212.6 MPa, as a part of itself: the largest at 40 temperatures, on the sheets of seven declared waters",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "join_stiffness"
+          ]
+        },
+        {
+          "id": "kept_sheet",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader finds less the one that it finds on the kept sheet, in kelvin: the largest over 4,000 places of volume and energy under 212.6 MPa, on this sheet",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "older_temperature"
+          ]
+        },
+        {
+          "id": "kept_sheet_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader finds less the one that it finds on the kept sheet, in kelvin: the largest over 4,000 places of volume and energy under 212.6 MPa, on the sheets of seven declared waters",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "older_temperature"
+          ]
+        },
+        {
+          "id": "kept_sheet_in_pressure",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader finds less the one that it finds on the kept sheet, over twice the kept sheet's own distance from its function: the largest over the same 4,000 places, on this sheet",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "older_pressure"
+          ]
+        },
+        {
+          "id": "kept_sheet_in_pressure_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 4,000 places under the join the reader gives on the new sheet what it gives on the present one: 0.24 K, twice the present sheet's own distance in pressure"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader finds less the one that it finds on the kept sheet, over twice the kept sheet's own distance from its function: the largest over the same 4,000 places, on the sheets of seven declared waters",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "older_pressure"
+          ]
+        },
+        {
+          "id": "equal_free_energies",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "the free energy of one phase less the other's on the line between the two, in RT: the largest over the lines, on this sheet",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "lines"
+          ]
+        },
+        {
+          "id": "equal_free_energies_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "the free energy of one phase less the other's on the line between the two, in RT: the largest over the lines, on the sheets of seven declared waters",
+            "bound": 1e-09,
+            "unit": "absolute"
+          },
+          "reads": [
+            "lines"
+          ]
+        },
+        {
+          "id": "ratio_of_steps",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "a line's slope less the ratio of the steps in entropy and in volume across it, as a part of itself: the largest over the lines, on this sheet",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "line_slopes"
+          ]
+        },
+        {
+          "id": "ratio_of_steps_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "on each line the two free energies are equal and its slope is the steps' ratio; where three phases meet three are equal"
+          },
+          "budget": {
+            "quantity": "a line's slope less the ratio of the steps in entropy and in volume across it, as a part of itself: the largest over the lines, on the sheets of seven declared waters",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "line_slopes"
+          ]
+        },
+        {
+          "id": "function",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader gives in the middle of an element less the function's there, in kelvin: the largest over the elements, on this sheet",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "middles_temperature"
+          ]
+        },
+        {
+          "id": "function_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the temperature that the kernel's reader gives in the middle of an element less the function's there, in kelvin: the largest over the elements, on the sheets of seven declared waters",
+            "bound": 0.24,
+            "unit": "absolute"
+          },
+          "reads": [
+            "middles_temperature"
+          ]
+        },
+        {
+          "id": "function_in_pressure",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader gives in the middle of an element less the function's there, over the larger of 0.5% of the pressure and 0.2 MPa: the largest over the elements, on this sheet",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "middles_pressure"
+          ]
+        },
+        {
+          "id": "function_in_pressure_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "in the middle of every element 0.24 K and 0.5% of the pressure or 0.2 MPa"
+          },
+          "budget": {
+            "quantity": "the pressure that the kernel's reader gives in the middle of an element less the function's there, over the larger of 0.5% of the pressure and 0.2 MPa: the largest over the elements, on the sheets of seven declared waters",
+            "bound": 1,
+            "unit": "relative"
+          },
+          "reads": [
+            "middles_pressure"
+          ]
+        },
+        {
+          "id": "least_free_energy",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 2,000 places the reader's phase is the one of the least free energy, but within a hair of a line"
+          },
+          "budget": {
+            "quantity": "the phase that the kernel's reader finds at a temperature and a pressure, but within a hair of a line",
+            "agrees_with": "the phase of the least free energy, by the gate's own functions of steam, the liquid, ice Ih, ice VI and ice VII",
+            "over": "2,000 places of this sheet, 452 of them under 200 K"
+          },
+          "reads": [
+            "phases"
+          ]
+        },
+        {
+          "id": "least_free_energy_declared",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "at 2,000 places the reader's phase is the one of the least free energy, but within a hair of a line"
+          },
+          "budget": {
+            "quantity": "the phase that the kernel's reader finds at a temperature and a pressure, but within a hair of a line",
+            "agrees_with": "the phase of the least free energy, by the gate's own functions of steam, the liquid, ice Ih, ice VI and ice VII",
+            "over": "2,000 places on each sheet of seven declared waters"
+          },
+          "reads": [
+            "phases"
+          ]
+        },
+        {
+          "id": "rows_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "every row within 3 of its errors, the ties within 2"
+          },
+          "budget": {
+            "quantity": "a weight or an energy that the builder was given less the function that it formed, in the reading's own errors: the largest, on the sheets of seven declared waters",
+            "bound": 3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "rows"
+          ]
+        },
+        {
+          "id": "ties_declared",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "every row within 3 of its errors, the ties within 2"
+          },
+          "budget": {
+            "quantity": "a melting place that the builder was given less the function's, in the reading's own errors: the largest, on the sheets of seven declared waters",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ties"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S6b under the final law, digest aa5b41eeeec36cc5: slabs of rigid waters between two walls of springs of 300 kJ/mol/Å², each molecule at its own widths, a step of 5 fs, 6 to 36 ps of rows a walk, asked for 0.3 to 6.2 GPa at 240 to 740 K. The liquids and the fronts walk on kernel_s5a.wasm, and the ices on the same law laid into water_runs/sheet/kernel_row5e.wasm, sha256 78f55aabf1a8106720aff1aef6fe1f361145e42d80b8b43edbccbf3484ed6c18. readings6b.mjs reads the walks, and the referee's sheet6b lays the sheet of them and of the kept sheet's own readings. The gate is sheetgate6b.mjs. Its seven declared waters have known functions: one is given by exact readings, one by readings with scatter, one in round numbers, one without ice VI, one without ice VII, one with a narrow ice VI, and one whose ice VI stands nowhere. binary64, one operation at a time; the walks of 2026-12-29 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "functions/slopes",
+        "of": "reader",
+        "reader": "slopes"
+      },
+      "bound": {
+        "value": 1.7e-07,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P1 the functions: `v`, `s` and `u` by slopes of the free energy, at 500 places a phase | 1e-6 of themselves | 1.7e-7 | 2.0e-7 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "functions/slopes_declared",
+        "of": "reader",
+        "reader": "slopes_declared"
+      },
+      "bound": {
+        "value": 2e-07,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P1 the functions: `v`, `s` and `u` by slopes of the free energy, at 500 places a phase | 1e-6 of themselves | 1.7e-7 | 2.0e-7 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "join/no_step",
+        "of": "reader",
+        "reader": "no_step"
+      },
+      "bound": {
+        "value": 5.1e-14,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "join/no_step_declared",
+        "of": "reader",
+        "reader": "no_step_declared"
+      },
+      "bound": {
+        "value": 5.1e-14,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "join_stiffness/no_kink",
+        "of": "reader",
+        "reader": "no_kink"
+      },
+      "bound": {
+        "value": 1.3e-08,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "join_stiffness/no_kink_declared",
+        "of": "reader",
+        "reader": "no_kink_declared"
+      },
+      "bound": {
+        "value": 1.3e-08,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "older_temperature/kept_sheet",
+        "of": "reader",
+        "reader": "kept_sheet"
+      },
+      "bound": {
+        "value": 0.1,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "older_temperature/kept_sheet_declared",
+        "of": "reader",
+        "reader": "kept_sheet_declared"
+      },
+      "bound": {
+        "value": 0.1,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "older_pressure/kept_sheet_in_pressure",
+        "of": "reader",
+        "reader": "kept_sheet_in_pressure"
+      },
+      "bound": {
+        "value": 0.34,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "older_pressure/kept_sheet_in_pressure_declared",
+        "of": "reader",
+        "reader": "kept_sheet_in_pressure_declared"
+      },
+      "bound": {
+        "value": 0.36,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "lines/equal_free_energies",
+        "of": "reader",
+        "reader": "equal_free_energies"
+      },
+      "bound": {
+        "value": 8.7e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "lines/equal_free_energies_declared",
+        "of": "reader",
+        "reader": "equal_free_energies_declared"
+      },
+      "bound": {
+        "value": 8.7e-11,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "line_slopes/ratio_of_steps",
+        "of": "reader",
+        "reader": "ratio_of_steps"
+      },
+      "bound": {
+        "value": 2.6e-09,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "line_slopes/ratio_of_steps_declared",
+        "of": "reader",
+        "reader": "ratio_of_steps_declared"
+      },
+      "bound": {
+        "value": 1.4e-07,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "middles_temperature/function",
+        "of": "reader",
+        "reader": "function"
+      },
+      "bound": {
+        "value": 0.21,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "middles_temperature/function_declared",
+        "of": "reader",
+        "reader": "function_declared"
+      },
+      "bound": {
+        "value": 0.21,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "middles_pressure/function_in_pressure",
+        "of": "reader",
+        "reader": "function_in_pressure"
+      },
+      "bound": {
+        "value": 0.79,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "middles_pressure/function_in_pressure_declared",
+        "of": "reader",
+        "reader": "function_in_pressure_declared"
+      },
+      "bound": {
+        "value": 0.79,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "phases/least_free_energy",
+        "of": "reader",
+        "reader": "least_free_energy"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P6 the phases, 2,000 places, 452 of them under 200 K | the least free energy | 0 wrong | 0 wrong |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "phases/least_free_energy_declared",
+        "of": "reader",
+        "reader": "least_free_energy_declared"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P6 the phases, 2,000 places, 452 of them under 200 K | the least free energy | 0 wrong | 0 wrong |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "rows/rows_declared",
+        "of": "reader",
+        "reader": "rows_declared"
+      },
+      "bound": {
+        "value": 2.26,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 2.55: red on three | 2.26; 0.86 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ties/ties_declared",
+        "of": "reader",
+        "reader": "ties_declared"
+      },
+      "bound": {
+        "value": 0.86,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 2.55: red on three | 2.26; 0.86 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by sheetgate6b.mjs on a declared water, each one edit of the builder's text in the functions, the ties, the lines, the rows or the file; a fault is caught when a test is red or the builder refuses it",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "`node sheetgate6b.mjs --plants`: 13 of 13 caught on a declared water in 195 s"
+        }
+      ]
+    },
+    {
+      "what": "the same faults on this sheet's own readings; a fault is caught when the reds are others than P7's three declared ones",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+          },
+          "quote": "with `--water` 13 of 13 on this sheet's own readings in 260 s"
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "liquid_at_300_k_and_0_7_gpa": {
+      "value": 1.181,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| at 300 K and 0.7 GPa | 1.188 | 1.188 | 1.181 |"
+      }
+    },
+    "ice_vi_at_300_k_and_1_5_gpa": {
+      "value": 1.396,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| ice VI at 300 K and 1.5 GPa | 1.389 | 1.389 | 1.396 |"
+      }
+    },
+    "ice_vi_at_300_k_and_2_0_gpa": {
+      "value": 1.429,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| at 300 K and 2.0 GPa | 1.422 | 1.422 | 1.429 ± 0.001 |"
+      }
+    },
+    "ice_vii_at_300_k_and_3_5_gpa": {
+      "value": 1.611,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| ice VII at 300 K and 3.5 GPa | 1.647 | 1.563 | 1.611 |"
+      }
+    },
+    "ice_vii_at_300_k_and_5_07_gpa": {
+      "value": 1.69,
+      "unit": "g/cm³",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| at 300 K and 5.07 GPa | 1.716 | 1.641 | 1.690 ± 0.001 |"
+      }
+    },
+    "ice_vi_melts_at_1_0_gpa": {
+      "value": 278,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| ice VI melts at 1.0 GPa, K | 300 | 301 | 278 ± 3 |"
+      }
+    },
+    "ice_vi_melts_at_1_5_gpa": {
+      "value": 308,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| at 1.5 GPa | 327 | 327 | 308 ± 3 |"
+      }
+    },
+    "ice_vi_melts_at_2_0_gpa": {
+      "value": 332,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| at 2.0 GPa | 347 | 347 | 332 ± 3 |"
+      }
+    },
+    "ice_vii_melts_at_3_5_gpa": {
+      "value": 397,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| ice VII melts at 3.5 GPa, K | 448 | 457 | 397 |"
+      }
+    },
+    "ice_vii_melts_at_5_07_gpa": {
+      "value": 469,
+      "unit": "K",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| at 5.07 GPa | 510 | 539 | 469 ± 3 |"
+      }
+    },
+    "liquid_turns_to_ice_vi_at_305_k": {
+      "value": 1.44,
+      "unit": "GPa",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| the liquid turns to ice VI at 305 K, GPa | | 1.07 | 1.44 ± 0.06 |"
+      }
+    },
+    "ice_vi_turns_to_ice_vii_at_300_k": {
+      "value": 2.96,
+      "unit": "GPa",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "| ice VI turns to ice VII at 300 K, GPa | | 2.13 | 2.96 ± 0.11 |"
+      }
+    },
+    "liquids_one_number_over_the_join": {
+      "value": 0.00153,
+      "unit": "of the liquid's volume at the join, on the square of ln(1 + (p − p_j)/1 GPa)",
+      "source": {
+        "path": "engine/kernel/S6B_RESULTS.md",
+        "quote": "Over that stands the same function with one number more, 0.00153, on the square of `ln(1 + (p − p_j)/1 GPa)`"
+      }
+    }
+  },
+  "not_claimed": [
+    "A match with real water's ices. Ice VII melts 51 K too cold at 3.5 GPa and 41 K at 5.07, and ice VI 22, 19 and 15 K at 1.0, 1.5 and 2.0 GPa. Ice VII is 1 to 3% too light. At 300 K and 2.5 GPa the sheet still has ice VI, at 1.459 g/cm³, where real water is ice VII at 1.60.",
+    "The gate's bar on the readings of this sheet, P7: 3 of its errors for a row and 2 for a melting place. The rows read 3.75 at the most and the melting places 2.55, and that test of the gate is red on three of 90: the liquid at 300 K and 0.33 GPa by 3.3 errors, the liquid at 300 K and 0.72 GPa by −3.7, and ice VI's melting at 1.0 GPa by −2.5. No bar is moved for them.",
+    "Ices II, III, V and VIII. The sheet goes from ice Ih or the liquid straight to ice VI, and under 278 K it has ice VII where real water has ice VIII.",
+    "A crystal of ice VI found by the law. Its walks start from the published places of its ten waters and from the published proportion of its cell, 0.921.",
+    "A walk past 6.2 GPa, under 200 K, or over 640 K at high pressure but for three at 740 K. The functions are carried on there.",
+    "One line of melting for ice VII from each of its three places. Tied to the liquid at one pressure alone, its function misses the fronts at the two others by 6 to 24 K, where the brief allowed 20, or by 2.4 joint errors at the most. For that case the brief asks for the liquid's function to be read again, and that is not done.",
+    "The sides of ice VII's fronts. They stood a little too narrow for this law's crystal. By hand that lowers the reading by some 5 K at 5.07 GPa and some 2 K at 3.5, and it is not laid in.",
+    "Whole errors of the pressed numbers. They hold no part of the kept sheet's function, on which the pressed one stands.",
+    "An error for the form of the liquid's rows. The other forms of the thickness that the walls hide move a row by up to 0.017 g/cm³, at 740 K and 5.13 GPa, and by up to 2.8 of its errors, at 2.2 GPa. No row's error holds this.",
+    "Conductivities and heats of the pressed water for the flow. It takes those of ice Ih and of the liquid at one atmosphere.",
+    "An order of the hydrogens in either ice. They stand as they were drawn, and no walk here is long enough to move them.",
+    "The walks and the planted faults in CI. The gate there forms the readings, the numbers and the sheet again from the kept walks and reads P1 to P7."
+  ],
+  "owed": [
+    "The cause of the cold melting of both ices.",
+    "The liquid's function read again, for ice VII's three melting places miss one another by more than the brief allows.",
+    "Ices II, III, V and VIII.",
+    "The pressed numbers' errors with the kept sheet's own in them."
+  ]
+}

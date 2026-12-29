@@ -1090,6 +1090,32 @@ cargo run -q --release -p holon-kernel-ref --example pin6c 2>/dev/null >/dev/nul
   && ok "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (pins6c.sha256; S6c 5 gates, the cost a quiet-machine run)" \
   || no "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6c; cd kernel; sha256sum -c pins6c.sha256; node gate6c.mjs --no-cost)"
 
+# S6b (2026-12-29, build mode; kernel/briefs/PRESSED.md): the pressed sheet. The spread walk pressed between its own
+# two walls gives the cube's water to 6.2 GPa, with ice VI and ice VII, and one sheet is laid of those walks over the
+# kept sheet's water. A build, with no stake (kernel/S6B_RESULTS.md; standard/registry/kernel.pressed_sheet.json). No
+# kernel text and no module is new. The 214 walks are not run here. They stand in kernel/water_runs/pressed, and
+# kernel/press6b.mjs walks one of them again to its bits (--again FILE). readings6b.mjs forms the readings of them,
+# and the builder, examples/sheet6b.rs, the sheet and its numbers with their twenty draws: each file is the committed
+# one byte for byte. sheetgate6b.mjs reads seven tests: the functions, the join, the older water, the lines, the file,
+# the phases and the readings. All seven are green on the seven declared waters. On this sheet P7, the readings, is
+# red on three of 90, and the block holds P7's own line: these three and no other. No bar is moved for them. The
+# planted faults are run by hand (--plants, 195 s; --water --plants, 260 s).
+cargo build -q --release -p holon-kernel-ref --example sheet6b 2>/dev/null \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
+       || { p_dir=$(mktemp -d) && (cd kernel && node readings6b.mjs --out "$p_dir/pressed.json" >/dev/null 2>&1) \
+              && cargo run -q --release -p holon-kernel-ref --example sheet6b -- kernel/live5h/own/readings.json \
+                   "$p_dir/pressed.json" --out "$p_dir" >/dev/null 2>&1 \
+              && cmp -s "$p_dir/pressed.json" kernel/live5h/own/pressed.json \
+              && cmp -s "$p_dir/sheet6b.json" kernel/live5h/own/sheet6b.json \
+              && cmp -s "$p_dir/sheet6b.bin" ../docs/water-cube/sheet6b.bin; p_ok=$?; rm -rf "$p_dir"; [ "$p_ok" = 0 ] \
+            && { p_out=$(cd kernel && node sheetgate6b.mjs 2>/dev/null || true); \
+                 grep -q '^S6b sheet gate: 7/7$' <<<"$p_out"; } \
+            && { p_out=$(cd kernel && node sheetgate6b.mjs --water 2>/dev/null || true); \
+                 grep -q '^S6b sheet gate: 6/7$' <<<"$p_out" \
+                 && grep -qxF 'P7 red, as declared: liquid rho at 300 K and 0.33 GPa, 3.3 errors; liquid rho at 300 K and 0.7234 GPa, -3.7 errors; vi/liquid T at 294 K and 1 GPa, -2.5 errors' <<<"$p_out"; }; }; } \
+  && ok "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)" \
+  || no "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (cd engine/kernel; node readings6b.mjs --out /tmp/pressed.json; cmp /tmp/pressed.json live5h/own/pressed.json; cd ..; cargo run --release -p holon-kernel-ref --example sheet6b -- kernel/live5h/own/readings.json /tmp/pressed.json --out /tmp; cmp /tmp/sheet6b.json kernel/live5h/own/sheet6b.json; cmp /tmp/sheet6b.bin ../docs/water-cube/sheet6b.bin; cd kernel; node sheetgate6b.mjs; node sheetgate6b.mjs --water)"
+
 # The sheet in counts (2026-12-26, build mode; kernel/briefs/COUNTED.md): the nuclei's counts heard at the places that
 # the sheet is made from, one free energy added for the fluid and one for ice, and the readings moved by their slopes.
 # No new kernel text and no new module: build_s5n.sh lays the count past a law's last page, and with no argument it

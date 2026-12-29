@@ -298,7 +298,7 @@ impl Iso {
         }
     }
 }
-fn pow(x: f64, n: usize) -> f64 {
+pub(crate) fn pow(x: f64, n: usize) -> f64 {
     (0..n).fold(1.0, |y, _| y * x)
 }
 
@@ -476,7 +476,7 @@ pub fn fit_wide(readings: &[Reading], own: &Known, t0: f64, rg: f64) -> Vec<Judg
 /// Least squares by reflections, each column over its own length, with `ridge` as a row for each column: the numbers,
 /// and the error of the rows left out, each by its own share in the fit. `more` are rows that are asked and not read:
 /// they stand in the fit, and none of them is left out.
-fn solve(mut a: Vec<Vec<f64>>, more: Vec<Vec<f64>>, ridge: f64) -> (Vec<f64>, f64) {
+pub(crate) fn solve(mut a: Vec<Vec<f64>>, more: Vec<Vec<f64>>, ridge: f64) -> (Vec<f64>, f64) {
     let (m, n) = (a.len(), a[0].len() - 1);
     let mut size = vec![0.0; n];
     for (j, s) in size.iter_mut().enumerate() {
@@ -851,7 +851,7 @@ impl Water {
         Ok(iso.u(s) + p / s - iso.u(l) - p / l)
     }
     /// The pressure where the dense side of a row starts.
-    fn dense_from(&self, t: f64) -> Res<f64> {
+    pub(crate) fn dense_from(&self, t: f64) -> Res<f64> {
         if t >= self.tc {
             Ok(self.fluid.at(t).p(self.rc))
         } else if t == self.ice.tm {
@@ -863,7 +863,7 @@ impl Water {
         }
     }
     /// The pressures of the melting line on a row, rising.
-    fn melts(&self, t: f64) -> Res<Vec<f64>> {
+    pub(crate) fn melts(&self, t: f64) -> Res<Vec<f64>> {
         let (a, n) = (self.dense_from(t)?, 24);
         if a >= self.pmax {
             return Ok(vec![]);
@@ -1179,7 +1179,7 @@ impl Layer<'_> {
     }
 }
 /// A column nearer to its slot's end than this share of its density falls on the end.
-const NEAR: f64 = 1e-3;
+pub(crate) const NEAR: f64 = 1e-3;
 
 /// Lays the sheet. When the nodes or the elements pass what the reader holds, the rows are laid a tenth further
 /// apart.
@@ -1376,7 +1376,7 @@ const THIN: f64 = 16.0;
 const CAP: f64 = 3.86e-4;
 
 /// Finds each element's neighbours. A side belongs to two elements at most, and the outline is one closed line.
-fn join(s: &mut Sheet) -> Res<()> {
+pub(crate) fn join(s: &mut Sheet) -> Res<()> {
     let mut sides: HashMap<(i32, i32), Vec<(usize, usize)>> = HashMap::new();
     for (e, q) in s.elements.iter().enumerate() {
         let m = if q.kind == 2 { 3 } else { 4 };
@@ -1424,7 +1424,7 @@ fn join(s: &mut Sheet) -> Res<()> {
 }
 
 /// Every element has an area, and a four-corner one is not folded.
-fn unfolded(s: &Sheet) -> Res<()> {
+pub(crate) fn unfolded(s: &Sheet) -> Res<()> {
     for q in &s.elements {
         let c: Vec<[f64; 4]> = q.n.iter().filter(|&&i| i >= 0).map(|&i| s.nodes[i as usize]).collect();
         let area = |i: usize, j: usize, k: usize| {

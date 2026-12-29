@@ -1913,6 +1913,13 @@ stopped at 45 s; with it the same scene stays under 28 m/s and plays on. S6c (`e
 that shares its room and loses its read takes the air's push as it is, and a full one that is open to the air and
 lies far under that push shares its room. Of 272 presses towards 50,000 atm it breaks none and S6a 12. The page runs
 on S6a.
+Tier S6b (`engine/kernel/briefs/PRESSED.md`, `engine/kernel/S6B_RESULTS.md`) presses the final law's spread walk
+between its own two walls, to 6.2 GPa, and the water turns there to ice VI and to ice VII with no measured weight,
+heat or push in it. At 300 K its ice VI weighs 1.429 ± 0.001 g/cm³ at 2.0 GPa beside 1.422, and its ice VII 1.690 ±
+0.001 at 5.07 GPa beside 1.716. Its largest miss is the melting, too cold for both: ice VII melts at 469 ± 3 K at 5.07
+GPa beside 510, and ice VI at 278, 308 and 332 K at 1.0, 1.5 and 2.0 GPa beside 300, 327 and 347. The gate reads 7 of
+7 tests on seven declared waters and 6 of 7 on this sheet, red on three readings as reported, and 13 of 13 planted
+faults are caught.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
 its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins

@@ -93,6 +93,8 @@ pub mod press;
 // S5v (kernel/briefs/SHEET.md, B6 to B8): the water of the cube's sheet and its laying. It reads none of the fields
 // below.
 pub mod fluid5v;
+// S6b: the water of the pressed sheet over that one, to 60,000 atm, and its laying. It reads none of the fields below.
+pub mod fluid6b;
 // S5z (kernel/briefs/THIRD.md, B6): the fit of the third water's term from the map of solved triples. It reads none
 // of the fields below.
 pub mod fit5z;

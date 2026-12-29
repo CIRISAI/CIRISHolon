@@ -1,0 +1,1 @@
+cl_vii_2_150: vii, 980 waters, 150 K, 2.3 GPa, a 3.3697 c 3.3697, 7 x 7 x 5 x 2, seed 529, 2.5 fs, classical, settled 1 ps, walls held

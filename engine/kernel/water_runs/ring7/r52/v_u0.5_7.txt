@@ -1,3 +1,5 @@
 v_u0.5_7: vii, 588 waters, 480 K, 5.07 GPa, a 3.32, 7 x 7 x 6, seed 7, a ring of 8 copies, masses over 0.5, settled 2 ps as one copy and 3 ps as a ring
 one copy settled: -39.456 kJ/mol, middle 1.7371 g/cm3, 96 s
   1 ps  K middle 13.044 all 12.963 (3 kT 11.973)  U -37.880 kJ/mol  middle 1.7284 g/cm3  walls 5.080 5.043 GPa  475.5 K  H's spread 0.0800 A  height 18.403 A  order 0.844  481 s
+  2 ps  K middle 13.034 all 12.954 (3 kT 11.973)  U -37.514 kJ/mol  middle 1.7201 g/cm3  walls 5.435 4.653 GPa  475.4 K  H's spread 0.0794 A  height 18.401 A  order 0.856  576 s
+  3 ps  K middle 13.073 all 12.974 (3 kT 11.973)  U -38.105 kJ/mol  middle 1.7200 g/cm3  walls 4.931 5.241 GPa  475.6 K  H's spread 0.0800 A  height 18.392 A  order 0.852  668 s

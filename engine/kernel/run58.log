@@ -240,3 +240,7 @@ vi-t01 deep: 275.74 s, 1.27 GB; 238 done, 61 left, 46 min
 l2-t01 deep: 288.52 s, 1.27 GB; 239 done, 60 left, 47 min
 vi-p03 step: 363.49 s, 3.15 GB; 240 done, 59 left, 48 min
 l2-p01 step: 382.08 s, 3.16 GB; 241 done, 58 left, 48 min
+vii-t08 deep: 313.29 s, 1.27 GB; 242 done, 57 left, 53 min
+vii-t10 deep: 321.22 s, 1.27 GB; 243 done, 56 left, 53 min
+l2-t05 deep: 322.86 s, 1.27 GB; 244 done, 55 left, 54 min
+vii-p03 step: 425.19 s, 3.16 GB; 245 done, 54 left, 54 min

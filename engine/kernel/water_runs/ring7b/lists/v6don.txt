@@ -1,0 +1,4 @@
+turnon v10_306_on 60
+turnon v15_318_on 60
+turnon v20_330_on 60
+turnon v10_340_on 60

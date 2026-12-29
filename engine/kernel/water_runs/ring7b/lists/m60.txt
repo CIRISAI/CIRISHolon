@@ -1,0 +1,4 @@
+press c1_470_42 front 470 5.07 16 3.305 7 12 42 --settle 1 --mode classical --tau 1.25
+press c1_480_41 front 480 5.07 16 3.305 7 12 41 --settle 1 --mode classical --tau 1.25
+press c1_490_42 front 490 5.07 16 3.305 7 12 42 --settle 1 --mode classical --tau 1.25
+press c1_500_41 front 500 5.07 16 3.305 7 12 41 --settle 1 --mode classical --tau 1.25

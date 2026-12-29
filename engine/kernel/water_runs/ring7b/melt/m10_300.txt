@@ -1,1 +1,7 @@
 m10_300: vi molten whole, 640 waters, 300 K, 1 GPa, a 6.2055 c 5.717, 4 x 4 x 4, seed 72, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 1.035 GPa  middle 1.2089 g/cm3  height 23.512 A  -43.252 kJ/mol  300.4 K  order 1.13  way2 0.504 A2  183 s
+   2.0 ps  walls 1.020 GPa  middle 1.2046 g/cm3  height 23.555 A  -42.893 kJ/mol  300.4 K  order 1.03  way2 0.877 A2  202 s
+   3.0 ps  walls 0.937 GPa  middle 1.2231 g/cm3  height 23.446 A  -42.872 kJ/mol  301.1 K  order 1.16  way2 1.196 A2  222 s
+   4.0 ps  walls 1.010 GPa  middle 1.2321 g/cm3  height 23.377 A  -42.897 kJ/mol  299.2 K  order 1.12  way2 1.529 A2  244 s
+   5.0 ps  walls 0.981 GPa  middle 1.2345 g/cm3  height 23.340 A  -43.018 kJ/mol  297.9 K  order 1.14  way2 1.837 A2  264 s
+   6.0 ps  walls 1.020 GPa  middle 1.2240 g/cm3  height 23.359 A  -42.975 kJ/mol  299.5 K  order 1.06  way2 2.076 A2  285 s

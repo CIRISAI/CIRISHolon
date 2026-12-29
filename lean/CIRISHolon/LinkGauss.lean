@@ -50,17 +50,23 @@ PROVED (no sorry, no new axiom, no native_decide):
                             and the bare pair `n > 0` apart does not, `LinkJoin.bare_pair_sector`).
 
 WHAT THIS DOES NOT GIVE. The links' field moves only with the walkers: no term of its own (no curl term, no change
-of the angle from the flux) is in this step. What that term is, B7b's question, is not derived. The reads here are
-on-site; the read built of hops, with its string, is `LinkJoin.fluxTwiceTurn_gaussMul`. The encounter's
-own contact and read are hypotheses here in the form the theorems need (maps at each pair of sites that commute with
-`φ`): `Encounter.meet` and `Encounter.read` act on spins and reader bits at a shared site and a charge acts as a
-phase, so they are of this form, but `Encounter` is on the finite box `Z_3^3` with matrices and this file is on
-`Z^3` with fields, and the two carriers are not joined in Lean.
+of the angle from the flux) is in this step. Whether the links have such a term or an action induced by the walkers,
+B7b's question, is not derived. The reads here are on-site; the read built of hops, with its string, is
+`LinkJoin.fluxTwiceTurn_gaussMul`. The encounter's own contact and read are hypotheses here, in the form the theorems
+need: maps at each pair of sites that commute with `φ`. For ENCOUNTER-1's rule and every number read off the constraint
+they are proved in `LinkMeet`, and its beat, on walkers with words, commutes with every such number
+(`LinkMeet.encounterAt_smul`, `LinkMeet.encounter_commutes_gauss`). The matrices of `Encounter`, on the box `Z_3^3`, are
+joined there to the walk on the torus of side 3 and to the grid, with no field on the links (`LinkMeet.frozen_beat`,
+`LinkMeet.frozen_on_grid`), and with the links' own field in the amplitude on the wave of no angles, by
+`LinkMeet.torusFlux_wave`. Any number of walkers and any rule where they stand are `LinkCrew`'s
+(`LinkCrew.crew_commutes_gauss`).
 
-CREDIT. Gauss's law as an operator that the step of a walk or a cellular automaton commutes with: Arrighi, Bény and
-Farrelly (2020); Eon, Di Molfetta, Magnifico and Arrighi (2023), convergent findings. The flux string of a moving
-charge: Kogut and Susskind (1975). What was read of each source, and which has a row of `PRIOR_ART.md`, is in
-`conformance/unify/LINK_FIELD_PAID.md`, "Credit".
+CREDIT. An automaton of many particles with a field on its links whose step commutes with the gauge transformations, and
+Gauss's law as the condition on the physical states: Arrighi, Bény and Farrelly (2020); one in three directions with
+exact gauge invariance: Eon, Di Molfetta, Magnifico and Arrighi (2023); the generator of an automaton's gauge
+transformations, with which its step commutes: Gupta and Short (2026). Convergent findings. Gauss's law as an operator
+that the evolution commutes with, and the flux string of a moving charge: Kogut and Susskind (1975). What was read of
+each source, and which has a row of `PRIOR_ART.md`, is in `conformance/unify/LINK_FIELD_PAID.md`, "Credit".
 -/
 import CIRISHolon.LinkField
 
@@ -211,7 +217,8 @@ def fluxHopPerm (S : Spin V) (q : A) (a : Axis) (n : ℕ) : Equiv.Perm (Site →
 def gaussMul (q : A) (φ : (Site → A) → V → V) (Ψ : Site → Flux A → V) : Site → Flux A → V :=
   fun x E => φ (sector q x E) (Ψ x E)
 
-/-- **The step commutes with every function of the Gauss constraint.** -/
+/-- **The step commutes with every function of the Gauss constraint** that is additive and commutes with the spin
+    rule. -/
 theorem fluxHop_gaussMul (S : Spin V) (q : A) (φ : (Site → A) → V → V)
     (hadd : ∀ σ v w, φ σ (v + w) = φ σ v + φ σ w)
     (hup : ∀ σ a v, φ σ (S.up a v) = S.up a (φ σ v))
@@ -234,7 +241,8 @@ theorem fold_commutes {X : Type} (m : X → X) (T : SubStep → X → X) (h : �
 def fluxRun (S : Spin V) (q : A) (l : List SubStep) (Ψ : Site → Flux A → V) : Site → Flux A → V :=
   l.foldl (fun Φ s => fluxHop S q s.axis s.size Φ) Ψ
 
-/-- **Any list of steps commutes with every function of the Gauss constraint**: a frame, the beat. -/
+/-- **Any list of steps commutes with every function of the Gauss constraint** that is additive and commutes with the
+    spin rule: a frame, the beat. -/
 theorem fluxRun_gaussMul (S : Spin V) (q : A) (φ : (Site → A) → V → V)
     (hadd : ∀ σ v w, φ σ (v + w) = φ σ v + φ σ w)
     (hup : ∀ σ a v, φ σ (S.up a v) = S.up a (φ σ v))
@@ -244,7 +252,8 @@ theorem fluxRun_gaussMul (S : Spin V) (q : A) (φ : (Site → A) → V → V)
   fold_commutes (gaussMul q φ) (fun s => fluxHop S q s.axis s.size)
     (fun s Ψ => fluxHop_gaussMul S q φ hadd hup hdn s.axis s.size Ψ) l Ψ
 
-/-- **The beat commutes with every function of the Gauss constraint.** -/
+/-- **The beat commutes with every function of the Gauss constraint** that is additive and commutes with the spin
+    rule. -/
 theorem fluxBeat_gaussMul (S : Spin V) (q : A) (φ : (Site → A) → V → V)
     (hadd : ∀ σ v w, φ σ (v + w) = φ σ v + φ σ w)
     (hup : ∀ σ a v, φ σ (S.up a v) = S.up a (φ σ v))

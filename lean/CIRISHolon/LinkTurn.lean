@@ -5,17 +5,20 @@ CIRISHolon.LinkTurn: the read built of hops carries the link.
 on the read's hops too (`turnOp_dress`, `beat_dress`), and that a link left off the read's hops shows
 (`read_off_the_link_shows`). Both are for a longitudinal link: the phases of a site function. `LinkField` puts any
 field on the links of the grid `Z^3` and proves the step covariant under the local transformation of sites and links.
-This file states the read's hops with the walk's on the grid, in every link field. The finite matrices and the grid
-are not joined.
+This file states the read's hops with the walk's on the grid, in every link field. No theorem takes the finite matrices
+to the walk there.
 
 THE READ'S HOP. `m` is the read's hop in half-cells, and every statement here is for every `m`. The spine reads the turn
-at the momentum a cell: `Forced` takes `k = 2h` into `StraightLine.gturn`, and the engine's read takes `1 - cos (c k)`
-at the momentum `k` a cell for a travel of `c` half-cells (`engine/crates/holon-closure/examples/colour1.rs` for the
-form; `engine/kernel/SPEC_S1.md`, "One frame", and `coef` in `engine/crates/holon-closure/src/drift.rs` for the unit).
-On this grid of half-cells that read is the hop `m = 2c`, twice the travel's: on a wave of momentum `h` a half-cell the
-turn with the hop `2n` is `gturn` at `2h` on the sub-step of size `n` (`turn_is_gturn_at_twice`). Two comments upstream
-word it otherwise: `StraightLine.gturn`'s says `k` per half-cell, and `LinkRead.turnOp`'s `m` is the travel's size, with
-`T` the hop of a cell. This file's `m` is twice that `m`.
+at the momentum a cell: the frame turns a wave of `h` a half-cell by the phase at `2h` (`StraightLine.wave_frame_re`),
+`Forced` takes one corner into that phase and into `StraightLine.gturn` (`Forced.corner_phase`, `Forced.Phi_corner`),
+and the engine's read takes `1 - cos (c k)` at the momentum `k` a cell for a travel of `c` half-cells
+(`engine/crates/holon-closure/examples/colour1.rs` for the form; `engine/kernel/SPEC_S1.md`, "One frame", and `coef`
+in `engine/crates/holon-closure/src/drift.rs` for the unit). On this grid of half-cells that read is the hop
+`m = 2c`, twice the travel's. `turn_is_gturn_at_twice` carries it to the grid: on a wave of `h` a half-cell the turn
+with the hop `2n` is `gturn` at `2h` on the sub-step of size `n`. The identity does not tell twice from once: with
+the hop `n` the turn is `gturn` at `h` (`turn_is_gturn_at_once`), and the unit is the spine's. Two comments upstream
+word it otherwise: `StraightLine.gturn`'s says `k` per half-cell, and `LinkRead.turnOp`'s `m` is the travel's size,
+with `T` the hop of a cell. This file's `m` is twice that `m`.
 
 PROVED (no sorry, no new axiom, no native_decide):
   * `linkHop_parts`         the step in a link field is the spin rule on two carried fields: the field carried
@@ -32,9 +35,11 @@ PROVED (no sorry, no new axiom, no native_decide):
                             complex space whose charge is complex-linear. With no field on the links it is
                             `1 - (T^m + T^-m)/2` (`turn_noLinks`), the form of `LinkRead.turnOp`; here it is in
                             every link field and not in a longitudinal one alone.
-  * `turn_is_gturn_at_twice` THE READ'S HOP IS TWICE THE TRAVEL'S. On a wave of momentum `h` a half-cell along the
-                            axis, the turn with the read's hop `2n` half-cells and no field on the links is the
-                            spine's `StraightLine.gturn` on the sub-step of size `n`, at the momentum `2h` a cell.
+  * `turn_is_gturn_at_twice` THE READ'S TURN ON THE GRID IS THE SPINE'S `gturn`. On a wave of momentum `h` a
+                            half-cell along the axis, the turn with the hop `2n` half-cells and no field on the
+                            links is `StraightLine.gturn` on the sub-step of size `n`, at `2h`. With the hop `n`
+                            it is `gturn` at `h` (`turn_is_gturn_at_once`): the identity carries the spine's unit
+                            to the grid and does not fix it.
   * `pure_gauge_beat`       THE BEAT WITH ITS READS, IN A PURE GAUGE, IS THE FREE BEAT DRESSED. Any list of
                             covariant moves (steps, reads built of hops with the link on them, on-site reads that
                             commute with the charge) in the links of a site function alone is the same list with
@@ -44,8 +49,9 @@ PROVED (no sorry, no new axiom, no native_decide):
                             sites passes such a read only if the site angles at the two ends of its hop act alike.
   * `dress_mulVec`          `LinkRead.dress` on a vector is the site phases, the matrix, and the site phases
                             undone: the same form `LinkField.pure_gauge_is_dress` and `pure_gauge_beat` give on
-                            the grid. It unfolds a matrix product and joins no carrier: a finite torus's index
-                            type and the grid are two carriers, and no theorem maps one to the other.
+                            the grid. It unfolds a matrix product and joins no carrier: `LinkSea.sites` takes the
+                            functions on a finite torus's index type to the grid's fields of that period, and no
+                            theorem takes `LinkRead`'s matrices to the walk there.
 
 WHAT THIS DOES NOT GIVE. A read built of hops does not keep the density: it takes (`LinkRead.taken`). Where what it
 takes is booked is not stated here; `LinkField`'s current and Gauss's law are for a read that keeps the density
@@ -203,9 +209,10 @@ theorem covariant_twiceTurn {S : Spin V} (c : Charge S G) (a : Axis) (m : ℕ) :
 def twiceTurnBare {S : Spin V} (c : Charge S G) (a : Axis) (m : ℕ) (ψ : Site → V) : Site → V :=
   twiceTurn c noLinks a m ψ
 
-/-- **A read whose hops are left bare shows the transformation.** If the transformation of the sites alone passes
-    through twice the turn with bare hops, on every field, then the site angle `m` half-cells behind acts as the
-    site angle here, on every value. So a site function that is not constant along the read's hop is seen. -/
+/-- **A read whose hops are left bare passes the transformation of the sites only where the site angles at the two
+    ends of its hop act alike.** If the transformation of the sites alone passes through twice the turn with bare
+    hops, on every field, then the site angle `m` half-cells behind acts as the site angle here, on every value. So a
+    site function whose angles at the two ends of the read's hop act differently is seen. -/
 theorem turn_off_the_link {S : Spin V} (c : Charge S G) (g : Site → G) (a : Axis) (m : ℕ) (hm : 0 < m)
     (h : ∀ ψ : Site → V, twiceTurnBare c a m (gaugeField c g ψ) = gaugeField c g (twiceTurnBare c a m ψ))
     (x : Site) (v : V) : c.act (g (move a (-(m : ℤ)) x)) v = c.act (g x) v := by
@@ -275,9 +282,12 @@ theorem exp_pair (t : ℝ) :
   rw [Complex.ofReal_cos, Complex.two_cos]
   exact add_comm _ _
 
-/-- **The read's hop is twice the travel's.** On a wave of momentum `h` a half-cell along the axis, the turn with
-    the read's hop `2n` half-cells and no field on the links is the spine's `StraightLine.gturn` on the sub-step
-    of size `n`, at the momentum `2h` a cell that `Forced` enters. -/
+/-- **The turn with the hop `2n`, on a wave of `h` a half-cell, is `gturn` at `2h` on the sub-step of size `n`.**
+    With no field on the links. `2h` is the momentum a cell, which the spine takes into `StraightLine.gturn`: the
+    frame turns a wave of `h` a half-cell by the phase at `2h` (`StraightLine.wave_frame_re`), and `Forced` takes
+    one corner into that phase and into `gturn` (`Forced.corner_phase`, `Forced.Phi_corner`). So the read's hop
+    on this grid is twice the travel's; this identity carries that to the grid and does not prove it
+    (`turn_is_gturn_at_once`). -/
 theorem turn_is_gturn_at_twice {S : Spin V} (c : Charge S G) (a : Axis) (n : ℕ) (h : ℝ) (ψ : Site → V)
     (x : Site)
     (hb : ψ (move a (-((2 * n : ℕ) : ℤ)) x)
@@ -292,6 +302,30 @@ theorem turn_is_gturn_at_twice {S : Spin V} (c : Charge S G) (a : Axis) (n : ℕ
   show ψ x - ((Real.cos ((n : ℝ) * (2 * h)) : ℝ) : ℂ) • ψ x
     = (((1 - Real.cos ((n : ℝ) * (2 * h)) : ℝ)) : ℂ) • ψ x
   rw [Complex.ofReal_sub, Complex.ofReal_one, sub_smul, one_smul]
+
+/-- **The same identity with the hop `n`.** On a wave that turns by `n h` over the hop, the turn with the hop `n`
+    half-cells and no field on the links is `StraightLine.gturn` at `h` on the sub-step of size `n`. This and
+    `turn_is_gturn_at_twice` are one line at two units of the momentum, so neither tells twice from once: the
+    unit is the spine's (`StraightLine.wave_frame_re`, `Forced.corner_phase`, `Forced.Phi_corner`). -/
+theorem turn_is_gturn_at_once {S : Spin V} (c : Charge S G) (a : Axis) (n : ℕ) (h : ℝ) (ψ : Site → V)
+    (x : Site)
+    (hb : ψ (move a (-(n : ℤ)) x) = Complex.exp (-(((n : ℝ) * h : ℝ) : ℂ) * Complex.I) • ψ x)
+    (hf : ψ (move a (n : ℤ) x) = Complex.exp ((((n : ℝ) * h : ℝ) : ℂ) * Complex.I) • ψ x) :
+    turn c noLinks a n ψ x = ((gturn (fun _ => h) ⟨a, n⟩ : ℝ) : ℂ) • ψ x := by
+  rw [turn_noLinks, hb, hf, ← add_smul, exp_pair, smul_smul]
+  have e : (1 / 2 : ℂ) * (2 * ((Real.cos ((n : ℝ) * h) : ℝ) : ℂ)) = ((Real.cos ((n : ℝ) * h) : ℝ) : ℂ) := by
+    ring
+  rw [e]
+  show ψ x - ((Real.cos ((n : ℝ) * h) : ℝ) : ℂ) • ψ x = (((1 - Real.cos ((n : ℝ) * h) : ℝ)) : ℂ) • ψ x
+  rw [Complex.ofReal_sub, Complex.ofReal_one, sub_smul, one_smul]
+
+/- PLANTED FALSE (must fail): the hop `n` claimed to give `gturn` at `2h`.
+theorem turn_once_planted {S : Spin V} (c : Charge S G) (a : Axis) (n : ℕ) (h : ℝ) (ψ : Site → V) (x : Site)
+    (hb : ψ (move a (-(n : ℤ)) x) = Complex.exp (-(((n : ℝ) * h : ℝ) : ℂ) * Complex.I) • ψ x)
+    (hf : ψ (move a (n : ℤ) x) = Complex.exp ((((n : ℝ) * h : ℝ) : ℂ) * Complex.I) • ψ x) :
+    turn c noLinks a n ψ x = ((gturn (fun _ => 2 * h) ⟨a, n⟩ : ℝ) : ℂ) • ψ x :=
+  turn_is_gturn_at_once c a n h ψ x hb hf
+-/
 
 end Turn
 

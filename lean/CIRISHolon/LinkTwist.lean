@@ -11,8 +11,9 @@ unchanged.
 THE HYPOTHESIS IS ON THE ACTION. A period `θ₀` is an angle with `c.act (L • θ₀ a) v = v` for every value `v`. It is
 not `L • θ₀ a = 0` in the group of angles: the real angles of `LinkField.phaseCharge` and the whole numbers of
 quarter turns of `LinkLedger.quarterCharge` have no torsion, so that condition leaves `θ₀ = 0` alone and a walk
-compared with itself. Both charges have periods away from zero: `2π/L` for the phase (`phase_twist_period`), and the
-quarter turns `k` with `4 ∣ L k` (`LinkKernel.kernel_twist_period`).
+compared with itself. Both charges have periods away from zero: `2π/L` for the phase (`phase_twist_turns_nothing`,
+`LinkField.phase_period_ne_zero`), and the quarter turns `k` with `4 ∣ L k` (`LinkKernel.quarter_turns_nothing`,
+`LinkKernel.quarter_turns_nothing_only`).
 
 ## PROVED
 
@@ -38,8 +39,8 @@ quarter turns `k` with `4 ∣ L k` (`LinkKernel.kernel_twist_period`).
 * `level`, `levels`, `twist_levels`, `twistLevelEquiv`, `dressBlind_levels`, `levels_twist_period`: THE WALK'S
   LEVELS. Where the charge's action is complex-linear, the dress carries the fields the walk in `θ` multiplies by
   `μ`, one to one, onto the fields the walk in `θ + θ₀` multiplies by `μ`. So the set of levels is a read blind to
-  the dress, and the walks a period apart have the same levels, each level's fields in bijection with the same
-  level's fields a period away (`twistLevelEquiv`).
+  the dress, as is every read of that set (`dressBlind_ofLevels`), and the walks a period apart have the same
+  levels, each level's fields in bijection with the same level's fields a period away (`twistLevelEquiv`).
 * `curvature_average_zero`, `phase_curvature_average_zero`, `curvature_average_cos`: THE TWIST AVERAGE OF THE
   CURVATURE, AS A SECOND DERIVATIVE. The second derivative of a function of period `T`, with its derivative
   differentiable and the second derivative continuous, integrates to zero over `0 .. T`; so the second derivative
@@ -48,20 +49,26 @@ quarter turns `k` with `4 ∣ L k` (`LinkKernel.kernel_twist_period`).
   form the amendment defines `K_xx(0,0)`, a second derivative in the twist; `twist_sum_zero` is the same for finite
   second differences. `curvature_average_cos` is the theorem at a function with curvature: the cosine of `L` times
   the twist has the period `2π/L` and the second derivative `-L²` at twist zero, and its curvature integrates to
-  zero over the period. The one number-valued read this file proves blind to the dress, `returnsAt`, takes the
-  values `0` and `1` alone. A read of the walk with a curvature that is not zero is proved blind in `LinkKernel`:
-  the least real part of the walk's levels, which on one hop of the side is the cosine of `L` times the twist
-  (`LinkKernel.levelRead_blind`, `LinkKernel.twist_curvature_at_levelRead`).
+  zero over the period. `returnsAt`, the number-valued read this file names, takes the values `0` and `1` alone. Every
+  read of the set of levels is blind to the dress for a charge whose action is complex-linear (`dressBlind_ofLevels`),
+  and one of them has a curvature that is not zero: the infimum of the real parts of the walk's levels, which on one
+  hop of the side is the cosine of `L` times the twist (`LinkKernel.levelRead_blind`,
+  `LinkKernel.twist_curvature_at_levelRead`).
 
 ## WHAT THIS DOES NOT GIVE
 
-* That a trace or the energy of a filled sea is blind to the dress. `twist_levels` carries every level with its
-  fields, which is what both are formed from; the sum over the levels is not formed here (the torus's fields are not
-  given a module structure and no trace is defined), so for those two reads the step is `DressBlind`'s hypothesis.
+* A sum over the levels. `twist_levels` carries every level with its fields; the torus's fields are given no module
+  structure here and no sum is formed. `LinkSea` forms the sum that a trace and the energy of a filled sea are, each
+  level as often as it is a root of the characteristic polynomial, and proves it blind to the dress for a charge whose
+  action passes complex numbers, on values of finite dimension (`LinkSea.levelSum`, `LinkSea.dressBlind_levelSum`).
 * That a read's derivative in the twist is differentiable with a continuous derivative:
-  `phase_curvature_average_zero` takes the two as its hypotheses.
-* That an instrument's response is the second derivative this file integrates. `K_xx(0,0)` of RCA-GAUGE-CONE-1 is
-  defined by its amendment 1; the comparison waits for a person (`GANTT.md`, B11).
+  `phase_curvature_average_zero` takes the two as its hypotheses. There is a filled sea without such a derivative: in
+  `LinkSea`, the sea of two hops with a rotation by `m` after the first and by `-m` after the second, `sin m` not zero
+  and `cos m` above zero. Its quasienergies meet at `0`, the level `1`, at twist zero, its energy has a corner there
+  (`LinkSea.meeting_corner`), and the second derivative, taken at each twist that has one, integrates over the period
+  to a number that is not zero (`LinkSea.meeting_sea_curvature`).
+* An instrument's own response. `LinkSea` states the energy whose second derivative RCA-GAUGE-CONE-1 reads, on that
+  run's beat (`LinkSea.rcaSea`); the run of the gate is `GANTT.md`'s B11.
 * Anything at one twist. At one twist the second difference, and the second derivative, is the twist's curvature, and
   no identity sets it to zero.
 
@@ -395,9 +402,12 @@ theorem torusDress_scale {S : Spin V} (c : Charge S G) (hlin : ∀ g (z : ℂ) v
   rw [hlin]
 
 omit [Module ℂ V] in
-/-- The dress adds: the dress of the sum of two fields is, site by site, the sum of the two dressed fields. With
-    `torusDress_scale` the dress is linear, so the bijection of a level onto the level a period away
-    (`twistLevelEquiv`) carries the level's size. -/
+/-- The dress adds: the dress of the sum of two fields is, site by site, the sum of the two dressed fields. Where the
+    charge's action passes complex numbers the dress passes them too (`torusDress_scale`). The torus's fields are
+    given no module structure here; `LinkSea` gives it (`LinkSea.torusSpace`). On values of finite dimension `LinkSea`
+    has the dimension of the whole space (`LinkSea.finrank_torus`) and a sum over the levels, each as often as it is a
+    root of the characteristic polynomial (`LinkSea.levelSum`). The dimension of one level's fields is defined in
+    neither file. -/
 theorem torusDress_add_val {S : Spin V} (c : Charge S G) (L : ℤ) (θ₀ : Axis → G)
     (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (ψ φ χ : Torus L V) (h : χ.1 = fun x => ψ.1 x + φ.1 x) :
     (torusDress c L θ₀ hθ₀ χ).1
@@ -427,10 +437,10 @@ theorem torusDress_zero_iff {S : Spin V} (c : Charge S G) (L : ℤ) (θ₀ : Axi
     funext x
     exact c.act_at_zero _
 
-/-- **The dress carries each level's fields onto the same level's fields a period away.** The fields of the torus
-    that the walk in `θ` multiplies by `μ` are carried by the dress, one to one, onto the fields that the walk in
-    `θ + θ₀` multiplies by `μ`. So the walks a period apart have the same levels, each level's fields in bijection
-    (`twistLevelEquiv`). -/
+/-- **The dress carries each level's fields onto the same level's fields a period away**, where the charge's action is
+    complex-linear. The fields of the torus that the walk in `θ` multiplies by `μ` are carried by the dress, one to one,
+    onto the fields that the walk in `θ + θ₀` multiplies by `μ`. So the walks a period apart have the same levels, each
+    level's fields in bijection (`twistLevelEquiv`). -/
 theorem twist_levels (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
     (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) (μ : ℂ) :
     (torusDress c L θ₀ hθ₀) '' level L (torusRun S c L θ l) μ
@@ -450,7 +460,8 @@ theorem twist_levels (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.
       Equiv.apply_symm_apply]
     exact hφ
 
-/-- **The dress is a bijection of each level onto the same level a period away.** -/
+/-- **The dress is a bijection of each level onto the same level a period away**, where the charge's action is
+    complex-linear. -/
 def twistLevelEquiv (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
     (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) (μ : ℂ) :
     level L (torusRun S c L θ l) μ ≃ level L (torusRun S c L (fun a => θ a + θ₀ a) l) μ :=
@@ -464,9 +475,9 @@ theorem twistLevelEquiv_apply (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : �
     ((twistLevelEquiv S c hlin L θ θ₀ hθ₀ l μ ψ : level L (torusRun S c L (fun a => θ a + θ₀ a) l) μ) : Torus L V)
       = torusDress c L θ₀ hθ₀ ψ := rfl
 
-/-- **The levels are a read that is blind to the dress.** For every map of the torus's fields, the levels of the
-    map conjugated by the dress are the map's own. `DressBlind` is no empty hypothesis: this read, and
-    `dressBlind_returns`, satisfy it. -/
+/-- **The levels are a read that is blind to the dress**, where the charge's action is complex-linear. For every map of
+    the torus's fields, the levels of the map conjugated by the dress are the map's own. `DressBlind` is no empty
+    hypothesis: this read, and `dressBlind_returns`, satisfy it. -/
 theorem dressBlind_levels {S : Spin V} (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
     (L : ℤ) (θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) :
     DressBlind c L θ₀ hθ₀ (levels L (V := V)) := by
@@ -492,12 +503,19 @@ theorem dressBlind_levels {S : Spin V} (c : Charge S G) (hlin : ∀ g (z : ℂ) 
     · intro h0
       exact hne ((torusDress_zero_iff c L θ₀ hθ₀ ψ).mp h0)
 
-/-- **The walk's levels have the twist's period.** The set of levels of the torus's walk in `θ + θ₀` is the set of
-    levels of the walk in `θ`. -/
+/-- **The walk's levels have the twist's period**, where the charge's action is complex-linear. The set of levels of the
+    torus's walk in `θ + θ₀` is the set of levels of the walk in `θ`. -/
 theorem levels_twist_period (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
     (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) :
     levels L (torusRun S c L (fun a => θ a + θ₀ a) l) = levels L (torusRun S c L θ l) :=
   twist_read_period S c L θ θ₀ hθ₀ l (levels L) (dressBlind_levels c hlin L θ₀ hθ₀)
+
+/-- **Every read of the set of levels is blind to the dress**, for every charge whose action is complex-linear. The
+    infimum of the levels' real parts is one (`LinkKernel.levelRead_blind`). -/
+theorem dressBlind_ofLevels {S : Spin V} (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)
+    (L : ℤ) (θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) {M : Type} (F : Set ℂ → M) :
+    DressBlind c L θ₀ hθ₀ (fun T : Torus L V → Torus L V => F (levels L T)) :=
+  fun T => congrArg F (dressBlind_levels c hlin L θ₀ hθ₀ T)
 
 end Levels
 

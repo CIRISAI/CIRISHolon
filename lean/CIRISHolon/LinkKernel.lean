@@ -48,8 +48,16 @@ PROVED (no sorry, no new axiom, no native_decide):
                             ramp's site phase when 4 divides `L k`; the ramp's dress keeps the torus's fields only
                             then, and when 4 does not divide `L k` no site function whose dress keeps the torus's
                             fields takes the link off (`quarter_removed_only`) or takes it to links whose angles
-                            turn no value (`quarter_removed_only_act`; the ramp of three on one quarter turn leaves
-                            a whole turn on every link, `four_turns_not_off`, `four_turns_only`).
+                            turn no value (`quarter_removed_only_act`). The ramp of three on one quarter turn
+                            leaves four quarter turns on every link, which are not zero (`four_turns_not_off`)
+                            and turn no value (`four_turns_turn_nothing`); its dress keeps the fields of a torus
+                            only of a side that 4 divides (`four_turns_only`; a ramp, so `quarter_ramp_only`
+                            gives the same). `bent`, the ramp of three with four times the square of the first
+                            place, is no ramp (`bent_not_ramp`), leaves whole turns that are not all zero
+                            (`bent_turn_nothing`, `bent_not_off`) and keeps the fields of the torus of side 4
+                            (`bent_onTorus`). `quarter_removed_only_act` covers it and `quarter_removed_only` does
+                            not (`bent_only`); its dress is the dress of the ramp of three (`bent_dress`), so
+                            `quarter_ramp_only` gives the same.
   * `quarter_turns_nothing`, `quarter_turns_nothing_only`, `kernel_twist_period`, `kernel_twist_sum_zero`: THE
                             KERNEL'S TWIST PERIOD. The angle `L k` of quarter turns turns no value exactly when 4
                             divides `L k`, which is `LinkTwist`'s hypothesis for this charge. So on a torus of side
@@ -81,31 +89,41 @@ PROVED (no sorry, no new axiom, no native_decide):
                             every link along the first axis (`engine/kernel/briefs/CHARGE.md`, script `round`),
                             those three steps bring both fields back at `k = 0` and `k = 2` and take both to minus
                             themselves at `k = 1` and `k = 3`, at every site and from every start. The kernel
-                            carries each of the three without its halving (`whole_step_xy`), so its stored numbers
-                            come back as 8 times the start, or -8 times. The gate's read of a density on the
-                            kernel's frames (G6, script `twist`) is a run: on the walk's own frame at side 6 no
-                            value of the return is proved.
+                            carries each of the three without its halving (`whole_step_xy`), and three steps
+                            stored so are 8 times the three steps (`storedHop`, `three_stored_steps`): the stored
+                            numbers of the two fields come back as 8 times the start at `k = 0` and `k = 2` and as
+                            -8 times at `k = 1` and `k = 3` (`gate_stored_none`, `gate_stored_one`,
+                            `gate_stored_two`, `gate_stored_three`). The gate's read of a density on the kernel's
+                            frames (G6, script `twist`) is a run: on the walk's own frame at side 6 no value of
+                            the return is proved.
   * `levelRead`, `levelRead_blind`, `levelRead_side_hop`, `twistRead_eq`, `twist_curvature_at_levelRead`: A READ OF
                             THE WALK WITH CURVATURE. With the phase for the charge on the kernel's spin rule, the
-                            least real part of the walk's levels is a read blind to every dress. On the walk of one
+                            infimum of the real parts of the walk's levels (`0` where there is no level or the
+                            real parts have no lower bound) is a read blind to every dress. On the walk of one
                             hop of the side `n` along the third axis every level has the real part `cos (n θ)`, so
                             the read is the cosine of `n` times the twist: its second derivative in the twist is
                             `-n²` at twist zero and integrates to zero over the period `2π/n`
                             (`LinkTwist.phase_curvature_average_zero`). `side_six_returns_iff`: the return read on
                             the walk of one hop of side 6 is 1 exactly when 4 divides `6 k`, at every number `k` of
-                            quarter turns.
-  * `kernel_linear_is_number`, `kernel_additive_passes_I`: ON ONE FIELD UNDER THE RULE. A complex-linear map of
-                            `C^2` that commutes with the up part of the rule on the first and third axes is the
-                            multiplication by one number; an additive map that commutes with it on the three axes
-                            commutes with the multiplication by `i`, the product of the rule's three matrices
-                            (`pauliSig_xyz`). So the linear functions of the constraint that
-                            `LinkJoin.fluxBeatRead_gaussMul` covers on one field are the numbers read off it.
+                            quarter turns; for a field of charge `q`, exactly when 4 divides `q (6 k)`
+                            (`word_returns_iff`).
+  * `kernel_linear_is_number`, `kernel_additive_passes_I`, `kernel_real_linear_is_number`, `conjC2_not_passes`: ON
+                            ONE FIELD UNDER THE RULE. A complex-linear map of `C^2` that commutes with the up
+                            part of the rule on the first and third axes is the multiplication by one number; an
+                            additive map that commutes with it on the three axes commutes with the multiplication
+                            by `i`, the product of the rule's three matrices (`pauliSig_xyz`), so where it passes
+                            the real numbers through it is the multiplication by one number too; and the
+                            conjugation of `C^2`, which is additive, does not pass the rule. So the linear
+                            functions of the constraint that `LinkJoin.fluxBeatRead_gaussMul` covers on one
+                            field are the numbers read off it, and an additive function that passes the rule
+                            and is no number is not real-linear.
 
 WHAT THIS DOES NOT GIVE. No kernel is built here and no number is read. The bound on the ledger's size is arithmetic
 of the brief (`engine/kernel/briefs/CHARGE.md`, part 2) and is not stated here. The links stand still: nothing here
-moves them. A read formed from the walk's levels, their least real part, is proved blind to the dress
-(`levelRead_blind`). That a trace or a sea energy is blind to it is `kernel_twist_period`'s hypothesis and is not
-proved here: no sum over the levels is formed.
+moves them. A read formed from the walk's levels, the infimum of their real parts, is proved blind to the dress
+(`levelRead_blind`). No sum over the levels is formed here: a trace and a filled sea's energy are formed in
+`LinkSea`, and are blind to the dress there for a charge whose action passes complex numbers, on values of finite
+dimension (`LinkSea.dressBlind_levelSum`).
 
 RELATIONAL (`conformance/gravity/MISFITS.md`). One thing or the set: the set, the fields with their links and their
 ledger; `kernel_gauss_doubled` is one identity of all three. Reader: none enters. Joint: the residual is the joint of
@@ -779,8 +797,7 @@ theorem four_turns_not_off :
   simp only [gaugeLinks, uniform, noLinks, ramp_move, one_zsmul] at h1
   omega
 
-/-- And they turn no value, so `quarter_removed_only_act` covers it: its dress keeps no torus but one whose side 4
-    divides. -/
+/-- And they turn no value, so `quarter_removed_only_act` covers the ramp of three (`four_turns_only`). -/
 theorem four_turns_turn_nothing (a : Axis) (x : Site) (v : C2) :
     quarter.act (gaugeLinks (ramp (fun _ : Axis => (3 : ℤ))) (uniform (fun _ : Axis => (1 : ℤ))) a x) v = v := by
   have e : gaugeLinks (ramp (fun _ : Axis => (3 : ℤ))) (uniform (fun _ : Axis => (1 : ℤ))) a x = 4 := by
@@ -788,11 +805,112 @@ theorem four_turns_turn_nothing (a : Axis) (x : Site) (v : C2) :
     omega
   rw [e, quarter_act, I_zpow_four, one_smul]
 
+/-- The dress of the ramp of three keeps the fields of a torus of side `L` only when 4 divides `L`. The function is
+    a ramp, so `quarter_ramp_only` gives the same; `bent_only` is for a site function that is no ramp. -/
 theorem four_turns_only (L : ℤ)
     (hper : ∀ ψ : Site → C2, OnTorus L ψ →
       OnTorus L (gaugeField quarter (ramp (fun _ : Axis => (3 : ℤ))) ψ)) : (4 : ℤ) ∣ L :=
   (mul_one L) ▸ quarter_removed_only_act L (fun _ => 1) (ramp (fun _ : Axis => (3 : ℤ)))
     four_turns_turn_nothing hper 0
+
+/-- A site function that is no ramp: the ramp of three with four times the square of the first place. -/
+def bent (x : Site) : ℤ := ramp (fun _ : Axis => (3 : ℤ)) x + 4 * (x 0) ^ 2
+
+/-- On one quarter turn a link it leaves a multiple of four quarter turns on every link. -/
+theorem bent_links (a : Axis) (x : Site) :
+    gaugeLinks bent (uniform (fun _ : Axis => (1 : ℤ))) a x = 4 * (1 + ((move a 1 x) 0) ^ 2 - (x 0) ^ 2) := by
+  show (1 : ℤ) + (ramp (fun _ : Axis => (3 : ℤ)) (move a 1 x) + 4 * ((move a 1 x) 0) ^ 2)
+      - (ramp (fun _ : Axis => (3 : ℤ)) x + 4 * (x 0) ^ 2) = 4 * (1 + ((move a 1 x) 0) ^ 2 - (x 0) ^ 2)
+  rw [ramp_move, one_zsmul]
+  ring
+
+/-- Those angles turn no value. -/
+theorem bent_turn_nothing (a : Axis) (x : Site) (v : C2) :
+    quarter.act (gaugeLinks bent (uniform (fun _ : Axis => (1 : ℤ))) a x) v = v := by
+  rw [bent_links, quarter_act, zpow_mul, I_zpow_four, one_zpow, one_smul]
+
+/-- They are not all zero: the link is not taken off. -/
+theorem bent_not_off : gaugeLinks bent (uniform (fun _ : Axis => (1 : ℤ))) ≠ noLinks := by
+  intro h
+  have h1 : gaugeLinks bent (uniform (fun _ : Axis => (1 : ℤ))) 1 (fun _ => 0) = 0 :=
+    congrFun (congrFun h 1) (fun _ => 0)
+  rw [bent_links] at h1
+  have h2 : (move (1 : Axis) 1 (fun _ => 0)) 0 = 0 := by
+    show (if (0 : Axis) = 1 then (0 : ℤ) + 1 else 0) = 0
+    rw [if_neg (by decide)]
+  rw [h2] at h1
+  norm_num at h1
+
+/- PLANTED FALSE (must fail): the site function that is no ramp claimed to take the link off.
+theorem bent_off_planted : gaugeLinks bent (uniform (fun _ : Axis => (1 : ℤ))) = noLinks := by
+  funext a x
+  rw [bent_links]
+  rfl
+-/
+
+theorem bent_at (n : ℤ) :
+    bent (move 0 n (fun _ => 0)) = ramp (fun _ : Axis => (3 : ℤ)) (fun _ => 0) + n * 3 + 4 * n ^ 2 := by
+  have hm : (move (0 : Axis) n (fun _ => 0)) 0 = n := by
+    show (if (0 : Axis) = 0 then (0 : ℤ) + n else 0) = n
+    rw [if_pos rfl, zero_add]
+  show ramp (fun _ : Axis => (3 : ℤ)) (move 0 n (fun _ => 0)) + 4 * ((move (0 : Axis) n (fun _ => 0)) 0) ^ 2
+    = ramp (fun _ : Axis => (3 : ℤ)) (fun _ => 0) + n * 3 + 4 * n ^ 2
+  rw [ramp_move, hm, smul_eq_mul]
+
+/-- It is no ramp. -/
+theorem bent_not_ramp (k : Axis → ℤ) : bent ≠ ramp k := by
+  intro h
+  have h0 := congrFun h (move 0 0 (fun _ => 0))
+  have h1 := congrFun h (move 0 1 (fun _ => 0))
+  have h2 := congrFun h (move 0 2 (fun _ => 0))
+  rw [bent_at, ramp_move, smul_eq_mul] at h0 h1 h2
+  norm_num at h0 h1 h2
+  omega
+
+/-- Four half-cells along an axis move it by a multiple of four. -/
+theorem bent_period (a : Axis) (x : Site) : ∃ k : ℤ, bent (move a 4 x) = 4 * k + bent x := by
+  by_cases ha : a = 0
+  · subst ha
+    refine ⟨3 + 8 * x 0 + 16, ?_⟩
+    have hm : (move (0 : Axis) 4 x) 0 = x 0 + 4 := by
+      show (if (0 : Axis) = 0 then x 0 + 4 else x 0) = x 0 + 4
+      rw [if_pos rfl]
+    show ramp (fun _ : Axis => (3 : ℤ)) (move 0 4 x) + 4 * ((move (0 : Axis) 4 x) 0) ^ 2
+      = 4 * (3 + 8 * x 0 + 16) + (ramp (fun _ : Axis => (3 : ℤ)) x + 4 * (x 0) ^ 2)
+    rw [ramp_move, hm, smul_eq_mul]
+    ring
+  · refine ⟨3, ?_⟩
+    have hm : (move a 4 x) 0 = x 0 := by
+      show (if (0 : Axis) = a then x 0 + 4 else x 0) = x 0
+      rw [if_neg (fun h => ha h.symm)]
+    show ramp (fun _ : Axis => (3 : ℤ)) (move a 4 x) + 4 * ((move a 4 x) 0) ^ 2
+      = 4 * 3 + (ramp (fun _ : Axis => (3 : ℤ)) x + 4 * (x 0) ^ 2)
+    rw [ramp_move, hm, smul_eq_mul]
+    ring
+
+/-- Its dress keeps the fields of the torus of side 4. -/
+theorem bent_onTorus (ψ : Site → C2) (hψ : OnTorus 4 ψ) : OnTorus 4 (gaugeField quarter bent ψ) := by
+  intro a x
+  show quarter.act (bent (move a 4 x)) (ψ (move a 4 x)) = quarter.act (bent x) (ψ x)
+  obtain ⟨k, hk⟩ := bent_period a x
+  rw [hψ a x, hk, quarter.act_add, quarter_act, zpow_mul, I_zpow_four, one_zpow, one_smul]
+
+/-- Four quarter turns turn no value, so the dress of `bent` is the dress of the ramp of three, on every field. -/
+theorem bent_dress (ψ : Site → C2) :
+    gaugeField quarter bent ψ = gaugeField quarter (ramp (fun _ : Axis => (3 : ℤ))) ψ := by
+  funext x
+  show quarter.act (ramp (fun _ : Axis => (3 : ℤ)) x + 4 * (x 0) ^ 2) (ψ x)
+    = quarter.act (ramp (fun _ : Axis => (3 : ℤ)) x) (ψ x)
+  rw [quarter.act_add, quarter_act (4 * (x 0) ^ 2), (I_zpow_eq_one_iff _).mpr ⟨(x 0) ^ 2, rfl⟩, one_smul]
+
+/-- **`quarter_removed_only_act` on a site function that is no ramp.** The dress of `bent` keeps the fields of a
+    torus of side `L` only when 4 divides `L`. `bent` is no ramp (`bent_not_ramp`). It does not take the link off
+    (`bent_not_off`), so `quarter_removed_only` does not reach it; on the side 4 the two hypotheses of
+    `quarter_removed_only_act` hold together (`bent_turn_nothing`, `bent_onTorus`). Its dress is the dress of the
+    ramp of three (`bent_dress`), so `quarter_ramp_only` gives the same. -/
+theorem bent_only (L : ℤ)
+    (hper : ∀ ψ : Site → C2, OnTorus L ψ → OnTorus L (gaugeField quarter bent ψ)) : (4 : ℤ) ∣ L :=
+  (mul_one L) ▸ quarter_removed_only_act L (fun _ => 1) bent bent_turn_nothing hper 0
 
 /-- **The kernel's twist period.** On a torus of side `L`, with the kernel's spin rule and links of quarter turns,
     a read of the torus's walk that is blind to the dress takes the same value at the uniform link `θ + k` as at
@@ -985,11 +1103,11 @@ theorem side_six_returns_two : returnsAt 6 C2 1 (torusRun pauli quarter 6 (fun _
   rw [h]
   exact side_six_returns_zero
 
-/-- **On side 6 one quarter turn is told from none by a read blind to the dress.** The read is whether the walk of
-    one hop of the side is back at its start after one pass. So `k = 1` is not a period of the reads blind to the
-    dress on side 6, and `k = 2` is (`kernel_twist_period`). What the read tells apart is a sign: at one quarter
-    turn the walk is minus the walk with no link on every field (`side_six_neg`), no read even in the value sees
-    it (`side_six_even_read`), and after two passes the return is 1 at both (`side_six_two_passes`). -/
+/-- **On side 6 one quarter turn is told from none by a read blind to the dress.** The read is whether the walk of one
+    hop of the side is back at its start after one pass (`LinkTwist.dressBlind_returnsAt`). So `k = 1` is not a period
+    of the reads blind to the dress on side 6, and `k = 2` is (`kernel_twist_period`). What the read tells apart is a
+    sign: at one quarter turn the walk is minus the walk with no link on every field (`side_six_neg`), no read even in
+    the value sees it (`side_six_even_read`), and after two passes the return is 1 at both (`side_six_two_passes`). -/
 theorem twist_one_differs_side_six :
     returnsAt 6 C2 1 (torusRun pauli quarter 6 (fun _ => 1) [⟨2, 6⟩])
       ≠ returnsAt 6 C2 1 (torusRun pauli quarter 6 (fun _ => 0) [⟨2, 6⟩]) := by
@@ -1093,11 +1211,11 @@ theorem gate_six_returns_two :
 
 /-- **One quarter turn told from none, at the gate's charge.** For one field of charge 3 on side 6, with the uniform
     link on every axis, the walk of one hop of the side along the third axis is back at its start with no link and is
-    not with one quarter turn: a read blind to the dress tells the two apart. With `twist_gate_side_six`: `k = 2`
-    meets the period's condition and `k = 1` is not a period. The hop of the side is three of the brief's tier's
-    steps of two half-cells (`torusRun_three_twos`), and the gate lays its link along the first axis for two fields
-    of charges 3 and -3 (`engine/kernel/briefs/CHARGE.md`, script `round`): on those steps and those fields it is
-    `gate_round_differs`. -/
+    not with one quarter turn: a read blind to the dress (`LinkTwist.dressBlind_returnsAt`) tells the two apart. With
+    `twist_gate_side_six`: `k = 2` meets the period's condition and `k = 1` is not a period. The hop of the side is
+    three of the brief's tier's steps of two half-cells (`torusRun_three_twos`), and the gate lays its link along the
+    first axis for two fields of charges 3 and -3 (`engine/kernel/briefs/CHARGE.md`, script `round`): on those steps
+    and those fields it is `gate_round_differs`. -/
 theorem twist_gate_differs_side_six :
     returnsAt 6 (Unit → C2) 1
         (torusRun (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => 3) 6 (fun _ => 1) [⟨2, 6⟩])
@@ -1225,7 +1343,8 @@ theorem gate_round_three (ψ : Torus 6 (Bool → C2)) (x : Site) :
 
 /-- **The gate's fields, link and steps tell one quarter turn from none.** On side 6, for the two fields of charges
     3 and -3 with the link along the first axis, three of the tier's steps of two half-cells along that axis bring
-    the walk back with no link and with two quarter turns, and do not with one: a read blind to the dress. -/
+    the walk back with no link and do not with one quarter turn (with two they do, `gate_round_two`). The read,
+    whether the walk is back, is blind to the dress (`LinkTwist.dressBlind_returnsAt`). -/
 theorem gate_round_differs :
     returnsAt 6 (Bool → C2) 1
         (torusRun (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) 6 (gateLink 1) gateRound)
@@ -1252,6 +1371,114 @@ theorem gate_round_differs :
     norm_num at h3
   rw [h1, h0]
   norm_num
+
+/-- **A number passes through the step**, for a spin rule and an action that pass numbers. -/
+theorem linkHop_smul {V : Type} [AddCommGroup V] [Module ℂ V] {G : Type} [AddCommGroup G] (S : Spin V)
+    (c : Charge S G) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
+    (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v)
+    (hact : ∀ (g : G) (z : ℂ) (v : V), c.act g (z • v) = z • c.act g v) (z : ℂ) (u : Links G) (a : Axis) (n : ℕ)
+    (ψ : Site → V) :
+    linkHop S c u a n (fun x => z • ψ x) = fun x => z • linkHop S c u a n ψ x :=
+  linkHop_map S c (fun v => z • v) (fun v w => smul_add z v w) (fun a v => (hup a z v).symm)
+    (fun a v => (hdn a z v).symm) (fun g v => (hact g z v).symm) u a n ψ
+
+/-- Twice the step. Along the first and the second axis that is the step as the kernel stores it, carried without the
+    rule's halving (`whole_step_xy`); along the third the kernel stores the step itself (`whole_step_z`). -/
+def storedHop {V : Type} [AddCommGroup V] [Module ℂ V] {G : Type} [AddCommGroup G] (S : Spin V) (c : Charge S G)
+    (u : Links G) (a : Axis) (n : ℕ) (X : Site → V) : Site → V :=
+  fun x => (2 : ℂ) • linkHop S c u a n X x
+
+/-- **Three steps stored without their halving are 8 times the three steps**, for a spin rule and an action that
+    pass numbers. -/
+theorem three_stored_steps {V : Type} [AddCommGroup V] [Module ℂ V] {G : Type} [AddCommGroup G] (S : Spin V)
+    (c : Charge S G) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up a (z • v) = z • S.up a v)
+    (hdn : ∀ (a : Axis) (z : ℂ) (v : V), S.dn a (z • v) = z • S.dn a v)
+    (hact : ∀ (g : G) (z : ℂ) (v : V), c.act g (z • v) = z • c.act g v) (u : Links G) (a : Axis) (n : ℕ)
+    (ψ : Site → V) (x : Site) :
+    storedHop S c u a n (storedHop S c u a n (storedHop S c u a n ψ)) x
+      = (8 : ℂ) • linkHop S c u a n (linkHop S c u a n (linkHop S c u a n ψ)) x := by
+  have e1 : linkHop S c u a n (fun y => (2 : ℂ) • linkHop S c u a n ψ y)
+      = fun y => (2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y :=
+    linkHop_smul S c hup hdn hact 2 u a n (linkHop S c u a n ψ)
+  have e2 : linkHop S c u a n (fun y => (2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y)
+      = fun y => (2 : ℂ) • linkHop S c u a n (linkHop S c u a n (linkHop S c u a n ψ)) y :=
+    linkHop_smul S c hup hdn hact 2 u a n (linkHop S c u a n (linkHop S c u a n ψ))
+  have e3 : linkHop S c u a n (fun y => (2 : ℂ) • ((2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y))
+      = fun y => (2 : ℂ) • linkHop S c u a n
+          (fun y => (2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y) y :=
+    linkHop_smul S c hup hdn hact 2 u a n (fun y => (2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y)
+  calc storedHop S c u a n (storedHop S c u a n (storedHop S c u a n ψ)) x
+      = (2 : ℂ) • linkHop S c u a n (fun y => (2 : ℂ) • linkHop S c u a n
+          (fun y => (2 : ℂ) • linkHop S c u a n ψ y) y) x := rfl
+    _ = (2 : ℂ) • linkHop S c u a n
+          (fun y => (2 : ℂ) • ((2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y)) x := by
+        rw [e1]
+    _ = (2 : ℂ) • ((2 : ℂ) • linkHop S c u a n
+          (fun y => (2 : ℂ) • linkHop S c u a n (linkHop S c u a n ψ) y) x) := by
+        rw [e3]
+    _ = (2 : ℂ) • ((2 : ℂ) • ((2 : ℂ) • linkHop S c u a n (linkHop S c u a n (linkHop S c u a n ψ)) x)) := by
+        rw [e2]
+    _ = (8 : ℂ) • linkHop S c u a n (linkHop S c u a n (linkHop S c u a n ψ)) x := by
+        rw [smul_smul, smul_smul]
+        norm_num
+
+/-- The gate's three steps as the kernel stores them, with `k` quarter turns on every link along the first axis. -/
+def gateStored (k : ℤ) (X : Site → Bool → C2) : Site → Bool → C2 :=
+  storedHop (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) (uniform (gateLink k)) 0 2
+    (storedHop (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) (uniform (gateLink k)) 0 2
+      (storedHop (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) (uniform (gateLink k)) 0 2 X))
+
+/-- The gate's three stored steps are 8 times the torus's walk of the gate's three steps, at every number `k` of
+    quarter turns. -/
+theorem gateStored_eq (k : ℤ) (ψ : Torus 6 (Bool → C2)) (x : Site) :
+    gateStored k ψ.1 x
+      = (8 : ℂ) • (torusRun (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) 6 (gateLink k) gateRound
+          ψ).1 x := by
+  have hup : ∀ (a : Axis) (z : ℂ) (v : Bool → C2),
+      (wordSpin Bool pauli).up a (z • v) = z • (wordSpin Bool pauli).up a v := by
+    intro a z v
+    funext w
+    exact half_smul 1 a z (v w)
+  have hdn : ∀ (a : Axis) (z : ℂ) (v : Bool → C2),
+      (wordSpin Bool pauli).dn a (z • v) = z • (wordSpin Bool pauli).dn a v := by
+    intro a z v
+    funext w
+    exact half_smul (-1) a z (v w)
+  have hact : ∀ (g : ℤ) (z : ℂ) (v : Bool → C2),
+      (wordCharge pauli quarter gateCharges).act g (z • v)
+        = z • (wordCharge pauli quarter gateCharges).act g v := by
+    intro g z v
+    funext w
+    show (Complex.I ^ (gateCharges w • g)) • (z • v w) = z • ((Complex.I ^ (gateCharges w • g)) • v w)
+    exact smul_comm _ _ _
+  exact three_stored_steps (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) hup hdn hact
+    (uniform (gateLink k)) 0 2 ψ.1 x
+
+/-- **With no link the two fields' stored numbers come back as 8 times the start**, at every site and from every
+    start (`engine/kernel/briefs/CHARGE.md`, script `round`). -/
+theorem gate_stored_none (ψ : Torus 6 (Bool → C2)) (x : Site) : gateStored 0 ψ.1 x = (8 : ℂ) • ψ.1 x := by
+  have h : (torusRun (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) 6 (gateLink 0) gateRound ψ).1 x
+      = ψ.1 x := congrFun (congrArg Subtype.val (congrFun gate_round_none ψ)) x
+  rw [gateStored_eq, h]
+
+/-- **At one quarter turn they come back as -8 times the start.** -/
+theorem gate_stored_one (ψ : Torus 6 (Bool → C2)) (x : Site) : gateStored 1 ψ.1 x = (-8 : ℂ) • ψ.1 x := by
+  rw [gateStored_eq, gate_round_one, smul_neg, neg_smul]
+
+/- PLANTED FALSE (must fail): the stored round at one quarter turn claimed to come back as 8 times the start.
+theorem gate_stored_one_planted (ψ : Torus 6 (Bool → C2)) (x : Site) : gateStored 1 ψ.1 x = (8 : ℂ) • ψ.1 x :=
+  gate_stored_one ψ x
+-/
+
+/-- At two quarter turns they come back as 8 times the start. -/
+theorem gate_stored_two (ψ : Torus 6 (Bool → C2)) (x : Site) : gateStored 2 ψ.1 x = (8 : ℂ) • ψ.1 x := by
+  have h : (torusRun (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) 6 (gateLink 2) gateRound ψ).1 x
+      = ψ.1 x := congrFun (congrArg Subtype.val (congrFun gate_round_two ψ)) x
+  rw [gateStored_eq, h]
+
+/-- At three quarter turns they come back as -8 times the start. -/
+theorem gate_stored_three (ψ : Torus 6 (Bool → C2)) (x : Site) : gateStored 3 ψ.1 x = (-8 : ℂ) • ψ.1 x := by
+  rw [gateStored_eq, gate_round_three, smul_neg, neg_smul]
 
 /-! ## 9. A read of the walk with curvature -/
 
@@ -1286,7 +1513,8 @@ theorem phaseKernel_lin (g : ℝ) (z : ℂ) (v : C2) : phaseKernel.act g (z • 
   show Complex.exp ((g : ℂ) * Complex.I) • (z • v) = z • (Complex.exp ((g : ℂ) * Complex.I) • v)
   exact smul_comm _ _ _
 
-/-- **A read of the torus's walk formed from its levels**: the least real part of the levels. -/
+/-- **A read of the torus's walk formed from its levels**: the infimum of the real parts of the levels, `0` where
+    there is no level or the real parts have no lower bound. -/
 def levelRead (L : ℤ) (T : Torus L C2 → Torus L C2) : ℝ := sInf (Complex.re '' levels L T)
 
 /-- **It is blind to every dress**, since the set of levels is (`LinkTwist.dressBlind_levels`). -/
@@ -1486,9 +1714,52 @@ theorem side_six_returns_iff (k : ℤ) :
     rw [h]
     exact side_six_returns_zero
 
+/-- **The same for a field of charge `q`**: on side 6, with `k` quarter turns on every link, the walk of one hop of the
+    side is back at its start after one pass exactly when 4 divides `q (6 k)`. At the gate's charge 3 that is 4
+    dividing `6 k`. -/
+theorem word_returns_iff (q k : ℤ) :
+    returnsAt 6 (Unit → C2) 1
+      (torusRun (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => q) 6 (fun _ => k) [⟨2, 6⟩]) = 1
+      ↔ (4 : ℤ) ∣ q * (6 * k) := by
+  constructor
+  · intro h
+    have hid : (torusRun (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => q) 6 (fun _ => k)
+        [⟨2, 6⟩])^[1] = id := by
+      by_contra hne
+      unfold returnsAt at h
+      rw [if_neg hne] at h
+      exact zero_ne_one h
+    have h1 : (torusRun (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => q) 6 (fun _ => k) [⟨2, 6⟩]
+        ⟨fun _ _ => e₀, fun _ _ => rfl⟩).1 (fun _ => 0) () = e₀ :=
+      congrFun (congrFun (congrArg Subtype.val (congrFun hid ⟨fun _ _ => e₀, fun _ _ => rfl⟩)) (fun _ => 0)) ()
+    have h2 : (torusRun (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => q) 6 (fun _ => k) [⟨2, 6⟩]
+        ⟨fun _ _ => e₀, fun _ _ => rfl⟩).1 (fun _ => 0) ()
+        = (torusRun pauli quarter 6 (fun _ => q * k) [⟨2, 6⟩] (e₀T 6)).1 (fun _ => 0) :=
+      linkHop_word pauli quarter (fun _ : Unit => q) (uniform fun _ => k) 2 6 (fun _ _ => e₀) (fun _ => 0) ()
+    have h3 := side_six_hop_place (q * k) (e₀T 6) (fun _ => 0)
+    rw [← h2, h1] at h3
+    have h4 : e₀ 0 = Complex.I ^ (6 * (q * k)) * e₀ 0 := h3
+    rw [e₀_zero, mul_one] at h4
+    have h5 := (I_zpow_eq_one_iff (6 * (q * k))).mp h4.symm
+    have e : q * (6 * k) = 6 * (q * k) := by ring
+    rw [e]
+    exact h5
+  · intro hk
+    have h := words_twist_period (fun _ : Unit => q) 6 (fun _ => 0) (fun _ => k) (fun _ _ => hk) [⟨2, 6⟩]
+      (returnsAt 6 (Unit → C2) 1)
+      (dressBlind_returnsAt (wordCharge pauli quarter fun _ : Unit => q) 6 (fun _ => k) _ 1)
+    simp only [zero_add] at h
+    rw [h]
+    unfold returnsAt
+    rw [if_pos]
+    funext ψ
+    exact congrFun (torus_side_hop_zero (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => q) 6 6
+      (by norm_num) 2) ψ
+
 /-! ## 10. On one field under the kernel's rule
 
-Which functions of a value pass the rule. A complex-linear one is a number; an additive one passes `i`. -/
+Which functions of a value pass the rule. A complex-linear one is a number; an additive one passes `i`, and is a
+number where it is real-linear. -/
 
 /-- The second basis value of `C^2`. -/
 def e₁ : C2 := EuclideanSpace.single 1 1
@@ -1615,13 +1886,65 @@ theorem pauliSig_comm (φ : C2 → C2) (hadd : ∀ v w, φ (v + w) = φ v + φ w
 
 /-- **Every additive function that passes the kernel's rule passes `i`.** An additive map of `C^2` that commutes
     with the up part of the rule on the three axes commutes with the multiplication by `i`: the three matrices
-    of the rule multiply to it. The conjugation does not pass the rule. -/
+    of the rule multiply to it. Where the map passes the real numbers through, it is then a number
+    (`kernel_real_linear_is_number`). The conjugation of `C^2`, which is additive, does not pass the rule
+    (`conjC2_not_passes`). -/
 theorem kernel_additive_passes_I (φ : C2 → C2) (hadd : ∀ v w, φ (v + w) = φ v + φ w)
     (h : ∀ a v, φ (pauli.up a v) = pauli.up a (φ v)) (v : C2) : φ (Complex.I • v) = Complex.I • φ v := by
   have h' : ∀ a v, φ (half 1 a v) = half 1 a (φ v) := h
   have e : Complex.I • v = pauliSig 0 (pauliSig 1 (pauliSig 2 v)) := (pauliSig_xyz v).symm
   rw [e, pauliSig_comm φ hadd 0 (h' 0), pauliSig_comm φ hadd 1 (h' 1), pauliSig_comm φ hadd 2 (h' 2),
     pauliSig_xyz]
+
+/-- **A real-linear function that passes the kernel's rule is a complex number.** An additive map of `C^2` that
+    passes the real numbers through and commutes with the up part of the rule on the three axes is the
+    multiplication by one complex number: it passes `i` (`kernel_additive_passes_I`), so it is complex-linear, and
+    `kernel_linear_is_number` applies. So the additive functions that pass the rule and are not numbers are not
+    real-linear. -/
+theorem kernel_real_linear_is_number (φ : C2 → C2) (hadd : ∀ v w, φ (v + w) = φ v + φ w)
+    (hreal : ∀ (r : ℝ) (v : C2), φ ((r : ℂ) • v) = (r : ℂ) • φ v)
+    (h : ∀ a v, φ (pauli.up a v) = pauli.up a (φ v)) :
+    ∃ z : ℂ, ∀ v, φ v = z • v := by
+  have hI : ∀ v, φ (Complex.I • v) = Complex.I • φ v := kernel_additive_passes_I φ hadd h
+  have hsmul : ∀ (z : ℂ) (v : C2), φ (z • v) = z • φ v := by
+    intro z v
+    have hz : z • v = (z.re : ℂ) • v + Complex.I • ((z.im : ℂ) • v) := by
+      rw [smul_smul, ← add_smul, mul_comm, Complex.re_add_im]
+    rw [hz, hadd, hreal, hI, hreal, smul_smul, ← add_smul, mul_comm, Complex.re_add_im]
+  have h' : ∀ a v, φ (half 1 a v) = half 1 a (φ v) := h
+  obtain ⟨z, hz⟩ := kernel_linear_is_number (IsLinearMap.mk' φ ⟨hadd, hsmul⟩) (fun v => h' 2 v)
+    (fun v => h' 0 v)
+  exact ⟨z, fun v => hz v⟩
+
+/- PLANTED FALSE (must fail): the second axis dropped; the conjugation of `C^2` passes the first and the third.
+theorem kernel_real_linear_planted (φ : C2 → C2) (hadd : ∀ v w, φ (v + w) = φ v + φ w)
+    (hreal : ∀ (r : ℝ) (v : C2), φ ((r : ℂ) • v) = (r : ℂ) • φ v)
+    (h0 : ∀ v, φ (half 1 0 v) = half 1 0 (φ v)) (h2 : ∀ v, φ (half 1 2 v) = half 1 2 (φ v)) :
+    ∃ z : ℂ, ∀ v, φ v = z • v :=
+  kernel_real_linear_is_number φ hadd hreal (Fin.forall_fin_succ.2 ⟨h0, Fin.forall_fin_two.2 ⟨h0, h2⟩⟩)
+-/
+
+/-- The conjugation of `C^2`, place by place. -/
+def conjC2 (v : C2) : C2 := (WithLp.equiv 2 (Fin 2 → ℂ)).symm (fun i => (starRingEnd ℂ) (v i))
+
+/-- It is additive. -/
+theorem conjC2_add (v w : C2) : conjC2 (v + w) = conjC2 v + conjC2 w := by
+  apply C2_ext
+  · show (starRingEnd ℂ) (v 0 + w 0) = (starRingEnd ℂ) (v 0) + (starRingEnd ℂ) (w 0)
+    exact map_add (starRingEnd ℂ) (v 0) (w 0)
+  · show (starRingEnd ℂ) (v 1 + w 1) = (starRingEnd ℂ) (v 1) + (starRingEnd ℂ) (w 1)
+    exact map_add (starRingEnd ℂ) (v 1) (w 1)
+
+/-- **The conjugation of `C^2` does not pass the kernel's rule.** It is additive, and it does not commute with the
+    multiplication by `i`, which every additive function that passes the rule does (`kernel_additive_passes_I`). -/
+theorem conjC2_not_passes : ¬ ∀ (a : Axis) (v : C2), conjC2 (pauli.up a v) = pauli.up a (conjC2 v) := by
+  intro h
+  have key := kernel_additive_passes_I conjC2 conjC2_add h e₀
+  have k1 : (starRingEnd ℂ) (Complex.I * e₀ 0) = Complex.I * (starRingEnd ℂ) (e₀ 0) := congrFun key 0
+  simp only [e₀_zero, mul_one, map_one, Complex.conj_I] at k1
+  have him : (-Complex.I).im = Complex.I.im := congrArg Complex.im k1
+  rw [Complex.neg_im, Complex.I_im] at him
+  norm_num at him
 
 end
 

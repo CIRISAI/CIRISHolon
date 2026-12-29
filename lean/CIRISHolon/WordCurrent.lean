@@ -34,13 +34,15 @@ PROVED (no sorry, no new axiom, no native_decide):
       `sixteen_filling_neutral`   the sixteen filled alike has no charge density; so has each hand's set.
       `sixteen_local_law`         the law for the sixteen's charges, in every link field.
 
-WHAT THIS DOES NOT GIVE. The charge is a label on the field's components. That the walk's own encounter commutes
-with the pair's total turn at a shared site (A10) is the hypothesis `LinkField.pairRun_gauge` takes
-(`LinkField.KeepsPair`).
-`LinkGauss.pairBeat_commutes_gauss` takes a contact that commutes with the function of the constraint in hand, with
-each walker's charge fixed. A contact that moves the label is `LinkJoin.labelContact_commutes_iff`. The rate at which
-the hand's own count changes in a field with `E . B` is not derived here: the counts `hand_charge_square` and
-`hand_count` are the coefficients it would carry. No pole is found.
+WHAT THIS DOES NOT GIVE. The charge is a label on the field's components. `LinkField.pairRun_gauge` takes a contact that
+commutes with the pair's total turn at a shared site (`LinkField.KeepsPair`), and `LinkGauss.pairBeat_commutes_gauss`
+one that commutes with the function of the constraint in hand, with each walker's charge fixed. For ENCOUNTER-1's rule,
+on words that it leaves as they are, both are proved (`LinkMeet.encounter_gauge_words`,
+`LinkMeet.encounter_commutes_gauss`), and for every rule that leaves the words as they are and passes complex numbers,
+at any number of walkers (`LinkCrew.crew_gauge_words`, `LinkCrew.wordwise_commutes`). Whether the walk's own encounter
+moves the label is `GANTT.md`'s A10; a contact that does is `LinkJoin.labelContact_commutes_iff`. The rate at which the
+hand's own count changes in a field with `E . B` is not derived here: the counts `hand_charge_square` and `hand_count`
+are the coefficients it would carry. No pole is found.
 
 CREDIT. Charges in thirds from three bits: Harari (1979), Shupe (1979), convergent findings. The sums of the charge
 and of its cube as the conditions on a set of handed states: Bouchiat, Iliopoulos and Meyer (1972); Gross and

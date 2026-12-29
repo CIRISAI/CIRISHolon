@@ -1,1 +1,2 @@
 v_u1_2: vii, 588 waters, 480 K, 5.07 GPa, a 3.32, 7 x 7 x 6, seed 2, a ring of 8 copies, masses over 1, settled 2 ps as one copy and 3 ps as a ring
+one copy settled: -39.358 kJ/mol, middle 1.7423 g/cm3, 96 s

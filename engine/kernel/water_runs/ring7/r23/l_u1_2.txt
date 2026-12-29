@@ -1,1 +1,2 @@
 l_u1_2: liquid, 588 waters, 480 K, 5.07 GPa, a 3.32, 7 x 7 x 6, seed 2, a ring of 8 copies, masses over 1, settled 5 ps as one copy and 3 ps as a ring
+one copy settled: -36.634 kJ/mol, middle 1.5740 g/cm3, 212 s

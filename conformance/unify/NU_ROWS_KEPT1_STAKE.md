@@ -4,7 +4,9 @@
 one pass. Sections 5, 6, 10 and 11 were mended again on 29 December on the research lead's word (line C judged row by row). The
 stake block and sections 0, 3, 5, 6, 9, 10, 11 and 12 were mended a third time on 29 December: the weak bit's parity is the
 frame's phase, the spine's, where the draft had the beat's sign. All three mends are unreviewed. No code for this stake exists
-and no staked read is made.** The freeze and the run are the research lead's word. Campaign 118. It pays the line
+and no staked read is made.** The research lead ruled on 29 December that the weak bit's parity is the frame's phase and that
+section 6's row-by-row rule stands, ROW-KILL naming Identification 3.7's kill line (section 12). The freeze and the run are
+the research lead's word. Campaign 118. It pays the line
 `CAMPAIGNS.md` owes there: "the reader's record at its own angle `pi/60`, on the rows and at every momentum of a row's speed,
 and the take about colour's axis".
 
@@ -587,12 +589,14 @@ M-SCREEN-SCOPE-UNSTATED, M-PARITY-PROTECT, M-DEVICE-CLASS, M-LOOP-BLIND
 - M-PROVENANCE-OVERREACH: digests are recorded for the files hashed and nothing is claimed of others. M-DEVICE-CLASS: one
   device class, the processor.
 
-**What the freeze still needs, the research lead's:** (1) the word on the weak bit's parity: the frame's phase, as the third
-mend has it, or the beat's sign, as the draft had it before. The mapping was changed after first order's signs were seen
-(section 11, (l)). (2) The word on section 6's row-by-row rule, with ROW-KILL named as Identification 3.7's kill line. The
-stake block and sections 0, 3, 5, 6, 9, 10, 11 and 12, as mended on 29 December, are unreviewed. (3) `CLAUDE.md`'s one review,
-and whether `PROCESS.md` section 4's three reviews and independent read of the mend are asked here as well, with step 5's blind
-second instrument. (4) The audit. (5) The freeze commit.
+**What is ruled, and what the freeze still needs, the research lead's:** (1) Ruled on 29 December: the weak bit's parity is
+the frame's phase, as the third mend has it. The mapping was changed after first order's signs were seen (section 11, (l)),
+and the ruling was made with that stated. (2) Ruled on 29 December: section 6's row-by-row rule stands. ROW-KILL, the
+reader's record and the plane's take together, is Identification 3.7's kill line here; under ROW-SPLIT the kill line is not
+reached and which of the two the rule's pass uses is owed. (3) One review of the draft as mended, by a fresh agent, on the
+research lead's word of 29 December, its fixes applied in one pass. Whether `PROCESS.md` section 4's three reviews and
+independent read of the mend are asked as well, with step 5's blind second instrument, is the research lead's. (4) The
+audit. (5) The freeze commit.
 
 ## 13. Prior art
 

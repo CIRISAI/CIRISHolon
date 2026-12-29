@@ -353,7 +353,9 @@ paper by itself: those are the research lead's.
 
 **Named beside, deciding nothing.** On the beat `thirdAgainst` moves with the read, at `+0.119136`, and `thirdWith` against it. The
 paper's text after Proposition 2.17 names the member by its motion ("the member moving with the read"), under which HOP-READ-1's
-side and NU-DOSE-1's side carry one name; by momentum they are two members. The results print both names. Computation C.5, the
+side and NU-DOSE-1's side carry one name; by momentum they are two members. The paper's Theorem 4.20 and the text after it,
+added in the revision of 29 December, state first order's table at `kRow` and name the two takes by momentum, with their
+reader's axis. The results print both names. Computation C.5, the
 text after Proposition 2.17 and `CLAUDE.md`'s link 6 call HOP-READ-1's reader the engine's or the forced reader; its axis was
 `(1, 0, 1)/sqrt 2`, and Definition 1.11's is `(1, 1, 1)/sqrt 3`. Those words are the research lead's. With the beat's
 speeds in the rule, `kept_read1/BEAT_ROWS.md` gives `3.193701` for `k1 = +pi/4`, `5.155161` for `k1 = -pi/4` and `2.25` or `9` for the

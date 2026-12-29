@@ -1,0 +1,1 @@
+c1_480_41: front, 1176 waters, 480 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 41, 1.25 fs, classical, settled 1 ps

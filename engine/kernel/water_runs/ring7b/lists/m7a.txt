@@ -1,0 +1,8 @@
+melt m10_280 vi 280 1.0 14 6.2055 5.717 4 4 71 --settle 2
+melt m10_340 vi 340 1.0 14 6.2055 5.717 4 4 74 --settle 2
+melt m15_330 vi 330 1.5 14 6.157 5.6725 4 4 73 --settle 2
+melt m20_320 vi 320 2.0 14 6.116 5.635 4 4 72 --settle 2
+melt m2v_325 vii 325 2.5 14 3.39 0 7 6 71 --settle 2
+melt m2v_385 vii 385 2.5 14 3.39 0 7 6 74 --settle 2
+melt m3v_425 vii 425 3.5 14 3.355 0 7 6 73 --settle 2
+melt m5v_475 vii 475 5.07 14 3.31 0 7 6 72 --settle 2

@@ -318,3 +318,6 @@ vi-t23 deep: 350.5 s, 1.27 GB; 316 done, 2 left, 137 min
 l2-p45 step: 408.1 s, 3.16 GB; 317 done, 2 left, 140 min
 vii-p46 step: 416.65 s, 3.16 GB; 318 done, 1 left, 140 min
 vi-p45 step: 399.96 s, 3.16 GB; 319 done, 0 left, 143 min
+l2-p47 step: 377.74 s, 3.16 GB; 320 done, 0 left, 146 min
+vii-p48 step: 389.37 s, 3.16 GB; 321 done, 0 left, 147 min
+ended: 321 solved, 0 not, 9.26 hours of a processor

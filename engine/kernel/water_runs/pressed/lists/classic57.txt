@@ -1,0 +1,14 @@
+c5_440_11 front 440 5.07 16 3.27 7 12 11 --mode classical
+c5_470_11 front 470 5.07 16 3.27 7 12 11 --mode classical
+c5_500_11 front 500 5.07 16 3.27 7 12 11 --mode classical
+c5_530_11 front 530 5.07 16 3.27 7 12 11 --mode classical
+c5_460_12 front 460 5.07 16 3.27 7 12 12 --mode classical
+c5_490_12 front 490 5.07 16 3.27 7 12 12 --mode classical
+c5_520_12 front 520 5.07 16 3.27 7 12 12 --mode classical
+c5_480_12 front 480 5.07 16 3.27 7 12 12 --mode classical
+w5_440_21 front 440 5.07 14 3.305 7 12 21
+w5_460_21 front 460 5.07 14 3.305 7 12 21
+w5_480_21 front 480 5.07 14 3.305 7 12 21
+w5_450_22 front 450 5.07 14 3.305 7 12 22
+w5_470_22 front 470 5.07 14 3.305 7 12 22
+w5_490_22 front 490 5.07 14 3.305 7 12 22

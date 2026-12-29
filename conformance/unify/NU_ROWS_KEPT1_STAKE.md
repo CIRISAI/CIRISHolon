@@ -237,7 +237,8 @@ before the read.
   first-order term does not give its sign on the third pair at `pi/60`, and HOP-READ-1's side there belongs to the axis
   `(1, 0, 1)/sqrt 2`.
 - **KEPT-TABLE with C-ONE:** the engine's reader takes `thirdAgainst`, and the table it holds is `1`, `12 - 6 sqrt 3`, `4`. The measured
-  ratio, `33.45 +- 0.64`, excludes that table: `9.466` is 37 of its errors away. Identification 3.7's kill line, "the rows read on
+  ratio, `33.32 +- 0.90` (NuFIT 6.1; `conformance/ERRATA_2026-12-20.md`, row 1), excludes that table: `9.466` is 26.5 of its
+  errors away. Identification 3.7's kill line, "the rows read on
   the beat give masses over the lightest other than 1, 4 and 12 + 6 sqrt 3", names this outcome. `weakRead_table` stands as proved,
   with one frame's part. The selection of `12 + 6 sqrt 3` then rests on fresh readers: one frame repeated (NU-DOSE-1, `lambda` from
   `0.0057` to `0.6242`) and the beat with a fresh reader each frame (KEPT-READ-1, beside).
@@ -373,7 +374,8 @@ neighbouring axis point that way on S and T, and the first-order term at the ima
 - **HAND-CARRIER-1 read 1**, the same axis, a fresh reader after every hop at `0.946455`: third pair `+1.262097e-4` (more from
   `k1 = -pi/4`).
 - **NU-PASS-2:** one pass carries the dwell; it selects no member. **`BEAT_ROWS.md`:** the rows' speeds on the beat and the rule
-  at them. The measured gap ratio, `33.45 +- 0.64`, as the paper's Prediction 5.15 quotes it.
+  at them. The measured gap ratio, `33.32 +- 0.90` (NuFIT 6.1), as `conformance/omega/NU_GAPS1_STAKE.md` has it;
+  `conformance/ERRATA_2026-12-20.md`, row 1, corrects the paper's Prediction 5.15.
 - **Made for this draft:** the arithmetic of sections 4 and 6 (the bound, `R_1`, the bars, the ratios). No `R` at a row at `pi/60`, no `F`
   and no take about colour's axis was computed. The review read `R` at `pi/6000` at the rows and their images, HOP-READ-1's replay, and
   a drawn axis at `pi/17`, and nothing at the staked point. No sealed record was opened.

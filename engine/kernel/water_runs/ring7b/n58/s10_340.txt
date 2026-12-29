@@ -1,0 +1,1 @@
+s10_340: vi between its melt, 1120 waters, 340 K, 1 GPa, a 6.2055 c 5.717, 4 x 4 x 7, seed 58, kept 0.42, 5 fs, spread, settled 1 ps

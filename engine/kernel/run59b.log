@@ -229,3 +229,16 @@ vii2-p012- ccsd: 9.68 s, 0.29 GB; 227 done, 22 left, 49 min
 l52-t059- wide: 76.74 s, 0.55 GB; 228 done, 21 left, 49 min
 l52-t056- wide: 92.84 s, 0.54 GB; 229 done, 20 left, 49 min
 vii2-p012- inner: 10.09 s, 0.17 GB; 230 done, 19 left, 49 min
+l52-t060+ wide: 90.83 s, 0.55 GB; 231 done, 18 left, 50 min
+vii2-t061+ wide: 75.87 s, 0.55 GB; 232 done, 17 left, 50 min
+vii2-p012- limit: 84.49 s, 0.99 GB; 233 done, 16 left, 50 min
+l52-t062- wide: 74.11 s, 0.55 GB; 234 done, 15 left, 50 min
+l52-t064+ wide: 62.63 s, 0.55 GB; 235 done, 14 left, 51 min
+vii2-t066+ wide: 60.64 s, 0.55 GB; 236 done, 13 left, 51 min
+vii2-t065- wide: 62 s, 0.55 GB; 237 done, 12 left, 51 min
+l52-t067- wide: 80.07 s, 0.55 GB; 238 done, 11 left, 52 min
+vii2-t068+ wide: 63.81 s, 0.55 GB; 239 done, 10 left, 52 min
+l52-t070+ wide: 66.46 s, 0.56 GB; 240 done, 9 left, 52 min
+vii2-t070- wide: 68.9 s, 0.55 GB; 241 done, 8 left, 52 min
+l52-t071- wide: 65.41 s, 0.55 GB; 242 done, 7 left, 53 min
+l52-t073+ wide: 63.6 s, 0.56 GB; 243 done, 6 left, 53 min

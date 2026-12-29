@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "the test of Remark 2.34 (Registered checks of the instrument)"
  },
- "when": "WHAT: WORLDS-CENSUS-1 stake. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: WORLDS_CENSUS1_STAKE (frozen 2026-12-04 at 7618568d, not read). Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 779; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: WORLDS-CENSUS-1 stake. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: WORLDS_CENSUS1_STAKE (frozen 2026-12-04 at 7618568d, not read). Stated in papers/one_walk/one_walk.tex on main at 5fe8c6a1, line 781; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 779, {#rem:2.34}"
+     "at": "line 781, {#rem:2.34}"
     }
    },
    "how": "Remark 2.34 lists it among the registered checks that wait to be read"

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.2 (The two gaps)"
  },
- "when": "WHAT: the value Δ m^2_21 = 15 m_1^2 = 7.5291 × 10^-5 eV^2, Δ m^2_31 = 500.415 m_1^2 = 2.5118 × 10^-3 eV^2 (freedom: given m_1 = 2.2404 meV). CONFIRMS: the deciding result agrees with Δ m^2_21 = 15 m_1^2 = 7.5291 × 10^-5 eV^2, Δ m^2_31 = 500.415 m_1^2 = 2.5118 × 10^-3 eV^2, short of every kill below. KILLS: either gap beyond three sigma. DECIDED BY: each gap at the same standard, read only after 5.1 survives. REGISTERED: NU_GAPS1_STAKE (frozen 2026-12-06 at fbbae90b, not read). Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 1461; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value Δ m^2_21 = 15 m_1^2 = 7.5291 × 10^-5 eV^2, Δ m^2_31 = 500.415 m_1^2 = 2.5118 × 10^-3 eV^2 (freedom: given m_1 = 2.2404 meV). CONFIRMS: the deciding result agrees with Δ m^2_21 = 15 m_1^2 = 7.5291 × 10^-5 eV^2, Δ m^2_31 = 500.415 m_1^2 = 2.5118 × 10^-3 eV^2, short of every kill below. KILLS: either gap beyond three sigma. DECIDED BY: each gap at the same standard, read only after 5.1 survives. REGISTERED: NU_GAPS1_STAKE (frozen 2026-12-06 at fbbae90b, not read). Stated in papers/one_walk/one_walk.tex on main at 5fe8c6a1, line 1463; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1461, {#pred:5.2}"
+     "at": "line 1463, {#pred:5.2}"
     }
    },
    "how": "the paper states the result and the test that decides it (Prediction 5.2)"

@@ -12,7 +12,7 @@
   "what": "model",
   "name": "the test of Conjecture 2.33 (The price's closed form)"
  },
- "when": "WHAT: the registered computation of the price at 1e-6. CONFIRMS: the coefficient read at 1e-6 within twice its error of 32/9. KILLS: the coefficient read at 1e-6 more than twice its error from 32/9. DECIDED BY: the registered computation of the price at 1e-6. REGISTERED: PRICE_FORM2_STAKE (frozen 2026-12-07 at 78fc675b, not read). Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 770; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the registered computation of the price at 1e-6. CONFIRMS: the coefficient read at 1e-6 within twice its error of 32/9. KILLS: the coefficient read at 1e-6 more than twice its error from 32/9. DECIDED BY: the registered computation of the price at 1e-6. REGISTERED: PRICE_FORM2_STAKE (frozen 2026-12-07 at 78fc675b, not read). Stated in papers/one_walk/one_walk.tex on main at 5fe8c6a1, line 772; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 770, {#conj:2.33}"
+     "at": "line 772, {#conj:2.33}"
     }
    },
    "how": "the paper states the result and the test that decides it (Conjecture 2.33)"

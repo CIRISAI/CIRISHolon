@@ -12,7 +12,7 @@
   "what": "model",
   "name": "the test of Identification 3.8 (Orbits are nodes)"
  },
- "when": "WHAT: proved: the 36 are exactly the nodes. CONFIRMS: the Lean statements named by its marker, checked. KILLS: a named declaration missing, with sorry, or out of the root import list. DECIDED BY: proved: the 36 are exactly the nodes. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 980; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: proved: the 36 are exactly the nodes. CONFIRMS: the Lean statements named by its marker, checked. KILLS: a named declaration missing, with sorry, or out of the root import list. DECIDED BY: proved: the 36 are exactly the nodes. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 5fe8c6a1, line 982; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 980, {#id:3.8}"
+     "at": "line 982, {#id:3.8}"
     }
    },
    "how": "the paper states the result and the test that decides it (Identification 3.8)"
@@ -39,7 +39,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
      "path": "lean/CIRISHolon/BeatNodesComplete.lean",
      "at": "nodes_iff, line 549"
     }
@@ -51,7 +51,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
      "path": "lean/CIRISHolon/BeatNodesComplete.lean",
      "at": "nodes_complete, line 350"
     }

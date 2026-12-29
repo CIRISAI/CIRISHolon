@@ -3,3 +3,5 @@ vii2-t001 wide: 56.87 s, 0.55 GB; 1 done, 253 left, 1 min
 l52-t008 wide: 57.04 s, 0.55 GB; 2 done, 252 left, 1 min
 vii2-t005 wide: 57.48 s, 0.55 GB; 3 done, 251 left, 1 min
 vii2-t003 wide: 58.1 s, 0.55 GB; 4 done, 250 left, 1 min
+l52-p001 ccsd: 8.5 s, 0.29 GB; 5 done, 249 left, 1 min
+l52-p001 inner: 11.02 s, 0.17 GB; 6 done, 248 left, 1 min

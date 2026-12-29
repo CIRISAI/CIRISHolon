@@ -1,0 +1,2 @@
+l540_3.5_2: liquid, 1176 waters, 540 K, 3.5 GPa, a 3.35, 7 x 7 x 12, seed 1897, 5 fs, spread, settled 0.7 ps
+   1.0 ps  walls 3.617 sides 3.388 GPa  middle 1.3696 layers 1.3720 g/cm3  height 43.902 A  -34.885 kJ/mol  541.3 K  order 0.09 0.12 0.11 0.05 0.04 0.12 0.05 0.08 0.06 0.19  132 s

@@ -1,0 +1,1 @@
+s20_300_on: s20_300 further, vi, 1120 waters, 300 K, 2 GPa, seed 58, order 3.45 at its beginning

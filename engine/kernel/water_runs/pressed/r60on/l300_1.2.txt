@@ -1,0 +1,6 @@
+l300_1.2: liquid, 588 waters, 300 K, 1.2 GPa, a 3.35, 7 x 7 x 6, seed 427, 5 fs, spread, settled 0.7 ps
+   1.0 ps  walls 1.333 sides 1.198 GPa  middle 1.2684 layers 1.2516 g/cm3  height 22.912 A  -43.178 kJ/mol  299.4 K  order 0.14 0.07 0.17 0.08 0.10 0.22 0.12 0.16 0.12 0.15  31 s
+   2.0 ps  walls 1.354 sides 1.203 GPa  middle 1.2689 layers 1.2509 g/cm3  height 23.076 A  -43.142 kJ/mol  301.5 K  order 0.08 0.06 0.13 0.15 0.10 0.20 0.19 0.13 0.12 0.21  45 s
+   3.0 ps  walls 1.173 sides 1.080 GPa  middle 1.2538 layers 1.2571 g/cm3  height 23.114 A  -43.118 kJ/mol  298.0 K  order 0.15 0.08 0.11 0.12 0.11 0.17 0.07 0.11 0.17 0.12  60 s
+   4.0 ps  walls 1.177 sides 1.242 GPa  middle 1.2656 layers 1.2569 g/cm3  height 23.062 A  -42.938 kJ/mol  301.0 K  order 0.13 0.07 0.11 0.22 0.04 0.22 0.10 0.16 0.17 0.14  80 s
+   5.0 ps  walls 1.240 sides 1.198 GPa  middle 1.2739 layers 1.2544 g/cm3  height 23.046 A  -43.412 kJ/mol  298.9 K  order 0.18 0.14 0.10 0.15 0.11 0.09 0.17 0.17 0.18 0.12  95 s

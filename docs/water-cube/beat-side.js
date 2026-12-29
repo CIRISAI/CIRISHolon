@@ -9,18 +9,22 @@
 //   n                cells across the cube: 9, 15, 18 or 27
 //   source           the engine's script as text, for the worker. The page also carries it as a script of its own, so
 //                    that self.walkEngine stands on the page's thread too
-//   onFrame(a, b)    the engine's two pictures (Float32Array(512 * 512 * 4) each). They stay the page's until the
-//                    next ones come, so the page can turn to a cube that stands
+//   onState(m)       a state of the engine: { cells, time, work, s }, the numbers of its cells (beat-engine.js, pack),
+//                    the water's time, the engine's work so far in seconds, and the cube's numbers. The page draws it
+//                    (smooth.js). It stays the page's until the next one comes, so the page can turn to a cube that
+//                    stands
 //   onError(text)    the engine stopped
 // It gives back
 //   pace(x)          so many seconds of the water a second, or 'max' for as fast as it goes. The engine gives what it
 //                    can (num.rate says how much)
 //   hold(on)         stops the cube's clock where it is (on) and lets it go again (off)
-//   drawn(on)        whether the page draws this cube. One that is not drawn sends 4 pictures a second, for its
+//   drawn(on)        whether the page draws this cube. One that is not drawn sends 4 states a second, for its
 //                    numbers
+//   play(goal, step) the page plays this cube out by its own clock: the engine runs to that time of the water and
+//                    sends a state every step
 //   set(controls)    { tempK, pressAtm, gravG, tiltXDeg, tiltYDeg, faces }
 //   cells(), state(), reset(tempK), setGrid(n), shove(ax, ay, az), num and current, as on the site's page
-//   last             the last two pictures, [a, b], or null
+//   last             the last state, or null
 const SHOVE = 0.3;   // one unit of the page's push is 0.3 m/s2
 // the kernel's module as the repository holds it; smoke-waters.mjs reads this against engine/kernel/
 export const KERNEL = { file: "kernel_s5h.wasm", size: 302945, sha256: "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f" };
@@ -31,7 +35,7 @@ export const GRIDS = [9, 15, 18, 27];
 const TURN = 12, TURN_PAGE = 6, TURN_HIDDEN = 3, HIDDEN_MS = 250, WAIT_MS = 15000;
 
 export function startEngine(opts) {
-  let worker = null, num = null, pools = 1, grid = opts.n || 15, error = null, pictures = 0, ready = false, onPage = false, lastSet = "", askId = 0, last = null, held = false, pace = 1, isDrawn = false;
+  let worker = null, num = null, pools = 1, grid = opts.n || 15, error = null, states = 0, ready = false, onPage = false, lastSet = "", lastGoal = null, askId = 0, last = null, held = false, pace = 1, isDrawn = false;
   const asks = new Map();
   const say = (msg) => { error = msg; if (opts.onError) opts.onError(msg); };
   const makeWorker = () => new Worker(URL.createObjectURL(new Blob([opts.source], { type: "text/javascript" })));
@@ -54,14 +58,14 @@ export function startEngine(opts) {
   };
   let pushed = null;   // the push the page gave before the engine answered: an engine that starts again gets it too
   function start(make, slice) {
-    const wk = make(); worker = wk; ready = false; lastSet = ""; pools = 1; last = null;
+    const wk = make(); worker = wk; ready = false; lastSet = ""; lastGoal = null; pools = 1; last = null;
     wk.onmessage = (ev) => {
       if (wk !== worker) return;
       const m = ev.data;
       if (m.t === "frame") {
-        const old = last; last = [m.a, m.b]; num = m.s; pictures++;
-        opts.onFrame(m.a, m.b);
-        if (old) wk.postMessage({ t: "buf", a: old[0], b: old[1] }, [old[0].buffer, old[1].buffer]);
+        const old = last; last = m; num = m.s; states++;
+        opts.onState(m);
+        if (old) wk.postMessage({ t: "buf", cells: old.cells }, [old.cells.buffer]);
       } else if (m.t === "cells" || m.t === "state") {
         const done = asks.get(m.id); asks.delete(m.id); if (done) done(m.t === "cells" ? m.c : m);
       } else if (m.t === "ready") {
@@ -77,11 +81,12 @@ export function startEngine(opts) {
   }
   try { start(makeWorker, TURN); } catch (e) { fallBack(String(e && e.message)); }
   setTimeout(() => { if (!ready && !error) fallBack("no answer in " + WAIT_MS / 1000 + " s"); }, WAIT_MS);
-  const pool = (T) => { error = null; pools++; worker.postMessage({ t: "reset", T, n: grid }); lastSet = ""; };
+  const pool = (T) => { error = null; pools++; worker.postMessage({ t: "reset", T, n: grid }); lastSet = ""; lastGoal = null; };
   return {
     pace(x) { if (x === pace) return; pace = x; worker.postMessage({ t: "pace", x }); },
     hold(on) { if (!!on === held) return; held = !!on; worker.postMessage({ t: "pause", on: held }); },
-    drawn(on) { isDrawn = !!on; share(); },
+    drawn(on) { isDrawn = !!on; share(); if (!isDrawn && lastGoal !== null) { lastGoal = null; worker.postMessage({ t: "play", goal: null }); } },
+    play(goal, step) { if (!isDrawn || !this.current || goal === lastGoal) return; lastGoal = goal; worker.postMessage({ t: "play", goal, step }); },
     set(c) { const key = JSON.stringify(c); if (key === lastSet) return; lastSet = key; worker.postMessage({ t: "set", ...c }); },
     reset(tempK = 300) { pool(tempK); },
     setGrid(n, tempK = 300) { grid = n; pool(tempK); },
@@ -93,7 +98,7 @@ export function startEngine(opts) {
     get current() { return !!num && num.pools === pools; },   // the numbers are of the pool the page last asked for
     get last() { return last; },
     get error() { return error; },
-    get pictures() { return pictures; },
+    get states() { return states; },
     get onPage() { return onPage; },
     get ready() { return ready; },
   };

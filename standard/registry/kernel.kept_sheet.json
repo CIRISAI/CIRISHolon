@@ -451,7 +451,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| E0 bits | the referee's pins | 632 records of 8 scripts |"
         },
@@ -477,7 +477,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| S1 a spring's energy | within 1% of the closed form | 0.030% at most |"
         }
@@ -500,7 +500,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| S2 a spring's free energy | within 1% of the closed form | under 0.001% |"
         }
@@ -523,7 +523,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| S3 one function | the energy within 1% of the free energy's slope | 0.024% |"
         }
@@ -546,7 +546,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| S4 zero | widths of zero are the classical walk by bits | equal, on the fork and the pass's module, and a unit |"
         }
@@ -569,7 +569,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| S4g the fork | S5g's bits over 40 steps | equal |"
         },
@@ -595,7 +595,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| N1 the record | another law's record: its digest, and 40 steps by bits | equal; 13,654 bytes move |"
         },
@@ -621,7 +621,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "| S6 the book | the fork's bits; two gauges within three joint errors | equal; 82.8 ± 8.5 and 88.6 ± 8.3 MPa |"
         }
@@ -638,7 +638,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
           },
           "quote": "`node plants5e.mjs`: 25 of 25 caught, in two processes side by side."
         }

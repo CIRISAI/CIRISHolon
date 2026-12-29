@@ -8,6 +8,20 @@ This section is the page as it stands, built in build mode by the water programm
 
 **The page runs two waters side by side.** One is real water, on its table of published values (`sheet5.bin`). The other is the kernel's own water, on the sheet the kernel's walks gave (`sheet5v.bin`): here the final law, its record's digest aa5b41eeeec36cc5, walked spread; it is the second sheet of that law. Both run on `docs/water-cube/kernel_s5h.wasm`, which is `engine/kernel/kernel_s5h.wasm` byte for byte, by the cells' own beats (`beat-engine.js`). A switch chooses which is drawn. In 30 s of real water under a cold top the engine on beats ends within 0.118 K and 0.462 kg/m³ of the engine on single ticks, root mean square over the cells.
 
+**The own water's table ends at 1,000 MPa.** The sheet's run built it to 100 MPa. The page's air ends at 691 atm (70 MPa), but a fall presses the water far harder: ice at 205 K under 691 atm, thrown from wall to wall by the page's own controls, met 253 MPa in the run that is kept, and up to 401 MPa in others. A cell pressed past the table's end stopped pushing back, and its neighbours packed into it. In the check's fall, 60° of tilt at once under one gravity, a cell packed to 6,131 kg/m³ where ice weighs 928, and the page drew it clear blue, as it draws the heavy ices: a frozen cube that was tilted came to look like water. The table is now built from the same readings to 1,000 MPa (`engine/kernel/live5h/own/readings.json`, the run's own with that one number changed). In the same fall it stays 100% ice, no cell passes 932 kg/m³ and no read leaves the table. Every value that the page prints is the same; the errors come from 20 draws and move with the table's end, the critical point's from 8.7 K and 2.1 MPa to 8.2 K and 2.0 MPa. The walks behind the table read up to 213 MPa. Past that it is the function fitted to them, carried on, and no walk checks it: the page says so. One rule of the kernel stands as it was: a cell whose read finds no state keeps the one it had. Over 200 s of the hardest falls that was 38 reads, 37 of them in cells that held under 1 kg/m³. None of the cells was pressed past 112 MPa, so none left by the table's far end (`node engine/kernel/live5h/falls.mjs`; its log is `water_runs/page/shots/falls.txt`).
+
+**The picture plays evenly, and the surface is laid where the cells' shares put it.** The engine takes far longer over a second of a sloshing pool than over a second of a still one, and the page drew each new state as it came: the water stopped and jumped. The cells now go to Holon-draw's smoother (`engine/crates/holon-draw-fluid`, a WebAssembly module of 93,651 bytes with no dependency). It shows the water some tenths of a second behind the engine (at most 0.73 s on a recorded slosh, 1.01 s with the machine taken three times slower), at a speed that changes slowly, on a curve through the engine's states that no cell leaves; and it lays the surface as leaning planes that leave each cell its own share, where the page drew steps one cell high. It adds no motion: a state that stands gives one picture, by bits. It changes no number of the engine.
+
+In Chromium on the machine of four processors named below, 15 cells a side, the kernel's own water sloshed by the page's button (`engine/kernel/live5h/even.cjs`, 10 s at each pace; `water_runs/page/shots/even.txt`):
+
+| asked for | the page before: times real, over each tenth of a second | the page now |
+|---|---|---|
+| 5 times | 3.5 to 7.1, half the time under 4.4 | 5.0 to 5.0, half the time under 5.0 |
+| 20 times | 6.1 to 57.3, half the time under 11.7 | 12.1 to 19.9, half the time under 17.8 |
+| as fast as it goes | 5.9 to 33.0, half the time under 10.2 | 9.6 to 17.7, half the time under 16.0 |
+
+That machine does not reach 20 times real time in a slosh. The page then plays what the engine gives, and evenly.
+
 **The own water's molecules are moved by the kernel.** Under the own water the zoom's ice, liquid and heavier steam are walked by `docs/water-cube/kernel_s5g.wasm`, byte for byte the kernel's, under the law the sheet was made with (`own-law.bin`, 25,376 bytes), at classical places, in steps of 5 fs. 22 states were walked before the page showed any (`water_runs/page/own_runs.txt`), and all held: the box's heat is the cell's within 1%, its weight within 3% for ice, 4.5% for the liquid to 450 K and 6% over that, and with its bath off the energy keeps itself. At classical places the liquid from 300 to 565 K is 0.7 to 4.5% heavier than its sheet, which is walked spread; the page prints both weights.
 
 **What the module's box cannot hold is the model's, and the page says so.** The box holds steam from 13.1 kg/m³ up. The own water's steam at 1 atm weighs about 0.6 kg/m³, so it is shown by TIP4P/2005, a published model of real water. Real water's molecules are that model too.
@@ -30,16 +44,16 @@ This section is the page as it stands, built in build mode by the water programm
 | Heat that warms 1 kg by 1 K | 4.18 kJ | 3.84 kJ | −8.2% |
 | Swells, for 1 K of warming at 300 K | 2.7 in 10,000 | 4.4 in 10,000 | +61.8% |
 
-The largest miss at 1 atm is the swelling: near 300 K the kernel's liquid swells by 4.4 ± 0.2 parts in 10,000 for a kelvin, real water by 2.7. Its weight at 300 K is good to about 4 kg/m³: the first sheet of the same law gave 1,008 and this one 1,012, where the builder's own error is 1. The builder's errors for the others are: melting 4 K, boiling 0.7 K, the one fluid 9 K and 21 atm; the page prints them.
+The largest miss at 1 atm is the swelling: near 300 K the kernel's liquid swells by 4.4 ± 0.2 parts in 10,000 for a kelvin, real water by 2.7. Its weight at 300 K is good to about 4 kg/m³: the first sheet of the same law gave 1,008 and this one 1,012, where the builder's own error is 1. The builder's errors for the others are: melting 4 K, boiling 0.7 K, the one fluid 8 K and 20 atm; the page prints them.
 
 Surface tension is not on the page: neither sheet holds it.
 
 | check | reading |
 |---|---|
-| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 119 lines, all hold |
-| `node engine/kernel/live5h/plants.mjs` | 42 planted faults, all caught |
-| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page as it stands, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`) |
-| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | exit 0; which run covers what: `water_runs/page/REPORT.md`, section 12 |
+| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 127 lines, all hold |
+| `node engine/kernel/live5h/plants.mjs` | 52 planted faults, all caught |
+| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page with the final law's sheet, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`); the 6 that touch what the longer table and the smooth picture changed run on the page as it stands, all 6 caught (`water_runs/page/shots/cube_port_plants_smooth.txt`) |
+| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | every step green, in the runs that `water_runs/page/REPORT.md` lists, sections 12 and 13 |
 
 ## The finding
 

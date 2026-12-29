@@ -1,6 +1,7 @@
 // docs/water-cube/beat-engine.js: the water cube page's engine (walk-engine.js) on the kernel's beats, for either
-// water. It answers the same messages with the same two drawn pictures, and a few more (engine/kernel/live5h/
-// README.md). It is edited by hand, and engine/kernel/live5h/check.mjs checks it against walk-engine.js.
+// water. It answers the same messages and a few more (engine/kernel/live5h/README.md). It sends the numbers of its
+// cells where walk-engine.js sends two drawn pictures: the page draws them with Holon-draw (smooth.js). It is edited
+// by hand, and engine/kernel/live5h/check.mjs checks it against walk-engine.js.
 // The water is the kernel's: this script starts the module (engine/kernel/kernel_s5h.wasm), hands it a water's sheet
 // of phases and its six numbers, and changes the water through the module's calls alone. It holds no flow and no
 // reader of the sheet of its own. The flow is a declared model, and the page claims no certified result.
@@ -326,69 +327,46 @@ class Cube {
   digest() { return BigInt.asUintN(64, this.X.f_digest()).toString(16).padStart(16, '0'); }
 }
 
-// Scratch (not for the repository): what the page draws, filled from the engine's cells.
-// The page's raymarcher reads two fields of 64 x 64 x 64 voxels over the cube, x fastest, then y, then z (z is up):
-//   phase  r liquid by volume, g ice by volume, b the ice's damage (here: the liquid mixed into icy cells), a
-// temperature in K
-//   air    r vapour haze (drawn where it passes 0.30), g a cloud of drops, b a cloud of ice crystals, a vapour inside
-// liquid A cell at the water's surface is drawn with its dense part lying in its lower share, so the surface sits
-// where the cell's fill puts it and not at a cell boundary. A partly frozen cell says how much ice it holds, not
-// where the ice is. Where such a cell stands alone between a neighbour that is all ice and one that is all liquid, it
-// holds the edge of the ice: the picture puts its ice against the icy neighbour (cdir below), so that the edge sits
-// inside the cell where the cell's share of ice puts it. Where partly frozen cells lie side by side (slush), the
-// picture leaves the ice spread, as the engine holds it. The page's zoom reads the same choice (walk_worker_tail.js
-// hands it on).
-const NF = 64;
+// What the page draws of a cell. A cell at the water's surface is drawn with its dense part lying in its lower share.
+// A partly frozen cell says how much ice it holds, not where the ice is. Where such a cell stands alone between a
+// neighbour that is all ice and one that is all liquid, it holds the edge of the ice: its ice lies against the icy
+// neighbour (cdir below), so that the edge sits inside the cell where the cell's share of ice puts it. Where partly
+// frozen cells lie side by side (slush), the picture leaves the ice spread, as the engine holds it. The page's zoom
+// reads the same choice (cells, below).
 // a cell is partly frozen between these two shares of ice; under the first it is all liquid, over the second all ice
 const MUSH_LO = 0.001, MUSH_HI = 0.999;
 
 function makeFields(nx, ny, nz) {
-  const NC = nx * ny * nz, NP = nx * ny * NF;
-  const B = { nx, ny, nz, phase: new Float32Array(NF * NF * NF * 4), air: new Float32Array(NF * NF * NF * 4),
-    cd: new Float32Array(NC), clf: new Float32Array(NC), cdir: new Int8Array(NC), clay: new Uint8Array(NC), cfilm: new Uint8Array(NC), csa: new Float32Array(NC), chz: new Float32Array(NC), chi: new Float32Array(NC), cbub: new Float32Array(NC),
-    pw: new Float32Array(NP), pi: new Float32Array(NP), pd: new Float32Array(NP), pt: new Float32Array(NP), pv: new Float32Array(NP), pc: new Float32Array(NP), pk: new Float32Array(NP), pb: new Float32Array(NP),
-    x0: new Int32Array(NF), x1: new Int32Array(NF), xf: new Float32Array(NF), y0: new Int32Array(NF), y1: new Int32Array(NF), yf: new Float32Array(NF) };
-  const taps = (n, a0, a1, af) => { for (let q = 0; q < NF; q++) { let u = q / (NF - 1) * n - 0.5; if (u < 0) u = 0; if (u > n - 1) u = n - 1; const f = Math.floor(u); a0[q] = f; a1[q] = Math.min(n - 1, f + 1); af[q] = u - f; } };
-  taps(nx, B.x0, B.x1, B.xf); taps(ny, B.y0, B.y1, B.yf);
-  return B;
+  const NC = nx * ny * nz;
+  return { nx, ny, nz, cd: new Float32Array(NC), clf: new Float32Array(NC), cdir: new Int8Array(NC), clay: new Uint8Array(NC),
+    csa: new Float32Array(NC), chz: new Float32Array(NC), chi: new Float32Array(NC), cbub: new Float32Array(NC) };
 }
 
-// S: the engine's cells { nx, ny, nz, V, g, M, T, FL, FI, FV, PHI, XV, XI, ST, SET, ICE }
-function fill(S, B) { profiles(S, B); return spread(B); }
-// the same, written straight into the WebGL2 page's two 512 x 512 pictures (slice z is tile (z mod 8, z div 8))
-function fillAtlas(S, B, phaseAtlas, airAtlas) {
+// S: the engine's cells { nx, ny, nz, V, g, M, T, FL, FI, FV, XV, XI, ST, SET, ICE }
+// A state for the page's picture: LANES numbers a cell, each for all cells, x fastest, then y, then z (z is up), as
+// Holon-draw's smoother reads them (engine/crates/holon-draw-fluid): the liquid's and the ice's share of the cell; its
+// temperature in K, 0 where it holds no water; the haze of its vapour; a cloud of drops; a cloud of ice crystals; the
+// vapour inside its liquid; and how its parts lie: 1 where the dense part lies in the lower share, plus twice the
+// ice's side (0 none, else 1 to 6 for the low and the high side along x, y and z).
+const LANES = 8;
+function pack(S, B, o) {
   profiles(S, B);
-  const { nx, pw, pi, pd, pt, pv, pc, pk, pb, x0, x1, xf, y0, y1, yf } = B, AT = NF * 8;
-  for (let z = 0; z < NF; z++) {
-    const tx = (z % 8) * NF, ty = ((z / 8) | 0) * NF;
-    for (let y = 0; y < NF; y++) {
-      let o = ((ty + y) * AT + tx) * 4; const fy = yf[y], ya = y0[y] * nx, yb = y1[y] * nx;
-      for (let x = 0; x < NF; x++, o += 4) {
-        const fx = xf[x], w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
-        const a = (ya + x0[x]) * NF + z, b = (ya + x1[x]) * NF + z, c = (yb + x0[x]) * NF + z, d = (yb + x1[x]) * NF + z;
-        phaseAtlas[o] = w00 * pw[a] + w10 * pw[b] + w01 * pw[c] + w11 * pw[d];
-        phaseAtlas[o + 1] = w00 * pi[a] + w10 * pi[b] + w01 * pi[c] + w11 * pi[d];
-        phaseAtlas[o + 2] = w00 * pd[a] + w10 * pd[b] + w01 * pd[c] + w11 * pd[d];
-        let ts = 0, tw = 0; { const t0 = pt[a], t1 = pt[b], t2 = pt[c], t3 = pt[d]; if (t0 > 0) { ts += w00 * t0; tw += w00; } if (t1 > 0) { ts += w10 * t1; tw += w10; } if (t2 > 0) { ts += w01 * t2; tw += w01; } if (t3 > 0) { ts += w11 * t3; tw += w11; } }
-        phaseAtlas[o + 3] = tw > 0 ? ts / tw : 0;
-        airAtlas[o] = w00 * pv[a] + w10 * pv[b] + w01 * pv[c] + w11 * pv[d];
-        airAtlas[o + 1] = w00 * pc[a] + w10 * pc[b] + w01 * pc[c] + w11 * pc[d];
-        airAtlas[o + 2] = w00 * pk[a] + w10 * pk[b] + w01 * pk[c] + w11 * pk[d];
-        airAtlas[o + 3] = w00 * pb[a] + w10 * pb[b] + w01 * pb[c] + w11 * pb[d];
-      }
-    }
+  const { cd, clf, cdir, clay, csa, chz, chi, cbub } = B, NC = cd.length, { T, ST } = S;
+  for (let c = 0; c < NC; c++) {
+    const d = cdir[c]; o[c] = cd[c] * clf[c]; o[NC + c] = cd[c] * (1 - clf[c]); o[2 * NC + c] = ST[c] === EMPTY ? 0 : T[c];
+    o[7 * NC + c] = clay[c] + 2 * (d === 0 ? 0 : d < 0 ? -2 * d - 1 : 2 * d);
   }
+  o.set(csa, 3 * NC); o.set(chz, 4 * NC); o.set(chi, 5 * NC); o.set(cbub, 6 * NC);
 }
-// each cell's dense share (cd) and whether that dense part lies in the cell's lower share (clay), then each column at
-// the page's 64 heights. The page's zoom reads cd and clay too (walk_worker_tail.js, cells).
+// each cell's dense share (cd), the liquid's part of it (clf), and whether that dense part lies in the cell's lower
+// share (clay). The page's zoom reads them too (cells).
 function profiles(S, B) {
   const { nx, ny, nz } = B, SZ = nx * ny, { M, T, FL, FI, FV, PHI, XV, XI, ST, SET, ICE } = S, V = S.V, grav = S.g > 0;
-  const { cd, clf, cdir, clay, cfilm, csa, chz, chi, cbub } = B, dzm = S.dz || 0;
+  const { cd, clf, cdir, clay, csa, chz, chi, cbub } = B;
   // each cell: its dense share, the liquid's part of that, whether the dense part lies in the lower share, and what
   // its vapour space shows
   for (let c = 0; c < SZ * nz; c++) {
     const st = ST[c];
-    cfilm[c] = 0;
     if (st === EMPTY) { cd[c] = 0; clf[c] = 1; clay[c] = 0; csa[c] = 0; chz[c] = 0; chi[c] = 0; cbub[c] = 0; continue; }
     const fl = FL[c] < 1 ? FL[c] : 1, fi = FI[c] < 1 ? FI[c] : 1; let d = fl + fi; if (d > 1) d = 1;
     cd[c] = d; clf[c] = d > 0 ? fl / (fl + fi) : 1;
@@ -401,9 +379,6 @@ function profiles(S, B) {
       lay = above && below ? 1 : 0;
     }
     clay[c] = lay;
-    // a film on the dry floor thinner than the page's voxels can show (more than a metre of water) is drawn as a thin
-    // sheet
-    if (lay && st === UNDER && k === 0 && d * dzm > 1) cfilm[c] = 1;
     const rho = M[c] / V, rv = rho * XV[c], rdrop = rho * (1 - XV[c] - XI[c]), rice = rho * XI[c];
     csa[c] = FV[c] > 0 ? Math.min(1, 0.3 * Math.log10(1 + 10 * rv)) : 0;
     let hz = 0, hi = 0;
@@ -437,100 +412,29 @@ function profiles(S, B) {
     }
     cdir[c] = dir;
   }
-  // a cell whose ice has a place up the column: no water, all ice, all liquid, or partly frozen with its ice at the
-  // top or the bottom
-  const placed = (c) => { if (ST[c] === EMPTY) return true; const x = 1 - clf[c]; return x <= MUSH_LO || x >= MUSH_HI || cdir[c] === 3 || cdir[c] === -3; };
-  // each column at the page's 64 heights
-  const { pw, pi, pd, pt, pv, pc, pk, pb } = B;
-  for (let q = 0; q < SZ; q++) for (let z = 0; z < NF; z++) {
-    let lo = (z - 0.5) / (NF - 1) * nz, hi = (z + 0.5) / (NF - 1) * nz; if (lo < 0) lo = 0; if (hi > nz) hi = nz; const th = hi - lo;
-    let dn = 0, va = 0, cl = 0, ci = 0, bu = 0, lq = 0;
-    const k0 = Math.floor(lo), k1 = Math.min(nz - 1, Math.ceil(hi) - 1);
-    for (let k = k0; k <= k1; k++) {
-      const c = k * SZ + q, a = lo > k ? lo : k, b = hi < k + 1 ? hi : k + 1, ov = b - a; if (!(ov > 0)) continue;
-      const d = cd[c]; let od;
-      if (clay[c]) { const t = k + d; od = (b < t ? b : t) - a; if (od < 0) od = 0; if (cfilm[c] && od > 0 && od < 0.3 * th) od = Math.min(ov, 0.3 * th); } else od = ov * d;
-      dn += od; bu += od * cbub[c];
-      // the liquid's part of that dense share, with the cell's ice at the top or the bottom of its dense part where
-      // cdir says so
-      if (od > 0) {
-        const x = 1 - clf[c], dir = cdir[c];
-        if (dir === 3 || dir === -3) {
-          const top = clay[c] ? d : 1, den = clay[c] ? 1 : d, edge = k + top * (dir === 3 ? 1 - x : x);   // the edge of the ice, up the column
-          const la = dir === 3 ? a : (a > edge ? a : edge), lb = dir === 3 ? (b < edge ? b : edge) : (b < k + top ? b : k + top);
-          if (lb > la) lq += (lb - la) * den;
-        } else lq += od * clf[c];
-      }
-      const os = ov - od; va += os * csa[c]; cl += os * chz[c]; ci += os * chi[c];
-    }
-    const o = q * NF + z;
-    // The liquid's part of the dense share. Where the two cells whose middles the height lies between both have their
-    // ice placed up the column, it is what was added up above: the edge of the ice sits where the cell's share puts
-    // it. Otherwise it runs as a straight line between the middles of the cells that hold water.
-    let lf = 1; { const zc = z / (NF - 1) * nz - 0.5; let ka = Math.floor(zc), kb = ka + 1; const f = zc - ka; if (ka < 0) ka = 0; if (kb > nz - 1) kb = nz - 1;
-      const ea = ST[ka * SZ + q] !== EMPTY, eb = ST[kb * SZ + q] !== EMPTY;
-      if (placed(ka * SZ + q) && placed(kb * SZ + q)) lf = dn > 0 ? lq / dn : (ea ? clf[ka * SZ + q] : eb ? clf[kb * SZ + q] : 1);
-      else lf = ea && eb ? clf[ka * SZ + q] * (1 - f) + clf[kb * SZ + q] * f : ea ? clf[ka * SZ + q] : eb ? clf[kb * SZ + q] : 1; }
-    const dd = dn / th;
-    pw[o] = dd * lf; pi[o] = dd * (1 - lf); pd[o] = lf; pv[o] = 0.30 * (va > 0 ? 1 : 0) + 0.35 * va / th; pc[o] = 0.35 * cl / th; pk[o] = 0.35 * ci / th; pb[o] = bu / th;
-    let kc = Math.floor(z / (NF - 1) * nz); if (kc > nz - 1) kc = nz - 1; let tt = T[kc * SZ + q];
-    if (ST[kc * SZ + q] === EMPTY) { tt = 0; for (let k = kc - 1; k >= 0; k--) if (ST[k * SZ + q] !== EMPTY) { tt = T[k * SZ + q]; break; } }
-    pt[o] = tt;
-  }
-}
-function spread(B) {
-  // between columns: straight lines
-  const { nx, pw, pi, pd, pt, pv, pc, pk, pb, phase, air, x0, x1, xf, y0, y1, yf } = B;
-  for (let y = 0; y < NF; y++) for (let x = 0; x < NF; x++) {
-    const fx = xf[x], fy = yf[y], w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
-    const a = (y0[y] * nx + x0[x]) * NF, b = (y0[y] * nx + x1[x]) * NF, c = (y1[y] * nx + x0[x]) * NF, d = (y1[y] * nx + x1[x]) * NF;
-    for (let z = 0; z < NF; z++) {
-      const o = ((z * NF + y) * NF + x) * 4;
-      phase[o] = w00 * pw[a + z] + w10 * pw[b + z] + w01 * pw[c + z] + w11 * pw[d + z];
-      phase[o + 1] = w00 * pi[a + z] + w10 * pi[b + z] + w01 * pi[c + z] + w11 * pi[d + z];
-      phase[o + 2] = w00 * pd[a + z] + w10 * pd[b + z] + w01 * pd[c + z] + w11 * pd[d + z];
-      // temperature: of the columns that hold water there
-      let ts = 0, tw = 0; { const t0 = pt[a + z], t1 = pt[b + z], t2 = pt[c + z], t3 = pt[d + z]; if (t0 > 0) { ts += w00 * t0; tw += w00; } if (t1 > 0) { ts += w10 * t1; tw += w10; } if (t2 > 0) { ts += w01 * t2; tw += w01; } if (t3 > 0) { ts += w11 * t3; tw += w11; } }
-      phase[o + 3] = tw > 0 ? ts / tw : 0;
-      air[o] = w00 * pv[a + z] + w10 * pv[b + z] + w01 * pv[c + z] + w11 * pv[d + z];
-      air[o + 1] = w00 * pc[a + z] + w10 * pc[b + z] + w01 * pc[c + z] + w11 * pc[d + z];
-      air[o + 2] = w00 * pk[a + z] + w10 * pk[b + z] + w01 * pk[c + z] + w11 * pk[d + z];
-      air[o + 3] = w00 * pb[a + z] + w10 * pb[b + z] + w01 * pb[c + z] + w11 * pb[d + z];
-    }
-  }
-  return B;
 }
 
-// The WebGL2 page packs the 64 slices of a field as 8 x 8 tiles of one 512 x 512 picture: slice z is tile (z mod 8, z
-// div 8).
-function toAtlas(field, atlas) {
-  const AT = NF * 8;
-  for (let z = 0; z < NF; z++) { const tx = (z % 8) * NF, ty = ((z / 8) | 0) * NF;
-    for (let y = 0; y < NF; y++) { const src = ((z * NF + y) * NF) * 4; atlas.set(field.subarray(src, src + NF * 4), ((ty + y) * AT + tx) * 4); } }
-  return atlas;
-}
-
-// ---- the engine's loop: the page asks for cube time, the engine gives what it can, and hands back the two pictures
-// ---- X is the kernel's module with the sheet booted, TRIPLE the sheet's point where ice, water and steam meet
-// (kelvin, pascals); both come from the start (build_engine.mjs). The water is the module's: the loop changes it
-// through the cube's calls alone (cube_k.mjs) and reads the rest. A picture is due every FRAME_MS, or later where the
-// pictures would take more than a third of the engine's time.
-const ATLAS_FLOATS = 512 * 512 * 4, GOAL_AHEAD = 0.25, FRAME_MS = 33, PUSH_MAX = 12, BUFS = 4;
+// ---- the engine's loop: the page asks for cube time, the engine gives what it can, and hands back its cells ----
+// X is the kernel's module with the sheet booted, TRIPLE the sheet's point where ice, water and steam meet (kelvin,
+// pascals); both come from the start (build_engine.mjs). The water is the module's: the loop changes it through the
+// cube's calls alone (cube_k.mjs) and reads the rest. A state is due every FRAME_MS, or later where the states would
+// take more than a third of the engine's time; and at every step of the water that the page's picture asks for.
+const GOAL_AHEAD = 0.25, FRAME_MS = 33, PUSH_MAX = 12, BUFS = 4;
 let SLICE_MS = 12;   // how long the engine runs before it looks at its messages again
 const [T_CRIT, P_CRIT] = WATER.crit;   // the water's critical point, of its sheet's fluid
-let cube = null, B = null, S = null, goal = 0, paused = false, lastFrame = 0, bufs = [], rate = 0, rateT = 0, rateW = 0, asked = 0, askedT = 0, dirty = true, failed = false, started = false, stopped = false, whole = false, every = 0, pace = null, paceAt = 0, frameMs = FRAME_MS, lastRun = 0, reach = 0, beatT = 0, ticksBeat = 0, tick0 = 0, wSync = 0, nSync = 0, syncMs = 0, wTick = 0, nTick = 0, wFill = 0, nFill = 0, tickMs = 0, fillMs = 0, loops = 0, loopsS = 0, lidPrev = 0, timePrev = 0, lidRate = 0;
+let cube = null, B = null, S = null, goal = 0, paused = false, lastFrame = 0, bufs = [], rate = 0, rateT = 0, rateW = 0, asked = 0, askedT = 0, dirty = true, failed = false, started = false, stopped = false, whole = false, every = 0, pace = null, paceAt = 0, play = null, sent = 0, work = 0, wanted = false, lastEnd = 0, frameMs = FRAME_MS, lastRun = 0, reach = 0, beatT = 0, ticksBeat = 0, tick0 = 0, wSync = 0, nSync = 0, syncMs = 0, wTick = 0, nTick = 0, wFill = 0, nFill = 0, tickMs = 0, fillMs = 0, loops = 0, loopsS = 0, lidPrev = 0, timePrev = 0, lidRate = 0;
 const chan = new MessageChannel(); chan.port1.onmessage = () => loop();
 function make(n, T) {
   cube = new Cube(X, n, { triple: TRIPLE, whole }); if (T && T !== 300) cube.reset(T);
   B = makeFields(n, n, n); link(); pools++; tick0 = 0;
-  goal = 0; rateT = 0; askedT = 0; rateW = performance.now(); failed = false;
+  bufs = Array.from({ length: BUFS }, () => new Float32Array(LANES * n * n * n)); goal = 0; sent = 0; play = null; rateT = 0; askedT = 0; rateW = performance.now(); failed = false;
 }
 // The picture's builder reads the cube's own arrays. A fresh pool lays them again, so the link is made again after
 // each. fresh() fills them from the module where beats were made since they were last filled.
 function fresh() { if (!cube.stale) return; const w0 = performance.now(); cube.sync(); wSync += performance.now() - w0; nSync++; }
 function link() {
   const F = cube.F, n = cube.n;
-  S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, dz: cube.dz, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, PHI: F.PHI, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET, ICE: F.ICE };
+  S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET, ICE: F.ICE };
   dirty = true;
 }
 // For the page's zoom into the molecules: the cell that holds the most ice, the one that holds the most liquid and
@@ -621,9 +525,14 @@ function stats() {
     supercrit: s.p >= P_CRIT && s.tMean >= T_CRIT, paused, failed, pools, tickMs, fillMs, loopsS, lidRate, parts: parts(), tCrit: T_CRIT, pCrit: P_CRIT,
     boilSet: A.tb, meltSet: A.tm, rhoLiq: liqV > 0 ? liq / liqV : 0, rhoVap: vapV > 0 ? s.steamMass / vapV : 0, water: WATER.name, limits: { tlo: TLO, thi: THI, ptop: PTOP / ATM }, pace, reach, beats: cube.beats, beatMs: cube.beatMs, ticksBeat, fold: F.fold, syncMs, frameMs };
 }
-function post() { fresh(); const a = bufs.pop(), b = bufs.pop(); S.g = cube.F.g; const w0 = performance.now(); fillAtlas(S, B, a, b); wFill += performance.now() - w0; nFill++; postMessage({ t: 'frame', a, b, s: stats() }, [a.buffer, b.buffer]); dirty = false; }
+function post(now) {
+  fresh(); const cells = bufs.pop(); S.g = cube.F.g; const w0 = performance.now(); pack(S, B, cells); wFill += performance.now() - w0; nFill++;
+  postMessage({ t: 'frame', cells, time: cube.time, work: (work + now) / 1000, s: stats() }, [cells.buffer]); dirty = false; sent = cube.time;
+}
 // The page asks for time in one of two ways: by asks for seconds (add), or by a pace, so many seconds of the water a
-// second of the host's clock, or Infinity for as fast as it goes. Under a pace the engine moves the goal itself.
+// second of the host's clock, or Infinity for as fast as it goes. Under a pace the engine moves the goal itself, or
+// takes it from the page where the page plays the water out by a clock of its own (play: the goal, and the step of the
+// water from one state to the next).
 function setPace(x) {
   const was = pace; pace = x === null || x === undefined ? null : x === 'max' || x === Infinity ? Infinity : Math.max(0, +x || 0);
   if (pace !== was) { goal = cube.time; paceAt = performance.now(); rate = 0; rateT = 0; askedT = 0; rateW = paceAt; dirty = true; }
@@ -631,6 +540,7 @@ function setPace(x) {
 function paced(now) {
   if (pace === null) return goal;
   const w = (now - paceAt) / 1000; paceAt = now;
+  if (play) { if (!paused && !failed && pace < Infinity) askedT += pace * w; return goal = play.goal; }
   if (pace === Infinity) return Infinity;
   if (!paused && !failed) { goal += pace * w; const cap = cube.time + Math.max(GOAL_AHEAD, 0.2 * pace); if (goal > cap) goal = cap; askedT += pace * w; }
   return goal;
@@ -638,11 +548,12 @@ function paced(now) {
 function loop() {
   if (stopped) return;
   try {
-    let busy = false; const start = performance.now(), end = paced(start), time = cube.time;
+    let ran = false; const start = performance.now(), end = paced(start), time = cube.time, stop = play ? Math.min(end, sent + play.step) : end;
+    if (wanted) work += start - lastEnd;   // the clock between two turns with water still to make
     // The engine runs to a time: it beats while the cube's time is under the goal. A goal nearer than the kernel's
     // next beat waits for the next picture, so that a picture costs one beat and no more.
-    if (!paused && !failed && time < end && (end - time >= cube.X.f_next() || start - lastRun >= frameMs)) {
-      const w0 = performance.now(); lastRun = w0; nTick += cube.advanceTo(end, SLICE_MS); wTick += performance.now() - w0; const made = cube.time - time; rateT += made; beatT += made; dirty = true; busy = cube.time < end;
+    if (!paused && !failed && time < stop && (stop - time >= cube.X.f_next() || start - lastRun >= frameMs)) {
+      const w0 = performance.now(); lastRun = w0; nTick += cube.advanceTo(stop, SLICE_MS); wTick += performance.now() - w0; const made = cube.time - time; rateT += made; beatT += made; dirty = true; ran = true;
       // The stop. The kernel counts an amount it refused to move (bad), and a composite's mass can read under 0
       // (neg): from either on, what the module holds is no longer water's state, and the cube's time stands until a
       // fresh pool. A read that left the sheet (off) is no stop: the kernel keeps that composite as it was, and the
@@ -657,8 +568,10 @@ function loop() {
       // pictures
       if (nTick) { reach = 1000 * beatT / Math.max(wTick, 1e-3); const ticks = cube.ticks; ticksBeat = (ticks - tick0) / nTick; tick0 = ticks; }
       tickMs = nTick ? wTick / nTick : 0; fillMs = nFill ? wFill / nFill : 0; syncMs = nSync ? wSync / nSync : 0; frameMs = Math.max(FRAME_MS, 3 * (fillMs + syncMs)); loopsS = loops / w; wTick = 0; nTick = 0; beatT = 0; wFill = 0; nFill = 0; wSync = 0; nSync = 0; loops = 0; }
-    if (dirty && now - lastFrame >= Math.max(frameMs, every) && bufs.length >= 2) { lastFrame = now; post(); }
-    if (busy) chan.port2.postMessage(0); else setTimeout(loop, 8);
+    if (dirty && bufs.length && (now - lastFrame >= Math.max(frameMs, every) || (play && cube.time >= sent + play.step))) { lastFrame = now; post(ran ? now - start : 0); }
+    lastEnd = performance.now(); if (ran) work += lastEnd - start;
+    wanted = ran && !failed && cube.time < end;
+    if (wanted) chan.port2.postMessage(0); else setTimeout(loop, 8);
   } catch (e) { failed = true; postMessage({ t: 'error', msg: String((e && e.stack) || e) }); setTimeout(loop, 50); }
 }
 // the page's messages. `cells` asks for every cell as it stands (the zoom's hand-down). `set` carries the controls:
@@ -669,11 +582,13 @@ const answer = (ev) => {
   const m = ev.data;
   try {
     switch (m.t) {
-      case 'init': if (m.slice) SLICE_MS = m.slice; whole = !!m.whole; make(m.n || 15, m.T || 300); for (let i = 0; i < BUFS; i++) bufs.push(new Float32Array(ATLAS_FLOATS)); if (m.pace !== undefined) setPace(m.pace); postMessage({ t: 'ready', n: cube.n, water: WATER.name }); if (!started) { started = true; loop(); } break;
+      case 'init': if (m.slice) SLICE_MS = m.slice; whole = !!m.whole; make(m.n || 15, m.T || 300); if (m.pace !== undefined) setPace(m.pace); postMessage({ t: 'ready', n: cube.n, water: WATER.name }); if (!started) { started = true; loop(); } break;
       case 'set': cube.set(m); break;
       case 'shove': { cube.shove(m.ax, m.ay, m.az || 0); const q = cube.push; for (let a = 0; a < 3; a++) q[a] = Math.min(PUSH_MAX, Math.max(-PUSH_MAX, q[a])); break; }
-      case 'reset': if (m.n && m.n !== cube.n) make(m.n, m.T || 300); else { cube.reset(m.T || 300); link(); pools++; tick0 = 0; failed = false; } goal = 0; paceAt = performance.now(); break;
+      case 'reset': if (m.n && m.n !== cube.n) make(m.n, m.T || 300); else { cube.reset(m.T || 300); link(); pools++; tick0 = 0; failed = false; } goal = 0; sent = 0; play = null; paceAt = performance.now(); break;
       case 'pace': setPace(m.x); break;
+      // the page plays the water out: the water's time to run to and from one state to the next; no goal ends it
+      case 'play': play = m.goal === null ? null : m; break;
       // how often a picture goes back at most (milliseconds; 0 for the engine's own rate), and the engine's turn: a
       // cube that the page runs and does not draw sends a few pictures a second
       case 'draw': every = m.every || 0; if (m.slice) SLICE_MS = m.slice; dirty = true; break;
@@ -684,7 +599,7 @@ const answer = (ev) => {
       case 'pause': paused = !!m.on; dirty = true; break;   // a picture of the cube as it stands follows
       case 'cells': postMessage({ t: 'cells', id: m.id, c: cells() }); break;
       case 'state': { fresh(); const F = cube.F; postMessage({ t: 'state', id: m.id, n: cube.n, digest: cube.digest(), time: F.time, ticks: cube.ticks, beats: cube.beats, goal, counts: { off: F.off, isoFail: F.isoFail, bad: F.bad, neg: F.neg, guards: F.guards }, ledgers: [0, 1, 2, 3, 4].map((i) => cube.ledger(i)), s: stats() }); break; }
-      case 'buf': if (bufs.length <= BUFS - 2) bufs.push(m.a, m.b); break;
+      case 'buf': if (bufs.length < BUFS && m.cells.length === LANES * B.cd.length) bufs.push(m.cells); break;
     }
   } catch (e) { postMessage({ t: 'error', msg: String((e && e.stack) || e) }); }
 };

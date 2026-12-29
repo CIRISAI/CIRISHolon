@@ -2,7 +2,7 @@
 //   node check.mjs [--only scenes,fold,own,speed,read,talk] [--scene still,tilt]
 //           page's walk-engine.js at the same time: within 0.3 K and 4 kg/m3 root mean square over the composites wet
 //           in both, and the five ledgers 0;
-//   fold    the same scenes with the box kept whole: the same two pictures, cells and digest to the bit;
+//   fold    the same scenes with the box kept whole: the same state sent, cells and digest to the bit;
 //   own     the same scenes on the kernel's own water: no read off the sheet, no amount refused, the ledgers 0;
 //   speed   the host's seconds of processor a second of the water, at 15 and 27 a side, both waters, with all walls
 //           held and with one face held, its first seconds and the rest;
@@ -20,6 +20,8 @@ for (const k of ['real', 'own']) if (createHash('sha256').update(bytes[k]).diges
 const beats = { text: readFileSync(join(page, 'beat-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s5h.wasm')) };
 const ticks = { text: readFileSync(join(page, 'walk-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s5f.wasm')) };
 const PICK = opt('--scene')?.split(',') ?? null;
+// a message's buffers go back to the engine: the engine on beats sends a state, the one on ticks two pictures
+const back = (m) => (m.cells ? { t: 'buf', cells: m.cells } : { t: 'buf', a: m.a, b: m.b });
 const cpu = () => { const u = process.cpuUsage(); return (u.user + u.system) / 1e6; };
 let red = 0; const say = (ok, text) => { if (!ok) red++; console.log(`${ok ? 'green' : 'RED  '} ${text}`); };
 
@@ -35,18 +37,18 @@ class Engine {
   }
   tell(m) { this.scope.onmessage({ data: m }); }
   ask(t) { const id = ++this.id; return new Promise((done) => { this.asks.set(id, done); this.tell({ t, id }); }); }
-  // seconds of the water in one ask, then the cube as it stands and its picture
+  // seconds of the water in one ask, then the cube as it stands
   async run(set, seconds) {
     this.tell({ t: 'set', ...set }); this.tell({ t: 'pause', on: false }); this.tell({ t: 'add', dt: seconds });
     let s; do { await new Promise((d) => setTimeout(d, 20)); s = await this.ask('state'); if (this.error) throw new Error(this.error); } while (s.time < s.goal); this.done = cpu();
     this.tell({ t: 'pause', on: true });
     return { s, c: (await this.ask('cells')).c };
   }
-  // the first picture at or past a time of the water, of a cube that stands or of one that runs on
+  // the first state sent at or past a time of the water, of a cube that stands or of one that runs on
   picture(time, stand = true) {
     return new Promise((done) => {
-      this.onframe = (m) => { if (m.s.time >= time) { this.onframe = null; done(m); } else { this.frames.pop(); this.tell({ t: 'buf', a: m.a, b: m.b }); } };
-      for (const m of this.frames.splice(0)) this.tell({ t: 'buf', a: m.a, b: m.b });
+      this.onframe = (m) => { if (m.s.time >= time) { this.onframe = null; done(m); } else { this.frames.pop(); this.tell(back(m)); } };
+      for (const m of this.frames.splice(0)) this.tell(back(m));
       if (stand) this.tell({ t: 'pause', on: true });
     });
   }
@@ -76,7 +78,7 @@ for (const [name, set] of Object.entries(scenes('real'))) {
   if (only.includes('fold')) {
     const w = new Engine(beats, 'real', { whole: true }), all = await w.run(set, time), pw = await w.picture(time); w.end();
     const cells = Object.keys(all.c).filter((k) => ArrayBuffer.isView(all.c[k]) && !same(all.c[k], got.c[k]));
-    say(same(pic.a, pw.a) && same(pic.b, pw.b) && !cells.length && all.s.digest === got.s.digest && pw.s.fold === 0, `${name}: read ${FOLDS[pic.s.fold]}, the pictures ${same(pic.a, pw.a) && same(pic.b, pw.b) ? 'are' : 'are NOT'} the whole box's by bits, ${cells.length} arrays of the cells part, digests ${got.s.digest} and ${all.s.digest}`);
+    say(same(pic.cells, pw.cells) && !cells.length && all.s.digest === got.s.digest && pw.s.fold === 0, `${name}: read ${FOLDS[pic.s.fold]}, the state sent ${same(pic.cells, pw.cells) ? 'is' : 'is NOT'} the whole box's by bits, ${cells.length} arrays of the cells part, digests ${got.s.digest} and ${all.s.digest}`);
   }
 }
 if (only.includes('own')) for (const [name, set] of Object.entries(scenes('own'))) {
@@ -84,14 +86,14 @@ if (only.includes('own')) for (const [name, set] of Object.entries(scenes('own')
   say(s.counts.off === 0 && s.counts.bad === 0 && s.counts.neg === 0 && clean(s), `${name}, the kernel's own water, 15 a side, ${s.time.toFixed(1)} s: off the sheet ${s.counts.off}, refused ${s.counts.bad}, guards ${s.counts.guards}; ledgers ${s.ledgers.join(' ')}; ${s.s.tMin.toFixed(1)} to ${s.s.tMax.toFixed(1)} K, ${(100 * s.s.left).toFixed(1)}% left, read ${FOLDS[s.s.fold]}`);
 }
 if (only.includes('speed')) for (const n of [15, 27]) for (const w of ['real', 'own']) for (const [name, set] of [['all walls at 330 K', { faces: 'all', tempK: 330 }], ['the floor at 330 K', { faces: 'floor', tempK: 330 }]]) {
-  // two asks from a fresh pool, the start and the rest; no picture goes back, so after its first two it draws none
+  // two asks from a fresh pool, the start and the rest; no state goes back, so after its first few it sends none
   const far = name.startsWith('the floor') ? [100, 3000] : n === 15 ? [10, 60] : [10, 20], e = new Engine(beats, w, { n }); await e.run({ pressAtm: 1, ...set }, 0);
   const el = []; let s, t0 = 0; for (const to of far) { const c0 = cpu(); s = (await e.run({}, to - t0)).s; el.push((e.done - c0) / (s.time - t0)); t0 = s.time; }
   e.end();
   say(clean(s) && s.counts.bad === 0 && s.counts.off === 0, `${n} a side, ${waters[w].name}, ${name}: ${el[0].toPrecision(2)} s of host a second of the water to ${far[0]} s, then ${el[1].toPrecision(2)} to ${far[1]} s: ${(1 / el[0]).toPrecision(2)} and ${(1 / el[1]).toPrecision(2)} times real time; ${(s.ticks / s.beats).toFixed(1)} ticks a beat`);
 }
 if (only.includes('read')) {
-  // 20 pictures of a cube at rest, then 20 with a beat before each: the difference is a beat and its reading
+  // 20 states of a cube at rest, then 20 with a beat before each: the difference is a beat and its reading
   for (const [name, faces] of [['folded', 'floor'], ['whole', 'all']]) {
     const e = new Engine(beats, 'real', { n: 27 }), N = 20, used = []; await e.run({ faces, tempK: 330, pressAtm: 1 }, 1);
     for (const dt of [0, 0.01]) {
@@ -100,7 +102,7 @@ if (only.includes('read')) {
       used.push(1000 * (cpu() - c0) / N);
     }
     const { s } = await e.ask('state'); e.end();
-    console.log(`      27 a side, ${name}: a picture ${used[0].toFixed(1)} ms of processor; a beat and its reading ${(used[1] - used[0]).toFixed(1)} ms more; by the clock a beat ${s.beatMs.toFixed(3)} ms, a reading of the box ${s.syncMs.toFixed(3)} ms`);
+    console.log(`      27 a side, ${name}: a state ${used[0].toFixed(1)} ms of processor; a beat and its reading ${(used[1] - used[0]).toFixed(1)} ms more; by the clock a beat ${s.beatMs.toFixed(3)} ms, a reading of the box ${s.syncMs.toFixed(3)} ms`);
   }
   const X = new WebAssembly.Instance(new WebAssembly.Module(beats.kernel), {}).exports, W = waters.real; new Uint8Array(X.memory.buffer).set(bytes.real, X.p_base()); X.p_boot(bytes.real.length); X.f_law(...W.six);
   const dx = 27 * 94143178827.0 * 6.210328e-10 / 27, dz = dx * 4 / 3; X.f_begin(27, 27, 27, dx, dx, dz, ATM, 9.80665); X.f_pool(300, 13.5 * dz); X.f_settle(300, 1700); X.f_beats(20, 0, Infinity);
@@ -109,7 +111,7 @@ if (only.includes('read')) {
 }
 if (only.includes('talk')) {
   const e = new Engine(beats, 'real', { slice: 1 }), rest = (ms) => new Promise((d) => setTimeout(d, ms)), seen = [];
-  e.onframe = (m) => e.tell({ t: 'buf', a: e.frames.pop().a, b: m.b }); await e.run({ faces: 'floor', tempK: 330, pressAtm: 1 }, 0); e.tell({ t: 'pause', on: false });
+  e.onframe = () => e.tell(back(e.frames.pop())); await e.run({ faces: 'floor', tempK: 330, pressAtm: 1 }, 0); e.tell({ t: 'pause', on: false });
   for (const x of [1, 5, 20, 'max']) { e.tell({ t: 'pace', x }); if (x === 5) e.tell({ t: 'shove', ax: 1, ay: 0 }); const a = (await e.ask('state')).time, w = performance.now(); await rest(1200); const { s, time } = await e.ask('state'); seen.push([x, time > a && s.pace === (x === 'max' ? Infinity : x), (1000 * (time - a) / (performance.now() - w)).toPrecision(3)]); }
   e.tell({ t: 'pace', x: 1 }); e.tell({ t: 'water', sheet: bytes.own, water: waters.own, T: 300 }); await rest(1500); const o = await e.ask('state'); e.end();
   say(!e.error && seen.every((x) => x[1]) && o.s.water === waters.own.name && o.s.pools === 2 && o.s.pace === 1 && o.time > 0, `paces asked and seconds a second got by the clock: ${seen.map((x) => `${x[0]}: ${x[2]}`).join(', ')}; then ${o.s.water}, pool ${o.s.pools}, ${o.time.toFixed(2)} s`);

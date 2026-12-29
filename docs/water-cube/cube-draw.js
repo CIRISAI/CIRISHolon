@@ -219,9 +219,10 @@ float cloudSunTrans(vec3 pVox) {
   return exp(-od * 1.45);
 }
 
-// The surface's direction at a place: down the slope of the dense share (liquid and ice), read a little to each side.
+// The surface's direction at a place: down the slope of the dense share (liquid and ice), read a little to each side:
+// on the straight line on which the smoother lets the share fall there (engine/crates/holon-draw-fluid).
 vec3 fluidNormal(vec3 pVox) {
-  float e = (uNearest > 0.5) ? 0.75 : 1.65;
+  float e = (uNearest > 0.5) ? 0.75 : 0.65;
   float gx = denseAt(pVox + vec3(e,0,0)) - denseAt(pVox - vec3(e,0,0));
   float gy = denseAt(pVox + vec3(0,e,0)) - denseAt(pVox - vec3(0,e,0));
   float gz = denseAt(pVox + vec3(0,0,e)) - denseAt(pVox - vec3(0,0,e));
@@ -320,6 +321,7 @@ void main() {
   }
 
   bool hitSurface = false;
+  bool wetIn = hit.x > 0.0 && denseAt(worldToVoxel(entryP)) > 0.22;
   vec3 marchPos = ro + rd * (tStart + jitter * dt);
   vec3 marchDir = rd;
   float cosSun = dot(rd, SUN_DIR);
@@ -379,16 +381,16 @@ void main() {
       if (!hitSurface) {
         hitSurface = true;
         vec3 sPos = wPos;
-        if (i > 0) {
-          vec3 oPos = wPos - marchDir * dt;
+        if (!wetIn) {
+          vec3 oPos = i > 0 ? wPos - marchDir * dt : ro + rd * tStart;
           for (int j = 0; j < 5; ++j) {
             vec3 mid = 0.5 * (oPos + sPos);
             if (denseAt(worldToVoxel(mid)) > 0.22) sPos = mid; else oPos = mid;
           }
         }
-        // a line of sight that is in the water at its first step came in through a wall of the cube, and the surface
-        // it crossed is that wall
-        vec3 N = (i == 0 && hit.x > 0.0) ? boxFaceNormal(entryP) : fluidNormal(worldToVoxel(sPos));
+        // a line of sight that is in the water where it enters the cube came in through a wall, and the surface it
+        // crossed is that wall
+        vec3 N = wetIn ? boxFaceNormal(entryP) : fluidNormal(worldToVoxel(sPos));
         if (dot(N, marchDir) > 0.0) N = -N;
         float ndv = clamp(dot(N, -marchDir), 0.0, 1.0);
         float iceFrac = clamp(phiI / max(condensed, 1e-4), 0.0, 1.0);
@@ -553,7 +555,8 @@ function link(gl, vsSrc, fsSrc) {
 }
 
 // createCubeDrawer(gl) gives
-//   upload(phase, air)                     two Float32Array(512 * 512 * 4), the engine's pictures
+//   upload(phase, air)                     two Uint16Array(512 * 512 * 4) of half floats, the cube's pictures
+//                                          (smooth.js); null for one that did not change
 //   uploadCells(phase, rows)               the first rows of a phase picture that holds an engine's own cells (the
 //                                          kernel clock's 27 x 27 x 27), kept apart from the cube's picture
 //   render(W, H, invVP, camPos, params)    draws into the canvas. params: rhoIce (the ice's density against
@@ -591,10 +594,10 @@ export function createCubeDrawer(gl) {
     upload(a, b) {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      gl.bindTexture(gl.TEXTURE_2D, phase);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, a);
-      gl.bindTexture(gl.TEXTURE_2D, air);
-      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, ATLAS, gl.RGBA, gl.FLOAT, b);
+      for (const [tex, sheet] of [[phase, a], [air, b]]) if (sheet) {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, ATLAS, ATLAS, gl.RGBA, gl.HALF_FLOAT, sheet);
+      }
     },
     uploadCells(a, rows) {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);

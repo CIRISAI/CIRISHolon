@@ -1,7 +1,7 @@
 // The site's water cube page as one HTML file that asks no server for anything. Every part is read from the page's
 // folder, docs/water-cube, as it stands: the page (PAGE, below), its modules, both waters' numbers (waters.js) and
-// sheets, the engine (beat-engine.js), the kernel (kernel_s5h.wasm), the zoom's clock and the saved liquid. The
-// binaries go in as gzip in base64.
+// sheets, the engine (beat-engine.js), the kernel (kernel_s5h.wasm), Holon-draw's smoother (holon_draw_fluid.wasm),
+// the zoom's clock and the saved liquid. The binaries go in as gzip in base64.
 //   node build_live.mjs OUT.html [--page FILE]
 // FILE is the page's HTML where it is not the site's index.html.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,8 +22,10 @@ const wrap = (what, text, list) => `    const ${what} = (() => {\n${text.replace
 // the binaries, each checked against what the tree says of it
 const waters = (await import(pathToFileURL(join(site, 'waters.js')).href)).default, side = theirs('beat-side.js'), kernel = readFileSync(join(site, 'kernel_s5h.wasm'));
 if (!side.includes(`size: ${kernel.length}, sha256: "${sha(kernel)}"`)) throw new Error('beat-side.js names another kernel_s5h.wasm');
+const smooth = await import(pathToFileURL(join(site, 'smooth.js')).href), smoother = readFileSync(join(site, smooth.SMOOTHER.file));
+if (smoother.length !== smooth.SMOOTHER.size || sha(smoother) !== smooth.SMOOTHER.sha256) throw new Error(`smooth.js names another ${smooth.SMOOTHER.file}`);
 const sheet = Object.fromEntries(['real', 'own'].map((k) => { const b = readFileSync(join(site, waters[k].sheet.file)); if (sha(b) !== waters[k].sheet.sha256) throw new Error(`${waters[k].sheet.file} is not the one waters.js was read from`); return [k, b]; }));
-const packs = { 'kernel-gz': kernel, 'sheet-own-gz': sheet.own, 'sheet-real-gz': sheet.real, 'clock-gz': readFileSync(join(site, 'kernel_s5t.wasm')), 'liquid-gz': readFileSync(join(site, 'water300.bin')) };
+const packs = { 'kernel-gz': kernel, 'smoother-gz': smoother, 'sheet-own-gz': sheet.own, 'sheet-real-gz': sheet.real, 'clock-gz': readFileSync(join(site, 'kernel_s5t.wasm')), 'liquid-gz': readFileSync(join(site, 'water300.bin')) };
 // the own water's molecules: the kernel's module, its law and the liquid it begins from
 const own = await import(pathToFileURL(join(site, 'cube-own.js')).href), mover = readFileSync(join(site, own.OWN_KERNEL.file));
 if (mover.length !== own.OWN_KERNEL.size || sha(mover) !== own.OWN_KERNEL.sha256) throw new Error(`cube-own.js names another ${own.OWN_KERNEL.file}`);
@@ -54,7 +56,7 @@ if (!playAsk) throw new Error("the page's import of own-scenes.js was not found"
 const taken = playAsk[1].split(',').map((x) => x.trim()).filter((x) => x && x !== 'stepDone');   // stepDone comes with cube-scenes.js
 const modules = wrap('{ createCubeDrawer, createMoleculeDrawer }', theirs('cube-draw.js'), ['createCubeDrawer', 'createMoleculeDrawer'])
   + wrap('ATOMS', atoms, atomNames) + wrap(`{ ${molNames.join(', ')} }`, mol, molNames) + wrap(`{ ${ownNames.join(', ')} }`, ownText, ownNames)
-  + wrap('{ startEngine, KERNEL, GRIDS }', side, ['startEngine', 'KERNEL', 'GRIDS']) + wrap('{ SCENES, stepDone }', theirs('cube-scenes.js'), ['SCENES', 'stepDone'])
+  + wrap('{ startEngine, KERNEL, GRIDS }', side, ['startEngine', 'KERNEL', 'GRIDS']) + wrap('{ createSmoother, SMOOTHER }', theirs('smooth.js'), ['createSmoother', 'SMOOTHER']) + wrap('{ SCENES, stepDone }', theirs('cube-scenes.js'), ['SCENES', 'stepDone'])
   + wrap(`{ ${taken.join(', ')} }`, plays, taken) + `    const WATERS = ${JSON.stringify(waters)};\n` + wrap('Z', theirs('cube-zoom.js'), await names(site, 'cube-zoom.js'));
 let page = html;
 const a = page.indexOf('    /*MODULES*/'), b = page.indexOf('    /*END MODULES*/');

@@ -1287,6 +1287,20 @@ n_hdl=$(cargo test -q -p holon-draw-ladder -- --list 2>/dev/null | grep -c ': te
 cargo test -q -p holon-draw-ladder 2>/dev/null >/dev/null \
   && ok "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps" \
   || no "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps"
+# holon-draw-fluid: the smooth picture of the water cube's water. RELEASE: a test draws forty leaning planes at three
+# sizes. Its module is committed in docs/water-cube/, so it is built again here and compared byte for byte.
+n_hdf=$(cargo test -q --release -p holon-draw-fluid -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_hdf:-0}" -gt 0 ] \
+  && ok "holon-draw-fluid reaches $n_hdf tests" \
+  || no "holon-draw-fluid reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q --release -p holon-draw-fluid 2>/dev/null >/dev/null \
+  && ok "holon-draw-fluid: an uneven engine plays evenly, a cell never leaves its two states, a leaning plane is drawn as that plane, a film's depth is bounded, the pictures on file come out by bits" \
+  || no "holon-draw-fluid: an uneven engine plays evenly, a cell never leaves its two states, a leaning plane is drawn as that plane, a film's depth is bounded, the pictures on file come out by bits"
+fluid_wasm=$(mktemp)
+sh crates/holon-draw-fluid/build-web.sh "$fluid_wasm" >/dev/null 2>&1 && cmp -s "$fluid_wasm" ../docs/water-cube/holon_draw_fluid.wasm \
+  && ok "holon-draw-fluid's committed module is what its source builds" \
+  || no "holon-draw-fluid's committed module is what its source builds (sh engine/crates/holon-draw-fluid/build-web.sh, then its size and digest in docs/water-cube/smooth.js)"
+rm -f "${fluid_wasm:?}"
 # The Holon Situation Language and the holon declaration it extends (standard/HSL-DRAFT.md, HOLON-DECL.md): the registry compiles; the engine's
 # ladder agrees with it in the name, unit, status and cuts of every rung and draws no rung that
 # is not declared, with the same marks, band, label and joins; every refusal of the vocabulary is

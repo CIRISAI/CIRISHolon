@@ -933,6 +933,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "holon-draw-fluid"
+version = "0.1.0"
+
+[[package]]
 name = "holon-draw-ladder"
 version = "0.1.0"
 dependencies = [

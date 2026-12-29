@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "page.water_cube",
   "name": "the water cube page: two cubes of water moved by the kernel's modules as you watch, real water and the kernel's own, with a zoom that runs through the kernel's clock module to molecules with every atom in them",
-  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch, twice: once as real water and once as the kernel's own. A switch chooses which is drawn. Both are moved by one kernel module (docs/water-cube/kernel_s5h.wasm, which is engine/kernel/kernel_s5h.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from its water's table, and five ledgers, of mass, of energy and of the three momenta, read 0. Real water's table holds published values, made from measured numbers (engine/kernel/sheet5.bin). The own water's holds what the kernel's walks gave under the law the kernel solved from the electrons (docs/water-cube/sheet5v.bin: the final law, its record's digest aa5b41eeeec36cc5), and the page prints side by side where the two differ. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of the page's controls. The picture draws what the engine holds and adds no effect of its own. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, fewer where the molecules' box is wider; then a box of rigid molecules with every atom in it. Under the own water the ice, the liquid and steam of 13.1 kg/m³ and more are walked by the kernel's module (docs/water-cube/kernel_s5g.wasm, byte for byte) under the own water's law, at classical places, 120 to 360 molecules. Thinner steam, all of real water's molecules and water among the air are published models (docs/water-cube/cube-atoms.js). Nitrogen, oxygen and argon push each other by sums solved from the electrons in an outside program, on trial (docs/water-cube/air-law.js). The page names each where it shows it. Each box is shown only inside the temperatures and weights at which a run kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
+  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch, twice: once as real water and once as the kernel's own. A switch chooses which is drawn. Both are moved by one kernel module (docs/water-cube/kernel_s5h.wasm, which is engine/kernel/kernel_s5h.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from its water's table, and five ledgers, of mass, of energy and of the three momenta, read 0. Real water's table holds published values, made from measured numbers (engine/kernel/sheet5.bin). The own water's holds what the kernel's walks gave under the law the kernel solved from the electrons (docs/water-cube/sheet5v.bin: the final law, its record's digest aa5b41eeeec36cc5; built to 1,000 MPa, for a fall in the cube presses far harder than the air, and past 213 MPa it is the function fitted to the walks, which no walk checks), and the page prints side by side where the two differ. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of the page's controls. The picture draws what the engine holds and adds no effect of its own: a module of Holon-draw (docs/water-cube/holon_draw_fluid.wasm, built from engine/crates/holon-draw-fluid) plays the engine's states up to about a second behind it, at an even speed, and lays the surface where the cells' shares put it. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, fewer where the molecules' box is wider; then a box of rigid molecules with every atom in it. Under the own water the ice, the liquid and steam of 13.1 kg/m³ and more are walked by the kernel's module (docs/water-cube/kernel_s5g.wasm, byte for byte) under the own water's law, at classical places, 120 to 360 molecules. Thinner steam, all of real water's molecules and water among the air are published models (docs/water-cube/cube-atoms.js). Nitrogen, oxygen and argon push each other by sums solved from the electrons in an outside program, on trial (docs/water-cube/air-law.js). The page names each where it shows it. Each box is shown only inside the temperatures and weights at which a run kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -67,6 +67,14 @@
     {
       "path": "engine/kernel/PAGE_RESULTS.md",
       "quote": "**What the module's box cannot hold is the model's, and the page says so.**"
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**The own water's table ends at 1,000 MPa.**"
+    },
+    {
+      "path": "engine/kernel/PAGE_RESULTS.md",
+      "quote": "**The picture plays evenly, and the surface is laid where the cells' shares put it.**"
     },
     {
       "path": "engine/kernel/PAGE_RESULTS.md",
@@ -287,7 +295,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
           "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
         },
@@ -295,7 +303,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
           "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
         },
@@ -321,7 +329,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
           "quote": "**The five ledgers read 0 at the end of every run of the check**"
         },
@@ -329,7 +337,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
           "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
         },
@@ -355,7 +363,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
           "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
         }
@@ -364,7 +372,7 @@
   ],
   "plants": [
     {
-      "what": "the faults planted by t_smoke_plants.mjs in a copy of the page and its sources: 22 in the kernel under the page (the module's bytes and its digest, the engine's calls, the pool, the settle, the guards, the push, heat's clock, the tick, the faces, the mass's words, the medium's rate, the scenes' steps, the stop, the reader's modes) and 63 in the page, the picture, the molecules, the one fluid over the critical point, their runs and the zoom; the run of all 85 is on the page with law 7's sheet, and 12 of them were run on the page as it stands and caught; a fault is caught when the check fails on the line the fault belongs to",
+      "what": "the faults planted by t_smoke_plants.mjs in a copy of the page and its sources: 22 in the kernel under the page (the module's bytes and its digest, the engine's calls, the pool, the settle, the guards, the push, heat's clock, the tick, the faces, the mass's words, the medium's rate, the scenes' steps, the stop, the reader's modes) and 63 in the page, the picture, the molecules, the one fluid over the critical point, their runs and the zoom; the run of all 85 is on the page with law 7's sheet; 12 of them were run on the page with the final law's sheet, and the 6 that touch what has changed since on the page as it stands, and all were caught; a fault is caught when the check fails on the line the fault belongs to",
       "planted": 85,
       "caught": 85,
       "evidence": [
@@ -372,24 +380,24 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
-          "quote": "| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page as it stands, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`) |"
+          "quote": "| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page with the final law's sheet, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`); the 6 that touch what the longer table and the smooth picture changed run on the page as it stands, all 6 caught (`water_runs/page/shots/cube_port_plants_smooth.txt`) |"
         }
       ]
     },
     {
-      "what": "the faults planted by engine/kernel/live5h/plants.mjs in a copy of the page, its two sheets and the kernel's files behind them: 28 in the two waters' numbers, words, scenes, modules and engine, and 14 in the own water's molecules and the air's law; a fault is caught when a line of the check of the two waters is red",
-      "planted": 42,
-      "caught": 42,
+      "what": "the faults planted by engine/kernel/live5h/plants.mjs in a copy of the page, its two sheets and the kernel's files behind them: 28 in the two waters' numbers, words, scenes, modules and engine, one in the reach of the own water's table, 9 in the module that plays the picture and its wiring, and 14 in the own water's molecules and the air's law; a fault is caught when a line of the check of the two waters is red",
+      "planted": 52,
+      "caught": 52,
       "evidence": [
         {
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "25003831374231db8d6d3a698aa263379eaf8d060ca90c053e1588155859940a"
+            "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
           },
-          "quote": "| `node engine/kernel/live5h/plants.mjs` | 42 planted faults, all caught |"
+          "quote": "| `node engine/kernel/live5h/plants.mjs` | 52 planted faults, all caught |"
         }
       ]
     }

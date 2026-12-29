@@ -1,0 +1,14 @@
+[package]
+name = "holon-draw-fluid"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "The smooth picture of a fluid that an engine moves in cells: an even clock between the engine's states, and a surface without stairs"
+
+# ZERO dependencies, std only, as holon-draw itself: it ships to every visitor of a page.
+[dependencies]
+
+# `cdylib` for the browser (plain extern "C" exports, `src/abi.rs`); `rlib` for the tests.
+[lib]
+crate-type = ["cdylib", "rlib"]

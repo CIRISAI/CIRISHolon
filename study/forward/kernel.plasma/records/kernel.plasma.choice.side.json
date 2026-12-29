@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.side",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The side is any whole number from 6 to 32, wrapped by a true modulus and not by a mask.",
+ "about": {
+  "what": "method",
+  "name": "the range of the side"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. 32 is the side of S1's whole-number walk. 6 is the smallest even side at which the two arrivals of a two-step hop are two sites, and is called a choice by the brief.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 137, part 3, choice 6"
+    }
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "smallest side",
+   "value": "6",
+   "unit": "half-cells"
+  },
+  {
+   "name": "largest side",
+   "value": "32",
+   "unit": "half-cells"
+  }
+ ]
+}

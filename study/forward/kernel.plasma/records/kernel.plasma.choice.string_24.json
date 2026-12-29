@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.string_24",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "One call lays at most 24 units of field on a string.",
+ "about": {
+  "what": "method",
+  "name": "the largest string in one call"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. 24 is the sixteen's own sum of |charge| in thirds and has no derivation as a bar. The other bound, 127 units on any link, is the arithmetic's.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 150, part 3, choice 13"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 424, named there as underived"
+    }
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "largest string in one call",
+   "value": "24",
+   "unit": "units"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.definition.thing",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "definition",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The thing studied is a set held together: up to sixteen two-component fields of the walk, each with a charge of -3 to 3 thirds; one whole number of quarter turns on every link; and one ledger, a whole number on every link for that link's own field. Its joint is the Gauss residual, one number a site: the divergence of the ledger minus the charge of all the fields there.",
+ "about": {
+  "what": "model",
+  "name": "tier Q1's set: the fields, the links and the ledger, and its edges"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. EDGES. In it: a periodic torus of side 6 to 32 half-cells, S1's sub-steps in the beat's three frames, exact whole numbers up to 28 halving sub-steps. Outside it: the kept reader, and with it the read's mass and the third pattern; any step of the links' own, so no force between charges and no wave on the links; a contact between fields; a filled sea; any hand prepared or read, since a field started on one site stands on all eight corners alike. A word is a label on a field here. With the links still, each field walks alone and the ledger is the sum of the fields' own ledgers, so the set is needed for the neutral start and for nothing after it. The joint of three reads with their order changed is measured by nobody.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 39, the set, the reader, the joint"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 33, part 1, what is not in it"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 427, what is not claimed"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "study/forward/kernel.plasma/model/charge_model.out.txt",
+     "at": "line 15"
+    }
+   },
+   "how": "the model printed 0 links where the joint ledger is not the sum of the four single ones, over beat; the model is no referee"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.quarter_dress_period",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "If 4 divides L times k, then L links of k quarter turns each turn no value.",
+ "about": {
+  "what": "model",
+  "name": "Joins.quarter_dress_period"
+ },
+ "when": "One direction only: the converse, which the brief's part 2 states as 'exactly when 4 divides L n k', is not in this theorem. The theorem is for one angle k; for a field of n thirds the angle is n times the link's. UNCHECKED BY CI AND IN NO LIBRARY FILE: a scratch draft in study/forward/kernel.plasma/lean_holes/, compiled alone on one machine on 2026-12-29 with no error and standard axioms only. Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 73, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "study/forward/kernel.plasma/lean_holes/Joins.lean",
+     "at": "quarter_dress_period, line 180"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "Joins.quarter_dress_period"
+ }
+}

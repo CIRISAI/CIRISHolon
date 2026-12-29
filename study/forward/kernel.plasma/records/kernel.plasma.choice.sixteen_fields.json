@@ -1,0 +1,36 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.sixteen_fields",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The tier carries sixteen fields at most, one for each state of the sixteen, each started with one component equal to 1 at one site.",
+ "about": {
+  "what": "method",
+  "name": "the fields and their start"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. Such a start stands on all eight corners of the zone alike, so it prepares no hand.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 140, part 3, choice 7"
+    }
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "fields",
+   "value": "16",
+   "unit": "fields"
+  }
+ ]
+}

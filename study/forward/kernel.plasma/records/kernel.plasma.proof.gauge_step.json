@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.gauge_step",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "Turn the value at each site by g(x) and give the link from x to x + e_a the change g(x + e_a) - g(x): the step of the transformed field in the transformed links is the transformed step. The same holds for every list of steps, so for a frame and the beat.",
+ "about": {
+  "what": "model",
+  "name": "LinkField.linkHop_gauge"
+ },
+ "when": "Exact, on the infinite grid Z^3, for any spin rule and any charge action that commutes with it. It covers the travel; a read and a contact are other theorems of the file. In the library: the root file imports it, and its .olean was built on this machine on 2026-12-29. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 63, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "lean/CIRISHolon/LinkField.lean",
+     "at": "linkHop_gauge, line 261, linkRun_gauge, line 276"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkField.linkHop_gauge"
+ }
+}

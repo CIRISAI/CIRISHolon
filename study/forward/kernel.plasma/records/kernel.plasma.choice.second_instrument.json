@@ -1,0 +1,41 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.second_instrument",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The second check is the referee's own test file, which reads the same scripts another way: a block's charge against the ledger through its faces with one face left out as control, one frame formed from the step's entries, and beat run back to its start by bits.",
+ "about": {
+  "what": "method",
+  "name": "tests/kernelq1_ref.rs"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. It is not written. The Node model beside it ran every script and took beat back 25 sub-steps to its start by bits; it does not check that a refused call leaves every byte still, nor the zero returns of q_norm and q_dig_x.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 270, part 4, Q7, the test file"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "study/forward/kernel.plasma/model/charge_model.mjs",
+     "at": "the whole file"
+    }
+   },
+   "how": "a Node model of part 4 that stands beside it; no referee, and it made no pin"
+  }
+ ]
+}

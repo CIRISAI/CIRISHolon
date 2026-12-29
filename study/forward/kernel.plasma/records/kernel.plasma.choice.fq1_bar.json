@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.fq1_bar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The first cost read, one frame and one residual on side 32 with the demo's set, is held to 16.7 ms. If it is over, the deposit and the sub-step share their sums in one loop, then only the box the walk has reached is swept.",
+ "about": {
+  "what": "method",
+  "name": "FQ1 and its bar"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. Expected before any run: 9.8 ms, and under the bar with chance 0.8. The bar is one refresh of a 60 Hz screen, a budget with no derivation behind it.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 405, part 6, FQ1"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 413, part 6, the clock"
+    }
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "bar",
+   "value": "16.7",
+   "unit": "ms"
+  },
+  {
+   "name": "expected",
+   "value": "9.8",
+   "unit": "ms"
+  },
+  {
+   "name": "chance of under",
+   "value": "0.8",
+   "unit": "1"
+  }
+ ]
+}

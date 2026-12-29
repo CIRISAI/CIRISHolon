@@ -1,0 +1,58 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.fq3_bar",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "One walker's second moment in a flux of a quarter turn a cell, over its moment with no flux, at frame 7 on side 32, is held to the side its bands say: under 1 on axes 0 and 1, over 1 on axis 2. If it is on the other side, the tier ships on its bits and the finding goes to the research lead.",
+ "about": {
+  "what": "method",
+  "name": "FQ3 and its bar"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. One frame repeated, charge 3 thirds. The sides come from the bands, which are the long run; that frame 7 is late enough to show them is underived. Expected with chance 0.85. The second moment has been formed by nobody. It is a number of one walker and of no plasma.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 407, part 6, FQ3"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "study/forward/kernel.plasma/model/charge_bands.out.txt",
+     "at": "lines 1 to 6"
+    }
+   },
+   "how": "the band estimate, by a second program: 0.018917, 0.018917, 0.455690 against 0.157947 with no flux, on 8 by 32 by 32 momenta"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "long-run ratio from the bands, axes 0 and 1",
+   "value": "0.12",
+   "unit": "1"
+  },
+  {
+   "name": "long-run ratio from the bands, axis 2",
+   "value": "2.9",
+   "unit": "1"
+  },
+  {
+   "name": "chance of the bands' sides",
+   "value": "0.85",
+   "unit": "1"
+  }
+ ]
+}

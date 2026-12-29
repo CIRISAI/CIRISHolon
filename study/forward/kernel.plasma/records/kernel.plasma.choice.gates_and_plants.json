@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.gates_and_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The tier is done when nine gates are green twice, G1 bits, G2 the residual, G3 the law link by link, G4 the transformation, G5 no field, G6 the twist, G7 the refusals, G8 the hands' charge lists, G9 the regime and the cost, and every planted fault turns some gate red.",
+ "about": {
+  "what": "method",
+  "name": "gates G1 to G9 and their planted faults"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. G1 to G8 are exact, with no tolerance. G5 has no planted fault of its own. The clauses of refusal 3 have no plant each. Three plants are of the module text and were not run in the model.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 323, part 5, the gates"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 339, part 5, the planted faults"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "study/forward/kernel.plasma/model/charge_model.out.txt",
+     "at": "the lines that begin with plant"
+    }
+   },
+   "how": "34 planted edits, each red in the model on the scripts of sides 6 to 9 and the refusals; the model is no referee"
+  }
+ ],
+ "numbers": [
+  {
+   "name": "gates",
+   "value": "9",
+   "unit": "gates"
+  },
+  {
+   "name": "planted edits run in the model",
+   "value": "34",
+   "unit": "edits"
+  }
+ ]
+}

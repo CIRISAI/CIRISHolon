@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.linkread_spectrum_kept",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "weak.reties.thm.linkread.spectrum_kept"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "background",
+ "why": "A longitudinal link leaves the beat's spectrum alone when the walk and the read both carry it. It says what a read must carry when one enters a later tier; this tier has no read. Taken as generated, not re-checked."
+}

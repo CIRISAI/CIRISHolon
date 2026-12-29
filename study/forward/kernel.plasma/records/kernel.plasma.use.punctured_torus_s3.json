@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.punctured_torus_s3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "conformance.gravity.punctured_torus.s3"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "lesson",
+ "why": "A step that was not one to one broke the Gauss constraint. Here the step is proved a bijection, every norm is read as 4^W after each call, and beat is run back to its start by bits. Taken as generated, not re-checked."
+}

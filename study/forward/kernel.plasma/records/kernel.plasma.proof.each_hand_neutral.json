@@ -1,0 +1,51 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.each_hand_neutral",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "With the hands the beat gives the corners, the charges of the four states of hand plus sum to zero, and so do those of the twelve states of hand minus; the sums of their cubes vanish too.",
+ "about": {
+  "what": "model",
+  "name": "WordCurrent.each_hand_neutral"
+ },
+ "when": "A finite check over the sixteen states. It is a statement of charge lists: it does not say that a field in the tier has a hand. In the library: the root file imports it, and its .olean was built on this machine on 2026-12-29. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 71, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "lean/CIRISHolon/WordCurrent.lean",
+     "at": "each_hand_neutral, line 225"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the hands of the corners by which the two sets are told apart. Taken as generated, not re-checked."
+  }
+ ],
+ "native": {
+  "id": "WordCurrent.each_hand_neutral"
+ }
+}

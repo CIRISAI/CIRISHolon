@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.rca_contact_tier_s0_2",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "statement": {
+  "record": "conformance.unify.rca_contact_tier.s0_2"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "Link phases already stand in a kernel, and independent site phases agree there to 4.74e-17 in floating point. That number is of the binary before the pulse places were amended; the brief cites 4.86e-17 on the amended one from another report. Taken as generated, not re-checked."
+}

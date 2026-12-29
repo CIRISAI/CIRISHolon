@@ -1816,6 +1816,15 @@ real water's density from 260 to 340 K. Its ice at 240 K, with no faces, reads 0
 0.0005 and real ice 0.9213. Ice and liquid are bound some 4% too weakly, the heat capacity is 6 to 12% low, and the
 faces of hot water pull too weakly. No module of the tree holds the trial's record, and the file names the commits
 that hold the logs.
+The kernel solves two nitrogen molecules (S4a, `engine/kernel/S4A_RESULTS.md`), built from its brief with no stake
+(`engine/kernel/briefs/NITROGEN.md`): second order in aug-cc-pVTZ and aug-cc-pVQZ carried on by the cubes, and what
+CCSD(T) adds in aug-cc-pVDZ. 332 places were solved on five machines, 103 s a place, and 24 numbers hold them as one
+law of the pair. The law leaves 0.0087 kJ/mol rms on places held out, against a bar of 0.02. Its least is −1.285
+kJ/mol at 4.004 Å. It gives nitrogen gas a second virial coefficient of −9.78, −4.07 and +6.72 cm³/mol at 273.15, 300
+and 373.15 K, with the nuclei's first quantum part. The five numbers foretold are met. A lone molecule's bars on the
+modules were moved after a reading, and the results say why. No measured value of nitrogen or of air enters the law or
+stands beside a number of its results. **Owed**: the cube's air walked with a pull, and oxygen and argon, which want
+solvers of their own.
 The kernel reads the electrons' lag behind the moving nuclei from the mean field at two places a step apart (S4g,
 `engine/kernel/S4G_RESULTS.md`), built from its brief with no stake (`engine/kernel/briefs/LAG.md`). A lone water of
 the liquid's shape costs 7.0874 kJ/mol by it. On law 7's walked places it binds the liquid by 0.119 ± 0.005 kJ/mol a

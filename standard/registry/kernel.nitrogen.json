@@ -1,0 +1,639 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.nitrogen",
+  "name": "two nitrogen molecules, their law and the second virial coefficient of their gas, in the kernel",
+  "plain": "The cube's air is a push and nothing else. S4a solves the first pull between its molecules, two N2 at any place: second order in aug-cc-pVTZ and aug-cc-pVQZ carried on by the cubes, and what CCSD(T) adds in aug-cc-pVDZ, each molecule alone in the pair's functions. 332 places were solved on five machines, 103 s a place. Twenty-four numbers hold them as one law of the pair and leave 0.0087 kJ/mol rms on places held out. Its least is −1.285 kJ/mol at 4.004 angstrom. It gives nitrogen gas a second virial coefficient of −9.78, −4.07 and +6.72 cm³/mol at 273.15, 300 and 373.15 K, with the nuclei's first quantum part. The machines that solved the places and formed the law looked up no measured value of nitrogen or of air, and none enters the law.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "two N2 with their electrons, in up to 320 functions by squares and in 92 by exact integrals, turned to 10 filled orbitals past the frozen, with the energies of the pair and of each molecule in the pair's functions; then 24 numbers of a law of ten points",
+    "unit_log10_m": -10
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s4a.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.next_space",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.wide_solve",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    },
+    {
+      "id": "tiers.chemistry",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S4A_RESULTS.md",
+      "quote": "The kernel solves two N2 at any place, by second order in aug-cc-pVTZ and aug-cc-pVQZ and by what CCSD(T) adds to it in aug-cc-pVDZ."
+    },
+    {
+      "path": "engine/kernel/S4A_RESULTS.md",
+      "quote": "The gas's second virial coefficient is −9.78, −4.07 and +6.72 cm³/mol at 273.15, 300 and 373.15 K"
+    },
+    {
+      "path": "engine/kernel/S4A_RESULTS.md",
+      "quote": "The law leaves 0.0087 kJ/mol rms on places that it has not seen"
+    },
+    {
+      "path": "engine/kernel/S4A_RESULTS.md",
+      "quote": "The machines that solved the places and formed the law looked up no measured value of nitrogen or of air, and none enters the law or stands beside a number here."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the counts, the squares, the levels of each solve and the twelve parts of a pair that stand after a call, in both modules"
+    },
+    {
+      "id": "known",
+      "reads": "a lone N2's field, second order, CCSD and triples in four spaces, beside a published program's"
+    },
+    {
+      "id": "pair",
+      "reads": "the cubes of ten places, beside a published program's on fitted integrals"
+    },
+    {
+      "id": "step",
+      "reads": "what CCSD(T) adds to second order at the same ten places, beside the same program's"
+    },
+    {
+      "id": "apart",
+      "reads": "the whole energy of two N2 200 bohr apart"
+    },
+    {
+      "id": "turned",
+      "reads": "the whole energy of two N2 and of the same two turned as one"
+    },
+    {
+      "id": "held_out",
+      "reads": "what the law leaves on places under 2 kJ/mol, each read by numbers formed on the other nine tenths"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "each module equals `pins4a.json` at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns and the parts of a pair, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4a.json, by holon-kernel-ref's examples/pin4a.rs)",
+            "over": "150 records of eleven scripts on two modules"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "known/published_program",
+      "readers": [
+        {
+          "id": "published_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "In the modules as built 1e-5 in the first, and in the second 1e-6 and 1e-7 in STO-3G (part 8)"
+          },
+          "budget": {
+            "quantity": "a lone N2's energies in the three wider spaces by the first module less a published program's, in hartree: the most",
+            "bound": 1e-05,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "pair/fitted_program",
+      "readers": [
+        {
+          "id": "fitted_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "its cubes within 0.02, for the trial's integrals are fitted ones"
+          },
+          "budget": {
+            "quantity": "the cubes of a place less a published program's, in kJ/mol: the most over ten places",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "pair"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "step/fitted_step",
+      "readers": [
+        {
+          "id": "fitted_step",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "part 2's step within 0.01 kJ/mol at the ten places"
+          },
+          "budget": {
+            "quantity": "CCSD(T)'s step at a place less a published program's, in kJ/mol: the most over ten places",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "step"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "apart/far_apart",
+      "readers": [
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "two N2 200 bohr apart hold under 2e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the energy of two N2 200 bohr apart, in kJ/mol: the most of the limit, the step and the whole",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "turned/same_pair",
+      "readers": [
+        {
+          "id": "same_pair",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "the pair turned as one within 0.03"
+          },
+          "budget": {
+            "quantity": "the energy of a pair less that of the same pair turned as one, in kJ/mol: the most of the limit, the step and the whole",
+            "bound": 0.03,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "held_out/held_places",
+      "readers": [
+        {
+          "id": "held_places",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "0.02 kJ/mol on places held out under 2 kJ/mol"
+          },
+          "budget": {
+            "quantity": "what the law leaves on places held out under 2 kJ/mol, in kJ/mol, rms",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "held_out"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "each module equals `pins4a.json` at every record"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the energies of every solve, the columns and the parts of a pair, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins4a.json, by holon-kernel-ref's examples/pin4a.rs)",
+            "over": "150 records of eleven scripts on two modules"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "published_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "In the modules as built 1e-5 in the first, and in the second 1e-6 and 1e-7 in STO-3G (part 8)"
+          },
+          "budget": {
+            "quantity": "a lone N2's energies in the three wider spaces by the first module less a published program's, in hartree: the most",
+            "bound": 1e-05,
+            "unit": "absolute"
+          },
+          "reads": [
+            "known"
+          ]
+        },
+        {
+          "id": "fitted_program",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "its cubes within 0.02, for the trial's integrals are fitted ones"
+          },
+          "budget": {
+            "quantity": "the cubes of a place less a published program's, in kJ/mol: the most over ten places",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "pair"
+          ]
+        },
+        {
+          "id": "fitted_step",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "part 2's step within 0.01 kJ/mol at the ten places"
+          },
+          "budget": {
+            "quantity": "CCSD(T)'s step at a place less a published program's, in kJ/mol: the most over ten places",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "step"
+          ]
+        },
+        {
+          "id": "far_apart",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "two N2 200 bohr apart hold under 2e-3 kJ/mol"
+          },
+          "budget": {
+            "quantity": "the energy of two N2 200 bohr apart, in kJ/mol: the most of the limit, the step and the whole",
+            "bound": 0.002,
+            "unit": "absolute"
+          },
+          "reads": [
+            "apart"
+          ]
+        },
+        {
+          "id": "same_pair",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "the pair turned as one within 0.03"
+          },
+          "budget": {
+            "quantity": "the energy of a pair less that of the same pair turned as one, in kJ/mol: the most of the limit, the step and the whole",
+            "bound": 0.03,
+            "unit": "absolute"
+          },
+          "reads": [
+            "turned"
+          ]
+        },
+        {
+          "id": "held_places",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/NITROGEN.md",
+            "quote": "0.02 kJ/mol on places held out under 2 kJ/mol"
+          },
+          "budget": {
+            "quantity": "what the law leaves on places held out under 2 kJ/mol, in kJ/mol, rms",
+            "bound": 0.02,
+            "unit": "absolute"
+          },
+          "reads": [
+            "held_out"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S4a on its own two modules: nuclei at rest, each N2 stiff at 2.0851240 bohr; STO-3G and the augmented double, triple and quadruple spaces, declared; the 1s frozen past STO-3G; second order to the quadruple space and CCSD(T) in the double, no core and no light; two closed shells of 10 filled orbitals together past the frozen; the law on places from −1.26 to +15.72 kJ/mol; the gas by the law's pairs alone with the nuclei's first quantum part, 273.15 to 373.15 K; binary64, one operation at a time; the runs of 2026-12-28 on x86-64 Linux, five machines.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "the two modules are their pins, 150 records of 11 scripts"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "known/published_program",
+        "of": "reader",
+        "reader": "published_program"
+      },
+      "bound": {
+        "value": 2e-06,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "In the modules, at moved bars: the first 2.0e-6, 1.5e-6 and 6.7e-7, bar 1e-5"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "pair/fitted_program",
+        "of": "reader",
+        "reader": "fitted_program"
+      },
+      "bound": {
+        "value": 0.0016,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "the cubes within 0.0016 kJ/mol, bar 0.02"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "step/fitted_step",
+        "of": "reader",
+        "reader": "fitted_step"
+      },
+      "bound": {
+        "value": 0.0004,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "the step within 0.0004, bar 0.01"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "apart/far_apart",
+        "of": "reader",
+        "reader": "far_apart"
+      },
+      "bound": {
+        "value": 1.2e-07,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "200 bohr apart it holds 1.2e-7 kJ/mol, bar 2e-3"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "turned/same_pair",
+        "of": "reader",
+        "reader": "same_pair"
+      },
+      "bound": {
+        "value": 1.5e-05,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "the sides exchanged 1.2e-8, bar 1e-3; turned 1.5e-5, bar 0.03"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "held_out/held_places",
+        "of": "reader",
+        "reader": "held_places"
+      },
+      "bound": {
+        "value": 0.0087,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "0.0087 kJ/mol rms held out, bar 0.02"
+        },
+        {
+          "gate": "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants4a.mjs, one edit each; a fault is caught when a test that is green with no fault is red",
+      "planted": 13,
+      "caught": 13,
+      "evidence": [
+        {
+          "path": "engine/kernel/S4A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+          },
+          "quote": "**Every planted fault is caught**: 13 of 13, the brief's eleven and two of them in the second module as well."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "virial_at_ice_point": {
+      "value": -9.78,
+      "unit": "cm^3/mol",
+      "source": {
+        "path": "engine/kernel/S4A_RESULTS.md",
+        "quote": "| whole | −9.78 | −4.07 | +6.72 |"
+      }
+    },
+    "virial_at_warm_room": {
+      "value": -4.07,
+      "unit": "cm^3/mol",
+      "source": {
+        "path": "engine/kernel/S4A_RESULTS.md",
+        "quote": "| whole | −9.78 | −4.07 | +6.72 |"
+      }
+    },
+    "virial_at_steam_point": {
+      "value": 6.72,
+      "unit": "cm^3/mol",
+      "source": {
+        "path": "engine/kernel/S4A_RESULTS.md",
+        "quote": "| whole | −9.78 | −4.07 | +6.72 |"
+      }
+    },
+    "least_of_the_law": {
+      "value": -1.285,
+      "unit": "kJ/mol",
+      "source": {
+        "path": "engine/kernel/S4A_RESULTS.md",
+        "quote": "Its least is −1.285 kJ/mol, two parallel molecules 4.004 Å apart"
+      }
+    },
+    "least_middles": {
+      "value": 4.004,
+      "unit": "angstrom",
+      "source": {
+        "path": "engine/kernel/S4A_RESULTS.md",
+        "quote": "Its least is −1.285 kJ/mol, two parallel molecules 4.004 Å apart"
+      }
+    },
+    "rest_of_a_lone_molecule": {
+      "value": 1.1001,
+      "unit": "angstrom",
+      "source": {
+        "path": "engine/kernel/S4A_RESULTS.md",
+        "quote": "| FA5 where a lone N2 rests by the whole energy | 1.100 Å | 0.003 | 1.1001 |"
+      }
+    }
+  },
+  "not_claimed": [
+    "The limit past aug-cc-pVQZ and CCSD(T) past aug-cc-pVDZ, 0.03 kJ/mol each.",
+    "What quadruples and the inner electrons hold.",
+    "The molecule's own stretch in a pair.",
+    "The law past 16 kJ/mol, where no place stands.",
+    "Three N2 at once.",
+    "Anything of argon or oxygen."
+  ],
+  "owed": [
+    "The cube's air walked with a pull between its molecules: the law of four fifths of it stands here.",
+    "The next pairs of air, oxygen and argon, which want solvers of their own."
+  ]
+}

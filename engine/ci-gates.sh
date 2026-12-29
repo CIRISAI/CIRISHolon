@@ -1025,6 +1025,21 @@ cargo run -q --release -p holon-kernel-ref --example pin4i 2>/dev/null >/dev/nul
   && ok "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (pins4i.sha256; S4i 8 of 8 gates, the gate's own solves of two waters and the cost a quiet-machine run)" \
   || no "the kernel, S4i: the committed kernel_s4i.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4i; cd kernel; sha256sum -c pins4i.sha256; node gate4i.mjs --small)"
 
+# S4a (2026-12-28, build mode; kernel/briefs/NITROGEN.md): two nitrogen molecules, by second order in aug-cc-pVTZ and
+# aug-cc-pVQZ and by what CCSD(T) adds in aug-cc-pVDZ, then a law of the pair and the gas's second virial coefficient.
+# A build, with no stake (kernel/S4A_RESULTS.md; standard/registry/kernel.nitrogen.json). Two modules: S4h's and S4b's
+# texts with nitrogen's shells. The referee's tests are in the holon-kernel-ref tests above. pin4a writes pins4a.json
+# again; pins4a.sha256 holds it, the fragments and the modules, 152,871 and 73,413 bytes, which kernel/build_s4a.sh
+# and kernel/build_s4k.sh build. gate4a.mjs reads ten tests. --small leaves out every solve of two N2 in the wide
+# spaces.
+cargo run -q --release -p holon-kernel-ref --example pin4a 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins4a.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || { a_out=$(cd kernel && node gate4a.mjs --small 2>/dev/null || true); \
+            grep -q '^S4a kernel gates: 10/10 (137 records)$' <<<"$a_out"; }; } \
+  && ok "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (pins4a.sha256; S4a 10 of 10 gates, the solves of two N2 in the wide spaces a quiet-machine run)" \
+  || no "the kernel, S4a: the committed kernel_s4a.wasm and kernel_s4k.wasm meet the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin4a; cd kernel; sha256sum -c pins4a.sha256; node gate4a.mjs --small)"
+
 # S5h (2026-12-26, build mode; kernel/briefs/CELLS.md): the cube's own clock and size of cell. The sound keeps its
 # tick; mass, energy and the push move once a beat, whose length is read from three looks at the cube against the
 # reader's acuity; a beat ends where the surface crosses a layer of composites; and a direction along which every

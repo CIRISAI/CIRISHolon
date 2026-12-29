@@ -1,0 +1,117 @@
+{
+ "what": "the law of two N2, kJ/mol by r in angstrom: these numbers times the functions that they name, summed over the pairs of points, five a molecule: its atoms at the half length, two at 1.35 of it, the middle; the powers damped at 2.2 r; the charges are +1 a point and -2 on the middle",
+ "modules": [
+  "ce075de79ac853e4c28f6e2a4ce9fe08999c2fafcc3da4aab8ce0423b2b2c49e",
+  "b27c7b98a1edf52e6869dd1562d560998b298b62f6bad90e728ce4e91738587f"
+ ],
+ "length": 1.103400102706907,
+ "ridge": 1e-8,
+ "places": 332,
+ "numbers": [
+  [
+   "atom-atom exp(-2.4 r)",
+   3240.6084186882904
+  ],
+  [
+   "atom-atom exp(-3.4 r)",
+   -14388.305556358295
+  ],
+  [
+   "atom-atom -1/r^6",
+   5801.147626410347
+  ],
+  [
+   "atom-added exp(-2.4 r)",
+   -4111.335568327597
+  ],
+  [
+   "atom-added exp(-3.4 r)",
+   -6752.411884293689
+  ],
+  [
+   "atom-added -1/r^6",
+   1323.7450992263393
+  ],
+  [
+   "atom-middle exp(-2.4 r)",
+   8921.097368470077
+  ],
+  [
+   "atom-middle exp(-3.4 r)",
+   -66844.83910062419
+  ],
+  [
+   "atom-middle -1/r^6",
+   732.4631185037468
+  ],
+  [
+   "added-added exp(-2.4 r)",
+   1571.8047743009638
+  ],
+  [
+   "added-added exp(-3.4 r)",
+   56224.4000159392
+  ],
+  [
+   "added-added -1/r^6",
+   -2053.7687225424097
+  ],
+  [
+   "added-middle exp(-2.4 r)",
+   -2798.9842669960435
+  ],
+  [
+   "added-middle exp(-3.4 r)",
+   96453.99618005959
+  ],
+  [
+   "added-middle -1/r^6",
+   -2554.683310850694
+  ],
+  [
+   "middle-middle exp(-2.4 r)",
+   -21898.24007992813
+  ],
+  [
+   "middle-middle exp(-3.4 r)",
+   232990.8947193972
+  ],
+  [
+   "middle-middle -1/r^6",
+   -14093.029473678249
+  ],
+  [
+   "atom-atom -1/r^8",
+   -40726.17160872625
+  ],
+  [
+   "atom-middle -1/r^8",
+   8639.039365615019
+  ],
+  [
+   "middle-middle -1/r^8",
+   152437.14109073015
+  ],
+  [
+   "charges atom atom",
+   7197.50516205623
+  ],
+  [
+   "charges atom added",
+   -4656.529232926205
+  ],
+  [
+   "charges added added",
+   3050.889232694488
+  ]
+ ],
+ "least": {
+  "energy": -1.2849782950817534,
+  "at": [
+   4.003916931152344,
+   2.263357667126928,
+   -0.8782365123417717,
+   1.2318161558162476e-7
+  ]
+ }
+}

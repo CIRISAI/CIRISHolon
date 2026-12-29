@@ -68,6 +68,9 @@
 //! **The codes.** 1 and 2 the words, 3 the side, 4 the place, 5 no electron, 7 a pivot of the overlap under 1e-8, 9
 //! no shape in 12 steps, 11 past a limit or an odd electron, 12 a mean field and 13 amplitudes not settled in 100
 //! steps.
+//!
+//! **Nitrogen.** `S4K` is tier S4a's second module (`kernel/briefs/NITROGEN.md`, Brief 44), `src_s4k/`: S4b's limits
+//! and nitrogen's shells after the last of the older ones. Where a tier's limits hold none the charge 7 is refused.
 
 use crate::amps4::{amps, Work};
 use crate::atom4::exp_k;
@@ -99,6 +102,8 @@ pub struct Limits {
     pub shells: usize,
     pub blocks: usize,
     pub room: usize,
+    /// Nitrogen's shells by `b_basis`, none where the tier refuses the charge 7.
+    pub nitrogen: &'static [&'static [Shell]],
 }
 pub const S4B: Limits = Limits {
     functions: FUNCTIONS,
@@ -108,9 +113,12 @@ pub const S4B: Limits = Limits {
     shells: SHELLS,
     blocks: BLOCKS,
     room: ROOM,
+    nitrogen: &[],
 };
 /// S4w's second module: one water's electrons in the functions of three leave 118 empty and one frozen.
 pub const S4C: Limits = Limits { empty: 118, active: 122, ..S4B };
+/// Tier S4a's second module (`kernel/briefs/NITROGEN.md`, Brief 44), whose text is `src_s4k/`: S4b's, with nitrogen.
+pub const S4K: Limits = Limits { nitrogen: NITROGEN.split_at(2).0, ..S4B };
 /// The steps a mean field takes at the most, and the steps it combines.
 pub const STEPS: i32 = 100;
 pub const RING: usize = 8;
@@ -199,6 +207,94 @@ pub const SPACES: [[&[Shell]; 2]; 2] = [
             (2, 1, 1, &[1.185, 1.0], [0.0, 0.0]),
             (2, 1, 1, &[0.332, 1.0], [0.0, 0.0]),
         ],
+    ],
+];
+
+/// Nitrogen's shells in STO-3G, aug-cc-pVDZ, aug-cc-pVTZ and aug-cc-pVQZ, as `SPACES` has oxygen's: the published
+/// numbers to every printed digit, in the general contraction, without the members that also stand alone. They are
+/// the basis_set_exchange package's, 0.12, and oxygen's read the same way are `SPACES`' own. The start gives the 1s
+/// and the 2s two electrons and each 2p function one. S4k reads the first two and S4a all four.
+pub const NITROGEN: [&[Shell]; 4] = [
+    &[
+        (0, 1, 3, &[99.10616896, 18.05231239, 4.885660238, 0.1543289673, 0.5353281423, 0.4446345422], [2.0, 0.0]),
+        (0, 1, 3, &[3.780455879, 0.8784966449, 0.2857143744, -0.09996722919, 0.3995128261, 0.7001154689], [2.0, 0.0]),
+        (1, 1, 3, &[3.780455879, 0.8784966449, 0.2857143744, 0.155916275, 0.6076837186, 0.3919573931], [1.0, 0.0]),
+    ],
+    &[
+        (
+            0,
+            2,
+            8,
+            &[
+                9046.0, 1357.0, 309.3, 87.73, 28.56, 10.21, 3.838, 0.7466, // the exponents
+                0.0007, 0.005389, 0.027406, 0.103207, 0.278723, 0.44854, 0.278238, 0.01544, // 1s
+                -0.000153, -0.001208, -0.005992, -0.024544, -0.067459, -0.158078, -0.121831, 0.549003, // 2s
+            ],
+            [2.0, 2.0],
+        ),
+        (0, 1, 1, &[0.2248, 1.0], [0.0, 0.0]),
+        (0, 1, 1, &[0.06124, 1.0], [0.0, 0.0]),
+        (1, 1, 3, &[13.55, 2.917, 0.7973, 0.039919, 0.217169, 0.510319], [1.0, 0.0]),
+        (1, 1, 1, &[0.2185, 1.0], [0.0, 0.0]),
+        (1, 1, 1, &[0.05611, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.817, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.23, 1.0], [0.0, 0.0]),
+    ],
+    &[
+        (
+            0,
+            2,
+            8,
+            &[
+                11420.0, 1712.0, 389.3, 110.0, 35.57, 12.54, 4.644, 0.5118, // the exponents
+                0.000523, 0.004045, 0.020775, 0.080727, 0.233074, 0.433501, 0.347472, -0.008508, // 1s
+                -0.000115, -0.000895, -0.004624, -0.018528, -0.057339, -0.132076, -0.17251, 0.599944, // 2s
+            ],
+            [2.0, 2.0],
+        ),
+        (0, 1, 1, &[1.293, 1.0], [0.0, 0.0]),
+        (0, 1, 1, &[0.1787, 1.0], [0.0, 0.0]),
+        (0, 1, 1, &[0.0576, 1.0], [0.0, 0.0]),
+        (1, 1, 3, &[26.63, 5.948, 1.742, 0.01467, 0.091764, 0.298683], [1.0, 0.0]),
+        (1, 1, 1, &[0.555, 1.0], [0.0, 0.0]),
+        (1, 1, 1, &[0.1725, 1.0], [0.0, 0.0]),
+        (1, 1, 1, &[0.0491, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[1.654, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.469, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.151, 1.0], [0.0, 0.0]),
+        (3, 1, 1, &[1.093, 1.0], [0.0, 0.0]),
+        (3, 1, 1, &[0.364, 1.0], [0.0, 0.0]),
+    ],
+    &[
+        (
+            0,
+            2,
+            9,
+            &[
+                45840.0, 6868.0, 1563.0, 442.4, 144.3, 52.18, 20.34, 8.381, 3.529, // the exponents
+                0.000092, 0.000717, 0.003749, 0.015532, 0.053146, 0.146787, 0.304663, 0.397684, 0.217641, // 1s
+                -0.00002, -0.000159, -0.000824, -0.003478, -0.011966, -0.035388, -0.080077, -0.146722, -0.11636, // 2s
+            ],
+            [2.0, 2.0],
+        ),
+        (0, 1, 1, &[1.054, 1.0], [0.0, 0.0]),
+        (0, 1, 1, &[0.4118, 1.0], [0.0, 0.0]),
+        (0, 1, 1, &[0.1552, 1.0], [0.0, 0.0]),
+        (0, 1, 1, &[0.05464, 1.0], [0.0, 0.0]),
+        (1, 1, 3, &[49.33, 11.37, 3.435, 0.005533, 0.037962, 0.149028], [1.0, 0.0]),
+        (1, 1, 1, &[1.182, 1.0], [0.0, 0.0]),
+        (1, 1, 1, &[0.4173, 1.0], [0.0, 0.0]),
+        (1, 1, 1, &[0.1428, 1.0], [0.0, 0.0]),
+        (1, 1, 1, &[0.04402, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[2.837, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.968, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.335, 1.0], [0.0, 0.0]),
+        (2, 1, 1, &[0.111, 1.0], [0.0, 0.0]),
+        (3, 1, 1, &[2.027, 1.0], [0.0, 0.0]),
+        (3, 1, 1, &[0.685, 1.0], [0.0, 0.0]),
+        (3, 1, 1, &[0.245, 1.0], [0.0, 0.0]),
+        (4, 1, 1, &[1.427, 1.0], [0.0, 0.0]),
+        (4, 1, 1, &[0.559, 1.0], [0.0, 0.0]),
     ],
 ];
 
@@ -616,7 +712,7 @@ pub struct Wide4 {
     /// function's scale in it. The shells of a space's element: the first and how many; a shell's order, functions
     /// along the radius, Gaussians, first number, and the electrons its functions take at the start.
     pub boys: Vec<f64>,
-    of: [[[usize; 2]; 2]; 2],
+    of: [[[usize; 2]; 3]; 2],
     kept: Vec<[usize; 4]>,
     given: Vec<[f64; 2]>,
     /// The nuclei by side: charge, and three coordinates each.
@@ -688,6 +784,15 @@ impl Default for Wide4 {
     }
 }
 
+/// The place of a nucleus's charge among the elements: hydrogen, oxygen, nitrogen.
+pub fn element(z: i32) -> usize {
+    match z {
+        7 => 2,
+        1 => 0,
+        _ => 1,
+    }
+}
+
 /// `v` holds `n` zeros.
 fn clear(v: &mut Vec<f64>, n: usize) {
     v.clear();
@@ -708,7 +813,7 @@ impl Wide4 {
             field: [0.0; 6],
             tab: tables(),
             boys: vec![],
-            of: [[[0; 2]; 2]; 2],
+            of: [[[0; 2]; 3]; 2],
             kept: vec![],
             given: vec![],
             count: [0; SIDES],
@@ -821,44 +926,55 @@ impl Wide4 {
         for s in 0..2 {
             for z in 0..2 {
                 self.of[s][z] = [self.kept.len(), SPACES[s][z].len()];
-                for &(l, nc, np, x, given) in SPACES[s][z] {
-                    let o = self.boys.len();
-                    self.kept.push([l, nc, np, o]);
-                    self.given.push(given);
-                    for i in 0..np {
-                        self.boys.push(x[i]);
-                    }
-                    for k in 0..nc {
-                        let c = o + (np * (k + 1));
-                        for i in 0..np {
-                            let a = x[i];
-                            let u = (a * TWO_PI).sqrt();
-                            let mut d = x[(np * (k + 1)) + i] * (u * u.sqrt());
-                            if l == 1 {
-                                d = d * (2.0 * a.sqrt());
-                            } else if l == 2 {
-                                d = d * (4.0 * a);
-                            }
-                            self.boys.push(d);
-                        }
-                        let mut raw = 0.0;
-                        for i in 0..np {
-                            for j in 0..np {
-                                let p = x[i] + x[j];
-                                let q = PI / p;
-                                let mut s = q * q.sqrt();
-                                for _ in 0..l {
-                                    s = s / (p + p);
-                                }
-                                raw = raw + ((self.boys[c + i] * self.boys[c + j]) * s);
-                            }
-                        }
-                        let k = 1.0 / raw.sqrt();
-                        for i in 0..np {
-                            self.boys[c + i] = self.boys[c + i] * k;
-                        }
-                    }
+                for shell in SPACES[s][z] {
+                    self.lay_shell(shell);
                 }
+            }
+        }
+        for (s, shells) in self.limits.nitrogen.iter().enumerate() {
+            self.of[s][2] = [self.kept.len(), shells.len()];
+            for shell in *shells {
+                self.lay_shell(shell);
+            }
+        }
+    }
+
+    /// One shell after the last: its row, the start's electrons, its numbers.
+    fn lay_shell(&mut self, &(l, nc, np, x, given): &Shell) {
+        let o = self.boys.len();
+        self.kept.push([l, nc, np, o]);
+        self.given.push(given);
+        for i in 0..np {
+            self.boys.push(x[i]);
+        }
+        for k in 0..nc {
+            let c = o + (np * (k + 1));
+            for i in 0..np {
+                let a = x[i];
+                let u = (a * TWO_PI).sqrt();
+                let mut d = x[(np * (k + 1)) + i] * (u * u.sqrt());
+                if l == 1 {
+                    d = d * (2.0 * a.sqrt());
+                } else if l == 2 {
+                    d = d * (4.0 * a);
+                }
+                self.boys.push(d);
+            }
+            let mut raw = 0.0;
+            for i in 0..np {
+                for j in 0..np {
+                    let p = x[i] + x[j];
+                    let q = PI / p;
+                    let mut s = q * q.sqrt();
+                    for _ in 0..l {
+                        s = s / (p + p);
+                    }
+                    raw = raw + ((self.boys[c + i] * self.boys[c + j]) * s);
+                }
+            }
+            let k = 1.0 / raw.sqrt();
+            for i in 0..np {
+                self.boys[c + i] = self.boys[c + i] * k;
             }
         }
     }
@@ -870,14 +986,15 @@ impl Wide4 {
     }
 
     /// The charge of a nucleus from its words, or a refusal's code, negative: 1 where they do not close to it, 2
-    /// where it is neither hydrogen nor oxygen. The nucleus's electrons are as many.
-    fn words(z: i32, a: i32) -> i32 {
+    /// where it is neither hydrogen nor oxygen, nor nitrogen where the limits have its shells. The nucleus's
+    /// electrons are as many.
+    fn words(&self, z: i32, a: i32) -> i32 {
         let mut c = Closed3::default();
         if c.nucleus(z, a) == 0 {
             return -1;
         }
         let charge = c.q6 / 6;
-        if (charge != 1) && (charge != 8) {
+        if (charge != 1) && (charge != 8) && ((charge != 7) || self.limits.nitrogen.is_empty()) {
             return -2;
         }
         charge
@@ -886,7 +1003,7 @@ impl Wide4 {
     /// `e_atom` on side 0, `p_atom` on sides 0 and 1, `t_atom` on 0 to 2: `sides` is how many the call knows. The
     /// index of the nucleus on its side, or -1.
     pub fn atom(&mut self, sides: i32, side: i32, z: i32, a: i32, x: f64, y: f64, w: f64) -> i32 {
-        let charge = Self::words(z, a);
+        let charge = self.words(z, a);
         if charge < 0 {
             return self.refuse(-charge, -1);
         }
@@ -942,7 +1059,7 @@ impl Wide4 {
                         heavy += 1;
                     }
                 }
-                let [first, many] = self.of[self.basis][if z > 1 { 1 } else { 0 }];
+                let [first, many] = self.of[self.basis][element(z)];
                 for k in first..first + many {
                     if s < self.limits.shells {
                         self.sh[s] = [m, k, n];
@@ -1942,6 +2059,16 @@ impl Wide4 {
 
     // ---------------------------------------------------------------- the calls
 
+    /// The shells and the rows of every nucleus that stands, and no solve: 0, or the code of a refusal. For a test.
+    pub fn lay_numbers(&mut self) -> i32 {
+        let here = (0..SIDES).filter(|&s| self.count[s] > 0).map(|s| 1 << s).sum();
+        let code = self.lay_shells(here, here);
+        if code == 0 {
+            self.lay_rows();
+        }
+        code
+    }
+
     /// `b_field`: every charge `q` at `r` takes the energy `-q (F r) - (q / 2) sum of G_k r_k^2`, until the next
     /// `init`.
     pub fn lay_field(&mut self, field: [f64; 6]) {
@@ -2030,11 +2157,11 @@ impl Wide4 {
     /// fields, `2^-8` along x and along y, along z and against it, and each `G` both ways; then at rest. Side 0 holds
     /// its three nuclei from there on and the other sides none.
     pub fn bent(&mut self, za: i32, aa: i32, zb: i32, ab: i32, x0: f64, z0: f64) -> i32 {
-        let ca = Self::words(za, aa);
+        let ca = self.words(za, aa);
         if ca < 0 {
             return self.refuse(-ca, 0);
         }
-        let cb = Self::words(zb, ab);
+        let cb = self.words(zb, ab);
         if cb < 0 {
             return self.refuse(-cb, 0);
         }
@@ -2518,6 +2645,58 @@ pub fn scripts_w() -> Vec<(&'static str, Vec<Call>)> {
     out
 }
 
+/// A lone N2 along z, 2.0851240 bohr long: the mean length of its lowest vibration (`NITROGEN.md`, choice 4).
+pub fn lone_n2() -> Vec<At> {
+    vec![(0, 7, 14, [0.0, 0.0, -1.0425620]), (0, 7, 14, [0.0, 0.0, 1.0425620])]
+}
+
+/// Place 302 of `water_runs/air/pairs_N2_N2.json`: two N2, their middles 3.643 angstrom apart.
+pub fn two_n2() -> Vec<At> {
+    vec![
+        (0, 7, 14, [-0.4556888, -0.8732238, 0.3417066]),
+        (0, 7, 14, [0.4556888, 0.8732238, -0.3417066]),
+        (1, 7, 14, [0.7452835, -0.7288924, 6.8690841]),
+        (1, 7, 14, [-0.7452835, 0.7288924, 6.8976403]),
+    ]
+}
+
+/// A hydrogen, a nitrogen and an oxygen, out of line: the three elements in one solve, 16 electrons.
+pub fn mixed() -> Vec<At> {
+    vec![(0, 1, 1, [1.7, 0.9, -0.4]), (0, 7, 14, [0.1, -0.2, 0.3]), (0, 8, 16, [-1.1, 0.8, 1.9])]
+}
+
+/// The scripts of `NITROGEN.md`'s B3 on S4k's limits. The last is place 302 whole.
+pub fn scripts_k() -> Vec<(&'static str, Vec<Call>)> {
+    use Call::*;
+    let mut out = Vec::new();
+    for (name, m) in [("lone", lone_n2()), ("mixed", mixed())] {
+        let mut c = Vec::new();
+        for basis in 0..2 {
+            c.push(Basis(basis));
+            lay(&mut c, 'e', &m, 0);
+        }
+        out.push((name, c));
+    }
+    // two N2 in STO-3G, both ways, as they are and with the sides exchanged
+    let mut c = vec![Basis(0)];
+    lay(&mut c, 'p', &two_n2(), 4);
+    let turned: Vec<At> = two_n2().iter().map(|&(s, z, a, r)| (1 - s, z, a, r)).collect();
+    lay(&mut c, 'p', &turned, 4);
+    out.push(("pair", c));
+    // 6 and 9 have no row, 2; a lone nitrogen is an odd electron, 11; three N2 in STO-3G have 21 filled, 11
+    let n = |s: i32, z: i32, a: i32, w: f64| Atom('t', (s, z, a, [0.0, 0.0, w]));
+    let mut c = vec![Basis(1), n(0, 6, 12, 0.0), n(0, 9, 19, 0.0), n(0, 7, 0, 0.0), n(0, 7, 6, 0.0)];
+    c.extend([n(0, 7, 513, 0.0), n(3, 7, 14, 0.0), n(0, 7, 14, 0.0), Solve('e', 0), Basis(0)]);
+    c.extend((0..6).map(|i| n(i / 2, 7, 14, (6.0 * f64::from(i / 2)) + (2.1 * f64::from(i % 2)))));
+    c.push(Solve('t', 0));
+    out.push(("refuse", c));
+    let mut c = vec![Basis(1), Reach(3)];
+    c.extend(two_n2().iter().map(|&n| Atom('p', n)));
+    c.push(Solve('p', 4));
+    out.push(("place", c));
+    out
+}
+
 /// Run one call; one that returns nothing has 0 in its record.
 pub fn run(k: &mut Wide4, c: Call) -> i32 {
     match c {
@@ -2661,69 +2840,101 @@ pub const PARTS: [(&str, usize); 14] = [
     ("at", 0x1300),
 ];
 
+/// S4k's, `98b_table4k.wat`: S4b's index tables where S4b has them, and behind them the four parts that grow with
+/// nitrogen: 140 declared numbers, 28 shells, three elements a space. S4b's own places of the four hold 0.
+pub const PARTS_K: [(&str, usize); 14] = {
+    let mut p = PARTS;
+    p[0].1 = 0x1590;
+    p[1].1 = 0x19F0;
+    p[3].1 = 0x1BB0;
+    p[4].1 = 0x1D70;
+    p
+};
+
 /// The table's bytes; what is between the parts is 0.
 pub fn table_bytes() -> Vec<u8> {
+    bytes_of(&S4B, &PARTS)
+}
+
+/// The bytes of a tier's table. Nitrogen's shells come after the last of the older ones.
+pub fn bytes_of(limits: &Limits, places: &[(&str, usize); 14]) -> Vec<u8> {
     let t = tables();
-    let mut b = vec![0u8; PARTS[13].1 + t.at.len()];
+    let nitrogen = limits.nitrogen;
+    let end = if nitrogen.is_empty() { places[13].1 + t.at.len() } else { places[4].1 + 48 };
+    let mut b = vec![0u8; end];
     let mut put = |o: usize, v: &[u8]| b[o..o + v.len()].copy_from_slice(v);
-    let (mut number, mut shell, mut element) = (0usize, 0usize, 0usize);
-    for s in 0..2 {
-        for z in 0..2 {
-            for (k, v) in [shell, SPACES[s][z].len()].iter().enumerate() {
-                put((PARTS[4].1 + (8 * element)) + (4 * k), &(*v as u32).to_le_bytes());
+    let (mut number, mut shell) = (0usize, 0usize);
+    // a space's elements stand side by side, three where the limits have nitrogen
+    let wide = if nitrogen.is_empty() { 2 } else { 3 };
+    let older = (0..4).map(|e| ((wide * (e / 2)) + (e % 2), SPACES[e / 2][e % 2]));
+    for (element, shells) in older.chain(nitrogen.iter().enumerate().map(|(s, &l)| ((wide * s) + 2, l))) {
+        for (k, v) in [shell, shells.len()].iter().enumerate() {
+            put((places[4].1 + (8 * element)) + (4 * k), &(*v as u32).to_le_bytes());
+        }
+        for &(l, nc, np, x, given) in shells {
+            for (k, v) in [l, nc, np, number].iter().enumerate() {
+                put((places[3].1 + (16 * shell)) + (4 * k), &(*v as u32).to_le_bytes());
             }
-            element += 1;
-            for &(l, nc, np, x, given) in SPACES[s][z] {
-                for (k, v) in [l, nc, np, number].iter().enumerate() {
-                    put((PARTS[3].1 + (16 * shell)) + (4 * k), &(*v as u32).to_le_bytes());
-                }
-                for k in 0..2 {
-                    put((PARTS[1].1 + (16 * shell)) + (8 * k), &given[k].to_le_bytes());
-                }
-                for v in x {
-                    put(8 * number, &v.to_le_bytes());
-                    number += 1;
-                }
-                shell += 1;
+            for k in 0..2 {
+                put((places[1].1 + (16 * shell)) + (8 * k), &given[k].to_le_bytes());
             }
+            for v in x {
+                put((places[0].1) + (8 * number), &v.to_le_bytes());
+                number += 1;
+            }
+            shell += 1;
         }
     }
     for c in 0..9 {
         for k in 0..3 {
-            put((PARTS[2].1 + (24 * c)) + (8 * k), &FACTOR[c][k].to_le_bytes());
+            put((places[2].1 + (24 * c)) + (8 * k), &FACTOR[c][k].to_le_bytes());
         }
-        put(PARTS[7].1 + c, &[TERMS[c] as u8]);
+        put(places[7].1 + c, &[TERMS[c] as u8]);
         for k in 0..9 {
-            put((PARTS[8].1 + (9 * c)) + k, &[POWER[c][k] as u8]);
+            put((places[8].1 + (9 * c)) + k, &[POWER[c][k] as u8]);
         }
     }
     for k in 0..10 {
         for i in 0..6 {
-            put((PARTS[5].1 + (24 * k)) + (4 * i), &(t.kind[k][i] as u32).to_le_bytes());
+            put((places[5].1 + (24 * k)) + (4 * i), &(t.kind[k][i] as u32).to_le_bytes());
         }
         for i in 0..4 {
-            put((PARTS[6].1 + (4 * k)) + i, &[KINDS[k][i] as u8]);
+            put((places[6].1 + (4 * k)) + i, &[KINDS[k][i] as u8]);
         }
     }
     for k in 0..165 {
-        put(PARTS[9].1 + (3 * k), &t.herm[k]);
-        put(PARTS[10].1 + (4 * k), &t.rec[k]);
+        put(places[9].1 + (3 * k), &t.herm[k]);
+        put(places[10].1 + (4 * k), &t.rec[k]);
     }
-    put(PARTS[11].1, &t.add);
-    put(PARTS[12].1, &t.count);
-    put(PARTS[13].1, &t.at);
+    put(places[11].1, &t.add);
+    put(places[12].1, &t.count);
+    put(places[13].1, &t.at);
     b
 }
 
 /// `engine/kernel/src_s4b/98b_table4b.wat`.
 pub fn table_wat() -> String {
-    let mut out = String::from(
+    wat_of(
         ";; generated by holon-kernel-ref examples/pin4b.rs: STO-3G and aug-cc-pVDZ for hydrogen and oxygen as \
          published, and the \
          index tables of wide4.rs, laid out as its TABLE_AT says\n",
-    );
+        &table_bytes(),
+    )
+}
+
+/// `engine/kernel/src_s4k/98b_table4k.wat`.
+pub fn table_wat_k() -> String {
+    wat_of(
+        ";; generated by holon-kernel-ref examples/pin4a.rs: STO-3G and aug-cc-pVDZ for hydrogen, oxygen and \
+         nitrogen as published, and the index tables of wide4.rs, laid out as its PARTS_K says\n",
+        &bytes_of(&S4K, &PARTS_K),
+    )
+}
+
+fn wat_of(head: &str, bytes: &[u8]) -> String {
+    let mut out = String::from(head);
     out.push_str(&format!("(data (i32.const 0x{TABLE_AT:X}) \""));
-    for v in table_bytes() {
+    for v in bytes {
         out.push_str(&format!("\\{v:02x}"));
     }
     out.push_str("\")\n");

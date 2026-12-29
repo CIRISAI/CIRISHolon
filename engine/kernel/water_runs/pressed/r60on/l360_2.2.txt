@@ -1,1 +1,8 @@
 l360_2.2: liquid, 588 waters, 360 K, 2.2 GPa, a 3.35, 7 x 7 x 6, seed 587, 5 fs, spread, settled 0.7 ps
+   1.0 ps  walls 2.257 sides 2.293 GPa  middle 1.3559 layers 1.3550 g/cm3  height 21.444 A  -40.623 kJ/mol  360.0 K  order 0.12 0.16 0.10 0.14 0.14 0.10 0.07 0.09 0.11 0.10  33 s
+   2.0 ps  walls 2.222 sides 2.089 GPa  middle 1.3404 layers 1.3353 g/cm3  height 21.470 A  -40.448 kJ/mol  360.1 K  order 0.10 0.06 0.19 0.19 0.12 0.19 0.03 0.19 0.18 0.07  48 s
+   3.0 ps  walls 2.250 sides 2.079 GPa  middle 1.3199 layers 1.3368 g/cm3  height 21.526 A  -40.362 kJ/mol  360.1 K  order 0.13 0.22 0.12 0.21 0.10 0.06 0.19 0.07 0.18 0.15  63 s
+   4.0 ps  walls 2.241 sides 2.067 GPa  middle 1.3281 layers 1.3347 g/cm3  height 21.559 A  -40.336 kJ/mol  364.2 K  order 0.18 0.16 0.04 0.10 0.17 0.10 0.17 0.20 0.16 0.14  82 s
+   5.0 ps  walls 2.125 sides 2.093 GPa  middle 1.3486 layers 1.3416 g/cm3  height 21.499 A  -40.470 kJ/mol  358.6 K  order 0.11 0.14 0.09 0.19 0.19 0.17 0.16 0.10 0.07 0.19  108 s
+   6.0 ps  walls 2.215 sides 2.093 GPa  middle 1.3518 layers 1.3328 g/cm3  height 21.446 A  -40.569 kJ/mol  357.4 K  order 0.21 0.13 0.09 0.17 0.14 0.07 0.11 0.16 0.03 0.23  133 s
+ended

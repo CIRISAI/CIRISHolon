@@ -293,3 +293,6 @@ vi-p29 step: 363.48 s, 3.16 GB; 291 done, 23 left, 98 min
 l5-p31 step: 350.59 s, 3.16 GB; 292 done, 22 left, 99 min
 l5-p33 step: 348.13 s, 3.16 GB; 293 done, 21 left, 99 min
 vii-t51 deep: 263.4 s, 1.27 GB; 294 done, 20 left, 101 min
+l5-t16 deep: 275.05 s, 1.27 GB; 295 done, 19 left, 103 min
+vi-p33 step: 367.2 s, 3.15 GB; 296 done, 18 left, 104 min
+vii-p32 step: 375.27 s, 3.15 GB; 297 done, 17 left, 105 min

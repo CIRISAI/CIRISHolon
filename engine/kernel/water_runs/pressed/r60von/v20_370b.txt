@@ -1,2 +1,8 @@
 v20_370b: front6, 960 waters, 370 K, 2 GPa, a 6.1287 c 5.6464, 4 x 4 x 3 x 2, seed 314, 5 fs, spread, settled 0.3 ps
    1.0 ps  walls 2.103 sides NaN GPa  middle 1.3487 layers NaN g/cm3  height 33.390 A  -42.109 kJ/mol  371.7 K  order 0.12 0.34 0.45 0.46 0.25 0.08 0.09 0.09 0.06 0.03  71 s
+   2.0 ps  walls 2.074 sides NaN GPa  middle 1.3417 layers NaN g/cm3  height 33.469 A  -42.076 kJ/mol  371.6 K  order 0.08 0.36 0.46 0.48 0.24 0.07 0.10 0.10 0.12 0.10  102 s
+   3.0 ps  walls 2.122 sides NaN GPa  middle 1.3472 layers NaN g/cm3  height 33.571 A  -42.039 kJ/mol  366.4 K  order 0.07 0.27 0.43 0.50 0.17 0.13 0.06 0.11 0.10 0.08  142 s
+   4.0 ps  walls 2.005 sides NaN GPa  middle 1.3389 layers NaN g/cm3  height 33.620 A  -41.940 kJ/mol  372.4 K  order 0.11 0.31 0.48 0.40 0.14 0.10 0.12 0.06 0.09 0.08  186 s
+   5.0 ps  walls 1.967 sides NaN GPa  middle 1.3375 layers NaN g/cm3  height 33.604 A  -41.608 kJ/mol  372.0 K  order 0.07 0.29 0.46 0.42 0.18 0.08 0.10 0.11 0.07 0.06  230 s
+   6.0 ps  walls 1.983 sides NaN GPa  middle 1.3455 layers NaN g/cm3  height 33.544 A  -41.793 kJ/mol  368.6 K  order 0.07 0.33 0.42 0.48 0.21 0.06 0.07 0.08 0.08 0.09  274 s
+   7.0 ps  walls 1.939 sides NaN GPa  middle 1.3420 layers NaN g/cm3  height 33.504 A  -41.781 kJ/mol  368.6 K  order 0.11 0.22 0.47 0.44 0.13 0.13 0.11 0.10 0.09 0.10  319 s

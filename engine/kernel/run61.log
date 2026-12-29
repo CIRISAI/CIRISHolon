@@ -267,3 +267,7 @@ vi-p11 step: 395.3 s, 3.15 GB; 265 done, 49 left, 64 min
 l2-p12 step: 380.95 s, 3.16 GB; 266 done, 48 left, 65 min
 vii-t19 deep: 272.34 s, 1.27 GB; 267 done, 47 left, 66 min
 l5-p14 step: 370.06 s, 3.16 GB; 268 done, 46 left, 67 min
+l2-t09 deep: 268.35 s, 1.27 GB; 269 done, 45 left, 70 min
+vii-p13 step: 352.11 s, 3.16 GB; 270 done, 44 left, 70 min
+vi-t08 deep: 267.88 s, 1.27 GB; 271 done, 43 left, 71 min
+vii-t22 deep: 262.38 s, 1.27 GB; 272 done, 42 left, 71 min

@@ -1,1 +1,8 @@
 vi6_240_0.8_2: vi, 960 waters, 240 K, 0.8 GPa, a 6.1502 c 5.6662, 4 x 4 x 3 x 2, seed 320, 5 fs, spread, settled 1.5 ps
+   1.0 ps  walls 0.808 sides 1.089 GPa  1.3758 g/cm3  gap 33.587 A  V -48.632 wall 0.034 K 3.671 E -38.941 kJ/mol  241.0 K  far 0.0816 A2 turn 0.959  Vs-V 3.786 phi 0.373  100 s
+   2.0 ps  walls 0.825 sides 1.038 GPa  1.3677 g/cm3  gap 33.779 A  V -48.688 wall 0.036 K 3.638 E -39.028 kJ/mol  237.7 K  far 0.0828 A2 turn 0.959  Vs-V 3.752 phi 0.368  130 s
+   3.0 ps  walls 0.821 sides 1.061 GPa  1.3675 g/cm3  gap 33.783 A  V -48.706 wall 0.035 K 3.647 E -39.038 kJ/mol  240.1 K  far 0.0833 A2 turn 0.959  Vs-V 3.768 phi 0.365  159 s
+   4.0 ps  walls 0.813 sides 1.024 GPa  1.3643 g/cm3  gap 33.860 A  V -48.685 wall 0.035 K 3.633 E -39.030 kJ/mol  238.4 K  far 0.0917 A2 turn 0.959  Vs-V 3.781 phi 0.364  194 s
+   5.0 ps  walls 0.799 sides 1.021 GPa  1.3659 g/cm3  gap 33.829 A  V -48.738 wall 0.034 K 3.647 E -39.071 kJ/mol  240.9 K  far 0.0826 A2 turn 0.959  Vs-V 3.757 phi 0.364  226 s
+   6.0 ps  walls 0.792 sides 1.076 GPa  1.3727 g/cm3  gap 33.793 A  V -48.686 wall 0.034 K 3.654 E -39.012 kJ/mol  240.6 K  far 0.0843 A2 turn 0.959  Vs-V 3.794 phi 0.365  260 s
+ended

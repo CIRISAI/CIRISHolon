@@ -7,4 +7,7 @@ the walk's two walls under the page's law, digest `0xaa5b41eeeec36cc5`. The usag
 again. `lists/fronts56.txt`, `lists/ices57.txt`, `lists/fronts58.txt` and `lists/liquids59.txt` are the shares of four
 machines. `bash go_tie.sh [N]` sets ice VI and ice VII beside each other by their free energies at 300 K: four walks at
 2.3 GPa (`lists/ices60.txt`), the crystals at rest, every way that their waters can move (`count.mjs`, `count_sum.py`,
-which reads its springs with numpy) and twenty walks between walls held in place.
+which reads its springs with numpy) and twenty walks between walls held in place. `bash go_on.sh FROM OUT [N]` takes the
+liquids of FROM 6 ps further: `press7.mjs` steers a liquid's walls too hard where the slab is thick or the push is low,
+the push swings from one look to the next and the rows read every second look, so the push that they print is not the
+mean one (`go_on.mjs` says how). `r0/` holds the last places of the thin liquids that this list goes on from.

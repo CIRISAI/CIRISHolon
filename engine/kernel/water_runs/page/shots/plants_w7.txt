@@ -1,16 +1,34 @@
-ok    clean copy: the check passes on W7a, W7b, W7c, W8
+ok    clean copy: the check passes on W7a, W7b, W8, W7d
 ok    one byte of the molecules' kernel is changed: caught by W7a
-ok    one byte of the molecules' law is changed: caught by W7b
-ok    the law's record goes with another sheet than the page's: caught by W7a
 ok    a state that the page shows was not run: caught by W7a
-ok    the box's bath is marked 5% over the cell's heat: caught by W7b
-ok    the walls stand 6 angstroms too close: caught by W7b
 ok    the box takes in heat while its bath is off: caught by W7b
-ok    steam too thin for the module's box is called the kernel's: caught by W7c
-ok    a number of the air's law is changed: caught by W8
 ok    the page does not hand the air's molecules their law: caught by W8
-ok    the boxes are laid by another sheet's weight of the liquid: caught by W7a
-ok    the box's energy takes the motion half a step late: caught by W7b
 ok    the page does not say whose the air is: caught by W8
+ok    the pressed ices' molecules are shown lighter than they were run: caught by W7a
+ok    one hydrogen of each of a crystal's molecules is laid the wrong way round: caught by W7d
+ok    the module still counts whole layers of 120 in a crystal's box: caught by W7d
+ok    ice V is laid as ice VI: caught by W7d
+ok    the page names other numbers of molecules than its boxes of ice hold: caught by W7d
+10 of 10 planted faults caught
+ok    clean copy: the check passes on W7b, W7c, W7a, W7d
+ok    one byte of the molecules' law is changed: caught by W7b
+ok    the box's bath is marked 5% over the cell's heat: caught by W7b
+ok    steam too thin for the module's box is called the kernel's: caught by W7c
+ok    the boxes are laid by another sheet's weight of the liquid: caught by W7a
 ok    the page shows states wider than the module's box: caught by W7c
-14 of 14 planted faults caught
+ok    the pressed liquid's molecules are shown heavier than they were run: caught by W7a
+ok    a crystal's walls stand as far apart as it is high: caught by W7d
+ok    a crystal's molecules are handed over cell by cell and not by their heights: caught by W7d
+ok    ice VII's box is narrower than the module takes: caught by W7d
+9 of 9 planted faults caught
+ok    clean copy: the check passes on W7a, W7b, W8, W7d
+ok    the law's record goes with another sheet than the page's: caught by W7a
+ok    the walls stand 6 angstroms too close: caught by W7b
+ok    a number of the air's law is changed: caught by W8
+ok    the box's energy takes the motion half a step late: caught by W7b
+FAIL  the one fluid's walls stand where a hot liquid's would: NOT CAUGHT by W7b
+ok    the walls do not close on a pressed liquid: caught by W7b
+ok    the crystals' walls stay for the box after them: caught by W7d
+ok    the watch passes over the molecules that left a crystal's inside: caught by W7d
+ok    a refusal of the own water's ice names the published model alone: caught by W7d
+8 of 9 planted faults caught

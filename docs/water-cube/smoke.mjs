@@ -84,8 +84,8 @@
 //      e. the stop: when the kernel counts an amount it refused, the engine says so and the cube's time stands
 //         until a fresh pool; a read that left the sheet stops nothing and is shown (K9);
 //      f. the boiling and the melting temperature the engine reports are the kernel's reader's, to the bit (K10).
-//  10. The two waters of the page (smoke-waters.mjs, run from here; its lines W1 to W11 are described there): the
-//      page runs both waters on the kernel's beats (beat-engine.js, kernel_s6a.wasm) with the numbers of waters.js.
+//  10. The two waters of the page (smoke-waters.mjs, run from here; its lines W1 to W12 are described there): the
+//      page runs both waters on the kernel's beats (beat-engine.js, kernel_s6c.wasm) with the numbers of waters.js.
 // Items 3, 4, 6 and 9 read the engine on single ticks (walk-engine.js, cube-engine.js, kernel_s5f.wasm). The page
 // does not load it. It stays here byte for byte as what the engine on beats is read against (W6a).
 // 4a is the plant of 4b: an engine that held a face the page did not ask for would freeze in 4a too.
@@ -206,8 +206,8 @@ line(!!pb && !!pb.ice && !!pb.water && pb.ice.kind === 2 && inGrid(pb.ice) && pb
   `the top face held: the engine names a cell of ordinary ice` + (pb && pb.ice && pb.water ? ` (${pb.ice.T.toFixed(1)} K, below freezing at ${B.s.tMelt.toFixed(2)} K; ${pb.ice.rho.toFixed(1)} kg/m3, lighter than the water's ${pb.water.rho.toFixed(1)})` : ''));
 
 // 6, the heavy ice, the air and the steam
-// the guards the engine sets (780 K and 208 K, the ones the flow's scenes ran under). The page's slider stops at 210 K;
-// the engine takes a face down to 205 K, under the cold guard, and there the guard has to act.
+// the guards the engine sets (780 K and 208 K, the ones the flow's scenes ran under). The page's slider stops where
+// waters.js says; the engine takes a face down to 205 K, under the cold guard, and there the guard has to act.
 { const e = engine(9); e.send({ t: 'set', ...LEVEL, tempK: 200, faces: 'top' }); await e.runTo(180); const s = e.s || {};
   line(!e.err && s.tSet === 205 && s.guards > 0 && s.guardHeat > 0 && s.tMin > 206.5 && s.tMin < 208.5 && s.ice > 0.999 && zeros(e.s) && clean(e.s),
     `the cold guard holds: with the top face at ${s.tSet} K, the lowest the engine takes, 180 s: the coldest cell reads ${s.tMin && s.tMin.toFixed(2)} K, nearer the guard's 208 K than the face's 205 K; the guard acted ${(s.guards || 0).toLocaleString('en-US')} times and its heat, ${(s.guardHeat || 0).toExponential(3)} J, is counted apart from the faces; the ledgers read 0`); }
@@ -575,7 +575,7 @@ const liquidBytes = read('water300.bin');
 // 10, which --no-waters leaves out
 if (!process.argv.includes('--no-waters')) {
   const { spawnSync } = await import('node:child_process');
-  const r = spawnSync(process.execPath, [new URL('smoke-waters.mjs', HERE).pathname], { encoding: 'utf8', timeout: 600000 });
+  const r = spawnSync(process.execPath, [new URL('smoke-waters.mjs', HERE).pathname], { encoding: 'utf8', timeout: 1800000 });
   process.stdout.write(r.stdout || '');
   const lines = (r.stdout || '').split('\n').filter((x) => /^(ok|FAIL|RED)/.test(x)), okN = lines.filter((x) => x.startsWith('ok')).length;
   line(r.status === 0 && okN > 0 && okN === lines.length, `the two waters of the page: smoke-waters.mjs holds on ${okN} of ${lines.length} lines`);

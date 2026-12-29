@@ -1897,18 +1897,21 @@ fi
 # or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
 # for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
 # reads the same cells at every run.
-# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s6a.wasm. smoke-waters.mjs, which
+# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s6c.wasm. smoke-waters.mjs, which
 # smoke.mjs runs, reads that module and both sheets against their sources, forms waters.js again, reads the beats
 # against the single ticks, and reads the page's words and its side by side against waters.js. It walks the own water's
-# molecules on the page's copy of kernel/kernel_s5g.wasm: a box of the liquid and one of steam hold the cell's heat and
-# weight, and keep their energy with the bath off; every state the page shows is one that was run
+# molecules on the page's copy of kernel/kernel_s5g.wasm: two boxes of the liquid, one of steam, one of the one fluid
+# and one each of ice VI and ice VII hold the cell's heat and weight, and keep their energy with the bath off; every
+# state the page shows is one that was run
 # (kernel/water_runs/page/own_runs.txt); and steam too thin for the module's box falls to the model with the page's
 # words. The air's pairs, solved from the electrons in an outside program and on trial, give the 72 places and the second
 # virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). It plays every scene
-# of both waters from a pool that has the page's push, through all of its steps; presses Freeze and then Boil on one
-# cube, by the page's own functions; and reads the white on the water: froth never moves the water, by the kernel's
-# digest, a hard pull whitens most of the surface and the page's push none of it. The planted faults are
-# kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
+# of both waters from a pool that has the page's push, through all of its steps, the own water's Ice VI and Ice VII to
+# 60 s past their ends; presses Freeze and then Boil on one cube, by the page's own functions; and reads the white on
+# the water: froth never moves the water, by the kernel's digest, a hard pull whitens most of the surface and the page's
+# push none of it. It works the controls as hard as they go: a press between hot faces, the let-go of the most air over
+# the coldest faces, and a slosh under the most air. The planted faults are kernel/live5h/plants.mjs and
+# air.mjs --plants, run by hand.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 85 in all): an element
 #     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time

@@ -1,25 +1,25 @@
-green still, real water, 15 a side, 30.005 s: 0.00 K and 0.00 kg/m3 root mean square over 1800 composites; ledgers 0 0 0 0 0; 262 beats against 2062 ticks; 0.35 s of processor against 2.28
+green still, real water, 15 a side, 30.005 s: 0.00 K and 0.00 kg/m3 root mean square over 1800 composites; ledgers 0 0 0 0 0; 262 beats against 2062 ticks; 0.60 s of processor against 2.96
 green still: read folded along x and y, the state sent is the whole box's by bits, 0 arrays of the cells part, digests b0bb6aa637abbebd and b0bb6aa637abbebd
-green cold top, real water, 15 a side, 30.003 s: 0.0173 K and 0.341 kg/m3 root mean square over 1800 composites; ledgers 0 0 0 0 0; 561 beats against 3598 ticks; 0.31 s of processor against 3.38
+green cold top, real water, 15 a side, 30.003 s: 0.0173 K and 0.341 kg/m3 root mean square over 1800 composites; ledgers 0 0 0 0 0; 561 beats against 3598 ticks; 0.33 s of processor against 3.90
 green cold top: read folded along x and y, the state sent is the whole box's by bits, 0 arrays of the cells part, digests d486382a0e773c79 and d486382a0e773c79
-green hot floor, real water, 15 a side, 30.013 s: 0.127 K and 0.0926 kg/m3 root mean square over 1800 composites; ledgers 0 0 0 0 0; 469 beats against 1873 ticks; 0.30 s of processor against 2.14
+green hot floor, real water, 15 a side, 30.013 s: 0.127 K and 0.0926 kg/m3 root mean square over 1800 composites; ledgers 0 0 0 0 0; 469 beats against 1873 ticks; 0.32 s of processor against 2.32
 green hot floor: read folded along x and y, the state sent is the whole box's by bits, 0 arrays of the cells part, digests a5a09bbcea8ee431 and a5a09bbcea8ee431
-green tilt, real water, 15 a side, 30.005 s: 0.00170 K and 1.64 kg/m3 root mean square over 1890 composites; ledgers 0 0 0 0 0; 1766 beats against 2073 ticks; 2.79 s of processor against 2.70
+green tilt, real water, 15 a side, 30.005 s: 0.00170 K and 1.64 kg/m3 root mean square over 1890 composites; ledgers 0 0 0 0 0; 1766 beats against 2073 ticks; 3.16 s of processor against 3.05
 green tilt: read whole, the state sent is the whole box's by bits, 0 arrays of the cells part, digests f879c8b920617525 and f879c8b920617525
 green still, the kernel's own water, 15 a side, 30.0 s: off the sheet 0, refused 0, guards 0; ledgers 0 0 0 0 0; 300.0 to 300.0 K, 100.0% left, read folded along x and y
 green cold top, the kernel's own water, 15 a side, 30.0 s: off the sheet 0, refused 0, guards 0; ledgers 0 0 0 0 0; 215.9 to 296.1 K, 100.0% left, read folded along x and y
-green hot floor, the kernel's own water, 15 a side, 30.0 s: off the sheet 0, refused 0, guards 0; ledgers 0 0 0 0 0; 305.6 to 515.7 K, 100.0% left, read folded along x and y
+green hot floor, the kernel's own water, 15 a side, 30.0 s: off the sheet 0, refused 0, guards 0; ledgers 0 0 0 0 0; 305.6 to 515.8 K, 100.0% left, read folded along x and y
 green tilt, the kernel's own water, 15 a side, 30.0 s: off the sheet 0, refused 0, guards 0; ledgers 0 0 0 0 0; 299.6 to 300.0 K, 100.0% left, read whole
-green 15 a side, real water, all walls at 330 K: 0.017 s of host a second of the water to 10 s, then 0.010 to 60 s: 59 and 95 times real time; 7.4 ticks a beat
-green 15 a side, real water, the floor at 330 K: 0.00016 s of host a second of the water to 100 s, then 0.000064 to 3000 s: 6.2e+3 and 1.6e+4 times real time; 8.0 ticks a beat
-green 15 a side, the kernel's own water, all walls at 330 K: 0.016 s of host a second of the water to 10 s, then 0.012 to 60 s: 62 and 82 times real time; 7.9 ticks a beat
-green 15 a side, the kernel's own water, the floor at 330 K: 0.00015 s of host a second of the water to 100 s, then 0.000062 to 3000 s: 6.6e+3 and 1.6e+4 times real time; 8.0 ticks a beat
-green 27 a side, real water, all walls at 330 K: 0.15 s of host a second of the water to 10 s, then 0.10 to 20 s: 6.7 and 9.9 times real time; 6.8 ticks a beat
-green 27 a side, real water, the floor at 330 K: 0.00050 s of host a second of the water to 100 s, then 0.00018 to 3000 s: 2.0e+3 and 5.4e+3 times real time; 8.0 ticks a beat
-green 27 a side, the kernel's own water, all walls at 330 K: 0.11 s of host a second of the water to 10 s, then 0.11 to 20 s: 8.8 and 9.4 times real time; 7.9 ticks a beat
-green 27 a side, the kernel's own water, the floor at 330 K: 0.00037 s of host a second of the water to 100 s, then 0.00017 to 3000 s: 2.7e+3 and 5.8e+3 times real time; 8.0 ticks a beat
-      27 a side, folded: a state 5.3 ms of processor; a beat and its reading -1.1 ms more; by the clock a beat 0.079 ms, a reading of the box 0.203 ms
-      27 a side, whole: a state 4.9 ms of processor; a beat and its reading 6.2 ms more; by the clock a beat 7.007 ms, a reading of the box 1.335 ms
-      27 a side: opening the box 2.58 ms, folding it again 0.80 ms, fold 3
-green paces asked and seconds a second got by the clock: 1: 0.979, 5: 4.94, 20: 20.0, max: 1.55e+3; then the kernel's own water, pool 2, 1.23 s
-all green 46.4 s of processor
+green 15 a side, real water, all walls at 330 K: 0.020 s of host a second of the water to 10 s, then 0.012 to 60 s: 49 and 84 times real time; 7.4 ticks a beat
+green 15 a side, real water, the floor at 330 K: 0.00022 s of host a second of the water to 100 s, then 0.000069 to 3000 s: 4.5e+3 and 1.5e+4 times real time; 8.0 ticks a beat
+green 15 a side, the kernel's own water, all walls at 330 K: 0.032 s of host a second of the water to 10 s, then 0.021 to 60 s: 31 and 48 times real time; 7.9 ticks a beat
+green 15 a side, the kernel's own water, the floor at 330 K: 0.00019 s of host a second of the water to 100 s, then 0.000071 to 3000 s: 5.2e+3 and 1.4e+4 times real time; 8.0 ticks a beat
+green 27 a side, real water, all walls at 330 K: 0.20 s of host a second of the water to 10 s, then 0.13 to 20 s: 5.1 and 7.7 times real time; 6.8 ticks a beat
+green 27 a side, real water, the floor at 330 K: 0.00078 s of host a second of the water to 100 s, then 0.00018 to 3000 s: 1.3e+3 and 5.5e+3 times real time; 8.0 ticks a beat
+green 27 a side, the kernel's own water, all walls at 330 K: 0.19 s of host a second of the water to 10 s, then 0.22 to 20 s: 5.1 and 4.5 times real time; 7.9 ticks a beat
+green 27 a side, the kernel's own water, the floor at 330 K: 0.00085 s of host a second of the water to 100 s, then 0.00019 to 3000 s: 1.2e+3 and 5.2e+3 times real time; 8.0 ticks a beat
+      27 a side, folded: a state 6.8 ms of processor; a beat and its reading -0.9 ms more; by the clock a beat 0.104 ms, a reading of the box 0.253 ms
+      27 a side, whole: a state 6.2 ms of processor; a beat and its reading 10.0 ms more; by the clock a beat 9.298 ms, a reading of the box 0.673 ms
+      27 a side: opening the box 4.69 ms, folding it again 2.71 ms, fold 3
+green paces asked and seconds a second got by the clock: 1: 0.990, 5: 4.94, 20: 19.9, max: 1.01e+3; then the kernel's own water, pool 2, 1.05 s
+all green 58.4 s of processor

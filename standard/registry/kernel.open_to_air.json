@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.open_to_air",
   "name": "the composites of the cube's water that are open to the air stand at the air's push, also where their read is lost",
-  "plain": "In the cube's water a cell that shares its room with the air stands at the air's push. Where the table gives no state for such a cell, its read is lost, and the older module left it the push that it had before. Under rising air that push falls behind, and the next step throws a thin film by the difference, until the numbers break or the time stands still. Such a cell now takes the air's push as it is. A full cell that stands open to the air could also lie far under the air's push. It now shares its room with the air once its own push lies under 0.98 of the air's by more than ten atmospheres, and that takes away most of the lost reads. In air of ten atmospheres and under every bit is the older module's as long as no such read is lost. Of 272 presses towards 50,000 atm none breaks, where the older module breaks 12. The water cube page still runs on the module before it (`kernel.slip_tow`).",
+  "plain": "In the cube's water a cell that shares its room with the air stands at the air's push. Where the table gives no state for such a cell, its read is lost, and the older module left it the push that it had before. Under rising air that push falls behind, and the next step throws a thin film by the difference, until the numbers break or the time stands still. Such a cell now takes the air's push as it is. A full cell that stands open to the air could also lie far under the air's push. It now shares its room with the air once its own push lies under 0.98 of the air's by more than ten atmospheres, and that takes away most of the lost reads. In air of ten atmospheres and under every bit is the older module's as long as no such read is lost. Of 272 presses towards 50,000 atm none breaks, where the older module breaks 12. The water cube page runs both of its waters on this module (`page.water_cube`).",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -424,7 +424,6 @@
   ],
   "owed": [
     "A face that has lost its mass and keeps only its mass times its speed, with the rest handed to the face that the water went to.",
-    "An answer for a composite whose energy lies past the sheet's ends.",
-    "The water cube page on this module."
+    "An answer for a composite whose energy lies past the sheet's ends."
   ]
 }

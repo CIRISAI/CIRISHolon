@@ -34,7 +34,7 @@ function defineEngine(X, TRIPLE, postMessage, self) {
 //   the lid lets no water through: steam pressing on it above the medium's pressure is condensed there and falls back
 //   (the module's lid 1, which f_begin sets).
 // A tick is the module's own (f_ticks(1): its step follows the fastest signal among the composites, with a floor).
-const ATM = 101325, G0 = 9.80665, PRATE = 0.2, PTOP = 6.0e4 * ATM, PBOT = 1e-3 * ATM, TLO = 205, THI = 690, TILTMAX = 60;
+const ATM = 101325, G0 = 9.80665, PRATE = 0.2, PTOP = 5.0e4 * ATM, PBOT = 1e-3 * ATM, TLO = 205, THI = 690, TILTMAX = 60;
 // Heat's clock: seconds of heat's time in a second of the cube's (the flow's scenes run at this rate: FLOW.md B13).
 const RHEAT = 2.0e10;
 // the guards the flow's scenes run under: a composite that passes 780 K or 208 K is held there, and the heat is booked apart

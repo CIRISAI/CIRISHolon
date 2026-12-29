@@ -96,10 +96,10 @@ g/cm³, and the sheet's 1.0120 ± 0.0010 stands 0.0050 ± 0.0024 over them, 2.1 
 liquid at 300 K is 43.38 ± 0.07 kJ/mol, and the sheet's heat of boiling there 43.35 ± 0.04. Ice at 240 K reads 0.9149
 ± 0.0008 there with no faces, and 0.9163 ± 0.0008 here where nothing pushes on its sides.
 
-**The page of this tree runs on the sheet.** `docs/water-cube/` shows this water beside real water, each on its own
-table, `sheet5v.bin` and `sheet5.bin` (`PAGE_RESULTS.md`, "The page now"). Its table is built from this sheet's own
-readings, carried to 1,000 MPa where this sheet ends at 100: a fall in the cube presses ice past 100. Every value that
-the page prints is this sheet's, and no number is moved for the page.
+**The page of this tree runs on a sheet that goes on from this one.** `docs/water-cube/` shows this water beside real
+water, each on its own table, `sheet6b.bin` and `sheet5.bin` (`PAGE_RESULTS.md`, "The page now"). Under 213 MPa its
+table is built from this sheet's own readings, and over that from walks under more pressure (`S6B_RESULTS.md`). Every
+value that the page prints under 1 atm is this sheet's, and no number is moved for the page.
 
 ## What it does
 

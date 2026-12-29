@@ -1912,7 +1912,7 @@ stopped at 45 s; with it the same scene stays under 28 m/s and plays on. S6c (`e
 `engine/kernel/S6C_RESULTS.md`) is S6a with two clauses more in its read, for a cube under pressed air. A composite
 that shares its room and loses its read takes the air's push as it is, and a full one that is open to the air and
 lies far under that push shares its room. Of 272 presses towards 50,000 atm it breaks none and S6a 12. The page runs
-on S6a.
+on it.
 Tier S6b (`engine/kernel/briefs/PRESSED.md`, `engine/kernel/S6B_RESULTS.md`) presses the final law's spread walk
 between its own two walls, to 6.2 GPa, and the water turns there to ice VI and to ice VII with no measured weight,
 heat or push in it. The liquid stands within 1.0% of real water's weight up to 1 GPa, and ice VI melts within 8 K of
@@ -1921,37 +1921,39 @@ melting is read by an ice between two thick layers of its melt, for a wall takes
 temperature. The gate reads 7 of 7 tests on seven declared waters and 6 of 7 on this sheet, red on two readings as
 reported, and 13 of 13 planted faults are caught.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
-its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
+its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6c.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins
 (`engine/kernel/PAGE_RESULTS.md`, "The page now"). Heat passes through the cube's six faces alone. The flow is a
-declared model and no result of a walk; the walks gave the own water's table. That table is carried to 1,000 MPa for
-the cube's falls, and past 213 MPa no walk checks it. The picture draws what the engine holds, up to about a second
-behind it and at an even speed (`engine/crates/holon-draw-fluid`). It is white where fog, spray, bubbles and froth
-throw light back, each cell by what it holds and by its size; the froth alone is worked out by the page, from the
-engine's speeds, and the water does not feel it. The zoom runs from the cube to the molecules
-with no cut: the cube's engine drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the cube's cells
-by the page's own rule and placed one level finer at each step, then molecules with every atom in them, started from
-the clock's finest cell, each phase where a run kept it (`docs/water-cube/cube-atoms.js`). Under the own water the
-zoom ends in molecules that the kernel moves: `kernel_s5g.wasm`, byte for byte, under the sheet's own law, at
-classical places. Steam under 13.1 kg/m³, real water's molecules and water among the air are published models, named
-where they are shown. Nitrogen, oxygen and argon push each other by a law solved from the electrons by the kernel's
-method in an outside program, pyscf: on trial, and no tier of the kernel. The page prints what the own water misses:
-under 1 atm its ice melts at 269 K against 273 and its liquid boils at 374 K against 373, and near 300 K its liquid
-swells by 62% too much as it warms. A new sheet with its law is one command, `bash
-engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. The statement is `page.water_cube`, measured,
-its three certificates on the engine on single ticks. Owed: the air's pairs solved by the kernel itself. The register
-carries the tiers as statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`, S5r as
-`kernel.water_rule` and S5m as `kernel.water_ground`, each naming its module and each certificate citing its record by
-digest and, where a CI gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and
-S5m's as `kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored
-at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases`, S5f as `kernel.water_flow` and S5k's bench as
-`kernel.water_bench`, builds that name no stake; and the page as `page.water_cube`, measured, with certificates for
-the pinned states by bits, for the ledgers at 0 and for the cost at its first side. A kernel stake's frozen bytes are
-in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns and are named
-where they land: momentum on the composite's faces (149), a law between two coarse elements and a certificate across a
-re-root (150), the locality test and the allocator's price (151). Not part of the milestone, and unchanged by it: the
-water is a declared model with no checked relation from the walk; the long-wave viscosity is campaign 27's; the finest
-clock is the molecular step.
+declared model and no result of a walk; the walks gave the own water's table. That table is S6b's. Walks stand behind
+it up to 61,600 atm, and past them it is the functions fitted to them, carried on. Its air goes to 60,000 atm and it
+plays the scenes Ice VI and Ice VII with ices of its own; real water's air stops at 50,000 atm. The picture draws what
+the engine holds, up to about a second behind it and at an even speed (`engine/crates/holon-draw-fluid`). It is white
+where fog, spray, bubbles and froth throw light back, each cell by what it holds and by its size; the froth alone is
+worked out by the page, from the engine's speeds, and the water does not feel it. The zoom runs from the cube to the
+molecules with no cut: the cube's engine drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the
+cube's cells by the page's own rule and placed one level finer at each step, then molecules with every atom in them,
+started from the clock's finest cell, each phase where a run kept it (`docs/water-cube/cube-atoms.js`). Under the own
+water the zoom ends in molecules that the kernel moves: `kernel_s5g.wasm`, byte for byte, under the sheet's own law,
+at classical places, ice VI and ice VII between its walls with them. Steam under 13.1 kg/m³, real water's molecules
+and water among the air are published models, named where they are shown. Nitrogen, oxygen and argon push each other
+by a law solved from the electrons by the kernel's method in an outside program, pyscf, on trial. The kernel itself
+has solved one of their six pairs, two nitrogen molecules (S4a), and the page's air does not run on it. The page
+prints what the own water misses: under 1 atm its ice melts at 269 K against 273 and its liquid boils at 374 K against
+373, and near 300 K its liquid swells by 62% too much as it warms. A new sheet with its law is one command, `bash
+engine/kernel/water_runs/page/lay.sh READINGS.json PRESSED.json --law RECORD.bin`. The statement is `page.water_cube`,
+measured, its three certificates on the engine on single ticks. Owed: the air's other five pairs solved by the kernel
+itself. The register carries the tiers as statements `holonc` checks (`standard/registry/`): S5a as `kernel.water`,
+S5r as `kernel.water_rule` and S5m as `kernel.water_ground`, each naming its module and each certificate citing its
+record by digest and, where a CI gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at
+(f); and S5m's as `kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`,
+scored at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases`, S5f as `kernel.water_flow` and S5k's
+bench as `kernel.water_bench`, builds that name no stake; and the page as `page.water_cube`, measured, with
+certificates for the pinned states by bits, for the ledgers at 0 and for the cost at its first side. A kernel stake's
+frozen bytes are in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns
+and are named where they land: momentum on the composite's faces (149), a law between two coarse elements and a
+certificate across a re-root (150), the locality test and the allocator's price (151). Not part of the milestone, and
+unchanged by it: the water is a declared model with no checked relation from the walk; the long-wave viscosity is
+campaign 27's; the finest clock is the molecular step.
 
 - **149. A composite carried without its members.** A coarse element in S5a keeps every member molecule in
   memory and moves it every step, so coarsening saves pair work and not state. Can a composite be carried on its

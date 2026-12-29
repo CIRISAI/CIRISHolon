@@ -1,6 +1,6 @@
 // The site's water cube page as one HTML file that asks no server for anything. Every part is read from the page's
 // folder, docs/water-cube, as it stands: the page (PAGE, below), its modules, both waters' numbers (waters.js) and
-// sheets, the engine (beat-engine.js), the kernel (kernel_s6a.wasm), Holon-draw's smoother (holon_draw_fluid.wasm),
+// sheets, the engine (beat-engine.js), the kernel (kernel_s6c.wasm), Holon-draw's smoother (holon_draw_fluid.wasm),
 // the zoom's clock and the saved liquid. The binaries go in as gzip in base64.
 //   node build_live.mjs OUT.html [--page FILE]
 // FILE is the page's HTML where it is not the site's index.html.
@@ -20,8 +20,8 @@ const names = async (dir, f) => Object.keys(await import(pathToFileURL(join(dir,
 const wrap = (what, text, list) => `    const ${what} = (() => {\n${text.replace(/^export \{[^}]*\};\n/mg, '').replace(/^export /mg, '')}\nreturn { ${list.join(', ')} }; })();\n`;
 
 // the binaries, each checked against what the tree says of it
-const waters = (await import(pathToFileURL(join(site, 'waters.js')).href)).default, side = theirs('beat-side.js'), kernel = readFileSync(join(site, 'kernel_s6a.wasm'));
-if (!side.includes(`size: ${kernel.length}, sha256: "${sha(kernel)}"`)) throw new Error('beat-side.js names another kernel_s6a.wasm');
+const waters = (await import(pathToFileURL(join(site, 'waters.js')).href)).default, side = theirs('beat-side.js'), kernel = readFileSync(join(site, 'kernel_s6c.wasm'));
+if (!side.includes(`size: ${kernel.length}, sha256: "${sha(kernel)}"`)) throw new Error('beat-side.js names another kernel_s6c.wasm');
 const smooth = await import(pathToFileURL(join(site, 'smooth.js')).href), smoother = readFileSync(join(site, smooth.SMOOTHER.file));
 if (smoother.length !== smooth.SMOOTHER.size || sha(smoother) !== smooth.SMOOTHER.sha256) throw new Error(`smooth.js names another ${smooth.SMOOTHER.file}`);
 const sheet = Object.fromEntries(['real', 'own'].map((k) => { const b = readFileSync(join(site, waters[k].sheet.file)); if (sha(b) !== waters[k].sheet.sha256) throw new Error(`${waters[k].sheet.file} is not the one waters.js was read from`); return [k, b]; }));

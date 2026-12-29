@@ -1,0 +1,42 @@
+ok  own 15 water: 60.0 s, ends at -; ice 0.0%, T 300.0 to 300.0 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 2169 beats, 4 s of the clock
+ok  own 15 freeze: 60.0 s, ends at -; ice 49.3%, T 214.8 to 281.3 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 6915 beats, 10 s of the clock
+ok  own 15 boil: 60.0 s, ends at -; ice 0.0%, T 349.9 to 577.7 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 3668 beats, 6 s of the clock
+ok  own 15 triple: 73.0 s, ends at 1, 13; ice 29.7%, T 266.1 to 268.6 K, most 0.040 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 7363 beats, 12 s of the clock
+ok  own 15 ice6: 60.0 s, ends at -; ice 83.3%, T 305.1 to 318.6 K, most 1.584 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8157 beats, 12 s of the clock
+ok  own 15 ice7: 84.0 s, ends at 24; ice 100.0%, T 440.0 to 440.0 K, most 5.346 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 13280 beats, 14 s of the clock
+ok  own 15 sc: 72.0 s, ends at 12; ice 0.0%, T 587.4 to 676.8 K, most 0.042 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 3670 beats, 8 s of the clock
+ok  own 18 water: 60.0 s, ends at -; ice 0.0%, T 300.0 to 300.0 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 5099 beats, 11 s of the clock
+ok  own 18 freeze: 60.0 s, ends at -; ice 49.4%, T 214.9 to 281.9 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9018 beats, 20 s of the clock
+ok  own 18 boil: 60.0 s, ends at -; ice 0.0%, T 346.8 to 604.3 K, most 0.023 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 4705 beats, 12 s of the clock
+ok  own 18 triple: 74.0 s, ends at 1, 14; ice 29.2%, T 266.3 to 268.6 K, most 0.060 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 10394 beats, 31 s of the clock
+ok  own 18 ice6: 60.0 s, ends at -; ice 85.2%, T 305.0 to 318.6 K, most 1.584 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 10363 beats, 22 s of the clock
+ok  own 18 ice7: 84.0 s, ends at 24; ice 100.0%, T 439.9 to 440.1 K, most 5.380 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 16458 beats, 33 s of the clock
+ok  own 18 sc: 72.0 s, ends at 12; ice 0.0%, T 586.6 to 676.8 K, most 0.040 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 5125 beats, 15 s of the clock
+ok  own 27 water: 40.0 s, ends at -; ice 0.0%, T 299.7 to 300.0 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 4058 beats, 36 s of the clock
+ok  own 27 freeze: 40.0 s, ends at -; ice 39.9%, T 214.9 to 292.0 K, most 0.017 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8878 beats, 59 s of the clock
+ok  own 27 boil: 40.0 s, ends at -; ice 0.0%, T 312.0 to 586.4 K, most 0.014 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 4856 beats, 46 s of the clock
+ok  own 27 triple: 53.0 s, ends at 1, 13; ice 31.0%, T 267.6 to 268.6 K, most 0.085 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 11999 beats, 100 s of the clock
+ok  own 27 ice6: 40.0 s, ends at -; ice 62.0%, T 305.0 to 323.0 K, most 1.582 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8901 beats, 66 s of the clock
+ok  own 27 ice7: 64.0 s, ends at 24; ice 100.0%, T 439.9 to 440.2 K, most 5.466 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 19774 beats, 129 s of the clock
+ok  own 27 sc: 52.0 s, ends at 12; ice 0.0%, T 460.0 to 666.0 K, most 0.040 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 6098 beats, 62 s of the clock
+ok  real 15 water: 60.0 s, ends at -; ice 0.0%, T 300.0 to 300.0 K, most 0.012 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 2132 beats, 4 s of the clock
+ok  real 15 freeze: 60.0 s, ends at -; ice 64.8%, T 214.9 to 281.5 K, most 0.012 GPa; refused 0, under none 0, off 0, guards 12, ledgers 0 0 0 0 0; 7873 beats, 12 s of the clock
+ok  real 15 boil: 60.0 s, ends at -; ice 0.0%, T 353.4 to 571.2 K, most 0.029 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 3761 beats, 7 s of the clock
+ok  real 15 triple: 67.0 s, ends at 1, 7; ice 10.6%, T 272.6 to 274.0 K, most 0.014 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 6280 beats, 11 s of the clock
+ok  real 15 ice6: 60.0 s, ends at -; ice 72.9%, T 305.1 to 313.4 K, most 1.322 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 7948 beats, 11 s of the clock
+ok  real 15 ice7: 84.0 s, ends at 24; ice 100.0%, T 439.5 to 440.0 K, most 5.231 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 15184 beats, 18 s of the clock
+ok  real 15 sc: 73.0 s, ends at 13; ice 0.0%, T 631.0 to 667.2 K, most 0.074 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 3647 beats, 8 s of the clock
+ok  real 18 water: 60.0 s, ends at -; ice 0.0%, T 300.0 to 300.0 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 4979 beats, 13 s of the clock
+ok  real 18 freeze: 60.0 s, ends at -; ice 65.9%, T 215.0 to 282.6 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9410 beats, 22 s of the clock
+ok  real 18 boil: 60.0 s, ends at -; ice 0.0%, T 349.6 to 586.4 K, most 0.030 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 5123 beats, 16 s of the clock
+ok  real 18 triple: 68.0 s, ends at 1, 8; ice 11.2%, T 272.4 to 274.5 K, most 0.015 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9588 beats, 25 s of the clock
+ok  real 18 ice6: 60.0 s, ends at -; ice 77.1%, T 305.0 to 313.5 K, most 1.327 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9985 beats, 24 s of the clock
+ok  real 18 ice7: 84.0 s, ends at 24; ice 100.0%, T 439.4 to 440.0 K, most 5.300 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 18091 beats, 30 s of the clock
+ok  real 18 sc: 73.0 s, ends at 13; ice 0.0%, T 630.7 to 666.7 K, most 0.078 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 4779 beats, 19 s of the clock
+ok  real 27 water: 40.0 s, ends at -; ice 0.0%, T 299.8 to 300.0 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 3992 beats, 28 s of the clock
+ok  real 27 freeze: 40.0 s, ends at -; ice 54.5%, T 214.8 to 292.7 K, most 0.016 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 10117 beats, 90 s of the clock
+ok  real 27 boil: 40.0 s, ends at -; ice 0.0%, T 317.6 to 562.2 K, most 0.122 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 5160 beats, 47 s of the clock
+ok  real 27 triple: 46.0 s, ends at 1, 6; ice 12.1%, T 272.9 to 277.7 K, most 0.027 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9671 beats, 95 s of the clock
+ok  real 27 ice6: 40.0 s, ends at -; ice 54.7%, T 305.0 to 322.0 K, most 1.321 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8581 beats, 55 s of the clock
+ok  real 27 ice7: 64.0 s, ends at 24; ice 100.0%, T 440.0 to 440.0 K, most 5.355 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 19588 beats, 131 s of the clock
+ok  real 27 sc: 53.0 s, ends at 13; ice 0.0%, T 541.8 to 664.9 K, most 0.086 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 5595 beats, 64 s of the clock

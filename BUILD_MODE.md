@@ -262,29 +262,32 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is moved by the kernel. It
-runs two waters side by side on one module (`engine/kernel/kernel_s6a.wasm`, byte for byte), the flow by the cells'
+runs two waters side by side on one module (`engine/kernel/kernel_s6c.wasm`, byte for byte), the flow by the cells'
 own beats. One is real water, on the sheet of published values (`engine/kernel/sheet5.bin`). The other is the kernel's
-own, on the sheet that its walks of molecules gave under the final law (`docs/water-cube/sheet5v.bin`;
-`engine/kernel/S5E_RESULTS.md`), and the page prints where it misses real water. Each cell's mass and energy and each
+own, on the sheet that its walks of molecules gave under the final law (`docs/water-cube/sheet6b.bin`;
+`engine/kernel/S6B_RESULTS.md`), and the page prints where it misses real water. Each cell's mass and energy and each
 face's momentum is a whole number, and five ledgers read 0. The flow's module on single ticks
 (`engine/kernel/kernel_s5f.wasm`, byte for byte) stands beside the page. Through the page's own controls it gives the
 referee's pinned states by bits, and the page's engine is read against it (`engine/kernel/PAGE_RESULTS.md`). Heat
 enters and leaves through the cube's six faces alone, each held at a temperature or closed, as the clock's faces are.
 In both waters ice grows down from a top face held at 213 K and steam forms at a hot floor. In real water three phases
-stand together at 273.16 K under 0.006 atm, and ices VI and VII form under 12,000 and 50,000 atm. The waves slosh and
-do not overturn: a cell is 105 m across. The picture draws what the engine holds. It is white where drops, bubbles and
-froth throw light back, and the page works out the froth alone, from the engine's speeds. Its zoom runs from the whole
-cube to the molecules with no cut. Down to 58 m it is the cube's own engine, drawn closer.
-From there to cells of 1.86 nm it is the clock's own module (`engine/kernel/kernel_s5t.wasm`, byte for byte), begun
-from the cube's cells and placed one level finer up to 19 times. The last step is a box of 120 to 512 molecules with
-every atom in it, started from the clock's finest cell, each phase where a run kept it. The kernel walks the own
-water's ice, its liquid and its steam of 13.1 kg/m³ and more under the final law, at classical places
-(`engine/kernel/kernel_s5g.wasm`, byte for byte). Its thinner steam and all of real water's molecules are a published
-model, TIP4P/2005 (`docs/water-cube/cube-atoms.js`). Nitrogen, oxygen and argon push each other by a law solved from
-the electrons in an outside program, on trial (`docs/water-cube/air-law.js`). Water among the air goes by a published
-model. What the clock is told, and the hand-down to the molecules, are the page's own, in JavaScript; item 4's is the
-kernel's. The flow is a declared model and no result of a walk. The register carries the page as `page.water_cube`,
-measured: the pinned states by bits and the ledgers at 0, each read by the page's check on the engine on single ticks.
+stand together at 273.16 K under 0.006 atm, and ices VI and VII form under 12,000 and 50,000 atm. The own water,
+pressed, turns to an ice VI and an ice VII of its own. The waves slosh and do not overturn: a cell is 105 m across.
+The picture draws what the engine holds. It is white where drops, bubbles and froth throw light back, and the page
+works out the froth alone, from the engine's speeds. Its zoom runs from the whole cube to the molecules with no cut.
+Down to 58 m it is the cube's own engine, drawn closer. From there to cells of 1.86 nm it is the clock's own module
+(`engine/kernel/kernel_s5t.wasm`, byte for byte), begun from the cube's cells and placed one level finer up to 19
+times. The last step is a box of 120 to 512 molecules with every atom in it, started from the clock's finest cell,
+each phase where a run kept it. The kernel walks the own water's ordinary ice, its ice VI and ice VII, its liquid and
+its steam of 13.1 kg/m³ and more under the final law, at classical places (`engine/kernel/kernel_s5g.wasm`, byte for
+byte). Its thinner steam and all of real water's molecules are a published model, TIP4P/2005
+(`docs/water-cube/cube-atoms.js`). Nitrogen, oxygen and argon push each other by a law solved from
+the electrons in an outside program, on trial (`docs/water-cube/air-law.js`). The kernel itself has solved one of
+their six pairs, two nitrogen molecules (`engine/kernel/S4A_RESULTS.md`), and the page's air does not run on it. Water
+among the air goes by a published model. What the clock is told, and the hand-down to the molecules, are the page's
+own, in JavaScript; item 4's is the kernel's. The flow is a declared model and no result of a walk. The register
+carries the page as `page.water_cube`, measured: the pinned states by bits and the ledgers at 0, each read by the
+page's check on the engine on single ticks.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
 declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived

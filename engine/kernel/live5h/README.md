@@ -3,42 +3,55 @@
 The page is one HTML file that opens with no server. It runs two cubes of water side by side under the same buttons,
 real water and the kernel's own, and draws the one the switch names.
 
-- **Build the page:** `node build_live.mjs OUT.html`. The file is 5.90 MB on the final law's second sheet.
+- **Build the page:** `node build_live.mjs OUT.html`. The file is 6.4 MB on the final law's sheet.
   The page is `docs/water-cube/index.html`. Every other part is read from the same folder: `beat-engine.js`,
   `beat-side.js` (the page's side of one engine), `smooth.js` with its module (the smooth picture), `own-scenes.js`,
   `waters.js`, the sheets, the kernel, the picture, the zoom and the molecules. The same page runs unpacked from a
   server that serves `docs/water-cube`.
 - **Check the page:** `node browser.cjs OUT.html DIR` or `node browser.cjs URL DIR`, in Chromium at a phone's and a
-  desktop's size, on a phone whose frames grow slow after three hard drags, over a slope of froth with the clock stopped, and,
-  for a file, in a frame that refuses workers. It writes pictures into `DIR`, as JPEG, or as PNG with
-  `PICTURES=png`.
+  desktop's size, in the scene Supercritical at both, on a phone whose frames grow slow after three hard drags, over a
+  slope of froth with the clock stopped, and, for a file, in a frame that refuses workers. It writes pictures into
+  `DIR`, as JPEG, or as PNG with `PICTURES=png`.
 - **The kernel's own water, in the page.** Its sliders' ends, its scenes' steps and every word on it are made from
   `docs/water-cube/waters.js`, which `waters.mjs` writes from the sheet's own folder. On the final law's sheet its
-  slider runs from 205 to 640 K and its air stops at 691 atm. A held face moves by 10 K in each second of the cube:
-  `waters.mjs` says why.
-- **The own sheet ends at 1,000 MPa**, over ten times the slider's most air, because a fall presses the water far
-  harder than the air does. `waters.mjs` refuses a sheet that ends lower. The walks behind it read up to 213 MPa.
-- **A new sheet** is one command: `bash ../water_runs/page/lay.sh READINGS.json` (`water_runs/page/REPORT.md`).
-  Its readings name its end in pressure, `region.pmax`: 1000 MPa here. A pass's own (`../readings5e.mjs`) say 100. A
-  fall presses the water far harder than the air does, and `waters.mjs` refuses a sheet that ends under ten times the
-  slider's most air.
+  slider runs from 205 to 680 K and its air stops at 60,000 atm. Its one fluid begins at 649 K and 200 atm. A held
+  face moves by 10 K in each second of the cube: `waters.mjs` says why.
+- **Where the faces stop** is one rule for both waters, in `waters.mjs`: at 205 K, or 9 K over the table's cold end
+  where that is warmer. So the own water's faces go down to 205 K and real water's to 209. The guard, which warms a
+  cell that falls under it, stands 3 K over that end.
+- **Where the air stops** is one rule for both waters, in `waters.mjs`: the greatest whole ten thousand atm, 60,000 at
+  most, that lies 1 GPa under the table's end and, for the kernel's own water, 2% under the greatest pressure that its
+  walks read. The end is the least one of the table's rows over the slider's heats. The own water's table ends at 7.5
+  GPa and its walks read up to 6.2, so its air goes to 60,000 atm. Real water's table ends at 6.5 GPa up to 600 K, so
+  its air stops at 50,000 atm. The 1 GPa is room for motion: water that closes on a wall is pressed far harder than
+  the air presses it, and a cell pressed past the table's end stops pushing back. `falls.mjs` measures the room.
+- **A new sheet** is one command: `bash ../water_runs/page/lay.sh READINGS.json PRESSED.json`
+  (`water_runs/page/REPORT.md`). The first file holds the readings of the first walks, the second those of the walks
+  under more pressure. The page's own stand in `own/`. The first names how far the function fitted to it is asked,
+  `region.pmax`: 1000 MPa here. A pass's own (`../readings5e.mjs`) say 100, and the two join at 213. Where the new
+  sheet ends elsewhere the air's end follows by the rule, and so do the scenes, the words and the ranges of the zoom's
+  molecules.
 
 ## The engine
 
 `docs/water-cube/beat-engine.js` is a fork of the site's `docs/water-cube/walk-engine.js`. It takes the same messages,
-on `kernel_s6a.wasm` (`briefs/CELLS.md`, `briefs/TOW.md`), for real water or the kernel's own. It sends the cells
-themselves and makes no picture: `holon-draw-fluid` does that on the page's side
-(`engine/crates/holon-draw-fluid/README.md`). It is edited by hand. `docs/water-cube/waters.js` holds both waters:
-names, six numbers, guards, slider ends, critical points and the sheets' SHA-256.
+on `kernel_s6c.wasm` (`briefs/CELLS.md`, `briefs/TOW.md`, `briefs/OPEN.md`), for real water or the kernel's own. It
+sends the cells themselves and makes no picture: `holon-draw-fluid` does that on the page's side
+(`engine/crates/holon-draw-fluid/README.md`). It is edited by hand. `docs/water-cube/beat-side.js` names the module
+with its size and digest. `docs/water-cube/waters.js` holds both waters: names, six numbers, guards, slider ends,
+critical points and the sheets' SHA-256.
 
-- **Build:** `node waters.mjs --own DIR`. `DIR` is the folder `sheet5v` wrote (`sheet5v.json`, `sheet5v.bin`), with
-  the readings it was built from (`readings.json`). It writes `docs/water-cube/waters.js` and
-  `docs/water-cube/sheet5v.bin`, and keeps `own/sheet5v.json` and `own/readings.json`.
-- **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
-  is the page's smoke test, and `node plants.mjs` lays its 85 planted faults (`--share 0/4` to `3/4` side by side).
-- **Three measures:** `node falls.mjs` throws the own water's ice against the walls and lists the reads that find no
-  state. `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh. `node slivers.mjs` tells what
-  one very short beat does to the water, by its length.
+- **Build:** `node waters.mjs --own DIR`. `DIR` is the folder `sheet6b` wrote (`sheet6b.json`, `sheet6b.bin`), with
+  the readings it was built from (`readings.json`, `pressed.json`). It writes `docs/water-cube/waters.js` and
+  `docs/water-cube/sheet6b.bin`, and keeps the other three in `own/`. The sheet before it stands there too
+  (`own/sheet5v.bin`, `own/sheet5v.json`): the gate of the new one reads the two side by side.
+- **Check:** `node check.mjs`, 58 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
+  is the page's smoke test, and `node plants.mjs` lays its 120 planted faults (`--share 0/4` to `3/4` side by side).
+- **Four measures:** `node falls.mjs` throws both waters against the walls under their most air, and tells how much of
+  the room over it the water takes; `--cold K` throws one of them as it would go with the faces' cold end at K.
+  `node scenes.mjs own 27` plays the scenes past their ends, for either water and at any size.
+  `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh. `node slivers.mjs` tells what one very
+  short beat does to the water, by its length.
 - **New messages:** `init` carries `water`, and takes `pace` and `whole`. `{ t: 'pace', x }` takes 1, 5, 20, `'max'`,
   or `null` for the page's own asks by `add`. `{ t: 'draw', every, slice }` sets the least milliseconds between
   states. `{ t: 'play', goal, step }` is the page's clock: run to `goal` seconds of the water, and send a state at
@@ -60,8 +73,8 @@ names, six numbers, guards, slider ends, critical points and the sheets' SHA-256
   beat is made for it. The kernel divides what the pressure missed by the length of the beat before
   (`../briefs/CELLS.md`, B5), so a beat after a sliver throws the pressures off. Another host needs the same rule.
 - **One rule beside the kernel's pick.** Where a tilted surface passes from layer to layer, a beat is held at one
-  tick. The module (303,909 bytes, sha256 cac89aad...) ends a beat there by itself; the engine's rule stands beside
-  it, and the table below is read with both.
+  tick. The module ends a beat there by itself; the engine's rule stands beside it, and the table below is read with
+  both.
 
 | 15 a side, 30 s, against the site's engine | K, root mean square | kg/m³ |
 |---|---|---|

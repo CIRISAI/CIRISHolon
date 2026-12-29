@@ -127,7 +127,7 @@ export const boxWidth = (d) => Math.max(...boxFor(d));
 export { boxFor, airCounts, N_GAS };
 // whether the air's molecules move by the law solved from the electrons (air-law.js), and what the page says of the air
 export const AIR_SOLVED = !!AIR;
-export const airSays = AIR ? "The air is nitrogen, oxygen and argon. How two of them push each other was solved from their electrons, by the kernel's method, in an outside program, pyscf. These numbers are on trial, and no part of the kernel solves them yet. They leave out what water vapour does to air: water among the air still goes by a published model of Martin-Calvo and co-workers."
+export const airSays = AIR ? "The air is nitrogen, oxygen and argon. How two of them push each other was solved from their electrons, by the kernel's method, in an outside program, pyscf. These numbers are on trial. Nitrogen, oxygen and argon make six pairs, and the kernel itself has solved one of them so far, two nitrogen molecules. The air shown here still moves by the outside program's numbers. They leave out what water vapour does to air: water among the air still goes by a published model of Martin-Calvo and co-workers."
   : "The air's molecules are a published model by Martin-Calvo and co-workers.";
 
 // The molecules' host. The engine runs in a worker of its own (the module cube-atoms.js, which runs itself there);

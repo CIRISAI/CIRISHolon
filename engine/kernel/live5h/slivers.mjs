@@ -10,7 +10,7 @@
 // the amounts the kernel refused.
 import { readFileSync } from 'node:fs';
 const SITE = new URL('../../../docs/water-cube/', import.meta.url), WATERS = (await import(new URL('waters.js', SITE))).default, ATM = 101325, FULL = 2;
-const text = readFileSync(new URL('beat-engine.js', SITE), 'utf8'), AT = 'function link() {', kernel = readFileSync(new URL('kernel_s6a.wasm', SITE));
+const text = readFileSync(new URL('beat-engine.js', SITE), 'utf8'), AT = 'function link() {', kernel = readFileSync(new URL('kernel_s6c.wasm', SITE));
 if (text.split(AT).length !== 2) throw new Error('the engine has no such line to hand its cube out from');
 
 // the page's engine at rest, and its cube

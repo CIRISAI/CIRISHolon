@@ -6,8 +6,9 @@
 # columns R1w; the melting, the row and the readings, FOLDER/out/readings.json; the sheet by the referee's builder,
 # FOLDER/out/sheet5v.json and sheet5v.bin; the sheet's own critical point beside the boxes and slabs it was read at
 # (sheet5e.mjs); the sheet's gate with a pool of the cube that freezes and boils on it. The cube's files
-# are sheet5v.json and sheet5v.bin of FOLDER/out. The page then takes FOLDER/out, the folder,
-# by its own lay.sh. CARGO_TARGET_DIR is taken where it is set.
+# are sheet5v.json and sheet5v.bin of FOLDER/out. The page takes FOLDER/out/readings.json, its region.pmax set to 1000,
+# with the readings of the same law's walks under more pressure (S6B_RESULTS.md), by its own lay.sh. CARGO_TARGET_DIR
+# is taken where it is set.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 FOLDER="${1:?a folder}"; PASS="water_runs/sheet/$FOLDER"; OUT="$PASS/out"
@@ -31,4 +32,4 @@ grep -E '^(PASS|FAIL|ok|not)|green|RED' "$OUT/gate.txt" | cut -c1-220 || tail -5
 [ "$ok" = 0 ] || { echo "the sheet's gate is RED: $OUT/gate.txt"; exit 1; }
 echo "== 6. how far the errors of the liquid are widened"
 node settled5e.mjs "$PASS" --widen "$OUT"
-echo "$OUT is what the page takes: bash engine/kernel/water_runs/page/lay.sh <this folder>"
+echo "the page takes $OUT/readings.json, its region.pmax set to 1000: bash engine/kernel/water_runs/page/lay.sh READINGS.json PRESSED.json"

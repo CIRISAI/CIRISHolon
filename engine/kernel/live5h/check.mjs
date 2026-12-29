@@ -17,7 +17,7 @@ const only = opt('--only')?.split(',') ?? ['scenes', 'fold', 'own', 'speed', 're
 const waters = (await import(pathToFileURL(join(page, 'waters.js')).href)).default, ATM = 101325;
 const bytes = { real: readFileSync(join(page, waters.real.sheet.file)), own: readFileSync(join(page, waters.own.sheet.file)) };
 for (const k of ['real', 'own']) if (createHash('sha256').update(bytes[k]).digest('hex') !== waters[k].sheet.sha256) throw new Error(`${k}: the sheet is not the one waters.js was read from`);
-const beats = { text: readFileSync(join(page, 'beat-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s6a.wasm')) };
+const beats = { text: readFileSync(join(page, 'beat-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s6c.wasm')) };
 const ticks = { text: readFileSync(join(page, 'walk-engine.js'), 'utf8'), kernel: readFileSync(join(page, 'kernel_s5f.wasm')) };
 const PICK = opt('--scene')?.split(',') ?? null;
 // a message's buffers go back to the engine: the engine on beats sends a state, the one on ticks two pictures

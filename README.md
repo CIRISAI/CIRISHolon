@@ -288,31 +288,35 @@ node docs/workbench/smoke.mjs
   and a switch chooses which is drawn. One is real water: each cell reads its phase, temperature
   and pressure from a table of published values (`engine/kernel/sheet5.bin`: steam, water and
   six ices). The other is the kernel's own: its table holds what the kernel's walks of molecules
-  gave, under a law that the kernel solved from the electrons (`docs/water-cube/sheet5v.bin`;
-  `engine/kernel/S5E_RESULTS.md`). The page prints the two side by side. Under 1 atm the own
+  gave, under a law that the kernel solved from the electrons (`docs/water-cube/sheet6b.bin`;
+  `engine/kernel/S6B_RESULTS.md`). The page prints the two side by side. Under 1 atm the own
   water's ice melts at 269 K against 273 and its liquid boils at 374 K against 373. Near 300 K
-  it swells by 62% too much as it warms. One kernel module moves both waters
-  (`engine/kernel/kernel_s6a.wasm`, byte for byte; `BUILD_MODE.md` §10): mass, momentum and heat
-  move between cells as whole numbers, with five ledgers that read 0. The page's engine is read
-  against the engine on single ticks beside it, which gives the referee's pinned states by bits
-  through the page's own controls (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only
-  through the cube's six faces, each held at a set temperature or closed. The picture draws what
+  it swells by 62% too much as it warms. Pressed, it turns to an ice VI and an ice VII of its
+  own, and under 50,000 atm its ice VII melts at 488 K, where measurements have 510. One kernel
+  module moves both waters (`engine/kernel/kernel_s6c.wasm`, byte for byte; `BUILD_MODE.md`
+  §10): mass, momentum and heat move between cells as whole numbers, with five ledgers that read
+  0. The page's engine is read against the engine on single ticks beside it, which gives the
+  referee's pinned states by bits through the page's own controls
+  (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only through the cube's six faces,
+  each held at a set temperature or closed. The picture draws what
   the engine holds. It is white where drops, bubbles and froth throw light back. The page works
   out the froth alone, from the engine's speeds. The zoom runs from the whole cube to the
   molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock
   module (`engine/kernel/kernel_s5t.wasm`), begun from the cube's cells by the page's own rule
   and placed one level finer up to 19 times, each level showing 9 times less time a second; then
   120 to 512 molecules with every atom in them, started from the clock's finest cell, each phase
-  where a run kept it. The kernel walks the own water's ice, its liquid and its steam of 13.1
-  kg/m³ and more (`engine/kernel/kernel_s5g.wasm`). Its thinner steam and all of real water's
-  molecules are a published model, TIP4P/2005 (`docs/water-cube/cube-atoms.js`). Nitrogen,
-  oxygen and argon push each other by a law solved from the electrons in an outside program, and
-  that law is on trial. Water among the air goes by a published model. The cube's clock stands
-  still while the zoom is closer than 175 m, and the molecules run a trillion times slower than
-  real time, or slower still. The flow is a model the project declares on published methods, not
-  a result of a walk, and the zoom's hand-downs are the page's own rule: the page is an
-  engineering artifact, not a certified tier. The 64³ GPU fluid the page ran on before is in
-  `docs/holon-draw/`. Details are in `STANCE.md`, "Engineering artifacts".
+  where a run kept it. The kernel walks the own water's ordinary ice, its ice VI and ice VII,
+  its liquid and its steam of 13.1 kg/m³ and more (`engine/kernel/kernel_s5g.wasm`). Its thinner
+  steam and all of real water's molecules are a published model, TIP4P/2005
+  (`docs/water-cube/cube-atoms.js`). Nitrogen, oxygen and argon push each other by a law solved
+  from the electrons in an outside program, and that law is on trial. The kernel itself has
+  solved one of their six pairs, two nitrogen molecules (`engine/kernel/S4A_RESULTS.md`), and
+  the page's air does not run on it. Water among the air goes by a published model. The cube's
+  clock stands still while the zoom is closer than 175 m, and the molecules run a trillion times
+  slower than real time, or slower still. The flow is a model the project declares on published
+  methods, not a result of a walk, and the zoom's hand-downs are the page's own rule: the page
+  is an engineering artifact, not a certified tier. The 64³ GPU fluid the page ran on before is
+  in `docs/holon-draw/`. Details are in `STANCE.md`, "Engineering artifacts".
 
 ## License and ethical use
 

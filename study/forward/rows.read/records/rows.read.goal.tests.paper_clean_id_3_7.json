@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.goal.tests.paper_clean_id_3_7",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.goal"
+ },
+ "relation": "tests",
+ "to": {
+  "record": "paper.clean.id.3_7"
+ },
+ "because": "The identification's test is the rule's rows read on the beat. This asks which rows the engine's reader takes there at first order, in a form fixed before the proof."
+}

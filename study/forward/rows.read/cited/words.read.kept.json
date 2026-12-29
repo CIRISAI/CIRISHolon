@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.kept",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "Colour's axis carried back through the hops before each of the beat's fifteen reads, the fifteen added, is 15, 3 or −1 along each axis at a corner of the zone. The beat's three parts taken along that sum are zero at a corner, and leave it along colour's axis at the rates 135, −45, −1 and 3, at the corners with no, one, two and three π. The sign of the rate is the hand of the corner. Over the beat's own sign at the corner the rates are 135, 45, −1 and −3: positive exactly at the corners with at most one π, where the hand rule has the weak force act.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerRead.lean keptAxis_corner, keptTerm_corner, kept_leaves, keptRate_colour, rate_is_the_hand, above_level"
+ },
+ "when": "The term is the library's weak read (NuWeakRead.weakRead) with the reader of the paper's Definition 1.11 in the place of one frame's middle part: colour's axis (1, 1, 1) carried back through the hops before each of the beat's fifteen reads, the fifteen added, and the beat's three parts taken along that sum. It is first order in the read's angle. That one read made after hops is the read of the carried axis made before them is proved (words.read.one_read); that the fifteen add up to the reader's turn at first order is a short argument and is not in Lean. The rates are read at the corner itself. Nothing is said of the beat's other 28 nodes. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7356e6565b73fc44a068e2b40f53c607fdebea215304168391f7d412c6b77fd9"
+    },
+    "at": "CIRISAI/CIRISHolon 2bb86310a7a08ca86f091c8e1dd6448344a7d44f lean/CIRISHolon/CornerRead.lean"
+   },
+   "how": "axisAt_values, keptAxis_corner, keptTerm_corner, kept_leaves, keptRate_colour, keptRate_closed, rate_is_the_hand, above_level_values and above_level, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the hands, and the rates at which the beat leaves a corner"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the engine's reader"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "rate_is_the_hand",
+  "label": "CIRISHolon.CornerRead"
+ }
+}

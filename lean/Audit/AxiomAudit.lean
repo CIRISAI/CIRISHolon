@@ -970,6 +970,70 @@ assert_standard_axioms CIRISHolon.CornerHands.value_does_not_tell
 assert_no_sorry CIRISHolon.CornerHands.read_today
 assert_standard_axioms CIRISHolon.CornerHands.read_today
 
+-- The engine's reader beside a corner: colour's axis carried back through the hops before each of the beat's fifteen
+-- reads, the term the kept reader turns by, its rates 135, -45, -1 and 3 along colour's axis, the second weak bit it
+-- gives each of the sixteen states below, above and at its own corner, the balance of a lepton with one quark of each
+-- colour, and the reader turned once a frame (CIRISHolon.CornerRead). Its twenty-nine main theorems; the sweep above
+-- holds every name.
+assert_no_sorry CIRISHolon.CornerRead.axisAt_values
+assert_standard_axioms CIRISHolon.CornerRead.axisAt_values
+assert_no_sorry CIRISHolon.CornerRead.keptAxis_corner
+assert_standard_axioms CIRISHolon.CornerRead.keptAxis_corner
+assert_no_sorry CIRISHolon.CornerRead.keptTerm_corner
+assert_standard_axioms CIRISHolon.CornerRead.keptTerm_corner
+assert_no_sorry CIRISHolon.CornerRead.kept_leaves
+assert_standard_axioms CIRISHolon.CornerRead.kept_leaves
+assert_no_sorry CIRISHolon.CornerRead.keptRate_colour
+assert_standard_axioms CIRISHolon.CornerRead.keptRate_colour
+assert_no_sorry CIRISHolon.CornerRead.keptRate_closed
+assert_standard_axioms CIRISHolon.CornerRead.keptRate_closed
+assert_no_sorry CIRISHolon.CornerRead.rate_is_the_hand
+assert_standard_axioms CIRISHolon.CornerRead.rate_is_the_hand
+assert_no_sorry CIRISHolon.CornerRead.above_level_values
+assert_standard_axioms CIRISHolon.CornerRead.above_level_values
+assert_no_sorry CIRISHolon.CornerRead.above_level
+assert_standard_axioms CIRISHolon.CornerRead.above_level
+assert_no_sorry CIRISHolon.CornerRead.withKept_above
+assert_standard_axioms CIRISHolon.CornerRead.withKept_above
+assert_no_sorry CIRISHolon.CornerRead.withKept_below
+assert_standard_axioms CIRISHolon.CornerRead.withKept_below
+assert_no_sorry CIRISHolon.CornerRead.beatEven_beside
+assert_standard_axioms CIRISHolon.CornerRead.beatEven_beside
+assert_no_sorry CIRISHolon.CornerRead.weak_below
+assert_standard_axioms CIRISHolon.CornerRead.weak_below
+assert_no_sorry CIRISHolon.CornerRead.weak_above
+assert_standard_axioms CIRISHolon.CornerRead.weak_above
+assert_no_sorry CIRISHolon.CornerRead.weak_at
+assert_standard_axioms CIRISHolon.CornerRead.weak_at
+assert_no_sorry CIRISHolon.CornerRead.bit_below
+assert_standard_axioms CIRISHolon.CornerRead.bit_below
+assert_no_sorry CIRISHolon.CornerRead.bit_above
+assert_standard_axioms CIRISHolon.CornerRead.bit_above
+assert_no_sorry CIRISHolon.CornerRead.bit_at
+assert_standard_axioms CIRISHolon.CornerRead.bit_at
+assert_no_sorry CIRISHolon.CornerRead.sixteen_below
+assert_standard_axioms CIRISHolon.CornerRead.sixteen_below
+assert_no_sorry CIRISHolon.CornerRead.sixteen_above
+assert_standard_axioms CIRISHolon.CornerRead.sixteen_above
+assert_no_sorry CIRISHolon.CornerRead.sixteen_at
+assert_standard_axioms CIRISHolon.CornerRead.sixteen_at
+assert_no_sorry CIRISHolon.CornerRead.balance_near
+assert_standard_axioms CIRISHolon.CornerRead.balance_near
+assert_no_sorry CIRISHolon.CornerRead.balance_far
+assert_standard_axioms CIRISHolon.CornerRead.balance_far
+assert_no_sorry CIRISHolon.CornerRead.no_one_sign
+assert_standard_axioms CIRISHolon.CornerRead.no_one_sign
+assert_no_sorry CIRISHolon.CornerRead.frameAxis_corner
+assert_standard_axioms CIRISHolon.CornerRead.frameAxis_corner
+assert_no_sorry CIRISHolon.CornerRead.once_a_frame
+assert_standard_axioms CIRISHolon.CornerRead.once_a_frame
+assert_no_sorry CIRISHolon.CornerRead.toMat_tmul
+assert_standard_axioms CIRISHolon.CornerRead.toMat_tmul
+assert_no_sorry CIRISHolon.CornerRead.toMat_tconj
+assert_standard_axioms CIRISHolon.CornerRead.toMat_tconj
+assert_no_sorry CIRISHolon.CornerRead.carried_is_heisenberg
+assert_standard_axioms CIRISHolon.CornerRead.carried_is_heisenberg
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

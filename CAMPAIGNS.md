@@ -256,9 +256,19 @@ The sources are opened in
   `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2`; five signs with even parity give one generation's weak isospin and hypercharge
   with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV); `lean/CIRISHolon/CornerHands.lean` (the hand
   of each corner derived from the beat; with those hands one setting of the second weak bit in `65,536` gives a family,
-  and in it the product of a word's five signs is the hand of its corner, where even parity has `+1` for every word).
-  Owed: which of the two the walk's read takes at a coloured corner, or that a word is a label and not a corner
-  (issue #559).
+  and in it the product of a word's five signs is the hand of its corner, where even parity has `+1` for every word);
+  `lean/CIRISHolon/CornerRead.lean` (the engine's reader, kept across the beat and turned after every hop about
+  colour's axis: that axis carried back through the hops and added over the beat's fifteen reads is `15`, `3` or `-1`
+  along each axis at a corner; the term the reader turns by is zero at a corner and leaves it along colour's axis at
+  `135`, `-45`, `-1`, `3`, the sign of the corner's hand; read just below its own corner each of the sixteen states
+  takes the hand rule's second weak bit and the sixteen with the corners' hands are a family, read just above they are
+  its mirror image, and at the corner the read is even parity's and they are neither; the origin and the three corners
+  with one `pi` balance for every step, and so do the far corner and the three with two; a reader turned once a frame
+  reads `27`, `-9`, `3`, `-9`, the beat's sign and no hand; 29 theorems, the goal on record before its proof in
+  `study/forward/words.read/`, branch `claude/corner-read`).
+  Owed: what clears the side of each corner where the reader gives the mirror image, and the beat's other 28 nodes
+  (N. Craig's pairing field, arXiv:2612.33953, is the construction to run on the walk); the reader's record at the
+  engine's angle `pi/60` past first order; or that a word is a label and not a corner (issue #559).
 - **94. The sector offset from one rule; the record's energy as an identity.** Deliverable: the adjoint statement in
   the kernel walk. Padmanabhan's identity is opened in `conformance/sources/SOURCES2.md` (`E = 2 T S` on the Komar
   energy). Records so far:

@@ -3,3 +3,6 @@ vii7_370_5.07_2: vii, 980 waters, 370 K, 5.07 GPa, a 3.2982 c 3.2982, 7 x 7 x 5 
    2.0 ps  walls 5.068 sides 5.075 GPa  1.6794 g/cm3  gap 31.160 A  V -41.951 wall 0.294 K 2.887 E -29.542 kJ/mol  367.3 K  far 0.0645 A2 turn 0.971  Vs-V 2.953 phi 0.144  180 s
    3.0 ps  walls 5.026 sides 4.951 GPa  1.6708 g/cm3  gap 31.258 A  V -42.068 wall 0.295 K 2.869 E -29.675 kJ/mol  368.7 K  far 0.0655 A2 turn 0.971  Vs-V 2.941 phi 0.145  217 s
    4.0 ps  walls 5.050 sides 5.010 GPa  1.6712 g/cm3  gap 31.265 A  V -41.861 wall 0.298 K 2.857 E -29.477 kJ/mol  370.6 K  far 0.0647 A2 turn 0.971  Vs-V 2.932 phi 0.145  252 s
+   5.0 ps  walls 5.038 sides 4.980 GPa  1.6726 g/cm3  gap 31.268 A  V -41.967 wall 0.299 K 2.868 E -29.571 kJ/mol  368.9 K  far 0.0665 A2 turn 0.971  Vs-V 2.934 phi 0.145  287 s
+   6.0 ps  walls 5.014 sides 4.999 GPa  1.6714 g/cm3  gap 31.309 A  V -42.031 wall 0.300 K 2.859 E -29.643 kJ/mol  369.5 K  far 0.0654 A2 turn 0.971  Vs-V 2.922 phi 0.144  322 s
+ended

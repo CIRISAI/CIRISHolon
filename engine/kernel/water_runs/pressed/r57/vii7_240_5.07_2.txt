@@ -3,3 +3,6 @@ vii7_240_5.07_2: vii, 980 waters, 240 K, 5.07 GPa, a 3.2712 c 3.2712, 7 x 7 x 5 
    2.0 ps  walls 5.019 sides 4.948 GPa  1.6964 g/cm3  gap 31.183 A  V -43.909 wall 0.252 K 4.168 E -33.503 kJ/mol  240.4 K  far 0.0433 A2 turn 0.983  Vs-V 4.302 phi 0.459  171 s
    3.0 ps  walls 5.029 sides 5.031 GPa  1.7009 g/cm3  gap 31.071 A  V -43.846 wall 0.247 K 4.201 E -33.412 kJ/mol  238.7 K  far 0.0433 A2 turn 0.984  Vs-V 4.353 phi 0.462  206 s
    4.0 ps  walls 5.101 sides 4.990 GPa  1.6997 g/cm3  gap 31.120 A  V -43.981 wall 0.257 K 4.189 E -33.548 kJ/mol  236.2 K  far 0.0422 A2 turn 0.983  Vs-V 4.326 phi 0.464  244 s
+   5.0 ps  walls 5.147 sides 4.918 GPa  1.6961 g/cm3  gap 31.170 A  V -43.987 wall 0.262 K 4.172 E -33.566 kJ/mol  240.0 K  far 0.0435 A2 turn 0.983  Vs-V 4.305 phi 0.463  278 s
+   6.0 ps  walls 5.028 sides 5.002 GPa  1.7002 g/cm3  gap 31.120 A  V -43.922 wall 0.251 K 4.189 E -33.495 kJ/mol  240.0 K  far 0.0414 A2 turn 0.983  Vs-V 4.356 phi 0.462  316 s
+ended

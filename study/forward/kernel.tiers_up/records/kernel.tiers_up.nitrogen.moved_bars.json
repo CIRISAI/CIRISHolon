@@ -1,0 +1,142 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nitrogen.moved_bars",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:40:02+00:00",
+ "says": "Both modules miss a bar that the brief set on a lone nitrogen molecule, and the bars were moved after the reading. kernel_s4a.wasm stands 0.0000020 and 0.0000015 hartree off a published program in two spaces, where the bar was 0.000001. kernel_s4k.wasm stands 0.000000055 off in a third, where it was 0.00000001.",
+ "about": {
+  "what": "instrument",
+  "name": "a lone nitrogen molecule in kernel_s4a.wasm and kernel_s4k.wasm beside a published program"
+ },
+ "when": "The two nuclei stand 1.1034 Å apart. The first module's squares end at 2^-17 hartree, as kernel_s4h.wasm's do, and with squares down to 2^-27 the referee stands 0.000000020 hartree off. The second module has the published digits of STO-3G and the program fewer, and on the program's digits the referee stands 0.0000000078 off. So the referee meets the brief's bars where the modules miss them. The first module is read at 0.00001 hartree now, and the second at 0.0000001 in STO-3G. The largest miss is 0.005 kJ/mol of a lone molecule. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/S4A_RESULTS.md"
+   },
+   "how": "the record of the solves, of the law and of the gas"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d0a5ee19187ef962321aa0f126b33228c5a3f3d003a50c8308d97944183ca48a"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/briefs/NITROGEN.md"
+   },
+   "how": "the brief, with its bars and the outside trial's numbers"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce075de79ac853e4c28f6e2a4ce9fe08999c2fafcc3da4aab8ce0423b2b2c49e"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/kernel_s4a.wasm"
+   },
+   "how": "the module of the two wide spaces"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b27c7b98a1edf52e6869dd1562d560998b298b62f6bad90e728ce4e91738587f"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/kernel_s4k.wasm"
+   },
+   "how": "the module of the narrower one"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "772b1a1d943a2fc8506864146e8f7b8d233b6be17cdb4a8d17b3e9efe63ec613"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/gate4a.mjs"
+   },
+   "how": "the gate, with the bars as they stand"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.bits"
+   }
+  }
+ ],
+ "wrong_if": "A lone nitrogen molecule solved again on these bytes stands inside the brief's bars, or the referee with the finer squares stands outside them.",
+ "numbers": [
+  {
+   "name": "the first module, aug-cc-pVDZ",
+   "value": "0.0000020",
+   "unit": "hartree"
+  },
+  {
+   "name": "the first module, aug-cc-pVTZ",
+   "value": "0.0000015",
+   "unit": "hartree"
+  },
+  {
+   "name": "the first module, aug-cc-pVQZ",
+   "value": "0.00000067",
+   "unit": "hartree"
+  },
+  {
+   "name": "the second module, aug-cc-pVDZ",
+   "value": "0.0000000068",
+   "unit": "hartree"
+  },
+  {
+   "name": "the second module, STO-3G",
+   "value": "0.000000055",
+   "unit": "hartree"
+  },
+  {
+   "name": "the brief's bar in the wider spaces",
+   "value": "0.000001",
+   "unit": "hartree"
+  },
+  {
+   "name": "the brief's bar in STO-3G",
+   "value": "0.00000001",
+   "unit": "hartree"
+  },
+  {
+   "name": "the first module's bar now",
+   "value": "0.00001",
+   "unit": "hartree"
+  },
+  {
+   "name": "the second module's bar in STO-3G now",
+   "value": "0.0000001",
+   "unit": "hartree"
+  },
+  {
+   "name": "the referee with finer squares, at the most",
+   "value": "0.000000020",
+   "unit": "hartree"
+  },
+  {
+   "name": "the referee on the program's digits of STO-3G",
+   "value": "0.0000000078",
+   "unit": "hartree"
+  }
+ ],
+ "native": {
+  "id": "NITROGEN.md, part 8",
+  "label": "A2's bars"
+ }
+}

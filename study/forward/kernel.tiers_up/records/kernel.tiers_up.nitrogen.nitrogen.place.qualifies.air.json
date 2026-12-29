@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.nitrogen.nitrogen.place.qualifies.air",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.nitrogen.place"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.page.air"
+ },
+ "because": "That record says that no tier of the kernel solves the air's pairs. One of the six, two nitrogen molecules, is solved by kernel_s4a.wasm and kernel_s4k.wasm here, and the page's law for it is still the outside program's."
+}

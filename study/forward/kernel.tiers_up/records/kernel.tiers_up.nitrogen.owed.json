@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nitrogen.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T08:40:02+00:00",
+ "says": "What does the cube's air do when its molecules pull on each other?",
+ "about": {
+  "what": "model",
+  "name": "the cube's air with a pull between its molecules"
+ },
+ "when": "The kernel has the pull of two nitrogen molecules and of no other pair of air. Oxygen's two odd electrons and argon's inner shells want solvers of their own. Three nitrogen molecules at once are not solved. No walk and no cube takes the law. The water cube page moves its air by an outside program's law, on trial. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.law"
+   },
+   "how": "the one pull that the kernel has"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d0a5ee19187ef962321aa0f126b33228c5a3f3d003a50c8308d97944183ca48a"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/briefs/NITROGEN.md"
+   },
+   "how": "the brief, with its bars and the outside trial's numbers"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.page.air"
+   },
+   "how": "the law that moves the page's air"
+  }
+ ],
+ "wrong_if": "A record holds a walk of the cube's air under a pull that the kernel solved.",
+ "decided_by": "The pairs with oxygen and with argon solved in the kernel, three nitrogen molecules solved at once, and the cube's air walked under those laws beside the same air with no pull.",
+ "native": {
+  "id": "NITROGEN.md, part 1",
+  "label": "not in it"
+ }
+}

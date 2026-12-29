@@ -1,0 +1,173 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nitrogen.place",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:40:02+00:00",
+ "says": "Two nitrogen molecules at one place, their middles 3.643 Å apart, hold −1.086 kJ/mol in the kernel. Second order at its limit gives −1.516, and what CCSD(T) adds to second order gives 0.430 back.",
+ "about": {
+  "what": "model",
+  "name": "two nitrogen molecules at one place, solved from their electrons in the kernel"
+ },
+ "when": "The pair is place 302 of the runs. The two axes lean 71 and 89 degrees from the line of the middles and stand 74 degrees apart. The energy is the pair's, less that of each molecule alone in the pair's own functions. Second order is solved in aug-cc-pVTZ and aug-cc-pVQZ, 184 and 320 functions, and carried on by the cubes of the two. CCSD(T) is solved in aug-cc-pVDZ, 92 functions. The spaces are declared, and no number of a solve is fitted. The two inner orbitals of each molecule are frozen, and its nuclei are held 1.1034 Å apart. At ten places a published program's two parts by the same recipe stand within 0.0016 and 0.0004 kJ/mol. In that program's wider spaces the first part at this place is 0.036 lower and the second 0.020 higher. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/S4A_RESULTS.md"
+   },
+   "how": "the record of the solves, of the law and of the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "58f171f6948754b66aa1a92feb2dec2a6c354b1c895898058c0b14a527a81c11"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/run4a.mjs"
+   },
+   "how": "the program that solves the places and tells the law and the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be042bdbc4496a497cfb1c89b09c06ccbe5ac33123d47c5a5e00d43c9c836c1b"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_2of4.jsonl"
+   },
+   "how": "the place's line, every part by its bits"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce075de79ac853e4c28f6e2a4ce9fe08999c2fafcc3da4aab8ce0423b2b2c49e"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/kernel_s4a.wasm"
+   },
+   "how": "the module of the two wide spaces"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b27c7b98a1edf52e6869dd1562d560998b298b62f6bad90e728ce4e91738587f"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/kernel_s4k.wasm"
+   },
+   "how": "the module of the narrower one"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d0a5ee19187ef962321aa0f126b33228c5a3f3d003a50c8308d97944183ca48a"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/briefs/NITROGEN.md"
+   },
+   "how": "the brief, with its bars and the outside trial's numbers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.charge"
+   },
+   "how": "the charge 7 of a nitrogen, which its words sum to"
+  }
+ ],
+ "wrong_if": "A solve of place 302 on these bytes reads another part, or another program's in the same spaces stands over 0.02 kJ/mol from the first part or over 0.01 from the second.",
+ "numbers": [
+  {
+   "name": "whole",
+   "value": "-1.086",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "second order at its limit",
+   "value": "-1.516",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "what CCSD(T) adds, aug-cc-pVDZ",
+   "value": "0.430",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the mean field, aug-cc-pVQZ",
+   "value": "1.499",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "second order, aug-cc-pVTZ",
+   "value": "-2.847",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "second order, aug-cc-pVQZ",
+   "value": "-2.944",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "what the cubes carry on",
+   "value": "-0.071",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "CCSD past second order",
+   "value": "0.754",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the triples",
+   "value": "-0.324",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the middles apart",
+   "value": "3.643",
+   "unit": "Å"
+  },
+  {
+   "name": "the first part off the published program's, at the most",
+   "value": "0.0016",
+   "unit": "kJ/mol",
+   "out_of": "10"
+  },
+  {
+   "name": "the second part off the published program's, at the most",
+   "value": "0.0004",
+   "unit": "kJ/mol",
+   "out_of": "10"
+  },
+  {
+   "name": "one processor's time a place, the middle one",
+   "value": "103",
+   "unit": "s",
+   "out_of": "332"
+  }
+ ],
+ "native": {
+  "id": "NITROGEN.md, FA2",
+  "label": "place 302"
+ }
+}

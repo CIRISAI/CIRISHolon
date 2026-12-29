@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.nitrogen.nitrogen.moved_bars.qualifies.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.nitrogen.moved_bars"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.nitrogen.bits"
+ },
+ "because": "The gate's green holds a lone molecule to bars that were moved after a reading."
+}

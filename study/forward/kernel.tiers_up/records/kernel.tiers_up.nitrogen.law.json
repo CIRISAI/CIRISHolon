@@ -1,0 +1,359 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nitrogen.law",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:40:02+00:00",
+ "says": "A law of 24 numbers carries the kernel's solves to the places of two nitrogen molecules that are not solved. On the 278 near places under 2 kJ/mol it leaves 0.0087 kJ/mol rms, each read by numbers formed without it.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's law of two nitrogen molecules"
+ },
+ "when": "The law is formed on 332 solved places, from −1.258 to 15.720 kJ/mol: 320 near ones with their middles 2.8 to 8.7 Å apart, and 12 far ones at 7.0 to 10.5. A molecule is five points on its axis. Each kind of two points has two exponentials of their distance and one or two damped powers, and three numbers stand before products of charges. The form and its rates are declared, after an outside trial. Where the molecules are pressed together the law leaves more: 0.052 kJ/mol rms from 2 to 5 kJ/mol, 0.103 from 5 to 10 and 0.399 from 10 to 16. Past 16 no place stands. The law's least is −1.285 kJ/mol at 4.004 Å, two parallel molecules that lean 50 degrees, and no solve stands there. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/S4A_RESULTS.md"
+   },
+   "how": "the record of the solves, of the law and of the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "58f171f6948754b66aa1a92feb2dec2a6c354b1c895898058c0b14a527a81c11"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/run4a.mjs"
+   },
+   "how": "the program that solves the places and tells the law and the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d1cea6c58df11ca7d29e948f1c69573ae4a7c6ab1ea4e80a50f37c3a2ab9664f"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/law.json"
+   },
+   "how": "the law's numbers, each with its function"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bd90bba08d90c9356db0b44d8a498fd0caa33f8d3c7957263162853e3cb19ef1"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/law4a.mjs"
+   },
+   "how": "the law's form, and the sum that gives the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7ca0145a61e4ed8705bb2c9086b1238da0d13b8a2f3787a830a81a171fbadfab"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_1of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "be042bdbc4496a497cfb1c89b09c06ccbe5ac33123d47c5a5e00d43c9c836c1b"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_2of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e943ffa0811bca30a15f6999c2a291042cd0caf9866dc595f2ee00eace01e174"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_3of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f9e868ae3715b87dfa777c5aef8e0bd21d25d34747c11536e71339c378d007e2"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_4of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3e53396f0d2d60c193cd8a64f0ff7772b2a86ec67aac77f805cf8d7ee0f27e7e"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m39_1of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf7d5a3f495c16b86f9535051a6536d006a6e96c2fb60d70fb5c563c777f43a4"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m39_2of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2f867fb22fa0050537a188d1cdb1a12952944942f8cd6c33ddd7a18d6af207a5"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m39_3of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e8df13b8970002181602c5a80e7deb7fd5709228db813aee6e72c31f0eaab1e2"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m39_4of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7cf7f4b38890902dcbdfc1a6127dc7edf2e4648cdd11cc3948ae38bf95e301cf"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m40_1of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "62cfdaa671c2915b424e6b45523ae7dbf480542d71178614ccf6be96bb04bfcf"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m40_2of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cd7f28382442dfea4332eea85cef704fe1d5affde0d81467189a3f72d6d7575e"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m40_3of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "29748bd3eba0c2fd304e9bbbe9045f0546b13d14bcce482eb16ddeab159020cc"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m40_4of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e81f68e27bcf6f64be5dd692eb1fadcc291b3c4e3b087c8e78a2c08e9e770ed3"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m41_1of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "18dc4f7229cbb51bf767ed98d2388d506e7e1728206a7ae017bfb53b197c0c59"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m41_2of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f7919b4527987664692ee407083aa3a33bd5e3686c70119ceebd13193232135"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m41_3of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "301f4c2c4568ffa02b4f881231c9fb2da828853c481857c2f14fceaba13d21e7"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m41_4of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fc356658016c6eb38cb6a06b52358eb84af16373248a34187442438499657e67"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m45_1of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e05e217a3f3f364b99dace317ee47cfbbdb660c90aa033edac0c0804447c01dc"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m45_2of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1b7bbde6f6434bd7e3ab3e4fa7d94e8bbd5004cd675da0f708f882a70f441582"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m45_3of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "72d6136bc62b2ee125618361b5ae6bb52d6926e46313ed277976eee248c837a1"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/pairs_m45_4of4.jsonl"
+   },
+   "how": "solved places, a line each"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.place"
+   },
+   "how": "what a solve of a place is made of"
+  }
+ ],
+ "wrong_if": "run4a.mjs law, on other places of two nitrogen molecules solved the same way, leaves over 0.02 kJ/mol rms under 2 kJ/mol.",
+ "numbers": [
+  {
+   "name": "numbers in the law",
+   "value": "24",
+   "unit": "numbers"
+  },
+  {
+   "name": "places solved",
+   "value": "332",
+   "unit": "places"
+  },
+  {
+   "name": "left under 2 kJ/mol, rms",
+   "value": "0.0087",
+   "unit": "kJ/mol",
+   "out_of": "278"
+  },
+  {
+   "name": "left under 0, rms",
+   "value": "0.0044",
+   "unit": "kJ/mol",
+   "out_of": "253"
+  },
+  {
+   "name": "left from 2 to 5 kJ/mol, rms",
+   "value": "0.052",
+   "unit": "kJ/mol",
+   "out_of": "23"
+  },
+  {
+   "name": "left from 5 to 10 kJ/mol, rms",
+   "value": "0.103",
+   "unit": "kJ/mol",
+   "out_of": "14"
+  },
+  {
+   "name": "left from 10 to 16 kJ/mol, rms",
+   "value": "0.399",
+   "unit": "kJ/mol",
+   "out_of": "5"
+  },
+  {
+   "name": "left at 7.0 to 10.5 Å, rms",
+   "value": "0.0002",
+   "unit": "kJ/mol",
+   "out_of": "12"
+  },
+  {
+   "name": "the law's least",
+   "value": "-1.285",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the middles there",
+   "value": "4.004",
+   "unit": "Å"
+  }
+ ],
+ "native": {
+  "id": "NITROGEN.md, A6",
+  "label": "the law"
+ }
+}

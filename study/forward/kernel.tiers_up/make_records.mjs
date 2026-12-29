@@ -13,8 +13,9 @@
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, the water cube page's two
 // waters, that page's falls and its smooth picture, what slips from layer to layer in the cube's water, that page's
 // buttons and the white on its water, what one very short beat does to that water, the lines that its drawer left in the
-// froth, the nucleus's weak side with one word turned, and the row of the cube's clock read from the walk of its molecules. Two groups
-// more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// froth, the nucleus's weak side with one word turned, two nitrogen molecules with the law of their pull, and the row
+// of the cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on:
+// one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -24,7 +25,7 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, shown,
-//                   cells, tow, white, sliver, lines, weak, row, pair_trial and crossing_trial
+//                   cells, tow, white, sliver, lines, weak, nitrogen, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -95,6 +96,8 @@ const TIER = {
   sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   lines: { make: lines, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   weak: { make: weakSide, module: "kernel_s3w.wasm", tag: "3w", results: "S3W_RESULTS.md" },
+  nitrogen: { make: nitrogen, module: "kernel_s4a.wasm", beside: "kernel_s4k.wasm", tag: "4a",
+    results: "S4A_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -6215,6 +6218,269 @@ function weakSide(mod) {
     native: { id: "WEAK.md, choice 2", label: "owed by the hadron" }, use: { f12: ["limit", "Until it is answered a neutron's life in the kernel is 38% short."] } });
   link("nucleus.closing", "led_to", "weak.turn", "The sets that close are the ones whose words the weak side turns.", "weak");
   link("weak.strengths", "led_to", "weak.ratio_owed", "The ratio is 31% over the measured one, and the words' motion is what the count leaves out.", "weak");
+}
+
+// ================================================ two nitrogen molecules: kernel_s4a.wasm and kernel_s4k.wasm
+// The numbers are S4A_RESULTS.md's. The parts of a place, the law and the gas are formed again here from the lines of
+// s4a_runs/ by the tier's own host, and a lone N2 is solved again in both modules beside the brief's table. A number
+// that the results print otherwise stops the group.
+async function nitrogen(mod) {
+  const T = TIER.nitrogen, whose = T.results, told = results("nitrogen").replaceAll("−", "-");
+  const brief = kernel("briefs/NITROGEN.md"), asked = flat(brief).replaceAll("−", "-");
+  const found = since(kernel(whose), TODAY), minus = (x) => String(x).replace("-", "−");
+  const N = "([-+]?[\\d.]+)", E = "([\\d.]+e-\\d+)", THREE = ` \\| ${N} \\| ${N} \\| ${N} \\|`;
+  const get = (words) => pick(told, new RegExp(words), whose);
+  const ask = (words) => pick(asked, new RegExp(words), "briefs/NITROGEN.md");
+  // a number that the results print, held at its own digits to the reading here
+  const same = (what, value, printed) => {
+    const digits = printed.split(/[.e]/)[1]?.length ?? 0, sign = printed.startsWith("+") && value > 0 ? "+" : "";
+    const read = printed.includes("e") ? value.toExponential(digits) : sign + value.toFixed(digits);
+    if (read !== printed) throw new Error(`${whose} has ${printed} for ${what}, and the reading is ${value}`);
+    return printed.replace("+", "");
+  };
+  const [older, scripts] = get("and S4h's and S4b's pins, (\\d+) records of (\\d+) scripts, on every field but ");
+  checks("nitrogen", found, {
+    gate: " Where no nitrogen stands the two meet the pins of kernel_s4h.wasm and kernel_s4b.wasm as well, " +
+      `${older} records of ${scripts} scripts, on every field but the digest of the table that grew. The gate's ` +
+      "bars on a lone molecule were moved after a reading, as nitrogen.moved_bars tells.",
+    plants: " Three of the list stand outside the modules' text, in copies of the two scripts beside them that " +
+      "form a pair's parts, the law and the gas." });
+
+  const host = (f) => import(pathToFileURL(kernel(f)).href), most = (v) => Math.max(...v.map(Math.abs));
+  const V = await host("scripts4a.mjs"), H = await host("run4a.mjs"), Law = await host("law4a.mjs");
+  const run = { dir: V.RUNS, wide: mod, step: kernel(T.beside), places: V.PLACES };
+  const { numbers, parts, left } = H.lawOf(run), { got } = H.standing(run);
+  const kj = (v) => V.KJ * v, up = (v) => [...v].sort((a, b) => a - b), length = (V.LENGTH * V.BOHR).toFixed(4);
+
+  // ---- one place, and the ten that the outside trial solved
+  const of = (i) => { const l = got.find((g) => g.i === i); return { ...l, ...V.partsOf(l.said, l.level) }; };
+  const P = of(302), row = get(`\\| 302 \\| ${N} \\| ${N} \\([^)]*\\) \\| ${N} \\([^)]*\\) \\| ${N} \\|`);
+  const [apart, cubes, step, whole] = [V.middles(P.x), kj(P.limit), kj(P.step), kj(P.whole)]
+    .map((value, k) => same(`number ${k + 1} of place 302`, value, row[k]));
+  const off = H.TRIAL.map(([i, , limit, more, by]) => [kj(of(i).limit) - limit - more, kj(of(i).step) - by]);
+  const [cubesOff, cubesBar, stepOff, stepBar] = get(`the cubes within ${N} kJ/mol, bar ${N}; the step within ` +
+    `${N}, bar ${N} `);
+  [cubesOff, stepOff].forEach((printed, k) => same(`part ${k + 1} beside the trial's`, most(off.map((v) => v[k])),
+    printed));
+  // how the two stand: each axis's lean from the line of the middles, and the angle between the axes
+  const axis = (from, to) => to.map((v, k) => v - from[k]), one = axis(P.x[0], P.x[1]), other = axis(P.x[2], P.x[3]);
+  const line = P.x[0].map((v, k) => P.x[2][k] + P.x[3][k] - v - P.x[1][k]);
+  const [leans, leansToo, crossed] = [[one, line], [other, line], [one, other]].map(([a, b]) => (180 / Math.PI *
+    Math.acos(Math.abs(a.reduce((s, v, k) => s + v * b[k], 0)) / Math.hypot(...a) / Math.hypot(...b))).toFixed(0));
+  const [quad] = get("the field, aug-cc-pVQZ, (\\d+) functions"), [triple] = get("aug-cc-pVTZ, (\\d+) functions");
+  const [double] = get("aug-cc-pVDZ, (\\d+) functions");
+  const [seconds, places] = get("\\| (\\d+) s, the median of (\\d+), ");
+  same("a place's seconds", up(got.map((l) => l.seconds[0] + l.seconds[1]))[got.length >> 1], seconds);
+  same("the places", got.length, places);
+  // the trial at that place: its cubes over the limit of wider spaces, its step in this space and in the next
+  const [, over, stepHere, stepNext] = ask(`\\| 302 \\| ${N} \\| -[\\d.]+ \\| \\+${N} \\| ${N} \\| ${N} \\|`);
+
+  // ---- the law, each place read by the numbers formed on the other nine tenths
+  const [low, two, five, ten, sixteen] = [["under 0", -Infinity, 0], ["under 2, A6's", -Infinity, 2],
+    ["2 to 5", 2, 5], ["5 to 10", 5, 10], ["10 to 16", 10, 16]].map(([name, from, to]) => {
+    const some = left.filter((r) => !r.far && r.e >= from && r.e < to).map((r) => r.off);
+    const [n, rms] = get(`\\| ${name} \\| (\\d+) \\| ${N} \\|`);
+    return { n: same(`the places ${name}`, some.length, n), rms: same(`the rms ${name}`, V.rms(some), rms) };
+  });
+  const [lawBar] = get(`over the \\d+ near ones under 2 kJ/mol; the bar is ${N}\\.`);
+  const past = left.filter((r) => r.far), away = up(past.map((r) => r.apart)), ends = up(left.map((r) => r.e));
+  const close = up(left.filter((r) => !r.far).map((r) => r.apart));
+  const [near, end, many, far] = get(`\\| the far ones, ${N} to ${N} Å \\| (\\d+) \\| ${N} \\|`);
+  same("the nearest far place", away[0], near);
+  same("the farthest", away.at(-1), end);
+  same("the far places", past.length, many);
+  same("the rms of the far places", V.rms(past.map((r) => r.off)), far);
+  const [bottom, top] = get(`The places go from ${N} to ${N} kJ/mol`)
+    .map((printed, k) => same(`end ${k + 1} of the places`, ends.at(-k), printed));
+  const { e: deep, x } = Law.least(numbers), turn = Math.abs(x[1]) % Math.PI;
+  const [least, at, lean] = get(`Its least is ${N} kJ/mol, two parallel molecules ${N} Å apart that lean (\\d+) ` +
+    "degrees");
+  same("the least of the law", deep, least);
+  same("the middles at the least", x[0], at);
+  same("the lean at the least", Math.min(turn, Math.PI - turn) * 180 / Math.PI, lean);
+
+  // ---- the gas
+  const gas = (how, by = numbers) => Law.virial(by, H.HEAT, how), full = gas(), bare = (v) => v.replace("+", "");
+  const three = (name, read) => get(`\\| ${name}${THREE}`).map((v, k) => same(`${name}, ${H.HEAT[k]} K`, read[k], v));
+  const B = three("whole", full), still = three("the nuclei classical", gas({ quantum: 0 }));
+  const stiff = three("the turns' part of the quantum term left out", gas({ spin: 0 }));
+  const [tail] = get(`What stands past 16 Å holds ${N} at 273\\.15 K`);
+  same("what stands past 16 Å", full[0] - gas({ tail: false })[0], tail);
+  const [moved, movedBar] = get(`a tenth left out moves the second virial coefficient by ${N} cm³/mol at the most, ` +
+    `bar ${N};`);
+  same("a tenth left out", most(parts.flatMap((c) => gas({}, c).map((v, k) => v - full[k]))), moved);
+  const [bar, ...trial] = get(`The bars are ${N} about ${N}, ${N} and ${N}, the outside trial's`).map(bare);
+  const deeper = ask(`With second order carried from aug-cc-pV5Z it is ${N}, ${N} and ${N}\\.`).map(bare);
+
+  // ---- a lone N2 in both modules, beside the brief's table of a published program
+  const [A, K] = [mod, run.step].map(V.load);
+  const beside = (space, read) => {
+    const printed = ask(`\\| ${space} \\| \\d+${" \\| (-[\\d.]+)".repeat(read.length)} \\|`);
+    return most(read.map((v, k) => v - Number(printed[k])));
+  };
+  const second = (space) => {
+    const [field, pairs, cc, all] = V.stepAlone(K, space, V.lone()).level;
+    return [field, pairs - field, cc - field, all - cc];
+  };
+  const miss = get(`the first ${E}, ${E} and ${E}, bar ${E}; the second ${E}, bar ${E}, and ${E} in STO-3G, bar ` +
+    `${E} \\|`);
+  const SPACES = ["STO-3G", "aug-cc-pVDZ", "aug-cc-pVTZ", "aug-cc-pVQZ"];
+  const lone = [...[1, 2, 3].map((k) => beside(SPACES[k], V.wideAlone(A, k, V.lone()).said)),
+    ...[1, 0].map((k) => beside(SPACES[k], second(k)))];
+  const [d, t, q, d2, sto] = lone.map((v, k) => {
+    same(`a lone molecule, number ${k + 1}`, v, miss[[0, 1, 2, 4, 6][k]]);
+    return plain(v);
+  });
+  const digit = (v) => Number(v).toFixed(-Math.round(Math.log10(v)));
+  const [ref, asks, refSto, asksSto] = get(`in the referee at the brief's bars: ${E} at the most in the three ` +
+    `wider spaces, bar ${E}, and ${E} in STO-3G, bar ${E}\\.`);
+  const [coarse, finer] = get("squares end at 2\\^(-\\d+) hartree, as S4h's do, and that alone is the miss: with " +
+    "squares down to 2\\^(-\\d+) the referee stands");
+
+  const res = file("run", kernel(whose), "the record of the solves, of the law and of the gas");
+  const source = file("source", brief, "the brief, with its bars and the outside trial's numbers");
+  const teller = file("run", kernel("run4a.mjs"), "the program that solves the places and tells the law and the gas");
+  const modules = [file("run", mod, "the module of the two wide spaces"),
+    file("run", run.step, "the module of the narrower one")];
+  const kept = fs.readdirSync(V.RUNS).filter((f) => /^pairs_.*\.jsonl$/.test(f)).sort()
+    .map((f) => path.join(V.RUNS, f));
+  const home = kept.find((f) => fs.readFileSync(f, "utf8").includes('"i":302,'));
+  const control = own("control", "nitrogen.bits");
+  const sum = file("run", kernel("law4a.mjs"), "the law's form, and the sum that gives the gas");
+  const law = file("run", path.join(V.RUNS, "law.json"), "the law's numbers, each with its function");
+
+  statement("nitrogen.place", { found,
+    about: "two nitrogen molecules at one place, solved from their electrons in the kernel",
+    says: `Two nitrogen molecules at one place, their middles ${apart} Å apart, hold ${minus(whole)} kJ/mol in the ` +
+      `kernel. Second order at its limit gives ${minus(cubes)}, and what CCSD(T) adds to second order gives ` +
+      `${step} back.`,
+    when: `The pair is place 302 of the runs. The two axes lean ${leans} and ${leansToo} degrees from the line of ` +
+      `the middles and stand ${crossed} degrees apart. The energy is the pair's, less that of each molecule alone ` +
+      `in the pair's own functions. Second order is solved in aug-cc-pVTZ and aug-cc-pVQZ, ${triple} and ${quad} ` +
+      `functions, and carried on by the cubes of the two. CCSD(T) is solved in aug-cc-pVDZ, ${double} functions. ` +
+      "The spaces are declared, and no number of a solve is fitted. The two inner orbitals of each molecule are " +
+      `frozen, and its nuclei are held ${length} Å apart. At ten places a published program's two parts by the ` +
+      `same recipe stand within ${cubesOff} and ${stepOff} kJ/mol. In that program's wider spaces the first part ` +
+      `at this place is ${over} lower and the second ${(stepNext - stepHere).toFixed(3)} higher.`,
+    grounds: [res, teller, file("run", home, "the place's line, every part by its bits"), ...modules, source, control,
+      own("rests_on", "nucleus.charge", "the charge 7 of a nitrogen, which its words sum to")],
+    wrong_if: "A solve of place 302 on these bytes reads another part, or another program's in the same spaces " +
+      `stands over ${cubesBar} kJ/mol from the first part or over ${stepBar} from the second.`,
+    numbers: [num("whole", whole, "kJ/mol"), num("second order at its limit", cubes, "kJ/mol"),
+      num("what CCSD(T) adds, aug-cc-pVDZ", step, "kJ/mol"),
+      ...[["the mean field, aug-cc-pVQZ", P.Q.field], ["second order, aug-cc-pVTZ", P.T.correlation],
+        ["second order, aug-cc-pVQZ", P.Q.correlation], ["what the cubes carry on", P.carried],
+        ["CCSD past second order", P.D.ccsd], ["the triples", P.D.triples]].map(([name, v]) =>
+        num(name, kj(v).toFixed(3), "kJ/mol")), num("the middles apart", apart, "Å"),
+      num("the first part off the published program's, at the most", cubesOff, "kJ/mol", H.TRIAL.length),
+      num("the second part off the published program's, at the most", stepOff, "kJ/mol", H.TRIAL.length),
+      num("one processor's time a place, the middle one", seconds, "s", places)],
+    native: { id: "NITROGEN.md, FA2", label: "place 302" },
+    use: { f12: ["premise",
+      "The first pull between two molecules of the cube's air that a tier of the kernel solves."] } });
+  statement("nitrogen.law", { found, about: "the kernel's law of two nitrogen molecules",
+    says: `A law of ${Law.MANY} numbers carries the kernel's solves to the places of two nitrogen molecules that ` +
+      `are not solved. On the ${two.n} near places under 2 kJ/mol it leaves ${two.rms} kJ/mol rms, each read by ` +
+      "numbers formed without it.",
+    when: `The law is formed on ${places} solved places, from ${minus(bottom)} to ${top} kJ/mol: ` +
+      `${left.length - past.length} near ones with their middles ${close[0].toFixed(1)} to ` +
+      `${close.at(-1).toFixed(1)} Å apart, and ${many} far ones at ${near} to ${end}. A molecule is five points on ` +
+      "its axis. Each kind of two points has two exponentials of their distance and one or two damped powers, and " +
+      "three numbers stand before products of charges. The form and its rates are declared, after an outside " +
+      `trial. Where the molecules are pressed together the law leaves more: ${five.rms} kJ/mol rms from 2 to 5 ` +
+      `kJ/mol, ${ten.rms} from 5 to 10 and ${sixteen.rms} from 10 to 16. Past 16 no place stands. The law's least ` +
+      `is ${minus(least)} kJ/mol at ${at} Å, two parallel molecules that lean ${lean} degrees, and no solve stands ` +
+      "there.",
+    grounds: [res, teller, law, sum,
+      ...kept.map((f) => file("run", f, "solved places, a line each")), control,
+      own("rests_on", "nitrogen.place", "what a solve of a place is made of")],
+    wrong_if: `run4a.mjs law, on other places of two nitrogen molecules solved the same way, leaves over ${lawBar} ` +
+      "kJ/mol rms under 2 kJ/mol.",
+    numbers: [num("numbers in the law", Law.MANY, "numbers"), num("places solved", places, "places"),
+      num("left under 2 kJ/mol, rms", two.rms, "kJ/mol", two.n), num("left under 0, rms", low.rms, "kJ/mol", low.n),
+      num("left from 2 to 5 kJ/mol, rms", five.rms, "kJ/mol", five.n),
+      num("left from 5 to 10 kJ/mol, rms", ten.rms, "kJ/mol", ten.n),
+      num("left from 10 to 16 kJ/mol, rms", sixteen.rms, "kJ/mol", sixteen.n),
+      num(`left at ${near} to ${end} Å, rms`, far, "kJ/mol", many), num("the law's least", least, "kJ/mol"),
+      num("the middles there", at, "Å")],
+    native: { id: "NITROGEN.md, A6", label: "the law" },
+    use: { f12: ["premise",
+      "What carries the pull of two N2 to every such pair of the cube's air, where a walk asks for it."] } });
+  statement("nitrogen.virial", { found, about: "the second virial coefficient of nitrogen gas by the kernel's law",
+    says: "By the kernel's law of two nitrogen molecules nitrogen gas has a second virial coefficient of " +
+      `${minus(B[0])} cm³/mol at 273.15 K, ${minus(B[1])} at 300 K and ${B[2]} at 373.15 K.`,
+    when: "The coefficient is a mean over the turns and the distance of two stiff molecules. The nuclei's motion " +
+      `enters by its first quantum part, and with classical nuclei it reads ${list(still.map(minus))}. A molecule ` +
+      `weighs ${Law.MASS} u, the count of its closed sets of words. A tenth of the solved places left out moves it ` +
+      `by ${moved} at the most. An outside trial of the same recipe reads ${list(trial.map(minus))}, and the ` +
+      `brief's bar is ${bar} about them. With second order carried on from a wider space that trial reads ` +
+      `${list(deeper.map(minus))}, so what stands past aug-cc-pVQZ moves it by more than the law's own doubt. No ` +
+      "measured value of nitrogen enters the law or stands beside a number here.",
+    grounds: [res, teller, law, sum, source, control,
+      own("rests_on", "nitrogen.law", "the law that the mean is taken of"),
+      own("rests_on", "nucleus.mass", "the count that is a nucleus's mass")],
+    wrong_if: "Another sum of the same law gives another number at one of the three heats, or the law formed on " +
+      `other solved places moves one by over ${movedBar} cm³/mol.`,
+    numbers: [...B.map((v, k) => num(`at ${H.HEAT[k]} K`, v, "cm³/mol")),
+      ...still.map((v, k) => num(`with classical nuclei, at ${H.HEAT[k]} K`, v, "cm³/mol")),
+      ...stiff.map((v, k) => num(`with the turns' quantum part left out, at ${H.HEAT[k]} K`, v, "cm³/mol")),
+      num("of it past 16 Å, at 273.15 K", tail, "cm³/mol"),
+      num("moved by a tenth left out, at the most", moved, "cm³/mol"),
+      ...trial.map((v, k) => num(`the outside trial's, at ${H.HEAT[k]} K`, v, "cm³/mol")),
+      ...deeper.map((v, k) => num(`that trial's from a wider space, at ${H.HEAT[k]} K`, v, "cm³/mol")),
+      num("the brief's bar", bar, "cm³/mol")],
+    native: { id: "NITROGEN.md, FA3", label: "the gas" },
+    use: { f12: ["premise",
+      "The first number of a gas of the cube's air that comes from the kernel's own solves."] } });
+  statement("nitrogen.moved_bars", { found, what: "instrument",
+    about: "a lone nitrogen molecule in kernel_s4a.wasm and kernel_s4k.wasm beside a published program",
+    says: "Both modules miss a bar that the brief set on a lone nitrogen molecule, and the bars were moved after " +
+      `the reading. kernel_s4a.wasm stands ${d} and ${t} hartree off a published program in two spaces, where the ` +
+      `bar was ${digit(asks)}. kernel_s4k.wasm stands ${sto} off in a third, where it was ${digit(asksSto)}.`,
+    when: `The two nuclei stand ${length} Å apart. The first module's squares end at 2^${coarse} hartree, as ` +
+      `kernel_s4h.wasm's do, and with squares down to 2^${finer} the referee stands ${plain(Number(ref))} hartree ` +
+      "off. The second module has the published digits of STO-3G and the program fewer, and on the program's " +
+      `digits the referee stands ${plain(Number(refSto))} off. So the referee meets the brief's bars where the ` +
+      `modules miss them. The first module is read at ${digit(miss[3])} hartree now, and the second at ` +
+      `${digit(miss[7])} in STO-3G. The largest miss is ${kj(lone[0]).toFixed(3)} kJ/mol of a lone molecule.`,
+    grounds: [res, source, ...modules, file("run", kernel("gate4a.mjs"), "the gate, with the bars as they stand"),
+      control],
+    wrong_if: "A lone nitrogen molecule solved again on these bytes stands inside the brief's bars, or the referee " +
+      "with the finer squares stands outside them.",
+    numbers: [num("the first module, aug-cc-pVDZ", d, "hartree"), num("the first module, aug-cc-pVTZ", t, "hartree"),
+      num("the first module, aug-cc-pVQZ", q, "hartree"), num("the second module, aug-cc-pVDZ", d2, "hartree"),
+      num("the second module, STO-3G", sto, "hartree"),
+      num("the brief's bar in the wider spaces", digit(asks), "hartree"),
+      num("the brief's bar in STO-3G", digit(asksSto), "hartree"),
+      num("the first module's bar now", digit(miss[3]), "hartree"),
+      num("the second module's bar in STO-3G now", digit(miss[7]), "hartree"),
+      num("the referee with finer squares, at the most", plain(Number(ref)), "hartree"),
+      num("the referee on the program's digits of STO-3G", plain(Number(refSto)), "hartree")],
+    native: { id: "NITROGEN.md, part 8", label: "A2's bars" },
+    use: { f12: ["limit", "The gate's green on a lone nitrogen molecule is read at bars that a reading moved."] } });
+  statement("nitrogen.owed", { found, kind: "question", about: "the cube's air with a pull between its molecules",
+    says: "What does the cube's air do when its molecules pull on each other?",
+    when: "The kernel has the pull of two nitrogen molecules and of no other pair of air. Oxygen's two odd " +
+      "electrons and argon's inner shells want solvers of their own. Three nitrogen molecules at once are not " +
+      "solved. No walk and no cube takes the law. The water cube page moves its air by an outside program's law, " +
+      "on trial.",
+    grounds: [own("rests_on", "nitrogen.law", "the one pull that the kernel has"), source,
+      own("mentions", "page.air", "the law that moves the page's air")],
+    wrong_if: "A record holds a walk of the cube's air under a pull that the kernel solved.",
+    decided_by: "The pairs with oxygen and with argon solved in the kernel, three nitrogen molecules solved at " +
+      "once, and the cube's air walked under those laws beside the same air with no pull.",
+    native: { id: "NITROGEN.md, part 1", label: "not in it" },
+    use: { f12: ["limit",
+      "Until it is answered no molecule of the cube's air feels a pull that the kernel solved."] } });
+  link("nitrogen.place", "qualifies", "page.air",
+    "That record says that no tier of the kernel solves the air's pairs. One of the six, two nitrogen molecules, " +
+      "is solved by kernel_s4a.wasm and kernel_s4k.wasm here, and the page's law for it is still the outside " +
+      "program's.",
+    "nitrogen");
+  link("nitrogen.moved_bars", "qualifies", "nitrogen.bits",
+    "The gate's green holds a lone molecule to bars that were moved after a reading.", "nitrogen");
+  link("nitrogen.law", "led_to", "nitrogen.owed",
+    "The law is of one pair of air, and no walk and no cube takes it.", "nitrogen");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

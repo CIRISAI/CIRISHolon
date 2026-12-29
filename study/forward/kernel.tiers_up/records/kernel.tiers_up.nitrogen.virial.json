@@ -1,0 +1,191 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nitrogen.virial",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:40:02+00:00",
+ "says": "By the kernel's law of two nitrogen molecules nitrogen gas has a second virial coefficient of −9.78 cm³/mol at 273.15 K, −4.07 at 300 K and 6.72 at 373.15 K.",
+ "about": {
+  "what": "model",
+  "name": "the second virial coefficient of nitrogen gas by the kernel's law"
+ },
+ "when": "The coefficient is a mean over the turns and the distance of two stiff molecules. The nuclei's motion enters by its first quantum part, and with classical nuclei it reads −10.09, −4.34 and 6.53. A molecule weighs 28 u, the count of its closed sets of words. A tenth of the solved places left out moves it by 0.041 at the most. An outside trial of the same recipe reads −10.0, −4.3 and 6.6, and the brief's bar is 0.4 about them. With second order carried on from a wider space that trial reads −10.6, −4.8 and 6.1, so what stands past aug-cc-pVQZ moves it by more than the law's own doubt. No measured value of nitrogen enters the law or stands beside a number here. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/S4A_RESULTS.md"
+   },
+   "how": "the record of the solves, of the law and of the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "58f171f6948754b66aa1a92feb2dec2a6c354b1c895898058c0b14a527a81c11"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/run4a.mjs"
+   },
+   "how": "the program that solves the places and tells the law and the gas"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d1cea6c58df11ca7d29e948f1c69573ae4a7c6ab1ea4e80a50f37c3a2ab9664f"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/s4a_runs/law.json"
+   },
+   "how": "the law's numbers, each with its function"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bd90bba08d90c9356db0b44d8a498fd0caa33f8d3c7957263162853e3cb19ef1"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/law4a.mjs"
+   },
+   "how": "the law's form, and the sum that gives the gas"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d0a5ee19187ef962321aa0f126b33228c5a3f3d003a50c8308d97944183ca48a"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/briefs/NITROGEN.md"
+   },
+   "how": "the brief, with its bars and the outside trial's numbers"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.law"
+   },
+   "how": "the law that the mean is taken of"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.mass"
+   },
+   "how": "the count that is a nucleus's mass"
+  }
+ ],
+ "wrong_if": "Another sum of the same law gives another number at one of the three heats, or the law formed on other solved places moves one by over 0.3 cm³/mol.",
+ "numbers": [
+  {
+   "name": "at 273.15 K",
+   "value": "-9.78",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "at 300 K",
+   "value": "-4.07",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "at 373.15 K",
+   "value": "6.72",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "with classical nuclei, at 273.15 K",
+   "value": "-10.09",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "with classical nuclei, at 300 K",
+   "value": "-4.34",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "with classical nuclei, at 373.15 K",
+   "value": "6.53",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "with the turns' quantum part left out, at 273.15 K",
+   "value": "-9.89",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "with the turns' quantum part left out, at 300 K",
+   "value": "-4.16",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "with the turns' quantum part left out, at 373.15 K",
+   "value": "6.65",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "of it past 16 Å, at 273.15 K",
+   "value": "-0.59",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "moved by a tenth left out, at the most",
+   "value": "0.041",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "the outside trial's, at 273.15 K",
+   "value": "-10.0",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "the outside trial's, at 300 K",
+   "value": "-4.3",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "the outside trial's, at 373.15 K",
+   "value": "6.6",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "that trial's from a wider space, at 273.15 K",
+   "value": "-10.6",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "that trial's from a wider space, at 300 K",
+   "value": "-4.8",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "that trial's from a wider space, at 373.15 K",
+   "value": "6.1",
+   "unit": "cm³/mol"
+  },
+  {
+   "name": "the brief's bar",
+   "value": "0.4",
+   "unit": "cm³/mol"
+  }
+ ],
+ "native": {
+  "id": "NITROGEN.md, FA3",
+  "label": "the gas"
+ }
+}

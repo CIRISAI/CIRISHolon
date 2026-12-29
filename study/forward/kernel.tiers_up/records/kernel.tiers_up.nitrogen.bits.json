@@ -1,0 +1,88 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.nitrogen.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:40:02+00:00",
+ "says": "kernel_s4a.wasm and kernel_s4k.wasm equal their Rust referee by bits at 150 call records of 11 scripts. The gate of kernel_s4a.wasm and kernel_s4k.wasm reads 10 of 10 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s4a.wasm and kernel_s4k.wasm against their Rust referee"
+ },
+ "when": "The modules are hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Where no nitrogen stands the two meet the pins of kernel_s4h.wasm and kernel_s4b.wasm as well, 374 records of 13 scripts, on every field but the digest of the table that grew. The gate's bars on a lone molecule were moved after a reading, as nitrogen.moved_bars tells. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6fec0d1c0618e837dce10da1aa16dab196d1dfa18bdfc2940d38d2fd1d471db8"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/S4A_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce075de79ac853e4c28f6e2a4ce9fe08999c2fafcc3da4aab8ce0423b2b2c49e"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/kernel_s4a.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b27c7b98a1edf52e6869dd1562d560998b298b62f6bad90e728ce4e91738587f"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/kernel_s4k.wasm"
+   },
+   "how": "the module beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4ddd4e657c007cfc620f7296258b0e836420169da1f1e49fcc913a069377c0b4"
+    },
+    "at": "CIRISAI/CIRISHolon ef5a85f59cd7ea03948578808c829f276601d20d engine/kernel/pins4a.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.nitrogen.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate4a.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "150",
+   "unit": "records",
+   "out_of": "150"
+  },
+  {
+   "name": "tests green",
+   "value": "10",
+   "unit": "tests",
+   "out_of": "10"
+  }
+ ],
+ "native": {
+  "id": "gate4a.mjs",
+  "label": "bits"
+ }
+}

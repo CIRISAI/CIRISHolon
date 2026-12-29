@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.nitrogen.nitrogen.law.led_to.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.nitrogen.law"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.nitrogen.owed"
+ },
+ "because": "The law is of one pair of air, and no walk and no cube takes it."
+}

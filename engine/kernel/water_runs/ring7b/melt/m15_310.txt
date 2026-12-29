@@ -3,3 +3,12 @@ m15_310: vi molten whole, 640 waters, 310 K, 1.5 GPa, a 6.157 c 5.6725, 4 x 4 x 
    2.0 ps  walls 1.404 GPa  middle 1.2783 g/cm3  height 22.530 A  -42.660 kJ/mol  308.3 K  order 1.11  way2 0.798 A2  231 s
    3.0 ps  walls 1.472 GPa  middle 1.2700 g/cm3  height 22.423 A  -42.701 kJ/mol  310.7 K  order 1.20  way2 1.176 A2  259 s
    4.0 ps  walls 1.515 GPa  middle 1.3033 g/cm3  height 22.401 A  -42.472 kJ/mol  307.9 K  order 1.42  way2 1.503 A2  291 s
+   5.0 ps  walls 1.509 GPa  middle 1.3014 g/cm3  height 22.385 A  -42.489 kJ/mol  310.2 K  order 1.26  way2 1.766 A2  317 s
+   6.0 ps  walls 1.451 GPa  middle 1.3052 g/cm3  height 22.310 A  -42.702 kJ/mol  310.8 K  order 1.09  way2 1.935 A2  344 s
+   7.0 ps  walls 1.505 GPa  middle 1.2860 g/cm3  height 22.216 A  -42.747 kJ/mol  308.1 K  order 1.13  way2 2.119 A2  371 s
+   8.0 ps  walls 1.520 GPa  middle 1.3007 g/cm3  height 22.235 A  -42.817 kJ/mol  307.8 K  order 1.11  way2 2.285 A2  398 s
+   9.0 ps  walls 1.449 GPa  middle 1.3088 g/cm3  height 22.165 A  -42.654 kJ/mol  309.4 K  order 1.00  way2 2.611 A2  430 s
+  10.0 ps  walls 1.539 GPa  middle 1.3074 g/cm3  height 22.124 A  -42.757 kJ/mol  311.6 K  order 1.22  way2 2.967 A2  458 s
+  11.0 ps  walls 1.460 GPa  middle 1.2983 g/cm3  height 22.156 A  -42.596 kJ/mol  307.4 K  order 1.12  way2 3.249 A2  484 s
+  12.0 ps  walls 1.565 GPa  middle 1.2893 g/cm3  height 22.154 A  -42.341 kJ/mol  310.1 K  order 1.06  way2 3.467 A2  506 s
+  13.0 ps  walls 1.495 GPa  middle 1.2899 g/cm3  height 22.151 A  -42.401 kJ/mol  310.1 K  order 1.08  way2 3.705 A2  528 s

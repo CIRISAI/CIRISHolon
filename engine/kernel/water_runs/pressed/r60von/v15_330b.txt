@@ -1,0 +1,1 @@
+v15_330b: front6, 960 waters, 330 K, 1.5 GPa, a 6.1596 c 5.6748, 4 x 4 x 3 x 2, seed 307, 5 fs, spread, settled 0.3 ps

@@ -1,0 +1,1 @@
+v15_290b: front6, 960 waters, 290 K, 1.5 GPa, a 6.1448 c 5.6612, 4 x 4 x 3 x 2, seed 311, 5 fs, spread, settled 0.3 ps

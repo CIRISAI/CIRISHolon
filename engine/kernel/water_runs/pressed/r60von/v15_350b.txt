@@ -1,0 +1,1 @@
+v15_350b: front6, 960 waters, 350 K, 1.5 GPa, a 6.1669 c 5.6816, 4 x 4 x 3 x 2, seed 313, 5 fs, spread, settled 0.3 ps

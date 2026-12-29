@@ -1915,11 +1915,11 @@ lies far under that push shares its room. Of 272 presses towards 50,000 atm it b
 on S6a.
 Tier S6b (`engine/kernel/briefs/PRESSED.md`, `engine/kernel/S6B_RESULTS.md`) presses the final law's spread walk
 between its own two walls, to 6.2 GPa, and the water turns there to ice VI and to ice VII with no measured weight,
-heat or push in it. At 300 K its ice VI weighs 1.429 ± 0.001 g/cm³ at 2.0 GPa beside 1.422, and its ice VII 1.690 ±
-0.001 at 5.07 GPa beside 1.716. Its largest miss is the melting, too cold for both: ice VII melts at 469 ± 3 K at 5.07
-GPa beside 510, and ice VI at 278, 308 and 332 K at 1.0, 1.5 and 2.0 GPa beside 300, 327 and 347. The gate reads 7 of
-7 tests on seven declared waters and 6 of 7 on this sheet, red on three readings as reported, and 13 of 13 planted
-faults are caught.
+heat or push in it. The liquid stands within 1.0% of real water's weight up to 1 GPa, and ice VI melts within 8 K of
+real ice VI. Its ice VII is 1 to 3% too light and melts 22 to 34 K too cold, at 488 ± 6 K at 5.07 GPa beside 510. The
+melting is read by an ice between two thick layers of its melt, for a wall takes order from an ice at every
+temperature. The gate reads 7 of 7 tests on seven declared waters and 6 of 7 on this sheet, red on two readings as
+reported, and 13 of 13 planted faults are caught.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
 its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins

@@ -2,11 +2,11 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.pressed_sheet",
   "name": "the pressed sheet: the cube's water from walks pressed to 60,000 atm, with ice VI and ice VII",
-  "plain": "S6b presses the spread walk between its own two walls, to 6.2 GPa. Under the final law (`kernel.water_final`) the water turns there to ice VI and to ice VII, and no measured weight, heat or push is in it. 214 walks give the liquid's weight at 46 places, the weight and the energy of ice VI at 9 and of ice VII at 10, and each ice's melting at three pressures. One sheet is laid of them, from 182 to 750 K and to 7.5 GPa. Under 212.6 MPa its function is that of the sheet before (`kernel.kept_sheet`). Ice VII at 300 K and 5.07 GPa weighs 1.690 g/cm³, where X-rays read 1.716, and it melts there at 469 ± 3 K, where measurements have 510. The liquid stays within 1.0% of the reference equation of real water from 0.21 to 1 GPa. The largest miss is the melting of both ices: ice VII melts 41 to 51 K too cold, and ice VI 15 to 22 K. Three readings lie outside the gate's bar, and the results name them. Ices II, III, V and VIII are not in it.",
+  "plain": "S6b presses the spread walk between its own two walls, to 6.2 GPa. Under the final law (`kernel.water_final`) the water turns there to ice VI and to ice VII, and no measured weight, heat or push is in it. 650 walks give the liquid's weight at 46 places, the weight and the energy of ice VI at 9 and of ice VII at 10, and the melting of ice VII at 3.5 and 5.07 GPa and of ice VI at 1.0, 1.5 and 2.0. A melting place is read by an ice between two layers of its own melt, some 17 to 19 Å each. Two readings stood before it. In the first the ice stood on a wall, which takes order from an ice at every temperature. In the second the melts were thinner, some 12 Å, and ice VII melts at a lower temperature there. The ice between them has ten layers of ice VII. One of eighteen melts later, so ice VII's places are laid higher than those that are read, by 7.6 ± 7.2 K at 3.5 GPa and 3.4 ± 5.2 K at 5.07. One sheet is laid of the walks, from 182 to 750 K and to 7.5 GPa. Under 212.6 MPa its function is that of the sheet before (`kernel.kept_sheet`). The liquid stays within 1.0% of the reference equation of real water from 0.21 to 1 GPa, and ice VI melts within 8 K of real ice VI at 1.0, 1.5 and 2.0 GPa, with errors of 2 to 3 K. The largest miss is ice VII. It is 1 to 3% too light, and it melts 22 to 34 K too cold: at 300 K and 5.07 GPa it weighs 1.690 g/cm³, where X-rays read 1.716, and at that pressure it melts at 488 ± 6 K, where measurements have 510. Two readings lie outside the gate's bar, and the results name them. Ices II, III, V and VIII are not in it.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
-    "state": "214 walks of 480 to 1,176 rigid waters between two walls, each molecule with its own four widths, a walk kept as its rows and the digest of its last places; the 46 rows of the liquid, 9 of ice VI and 10 of ice VII and the six melting places read of them; the functions of those three by their numbers; and the sheet, 62,268 nodes and 62,050 elements in 4,226,392 bytes",
+    "state": "650 walks of 480 to 1,176 rigid waters between two walls, each molecule with its own four widths, a walk kept as its rows and the digest of its last places; the 46 rows of the liquid, 9 of ice VI and 10 of ice VII and the five melting places read of them; the functions of those three by their numbers; and the sheet, 62,360 nodes and 62,142 elements in 4,232,648 bytes",
     "unit_log10_m": -10
   },
   "step": {
@@ -46,15 +46,15 @@
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
-      "quote": "At 300 K and 5.07 GPa its ice VII weighs 1.690 ± 0.001 g/cm³, where X-rays read 1.716, and it melts there at 469 ± 3 K, where measurements have 510."
+      "quote": "Under 5.07 GPa its ice VII weighs 1.690 ± 0.001 g/cm³ at 300 K, where X-rays read 1.716, and it melts at 488 ± 6 K, where measurements have 510."
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
-      "quote": "214 walks, 2,702 ps together, give 46 weights of the liquid, 9 weights and 9 energies of ice VI, and 10 of each of ice VII."
+      "quote": "650 walks, 14,065 ps together, give 46 weights of the liquid, 9 weights and 9 energies of ice VI, 10 of each of ice VII, and five melting places."
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
-      "quote": "`sheet6b.bin` has 62,268 nodes and 62,050 elements, 4,226,392 bytes, from 182 to 750 K and to 7.5 GPa."
+      "quote": "`sheet6b.bin` has 62,360 nodes and 62,142 elements, 4,232,648 bytes, from 182 to 750 K and to 7.5 GPa."
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
@@ -62,15 +62,27 @@
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
-      "quote": "**Ice VII melts too cold, the largest miss.** The sheet has it 51 K too cold at 3.5 GPa and 41 K at 5.07."
+      "quote": "**Ice VII melts too cold, the largest miss.** The sheet has it 34 K too cold at 3.5 GPa and 22 K at 5.07."
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
-      "quote": "**Ice VI melts too cold as well**, by 22, 19 and 15 K at 1.0, 1.5 and 2.0 GPa."
+      "quote": "**Ice VI melts near where real ice VI does.** The sheet has its melting within 8 K of the measured one at 1.0, 1.5 and 2.0 GPa."
     },
     {
       "path": "engine/kernel/S6B_RESULTS.md",
-      "quote": "With `--water` it reads the seven on this sheet, in 2 s: 6 of 7. P1 to P6 are green, and P7 is red on three readings, as declared."
+      "quote": "**It finds the melting by an ice between two layers of its melt.** The middle waters of a crystal are held at their places while the others melt at 1,500 K, and then all are let go: a core. Its ice touches no wall, and both of its faces are fronts."
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "**An ice that stands on a wall loses order there at every temperature.**"
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "**A thin melt between ice VII and a wall melts the ice too soon.**"
+    },
+    {
+      "path": "engine/kernel/S6B_RESULTS.md",
+      "quote": "With `--water` it reads the seven on this sheet, in 3 s: 6 of 7. P1 to P6 are green, and P7 is red on two readings, as declared."
     }
   ],
   "views": [
@@ -120,7 +132,11 @@
     },
     {
       "id": "ties",
-      "reads": "the melting places that it was given of such a water, beside the same functions"
+      "reads": "the melting places that the builder was given, of this sheet's walks and of waters whose functions are known, beside the functions that it formed"
+    },
+    {
+      "id": "one_tie",
+      "reads": "the melting places of ice VII by its function where the liquid ties it at one pressure alone, beside the ties there"
     }
   ],
   "reads": [
@@ -629,6 +645,30 @@
       }
     },
     {
+      "id": "ties/ties",
+      "readers": [
+        {
+          "id": "ties",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "every row within 3 of its errors, the ties within 2"
+          },
+          "budget": {
+            "quantity": "a melting place that the builder was given less the function's, in the reading's own errors: the largest, on this sheet",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ties"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
       "id": "ties/ties_declared",
       "readers": [
         {
@@ -645,6 +685,30 @@
           },
           "reads": [
             "ties"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "one_tie/one_tie",
+      "readers": [
+        {
+          "id": "one_tie",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "FP3 one tie of ice VII against the other: tied at one pressure alone, the functions give the melting place at the other | 20 K |"
+          },
+          "budget": {
+            "quantity": "the melting place that ice VII's function gives at a pressure where it is tied to the liquid at one other pressure alone, less the tie there, in kelvin: the larger of two, on this sheet",
+            "bound": 20,
+            "unit": "absolute"
+          },
+          "reads": [
+            "one_tie"
           ]
         }
       ],
@@ -992,6 +1056,22 @@
           ]
         },
         {
+          "id": "ties",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "every row within 3 of its errors, the ties within 2"
+          },
+          "budget": {
+            "quantity": "a melting place that the builder was given less the function's, in the reading's own errors: the largest, on this sheet",
+            "bound": 2,
+            "unit": "absolute"
+          },
+          "reads": [
+            "ties"
+          ]
+        },
+        {
           "id": "ties_declared",
           "kind": "verifier",
           "stated": {
@@ -1006,6 +1086,22 @@
           "reads": [
             "ties"
           ]
+        },
+        {
+          "id": "one_tie",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/PRESSED.md",
+            "quote": "FP3 one tie of ice VII against the other: tied at one pressure alone, the functions give the melting place at the other | 20 K |"
+          },
+          "budget": {
+            "quantity": "the melting place that ice VII's function gives at a pressure where it is tied to the liquid at one other pressure alone, less the tie there, in kelvin: the larger of two, on this sheet",
+            "bound": 20,
+            "unit": "absolute"
+          },
+          "reads": [
+            "one_tie"
+          ]
         }
       ],
       "order": {
@@ -1016,7 +1112,7 @@
       }
     }
   ],
-  "regime": "S6b under the final law, digest aa5b41eeeec36cc5: slabs of rigid waters between two walls of springs of 300 kJ/mol/Å², each molecule at its own widths, a step of 5 fs, 6 to 36 ps of rows a walk, asked for 0.3 to 6.2 GPa at 240 to 740 K. The liquids and the fronts walk on kernel_s5a.wasm, and the ices on the same law laid into water_runs/sheet/kernel_row5e.wasm, sha256 78f55aabf1a8106720aff1aef6fe1f361145e42d80b8b43edbccbf3484ed6c18. readings6b.mjs reads the walks, and the referee's sheet6b lays the sheet of them and of the kept sheet's own readings. The gate is sheetgate6b.mjs. Its seven declared waters have known functions: one is given by exact readings, one by readings with scatter, one in round numbers, one without ice VI, one without ice VII, one with a narrow ice VI, and one whose ice VI stands nowhere. binary64, one operation at a time; the walks of 2026-12-29 on x86-64 Linux.",
+  "regime": "S6b under the final law, digest aa5b41eeeec36cc5: slabs of rigid waters between two walls of springs of 300 kJ/mol/Å², each molecule at its own widths, a step of 5 fs, 6 to 60 ps of rows a walk, asked for 0.3 to 6.2 GPa at 240 to 740 K. The liquids, the fronts and the cores walk on kernel_s5a.wasm, and the ices on the same law laid into water_runs/sheet/kernel_row5e.wasm, sha256 78f55aabf1a8106720aff1aef6fe1f361145e42d80b8b43edbccbf3484ed6c18. A core is an ice between two layers of its melt: the middle waters of a crystal are held while the others melt at 1,500 K, and then all are let go. readings6b.mjs reads the walks, and the referee's sheet6b lays the sheet of them and of the kept sheet's own readings. The gate is sheetgate6b.mjs. Its seven declared waters have known functions: one is given by exact readings, one by readings with scatter, one in round numbers, one without ice VI, one without ice VII, one with a narrow ice VI, and one whose ice VI stands nowhere. binary64, one operation at a time; the walks of 2026-12-29 on x86-64 Linux.",
   "certificates": [
     {
       "kind": "bound",
@@ -1035,12 +1131,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P1 the functions: `v`, `s` and `u` by slopes of the free energy, at 500 places a phase | 1e-6 of themselves | 1.7e-7 | 2.0e-7 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1061,12 +1157,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P1 the functions: `v`, `s` and `u` by slopes of the free energy, at 500 places a phase | 1e-6 of themselves | 1.7e-7 | 2.0e-7 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1087,12 +1183,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1113,12 +1209,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1139,12 +1235,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1165,12 +1261,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1191,12 +1287,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.39 of the bar; 3,920 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1217,12 +1313,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.39 of the bar; 3,920 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1234,7 +1330,7 @@
         "reader": "kept_sheet_in_pressure"
       },
       "bound": {
-        "value": 0.34,
+        "value": 0.39,
         "unit": "relative"
       },
       "basis": "realised",
@@ -1243,12 +1339,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.39 of the bar; 3,920 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1269,12 +1365,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
+          "quote": "| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.39 of the bar; 3,920 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1295,12 +1391,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.5e-9 | 8.7e-11; 1.4e-7 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1321,12 +1417,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.5e-9 | 8.7e-11; 1.4e-7 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1338,7 +1434,7 @@
         "reader": "ratio_of_steps"
       },
       "bound": {
-        "value": 2.6e-09,
+        "value": 2.5e-09,
         "unit": "relative"
       },
       "basis": "realised",
@@ -1347,12 +1443,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.5e-9 | 8.7e-11; 1.4e-7 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1373,12 +1469,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |"
+          "quote": "| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.5e-9 | 8.7e-11; 1.4e-7 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1399,12 +1495,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1425,12 +1521,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1451,12 +1547,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1477,12 +1573,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1503,12 +1599,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P6 the phases, 2,000 places, 452 of them under 200 K | the least free energy | 0 wrong | 0 wrong |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1529,12 +1625,12 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
           "quote": "| P6 the phases, 2,000 places, 452 of them under 200 K | the least free energy | 0 wrong | 0 wrong |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1555,12 +1651,38 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 2.55: red on three | 2.26; 0.86 |"
+          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 0.50: red on two | 2.26; 0.86 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "ties/ties",
+        "of": "reader",
+        "reader": "ties"
+      },
+      "bound": {
+        "value": 0.5,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+          },
+          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 0.50: red on two | 2.26; 0.86 |"
+        },
+        {
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
         }
       ]
     },
@@ -1581,12 +1703,35 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 2.55: red on three | 2.26; 0.86 |"
+          "quote": "| P7 the readings | 3 errors; 2 for a tie | 3.75; 0.50: red on two | 2.26; 0.86 |"
         },
         {
-          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on three readings as reported; no walk is run)"
+          "gate": "the kernel, S6b, the pressed sheet: the kept walks form the committed readings, and the readings the committed sheet and its numbers, byte for byte (sheetgate6b.mjs 7 of 7 on the seven declared waters and 6 of 7 on this sheet, P7 red on two readings as reported; no walk is run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "one_tie/one_tie",
+        "of": "reader",
+        "reader": "one_tie"
+      },
+      "bound": {
+        "value": 6.9,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+          },
+          "quote": "| ice VII tied at one pressure alone gives its melting at the other (FP3) | 20 K | 6.9 K at the most: green | |"
         }
       ]
     }
@@ -1601,14 +1746,14 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "`node sheetgate6b.mjs --plants`: 13 of 13 caught on a declared water in 195 s"
+          "quote": "`node sheetgate6b.mjs --plants`: 13 of 13 caught on a declared water in 307 s"
         }
       ]
     },
     {
-      "what": "the same faults on this sheet's own readings; a fault is caught when the reds are others than P7's three declared ones",
+      "what": "the same faults on this sheet's own readings; a fault is caught when the reds are others than P7's two declared ones",
       "planted": 13,
       "caught": 13,
       "evidence": [
@@ -1616,9 +1761,9 @@
           "path": "engine/kernel/S6B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+            "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
           },
-          "quote": "with `--water` 13 of 13 on this sheet's own readings in 260 s"
+          "quote": "with `--water` 13 of 13 on this sheet's own readings in 247 s"
         }
       ]
     }
@@ -1665,51 +1810,51 @@
       }
     },
     "ice_vi_melts_at_1_0_gpa": {
-      "value": 278,
+      "value": 292,
       "unit": "K",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| ice VI melts at 1.0 GPa, K | 300 | 301 | 278 ± 3 |"
+        "quote": "| ice VI melts at 1.0 GPa, K | 300 | 301 | 292 ± 2 |"
       }
     },
     "ice_vi_melts_at_1_5_gpa": {
-      "value": 308,
+      "value": 323,
       "unit": "K",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| at 1.5 GPa | 327 | 327 | 308 ± 3 |"
+        "quote": "| at 1.5 GPa | 327 | 327 | 323 ± 2 |"
       }
     },
     "ice_vi_melts_at_2_0_gpa": {
-      "value": 332,
+      "value": 347,
       "unit": "K",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| at 2.0 GPa | 347 | 347 | 332 ± 3 |"
+        "quote": "| at 2.0 GPa | 347 | 347 | 347 ± 3 |"
       }
     },
     "ice_vii_melts_at_3_5_gpa": {
-      "value": 397,
+      "value": 414,
       "unit": "K",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| ice VII melts at 3.5 GPa, K | 448 | 457 | 397 |"
+        "quote": "| ice VII melts at 3.5 GPa, K | 448 | 457 | 414 |"
       }
     },
     "ice_vii_melts_at_5_07_gpa": {
-      "value": 469,
+      "value": 488,
       "unit": "K",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| at 5.07 GPa | 510 | 539 | 469 ± 3 |"
+        "quote": "| at 5.07 GPa | 510 | 539 | 488 ± 6 |"
       }
     },
     "liquid_turns_to_ice_vi_at_305_k": {
-      "value": 1.44,
+      "value": 1.2,
       "unit": "GPa",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| the liquid turns to ice VI at 305 K, GPa | | 1.07 | 1.44 ± 0.06 |"
+        "quote": "| the liquid turns to ice VI at 305 K, GPa | | 1.07 | 1.20 ± 0.03 |"
       }
     },
     "ice_vi_turns_to_ice_vii_at_300_k": {
@@ -1717,7 +1862,7 @@
       "unit": "GPa",
       "source": {
         "path": "engine/kernel/S6B_RESULTS.md",
-        "quote": "| ice VI turns to ice VII at 300 K, GPa | | 2.13 | 2.96 ± 0.11 |"
+        "quote": "| ice VI turns to ice VII at 300 K, GPa | | 2.13 | 2.96 ± 0.17 |"
       }
     },
     "liquids_one_number_over_the_join": {
@@ -1730,22 +1875,27 @@
     }
   },
   "not_claimed": [
-    "A match with real water's ices. Ice VII melts 51 K too cold at 3.5 GPa and 41 K at 5.07, and ice VI 22, 19 and 15 K at 1.0, 1.5 and 2.0 GPa. Ice VII is 1 to 3% too light. At 300 K and 2.5 GPa the sheet still has ice VI, at 1.459 g/cm³, where real water is ice VII at 1.60.",
-    "The gate's bar on the readings of this sheet, P7: 3 of its errors for a row and 2 for a melting place. The rows read 3.75 at the most and the melting places 2.55, and that test of the gate is red on three of 90: the liquid at 300 K and 0.33 GPa by 3.3 errors, the liquid at 300 K and 0.72 GPa by −3.7, and ice VI's melting at 1.0 GPa by −2.5. No bar is moved for them.",
+    "A match with real water's ice VII. It melts 34 K too cold at 3.5 GPa and 22 K at 5.07, and it is 1 to 3% too light. At 300 K and 2.5 GPa the sheet still has ice VI, at 1.459 g/cm³, where real water is ice VII at 1.60.",
+    "The gate's bar on the rows of this sheet, P7: 3 of a row's errors. The rows read 3.75 at the most, and that test of the gate is red on two of 89: the liquid at 300 K and 0.33 GPa by 3.3 errors and the liquid at 300 K and 0.72 GPa by −3.7 errors. No bar is moved for them.",
+    "A reading of the melting that was settled before any number was seen. The first one, by an ice on a wall, and the second, by an ice between thin melts, were left after their places had been seen. How the cores are read, with five bars, was written down before a row of them was read, and what was to follow from the check of size before a row of the thick ones was. The rule was changed on the way, and the brief has each change with its hour and with what had been seen by then.",
+    "A melting place at every pressure with an error of 10 K or less, as the brief asks. At 2.5 GPa ice VII's cores show none: up to 352 K they stand still, from 355 K on they melt, and none grows. The law of growth would put it at 297 ± 64 K, outside the 335 to 402 K that were walked, so no tie is laid there. The sheet's own line stands at 351.7 K there. The errors of the five places are 3.8 to 13.1 K, and over that bar at 1.0 GPa in ice VI.",
+    "A melting place that no wall bears on. Each melt of a core ends at one. Beside ice VII they are 19 Å thick, and ice under 29 Å melts no later within the errors. A law by which the wall lowers the place less and less with the melt's thickness, through the seven sets with ten layers of ice, would still leave 12 ± 9 K to the thick cores (on trial). Ice VI has no such walks: its cores with 12 Å and with 17 Å agree.",
+    "A place of ice VII read in a box wider than 8 cells. Boxes of 6, 7 and 8 cells make no step that can be read, and no wider one is walked.",
+    "A melting place that the ice's own thickness does not bear on. A face's speed on 18 layers of ice VII is 0.040 ± 0.014 Å a ps higher than on ten, 2.8 errors, and 0.004 ± 0.017 higher over the 8 pairs with ice left in both. On ten layers it is 0.029 ± 0.009 higher than on eight, 3.4 errors. So ice VII's ties are laid over the thick cores' own places, by 7.6 ± 7.2 K at 3.5 GPa and 3.4 ± 5.2 K at 5.07. Whether 18 layers are enough is not read, for no thicker ice is walked, and ice VI has no such walks.",
     "Ices II, III, V and VIII. The sheet goes from ice Ih or the liquid straight to ice VI, and under 278 K it has ice VII where real water has ice VIII.",
     "A crystal of ice VI found by the law. Its walks start from the published places of its ten waters and from the published proportion of its cell, 0.921.",
+    "A core of ice VII on sides that follow its temperature. All cores of one pressure stand on one side, 3.39, 3.355 and 3.31 Å at 2.5, 3.5 and 5.07 GPa.",
     "A walk past 6.2 GPa, under 200 K, or over 640 K at high pressure but for three at 740 K. The functions are carried on there.",
-    "One line of melting for ice VII from each of its three places. Tied to the liquid at one pressure alone, its function misses the fronts at the two others by 6 to 24 K, where the brief allowed 20, or by 2.4 joint errors at the most. For that case the brief asks for the liquid's function to be read again, and that is not done.",
-    "The sides of ice VII's fronts. They stood a little too narrow for this law's crystal. By hand that lowers the reading by some 5 K at 5.07 GPa and some 2 K at 3.5, and it is not laid in.",
     "Whole errors of the pressed numbers. They hold no part of the kept sheet's function, on which the pressed one stands.",
-    "An error for the form of the liquid's rows. The other forms of the thickness that the walls hide move a row by up to 0.017 g/cm³, at 740 K and 5.13 GPa, and by up to 2.8 of its errors, at 2.2 GPa. No row's error holds this.",
+    "An error for the form of the liquid's rows. The other forms of the thickness that the walls hide move a row by up to 0.017 g/cm³, at 740 K and 5.13 GPa, and by up to 2.8 of its errors, at 2.25 GPa. No row's error holds this.",
     "Conductivities and heats of the pressed water for the flow. It takes those of ice Ih and of the liquid at one atmosphere.",
     "An order of the hydrogens in either ice. They stand as they were drawn, and no walk here is long enough to move them.",
-    "The walks and the planted faults in CI. The gate there forms the readings, the numbers and the sheet again from the kept walks and reads P1 to P7."
+    "The walks, ice VII tied at one pressure alone and the planted faults in CI. The gate there forms the readings, the numbers and the sheet again from the kept walks and reads P1 to P7."
   ],
   "owed": [
-    "The cause of the cold melting of both ices.",
-    "The liquid's function read again, for ice VII's three melting places miss one another by more than the brief allows.",
+    "The whole cause of ice VII's cold melting. The parts of the law that were read anew, on trial, bind it by 0.3 ± 0.2 kJ/mol a molecule more, of the 0.6 that would close the gap at 5.07 GPa.",
+    "More cores where the error of a melting place is over the brief's 10 K: at 1.0 GPa in ice VI.",
+    "A melting place of ice VII at 2.5 GPa, by walks that are long enough to show its cores grow.",
     "Ices II, III, V and VIII.",
     "The pressed numbers' errors with the kept sheet's own in them."
   ]

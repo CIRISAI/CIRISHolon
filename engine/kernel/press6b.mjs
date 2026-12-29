@@ -13,6 +13,25 @@
 //   front    ice VII with its upper half molten, the melt on the ice
 //   front6   ice VI with its upper half molten
 //   on6      a front6 taken further from its last places. In 16 ps ice VI grows too little to tell where it melts
+//   core     ice VII between two layers of its own melt
+//   core6    ice VI between two layers of its own melt. The crystal of a front stands on a wall, which takes order
+//            from it at every temperature, so a front's order falls where its face to the melt stands still. A core
+//            touches no wall, and both of its faces are fronts
+//   thick    a core of ice VII with thick layers of melt, some 20 angstrom each where a core's have 12. A core's ice
+//            stands near the walls, and a thick one says what that does to its melting
+//   thick6   a core of ice VI with thick layers of melt. The module takes 1,200 waters at the most, so the box of a
+//            slab this high is narrower than a core6's, and its sides stand turned to the crystal's (`turn`)
+//   size     a core of ice VII in a box of another width, with melts or an ice of another thickness, or with two
+//            melts that are not alike. These cores part what the box's width does to the melting from what the
+//            thickness of the melts and of the ice does. What is held is the unit's own: `keep` is its share of all
+//            waters, and `at` the share of all waters that lies below its middle, a half where the unit does not
+//            say it
+//   oncore   a core taken further from its last places
+//   oncore6  a core6 taken further
+//   onthick  a thick taken further
+//   onthick6 a thick6 taken further
+//   onsize   a size taken further. A core of any kind whose crystal has molten whole by its last row has no second
+//            stage
 //   liquid   a liquid's first stage: ice VII molten at 1,500 K, then settled at the unit's own temperature
 //   on       a liquid's second stage: it goes on from the first's last places with a gentler steering of the walls.
 //            The first moves the walls of a thick slab, and of a thin one at a low push, by over twice what the
@@ -25,8 +44,8 @@
 //
 // A file of DIR holds the unit's numbers, a line a row (COLUMNS), and in `r` the waters' last places, angstrom, nine
 // a water. A kept file, water_runs/pressed/UNIT.json, holds in their place the sha256 of their text. A second stage,
-// `on` or `on6`, takes the first one's places from DIR. Where DIR has none the first is walked before it, whole. A
-// file's name has _ for each colon.
+// whose kind begins with `on`, takes the first one's places from DIR. Where DIR has none the first is walked before
+// it, whole. A file's name has _ for each colon.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,9 +76,9 @@ const HOT = 0.001, SETTLING = 0.0025, BATH = 0.05, FIRST = 0.5;
 // the baths that warm a crystal from its places as laid to T, [K, ps]
 const warming = (T) => [[Math.min(50, T), 0.1], ...(T > 150 ? [[150, 0.1]] : []), [Math.min(300, T), 0.2],
   ...(T > 300 ? [[T, 0.2]] : [])];
-// The melting, [K, ps]: a liquid's, and its way down. A front's is a hundred turns of 10 fs. The lower half goes back
-// to its places after each, and the walls are steered at every third
-const MELT = [1500, 0.8], DOWN = [800, 0.3], HALF_MELT = [1500, 0.01], TURNS = 100, THIRD = 3;
+// The melting, [K, ps]: a liquid's, and its way down. A front's and a core's is a hundred turns of 10 fs. The waters
+// that are held go back to their places after each, and the walls are steered at every third
+const MELT = [1500, 0.8], DOWN = [800, 0.3], TURN = [1500, 0.01], TURNS = 100, THIRD = 3;
 // the spread: coins, each water's own widths kept over 200 steps, four baths held over 1 ps that draw at 10 and 40 a
 // ps, and a third look at every 20th step
 const SPREAD = { kind: 1, widths: 'own', keep: 200, hold: 1, every: 20, bath: [10, 40] };
@@ -67,14 +86,30 @@ const SPREAD = { kind: 1, widths: 'own', keep: 200, hold: 1, every: 20, bath: [1
 // start at rest: its ps, and its bath, ps
 const PLAIN = 0.5, WAKING = [0.3, 0.02];
 // the readings of a row: at every 2nd beat, by the second steering at every one, and the push on the sides at every
-// 10th; the share of a slab's height at each face that is no inside
-const READ = 2, SIDES = 10, FACE = 0.2;
-// what a kind asks for: its module (SHA), the steering of its walls, and whether its rows read the push on the sides
+// 10th; the share of a slab's height at each face that is no inside; the slices of the height by which the order is
+// read at a row's end, and the finer ones of a core, read at every 2nd beat
+const READ = 2, SIDES = 10, FACE = 0.2, SLICES = 10, FINE = 24;
+// What a kind asks for: its module (SHA), the steering of its walls, whether its rows read the push on the sides, and
+// `held`, the waters that stay a crystal while the others melt. They stand from the one share of all waters to the
+// other, counted from the floor up: the lower half of a front, and the inner share of a core. A size has its share on
+// its own line. Every digit of a share counts: a thick6 holds 389 of its 1,170 waters by 0.3333, where a third would
+// hold 390, and a size holds 511 of 1,152 by 0.4444444, where four ninths would hold 512
+const HALF_HELD = [0, 0.5], inner = (share, at = 0.5) => [at - (0.5 * share), at + (0.5 * share)];
 const KIND = {
   ice: { module: 'sums', steer: STIFF.crystal, sides: true },
-  front: { module: 'law', steer: STIFF.crystal, sides: false },
-  front6: { module: 'law', steer: TOUCH, sides: false },
+  front: { module: 'law', steer: STIFF.crystal, sides: false, held: HALF_HELD },
+  front6: { module: 'law', steer: TOUCH, sides: false, held: HALF_HELD },
   on6: { module: 'law', steer: TOUCH, sides: false },
+  core: { module: 'law', steer: TOUCH, sides: false, held: inner(0.42) },
+  core6: { module: 'law', steer: TOUCH, sides: false, held: inner(0.42) },
+  thick: { module: 'law', steer: TOUCH, sides: false, held: inner(0.3125) },
+  thick6: { module: 'law', steer: TOUCH, sides: false, held: inner(0.3333) },
+  size: { module: 'law', steer: TOUCH, sides: false },
+  oncore: { module: 'law', steer: TOUCH, sides: false },
+  oncore6: { module: 'law', steer: TOUCH, sides: false },
+  onthick: { module: 'law', steer: TOUCH, sides: false },
+  onthick6: { module: 'law', steer: TOUCH, sides: false },
+  onsize: { module: 'law', steer: TOUCH, sides: false },
   liquid: { module: 'law', steer: STIFF.liquid, sides: true },
   on: { module: 'law', steer: TOUCH, sides: true },
 };
@@ -94,7 +129,7 @@ const dot = (x, y) => (x[0] * y[0]) + (x[1] * y[1]) + (x[2] * y[2]);
 const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
 
 // ---- the two modules ----------------------------------------------------------------------------------------------
-// Both hold the final law's numbers. The fronts and the liquids walk in kernel_s5a.wasm as it stands. The ices walk
+// Both hold the final law's numbers. Fronts, cores and liquids walk in kernel_s5a.wasm as it stands. The ices walk
 // in the kept sheet's module, which sums the motion's energy K, with the law's record laid in it as `law5e.mjs lay`
 // lays it. It is made in memory. A module of another sha256 is refused
 export const SHA = { law: '28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192',
@@ -194,10 +229,26 @@ const Y = 0.2755, Z = 0.377, NEAR = 3.2;
 const SITES6 = [[0, 0, 0], [0.5, 0.5, 0.5], [0, Y, Z], [0, -Y, Z], [0.5 - Y, 0.5, Z + 0.5], [0.5 + Y, 0.5, Z + 0.5],
   [0.5, 0.5 + Y, 0.5 - Z], [0.5, 0.5 - Y, 0.5 - Z], [Y, 0, -Z], [-Y, 0, -Z]]
   .map((s) => s.map((x) => x - Math.floor(x))).sort((p, q) => p[2] - q[2]);
-function ice6({ a, c, na, nz, stacks, seed }) {
-  const at = [], bonds = [], box = [na * a, na * a, nz * c];
-  for (let k = 0; k < nz; k++) for (const s of SITES6) for (let j = 0; j < na; j++) for (let i = 0; i < na; i++) {
-    at.push([(i + s[0]) * a, (j + s[1]) * a, (k + s[2]) * c]);
+// A box can stand turned to the crystal. By the turn [p, q] its side is p cells along one axis of the crystal and q
+// along the other. Then p² + q² cells fill its square, the crystal is whole across it, and `na` is the root of that
+// number, so the side is na a in every box. A straight box has the turn [na, 0]. `turned` gives a way of the crystal
+// in the box's own directions, and `cellsOf` the cells of a layer by their numbers along the crystal's axes
+const turned = ([p, q], [x, y]) => {
+  const l = Math.hypot(p, q), [co, si] = [p / l, q / l];
+  return [(x * co) + (y * si), (y * co) - (x * si)];
+};
+function cellsOf([p, q]) {
+  const cells = [], within = (x) => x >= 0 && x < (p * p) + (q * q);
+  for (let j = -q; j <= p + q; j++) for (let i = -q; i <= p + q; i++) {
+    if (within((i * p) + (j * q)) && within((j * p) - (i * q))) cells.push([i, j]);
+  }
+  return cells;
+}
+function ice6({ a, c, na, nz, stacks, seed, turn = [na, 0] }) {
+  const at = [], bonds = [], side = na * a, box = [side, side, nz * c], cells = cellsOf(turn);
+  const inside = (x) => x - (side * Math.floor((x / side) + 1e-9));
+  for (let k = 0; k < nz; k++) for (const s of SITES6) for (const [i, j] of cells) {
+    at.push([...turned(turn, [i + s[0], j + s[1]]).map((x) => inside(x * a)), (k + s[2]) * c]);
   }
   const n = at.length, of = at.map(() => []);
   at.forEach((p, i) => {
@@ -224,9 +275,12 @@ function ice6({ a, c, na, nz, stacks, seed }) {
 // a unit's crystal as laid, nine coordinates a water: its cells drawn once and stood on themselves `stacks` times
 export function crystalOf(u) {
   if (u.crystal === 'vii' && u.c !== u.a) throw new Error(`${u.unit}: a cell of ice VII is a cube, and c is not a`);
+  if (u.turn && (u.crystal !== 'vi' || u.na !== Math.hypot(...u.turn))) throw new Error(`${u.unit}: no turned box`);
   return { vi: ice6, vii: ice7 }[u.crystal](u);
 }
-export const watersOf = (u) => ({ vi: 10, vii: 2 })[u.crystal] * u.na * u.na * u.nz * u.stacks;
+// the cells of a layer, and a slab's waters
+const layerOf = ({ na, turn }) => (turn ? (turn[0] ** 2) + (turn[1] ** 2) : na * na);
+export const watersOf = (u) => ({ vi: 10, vii: 2 })[u.crystal] * layerOf(u) * u.nz * u.stacks;
 
 // ---- a slab between its walls -------------------------------------------------------------------------------------
 // An instance with the waters r in a box of a side, periodic to its sides. The module lays a column of ice with room
@@ -333,13 +387,17 @@ export class Slab {
 //                   laid one, both of the ice's inner three fifths
 //   adds, phi       V_s − V, and the count's own part of the free energy (kept5e.mjs)
 //   order           at the row's end, in ten slices from the floor up: 1 in ice VII as laid, and 0.74 in ice VI
-// A front reads no push on the sides, and one of ice VI no layers
+//   fine            a core's order in 24 slices, the mean of the row's looks at it
+// A front reads no push on the sides, and one of ice VI no layers. A core reads neither
 const SLAB = [['ps', 'ps', 1], ['walls', 'GPa', 3], ['sides', 'GPa', 3], ['middle', 'g/cm3', 4],
   ['layers', 'g/cm3', 4], ['gap', 'angstrom', 3], ['energy', 'kJ/mol', 3], ['temp', 'K', 1], ['order', '', 2]];
 const ICE = [['ps', 'ps', 1], ['walls', 'GPa', 3], ['sides', 'GPa', 3], ['density', 'g/cm3', 4],
   ['gap', 'angstrom', 3], ['V', 'kJ/mol', 3], ['wall', 'kJ/mol', 3], ['K', 'kJ/mol', 3], ['whole', 'kJ/mol', 3],
   ['temp', 'K', 1], ['far', 'angstrom^2', 4], ['turn', '', 3], ['adds', 'kJ/mol', 3], ['phi', 'kJ/mol', 3]];
-export const COLUMNS = { front: SLAB, front6: SLAB, on6: SLAB, liquid: SLAB, on: SLAB, ice: ICE };
+const CORE = [...SLAB, ['fine', '', 3]];
+export const COLUMNS = { front: SLAB, front6: SLAB, on6: SLAB, core: CORE, core6: CORE, thick: CORE, thick6: CORE,
+  size: CORE, oncore: CORE, oncore6: CORE, onthick: CORE, onthick6: CORE, onsize: CORE, liquid: SLAB, on: SLAB,
+  ice: ICE };
 // a row as a line of a log
 const told = (kind, row) => COLUMNS[kind].map(([name, of, k], i) => {
   const x = [row[i]].flat().map((y) => (Number.isFinite(y) ? y.toFixed(k) : 'none')).join(' ');
@@ -362,13 +420,18 @@ function layers(z, na, area) {
 // a slice's order: the length of the mean of e^(i g (h x + k y)) over its waters' oxygens, g by the cell's side, and
 // the mean of that over the ice's own waves [h, k]
 const WAVES = { vii: [[1, 1], [1, -1]], vi: [[2, 2], [2, -2], [4, 0], [0, 4]] };
-function order(f, { crystal, a }) {
-  const z = middles(f, 2), lo = Math.min(...z), hi = Math.max(...z) + 1e-9, g = (2 * Math.PI) / a, W = WAVES[crystal];
-  const c = Array.from({ length: 10 }, () => ({ waters: 0, waves: W.map(() => [0, 0]) }));
+// the waves of a unit in its own box, [g, h, k] each
+const wavesOf = ({ crystal, a, turn }) => {
+  const g = (2 * Math.PI) / a;
+  return WAVES[crystal].map((wave) => (turn ? [1, ...turned(turn, wave).map((x) => g * x)] : [g, ...wave]));
+};
+function order(f, u, slices = SLICES) {
+  const z = middles(f, 2), lo = Math.min(...z), hi = Math.max(...z) + 1e-9, W = wavesOf(u);
+  const c = Array.from({ length: slices }, () => ({ waters: 0, waves: W.map(() => [0, 0]) }));
   z.forEach((h, q) => {
-    const b = c[Math.floor((10 * (h - lo)) / (hi - lo))];
+    const b = c[Math.floor((slices * (h - lo)) / (hi - lo))];
     b.waters++;
-    W.forEach(([i, k], w) => {
+    W.forEach(([g, i, k], w) => {
       const x = g * ((i * f[9 * q]) + (k * f[(9 * q) + 1]));
       b.waves[w][0] += Math.cos(x); b.waves[w][1] += Math.sin(x);
     });
@@ -394,14 +457,21 @@ function beside({ u, n, side, area }, r) {
 }
 
 // ---- a walk -------------------------------------------------------------------------------------------------------
-// the upper half molten: after each turn the lower waters go back to their places, at rest
-function halfMolten(w) {
-  const { m, n } = w, at = w.places(), z = middles(at, 2), cut = [...z].sort((x, y) => x - y)[Math.floor(n / 2)];
+// what a unit holds while the rest melts: a size by its own line, any other by its kind
+function heldOf({ unit, kind, keep, at }) {
+  const own = kind === 'size', says = keep !== undefined || at !== undefined;
+  if (own ? keep === undefined : says) throw new Error(`${unit}: a size says what it holds, and no other kind`);
+  return own ? inner(keep, at) : KIND[kind].held;
+}
+// all but the held waters molten: after each turn the held ones go back to their places, at rest
+function partMolten(w, held) {
+  const { m, n } = w, at = w.places(), z = middles(at, 2), rising = [...z].sort((x, y) => x - y);
+  const [from, to] = held.map((share) => rising[Math.floor(share * n)]);
   for (let i = 0; i < TURNS; i++) {
-    w.beat(HALF_MELT[1], HALF_MELT[0], HOT);
+    w.beat(TURN[1], TURN[0], HOT);
     const r = w.places(), v = S.nine(m, S.V5);
     z.forEach((h, q) => {
-      if (h < cut) { r.set(at.subarray(9 * q, (9 * q) + 9), 9 * q); v.fill(0, 9 * q, (9 * q) + 9); }
+      if (h >= from && h < to) { r.set(at.subarray(9 * q, (9 * q) + 9), 9 * q); v.fill(0, 9 * q, (9 * q) + 9); }
     });
     S.lay(m, S.R5, r); S.lay(m, S.V5, v);
     if (i % THIRD === 0) w.steer(middles(r, 2));
@@ -410,7 +480,7 @@ function halfMolten(w) {
 }
 // Where a unit starts, its waters and its walls. One that goes on from another starts at the last places of `first`.
 // The others start as their crystal is laid, the walls past the outermost middles of an ice, and past the outermost
-// oxygens of a front or a liquid
+// oxygens of a front, a core or a liquid
 function startOf(u, first) {
   if (u.from && first?.unit !== u.from) throw new Error(`${u.unit} goes on from the places of ${u.from}`);
   if (u.from) return [Float64Array.from(first.r), first.walls];
@@ -423,19 +493,20 @@ function startOf(u, first) {
 export function walk(u, { first = null, ps = u.ps, say = () => {} } = {}) {
   if (u.mode !== 'spread') throw new Error(`${u.unit}: a unit's walk is the spread one`);
   const [start, walls] = startOf(u, first), w = new Slab(u, start, walls), { m, n, side, area } = w;
-  const ice = u.kind === 'ice', T = u.kelvin;
+  const ice = u.kind === 'ice', core = COLUMNS[u.kind] === CORE, T = u.kelvin;
+  const { steer, sides } = KIND[u.kind], held = heldOf(u);
   if (u.from) w.run(WAKING[0], T, SETTLING, WAKING[1]);
   else for (const [kelvin, t] of warming(T)) w.run(t, kelvin, HOT);
   if (u.kind === 'liquid') { w.run(MELT[1], MELT[0], HOT); w.run(DOWN[1], Math.max(T, DOWN[0]), SETTLING); }
-  if (u.kind === 'front' || u.kind === 'front6') halfMolten(w);
+  if (held) partMolten(w, held);
   const plain = ice ? Math.min(PLAIN, u.settle) : u.settle;
   w.run(plain, T, SETTLING); w.begin(); w.run(u.settle - plain, T, u.tau);
   // the module of the ices alone has the sums of the motion
-  const look = ice && beside(w, start), body = ice && E.bodyOf(m.X), { steer, sides } = KIND[u.kind];
-  const rows = [], every = u.every ?? 1, read = steer === TOUCH ? 1 : READ;
+  const look = ice && beside(w, start), body = ice && E.bodyOf(m.X), rows = [], every = u.every ?? 1;
+  const read = steer === TOUCH ? 1 : READ, beats = Math.round(every / BEAT), looks = Math.floor(beats / READ);
   for (let q = 1; q <= Math.round(ps / every); q++) {
-    const at = [], push = [], was = ice && E.mark(m.X);
-    for (let i = 1; i <= Math.round(every / BEAT); i++) {
+    const at = [], push = [], was = ice && E.mark(m.X), fine = Array(FINE).fill(0);
+    for (let i = 1; i <= beats; i++) {
       w.beat(BEAT, T, u.tau);
       const f = w.places(), z = middles(f, 2), p = w.pushes(z);
       if (i % read === 0) {
@@ -444,11 +515,12 @@ export function walk(u, { first = null, ps = u.ps, say = () => {} } = {}) {
           const [rho, far, turn] = look(f);
           at.push([both, rho, ceil - floor, e - wall, wall, m.X.m_temp(), far, turn]);
         } else {
-          const planes = u.crystal === 'vii' ? layers(z, u.na, area) : NaN;
+          const planes = u.crystal === 'vii' && !core ? layers(z, u.na, area) : NaN;
           at.push([both, middle(z, area), planes, ceil - floor, e, m.X.m_temp()]);
         }
         if (sides && i % SIDES === 0) push.push(w.sides(at.at(-1)[1]));
       }
+      if (core && i % READ === 0) order(f, u, FINE).forEach((x, b) => { fine[b] += x / looks; });
       w.steer(z, p);
     }
     const of = at[0].map((_, c) => mean(at.map((x) => x[c])));
@@ -456,7 +528,7 @@ export function walk(u, { first = null, ps = u.ps, say = () => {} } = {}) {
       const [both, rho, gap, V, wall, temp, far, turn] = of, b = E.between(was, E.mark(m.X), n);
       rows.push([q * every, both, mean(push), rho, gap, V, wall, b.K, V + wall + (3 * KB * T) + b.K, temp, far, turn,
         b.gap, E.phi(b, body, T)]);
-    } else rows.push([q * every, of[0], mean(push), ...of.slice(1), order(w.places(), u)]);
+    } else rows.push([q * every, of[0], mean(push), ...of.slice(1), order(w.places(), u), ...(core ? [fine] : [])]);
     say(told(u.kind, rows.at(-1)));
   }
   return { ...u, ps, n, side, walls: w.walls, rows, r: Array.from(w.places(), (x) => Math.round(x * 1e6) / 1e6) };
@@ -472,12 +544,14 @@ export function unitOf(name, list = UNITS) {
   return u;
 }
 // what a unit's line holds
-const NUMBERS = ['unit', 'kind', 'crystal', 'kelvin', 'gpa', 'ps', 'settle', 'a', 'c', 'na', 'nz', 'stacks', 'seed',
-  'tau', 'mode', 'from', 'on', 'every'];
+const NUMBERS = ['unit', 'kind', 'crystal', 'kelvin', 'gpa', 'ps', 'settle', 'a', 'c', 'na', 'turn', 'nz', 'stacks',
+  'keep', 'at', 'seed', 'tau', 'mode', 'from', 'on', 'every'];
 const other = (x, y) => JSON.stringify(x) !== JSON.stringify(y);
-const lineOf = (u) => [`${u.unit.padEnd(24)} ${u.kind.padEnd(6)} ${String(watersOf(u)).padStart(5)} waters of ice`,
-  `${u.crystal.toUpperCase()}, ${u.na} x ${u.na} x ${u.nz}${u.stacks > 1 ? ` x ${u.stacks}` : ''} cells of ${u.a}`,
-  `and ${u.c} angstrom, seed ${u.seed}${u.from ? `, from ${u.from}` : ''}; ${u.kelvin} K, ${u.gpa} GPa,`,
+const lineOf = (u) => [`${u.unit.padEnd(24)} ${u.kind.padEnd(8)} ${String(watersOf(u)).padStart(5)} waters of ice`,
+  `${u.crystal.toUpperCase()}, ${u.turn ? layerOf(u) : `${u.na} x ${u.na}`} x ${u.nz}`,
+  `${u.stacks > 1 ? `x ${u.stacks} ` : ''}cells of ${u.a} and ${u.c} angstrom${u.turn ? `, turned ${u.turn}` : ''},`,
+  `${u.keep ? `${u.keep} held${u.at ? ` at ${u.at}` : ''}, ` : ''}seed ${u.seed}${u.from ? `, from ${u.from}` : ''};`,
+  `${u.kelvin} K, ${u.gpa} GPa,`,
   `${1000 * u.tau} fs, settled ${u.settle} ps, read ${u.ps} ps`].join(' ');
 export const fileOf = (dir, name) => join(dir, `${name.replaceAll(':', '_')}.json`);
 // a result in its kept form: the sha256 of the text of its places in their place

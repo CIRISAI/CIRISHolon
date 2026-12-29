@@ -57,10 +57,8 @@ const ROWS = 3, TIES = 2;                       // P7: in a reading's own errors
 // P7: the misses on the final readings, as they are declared: the reading, its place, and how many of its errors the
 // function is off. No bar is moved for them. The liquid's four rows at 300 K lie 2.6 of their errors off in the mean
 // square, and the other 42 rows 0.9. Two walks there, 7 MPa apart, part by 3.0 of their joint errors, and the twelve
-// such pairs at warmer places by 1.4 at the most: the walks at 300 K tell their errors too small. The fronts of ice
-// VI rise by 29.5 K from 1 to 2 GPa, and its line, whose slope the volumes and the heats give, by 53.7
-const MISSES = ['liquid rho at 300 K and 0.33 GPa, 3.3 errors', 'liquid rho at 300 K and 0.7234 GPa, -3.7 errors',
-  'vi/liquid T at 294 K and 1 GPa, -2.5 errors'];
+// such pairs at warmer places by 1.4 at the most: the walks at 300 K tell their errors too small
+const MISSES = ['liquid rho at 300 K and 0.33 GPa, 3.3 errors', 'liquid rho at 300 K and 0.7234 GPa, -3.7 errors'];
 const BACK = 1e-6;                              // the known water from its exact readings: a number, of itself
 
 // ---- the builder --------------------------------------------------------------------------------------------------

@@ -9,10 +9,11 @@ changes no text of the kernel. The cube plays it on `kernel_s6c.wasm`, tier S6c 
 ## The finding
 
 **Pressed between the walk's own two walls, this law's water turns to ice VI and to ice VII, and no measured weight,
-heat or push is in it.** At 300 K and 5.07 GPa its ice VII weighs 1.690 ± 0.001 g/cm³, where X-rays read 1.716, and it
-melts there at 469 ± 3 K, where measurements have 510. Its liquid stays within 1.0% of the reference equation of real
-water up to 1 GPa. So the liquid is right under pressure, ice VII is 1 to 3% too light, and both ices melt too cold:
-ice VII by 41 K at that pressure, ice VI by 15 to 22 K.
+heat or push is in it.** Under 5.07 GPa its ice VII weighs 1.690 ± 0.001 g/cm³ at 300 K, where X-rays read 1.716, and
+it melts at 488 ± 6 K, where measurements have 510. Its ice VI melts at 292 ± 2, 323 ± 2 and 347 ± 3 K at 1.0, 1.5 and
+2.0 GPa, where real ice VI does at 300, 327 and 347. Its liquid stays within 1.0% of the reference equation of real
+water up to 1 GPa. So the liquid and ice VI come out near the measured ones. Ice VII comes out 1 to 3% too light, and
+it melts 22 to 34 K too cold.
 
 | | real water, measured | the page's real water | this sheet |
 |---|---|---|---|
@@ -23,7 +24,7 @@ ice VII by 41 K at that pressure, ice VI by 15 to 22 K.
 | at 440 K and 1.0 GPa | 1.169 | 1.169 | 1.163 |
 | at 640 K and 1.0 GPa | 1.072 | 1.072 | 1.077 |
 | at 740 K and 0.7 GPa | 0.954 | 0.954 | 0.962 |
-| at 440 K and 2.2 GPa | | 1.312 | 1.304 |
+| at 440 K and 2.2 GPa | | 1.312 | 1.305 |
 | at 540 K and 5.07 GPa | | 1.477 | 1.484 |
 | at 640 K and 5.07 GPa | | 1.449 | 1.457 |
 | ice VI at 300 K and 1.5 GPa | 1.389 | 1.389 | 1.396 |
@@ -31,14 +32,14 @@ ice VII by 41 K at that pressure, ice VI by 15 to 22 K.
 | ice VII at 300 K and 3.5 GPa | 1.647 | 1.563 | 1.611 |
 | at 300 K and 5.07 GPa | 1.716 | 1.641 | 1.690 ± 0.001 |
 | at 300 K and 6.08 GPa | 1.756 | 1.687 | 1.736 |
-| at 440 K and 5.07 GPa | 1.685 | 1.595 | 1.656 |
-| ice VI melts at 1.0 GPa, K | 300 | 301 | 278 ± 3 |
-| at 1.5 GPa | 327 | 327 | 308 ± 3 |
-| at 2.0 GPa | 347 | 347 | 332 ± 3 |
-| ice VII melts at 3.5 GPa, K | 448 | 457 | 397 |
-| at 5.07 GPa | 510 | 539 | 469 ± 3 |
-| the liquid turns to ice VI at 305 K, GPa | | 1.07 | 1.44 ± 0.06 |
-| ice VI turns to ice VII at 300 K, GPa | | 2.13 | 2.96 ± 0.11 |
+| at 440 K and 5.07 GPa | 1.685 | 1.595 | 1.657 |
+| ice VI melts at 1.0 GPa, K | 300 | 301 | 292 ± 2 |
+| at 1.5 GPa | 327 | 327 | 323 ± 2 |
+| at 2.0 GPa | 347 | 347 | 347 ± 3 |
+| ice VII melts at 3.5 GPa, K | 448 | 457 | 414 |
+| at 5.07 GPa | 510 | 539 | 488 ± 6 |
+| the liquid turns to ice VI at 305 K, GPa | | 1.07 | 1.20 ± 0.03 |
+| ice VI turns to ice VII at 300 K, GPa | | 2.13 | 2.96 ± 0.17 |
 
 **Real water, measured**, is of published fits. The liquid is of the reference equation IAPWS-95 as CoolProp 8.2.0
 holds it. Ice VI's melting is of the international equation of 2011, formed here of its own numbers. That library
@@ -51,12 +52,15 @@ K, and the melting is its own (`briefs/PHASES.md`).
 
 **What misses, and what fits:**
 
-- **Ice VII melts too cold, the largest miss.** The sheet has it 51 K too cold at 3.5 GPa and 41 K at 5.07. The fronts
-  alone read 399 ± 4 and 465 ± 4 K there.
-- **Ice VI melts too cold as well**, by 22, 19 and 15 K at 1.0, 1.5 and 2.0 GPa. The fronts alone read 294 ± 6, 310 ±
-  6 and 324 ± 4 K, which are 6, 17 and 24 K too cold.
+- **Ice VII melts too cold, the largest miss.** The sheet has it 34 K too cold at 3.5 GPa and 22 K at 5.07. Its ties
+  (below) stand at 409 ± 10 and 490 ± 6 K there, where measurements have 448 and 510, and the thick cores by
+  themselves read 402 ± 7 and 486 ± 2. At 2.5 GPa, where measurements have 386, the cores show no place: up to 352 K
+  they stand still, and from 355 K on they melt.
+- **Ice VI melts near where real ice VI does.** The sheet has its melting within 8 K of the measured one at 1.0, 1.5
+  and 2.0 GPa. The cores alone read 298 ± 13, 324 ± 5 and 346 ± 4 K, where measurements have 300, 327 and 347.
 - **Ice VI holds too long.** At 300 K it gives way to ice VII at 2.96 GPa, and the page's real water does so at 2.13.
-  So at 300 K and 2.5 GPa the sheet still has ice VI, at 1.459 g/cm³, where real water is ice VII at 1.60.
+  So at 300 K and 2.5 GPa the sheet still has ice VI, at 1.459 g/cm³, where real water is ice VII at 1.60. That is the
+  first miss again: this law holds ice VII too loosely beside its liquid and beside its ice VI.
 - **Ice VII is too light**, by 3.0, 2.5, 1.1 and 1.2% at 300 K and 2.3, 3.4, 4.9 and 5.9 GPa, each a row of the walks
   beside the X-ray fit.
 - **Ice VI's weight fits**, within 0.5% at 300 K.
@@ -66,18 +70,25 @@ K, and the melting is its own (`briefs/PHASES.md`).
   Beside the 46 pressed liquids it is 0.7% off in the mean square, and 43 of them stand within 1.5%. The largest miss
   is 2.1%, at 300 K and 0.33 GPa.
 
-**What the misses point at.** In ice VII a water has eight neighbours at one distance, near 2.85 Å, and shares no bond
-with four of them. The law's map was formed on pairs and threes of the liquid near one atmosphere, and it carries such
-places on. About 1 kJ/mol a molecule between ice VII and its melt would close the gap in its melting. Three parts of
-the law were read anew at places of these walks (on trial, not in the tree):
+**What the misses point at.** The liquid and ice VI stand near the measured ones, so what is missing sits in ice VII.
+There a water has eight neighbours at one distance, near 2.85 Å, and shares no bond with four of them. The law's map
+was formed on pairs and threes of the liquid near one atmosphere, and it carries such places on. Some 0.6 kJ/mol a
+molecule more between ice VII and its melt would close the gap in its melting at 5.07 GPa, and some 0.8 at 3.5. Each
+part below is ice VII's less its melt's, near 5 GPa, and is on trial, not in the tree. One under zero binds the ice
+more and lifts its melting:
 
-- the pairs and the threes under 4 Å, solved again at 336 places of the pressed walks, bind less than the law by 0.90
-  ± 0.28 kJ/mol a molecule in ice VII and by 0.25 ± 0.41 in its melt;
-- the answer of a water's own bonds to the push of its neighbours binds less than the law's line by 0.33 ± 0.05 in ice
-  VII and by 0.22 ± 0.06 in its melt.
+| read anew | solved less the law, kJ/mol a molecule |
+|---|---|
+| the pairs and the threes under 4 Å, solved again at 576 places of these walks | +0.12 ± 0.19 |
+| the answer of a water's own bonds to the push of its neighbours | +0.11 ± 0.07 |
+| the sets of four waters and more, in crowds of fifteen, a quarter of a middle water's | −0.27 ± 0.04 |
+| the hydrogens, had the crystal its own choice of them | −0.23 ± 0.04 |
 
-Between ice VII and its melt the first comes to 0.7 ± 0.5 kJ/mol and the second to 0.11 ± 0.07, both the wrong way. So
-neither closes the gap. Sets of fifteen waters, the ice's nuclei and the fronts' own reading are not yet read.
+Together they come to −0.3 ± 0.2 kJ/mol, where 0.6 are missing at 5.07 GPa and 0.8 at 3.5. A quarter is the most that
+a crowd's part can count, and a crowd past fifteen waters is not read. The nuclei's own motion, as the spread walk
+holds it, is not the cause. Other fronts were walked on trial at 5.07 GPa and read by the melt's side alone. By rings
+of four copies, a method that comes to the exact one as the copies grow in number, they melt at 489 ± 3 K, and by the
+spread walk at 481 ± 3 and 486 ± 4 K. So a part of ice VII's miss has a name, and the rest has none yet.
 
 ## What it does
 
@@ -85,27 +96,116 @@ neither closes the gap. Sets of fifteen waters, the ice's nuclei and the fronts'
 The walls are springs, 300 kJ/mol/Å² here, and they move until they push with the pressure that is asked, 0.3 to 6.2
 GPa. The sides of the box are fixed, and the push on them is read by twins of the box stretched by 0.2%.
 
-**It reads three phases.** 214 walks, 2,702 ps together, give 46 weights of the liquid, 9 weights and 9 energies of
-ice VI, and 10 of each of ice VII. An ice's row is the difference of two thicknesses, so no face and no wall is in it.
-A liquid's weight is read from the height of its slab, less a thickness that the walls hide, one smooth function over
-all walks. It is the smoother reading, for a wall sets the first layers of a liquid in order, and the slab's middle
-half still feels them by some 1%.
+**It reads three phases.** 650 walks, 14,065 ps together, give 46 weights of the liquid, 9 weights and 9 energies of
+ice VI, 10 of each of ice VII, and five melting places. An ice's row is the difference of two thicknesses, so no face
+and no wall is in it. A liquid's weight is read from the height of its slab, less a thickness that the walls hide, one
+smooth function over all walks. It is the smoother reading, for a wall sets the first layers of a liquid in order, and
+the slab's middle half still feels them by some 1%.
 
-**It finds the melting by fronts.** The upper half of a crystal is melted, and the two stand side by side. Where the
-crystal's order grows and the energy falls the place lies under the melting line. Ice VII has 29 such fronts and ice
-VI 34, each at three pressures. One law of growth goes through all fronts of an ice, and its zeros are the melting
+**It finds the melting by an ice between two layers of its melt.** The middle waters of a crystal are held at their
+places while the others melt at 1,500 K, and then all are let go: a core. Its ice touches no wall, and both of its
+faces are fronts. Where the order grows and the energy falls, the place lies under the melting line. The ice is ten
+layers of ice VII or three cells of ice VI, some 17 Å of either. Each of its two melts is some 19 Å thick beside ice
+VII and 17 Å beside ice VI. There are 38 such cores of ice VII and 24 of ice VI, at three pressures each and at 8 to
+15 temperatures a pressure. Each walks 16 ps for ice VII and 40 ps for ice VI, and where ice is left it goes on from
+its last places, 24 ps and 60 ps. One law of growth goes through all cores of an ice, and its zeros are the melting
 places.
 
-| | read by the fronts, K | the sheet, K | errors apart |
-|---|---|---|---|
-| ice VI at 1.0 GPa | 294.0 ± 6.2 | 278.2 | −2.5 |
-| at 1.5 GPa | 310.3 ± 6.1 | 308.0 | −0.4 |
-| at 2.0 GPa | 323.5 ± 4.2 | 331.9 | 2.0 |
-| ice VII at 2.5 GPa | 351.5 ± 8.0 | 335.5 | −2.0 |
-| at 3.5 GPa | 398.6 ± 4.1 | 397.1 | −0.4 |
-| at 5.07 GPa | 464.5 ± 3.9 | 469.4 | 1.3 |
+| melting, K | the fronts of the first edition | the thin cores | the thick cores | the tie | the sheet | errors off the tie |
+|---|---|---|---|---|---|---|
+| ice VI at 1.0 GPa | 294.0 ± 6.2 | 294.3 ± 11.7 | 298.0 ± 13.1 | 298.0 ± 13.1 | 292.0 | −0.5 |
+| at 1.5 GPa | 310.3 ± 6.1 | 324.2 ± 4.4 | 323.8 ± 5.4 | 323.8 ± 5.4 | 322.8 | −0.2 |
+| at 2.0 GPa | 323.5 ± 4.2 | 349.9 ± 3.3 | 346.5 ± 3.8 | 346.5 ± 3.8 | 347.5 | 0.3 |
+| ice VII at 2.5 GPa | 351.5 ± 8.0 | 339.7 ± 11.7 | none | none | 351.7 | |
+| at 3.5 GPa | 398.6 ± 4.1 | 394.7 ± 4.5 | 401.6 ± 6.7 | 409.2 ± 9.8 | 414.1 | 0.5 |
+| at 5.07 GPa | 464.5 ± 3.9 | 476.5 ± 3.7 | 486.4 ± 1.8 | 489.8 ± 5.5 | 488.4 | −0.2 |
 
-**It lays one sheet.** `sheet6b.bin` has 62,268 nodes and 62,050 elements, 4,226,392 bytes, from 182 to 750 K and to
+**At 2.5 GPa ice VII's cores show no melting place, and no tie is laid there.** The law of growth puts it at 297 ± 64
+K, outside the 335 to 402 K that were walked, and a place that is only carried on is none. The five cores from 335 to
+352 K stand still within two of their errors, and eight of the ten from 355 K on melt by more. None grows. The sheet's
+own line there, tied at 3.5 and 5.07 GPa, stands at 351.7 K. No core that melts lies under it, and none that stands
+still lies over it by more than 20 K.
+
+**Two readings stood before this one, and their numbers had been seen.** This file's first edition, commit
+`1ca4778303`, read 63 fronts: the lower half of a crystal on a wall under its own melt, by the drifts of the whole
+slab's order and energy. A wall takes order from the crystal on it at every temperature, and that loss was read as
+melting ("What the build learned"). So 48 cores were walked next. Their ice was the same, but their melts were thin,
+some 12 Å each. In ice VII they missed the third bar below: the fronts, read by their melt's side alone, stood 2.2,
+2.1 and 2.4 joint errors warmer at 2.5, 3.5 and 5.07 GPa. The thick cores were walked to find the cause. At like
+temperatures a face of the thick cores of ice VII melts slower by 0.05 ± 0.02, 0.11 ± 0.03 and 0.14 ± 0.03 Å a ps at
+the three pressures. One law of growth does not hold both sets: its chi2 is 190 for 111. In ice VI a face of the two
+sets moves alike, within 0.5 joint errors, and one law holds both: chi2 19 for 88. The thin cores lay no tie.
+
+**Three sizes stand behind a thick core: its box, its melts and its ice.** Its box is 6 cells of ice VII wide, 20 Å,
+and the thin ones' is 7, for the module lays 1,200 waters at the most. So 112 more cores of ice VII were walked, in
+boxes of 6, 7 and 8 cells, with melts of 8, 12 and 29 Å and with ices of 8, 10 and 18 layers. None of them lays a tie
+by itself. Each row is read at the two upper pressures alone, by a law of growth of its own, so the thin and the thick
+cores stand a little off their places above:
+
+| cores of ice VII | cells wide | layers of ice | melt beside a face, Å | cores | melting at 3.5 GPa, K | at 5.07 GPa, K |
+|---|---|---|---|---|---|---|
+| thinner melts | 6 | 10 | 8 | 16 | 386.6 ± 4.8 | 468.7 ± 4.2 |
+| the same in a wider box | 7 | 10 | 8 | 16 | 401.1 ± 12.4 | 469.7 ± 9.4 |
+| thinner melts and a thinner ice | 6 | 8 | 8 | 16 | 383.7 ± 6.0 | 456.0 ± 2.5 |
+| the same in a wider box | 8 | 8 | 8 | 16 | 383.6 ± 5.0 | 459.4 ± 4.7 |
+| the thin cores' melts in the thick ones' box | 6 | 10 | 12 | 16 | 397.6 ± 5.5 | 476.3 ± 3.8 |
+| the thin cores | 7 | 10 | 12 | 16 | 394.5 ± 5.5 | 476.8 ± 3.3 |
+| the same melts and a thicker ice | 6 | 18 | 12 | 16 | 405.2 ± 4.5 | 479.6 ± 3.5 |
+| the thick cores | 6 | 10 | 19 | 23 | 401.3 ± 11.7 | 486.7 ± 2.0 |
+| an ice set low in its box, its lower face | 6 | 10 | 8 | 16 | none | 473.3 ± 10.7 |
+| its upper face | 6 | 10 | 29 | 16 | 402.1 ± 10.2 | 483.1 ± 5.2 |
+
+**The box's width is cleared.** A face's speed is counted over nought where the ice grows, and every step is the mean
+over pairs of like temperature. Between boxes of 6 and of 7 cells it was read twice, and the two sets of a pair differ
+in nothing else. The speed stands 0.002 ± 0.007 Å a ps lower in the narrower one, over 32 pairs: 0.019 ± 0.013 higher
+under 12 Å of melt and 0.011 ± 0.009 lower under 8. Each of these steps is within two of its errors. Between 6 and 8
+cells, with an ice of eight layers in both, it stands 0.001 ± 0.009 Å a ps lower in the narrower one, over 16 pairs.
+That step is within two of its errors too.
+
+**A melt of 19 Å is thick enough.** A core whose ice is set low in its box has 8 Å of melt under it and 29 over it.
+Its upper face's speed stands 0.026 ± 0.025 Å a ps lower than that of a face of a thick core, over 16 pairs. Its lower
+face's stands 0.003 ± 0.041 Å a ps lower than that of the other cores with 8 Å, over 4. So what parts the thin cores
+from the thick ones is the thickness of their melts, and 19 Å are enough for a tie.
+
+The boxes of 8 cells had been set beside those of 7 to read the width alone. But they have room for an ice of eight
+layers and not of ten. A face's speed in them stands 0.044 ± 0.009 Å a ps lower than in the boxes of 7, 5.1 errors
+over 16 pairs. The step sits in their warmest cores, whose ice melted through: over the 12 pairs with ice left in both
+it is 0.011 ± 0.010. So two sets more were walked, to read what the ice's own thickness does. An ice of eight layers
+beside one of ten, each between 8 Å of melt: the speed of a face of the thicker one stands 0.029 ± 0.009 Å a ps
+higher, 3.4 errors over 16 pairs, and 0.013 ± 0.009 higher over the 12 with ice left in both. An ice of eighteen
+beside one of ten, each between 12 Å: the thicker one's stands 0.040 ± 0.014 Å a ps higher, 2.8 errors over 16 pairs,
+and 0.004 ± 0.017 higher over the 8 with ice left in both. So these steps come of the cores that melt through. While
+an ice stands, its thickness shows no step past two errors.
+
+**The ties of ice VII at 3.5 and 5.07 GPa are laid over the thick cores' own places.** The law of growth goes through
+the cores that melt through as well, so an ice of ten layers may set its place too low. Each tie is laid higher by
+what the place of the ice of eighteen layers stands over that of the ice of ten, +7.6 ± 7.2 and +3.4 ± 5.2 K, and the
+three errors are joined. So the ties are 409.2 ± 9.8 and 489.8 ± 5.5 K. The shift may be more than the thick cores
+need: they hold to their one law of growth, with a chi2 of 66 for 68, and the ice of ten layers under 12 Å does not,
+with 76 for 24.
+
+**A core is read by the push that its walls gave.** The walls are steered by the waters that touch them, and in ice
+VII's cores that holds them some 0.07 GPa over the push that is asked, and near the melting places some 0.04. So each
+walk has the melting place of its own mean push, along a line of 45 K a GPa in ice VII and 55 in ice VI. It lowers ice
+VII's places by some 2 K and ice VI's by 1.
+
+How the cores are read, with five bars, was written down before a row of them was read. What was to follow from the
+check of size was written down before a row of the thick ones was. `briefs/PRESSED.md` has the rule whole, and each
+change to it with its hour, its reason and what had been seen by then. By the rule as it was first written the thick
+cores read 344 ± 22, 416 ± 6 and 494 ± 2 K for ice VII at 2.5, 3.5 and 5.07 GPa and 309 ± 9, 330 ± 5 and 347 ± 5 K for
+ice VI at 1.0, 1.5 and 2.0. By another law of growth, whose units are several waters and whose slowing is the melt's
+own, they read 402 ± 4 and 486 ± 1 K for ice VII at 3.5 and 5.07 GPa and 298 ± 14, 323 ± 6 and 346 ± 4 K for ice VI at
+1.0, 1.5 and 2.0.
+
+| bar of the new reading | allowed | the thick cores and the ties | the thin cores |
+|---|---|---|---|
+| a melting place, and its error | one each; 10 K | 3.8 to 13.1 K: **missed**, none at 2.5 GPa of ice VII, 13.1 K at 1 GPa of ice VI | 3.3 to 11.7 K: **missed** at 1 GPa of ice VI, 2.5 GPa of ice VII |
+| the lower and the upper half of the slab, each by itself, in joint errors | 2 | 0.7 at the most: green | 0.4 at the most: green |
+| the 63 fronts by the order of their melt's side alone, beside the cores, in joint errors | 2 | 1.3 at the most: green | 2.4 at the most: **missed** by ice VII (2.2, 2.1, 2.4 at 2.5, 3.5 and 5.07 GPa) |
+| ice VII tied at one pressure alone gives its melting at the other (FP3) | 20 K | 6.9 K at the most: green | |
+| the ties on the sheet (P7), in errors | 2 | 0.5 at the most: green | |
+
+**It lays one sheet.** `sheet6b.bin` has 62,360 nodes and 62,142 elements, 4,232,648 bytes, from 182 to 750 K and to
 7.5 GPa. Under 212.6 MPa it is the present sheet's function. Over that stands the same function with one number more,
 0.00153, on the square of `ln(1 + (p − p_j)/1 GPa)`, so it begins with no step in volume, stiffness, energy or
 entropy. An ice's free energy is a function of its own, tied to the liquid's by the melting places. It is fitted to
@@ -114,79 +214,77 @@ that ice's weights and energies at once. On every row the least free energy has 
 | three phases meet | temperature, K | pressure |
 |---|---|---|
 | steam, the liquid and ice Ih | 268.57 ± 4.17 | 447 ± 132 Pa |
-| the liquid, ice Ih and ice VI | 221.94 ± 1.55 | 0.335 ± 0.009 GPa |
-| the liquid, ice VI and ice VII | 366.2 ± 7.9 | 2.96 ± 0.15 GPa |
+| the liquid, ice Ih and ice VI | 229.02 ± 1.48 | 0.292 ± 0.009 GPa |
+| the liquid, ice VI and ice VII | 383.8 ± 9.3 | 2.98 ± 0.21 GPa |
 
-Ice VII's melting line leaves the sheet by its top, at 556.3 ± 3.7 K. The heat of melting is 5.7 kJ/mol at 1 GPa, 7.2
-at 2, 10.7 at 4 and 13.5 at 6.
+Ice VII's melting line leaves the sheet by its top, at 579.2 ± 7.3 K. The heat of melting is 6.0 kJ/mol at 1 GPa, 7.4
+at 2, 11.0 at 4 and 13.6 at 6.
 
 **The cube plays it.** The page's engine takes this sheet on `kernel_s6c.wasm`. At 300 K the air is pressed to 50,000
 atm, and the cube is then warmed to 440 K: all of its water is ice VII, at 9, 15, 18 and 27 cells a side. At 305 K
-this water turns to ice VI at 14,300 atm, where real water does at 10,600. So its Ice VI scene presses to 16,000 atm.
-All of it is ice VI after 120 s at 9 and at 15 a side, 95% after 90 s at 18, and 74% after 60 s at 27. Under 12,000
-atm, the push of real water's scene, it stays a liquid. The triple point, the freeze, the boil and the one fluid play
-on it too. In all 29 runs, real water's beside this one's, nothing is refused, no read leaves the sheet and the five
-ledgers stand at 0. The same holds for ten trials of hard handling under 60,000 atm: the air let go in two steps over
-faces of 205 to 220 K, ten steps of tilt, shove and heat, and presses over hot faces.
+this water turns to ice VI at 11,800 atm, where the page's real water does at 10,600. So its Ice VI scene presses to
+14,000 atm. All of the water is ice VI there after 120 s at 9 and 15 cells a side, 99.9% of it after 90 s at 18, and
+85.5% after 60 s at 27. Under 12,000 atm, the push of real water's scene, only 32% of it is, after 90 s at 15 a side.
+The triple point, the freeze, the boil and the one fluid play on it too. In all 29 runs, real water's beside this
+one's, nothing is refused, no read leaves the sheet and the five ledgers stand at 0. The same holds for 23 trials of
+hard handling, 13 of this water under up to 60,000 atm and ten of real water under up to 50,000: the air let go over
+cold ice, over ice at 300 K and over the hot liquid at 640 K, ten steps of tilt, shove and heat, and a hard shove of a
+tilted cube under three times its weight.
 
 ## The tests
 
 `node sheetgate6b.mjs` from `engine/kernel` compiles the builder and reads P1 to P7 on seven declared waters, whose
-functions are known: 7 of 7, in about a minute. With `--water` it reads the seven on this sheet, in 2 s: 6 of 7. P1 to
-P6 are green, and P7 is red on three readings, as declared.
+functions are known: 7 of 7, in about a minute. With `--water` it reads the seven on this sheet, in 3 s: 6 of 7. P1 to
+P6 are green, and P7 is red on two readings, as declared.
 
 | test | bar | this sheet | the worst of seven declared waters |
 |---|---|---|---|
 | P1 the functions: `v`, `s` and `u` by slopes of the free energy, at 500 places a phase | 1e-6 of themselves | 1.7e-7 | 2.0e-7 |
 | P2 the join: volume, energy and entropy; stiffness | 1e-9; 1e-6 | 5.1e-14; 1.3e-8 | the same |
-| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.34 of the bar; 3,932 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |
-| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.6e-9 | 8.7e-11; 1.4e-7 |
+| P3 the older water stands, 4,000 places | 0.24 K; twice the present sheet's own distance in pressure | 0.10 K; 0.39 of the bar; 3,920 by the same bits; 0 of another phase | 0.10 K; 0.36; 3,892 at least |
+| P4 the lines: two free energies, in RT; the slope | 1e-9; 1e-6 | 8.7e-11; 2.5e-9 | 8.7e-11; 1.4e-7 |
 | P5 the file: the middle of every element | 0.24 K; 0.5% of the pressure or 0.2 MPa | 0.21 K; 0.79 of the bar; no hole, no fold | the same |
 | P6 the phases, 2,000 places, 452 of them under 200 K | the least free energy | 0 wrong | 0 wrong |
-| P7 the readings | 3 errors; 2 for a tie | 3.75; 2.55: red on three | 2.26; 0.86 |
-| P8 a unit again | the bits of its kept rows | one unit of each of seven kinds | |
+| P7 the readings | 3 errors; 2 for a tie | 3.75; 0.50: red on two | 2.26; 0.86 |
+| P8 a unit again | the bits of its kept rows | 26 units, of all 16 kinds: one or two rows of each, and two of them whole: the same bits | |
 | P9 the cube at 15 a side | nothing refused, no read off the sheet, the ice it is named for | 0, 0; ice VII 100%, ice VI 100% | |
 | P10 60,000 atm let go in the cold, 9 a side | nothing refused, no read off the sheet | 0, 0 at 205 K and at 220 K | |
 
-**The three readings that P7 names:**
+**The two readings that P7 names:**
 
 - the liquid at 300 K and 0.33 GPa: read 1.088 ± 0.007 g/cm³, the function 1.111, 3.3 errors;
-- the liquid at 300 K and 0.72 GPa: read 1.196 ± 0.003 g/cm³, the function 1.185, −3.7 errors;
-- ice VI's melting at 1.0 GPa: read 294.0 ± 6.2 K, the function 278.2, −2.5 errors.
+- the liquid at 300 K and 0.72 GPa: read 1.196 ± 0.003 g/cm³, the function 1.185, −3.7 errors.
 
 No bar is moved for them. The four rows of the liquid at 300 K lie 2.6 of their errors off in the mean square, and the
 other 42 rows 0.9. Two walks there, 7 MPa apart, part by 3.0 of their joint errors, and twelve such pairs at warmer
-places by 1.4 at the most. So the slow slabs at 300 K tell their errors too small. The fronts of ice VI rise by 30 ± 8
-K from 1 to 2 GPa, and its line, whose slope the weights and the heats give, by 54.
+places by 1.4 at the most. So the slow slabs at 300 K tell their errors too small.
 
 The crate's tests are 352 passed, 0 failed and 1 ignored, an older one of time alone. The older builder still makes
 `sheet5v.bin` and `sheet5v.json` byte for byte.
 
 **The numbers told by the brief's part 6.** FP1: ice VII at 300 K and 5.07 GPa is 1.5% lighter than the X-ray fit. FP2
-and FP4: the melting places have errors of 3.9 to 8.0 K, under the 10 K asked. **FP3 is missed.** Tied to the liquid
-at one pressure alone, ice VII's function gives the melting at the two others, and 20 K from the fronts were allowed.
-Tied at 2.5 GPa it melts 15 K over them at 3.5 GPa and 24 K over at 5.07. Tied at 3.5 it is 15 K under at 2.5 and 7 K
-over at 5.07. Tied at 5.07 it is 21 K under at 2.5 and 6 K under at 3.5. The farthest is 2.4 joint errors, for the
-place at 2.5 GPa has an error of 8 K. The brief then asks for the liquid's function to be read again, and that is not
-done. By hand, 24 K need 2% of the liquid's volume over the whole way from 2.5 to 5.07 GPa, and its rows lie 0.7% off
-the function in the mean square. So the fronts at 2.5 GPa are the likelier cause. FP5 is P9.
+and FP4: the five melting places have errors of 3.8 to 13.1 K, where 10 K were asked, and ice VII has none at 2.5 GPa.
+FP3 holds: tied to the liquid at 3.5 or at 5.07 GPa alone, ice VII's function gives the melting at the other within
+6.9 K of the tie there, where 20 K were allowed. With the first edition's places it stood up to 24 K off. The gate
+does not form FP3: it is two runs of the builder, each with one of ice VII's two ties given an error of 100,000 K. FP5
+is P9.
 
 ## The planted faults
 
-`node sheetgate6b.mjs --plants`: 13 of 13 caught on a declared water in 195 s, and with `--water` 13 of 13 on this
-sheet's own readings in 260 s. Each is one edit of the builder's text: the join's slope left out; `y` in place of
+`node sheetgate6b.mjs --plants`: 13 of 13 caught on a declared water in 307 s, and with `--water` 13 of 13 on this
+sheet's own readings in 247 s. Each is one edit of the builder's text: the join's slope left out; `y` in place of
 `y²`; the join's pressure left out of `y`; the correction without the volume at the join; an ice's work without its
 pressure's start; an entropy from the wrong side of its tie; the two ices exchanged; a triangle's corners exchanged;
 one meeting place not made a row; an ice's warmth with its sign turned; ice VII written as ice VI; no row laid for a
-triangle's middle; a line's table that ends early. The builder refuses five of them itself, and a sixth on the
-declared water.
+triangle's middle; a line's table that ends early. The builder refuses seven of them itself on each water, and six of
+the seven are the same.
 
 ## What the build learned
 
 **The liquid's rows lean on the form taken.** Among the forms that are sound, those within 5% of the least left-out
 error are taken as equal, and the one with the fewest numbers has the place. It leaves out 1.144 where the present
 function carried on leaves 1.545. For the thickness that the walls hide the same rule holds. The other forms under its
-bar move a row by up to 0.017 g/cm³, at 740 K and 5.13 GPa, and by up to 2.8 of its errors, at 360 K and 2.2 GPa. No
+bar move a row by up to 0.017 g/cm³, at 740 K and 5.13 GPa, and by up to 2.8 of its errors, at 740 K and 2.25 GPa. No
 row's error holds this.
 
 **A sheet needs a colder end than any face.** The first sheet began at 200 K, as the older one does, and the page's
@@ -211,15 +309,40 @@ touching waters give back at once. The push swung from one look to the next, and
 540 K the walls printed 7.38 GPa where 6.2 was asked, and the push on the sides read 6.19. The liquids are walked 6 ps
 further with a gentler move, and every look is read. Fronts and ices printed what was asked, and theirs stand.
 
-**An ice that grows slowly needs longer fronts.** In the first picoseconds the melt beside ice VI still settles, and
-the energy reads that as growth. So each of its fronts is walked 30 to 36 ps further with fresh speeds. Its growth is
-still seen in the energy alone: in the 13 fronts that lie 4 K or more under the melting places the crystal's order
-moves by −0.0015 ± 0.0031 a ps, where the law of growth asks for +0.0049. Ice VII's growth is seen in both.
+**An ice that stands on a wall loses order there at every temperature.** The fronts were read by the order of all ten
+slices of the slab. Read apart, the four slices on the wall lose order in all 63 of them, on both sides of the melting
+line. In ice VII the wall's side falls by 0.018 ± 0.004 a ps under the melting places and by 0.083 ± 0.024 over them,
+and the melt's side moves by +0.034 ± 0.006 and −0.025 ± 0.008. Its fronts at 2.5 GPa are in none of these means, for
+no place is read there. In ice VI the wall's side falls by 0.006 ± 0.001 and 0.021 ± 0.003, and the melt's side moves
+by +0.004 ± 0.001 and −0.005 ± 0.002. So a front whose face to its melt stood still was read as melting, and its place
+came out too cold. Five more fronts of ice VII have molten whole and are not among the 63. Where no crystal touches a
+wall, both faces of the ice are its own fronts.
+
+**A thin melt between ice VII and a wall melts the ice too soon.** The thick cores of ice VII, with 19 Å of melt on
+either side, stand 7 ± 8 and 10 ± 4 K over the thin ones, with 12 Å, at 3.5 and 5.07 GPa, and ice VI's stand 4 ± 18, 0
+± 7 and −3 ± 5 K over at 1.0, 1.5 and 2.0.
+
+**An ice that grows slowly needs longer walks.** By the laws of growth, 20 K under its melting, a face of ice VI grows
+by some 0.007, 0.02 and 0.035 Å a ps at 1.0, 1.5 and 2.0 GPa, and one of ice VII by some 0.02 and 0.09 at 3.5 and
+5.07. At 1.0 GPa ice VI's cores under 300 K neither grow nor melt in 100 ps. In the first picoseconds a melt still
+settles after its 1,500 K, for up to 10 ps at 300 to 360 K, and its energy reads that as growth. So an energy counts
+from the eleventh ps on, and an order from the second.
+
+**A pass has room for 320 partners a molecule.** The kernel stops where a molecule of the melt has more, and it leaves
+no force out. Six walks ended so, all of cores of ice VII at 5.07 GPa. Three thin ones, at 490, 500 and 510 K, ended
+after 12, 15 and 14 of their 16 ps, and the second stage of the one at 460 K after 18 of its 24. In boxes 8 cells wide
+the second stage at 455 K ended after 12 of 24 ps and the one at 435 K after 6. The rows of the first five stand up to
+that place, and they are units of that length. Six rows are too few to be read, and the last is no unit.
+
+**Walls that are steered by the waters that touch them push too hard.** The gap opens by the miss of the push over the
+number of waters on the walls. More of them touch while the push is high, so the walls yield less to a push that is
+too high than they close on one that is too low. The first edition's fronts of ice VII were steered by the stiffness
+of the whole slab, and their walls held the push that was asked in the mean.
 
 **The count of free energies is too coarse here.** Each crystal's springs were counted, and walks between held walls
 at 75 to 300 K gave the rest. At 300 K and 2.3 GPa ice VI less ice VII came out at −1.0 ± 1.2 kJ/mol. The walks of 5
-ps still drifted, for a slab's faces settle slowly. 10 K in a melting place are some 0.2 kJ/mol, so fronts took its
-place for both ices.
+ps still drifted, for a slab's faces settle slowly. 10 K in a melting place are some 0.2 kJ/mol, so walks of an ice
+beside its melt took its place.
 
 **A form can fit every reading and be no water.** The first form of the pressed liquid took its stiffness from the
 walks and gave a heat capacity under zero from 600 K up. So a form is taken only where its heats stand over zero over
@@ -235,27 +358,35 @@ zero, for S5e's module alone keeps them. The ices were walked again on it.
 - **Ice VI's crystal is taken as published**: where its ten waters stand in the cell, and the cell's proportion,
   0.921. The walk's push on the sides says what that proportion misses, and a row stands at the mean of its three
   pushes.
-- **The cause of the cold melting is not found.**
+- **The whole cause of ice VII's cold melting is not found.** The parts that are read come to −0.3 ± 0.2 kJ/mol a
+  molecule, where 0.6 are missing at 5.07 GPa.
 - **From 6.2 GPa to the sheet's end, over 640 K at high pressure and under 200 K the functions are carried on.** Three
   walks stand at 740 K.
 - **The pressed numbers' errors hold no part of the present function's**, which was fitted before them and is not
   moved.
-- **Ice VII's fronts stood on sides a little too narrow**, 3.27 Å at 5.07 GPa and 3.32 Å at 3.5, where this law's own
-  crystal has 3.32 and 3.35 Å at its melting. By hand, from the pushes of two walks near 435 K, that strain costs the
-  crystal 0.13 kJ/mol and lowers the reading by some 5 K at 5.07 GPa, some 2 K at 3.5 and none at 2.5. It is not laid
-  in. Ice VI's fronts stood on its own sides.
+- **A core's melts end at a wall.** Beside ice VII they are 19 Å thick, and ice under 29 Å melts no later within the
+  errors. A law by which the wall lowers the place less and less with the melt's thickness, through the seven sets
+  with ten layers of ice, would still leave 12 ± 9 K to the thick cores (on trial). Ice VI has no such walks: its
+  cores with 12 Å and with 17 Å agree.
+- **How thick an ice has to be was read for ice VII alone.** By the brief's rule ten layers are too few, and that
+  eighteen are enough is not shown. Ice VI's cores hold some 17 Å of ice too, and no thicker ones were walked.
+- **The cores stand on the law's own sides**, 3.39, 3.355 and 3.31 Å for ice VII at 2.5, 3.5 and 5.07 GPa, at every
+  temperature. The fronts of ice VII before them stood on sides up to 0.04 Å too narrow.
 - **The conductivities and heats that the flow takes for ice and for the liquid are those of ice Ih and of the liquid
   at one atmosphere.**
-- **A walk is some picoseconds long and holds about a thousand waters.** Two fronts of one place part by some 0.02
-  kJ/mol a ps, and that scatter is in the errors.
-- **The hydrogens of both ices stand as they were drawn.** No walk here is long enough to move them. Ice VII's slabs
-  of five layers keep the dipole of some 10 waters in 490, at most 0.06 kJ/mol a water.
+- **A walk is some picoseconds long and holds about a thousand waters.** The thick cores scatter about their laws of
+  growth by 1.0 and 0.5 of their own errors. A place's error is widened by that where it is over 1.
+- **The hydrogens of both ices stand as they were drawn.** No walk here is long enough to move them. By 84 other draws
+  of ice VII and 96 of ice VI (on trial), a crystal that takes its own choice lies lower by 0.23 ± 0.04 kJ/mol a water
+  at 480 K, and by 0.15 ± 0.02 in ice VI at 300 K. Its melting would stand some 9 K higher in ice VII and 6 to 8 K in
+  ice VI. Ice VII's slabs of five layers keep the dipole of some 10 waters in 490, at most 0.06 kJ/mol a water.
 
 ## Where the units stand
 
-`water_runs/pressed/` holds 214 units with their rows and the digest of their last places, 957 kB, and `units6b.json`
-lists them. `readings6b.mjs` with `liquid6b.mjs` forms `pressed.json` of them in 5 s, and no number of that file is
-laid by hand. The builder makes `sheet6b.bin` of it in 3 s, byte for byte the committed one. `pressed.json` and
-`sheet6b.json` stand in `live5h/own/`, and the sheet itself is `docs/water-cube/sheet6b.bin`. `press6b.mjs UNIT` walks
-one from the start, and `press6b.mjs --again FILE` walks a kept one and compares its rows by their bits. A unit takes
-5 to 40 minutes of one core.
+`water_runs/pressed/` holds 650 units with their rows and the digest of their last places, 9,857 kB, and
+`units6b.json` lists them. The first edition's fronts and the thin cores stand among them, read as checks.
+`readings6b.mjs` with `liquid6b.mjs` forms `pressed.json` of them in 12 s, and no number of that file is laid by hand.
+The builder makes `sheet6b.bin` of it in 11 s, byte for byte the committed one. `pressed.json` and `sheet6b.json`
+stand in `live5h/own/`, and the sheet itself is `docs/water-cube/sheet6b.bin`. `press6b.mjs UNIT` walks one from the
+start, and `press6b.mjs --again FILE` walks a kept one and compares its rows by their bits. A unit takes 5 to 90
+minutes of one core.

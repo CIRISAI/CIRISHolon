@@ -1,0 +1,1 @@
+ok    ice heavy: 360 molecules, 22.1 by 22.1 by 29.0 angstrom, 4 ps; heat 204.7 K of 205; weight 951.41 kg/m3 of 960 (-0.9%); energy with the bath off drifts 2.1 J/mol a molecule in 1.5 ps and swings 61, of 5113; 0 of 360 oxygens off their sites, 7 hydrogens turned; 3.3 s of processor a picosecond

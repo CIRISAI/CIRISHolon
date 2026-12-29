@@ -1,0 +1,1 @@
+ok    ice VII 205 light: 432 molecules, 20.1 by 20.1 by 18.7 angstrom, 12 ps; heat 205.0 K of 205; weight 1593.3 kg/m3 of 1593 (0.0%); energy with the bath off drifts 2.7 J/mol a molecule in 1.5 ps and swings 52, of 5113; 6 of 432 oxygens off their sites, 109 hydrogens turned; of the 216 inner ones 0 off, 0 hydrogens turned; 6.2 s of processor a picosecond

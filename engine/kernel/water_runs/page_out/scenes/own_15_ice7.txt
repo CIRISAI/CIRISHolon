@@ -1,0 +1,1 @@
+ok  own 15 ice7: 84.0 s, ends at 24; ice 100.0%, T 440.0 to 440.0 K, most 5.346 GPa; refused 0, under none 0, off 0, guard undefined, ledgers 0 0 0 0 0; 13280 beats, 11 s of the clock

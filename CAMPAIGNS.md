@@ -1564,9 +1564,11 @@ about any sample of material.
   of its fifteen hops, each one's three parts added (`keptTerm_rotations`), so the read is the same with the directions
   turned (`weakFrame_turned`), where one frame's part names an axis (`weakRead_names_an_axis`). First order in the
   reader's angle. Owed: the reader's record at its own angle `pi/60`, on the rows and at every momentum of a row's
-  speed, and the take about colour's axis, where every take on record is about `(1, 0, 1)/sqrt 2` (NU-ROWS-KEPT-1, a
-  draft stake, not frozen, `conformance/unify/NU_ROWS_KEPT1_STAKE.md` on branch `claude/nu-rows-kept-stake`); the rest
-  row's edge, where the frame's cosine is `0` as the beat's is.
+  speed, and the take about colour's axis, where every take on record is about `(1, 0, 1)/sqrt 2` (NU-ROWS-KEPT-1,
+  frozen on 2026-12-29 on the research lead's word, `conformance/unify/NU_ROWS_KEPT1_STAKE.md` on branch
+  `claude/nu-rows-kept-stake`; it reads the rows and each row's four images, and the other momenta of a row's speed
+  stay owed after it; no instrument is built and no read is made); the rest row's edge, where the frame's cosine is
+  `0` as the beat's is.
   **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** a
   three-frame Floquet clock lift alone cannot recover the `33.361` ratio from beat-carried speeds (`clock_cube`,
   `lift_velocity`). One-body beat-velocity searches are retired. **Owed (relational only):** interacting neutrino

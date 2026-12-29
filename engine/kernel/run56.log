@@ -301,3 +301,7 @@ vi-p32 step: 329.79 s, 3.16 GB; 299 done, 20 left, 92 min
 l5-t18 deep: 212.87 s, 1.27 GB; 300 done, 19 left, 92 min
 l2-p32 step: 356.47 s, 3.16 GB; 301 done, 18 left, 94 min
 l2-p34 step: 287.76 s, 3.16 GB; 302 done, 17 left, 95 min
+vii-t56 deep: 279.62 s, 1.27 GB; 303 done, 16 left, 97 min
+vii-p34 step: 354.66 s, 3.16 GB; 304 done, 15 left, 98 min
+vi-p34 step: 350.5 s, 3.16 GB; 305 done, 14 left, 100 min
+l2-p37 step: 353.05 s, 3.16 GB; 306 done, 13 left, 101 min

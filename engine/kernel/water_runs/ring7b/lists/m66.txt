@@ -1,0 +1,8 @@
+press q_460_41 front 460 5.07 16 3.305 7 12 41 --settle 1 --mode spread --tau 2.5
+press q_470_42 front 470 5.07 16 3.305 7 12 42 --settle 1 --mode spread --tau 2.5
+press q_480_41 front 480 5.07 16 3.305 7 12 41 --settle 1 --mode spread --tau 2.5
+press q_490_42 front 490 5.07 16 3.305 7 12 42 --settle 1 --mode spread --tau 2.5
+gap ge_v430_1 vii 430 5.07 10 3.311 3.311 7 6 1 1 --settle 3 --mode spread --tau 1.25
+gap ge_l480_1 liquid 480 5.07 10 3.32 3.32 7 6 1 1 --settle 3 --mode spread --tau 1.25
+gap gh_v430_1 vii 430 5.07 10 3.311 3.311 7 6 1 1 --settle 3 --mode spread --tau 2.5
+gap gh_l480_1 liquid 480 5.07 10 3.32 3.32 7 6 1 1 --settle 3 --mode spread --tau 2.5

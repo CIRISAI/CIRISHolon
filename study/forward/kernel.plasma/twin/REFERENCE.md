@@ -24,13 +24,18 @@ sub-steps; the bar is `1e-12`, and a planted fault is convicted at `1e-6` or mor
 | C2 | the walk from the transformed start in the transformed links is the transformed walk, after every sub-step | `LinkField.linkRun_gauge`, `covariant_list` | `3.4e-16` | P2a, the links left as they are; P2b, the links transformed with the other sign: both convicted |
 | C3 | the current in the transformed links is the current | `LinkField.current_gauge` | `4.6e-17` | |
 | C4, C4two | the residual of Gauss's law stays where it started, for one field and for two fields of opposite charge in one ledger | `LinkField.gauss_kept`, `WordCurrent.word_gauss_kept` | `3.2e-16` | P4a, no deposit on one axis; P4b, the deposit with the other sign; P4c, the current formed after the sub-step: all convicted |
-| C6 | on the torus the beat at `θ + 2π/L` is the beat at `θ` dressed by the ramp | `LinkField.twist_period`, `LinkTwist.torusRun_conj` | `1.1e-16` | P6, a shift of `π/L`: convicted, smallest `6.0e-3` |
-| C5a | the trace of the beat's `p`-th power has the period `2π/L` in the twist, on sides 6 and 8 | `LinkTwist.phase_twist_period`, with the trace as the read | `1.2e-13` against a bar of `1.0e-6` | C5b, half the period: convicted, `1.2e+2` at side 6 |
+| C6 | on the torus the beat at `θ + 2π/L` is the beat at `θ` dressed by the ramp | `LinkField.twist_period`, `LinkTwist.torusRun_conj` for the hops; with the reads, which differ from site to site, `LinkField.covariant_list` at the ramp (`uniform_add`) | `1.1e-16` | P6, a shift of `π/L`: convicted, smallest `6.0e-3` |
+| C5a | the trace of the beat's `p`-th power has the period `2π/L` in the twist, on sides 6 and 8 | `LinkTwist.phase_twist_period`, with the trace as the read | `1.2e-13` against a bar of `1.0e-6` | C5b, half the period: convicted, smallest `2.9`, on side 8 with reads |
 | C5c | the second differences of that trace sum to zero over one period | `LinkTwist.twist_sum_zero`, with the trace as the read | `2.7e-13`, where one second difference is `2.5e+2` | P5, a sum over less than a period: convicted |
 
-C5 is a number the Lean does not have. `LinkTwist` proves the period and the zero of the average for every read
-the ramp's dress leaves unchanged, and proves that for the set of the walk's levels; it does not form a trace. The
-twin reads the trace on sides 6 and 8, with and without reads, and it has the period and the zero.
+The Lean has C5's number for the beat with no reads, and for on-site reads that are each one complex-linear map, the
+same at every site. `LinkTwist.phase_twist_period` and `twist_sum_zero`, for hops alone, and
+`LinkSea.torusBeat_twist_period` and `torusBeat_twist_sum_zero`, for hops and such reads that pass the charge, hold for
+every read the ramp's dress leaves unchanged. The trace is one: it is the sum of the levels (`LinkSea.levelSum_trace`),
+which the dress leaves as it is (`dressBlind_levelSum`), and the beat's `p`-th power is the beat of its own list `p`
+times over. The twin's reads differ from site to site. For a beat with those the ramp's dress is
+`LinkField.covariant_list` at the ramp (`uniform_add`), and no theorem here states the period of its trace. The twin
+reads the trace on sides 6 and 8, with and without them, and it has the period and the zero.
 
 In whole numbers, three beats, quarter-turn links, charges `+1` and `−2` in one ledger, sides 8, 12 and 16, no
 tolerance: the value is the count of residuals that are not 0.
@@ -47,9 +52,9 @@ the transformation.
 
 ## 2. The reference numbers
 
-Part 4 of `../CERTIFY.md` gives the known answers a tier is compared with. A cloud session computed them a second
-time with its own programs (R1 to R8 below are its names). Three of its results are formed here by scripts in this
-folder, and the rest are printed as it reported them.
+Part 4 of `../CERTIFY.md` gives the known answers a tier is compared with. A cloud session computed them a second time
+with its own programs (R1 to R8 below are its names). Six of its eight results are formed here by scripts in this
+folder, R1, R2 and R5 to R8; R3 and R4 are printed as it reported them.
 
 | name | value | how it was checked, and where |
 |---|---|---|
@@ -70,8 +75,8 @@ second kind, and the integral of `E(sin t)` from 0 to `π/2` is `K²/2 + π²/(8
 checked by its own sum in the script. The dispersion and `|∇ω|²` are Cedzich, Joye, Werner and Werner's
 (arXiv:2408.02108, Eqs 5.15 to 5.17; `PRIOR_ART.md`, "The walk, Lorentz, the lattice chains, the frame ledger");
 that row has the number `0.157947` and no closed form. Three searches on 2026-12-29 did not find the closed form,
-and the paper's full text was not opened: its host is outside this session's network. The integral of `K(a sin θ)`
-in terms of `K²` is in arXiv:1101.5968, found by search and not read.
+and of the paper only Section 5.4 has been read (`PRIOR_ART.md`, row C1): its host is outside this session's network.
+The integral of `K(a sin θ)` in terms of `K²` is in arXiv:1101.5968, found by search and not read.
 
 **The beat's pin and its converged value.** `SPEC_S1P.md` 30 to 36 defines `VP` as the midpoint value at 192 points
 an axis, says the beat's 36 cone points make the rule's error irregular at about one part in a thousand, and takes

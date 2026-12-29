@@ -245,8 +245,7 @@ The frame says what experiments will find:
    to about 61 thousandths of an electron-volt.
 2. There are partner particles for the ones we know, with masses between 0.8 and 2.8
    trillion electron-volts.
-3. The proton does not last forever. It lasts about two hundred million billion billion
-   billion years.
+3. The proton holds at the first level of the sums. A sighting of its decay kills this.
 4. Dark energy never changes. It is the same at every time.
 5. When the universe was at its hottest, particles of different flavours talked to each
    other about a thousand times more strongly than the particles we know would.
@@ -272,7 +271,7 @@ The frame says what experiments will find:
 | Lightest neutrino | 2.2404 meV; the three add up to 61.36 meV | `conformance/omega/FRAME_JOIN1_RESULTS.md` |
 | The three forces meet | to 0.49%, at 1.04e16 to 1.49e16 GeV | `conformance/unify/RUNNING1_RESULTS.md` |
 | Partner particles | 833 to 2,764 GeV | `conformance/unify/ONE_CONTENT1_RESULTS.md` |
-| Proton lifetime | 2.31e35 years | `conformance/unify/RUNNING1_RESULTS.md` |
+| Proton decay | none at tree level; 3,649 of 3,851 versions solve | `conformance/unify/TRIPLET_C1_RESULTS.md` |
 | The charges of matter | 15 pieces, one pattern | `conformance/unify/CHARGES1_RESULTS.md` |
 | Nothing outruns light | one cell per frame is the limit, checked as a machine | `formal/tla/README.md` |
 | The beat, turned one place | the same beat, to 3.3e-16 | `conformance/omega/BEAT_CYCLE1_RESULTS.md` |

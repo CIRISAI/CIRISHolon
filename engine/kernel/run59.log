@@ -310,3 +310,6 @@ l5-p43 step: 417.52 s, 3.16 GB; 308 done, 5 left, 133 min
 l2-p43 step: 418.29 s, 3.16 GB; 309 done, 4 left, 134 min
 l5-t23 deep: 311.28 s, 1.27 GB; 310 done, 3 left, 135 min
 vii-p43 step: 470.48 s, 3.15 GB; 311 done, 2 left, 138 min
+vii-t67 deep: 352.31 s, 1.27 GB; 312 done, 1 left, 140 min
+l5-p44 step: 460.86 s, 3.16 GB; 313 done, 0 left, 141 min
+l2-p46 step: 439.91 s, 3.16 GB; 314 done, 0 left, 142 min

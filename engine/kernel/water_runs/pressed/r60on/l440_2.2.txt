@@ -1,1 +1,8 @@
 l440_2.2: liquid, 588 waters, 440 K, 2.2 GPa, a 3.35, 7 x 7 x 6, seed 667, 5 fs, spread, settled 0.7 ps
+   1.0 ps  walls 2.266 sides 2.152 GPa  middle 1.3062 layers 1.2991 g/cm3  height 22.034 A  -37.814 kJ/mol  440.6 K  order 0.14 0.20 0.09 0.07 0.11 0.14 0.08 0.08 0.08 0.19  32 s
+   2.0 ps  walls 2.159 sides 2.193 GPa  middle 1.3122 layers 1.3112 g/cm3  height 22.042 A  -37.616 kJ/mol  443.1 K  order 0.04 0.11 0.08 0.16 0.19 0.16 0.13 0.20 0.18 0.15  48 s
+   3.0 ps  walls 2.213 sides 2.145 GPa  middle 1.3193 layers 1.3125 g/cm3  height 21.992 A  -37.867 kJ/mol  436.2 K  order 0.14 0.14 0.22 0.15 0.20 0.17 0.11 0.06 0.10 0.23  64 s
+   4.0 ps  walls 2.302 sides 2.212 GPa  middle 1.3022 layers 1.2997 g/cm3  height 22.047 A  -37.440 kJ/mol  443.4 K  order 0.15 0.12 0.22 0.12 0.10 0.16 0.16 0.17 0.04 0.08  81 s
+   5.0 ps  walls 2.337 sides 2.150 GPa  middle 1.3028 layers 1.3084 g/cm3  height 22.167 A  -37.638 kJ/mol  441.7 K  order 0.09 0.14 0.13 0.19 0.19 0.15 0.11 0.19 0.10 0.15  97 s
+   6.0 ps  walls 2.065 sides 2.271 GPa  middle 1.3284 layers 1.3162 g/cm3  height 22.076 A  -37.814 kJ/mol  442.7 K  order 0.12 0.13 0.11 0.07 0.11 0.16 0.14 0.07 0.16 0.08  113 s
+ended

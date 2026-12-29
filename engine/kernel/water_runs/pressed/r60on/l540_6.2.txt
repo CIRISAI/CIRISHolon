@@ -1,0 +1,1 @@
+l540_6.2: liquid, 588 waters, 540 K, 6.2 GPa, a 3.35, 7 x 7 x 6, seed 1167, 5 fs, spread, settled 0.7 ps

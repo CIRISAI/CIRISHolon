@@ -1,0 +1,1 @@
+t2_380_on: t2_380 further, vii, 1152 waters, 380 K, 2.5 GPa, seed 92, order 3.52 at its beginning

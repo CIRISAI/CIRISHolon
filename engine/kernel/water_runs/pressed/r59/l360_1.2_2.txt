@@ -1,0 +1,1 @@
+l360_1.2_2: liquid, 1176 waters, 360 K, 1.2 GPa, a 3.35, 7 x 7 x 12, seed 1480, 5 fs, spread, settled 6 ps

@@ -1,4 +1,4 @@
-green phone: both waters step in workers, 6.1 s and 7.5 s
+green phone: both waters step in workers, 6.8 s and 8.6 s
 green phone: opens on the kernel's own water
        | Real water | The kernel's own
       Temperature | 300 K | 300 K
@@ -6,31 +6,34 @@ green phone: opens on the kernel's own water
       Density | 999 kg/m³ | 1,014 kg/m³
       Boils at | 373 K | 374 K
       Melts at | 273 K | 269 K
-      Its clock | 7 s, at 4.9× | 6 s, at 3.5×
-      Reached now: 3.5 times real time / THE KERNEL'S · WATER / Both pools start with one small push, so their surfaces are moving. Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.
+      Its clock | 9 s, at 5.0× | 7 s, at 2.8×
+      Reached now: 2.8 times real time / THE KERNEL'S · WATER / Both pools start with one small push, so their surfaces are moving. Pick a scene, or set the heat and the pressure yourself. Drag the cube to look around.
 green phone: nothing runs over 
-green phone: the switch turns to real water at 71.7 s, with no reload
-green phone: freeze, at 174 s: real water 91.2% ice, the kernel's own 91.5%
+green phone: the switch turns to real water at 76.9 s, with no reload
+green phone: freeze, at 181 s: real water 91.2% ice, the kernel's own 86.8%
        | Real water | The kernel's own
-      Temperature | 245 K (214–272) | 243 K (214–267)
-      It is | ice 91%, liquid 8.6% | ice 92%, liquid 8.2%
+      Temperature | 245 K (215–272) | 245 K (214–268)
+      It is | ice 91%, liquid 8.8% | ice 87%, liquid 13%
       Density | 922 kg/m³, ice | 917 kg/m³, ice
       Boils at | 373 K | 374 K
       Melts at | 273 K | 269 K
-      Its clock | 174 s, at 3.0× | 161 s, at 4.1×
-      Reached now: 3.0 times real time / REAL · ICE Ih AND WATER · ICE FLOATS / The top face is held at 213 K (−60 °C), like a very cold sky. Ice forms on the surface and grows down. Ice is lighter than water, so it floats.
-green phone: the top at the slider's coldest, 205 K, at 174 s: the kernel's own 97.5% ice, 0 reads off its sheet
-green phone: boil after the freeze, in the same pools: from 92.2% ice at 175 s to steam 0.61% at 303 s in real water, from 97.5% at 174 s to 0.34% at 270 s in the kernel's own
+      Its clock | 181 s, at 4.0× | 148 s, at 5.2×
+      Reached now: 4.0 times real time, all this device gives / REAL · ICE Ih AND WATER · ICE FLOATS / The top face is held at 213 K (−60 °C), like a very cold sky. Ice forms on the surface and grows down. Ice is lighter than water, so it floats.
+green phone: the top at the slider's coldest, 205 K, at 161 s: the kernel's own 92.1% ice, 0 reads off its sheet
+green phone: boil after the freeze, in the same pools: from 92.2% ice at 182 s to steam 0.37% at 302 s in real water, from 92.1% at 161 s to 0.20% at 256 s in the kernel's own
        | Real water | The kernel's own
-      Temperature | 446 K (373–568) | 413 K (309–598)
-      It is | liquid 99.4%, steam 0.6% | liquid 99.6%, steam 0.4%
-      Density | 880 kg/m³, liquid | 908 kg/m³, liquid
+      Temperature | 439 K (358–597) | 409 K (301–601)
+      It is | liquid 99.6%, steam 0.4% | liquid 99.8%, steam 0.2%
+      Density | 881 kg/m³, liquid | 907 kg/m³, liquid
       Boils at | 373 K | 374 K
       Melts at | 273 K | 269 K
-      Its clock | 303 s, at 11× | 270 s, at 9.7×
-      Reached now: 9.7 times real time, all this device gives / THE KERNEL'S · BOILING · WATER AND STEAM / The floor is a hot plate at 640 K (367 °C). Under 1 atm the kernel's own water boils at 374 K. The deep water is under the weight of the water above it and boils hotter. Ice, where there is any, melts first. Steam forms at the floor. In a calm pool it lies flat under the water for two to three minutes of the cube, then it breaks through and rises.
+      Its clock | 302 s, at 11× | 255 s, at 8.5×
+      Reached now: 8.5 times real time, all this device gives / THE KERNEL'S · BOILING · WATER AND STEAM / The floor is a hot plate at 640 K (367 °C). Under 1 atm the kernel's own water boils at 374 K. The deep water is under the weight of the water above it and boils hotter. Ice, where there is any, melts first. Steam forms at the floor. In a calm pool it lies flat under the water for two to three minutes of the cube, then it breaks through and rises.
 green phone: ledgers 0 0 0 0 0 and 0 0 0 0 0, off the sheets 0 and 0
 green phone: 0 errors or warnings 
-green frame: both waters step on the page's thread, 11.0 s and 12.6 s, at 4.0 and 4.9 s a second
-green frame: 4 messages, all of the refused worker Creating a worker from 'blob:null/a11983c0-50bb-4dcd-9ab5-0b61acc1e335' violates the following Content Security Policy directive: "worker-src 'none'". The actio ; Creating a worker from 'blob:null/d75542ff-33f2-435b-8edb-c5ee1ce7de31' violates the following Content Security Policy directive: "worker-src 'none'". The actio ; water cube: no worker (the browser refused it); the engine runs on the page's thread
+green slow: three hard drags at 1.0 s, the kernel's own water: at 10.0 s it runs on, 0 reads off its sheet, ledgers 0 0 0 0 0
+green slow: three hard drags at 20.0 s, real water: at 29.1 s it runs on, 0 reads off its sheet, ledgers 0 0 0 0 0
+green slow: 0 errors or warnings 
+green frame: both waters step on the page's thread, 11.0 s and 12.6 s, at 4.1 and 4.9 s a second
+green frame: 4 messages, all of the refused worker Creating a worker from 'blob:null/b79b1495-8fb8-4c4d-8a9a-d0b2d0d1af20' violates the following Content Security Policy directive: "worker-src 'none'". The actio ; Creating a worker from 'blob:null/d36ce460-f319-44b5-9862-17af79b8cc7b' violates the following Content Security Policy directive: "worker-src 'none'". The actio ; water cube: no worker (the browser refused it); the engine runs on the page's thread
 all green

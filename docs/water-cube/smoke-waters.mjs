@@ -31,7 +31,11 @@
 //       e. the own water's ice, cold and under the slider's most air, falls on a wall as the cube is tilted, under
 //          one gravity and under three, in pieces of 3 s: it stays ice, no read leaves the sheet, and no cell packs
 //          to more than 5% over the sheet's heaviest ice under that air. On a sheet that ends at 100 MPa a cell packs
-//          to six times it.
+//          to six times it;
+//       f. a time that lies a billionth of a second past the last beat asks for no beat, in both waters: after a hard
+//          pull such a time is asked for 20 times, a tenth of a second apart. The kernel's digest of the water is
+//          the same with these asks and without them, and no read leaves the sheet. The kernel divides what the
+//          pressure missed by the length of the beat before, so a beat after a sliver throws the pressures off.
 //   W9. Holon-draw's smoother (smooth.js, engine/crates/holon-draw-fluid), which draws the engine's states:
 //       a. holon_draw_fluid.wasm has the size and the digest that smooth.js names and asks for nothing from outside;
 //          every call smooth.js makes of it is one of its exports; the share at which it lays the surface is the
@@ -292,6 +296,21 @@ await test('W6e', async () => {
     f.end(); falls.push([s.s.ice > 0.999 && s.counts.off === 0 && s.counts.bad === 0 && most < 1.05 * W.states.heavy && s.ledgers.every((q) => q === 0), `under ${gravG} g ${(100 * s.s.ice).toFixed(1)}% ice after ${s.time.toFixed(0)} s, ${s.counts.off} reads off the sheet, the heaviest cell ${most.toFixed(0)} kg/m3, ${(top / 1e6).toFixed(0)} MPa at most`]);
   }
   line(falls.every((x) => x[0]), `W6e the own water's ice at ${W.tlo} K under ${(W.ptop / SC.ATM).toFixed(0)} atm falls on a wall: ${falls.map((x) => x[1]).join('; ')} (its heaviest ice at rest ${W.states.heavy})`);
+});
+// f: the page's order `play` names the times. An engine on slow frames has turns with nothing to do but such a sliver
+await test('W6f', async () => {
+  const got = [];
+  for (const water of ['own', 'real']) {
+    const two = [];
+    for (const hair of [0, 1e-9]) {
+      const e = new Engine(engineText, kernel, water); e.tell(PUSH);
+      for (let k = 1; k <= 6; k++) { e.tell({ t: 'shove', ax: 12, ay: 9, az: 3 }); await e.play(0.25 * k); }
+      for (let k = 1; k <= 20; k++) { await e.play(1.5 + 0.1 * k); if (hair) { e.tell({ t: 'play', goal: e.last.time + hair, step: 0.25 }); await turn(60); } }
+      two.push(await e.ask('state')); e.end();
+    }
+    got.push({ water, two, ok: two[0].digest === two[1].digest && two.every((s) => clean(s) && s.counts.off === 0) });
+  }
+  line(got.every((g) => g.ok), `W6f after a hard pull a time 1e-9 s past the last beat is asked for 20 times: ${got.map(({ water, two: [a, b] }) => `the ${water} water's digest is ${b.digest} with the asks and ${a.digest} without, ${b.counts.off} and ${a.counts.off} reads leave the sheet, ${b.counts.bad} and ${a.counts.bad} amounts are refused`).join('; ')}`);
 });
 
 // W9

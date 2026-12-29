@@ -1,14 +1,15 @@
-// The page in Chromium: node browser.cjs FILE.html|URL DIR [--only phone,desk,frame]
+// The page in Chromium: node browser.cjs FILE.html|URL DIR [--only phone,desk,slow,frame]
 // A URL is the page on a server (serve.mjs beside the report), and the frame is then passed over, for it is the one
 // file's. It opens the file with no server at a phone's size (390 x 844) and a desktop's (1280 x 900), and in a sandboxed
 // frame that refuses workers. It presses the page's own buttons and reads what the page says. DIR gets phone_own.jpg,
 // phone_real.jpg, desk_own.jpg and desk_real.jpg. The picture is drawn in software here and is slow, so the drawing
 // is held while the water runs and let go for a picture. The driver's own word that a screenshot reads the picture
-// back is passed over.
+// back is passed over. `slow` is a phone whose frames grow slow after a hard pull, as they do where the froth is drawn:
+// the page's clock then moves by whole tenths of a second, and its goals fall right beside the ends of the engine's beats.
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright');
 const PNG = process.env.PICTURES === 'png', EXT = PNG ? '.png' : '.jpg', KIND = PNG ? { type: 'png' } : { type: 'jpeg', quality: 80 };   // PICTURES=png asks for whole ones
-const [, , file, dir] = process.argv, at = process.argv.indexOf('--only'), only = at > 0 ? process.argv[at + 1].split(',') : ['phone', 'desk', 'frame'];
-if (!file || !dir) { console.log('usage: node browser.cjs FILE.html DIR [--only phone,desk,frame]'); process.exit(2); }
+const [, , file, dir] = process.argv, at = process.argv.indexOf('--only'), only = at > 0 ? process.argv[at + 1].split(',') : ['phone', 'desk', 'slow', 'frame'];
+if (!file || !dir) { console.log('usage: node browser.cjs FILE.html DIR [--only phone,desk,slow,frame]'); process.exit(2); }
 // a boil loses a read of the sheet now and then: the kernel leaves that cell as it was for the tick, and the page
 // counts it. The bar is 1,000 of the 10 million and more that a scene here asks
 const OFF = 1000;
@@ -73,6 +74,20 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     if (name === 'desk') { await p.click('[data-water=real]'); await p.waitForTimeout(500); await shot(p, 'desk_real'); await p.click('[data-water=own]'); await p.waitForTimeout(500); await shot(p, 'desk_own_boil'); }
     n = await nums(p); say(['own', 'real'].every((k) => n[k].ledgers === '0 0 0 0 0' && n[k].off <= OFF && !n[k].failed), `${name}: ledgers ${n.own.ledgers} and ${n.real.ledgers}, off the sheets ${n.own.off} and ${n.real.off}`);
     say(!bad.length, `${name}: ${bad.length} errors or warnings`, bad.join(' ; ')); await p.close();
+  }
+
+  if (only.includes('slow')) {
+    const [p, bad] = await open('slow', SIZES.phone);
+    await p.addInitScript(() => { const next = window.requestAnimationFrame.bind(window); window.__late = 0; window.requestAnimationFrame = (f) => next(window.__late ? () => setTimeout(() => f(performance.now()), window.__late) : f); });
+    await p.goto(url); await both(p); await p.click('[data-pace="1"]'); await p.click('#b-mode');
+    for (const k of ['own', 'real']) {
+      await p.evaluate(() => { window.__late = 0; }); await p.click(`[data-water=${k}]`); const at0 = (await until(p, (q) => q[k].time > 1, 30000))[k].time;
+      for (let stroke = 0; stroke < 3; stroke++) { await p.mouse.move(65, 230); await p.mouse.down(); for (let i = 1; i <= 12; i++) { await p.mouse.move(65 + 22 * i, 230 + 3 * i); await p.waitForTimeout(30); } await p.mouse.up(); await p.waitForTimeout(120); }
+      await until(p, (q) => q[k].failed || q[k].time > at0 + 3, 30000); await p.evaluate(() => { window.__late = 250; });
+      const n = (await until(p, (q) => q[k].failed || q[k].time > at0 + 9, 60000))[k];
+      say(!n.failed && n.time > at0 + 9 && n.off === 0 && n.ledgers === '0 0 0 0 0', `slow: three hard drags at ${at0.toFixed(1)} s, ${k === 'own' ? "the kernel's own" : 'real'} water: at ${n.time.toFixed(1)} s ${n.failed ? 'the engine has stopped' : 'it runs on'}, ${n.off} reads off its sheet, ledgers ${n.ledgers}`);
+    }
+    say(!bad.length, `slow: ${bad.length} errors or warnings`, bad.join(' ; ')); await p.close();
   }
 
   if (only.includes('frame') && !served) {

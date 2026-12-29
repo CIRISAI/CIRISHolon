@@ -74,6 +74,10 @@ const ACC = { outM: 0, lostM: 1, lidM: 2, guard: 6, face: 7, lid: 13 };
 const W_NX = 12, W_NY = 16, W_OFFC = 44, W_C2MAX = 168, W_PMAX = 176;
 // the beat's readings (f_cell, CELLS.md B8), and the most beats that are asked for in one call
 const C_NEXT = 0, C_FOLD = 3, C_BEATS = 4, C_STICKS = 5, C_COUR = 6, RUN_MAX = 4096;
+// The shortest beat, as a share of a tick. The kernel divides what the pressure missed by the length of the beat
+// before (CELLS.md B5), so a beat after a sliver of a second throws the pressures off, by hundreds of atmospheres in a
+// strong wave. A time nearer than this share of a tick counts as reached, and no beat is made for it.
+const SLIVER = 1 / 64;
 // where the surface passes from one layer of composites to the next: a composite filled to within NEAR of nothing or
 // of all, and moving by more than MOVES of itself a tick, holds the beats at one tick for the LOUD ticks that follow
 const NEAR = 0.2, MOVES = 1e-4, LOUD = 16;
@@ -170,6 +174,8 @@ class Cube {
   // no water of the last beat was faster than this, m/s (cour: the most of a composite crossed in a tick)
   get fastest() { return this.X.f_cell(C_COUR) * this.dz / this.X.f_dt(); }
   get time() { return this.X.f_time(); }
+  // the cube stands at the time t, or so near under it that the beat left would be a sliver
+  reached(t) { return t - this.X.f_time() < SLIVER * this.X.f_dt(); }
   get beats() { return this.X.f_cell(C_BEATS); }
   get ticks() { return this.X.f_cell(C_STICKS); }
   reset(T = 300, fill = 0.5) {
@@ -263,7 +269,7 @@ class Cube {
   // budget holds by the last beats' cost, so a still or folded cube crosses to the module a few times a slice.
   advanceTo(t, budgetMs = Infinity) {
     const X = this.X, w0 = performance.now(); let n = 0;
-    while (X.f_time() < t) {
+    while (!this.reached(t)) {
       const w1 = performance.now(), room = budgetMs - (w1 - w0); if (n && room <= 0) break;
       const most = budgetMs === Infinity ? RUN_MAX : this.beatMs > 0 ? Math.max(1, Math.min(RUN_MAX, Math.floor(room / this.beatMs))) : 1;
       // while the water is fast a run is a quarter second at most, froth or none, so that the froth sees each crash
@@ -713,7 +719,7 @@ function loop() {
     if (wanted) work += start - lastEnd;   // the clock between two turns with water still to make
     // The engine runs to a time: it beats while the cube's time is under the goal. A goal nearer than the kernel's
     // next beat waits for the next picture, so that a picture costs one beat and no more.
-    if (!paused && !failed && time < stop && (stop - time >= cube.X.f_next() || start - lastRun >= frameMs)) {
+    if (!paused && !failed && !cube.reached(stop) && (stop - time >= cube.X.f_next() || start - lastRun >= frameMs)) {
       const w0 = performance.now(); lastRun = w0; nTick += cube.advanceTo(stop, SLICE_MS); wTick += performance.now() - w0; const made = cube.time - time; rateT += made; beatT += made; dirty = true; ran = true;
       // The stop. The kernel counts an amount it refused to move (bad), and a composite's mass can read under 0
       // (neg): from either on, what the module holds is no longer water's state, and the cube's time stands until a
@@ -729,9 +735,9 @@ function loop() {
       // pictures
       if (nTick) { reach = 1000 * beatT / Math.max(wTick, 1e-3); const ticks = cube.ticks; ticksBeat = (ticks - tick0) / nTick; tick0 = ticks; }
       tickMs = nTick ? wTick / nTick : 0; fillMs = nFill ? wFill / nFill : 0; syncMs = nSync ? wSync / nSync : 0; frameMs = Math.max(FRAME_MS, 3 * (fillMs + syncMs)); loopsS = loops / w; wTick = 0; nTick = 0; beatT = 0; wFill = 0; nFill = 0; wSync = 0; nSync = 0; loops = 0; }
-    if (dirty && bufs.length && (now - lastFrame >= Math.max(frameMs, every) || (play && cube.time >= sent + play.step))) { lastFrame = now; post(ran ? now - start : 0); }
+    if (dirty && bufs.length && (now - lastFrame >= Math.max(frameMs, every) || (play && cube.reached(sent + play.step)))) { lastFrame = now; post(ran ? now - start : 0); }
     lastEnd = performance.now(); if (ran) work += lastEnd - start;
-    wanted = ran && !failed && cube.time < end;
+    wanted = ran && !failed && !cube.reached(end);
     if (wanted) chan.port2.postMessage(0); else setTimeout(loop, 8);
   } catch (e) { failed = true; postMessage({ t: 'error', msg: String((e && e.stack) || e) }); setTimeout(loop, 50); }
 }

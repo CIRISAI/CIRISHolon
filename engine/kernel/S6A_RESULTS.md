@@ -93,5 +93,24 @@ beside the page has the older slip.
 its fastest level face is 59.9 m/s, and for 40 s in published water. Freezing and then boiling runs clean for 160 s in
 the kernel's own. The other scenes are not read at that size.
 
+**A limit of the beat**, S5h's as well. A beat divides what the pressure missed by the length of the beat before it
+(`briefs/CELLS.md`, B5). The kernel cuts no sliver from a span itself, but a host that asks for a time a hair past the
+last beat gets a beat of that length, and the beat after it divides by next to nothing. One such beat was put into one
+state of a hard drag at 15 a side (`live5h/slivers.mjs`, `water_runs/page/shots/slivers.txt`). Over the next 0.4 s,
+against the run without it, over the full composites:
+
+| the short beat, in ticks | the kernel's own water: most K apart; highest pressure | published water: most K apart; highest pressure |
+|---|---|---|
+| none | 0; 170.7 atm | 0; 169.5 atm |
+| 1/2 | 0.105; 170.7 atm | 0.094; 169.5 atm |
+| 1/64 | 0.012; 170.7 atm | 0.001; 169.5 atm |
+| 1/256 | 0.052; 170.7 atm | 0.003; 169.5 atm |
+| 1/1,024 | 0.21; 170.7 atm | 0.014; 169.5 atm |
+| 1/65,536 | 14; 774 atm | 0.91; 169.5 atm |
+| 1/2^30 | 299; 9,427 atm, 10,165 reads off the sheet | 498; 10,763 atm, 3,015 reads off it |
+
+Cutting a beat in half moves the water as much as any beat down to 1/256 of a tick. A still pool stands every length
+but the last. The page's engine makes no beat under 1/64 of a tick. A guard in the kernel's own rule is not laid.
+
 **Not claimed.** The slip is a rule of thumb for how fast steam and denser water trade places inside a composite, and
 stays one. No measured speed of a film is laid in or compared.

@@ -463,6 +463,32 @@ The last sentence of the Boil scene and the last clause of W10d were laid after 
 13 faults of the buttons were planted again on the files with them, all 13 caught, and so were run `smoke.mjs`,
 `browser.cjs` and `whole.cjs`. `even.cjs` was not run again: section 13's table was read on the module before the tow.
 
+## 15. The sliver of a beat
+
+After section 14's files were on the site, three hard drags in a row stopped the kernel's own water in Chromium. The
+checks had held the drawing back while the water ran, so no frame of theirs was slow. The cause and the repair stand
+in `PAGE_RESULTS.md` ("The engine makes no sliver of a beat"). No file of the kernel changed.
+
+| three drags of 264 points, a phone's size, pace 1, the picture drawn | runs | the water stops |
+|---|---|---|
+| before | 9 | in 5, at 4.16, 4.30, 5.07, 5.16 and 9.36 s of the water |
+| now | 6 | in none; the shown water runs to 16.9 s and more, 0 reads off its sheet |
+
+The engine alone, with goals 1e-15 to 1e-3 s past the last beat, was run 18 times in both waters: 0 reads off the
+sheets, and no cell leaves 298 to 300 K. Before, goals 1e-15 to 1e-7 s past it broke the own water, and those of 1e-13
+and 1e-9 s real water. `live5h/slivers.mjs` lays one short beat of a given length by hand and reads what it does
+(`shots/slivers.txt`; the table stands in `S6A_RESULTS.md`).
+
+**The runs**, on this section's files.
+
+1. `smoke.mjs`, 142 lines (`shots/smoke.txt`). The new one, W6f, asks for a time 1e-9 s past the last beat 20 times
+   after a hard pull: the kernel's digest is the same with the asks and without, in both waters.
+2. `plants.mjs`, 84 of 84: 70 in `shots/plants.txt`, and the 14 of the molecules in `shots/plants_w7.txt`. With the
+   repair taken out W6f stops at 2.00 s.
+3. `browser.cjs`, from a server and as one file: green. It has a part more, `slow`: a phone whose frames take over a
+   quarter second after three hard drags, in each water. On the engine before, that part is red.
+4. `whole.cjs`: green. `check.mjs`, `falls.mjs`, `even.cjs`, the dives and the 85 older faults were not run again.
+
 ## Shown before anything goes on the site
 
 - The page opens on the kernel's own water.

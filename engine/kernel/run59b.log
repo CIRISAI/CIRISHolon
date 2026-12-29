@@ -253,3 +253,6 @@ l52-t080+ wide: 72.34 s, 0.55 GB; 251 done, 0 left, 55 min
 vii2-p016- limit: 97.39 s, 0.98 GB; 252 done, 0 left, 56 min
 ended: 252 solved, 0 not, 3.64 hours of a processor
 18 of 18 solves are left, 4 at a time in 12.7 GB
+vii2-p004 step: 398.17 s, 3.16 GB; 1 done, 15 left, 7 min
+l52-p003 step: 417.91 s, 3.16 GB; 2 done, 14 left, 7 min
+l52-p010 step: 433.72 s, 3.16 GB; 3 done, 13 left, 7 min

@@ -1,0 +1,1 @@
+l640_5.07_2: liquid, 1176 waters, 640 K, 5.07 GPa, a 3.35, 7 x 7 x 12, seed 2154, 5 fs, spread, settled 0.7 ps

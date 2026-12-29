@@ -59,12 +59,12 @@ export class Side {
 
   // ---- what a finger's ray meets first: a thing, a piece of ice, water, the ground
   inside(o, d) { let a = 0, b = 1e9; const top = this.grid; for (let i = 0; i < 3; i++) { if (Math.abs(d[i]) < 1e-9) { if (o[i] < 2 || o[i] > top[i] - 2) return null; continue; } const p = (2.02 - o[i]) / d[i], q = (top[i] - 2.02 - o[i]) / d[i]; a = Math.max(a, Math.min(p, q)); b = Math.min(b, Math.max(p, q)); } return b > a ? [a, b] : null; }
-  /// Water is clear: what stands or lies in it is met before its skin is.
-  pick(o, d, reach = 0.55) {
+  /// Water is clear: what stands or lies in it is met before its skin is. `not` is a thing or a piece to look past.
+  pick(o, d, reach = 0.55, not = -1) {
     this.see(); let best = { t: 1e9, what: 'none' }, wet = { t: 1e9, what: 'water', b: 0 };
-    for (const t of this.things.values()) { const h = this.ray_thing(t, o, d); if (h < best.t) best = { t: h, what: 'thing', b: t.b }; }
+    for (const t of this.things.values()) { if (t.b === not || t.root === not) continue; const h = this.ray_thing(t, o, d); if (h < best.t) best = { t: h, what: 'thing', b: t.b }; }
     const n = this.k.w_num(0), { px, pk, pl } = this, r2 = reach * reach;
-    for (let i = 0; i < n; i++) { const kind = pk[i]; if (kind === STEAM) continue; const x = px[4 * i] - o[0], y = px[4 * i + 1] - o[1], z = px[4 * i + 2] - o[2], t = x * d[0] + y * d[1] + z * d[2]; if (t <= 0 || t - reach > best.t) continue; const e = x * x + y * y + z * z - t * t; if (e > r2) continue; const h = t - Math.sqrt(r2 - e); if (kind === ICE && pl[i]) { if (h < best.t) best = { t: h, what: 'ice', b: pl[i] }; } else if (h < wet.t) wet.t = h; }
+    for (let i = 0; i < n; i++) { const kind = pk[i]; if (kind === STEAM || (kind === ICE && pl[i] === not)) continue; const x = px[4 * i] - o[0], y = px[4 * i + 1] - o[1], z = px[4 * i + 2] - o[2], t = x * d[0] + y * d[1] + z * d[2]; if (t <= 0 || t - reach > best.t) continue; const e = x * x + y * y + z * z - t * t; if (e > r2) continue; const h = t - Math.sqrt(r2 - e); if (kind === ICE && pl[i]) { if (h < best.t) best = { t: h, what: 'ice', b: pl[i] }; } else if (h < wet.t) wet.t = h; }
     // the near walls of a pool are not drawn, so a finger reaches past them
     for (const p of this.world.still) { if (p.in && dot(d, p.in) > 0) continue; const h = ray_part(p, o, d); if (h < best.t) best = { t: h, what: 'still', b: 0 }; }
     if (!this.world.open) { const io = this.inside(o, d); if (io && d[2] < 0) { const h = (2 - o[2]) / d[2]; if (h > 0 && h < best.t && h <= io[1] + 0.1) best = { t: h, what: 'ground', b: 0 }; } }
@@ -84,8 +84,8 @@ export class Side {
     if (tool !== 'throw') { if (h.what === 'none') return 'free'; this.tool = { name: tool, x: h.x, to: h.x, d, age: 0 }; return 'tool'; }
     if (h.what === 'thing' && h.b !== this.wall) return this.take(h.b, h.x, h.t); if (h.what === 'ice' && !this.I[96 * h.b + 57]) return this.take(h.b, h.x, h.t); return 'free';
   }
-  take(b, x, t) { const m = 96 * b, F = this.F, r = sub(x, [F[m], F[m + 1], F[m + 2]]); this.grab = { b, far: t, own: [0, 1, 2].map(l => F[m + 16 + l] * r[0] + F[m + 20 + l] * r[1] + F[m + 24 + l] * r[2]), ice: b >= ICE0, x }; const o = this.things.get(b); if (o) o.grabbed = true; return 'grab'; }
-  move(o, d) { this.ray = { o, d }; if (this.tool) { const h = this.pick(o, d); if (h.what !== 'none') this.tool.to = h.x; else { const p = this.tool.x; this.tool.to = add(o, d, dot(sub(p, o), d)); } this.tool.d = d; } }
+  take(b, x, t) { const m = 96 * b, F = this.F, r = sub(x, [F[m], F[m + 1], F[m + 2]]); this.grab = { b, far: t, own: [0, 1, 2].map(l => F[m + 16 + l] * r[0] + F[m + 20 + l] * r[1] + F[m + 24 + l] * r[2]), ice: b >= ICE0, x, at: x, moved: false }; const o = this.things.get(b); if (o) o.grabbed = true; return 'grab'; }
+  move(o, d) { this.ray = { o, d }; if (this.grab) this.grab.moved = true; if (this.tool) { const h = this.pick(o, d); if (h.what !== 'none') this.tool.to = h.x; else { const p = this.tool.x; this.tool.to = add(o, d, dot(sub(p, o), d)); } this.tool.d = d; } }
   /// The finger went up. What it held flies on.
   release() { if (this.grab) { const o = this.things.get(this.grab.b); if (o) { o.grabbed = false; o.turned = 0; } } this.grab = null; this.tool = null; }
   /// Throws a thing along the ray at what lies there. `power` 0 to 1.
@@ -113,10 +113,14 @@ export class Side {
     this.flying = this.flying.filter(f => { if (f.wait-- > 0) return true; const b = this.thing(f.id, f.x, f.v, f.o); if (b > 0) this.latest = b; return false; });
     this.pull_hand(); this.use_tool(); this.push_wall(); if (this.world.refill && k.w_num(0) < this.begun - 40) k.w_pour(8, ...this.world.refill, 3, 0, 0, 0, this.outside); k.w_step(dt); this.frame++; this.age += dt; this.see(); this.read();
   }
-  // a hand holds a spot of a thing as a spring would, with the strength of a giant and no more
+  // A hand holds a spot of a thing as a spring would, with the strength of a giant and no more. What it carries hangs over
+  // the place the finger points at, and falls there when it is let go; over water it hangs low enough to swim.
   pull_hand() {
     const g = this.grab; if (!g) return; const m = 96 * g.b, F = this.F; if (!this.I[m + 56]) { this.grab = null; return; } const root = this.I[m + 59], q = 96 * root, p = [F[m], F[m + 1], F[m + 2]], r = [0, 1, 2].map(a => F[m + 16 + 4 * a] * g.own[0] + F[m + 17 + 4 * a] * g.own[1] + F[m + 18 + 4 * a] * g.own[2]);
-    let to = add(this.ray.o, this.ray.d, g.far); const top = this.grid; if (!this.world.open) to = to.map((v, a) => Math.min(Math.max(v, a === 2 ? 3 : 4), top[a] - 4)); const x = g.ice ? p : add(p, r); g.x = x;
+    let to = g.at; if (g.moved) {
+      const h = this.pick(this.ray.o, this.ray.d, 0.55, g.b); if (h.what === 'none') to = add(this.ray.o, this.ray.d, g.far); else { const t = this.things.get(g.b), l = t ? t.scale * t.f.hold : 2.5, f = this.pull_at(h.x), up = len(f) > 1e-3 ? unit(f).map(v => -v) : this.ray.d.map(v => -v); to = add(h.x, up, h.what === 'water' ? 0.3 * l : l + 1); g.far = dot(sub(to, this.ray.o), this.ray.d); }
+    }
+    const top = this.grid; if (!this.world.open) to = to.map((v, a) => Math.min(Math.max(v, a === 2 ? 3 : 4), top[a] - 4)); const x = g.ice ? p : add(p, r); g.x = x;
     const v = [F[q + 4], F[q + 5], F[q + 6]], mass = F[q + 11], e = sub(to, x); let want = e.map(a => a * 14); const l = len(want); if (l > 130) want = want.map(a => a * 130 / l); let j = want.map((a, i) => (a - v[i]) * mass * 0.3 * this.dt / STEP - this.pull_at(p)[i] * mass * this.dt * 0.9); const most = (160 * Math.max(mass, 6) + 26000) * this.dt, s = len(j); if (s > most) j = j.map(a => a * most / s); this.k.w_shove(g.b, ...x, ...j);
     // it stops turning in the hand
     const w = [F[q + 8], F[q + 9], F[q + 10]]; if (!g.ice && root === g.b) for (let a = 0; a < 3; a++) F[q + 8 + a] = w[a] * 0.86;

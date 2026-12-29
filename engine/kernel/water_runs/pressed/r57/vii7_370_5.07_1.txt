@@ -1,0 +1,2 @@
+vii7_370_5.07_1: vii, 490 waters, 370 K, 5.07 GPa, a 3.2982 c 3.2982, 7 x 7 x 5 x 1, seed 877, 5 fs, spread, settled 1.5 ps
+   1.0 ps  walls 5.078 sides 4.714 GPa  1.6668 g/cm3  gap 14.723 A  V -39.912 wall 0.573 K 2.703 E -27.406 kJ/mol  365.4 K  far 0.0818 A2 turn 0.964  Vs-V 2.768 phi 0.127  70 s

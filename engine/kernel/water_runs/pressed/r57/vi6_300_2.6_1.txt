@@ -1,1 +1,8 @@
 vi6_300_2.6_1: vi, 480 waters, 300 K, 2.6 GPa, a 6.0117 c 5.5387, 4 x 4 x 3 x 1, seed 560, 5 fs, spread, settled 1.5 ps
+   1.0 ps  walls 2.497 sides 2.619 GPa  1.4636 g/cm3  gap 15.553 A  V -44.592 wall 0.283 K 3.180 E -33.645 kJ/mol  298.1 K  far 0.1200 A2 turn 0.943  Vs-V 3.247 phi 0.218  51 s
+   2.0 ps  walls 2.580 sides 2.666 GPa  1.4606 g/cm3  gap 15.444 A  V -44.421 wall 0.286 K 3.172 E -33.481 kJ/mol  296.3 K  far 0.1368 A2 turn 0.939  Vs-V 3.225 phi 0.218  65 s
+   3.0 ps  walls 2.582 sides 2.591 GPa  1.4556 g/cm3  gap 15.432 A  V -44.158 wall 0.280 K 3.135 E -33.261 kJ/mol  303.1 K  far 0.1491 A2 turn 0.930  Vs-V 3.208 phi 0.215  80 s
+   4.0 ps  walls 2.574 sides 2.649 GPa  1.4530 g/cm3  gap 15.411 A  V -44.087 wall 0.287 K 3.125 E -33.192 kJ/mol  298.4 K  far 0.1791 A2 turn 0.918  Vs-V 3.187 phi 0.213  93 s
+   5.0 ps  walls 2.683 sides 2.493 GPa  1.4414 g/cm3  gap 15.462 A  V -44.014 wall 0.295 K 3.066 E -33.169 kJ/mol  299.8 K  far 0.2078 A2 turn 0.918  Vs-V 3.168 phi 0.208  107 s
+   6.0 ps  walls 2.540 sides 2.629 GPa  1.4425 g/cm3  gap 15.394 A  V -43.932 wall 0.265 K 3.092 E -33.093 kJ/mol  298.3 K  far 0.2369 A2 turn 0.912  Vs-V 3.179 phi 0.206  121 s
+ended

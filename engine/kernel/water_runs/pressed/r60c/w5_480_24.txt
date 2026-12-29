@@ -3,3 +3,4 @@ w5_480_24: front, 1176 waters, 480 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 24, 5 
    2.0 ps  walls 4.938 sides NaN GPa  middle 1.5047 layers 1.5117 g/cm3  height 40.716 A  -37.358 kJ/mol  481.2 K  order 0.76 0.89 0.91 0.90 0.81 0.37 0.13 0.14 0.09 0.12  791 s
    3.0 ps  walls 4.924 sides NaN GPa  middle 1.5452 layers 1.5247 g/cm3  height 40.274 A  -37.150 kJ/mol  482.3 K  order 0.70 0.86 0.88 0.90 0.80 0.44 0.12 0.15 0.14 0.05  888 s
    4.0 ps  walls 5.085 sides NaN GPa  middle 1.5766 layers 1.5299 g/cm3  height 40.031 A  -36.937 kJ/mol  479.2 K  order 0.66 0.87 0.90 0.87 0.81 0.52 0.15 0.11 0.17 0.11  995 s
+   5.0 ps  walls 5.167 sides NaN GPa  middle 1.5924 layers 1.5329 g/cm3  height 39.938 A  -36.744 kJ/mol  478.6 K  order 0.59 0.84 0.88 0.89 0.80 0.49 0.06 0.06 0.17 0.18  1077 s

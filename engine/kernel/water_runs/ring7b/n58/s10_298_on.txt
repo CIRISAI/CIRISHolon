@@ -1,0 +1,1 @@
+s10_298_on: s10_298 further, vi, 1120 waters, 298 K, 1 GPa, seed 60, order 2.96 at its beginning

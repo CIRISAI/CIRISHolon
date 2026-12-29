@@ -1,0 +1,1 @@
+s15_310: vi between its melt, 1120 waters, 310 K, 1.5 GPa, a 6.157 c 5.6725, 4 x 4 x 7, seed 53, kept 0.42, 5 fs, spread, settled 1 ps

@@ -1,0 +1,1 @@
+hb2: ice VI's hydrogens, 640 waters, 320 inside, a 6.157 c 5.6725, 4 x 4 x 4, base 2, draws 13 to 24

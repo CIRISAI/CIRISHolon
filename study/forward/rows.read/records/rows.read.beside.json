@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.beside",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "Beside every corner of the zone, along every step, the frame's parity is the beat's sign. So the read against the frame's phase is there the read against the beat's sign: read just below its own corner along colour's axis each of the sixteen states takes the hand rule's second weak bit and the sixteen with their corners' hands are a family of the Standard Model, and read just above they are its mirror image. At the corner the read is the paper's rule.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/RowRead.lean frameEven_beside, weakFrame_beside, weakFrame_at, frameL_beside, frame_sixteen_below, frame_sixteen_above"
+ },
+ "when": "The read is on where exactly one of two things holds: the frame's phase is even (cos k0 cos k1 cos k2 is not negative), and the kept reader's term is positive. The term is CornerRead.keptTerm, the reader of the paper's Definition 1.11 at first order in its angle. Just below and just above are every small enough step; the theorems do not say how small. The recount has the two parities one along colour's axis out to a step of 0.3075 from every corner (rows.read.recount). Nothing is said of the beat's other 28 nodes or of what clears the mirror side. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67ac017ac8ec4986f8089913ccd150a1b7ef897aab98e3405bb7c215ed8a4973"
+    },
+    "at": "CIRISAI/CIRISHolon 10642b21eeaf2ac96751a57666df5a4fce43b689 lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "frameEven_beside, weakFrame_beside, weakFrame_at, frameL_beside, frame_sixteen_below and frame_sixteen_above, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "rows.read.phase"
+   },
+   "how": "the frame's parity"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.sixteen"
+   },
+   "how": "the sixteen read beside their corners with the beat's sign"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the kept reader's term beside a corner"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "frame_sixteen_below",
+  "label": "CIRISHolon.RowRead"
+ }
+}

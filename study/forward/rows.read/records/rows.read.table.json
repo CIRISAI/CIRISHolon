@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.table",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "At the neutrino rule's five rows the kept reader's term is 15 sin(3π/8) and −15 sin(3π/8) on the fast pair, −3 on the rest row, and −3/4 and (9 − 6√2)/4 on the third pair's members at +π/4 and −π/4. The frame's phase is even at all five. So the engine's reader, read against the frame's phase, takes exactly three of the rows: the fast member moving against the read, the rest row, and the third pair's member at +π/4. They are the rows the rule gives the masses 1, 4 and 12 + 6√3. With the beat's sign in the parity's place the same reader takes the third pair's other member.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/RowRead.lean keptTerm_rows, frameEven_rows, weakFrame_table, beat_sign_other_member"
+ },
+ "when": "The read is on where exactly one of two things holds: the frame's phase is even (cos k0 cos k1 cos k2 is not negative), and the kept reader's term is positive. The term is CornerRead.keptTerm, the reader of the paper's Definition 1.11 at first order in its angle. The rows are the momenta of NuWeakRead.kRow, and the statement has the form of EndToEnd.Owed.weak_light, as NuWeakRead.weakRead_table has it for one frame's part. On the rest row the frame's cosine is 0, counted even as the record counts the beat's cosine 0 there: the edge is not settled here. On the four moving rows the term has the sign of the beat's part along the middle axis, the quantity of NuWeakRead.beat_turn_form (rows.read.recount). First order: the reader's record at its own angle of π/60 is not made. The statement says which rows are read and nothing of the speeds that give them their masses. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67ac017ac8ec4986f8089913ccd150a1b7ef897aab98e3405bb7c215ed8a4973"
+    },
+    "at": "CIRISAI/CIRISHolon 10642b21eeaf2ac96751a57666df5a4fce43b689 lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "keptTerm_rows, frameEven_rows, weakFrame_table and beat_sign_other_member, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "rows.read.phase"
+   },
+   "how": "the frame's parity"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the kept reader's term"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_16"
+   },
+   "how": "the rule and its rows"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "weakFrame_table",
+  "label": "CIRISHolon.RowRead"
+ }
+}

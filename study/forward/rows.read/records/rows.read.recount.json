@@ -1,0 +1,38 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.recount",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "Made again in floating point from the beat's fifteen hops, every number of the theorems comes out. Three counts beside them. The frame's phase and the beat's sign differ in parity at 7931 of 20000 drawn momenta, and the beat's sign differs between a momentum and its opposite at 10310 of 20000. Along colour's axis the two parities are one out to a step of 0.3075 from every corner. Of the twelve momenta that are the third pair's with the directions and the signs turned the read is on at three, (pi/4, pi/4, 0), (0, pi/4, pi/4), (pi/4, 0, pi/4); of the rest row's twelve at six; of the fast pair's six at three.",
+ "about": {
+  "what": "model",
+  "name": "study/forward/rows.read/recount.mjs, its numbers in runs/recount.json"
+ },
+ "when": "First order in the reader's angle: no angle enters and no reader's record is made. Floating point, one program, written by the author of the statements: no second program has made these numbers. The momenta are drawn by the program's own generator from one seed. The numbers the goal names as seen before the statements were written came from working programs that are not in the repository, drawn from other seeds; this program was written after the proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a88eb659677230467c93d1722660dd150d926b559073bf2c0617cce1f33e09f"
+    },
+    "at": "study/forward/rows.read/runs/recount.json"
+   },
+   "how": "node study/forward/rows.read/recount.mjs --json; it exits 0 only if every number the Lean file states comes out"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "rows.read.table"
+   },
+   "how": "the numbers that are made again"
+  }
+ ],
+ "wrong_if": "The program run again prints other numbers, or a second program finds another sign."
+}

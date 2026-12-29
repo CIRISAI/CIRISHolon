@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.phase",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "The three frames of the beat have one phase: each has the cosine cos k0 cos k1 cos k2. That phase is the same at a momentum, at its opposite and with the three directions turned one place. At the opposite momentum each frame is the same frame run backward, and the beat is the three frames in the other order run backward. The beat's cosine at a momentum and at its opposite differ by 2 sin k0 sin k1 sin k2 (1 − cos k0 cos k1 cos k2)². At (π/2, π/2, π/2) the beat's cosine is not negative and at the opposite momentum it is negative.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/RowRead.lean frame_phase_one, frame_backward, beat_backward, frameEven_opposite, frameEven_turned, beat_hand, beat_sign_opposite"
+ },
+ "when": "For every momentum. The opposite momentum is where the walk's CPT map takes a thing (WalkCPT.cpt). At a corner the frame's parity is the spine's (frameEven_corner, Forced.odd). So the frame's parity is one that a thing shares with its CPT image and with its turned copies, and the beat's sign is not shared with the CPT image. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67ac017ac8ec4986f8089913ccd150a1b7ef897aab98e3405bb7c215ed8a4973"
+    },
+    "at": "CIRISAI/CIRISHolon 10642b21eeaf2ac96751a57666df5a4fce43b689 lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "frame_phase_one, frameEven_corner, frame_backward, beat_backward, frameEven_opposite, frameEven_turned, beat_hand and beat_sign_opposite, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the beat's fifteen hops"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "beat_hand",
+  "label": "CIRISHolon.RowRead"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.turned.qualifies.paper_clean_lemma_2_16",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.turned"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "paper.clean.lemma.2_16"
+ },
+ "because": "The rule names a line, the middle axis, and the one-frame read names it too. The read with the engine's reader is the same with the three directions turned."
+}

@@ -1,0 +1,304 @@
+{
+ "momenta_drawn": 20000,
+ "one_phase": {
+  "frames_cosine_off_by": 4.440892098500626e-16,
+  "frame_backward_off_by": 4.440892098500626e-16,
+  "beat_backward_off_by": 8.881784197001252e-16,
+  "beat_hand_off_by": 1.5543122344752192e-15,
+  "beat_at_half": [
+   0.9999999999999998,
+   1.1775693440128312e-16,
+   -1.1775693440128314e-16,
+   -1.6653345369377348e-16
+  ],
+  "beat_at_half_opposite": [
+   -1,
+   0,
+   0,
+   1.1102230246251565e-16
+  ],
+  "parities_differ": "7931 of 20000",
+  "beats_sign_differs_at_the_opposite_momentum": "10310 of 20000"
+ },
+ "beside_corners": {
+  "steps": [
+   -0.2,
+   -0.1,
+   -0.03,
+   -0.01,
+   -0.001,
+   0.001,
+   0.01,
+   0.03,
+   0.1,
+   0.2
+  ],
+  "reads_differ": "0 of 80",
+  "corners": [
+   {
+    "corner": "000",
+    "parities_first_differ_at": -0.3075
+   },
+   {
+    "corner": "001",
+    "parities_first_differ_at": -0.46
+   },
+   {
+    "corner": "010",
+    "parities_first_differ_at": -0.46
+   },
+   {
+    "corner": "011",
+    "parities_first_differ_at": -0.865
+   },
+   {
+    "corner": "100",
+    "parities_first_differ_at": -0.46
+   },
+   {
+    "corner": "101",
+    "parities_first_differ_at": -0.865
+   },
+   {
+    "corner": "110",
+    "parities_first_differ_at": -0.865
+   },
+   {
+    "corner": "111",
+    "parities_first_differ_at": -0.6485
+   }
+  ]
+ },
+ "rows": [
+  {
+   "row": "fastWith",
+   "kept_term": 13.8581929876693,
+   "frame_cos": 0.9238795325112867,
+   "beat_cos": 0.3826834323650897,
+   "beat_middle_part": 0.9238795325112866,
+   "frame_even": true,
+   "beat_even": true,
+   "one_frame_read": false,
+   "read_against_beats_sign": false,
+   "read_against_frames_phase": false
+  },
+  {
+   "row": "fastAgainst",
+   "kept_term": -13.8581929876693,
+   "frame_cos": 0.9238795325112867,
+   "beat_cos": 0.3826834323650897,
+   "beat_middle_part": -0.9238795325112866,
+   "frame_even": true,
+   "beat_even": true,
+   "one_frame_read": true,
+   "read_against_beats_sign": true,
+   "read_against_frames_phase": true
+  },
+  {
+   "row": "rest",
+   "kept_term": -3.0000000000000013,
+   "frame_cos": 3.749399456654644e-33,
+   "beat_cos": 0,
+   "beat_middle_part": 3.925231146709437e-17,
+   "frame_even": true,
+   "beat_even": true,
+   "one_frame_read": true,
+   "read_against_beats_sign": true,
+   "read_against_frames_phase": true
+  },
+  {
+   "row": "thirdWith",
+   "kept_term": -0.7499999999999976,
+   "frame_cos": 0.5000000000000001,
+   "beat_cos": -0.9571067811865474,
+   "beat_middle_part": -0.1464466094067261,
+   "frame_even": true,
+   "beat_even": false,
+   "one_frame_read": true,
+   "read_against_beats_sign": false,
+   "read_against_frames_phase": true
+  },
+  {
+   "row": "thirdAgainst",
+   "kept_term": 0.12867965644035728,
+   "frame_cos": 0.5000000000000001,
+   "beat_cos": -0.9571067811865474,
+   "beat_middle_part": 0.1464466094067261,
+   "frame_even": true,
+   "beat_even": false,
+   "one_frame_read": false,
+   "read_against_beats_sign": true,
+   "read_against_frames_phase": false
+  }
+ ],
+ "turned": {
+  "rotations_off_by": 2.1316282072803006e-14,
+  "beat_cosine_off_by": 7.771561172376096e-16,
+  "kept_term_off_by": 2.4868995751603507e-14,
+  "frame_cosine_off_by": 1.1102230246251565e-16,
+  "read_differs": "0 of 20000",
+  "one_frame_read_differs": "10152 of 20000"
+ },
+ "turned_and_signed": {
+  "third_pair": [
+   {
+    "momentum": "(pi/4, pi/4, 0)",
+    "kept_term": -0.75,
+    "on": true
+   },
+   {
+    "momentum": "(pi/4, -pi/4, 0)",
+    "kept_term": 0.1286796564,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/4, pi/4, 0)",
+    "kept_term": 0.3713203436,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/4, -pi/4, 0)",
+    "kept_term": 0.25,
+    "on": false
+   },
+   {
+    "momentum": "(0, pi/4, pi/4)",
+    "kept_term": -0.75,
+    "on": true
+   },
+   {
+    "momentum": "(0, pi/4, -pi/4)",
+    "kept_term": 0.1286796564,
+    "on": false
+   },
+   {
+    "momentum": "(0, -pi/4, pi/4)",
+    "kept_term": 0.3713203436,
+    "on": false
+   },
+   {
+    "momentum": "(0, -pi/4, -pi/4)",
+    "kept_term": 0.25,
+    "on": false
+   },
+   {
+    "momentum": "(pi/4, 0, pi/4)",
+    "kept_term": -0.75,
+    "on": true
+   },
+   {
+    "momentum": "(-pi/4, 0, pi/4)",
+    "kept_term": 0.1286796564,
+    "on": false
+   },
+   {
+    "momentum": "(pi/4, 0, -pi/4)",
+    "kept_term": 0.3713203436,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/4, 0, -pi/4)",
+    "kept_term": 0.25,
+    "on": false
+   }
+  ],
+  "third_pair_on": "3 of 12",
+  "rest_row": [
+   {
+    "momentum": "(pi/2, 0, pi/2)",
+    "kept_term": -3,
+    "on": true
+   },
+   {
+    "momentum": "(pi/2, 0, -pi/2)",
+    "kept_term": 3,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/2, 0, pi/2)",
+    "kept_term": 1,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/2, 0, -pi/2)",
+    "kept_term": -1,
+    "on": true
+   },
+   {
+    "momentum": "(pi/2, pi/2, 0)",
+    "kept_term": -3,
+    "on": true
+   },
+   {
+    "momentum": "(-pi/2, pi/2, 0)",
+    "kept_term": 3,
+    "on": false
+   },
+   {
+    "momentum": "(pi/2, -pi/2, 0)",
+    "kept_term": 1,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/2, -pi/2, 0)",
+    "kept_term": -1,
+    "on": true
+   },
+   {
+    "momentum": "(0, pi/2, pi/2)",
+    "kept_term": -3,
+    "on": true
+   },
+   {
+    "momentum": "(0, -pi/2, pi/2)",
+    "kept_term": 3,
+    "on": false
+   },
+   {
+    "momentum": "(0, pi/2, -pi/2)",
+    "kept_term": 1,
+    "on": false
+   },
+   {
+    "momentum": "(0, -pi/2, -pi/2)",
+    "kept_term": -1,
+    "on": true
+   }
+  ],
+  "rest_row_on": "6 of 12",
+  "fast_pair": [
+   {
+    "momentum": "(pi/8, 0, 0)",
+    "kept_term": 13.8581929877,
+    "on": false
+   },
+   {
+    "momentum": "(0, pi/8, 0)",
+    "kept_term": 13.8581929877,
+    "on": false
+   },
+   {
+    "momentum": "(0, 0, pi/8)",
+    "kept_term": 13.8581929877,
+    "on": false
+   },
+   {
+    "momentum": "(-pi/8, 0, 0)",
+    "kept_term": -13.8581929877,
+    "on": true
+   },
+   {
+    "momentum": "(0, -pi/8, 0)",
+    "kept_term": -13.8581929877,
+    "on": true
+   },
+   {
+    "momentum": "(0, 0, -pi/8)",
+    "kept_term": -13.8581929877,
+    "on": true
+   }
+  ],
+  "fast_pair_on": "3 of 6"
+ },
+ "faults": []
+}

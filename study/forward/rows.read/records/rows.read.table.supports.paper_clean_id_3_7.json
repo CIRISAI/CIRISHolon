@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.table.supports.paper_clean_id_3_7",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.table"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "paper.clean.id.3_7"
+ },
+ "because": "The identification's test is the rule's rows read on the beat. At first order the engine's reader, read against the frame's phase, takes the rule's three rows and not the row at 12 − 6√3."
+}

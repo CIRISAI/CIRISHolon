@@ -1,0 +1,33 @@
+ok    clean copy: the check passes on W4, W2, W3, W5, W6c, W6g, W6h, W12b, W9a, W9c, W10a, W10b, W10c, W11a, W11c, W11d, W11e, W11g
+ok    the zoom's start asks the model's verdict past the own water's rule: caught by W4
+ok    beat-side.js names another digest for the kernel: caught by W2
+ok    real water's conductivity is typed anew in waters.js: caught by W3
+ok    a reading of the pressed walks is changed after waters.js was written: caught by W3
+ok    the page does not say that the kernel moves the own water's molecules: caught by W4
+ok    the page says that the walks read as far as the sheet goes: caught by W4
+ok    the own water's ice VI scene asks for real water's pressure: caught by W5
+ok    the words name the place where the own water's ice VII begins as its ice VI's: caught by W5
+ok    a step that is not a scene's last has no end: caught by W5
+ok    the freeze scene says the own water stays liquid: caught by W6c
+ok    the side by side has the difference the wrong way round: caught by W4
+ok    the one fluid's cells are taken for lighter than they are: caught by W6g
+ok    the weight at 300 K is said to be good to 1: caught by W4
+ok    the errors are printed without their factor: caught by W3
+ok    ice VII's molecules are taken for run at colder heats alone: caught by W6h
+ok    the own water's cold guard stands 8 K over its sheet's cold end: caught by W12b
+ok    one byte of the smoother's module is changed: caught by W9a
+ok    the page draws at the engine's time and not at the clock's: caught by W9a
+ok    the smoother gives a picture anew where nothing changed: caught by W9c
+ok    the kernel is an older one, which refuses amounts at the own water's triple point: caught by W6c
+ok    the halving that finds the surface looks for another share: caught by W9a
+ok    the picture's froth holds another share of air than the engine's: caught by W9a
+ok    Freeze and Boil go on whatever the pressure: caught by W10a
+ok    a scene goes on in a cube that has boiled away: caught by W10a
+ok    a pool gets its push before it is laid: caught by W10b
+ok    the push of a fresh pool is nothing: caught by W10c
+ok    the froth takes a hundredth of the weight off the water: caught by W11a
+ok    the froth fades at a tenth of its rate: caught by W11c
+ok    froth stands on ice: caught by W11d
+ok    thrown water is shown four times as far as it flies: caught by W11e
+ok    a drop at rest is torn as if it fell at 9 m/s through any air: caught by W11g
+31 of 31 planted faults caught

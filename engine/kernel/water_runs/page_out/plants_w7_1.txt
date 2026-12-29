@@ -1,0 +1,11 @@
+ok    clean copy: the check passes on W7b, W7c, W7a, W7d
+ok    one byte of the molecules' law is changed: caught by W7b
+ok    the box's bath is marked 5% over the cell's heat: caught by W7b
+ok    steam too thin for the module's box is called the kernel's: caught by W7c
+ok    the boxes are laid by another sheet's weight of the liquid: caught by W7a
+ok    the page shows states wider than the module's box: caught by W7c
+ok    the pressed liquid's molecules are shown heavier than they were run: caught by W7a
+ok    a crystal's walls stand as far apart as it is high: caught by W7d
+ok    a crystal's molecules are handed over cell by cell and not by their heights: caught by W7d
+ok    ice VII's box is narrower than the module takes: caught by W7d
+9 of 9 planted faults caught

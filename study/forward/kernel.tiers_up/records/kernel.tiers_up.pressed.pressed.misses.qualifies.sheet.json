@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.pressed.misses.qualifies.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pressed.misses"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.pressed.sheet"
+ },
+ "because": "The sheet's functions go through its readings but for three, and through ice VII's three melting places less well than the brief asks."
+}

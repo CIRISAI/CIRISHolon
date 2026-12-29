@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.tiers_up.use.f12.pressed.ices",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "kernel.tiers_up.pressed.ices"
+ },
+ "task": "CIRISHolon GANTT.md F12: reconcile the scorecard, campaigns and evidence (CAMPAIGNS.md item 28 and the milestone of the water cube)",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "What the cube's own water becomes under 60,000 atm, by its own walks and not by a published table."
+}

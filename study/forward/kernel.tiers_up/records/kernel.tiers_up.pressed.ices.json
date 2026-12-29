@@ -1,0 +1,215 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.ices",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "Pressed between its walk's own two walls, the water of the kernel's final law turns to ice VI and to ice VII, and no measured weight, heat or push is in it. At 300 K its ice VI weighs 1.429 ± 0.001 g/cm³ at 2.0 GPa and its ice VII 1.690 ± 0.001 at 5.07 GPa, where measurements have 1.422 and 1.716.",
+ "about": {
+  "what": "model",
+  "name": "the water of the kernel's final law, pressed to 6.2 GPa between its walk's own two walls"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. Slabs of 480 to 1,176 rigid waters are walked by coins at a step of 5 fs, each water at its own widths. They stand between two walls of springs, which move until they push with what is asked, and the box's sides are fixed. An ice's weight and energy are the difference of two thicknesses of one crystal, so no wall and no face is in them. Ice VI is read at nine places from 240 to 350 K, and ice VII at ten from 240 to 430 K. No walk asks a liquid to freeze by itself. A crystal is laid, and beside its melt it grows where it is cold enough. Ice VI's crystal starts from the published places of its ten waters and the published proportion of its cell, 0.921. The hydrogens stand as they were drawn. At 1.5 GPa ice VI weighs 1.396, beside 1.389, and it fits within 0.5% at 300 K. Ice VII weighs 1.611 at 3.5 GPa there, beside 1.647, and 1.736 at 6.08, beside 1.756. It is 1 to 3% too light: four rows of its walks at 300 K and 2.3, 3.4, 4.9 and 5.9 GPa lie 3.0, 2.5, 1.1 and 1.2% under the X-ray fit. On the sheet the liquid at 305 K turns to ice VI at 1.44 ± 0.06 GPa, where the water cube page's real water does at 1.07. At 300 K ice VI gives way to ice VII at 2.96 ± 0.11 GPa, and there at 2.13. From 182 to 222 K ice Ih gives way to ice VI at 335 to 351 MPa. Real water has ices II and III there, and they are not walked. An error is the scatter of 20 drawings of the pressed readings, and it holds no part of the older function's own. Ice VI's measured weight is of the fit of Journaux and others, 2020, and ice VII's of the X-ray fit of Frank, Fei and Hu, 2004, read at second hand. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "344e00770062cb41f0245d2d810690646e4646fe95d5f63e7a135e31ff91b2ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "20c97f9e690c37f65b21f218a9912833620a707c5d7a5bbe55d449a30e66dc5d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/press6b.mjs"
+   },
+   "how": "the program that walks"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the liquids and the fronts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module that walks the ices, under the same law"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662023c9c72b0ee27b290fe99311814593846ca865ea74dda0f986f301512dfe"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  }
+ ],
+ "wrong_if": "Walks of either ice under this law by another program, or in a box pressed from all three sides, read its weight at 300 K more than 1% off the one told here, or its crystal falls apart where it is told to stand.",
+ "numbers": [
+  {
+   "name": "ice VI at 300 K and 2.0 GPa",
+   "value": "1.429",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VI at 300 K and 2.0 GPa, its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VI at 2.0 GPa, measured",
+   "value": "1.422",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VI at 300 K and 1.5 GPa",
+   "value": "1.396",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VI at 1.5 GPa, measured",
+   "value": "1.389",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 300 K and 5.07 GPa",
+   "value": "1.690",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 300 K and 5.07 GPa, its error",
+   "value": "0.001",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 5.07 GPa, by X-rays",
+   "value": "1.716",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 300 K and 3.5 GPa",
+   "value": "1.611",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 3.5 GPa, by X-rays",
+   "value": "1.647",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 300 K and 6.08 GPa",
+   "value": "1.736",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice VII at 6.08 GPa, by X-rays",
+   "value": "1.756",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 305 K turns to ice VI at",
+   "value": "1.44",
+   "unit": "GPa"
+  },
+  {
+   "name": "the liquid at 305 K turns to ice VI at, its error",
+   "value": "0.06",
+   "unit": "GPa"
+  },
+  {
+   "name": "ice VI at 300 K gives way to ice VII at",
+   "value": "2.96",
+   "unit": "GPa"
+  },
+  {
+   "name": "ice VI at 300 K gives way to ice VII at, its error",
+   "value": "0.11",
+   "unit": "GPa"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The finding",
+  "label": "ice VI and ice VII"
+ }
+}

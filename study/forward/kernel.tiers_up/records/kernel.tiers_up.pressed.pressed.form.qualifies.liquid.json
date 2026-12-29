@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.pressed.form.qualifies.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pressed.form"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.pressed.liquid"
+ },
+ "because": "The walks that the liquid is held to have weights that lean on a chosen form, by up to 0.017 g/cm³."
+}

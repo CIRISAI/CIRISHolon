@@ -1,0 +1,189 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "The pressed sheet misses three of the 90 readings that it is laid of by more than its gate allows: the liquid at 300 K by 3.3 errors at 0.33 GPa and by −3.7 at 0.72, where 3 are allowed, and ice VI's melting at 1.0 GPa by −2.5, where 2 are. Tied to the liquid at one pressure alone, ice VII's function misses its melting at the two others by 6 to 24 K, where the brief allowed 20.",
+ "about": {
+  "what": "model",
+  "name": "where the pressed sheet of the kernel's own water misses its own readings"
+ },
+ "when": "The gate names the three readings with their errors and stands red on them, and no bar is moved for them. Errors count from the reading to the function. The liquid is read 1.088 ± 0.007 g/cm³ at 0.33 GPa, where the function has 1.111, and 1.196 ± 0.003 at 0.72, where it has 1.185. Ice VI is read to melt at 294.0 ± 6.2 K, and the function has 278.2. The four rows of the liquid at 300 K lie 2.6 of their errors off in the mean square, and the other 42 rows 0.9. Two walks there, 7 MPa apart, part by 3.0 of their joint errors, and twelve such pairs at warmer places by 1.4 at the most. So the slow slabs at 300 K tell their errors too small. The fronts of ice VI rise by 30 ± 8 K from 1 to 2 GPa, and its line, whose slope its weights and energies give, by 54. Tied at 2.5 GPa alone, ice VII's function melts 15 K over the fronts at 3.5 GPa and 24 K over at 5.07. Tied at 3.5 it melts 15 K under at 2.5 and 7 K over at 5.07, and tied at 5.07 it melts 21 K under at 2.5 and 6 K under at 3.5. The farthest is 2.4 joint errors, for the fronts at 2.5 GPa have one of 8 K. The brief then asks for the liquid's function to be read again, and that is not done. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7dc6114946dee92b96871ea60018bc40d0518187c8c3313269a86508ae3ae4b9"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/sheetgate6b.mjs"
+   },
+   "how": "the gate and its planted faults"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662023c9c72b0ee27b290fe99311814593846ca865ea74dda0f986f301512dfe"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  }
+ ],
+ "wrong_if": "engine/kernel/sheetgate6b.mjs --water, run again on these bytes, names other readings than these three, or sheet6b, given one tie of ice VII at a time, melts it within 20 K of the fronts at both others from each of the three.",
+ "numbers": [
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, read",
+   "value": "1.088",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, read, its error",
+   "value": "0.007",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, the function",
+   "value": "1.111",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, apart",
+   "value": "3.3",
+   "unit": "errors"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, read",
+   "value": "1.196",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, read, its error",
+   "value": "0.003",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, the function",
+   "value": "1.185",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, apart",
+   "value": "-3.7",
+   "unit": "errors"
+  },
+  {
+   "name": "ice VI's melting at 1.0 GPa, read",
+   "value": "294.0",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's melting at 1.0 GPa, read, its error",
+   "value": "6.2",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's melting at 1.0 GPa, the function",
+   "value": "278.2",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's melting at 1.0 GPa, apart",
+   "value": "-2.5",
+   "unit": "errors"
+  },
+  {
+   "name": "readings over the gate's bar",
+   "value": "3",
+   "unit": "readings",
+   "out_of": "90"
+  },
+  {
+   "name": "ice VII tied at 2.5 GPa alone, over the fronts at 3.5",
+   "value": "15",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII tied at 2.5 GPa alone, over the fronts at 5.07",
+   "value": "24",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII tied at 3.5 GPa alone, over the fronts at 2.5",
+   "value": "-15",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII tied at 3.5 GPa alone, over the fronts at 5.07",
+   "value": "7",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII tied at 5.07 GPa alone, over the fronts at 2.5",
+   "value": "-21",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII tied at 5.07 GPa alone, over the fronts at 3.5",
+   "value": "-6",
+   "unit": "K"
+  },
+  {
+   "name": "the brief's bar on them",
+   "value": "20",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The tests",
+  "label": "P7 and FP3"
+ }
+}

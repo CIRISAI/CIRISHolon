@@ -12,11 +12,12 @@
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, what the final law leaves out
 // past three waters, the water cube page's two waters, that page's falls and its smooth picture, what slips from
-// layer to layer in the cube's water, the air's push on the cells of it that are open to the air, that page's buttons
-// and the white on its water, what one very short beat does to that water, the lines that its drawer left in the
-// froth, the nucleus's weak side with one word turned, two nitrogen molecules with the law of their pull, and the row
-// of the cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on:
-// one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// layer to layer in the cube's water, the air's push on the cells of it that are open to the air, that water pressed
+// between its walk's two walls until it is ice VI and ice VII, that page's buttons and the white on its water, what
+// one very short beat does to that water, the lines that its drawer left in the froth, the nucleus's weak side with
+// one word turned, two nitrogen molecules with the law of their pull, and the row of the cube's clock read from the
+// walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from
+// end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -26,7 +27,7 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, past, page,
-//                   shown, cells, tow, open, white, sliver, lines, weak, nitrogen, row, pair_trial and
+//                   shown, cells, tow, open, pressed, white, sliver, lines, weak, nitrogen, row, pair_trial and
 //                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
@@ -96,6 +97,7 @@ const TIER = {
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   tow: { make: tow, module: "kernel_s6a.wasm", tag: "6a", results: "S6A_RESULTS.md" },
   open: { make: openToAir, module: "kernel_s6c.wasm", tag: "6c", results: "S6C_RESULTS.md" },
+  pressed: { make: pressed, trial: "S6B_RESULTS.md", results: "S6B_RESULTS.md" },
   white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   lines: { make: lines, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
@@ -6718,6 +6720,561 @@ function openToAir(mod) {
     "in some presses at the page's sizes.", "open");
   link("open.lost", "led_to", "open.root_owed", "The rules keep the cube whole where a read is lost, and leave " +
     "what gives a drained cell its speed.", "open");
+}
+
+// ---- the cube's water pressed to 60,000 atm (S6b): the walks kept between two walls, what they read of the liquid
+// and of ices VI and VII, and the sheet that is laid of them. The group has no module of its own: the walks run on
+// S5a's text and on S5e's, and the cube plays the sheet on S6c's. The sheet's numbers stand in sheet6b.json, and what
+// the results print of them is held to that file. What the results tell of real water, of the gate and of the trials
+// is read from their own sentences.
+async function pressed(res) {
+  const whose = TIER.pressed.results, found = since(res, TODAY), text = results("pressed").replaceAll("**", "");
+  const get = (re) => pick(text, re, whose), mine = (f) => kernel(`live5h/own/${f}`);
+  const bin = path.join(ROOT, "docs/water-cube/sheet6b.bin"), walked = kernel("water_runs/pressed");
+  const laid = read(mine("sheet6b.json")), asked = read(mine("pressed.json")), N = laid.numbers;
+  const plainly = (x) => x.replace("−", "-").replaceAll(",", ""), count = (x) => Number(plainly(x));
+  const one = (name, said, unit, of) => num(name, plainly(said), unit, of);
+  const both = (name, said, unit) => said.split(" ± ").map((x, k) => one(k ? `${name}, its error` : name, x, unit));
+  // a number of the results held to a number of the tier's files, by the decimals that the results print
+  const agree = (what, said, value, error) => {
+    const [v, e] = said.split(" ± "), to = (x) => x.split(".")[1]?.length ?? 0;
+    if (value.toFixed(to(v)) !== plainly(v) || (e !== undefined && error.toFixed(to(e)) !== e)) {
+      throw new Error(`${whose} has ${said} for ${what}, and the files ${value} ± ${error}`);
+    }
+  };
+  const same = (what, a, b) => { if (a !== b) throw new Error(`${whose} tells ${a} ${what}, and the files ${b}`); };
+  const ends = (v) => [Math.min(...v), Math.max(...v)];
+
+  // the finding's table: real water measured, the water cube page's real water, and this sheet
+  const table = fs.readFileSync(res, "utf8").split("**Real water, measured**")[0].split("\n");
+  const row = (name) => {
+    const line = table.find((l) => l.startsWith(`| ${name} |`));
+    if (!line) throw new Error(`${whose} has no row "${name}" in its finding`);
+    const [real, page, its] = line.split("|").slice(2, -1).map((x) => x.trim());
+    return { real, page, its };
+  };
+  const held = (name, key) => {
+    const r = row(name);
+    agree(name, r.its, N[key].value, N[key].error);
+    return r;
+  };
+  // the weight of an ice by the numbers of its function, g/cm³ at 300 K and so many GPa
+  const ofIce = (name, { T, p, v0, a1, a2, k0, k1, gain }, gpa) => {
+    const d = 300 - T, v = v0 * (1 + (a1 * d) + (a2 * d * d)), k = k0 + (k1 * d), r = row(name);
+    agree(name, r.its, 1e-3 / (v * ((1 + ((gain * ((1e9 * gpa) - p)) / k)) ** (-1 / gain))));
+    return r;
+  };
+  const VI15 = held("ice VI at 300 K and 1.5 GPa", "ice VI at 300 K and 1.5 GPa: density");
+  const VI20 = held("at 300 K and 2.0 GPa", "ice VI at 300 K and 2.0 GPa: density");
+  const VII35 = ofIce("ice VII at 300 K and 3.5 GPa", laid.ices.vii, 3.5);
+  const VII507 = held("at 300 K and 5.07 GPa", "ice VII at 300 K and 5.066 GPa: density");
+  const VII608 = ofIce("at 300 K and 6.08 GPa", laid.ices.vii, 6.08);
+  const [six1, six15, six2] = [["ice VI melts at 1.0 GPa, K", 1], ["at 1.5 GPa", 1.5], ["at 2.0 GPa", 2]]
+    .map(([name, p]) => held(name, `the liquid freezes at ${p} GPa`));
+  const seven35 = row("ice VII melts at 3.5 GPa, K"), seven507 = held("at 5.07 GPa", "ice VII melts at 5.066 GPa");
+  const toSix = held("the liquid turns to ice VI at 305 K, GPa", "the liquid turns to ice VI at 305 K: pressure");
+  const toSeven = held("ice VI turns to ice VII at 300 K, GPa", "ice VI turns to ice VII at 300 K: pressure");
+  // the readings that the functions were formed on, each with the function's own number beside it
+  const P = laid.pressed_readings, tie = (ice, p) => P.find((r) => r.what.startsWith(`tie ${ice},`) && r.p === p);
+  const liquid = P.filter((r) => r.what.startsWith("liquid"));
+  agree("ice VII's melting at 3.5 GPa", seven35.its, tie("vii", 3.5).function);
+
+  // the walks: their count, their ps, their waters and their kinds
+  const units = read(path.join(walked, "units6b.json")).units.length;
+  const files = fs.readdirSync(walked).filter((f) => f.endsWith(".json") && f !== "units6b.json");
+  const walks = files.map((f) => read(path.join(walked, f))), waters = ends(walks.map((w) => w.n));
+  const kindOf = (w) => (w.kind === "ice" ? `ice ${w.crystal}` : w.kind), kinds = new Set(walks.map(kindOf)).size;
+  const ofKind = (k) => walks.filter((w) => kindOf(w) === k).length;
+  const [many, ps, liquids, sixes, sevens] = get(new RegExp("(\\d+) walks, ([\\d,]+) ps together, give (\\d+) " +
+    "weights of the liquid, (\\d+) weights and \\d+ energies of ice VI, and (\\d+) of each of ice VII\\."));
+  same("walks", count(many), walks.length);
+  same("walks", count(many), units);
+  same("ps", count(ps), walks.reduce((s, w) => s + w.rows.length, 0));
+  same("rows", [liquids, sixes, sevens].join(), [asked.liquid, asked.vi, asked.vii].map((l) => l.length).join());
+  same("weights of the liquid", count(liquids), liquid.length);
+  const [least, most] = get(/A slab of ([\d,]+) to ([\d,]+) waters stands between the two walls/);
+  same("waters", [least, most].map(count).join(" to "), waters.join(" to "));
+  const [hard] = get(/they push with the pressure that is asked, 0\.3 to ([\d.]+) GPa\./);
+  const [joinAt, more] = get(new RegExp("Under ([\\d.]+) MPa it is the present sheet's function\\. Over that " +
+    "stands the same function with one number more, ([\\d.]+), on the square of `ln"));
+  agree("the join", joinAt, laid.join / 1e6);
+  agree("the number over the join", more, laid.liquid_over.C2[0]);
+
+  // this maker's own reading of the forms: each liquid walk's weight by liquid6b.mjs's arithmetic, under the form
+  // that is taken and under each of the others that it takes as equal. The taken one's weights are held to
+  // pressed.json
+  const program = (f) => import(pathToFileURL(kernel(f)).href);
+  const [R6, L6] = [await program("readings6b.mjs"), await program("liquid6b.mjs")];
+  const [margin] = get(/those within (\d+)% of the least left-out error are taken as equal/);
+  const moves = standing("pressed_forms.json", false, { liquid6b_sha256: sha(kernel("liquid6b.mjs")),
+    readings6b_sha256: sha(kernel("readings6b.mjs")), pressed_sha256: sha(mine("pressed.json")) }, () => {
+    const WATER = 29.9146, GAP = 0.05, LAYERS = 0.012, to = (x, d) => Number(x.toFixed(d));
+    const given = R6.walksOf().filter((j) => j.kind === "on" || j.unit in R6.MOLTEN).map((j) => {
+      const { walls, middle, gap } = R6.meansOf(j, R6.MOLTEN[j.unit]).means;
+      return { T: j.kelvin, room: (j.n * WATER) / (j.side ** 2), push: walls, middle, gap };
+    });
+    const hides = (p, T) => { const l = Math.log(p), t = (T - 450) / 150; return [1, l, l * l, t, t * l]; };
+    const weights = (f) => given.map((w) => {
+      const { T, room, push: [p, dp], middle: [m, dm], gap: [h, dh] } = w, by = f.law(w)[1] * dp;
+      const high = h + L6.dot(f.x.slice(f.k), hides(p, T)), rho = room / high, wide = Math.sqrt(f.chi2 / f.free);
+      const open = Math.hypot(dh, GAP, f.open(p, T));
+      const [a, b] = [Math.hypot((rho * open) / high, by), Math.hypot(dm, LAYERS * m)].map((e) => e ** -2);
+      return { T, p, rho: ((a * rho) + (b * m)) / (a + b), error: Math.max(1, wide) / Math.sqrt(a + b) };
+    });
+    const degrees = (f) => f.form.map((d) => (d < 0 ? "none" : d)).join(", ");
+    const { all, taken } = L6.formsOf(given), sound = all.filter((f) => f.cp > 0 && f.cv > 0);
+    const bar = (1 + (margin / 100)) * Math.min(...sound.map((f) => f.left));
+    const equal = sound.filter((f) => f.left <= bar);
+    const its = weights(taken), beside = [...its].sort((a, b) => a.T - b.T || a.p - b.p)
+      .map((r, i) => Math.abs(r.rho - asked.liquid[i].rho[0]));
+    if (Math.max(...beside) > 1e-5) throw new Error("the liquid's weights formed here are not those of pressed.json");
+    const moved = equal.filter((f) => f !== taken).flatMap((f) => weights(f).map((r, i) => {
+      const by = Math.abs(r.rho - its[i].rho);
+      return { form: degrees(f), kelvin: r.T, gpa: to(r.p, 4), g_cm3: to(by, 5), errors: to(by / its[i].error, 3) };
+    }));
+    const far = (by) => [...moved].sort((a, b) => b[by] - a[by]).slice(0, 3);
+    return { how: "this maker's own reading of the kept walks by liquid6b.mjs's forms: the liquid's weights formed " +
+      "again, and how far each moves under a form that fits as well as the taken one, in g/cm³ and in its own " +
+      "error; a form is told by the degrees of C2 and C3 in T0/T", walks: given.length,
+      forms: all.map((f) => ({ form: degrees(f), left_out: to(f.left, 4), sound: sound.includes(f),
+        equal: equal.includes(f), taken: f === taken })),
+      farthest: far("g_cm3"), farthest_in_errors: far("errors") };
+  });
+  const forms = read(moves);
+
+  const [digest] = get(/The law is tier S5a's, digest `([0-9a-f]{16})`\./);
+  if (!laid.law.includes(digest)) throw new Error(`${whose} tells another law than sheet6b.json`);
+  const LAW = `The law is S5a's, by its record ${digest}. No measured weight, heat or push of water enters it, a ` +
+    "walk or the sheet.";
+  const WALK = `Slabs of ${least} to ${most} rigid waters are walked by coins at a step of 5 fs, each water at its ` +
+    "own widths. They stand between two walls of springs, which move until they push with what is asked, and the " +
+    "box's sides are fixed.";
+  const ERRORS = `An error is the scatter of ${laid.pressed_draws.made} drawings of the pressed readings, and it ` +
+    "holds no part of the older function's own.";
+  const record6 = file("run", res, "the record of the readings");
+  const brief = file("source", kernel("briefs/PRESSED.md"), "the brief");
+  const sheet6 = file("run", mine("sheet6b.json"), "the sheet's functions and numbers, and its readings beside them");
+  const readings = file("run", mine("pressed.json"), "what the kept walks read");
+  const list6 = file("run", path.join(walked, "units6b.json"), "the units, a line each; their walks stand beside it");
+  const table6 = file("run", bin, "the sheet");
+  const wasm = [file("run", kernel("kernel_s5a.wasm"), "the module that walks the liquids and the fronts"),
+    file("run", kernel("water_runs/sheet/kernel_row5e.wasm"), "the module that walks the ices, under the same law")];
+  const law = [own("rests_on", "final.line", "the law"), own("rests_on", "spread.walk", "the walk with the width")];
+  const label = (part, name) => ({ id: `S6B_RESULTS.md, ${part}`, label: name });
+
+  // ---- the chain from the walks to the sheet
+  const [took, laying] = get(new RegExp("forms `pressed\\.json` of them in (\\d+) s, and no number of that file is " +
+    "laid by hand\\. The builder makes `sheet6b\\.bin` of it in (\\d+) s"));
+  const [again] = get(/\| the bits of its kept rows \| one unit of each of (\w+) kinds \|/);
+  same("kinds of walk", WORDS.indexOf(again), kinds);
+  const [shortest, longest] = get(/A unit takes (\d+) to (\d+) minutes of one core\./);
+  const crate = (f) => path.join(ROOT, "engine/crates/holon-kernel-ref", f);
+  statement("pressed.chain", { found, what: "instrument", about: "the chain from the kept walks of the kernel's " +
+    "pressed water to the sheet that is laid of them",
+    says: `The ${many} kept walks alone form the pressed sheet. One program reads them, a second lays the sheet of ` +
+      `what was read, and both files come out byte for byte. A walk of each of the ${again} kinds, walked again, ` +
+      "gives its kept rows by bits.",
+    when: `The reader takes ${took} s and the builder ${laying}, and no number between them is laid by hand. The ` +
+      `builder takes the kept sheet's own readings too, for the water under ${joinAt} MPa. The repository's checks ` +
+      "do both again and compare the bytes, and they walk nothing. A kept walk holds its rows and the digest of " +
+      `its last places, and a unit takes ${shortest} to ${longest} minutes of one core. The ${many} hold ${ps} ps: ` +
+      `${ofKind("liquid")} liquids and ${ofKind("on")} walks more that take them further, ${ofKind("ice vi")} ` +
+      `slabs of ice VI and ${ofKind("ice vii")} of ice VII, ${ofKind("front")} fronts of ice VII, and ` +
+      `${ofKind("front6")} of ice VI with ${ofKind("on6")} walks more that take them further. A liquid's first ` +
+      "walk is kept as a start and gives no reading.",
+    grounds: [record6, list6, readings, sheet6, table6,
+      file("run", kernel("press6b.mjs"), "the program that walks a unit, or a kept one again"),
+      file("run", kernel("readings6b.mjs"), "the reader"),
+      file("run", kernel("liquid6b.mjs"), "the reader's part on the liquid"),
+      file("run", crate("examples/sheet6b.rs"), "the builder"),
+      file("run", crate("src/water5/fluid6b.rs"), "the builder's functions"), ...wasm],
+    wrong_if: "readings6b.mjs on the kept walks, or sheet6b on pressed.json, gives another byte, or press6b.mjs " +
+      "--again finds a row of a kept walk apart from its bits.",
+    numbers: [one("kept walks", many, "walks"), one("what they hold", ps, "ps"),
+      num("kinds of walk walked again by bits", kinds, "kinds", kinds),
+      num("the sheet", fs.statSync(bin).size, "bytes")],
+    native: label("Where the units stand", "the chain"),
+    use: { f12: ["premise", "The cube's own pressed water can be formed again from its walks, with nothing laid by " +
+      "hand."] } });
+
+  // ---- the sheet and its gate
+  const [nodes, elements, bytes, cold, warm, top] = get(new RegExp("`sheet6b\\.bin` has ([\\d,]+) nodes and " +
+    "([\\d,]+) elements, ([\\d,]+) bytes, from (\\d+) to (\\d+) K and to ([\\d.]+) GPa\\."));
+  same("of the sheet", [nodes, elements, bytes, cold, warm, top].map(count).join(), [laid.sheet.nodes,
+    laid.sheet.elements, fs.statSync(bin).size, laid.region.Tmin, laid.region.Tmax, laid.top / 1e9].join());
+  const [declared, tests, green] = get(new RegExp("functions are known: (\\d+) of (\\d+), in about a minute\\. " +
+    "With `--water` it reads the seven on this sheet, in \\d+ s: (\\d+) of \\d+\\. P1 to P6 are green, and P7 is " +
+    "red on three readings, as declared\\."));
+  const [caught, faults, caught2, faults2] = get(new RegExp("`node sheetgate6b\\.mjs --plants`: (\\d+) of (\\d+) " +
+    "caught on a declared water in \\d+ s, and with `--water` (\\d+) of (\\d+) on this sheet's own readings"));
+  // a test's bar, its reading on this sheet and its worst on the declared waters
+  const test = (k) => {
+    const line = fs.readFileSync(res, "utf8").split("\n").find((l) => l.startsWith(`| ${k} `));
+    return line.split("|").slice(2, -1).map((x) => x.trim());
+  };
+  const [[, slopes], [, joins], [, older], [, middles], [, phases]] = ["P1", "P2", "P3", "P5", "P6"].map(test);
+  if (phases !== "0 wrong") throw new Error(`${whose} has a phase wrong in P6`);
+  const [step, stiff] = joins.split("; "), [far, , bits] = older.split("; ");
+  const [sameBits] = pick(bits, /^([\d,]+) by the same bits$/, whose), [inside] = middles.split("; ");
+  const [places, coldPlaces, unwalked] = get(/\| P6 the phases, ([\d,]+) places, (\d+) of them under (\d+) K \|/);
+  const [under] = get(/\| P3 the older water stands, ([\d,]+) places \|/);
+  const gate = file("run", kernel("sheetgate6b.mjs"), "the gate and its planted faults");
+  statement("pressed.sheet", { found, about: "the sheet of the kernel's own water to 7.5 GPa, with ices VI and VII",
+    says: `One sheet holds the kernel's own water from ${cold} to ${warm} K and to ${top} GPa: its steam, its ` +
+      `liquid and its ices Ih, VI and VII. Under ${joinAt} MPa it has the function of the sheet before, and at ` +
+      `that join the volume, the energy, the entropy and the stiffness have no step. Its gate reads ${declared} of ` +
+      `${tests} tests green on seven declared waters, and ${green} of ${tests} on this sheet.`,
+    when: `${LAW} The file has ${nodes} nodes and ${elements} elements in ${bytes} bytes. Over ${joinAt} MPa the ` +
+      `liquid stands by the older function with one number more, ${more} on the square of ln(1 + (p − p_j)/1 GPa). ` +
+      "Each of the two ices has a function of its own, fitted to its weights and energies and tied to the liquid's " +
+      "at three melting places. On every row the phase of the least free energy has the place. The gate forms the " +
+      "functions again by its own arithmetic. On this sheet the volume, the entropy and the energy are the slopes " +
+      `of the free energy within ${slopes} of themselves. At the join they step by ${step} of themselves, and the ` +
+      `stiffness by ${stiff}. Of ${under} places under the join the kernel's reader finds ${sameBits} by the same ` +
+      `bits as on the sheet before, and the others within ${far}. In the middle of every element it stands within ` +
+      `${inside} of the function. At ${places} places, ${coldPlaces} of them under ${unwalked} K, it finds the ` +
+      "phase of the least free energy. The seventh test holds the readings to the functions, and it is red on " +
+      `three. ${caught} of ${faults} planted faults are caught on a declared water, and ${caught2} of ${faults2} ` +
+      `on this sheet's own readings. The walks end at ${hard} GPa. From there on, over 640 K at high pressure and ` +
+      `under ${unwalked} K the functions are carried on.`,
+    grounds: [record6, sheet6, table6, readings, gate, brief,
+      own("control", "pressed.chain", "the sheet formed again byte for byte"), ...law,
+      own("rests_on", "kept.water", "the sheet before")],
+    wrong_if: "engine/kernel/sheetgate6b.mjs, run again on these bytes with --water or without, reads another " +
+      "count of green tests, or leaves one of the faults uncaught with --plants.",
+    numbers: [one("the coldest row", cold, "K"), one("the warmest row", warm, "K"), one("the top", top, "GPa"),
+      one("the join", joinAt, "MPa"), one("nodes", nodes, "nodes"), one("elements", elements, "elements"),
+      one("the file", bytes, "bytes"), num("tests green on the declared waters", declared, "tests", tests),
+      num("tests green on this sheet", green, "tests", tests),
+      num("faults caught on a declared water", caught, "faults", faults),
+      num("faults caught on this sheet's readings", caught2, "faults", faults2)],
+    native: label("The tests", "the pressed sheet"),
+    use: { f8: ["test", "The gate's own arithmetic beside the builder's, with planted faults behind the tests."],
+      f12: ["premise", "On this sheet the milestone's cube can press its own water until it freezes."] } });
+
+  // ---- the two ices
+  const control = own("control", "pressed.sheet", "the gate, with its planted faults");
+  const [light, lighter] = get(/ice VII is (\d) to (\d)% too light, and both ices melt too cold/), F = "([\\d.]+)";
+  const F4 = [F, F, F].join(", ") + ` and ${F}`;
+  const less = get(new RegExp(`Ice VII is too light, by ${F4}% at 300 K and ${F4} GPa`));
+  const [fits] = get(/Ice VI's weight fits, within ([\d.]+)% at 300 K\./);
+  const [proportion] = get(/and the cell's proportion, ([\d.]+)\./);
+  const [vi, vii] = [asked.vi, asked.vii].map((l) => ends(l.map((r) => r.T)).join(" to "));
+  // the line on which ice Ih gives way to ice VI, from the coldest row to the liquid: its temperatures and pressures
+  const cross = laid.line_tables.find(({ phases: [a, b] }) => a === 2 && b === 4).at;
+  const [low, high] = ends(cross.map(([, p]) => p / 1e6)).map((x) => x.toFixed(0));
+  const [from, until] = ends(cross.map(([T]) => T)).map((x) => x.toFixed(0));
+  statement("pressed.ices", { found, about: "the water of the kernel's final law, pressed to 6.2 GPa between its " +
+    "walk's own two walls",
+    says: "Pressed between its walk's own two walls, the water of the kernel's final law turns to ice VI and to " +
+      `ice VII, and no measured weight, heat or push is in it. At 300 K its ice VI weighs ${VI20.its} g/cm³ at 2.0 ` +
+      `GPa and its ice VII ${VII507.its} at 5.07 GPa, where measurements have ${VI20.real} and ${VII507.real}.`,
+    when: `${LAW} ${WALK} An ice's weight and energy are the difference of two thicknesses of one crystal, so no ` +
+      `wall and no face is in them. Ice VI is read at ${word(count(sixes))} places from ${vi} K, and ice VII at ` +
+      `${word(count(sevens))} from ${vii} K. No walk asks a liquid to freeze by itself. A crystal is laid, and ` +
+      "beside its melt it grows where it is cold enough. Ice VI's crystal starts from the published places of its " +
+      `ten waters and the published proportion of its cell, ${proportion}. The hydrogens stand as they were drawn. ` +
+      `At 1.5 GPa ice VI weighs ${VI15.its}, beside ${VI15.real}, and it fits within ${fits}% at 300 K. Ice VII ` +
+      `weighs ${VII35.its} at 3.5 GPa there, beside ${VII35.real}, and ${VII608.its} at 6.08, beside ` +
+      `${VII608.real}. It is ${light} to ${lighter}% too light: four rows of its walks at 300 K and ` +
+      `${list(less.slice(4))} GPa lie ${list(less.slice(0, 4))}% under the X-ray fit. On the sheet the liquid at ` +
+      `305 K turns to ice VI at ${toSix.its} GPa, where the water cube page's real water does at ${toSix.page}. At ` +
+      `300 K ice VI gives way to ice VII at ${toSeven.its} GPa, and there at ${toSeven.page}. From ${from} to ` +
+      `${until} K ice Ih gives way to ice VI at ${low} to ${high} MPa. Real water has ices II and III there, and ` +
+      `they are not walked. ${ERRORS} Ice VI's measured weight is of the fit of Journaux and others, 2020, and ice ` +
+      "VII's of the X-ray fit of Frank, Fei and Hu, 2004, read at second hand.",
+    grounds: [record6, sheet6, readings, list6, file("run", kernel("press6b.mjs"), "the program that walks"), ...wasm,
+      brief, ...law, control],
+    wrong_if: "Walks of either ice under this law by another program, or in a box pressed from all three sides, " +
+      "read its weight at 300 K more than 1% off the one told here, or its crystal falls apart where it is told to " +
+      "stand.",
+    numbers: [...both("ice VI at 300 K and 2.0 GPa", VI20.its, "g/cm³"),
+      one("ice VI at 2.0 GPa, measured", VI20.real, "g/cm³"), one("ice VI at 300 K and 1.5 GPa", VI15.its, "g/cm³"),
+      one("ice VI at 1.5 GPa, measured", VI15.real, "g/cm³"),
+      ...both("ice VII at 300 K and 5.07 GPa", VII507.its, "g/cm³"),
+      one("ice VII at 5.07 GPa, by X-rays", VII507.real, "g/cm³"),
+      one("ice VII at 300 K and 3.5 GPa", VII35.its, "g/cm³"),
+      one("ice VII at 3.5 GPa, by X-rays", VII35.real, "g/cm³"),
+      one("ice VII at 300 K and 6.08 GPa", VII608.its, "g/cm³"),
+      one("ice VII at 6.08 GPa, by X-rays", VII608.real, "g/cm³"),
+      ...both("the liquid at 305 K turns to ice VI at", toSix.its, "GPa"),
+      ...both("ice VI at 300 K gives way to ice VII at", toSeven.its, "GPa")],
+    native: label("The finding", "ice VI and ice VII"),
+    use: { f12: ["premise", "What the cube's own water becomes under 60,000 atm, by its own walks and not by a " +
+      "published table."] } });
+
+  // ---- the liquid
+  const [square, everywhere, besidePage] = get(new RegExp("From 0\\.21 to 1\\.0 GPa and 300 to 740 K it stands " +
+    "within ([\\d.]+)% of the reference equation in the mean square and within ([\\d.]+)% everywhere\\. Over 1 GPa " +
+    "it stands within ([\\d.]+)% of the page's real water\\."));
+  const [off, within, near, worst, worstT, worstP] = get(new RegExp("Beside the \\d+ pressed liquids it is " +
+    "([\\d.]+)% off in the mean square, and (\\d+) of them stand within ([\\d.]+)%\\. The largest miss is " +
+    "([\\d.]+)%, at (\\d+) K and ([\\d.]+) GPa\\."));
+  const [p1, p2] = ends(liquid.map((r) => r.p)).map((x) => x.toFixed(2));
+  const kelvins = ends(liquid.map((r) => r.T)).join(" to ");
+  const some = ["the liquid at 300 K and 0.3 GPa, g/cm³", "at 300 K and 0.5 GPa", "at 300 K and 0.7 GPa"].map(row);
+  statement("pressed.liquid", { found, about: "the liquid of the kernel's final law under pressure, beside real " +
+    "water and beside the function that its walks under 212.6 MPa gave",
+    says: `Pressed to 1 GPa the liquid of the kernel's final law stands within ${everywhere}% of real water's ` +
+      `weight, and within ${square}% in the mean square. The function that was fitted to its walks under ${joinAt} ` +
+      `MPa, carried on to ${hard} GPa, stands ${off}% off ${liquids} pressed walks in the mean square.`,
+    when: `${LAW} ${WALK} Real water's weight is of its reference equation, IAPWS-95, from ${joinAt} MPa to 1 GPa ` +
+      `and 300 to 740 K. At 300 K the sheet has ${list(some.map((r) => r.its))} g/cm³ at 0.3, 0.5 and 0.7 GPa, and ` +
+      `real water ${list(some.map((r) => r.real))}. Over 1 GPa the liquid stands within ${besidePage}% of the ` +
+      `water cube page's real water, which is a published table. The ${liquids} walks stand from ${p1} to ${p2} ` +
+      `GPa and from ${kelvins} K. Of them ${within} lie within ${near}% of the function carried on, and the ` +
+      `farthest is ${worst}% off, at ${worstT} K and ${worstP} GPa. The sheet adds one number to that function. A ` +
+      `liquid's weight is read from the height of its slab, less a thickness that the walls hide. ${ERRORS}`,
+    grounds: [record6, sheet6, readings, list6, file("run", kernel("liquid6b.mjs"), "how a slab's height is read"),
+      ...wasm, ...law, control, own("rests_on", "kept.water", "the function that is carried on")],
+    wrong_if: "Boxes of this law with no walls, walked between 0.3 and 6.2 GPa, read the liquid's weight more than " +
+      "2% off the sheet's, or to 1 GPa more than 2% off real water's.",
+    numbers: [one("off real water to 1 GPa, at the most", everywhere, "%"),
+      one("off real water to 1 GPa, mean square", square, "%"),
+      one("off the page's real water over 1 GPa, at the most", besidePage, "%"),
+      one("the function carried on, off the walks, mean square", off, "%"),
+      one("the function carried on, off the walks, at the most", worst, "%"),
+      num(`walks within ${near}% of the function carried on`, within, "walks", liquids)],
+    native: label("The finding", "the liquid"),
+    use: { f12: ["premise", "The cube's own liquid weighs right under pressure, and what misses is its ices."] } });
+
+  // ---- the melting of both ices
+  const seven = get(/The sheet has it (\d+) K too cold at 3\.5 GPa and (\d+) K at 5\.07\./);
+  const six = get(/Ice VI melts too cold as well, by (\d+), (\d+) and (\d+) K at 1\.0, 1\.5 and 2\.0 GPa\./);
+  [seven35, seven507, six1, six15, six2].forEach((r, k) => {
+    const apart = count(r.real) - count(r.its.split(" ± ")[0]), said = [...seven, ...six][k];
+    if (Math.abs(apart - count(said)) > 1) throw new Error(`${whose} has ${said} K for ${r.its} beside ${r.real}`);
+  });
+  const [fronts7, fronts6] = get(/Ice VII has (\d+) such fronts and ice VI (\d+), each at three pressures\./);
+  const alone = (ice, ...at) => list(at.map((p) => tie(ice, p))
+    .map((t) => `${t.read.toFixed(0)} ± ${t.error.toFixed(0)}`));
+  const [narrow507, narrow35] = get(new RegExp("lowers the reading by some (\\d+) K at 5\\.07 GPa, some (\\d+) K " +
+    "at 3\\.5 and none at 2\\.5\\. It is not laid in\\."));
+  const span = (v) => ends(v.map(count)).join(" to ");
+  statement("pressed.melting", { found, about: "where ices VI and VII of the kernel's final law melt",
+    says: `Both pressed ices of the kernel's final law melt too cold. Ice VII melts at ${seven35.its} K at 3.5 GPa ` +
+      `and at ${seven507.its} K at 5.07 GPa, where measurements have ${seven35.real} and ${seven507.real}. Ice VI ` +
+      `melts at ${six1.its}, ${six15.its} and ${six2.its} K at 1.0, 1.5 and 2.0 GPa, where they have ${six1.real}, ` +
+      `${six15.real} and ${six2.real}.`,
+    when: `${LAW} ${WALK} The misses are ${span(seven)} K for ice VII and ${span(six)} K for ice VI. They count ` +
+      "against the law or against its walk until their cause is found. A melting place is read by fronts: the " +
+      "upper half of a crystal is melted, and the side that grows tells on which side of the line the place lies. " +
+      `${fronts7} fronts of ice VII and ${fronts6} of ice VI, each at three pressures, are read by one law of ` +
+      `growth an ice. Alone they give ${alone("vii", 3.5, 5.07)} K at 3.5 and 5.07 GPa, and ` +
+      `${alone("vi", 1, 1.5, 2)} K at 1.0, 1.5 and 2.0. The sheet's lines join them with the weights and the ` +
+      "energies of each ice. Ice VI's growth is seen in the energy alone, and ice VII's in the crystal's order " +
+      "too. Ice VII's fronts stood on sides a little too narrow. By hand that lowers their reading by some " +
+      `${narrow507} K at 5.07 GPa and some ${narrow35} K at 3.5, and it is not laid in. ${ERRORS} Ice VI's ` +
+      "measured line is of the international equation of 2011, and ice VII's is Frank, Fei and Hu's, 2004, read at " +
+      "second hand.",
+    grounds: [record6, sheet6, readings, list6,
+      file("run", kernel("readings6b.mjs"), "the law of growth and its fit"), ...wasm, brief, ...law,
+      own("rests_on", "pressed.liquid", "the function that both ices are tied to"), control],
+    wrong_if: "Larger or longer fronts of this law, or its free energies counted another way, put ice VII's " +
+      "melting at 3.5 or 5.07 GPa, or ice VI's at 1.5 or 2.0, within 10 K of the measured one.",
+    numbers: [one("ice VII melts at 3.5 GPa", seven35.its, "K"), one("measured at 3.5 GPa", seven35.real, "K"),
+      ...both("ice VII melts at 5.07 GPa", seven507.its, "K"), one("measured at 5.07 GPa", seven507.real, "K"),
+      ...[["1.0", six1], ["1.5", six15], ["2.0", six2]].flatMap(([p, r]) => [
+        ...both(`ice VI melts at ${p} GPa`, r.its, "K"), one(`measured at ${p} GPa`, r.real, "K")]),
+      num("fronts of ice VII", fronts7, "fronts"), num("fronts of ice VI", fronts6, "fronts")],
+    native: label("The finding", "the melting"),
+    use: { f12: ["limit", "Under a push the cube's own water freezes some tens of kelvins too cold, so its scenes " +
+      "of these ices want more air than real water's."] } });
+
+  // ---- the readings that the gate names, and the brief's test of one tie
+  const bar = test("P7")[0].split("; ").map((x) => Number(x.split(" ")[0]));
+  const red = P.filter((r) => Math.abs(r.errors_apart) > bar[r.what.startsWith("tie") ? 1 : 0]);
+  const missed = [["the liquid at 300 K and 0.33 GPa", "g/cm³"], ["the liquid at 300 K and 0.72 GPa", "g/cm³"],
+    ["ice VI's melting at 1.0 GPa", "K"]].map(([name, unit], i) => {
+    const [reading, by, errors] = get(new RegExp(`- ${name.replace(".", "\\.")}: read ([\\d.]+ ± [\\d.]+) ${unit}, ` +
+      "the function ([\\d.]+), (−?[\\d.]+) errors[;.]"));
+    agree(name, reading, red[i].read, red[i].error);
+    agree(name, by, red[i].function);
+    agree(name, errors, red[i].errors_apart);
+    return { name, unit, reading, by, errors };
+  });
+  same("readings over the bar", missed.length, red.length);
+  const [rough, rest, calm, parts, pairs, calmer] = get(new RegExp("The four rows of the liquid at 300 K lie " +
+    "([\\d.]+) of their errors off in the mean square, and the other (\\d+) rows ([\\d.]+)\\. Two walks there, 7 " +
+    "MPa apart, part by ([\\d.]+) of their joint errors, and (\\w+) such pairs at warmer places by ([\\d.]+) at " +
+    "the most\\."));
+  const root = (l) => Math.sqrt(l.reduce((s, r) => s + (r.errors_apart ** 2), 0) / l.length);
+  agree("the rows at 300 K", rough, root(liquid.filter((r) => r.T === 300)));
+  agree(`the other ${rest} rows`, calm, root(liquid.filter((r) => r.T !== 300)));
+  const [rise, line6] = get(new RegExp("The fronts of ice VI rise by (\\d+ ± \\d+) K from 1 to 2 GPa, and its " +
+    "line, whose slope the weights and the heats give, by (\\d+)\\."));
+  const [allowed, a35, a507, b25, b507, c25, c35, joint] = get(new RegExp("FP3 is missed\\. Tied to the liquid at " +
+    "one pressure alone, ice VII's function gives the melting at the two others, and (\\d+) K from the fronts were " +
+    "allowed\\. Tied at 2\\.5 GPa it melts (\\d+) K over them at 3\\.5 GPa and (\\d+) K over at 5\\.07\\. Tied at " +
+    "3\\.5 it is (\\d+) K under at 2\\.5 and (\\d+) K over at 5\\.07\\. Tied at 5\\.07 it is (\\d+) K under at " +
+    "2\\.5 and (\\d+) K under at 3\\.5\\. The farthest is ([\\d.]+) joint errors"));
+  const ONE = [["2.5", "3.5", a35], ["2.5", "5.07", a507], ["3.5", "2.5", `-${b25}`], ["3.5", "5.07", b507],
+    ["5.07", "2.5", `-${c25}`], ["5.07", "3.5", `-${c35}`]];
+  statement("pressed.misses", { found, about: "where the pressed sheet of the kernel's own water misses its own " +
+    "readings",
+    says: `The pressed sheet misses ${word(red.length)} of the ${P.length} readings that it is laid of by more ` +
+      `than its gate allows: the liquid at 300 K by ${missed[0].errors} errors at 0.33 GPa and by ` +
+      `${missed[1].errors} at 0.72, where ${bar[0]} are allowed, and ice VI's melting at 1.0 GPa by ` +
+      `${missed[2].errors}, where ${bar[1]} are. Tied to the liquid at one pressure alone, ice VII's function ` +
+      `misses its melting at the two others by ${span([a35, a507, b25, b507, c25, c35])} K, where the brief ` +
+      `allowed ${allowed}.`,
+    when: "The gate names the three readings with their errors and stands red on them, and no bar is moved for " +
+      `them. Errors count from the reading to the function. The liquid is read ${missed[0].reading} g/cm³ at 0.33 ` +
+      `GPa, where the function has ${missed[0].by}, and ${missed[1].reading} at 0.72, where it has ` +
+      `${missed[1].by}. Ice VI is read to melt at ${missed[2].reading} K, and the function has ${missed[2].by}. ` +
+      `The four rows of the liquid at 300 K lie ${rough} of their errors off in the mean square, and the other ` +
+      `${rest} rows ${calm}. Two walks there, 7 MPa apart, part by ${parts} of their joint errors, and ${pairs} ` +
+      `such pairs at warmer places by ${calmer} at the most. So the slow slabs at 300 K tell their errors too ` +
+      `small. The fronts of ice VI rise by ${rise} K from 1 to 2 GPa, and its line, whose slope its weights and ` +
+      `energies give, by ${line6}. Tied at 2.5 GPa alone, ice VII's function melts ${a35} K over the fronts at 3.5 ` +
+      `GPa and ${a507} K over at 5.07. Tied at 3.5 it melts ${b25} K under at 2.5 and ${b507} K over at 5.07, and ` +
+      `tied at 5.07 it melts ${c25} K under at 2.5 and ${c35} K under at 3.5. The farthest is ${joint} joint ` +
+      `errors, for the fronts at 2.5 GPa have one of ${tie("vii", 2.5).error.toFixed(0)} K. The brief then asks ` +
+      "for the liquid's function to be read again, and that is not done.",
+    grounds: [record6, sheet6, readings, gate, brief, control],
+    wrong_if: "engine/kernel/sheetgate6b.mjs --water, run again on these bytes, names other readings than these " +
+      `three, or sheet6b, given one tie of ice VII at a time, melts it within ${allowed} K of the fronts at both ` +
+      "others from each of the three.",
+    numbers: [...missed.flatMap((m) => [...both(`${m.name}, read`, m.reading, m.unit),
+      one(`${m.name}, the function`, m.by, m.unit), one(`${m.name}, apart`, m.errors, "errors")]),
+      num("readings over the gate's bar", red.length, "readings", P.length),
+      ...ONE.map(([tied, at, k]) => num(`ice VII tied at ${tied} GPa alone, over the fronts at ${at}`, k, "K")),
+      one("the brief's bar on them", allowed, "K")],
+    native: label("The tests", "P7 and FP3"),
+    use: { f12: ["limit", "Where the sheet under the cube's own pressed water parts from the walks it is laid " +
+      "of."] } });
+
+  // ---- the form that the liquid's weights lean on
+  const [shift, shiftT, shiftP, shiftE, besideT, besideP] = get(new RegExp("The other forms under its bar move a " +
+    "row by up to ([\\d.]+) g/cm³, at (\\d+) K and ([\\d.]+) GPa, and by up to ([\\d.]+) of its errors, at (\\d+) " +
+    "K and ([\\d.]+) GPa\\. No row's error holds this\\."));
+  const [farthest] = forms.farthest, inErrors = forms.farthest_in_errors.slice(0, 2);
+  const equal = forms.forms.filter((f) => f.equal), told6 = inErrors.find((r) => r.kelvin === count(besideT));
+  same("K, where a weight moves farthest", count(shiftT), farthest.kelvin);
+  agree("the farthest shift", shift, farthest.g_cm3);
+  agree("its pressure", shiftP, farthest.gpa);
+  inErrors.forEach((r) => agree("the farthest shift in errors", shiftE, r.errors));
+  agree("its pressure", besideP, told6?.gpa ?? NaN);
+  const [leaves, carried] = get(/It leaves out ([\d.]+) where the present function carried on leaves ([\d.]+)\./);
+  const over = laid.liquid_over.forms, turned = over.filter((x) => x.turned).length;
+  agree("the form taken", leaves, laid.liquid_over.left_out);
+  agree("the function carried on", carried, over.find((x) => !x.C2.length && !x.C3.length).left_out);
+  statement("pressed.form", { found, about: "the form by which the weight of the kernel's pressed liquid is read",
+    says: "The weights of the kernel's pressed liquid lean on a form that is chosen. The other forms that fit the " +
+      `walks as well move a weight by up to ${shift} g/cm³, and by up to ${shiftE} of its errors. No error of a ` +
+      "weight holds this.",
+    when: "A wall hides a part of a slab's height. What it hides is one smooth function over all walks, and it is " +
+      "fitted together with the liquid's volume. A form of that volume is judged by how far it misses the readings " +
+      `when each is left out of its fit in turn. Of ${word(forms.forms.length)} forms ${word(equal.length)} miss ` +
+      `by at most ${margin}% more than the best one, which is among them. They are taken as equal, and the one of ` +
+      `the fewest numbers has the place. The weight that moves farthest stands at ${shiftT} K and ${shiftP} GPa. ` +
+      `In their errors the one at ${inErrors[0].kelvin} K and ${inErrors[0].gpa.toFixed(2)} GPa and the one at ` +
+      `${inErrors[1].kelvin} K and ${inErrors[1].gpa.toFixed(2)} GPa move farthest. The builder takes the function ` +
+      `over ${joinAt} MPa by the same rule. Of ${over.length} forms it turns ${word(turned)} away, for the liquid ` +
+      `would come back over an ice. The one that it takes misses the readings left out by ${leaves} of their ` +
+      `errors in the mean square, and the older function carried on by ${carried}.`,
+    grounds: [record6, file("run", moves, "this maker's own reading of the forms"), readings, sheet6,
+      file("run", kernel("liquid6b.mjs"), "the forms, and the rule that takes one"),
+      own("rests_on", "pressed.liquid", "the weights"), control],
+    wrong_if: "The other forms of liquid6b.mjs, fitted again to the kept walks, move no weight by more than 0.01 " +
+      "g/cm³ or by more than two of its errors.",
+    numbers: [one("a weight moves by up to", shift, "g/cm³"), one("in its errors, by up to", shiftE, "errors"),
+      num("forms that fit as well", equal.length, "forms", forms.forms.length),
+      one("the builder's form, off the readings left out", leaves, "errors"),
+      one("the older function carried on, off the same", carried, "errors")],
+    native: label("What the build learned", "the form"),
+    use: { f12: ["limit", "An error of the cube's pressed liquid that its numbers do not tell."] } });
+
+  // ---- why the sheet begins colder than any face
+  const [first, face, swells, warmStop] = get(new RegExp("The first sheet began at (\\d+) K, as the older one " +
+    "does, and the page's faces end at (\\d+) K\\. Where 60,000 atm of air are let go over cold ice, ice VII turns " +
+    "to ice VI and swells by a (\\w+) within a fraction of a second, and thin spray flies up and cools by several " +
+    "kelvins in a tick\\. The read then has no answer, and the cube stopped at \\d+ to (\\d+) K\\."));
+  const [goesOn] = get(/So the rows go on to (\d+) K, the coldest at which the liquid's function is sound\./);
+  same("K, the coldest row", goesOn, cold);
+  const [face1, face2] = get(new RegExp("\\| P10 60,000 atm let go in the cold, 9 a side \\| [^|]* \\| 0, 0 at " +
+    "(\\d+) K and at (\\d+) K \\|"));
+  const [coldFirst, offFew, offMost] = get(new RegExp("On the module as it stands the same scenes run to their end " +
+    "on a sheet from (\\d+) K too, but ([\\d,]+) to ([\\d,]+) reads leave that sheet\\. None leaves this one, so " +
+    "the colder rows stay\\."));
+  same("K, the first sheet's cold end", coldFirst, first);
+  const theirs = kernel(TIER.open.results), told = results("open").replaceAll("**", "").replaceAll("*", "");
+  const [mended, stop, refused] = pick(told, new RegExp("A table that begins at 200 K is not cold enough\\. On " +
+    "such a trial table the kernel's own water, let go over faces at (\\d+) K at 9 a side, stops at ([\\d.]+) s " +
+    "with (\\d+) amounts refused\\. That was played on the first build,"), TIER.open.results);
+  const [half, end] = pick(told, new RegExp("- Let go: every face at that temperature, the most air for \\d+ s, " +
+    "([\\d,]+) atm for \\d+ s, (\\d+) atm for \\d+ s\\."), TIER.open.results);
+  statement("pressed.cold_end", { found, about: "the cold end of the sheet of phases that the water cube's kernel " +
+    "reads",
+    says: "A sheet of water's phases needs a colder end than any face of the cube, or reads leave it. On a pressed " +
+      `sheet that began at ${first} K the cube stopped where 60,000 atm of air were let go over cold ice, with no ` +
+      `face under ${face} K. On the sheet from ${cold} K the same scene plays to its end with no read off it.`,
+    when: `Ice VII turns to ice VI there and swells by a ${swells} within a fraction of a second. Thin spray flies ` +
+      "up and cools by several kelvins in a tick, and the read then finds no state. The first sheet was played on " +
+      `trial, over faces of ${face} to ${warmStop} K. On this one the air is let go over faces at ${face1} and at ` +
+      `${face2} K, at 9 and at 15 cells a side, from 60,000 atm to ${half} and to ${end}. No amount is refused and ` +
+      "no read leaves the sheet, on kernel_s6c.wasm. The sheet is not the whole cause. Published water's cube " +
+      "breaks under fast rising air as well, and that module mends two causes in its read. Its first build had the " +
+      `one that was found first, and on the sheet from ${first} K it stopped at ${stop} s with ${refused} amounts ` +
+      `refused, over faces at ${mended} K. On the module as it stands the same scenes run to their end on a sheet ` +
+      `from ${first} K too, but ${offFew} to ${offMost} reads leave it. So on this module the scenes do not need ` +
+      `the colder rows, and their reads do. ${cold} K is the coldest row at which the liquid's function is sound. ` +
+      `No walk stands under ${unwalked} K, and the rows there are for spray alone.`,
+    grounds: [record6, file("run", theirs, "the module's own trials"), sheet6, table6, brief,
+      own("rests_on", "open.rough", "the scenes on this sheet"), control],
+    wrong_if: `On kernel_s6c.wasm a sheet that sheet6b lays of the same readings from ${first} K on plays the ` +
+      `scene over faces at ${face1} and at ${face2} K with no read off it, or the sheet from ${cold} K does not.`,
+    numbers: [one("the first sheet began at", first, "K"), one("the coldest face of the page", face, "K"),
+      one("the sheet begins at", cold, "K")],
+    native: label("What the build learned", "the cold end"),
+    use: { f12: ["lesson", "What a sheet needs before the milestone's cube can play it under pressed air with no " +
+      "read lost."] } });
+
+  // ---- what is not done
+  const [ices1, ices2] = get(/Real water has ices II, III and V between, from ([\d.]+) to ([\d.]+) GPa,/);
+  statement("pressed.owed", { found, kind: "question", about: "what the kernel's pressed water still lacks",
+    says: "Why do ices VI and VII of the kernel's final law melt too cold, and where do its ices II, III, V and " +
+      "VIII stand?",
+    when: `Ice VII melts ${span(seven)} K too cold and ice VI ${span(six)} K. Parts of the law were read anew at ` +
+      "places of these walks, on trial and not in the repository, and no cause is found. Real water has ices II, " +
+      `III and V from ${ices1} to ${ices2} GPa, and ice VIII in the cold where the sheet has ice VII. None of the ` +
+      "four is walked. The liquid's function is not read again, as the brief asks where one tie of ice VII misses " +
+      "the others. The errors of the pressed numbers hold no part of the older function's own.",
+    grounds: [own("rests_on", "pressed.melting", "the miss"),
+      own("rests_on", "pressed.misses", "the brief's bar on one tie"), record6, brief],
+    wrong_if: "A record of the kernel's holds the cause with the melting places that it moves, and the four ices " +
+      "on one sheet with these.",
+    decided_by: "The law's parts solved again at places of ice VII and of its melt, until their sum moves the " +
+      "melting by its miss or leaves the miss to the walk; and walks of ices II, III, V and VIII between the same " +
+      "walls, laid on the sheet and read by the same gate.",
+    native: label("Not done, and not claimed", "owed"),
+    use: { f12: ["limit", "Until it is answered the cube's own water freezes at the wrong places under a push."] } });
+
+  // the falls on the page's older table, and the pressure at which ice VI takes the place at their temperature
+  const falls = results("shown").replaceAll("**", ""), fell = (re) => pick(falls, re, TIER.shown.results);
+  const [tableEnd] = fell(/The own water's table ends at ([\d,]+) MPa\./);
+  const [checked] = fell(/The walks behind the table read up to (\d+) MPa\./);
+  const [fallAt, hardest, others] = fell(new RegExp("ice at (\\d+) K under \\d+ atm, thrown from wall to wall by " +
+    "the page's own controls, met (\\d+) MPa in the run that is kept, and up to (\\d+) MPa in others"));
+  const next = cross.findIndex(([T]) => T >= Number(fallAt)), [[Ta, pa], [Tb, pb]] = cross.slice(next - 1, next + 1);
+  const gives = ((pa + (((pb - pa) * (fallAt - Ta)) / (Tb - Ta))) / 1e6).toFixed(0);
+  link("kept.water", "led_to", "pressed.sheet", `The kept sheet's walks end at ${joinAt} MPa. The same law's water ` +
+    `is walked on from there to ${hard} GPa, and the kept function stands under the join.`, "pressed");
+  link("spread.walk", "led_to", "pressed.ices", "The walk with the width has two walls of springs. Here they move " +
+    "until they press.", "pressed");
+  link("pressed.cold_end", "led_to", "pressed.sheet", `The first pressed sheet began at ${first} K and stopped the ` +
+    `cube. This one begins at ${cold} K.`, "pressed");
+  link("pressed.sheet", "related", "open.rough", "The kernel's own water stood on this table in those trials. It " +
+    "is in the repository now, so they can be repeated from here.", "pressed");
+  link("pressed.ices", "qualifies", "shown.falls", `The table of those falls carries ice Ih on to ${tableEnd} MPa, ` +
+    `with no walk beside it past ${checked}. By the pressed walks ice VI has the place over ${gives} MPa at the ` +
+    `falls' ${fallAt} K. The hardest fall that is kept met ${hardest} MPa, and others met up to ` +
+    `${others}.`, "pressed");
+  link("pressed.misses", "qualifies", "pressed.sheet", "The sheet's functions go through its readings but for " +
+    "three, and through ice VII's three melting places less well than the brief asks.", "pressed");
+  link("pressed.form", "qualifies", "pressed.liquid", "The walks that the liquid is held to have weights that lean " +
+    `on a chosen form, by up to ${shift} g/cm³.`, "pressed");
+  link("pressed.melting", "led_to", "pressed.owed", "Both ices melt too cold, and no cause is found.", "pressed");
 }
 
 // ---- the page's buttons and the white on its water: Boil heats the ice that stands, an even pool is given a push, and froth is worked out from the speeds

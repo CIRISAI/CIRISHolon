@@ -1,0 +1,121 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.form",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "The weights of the kernel's pressed liquid lean on a form that is chosen. The other forms that fit the walks as well move a weight by up to 0.017 g/cm³, and by up to 2.8 of its errors. No error of a weight holds this.",
+ "about": {
+  "what": "model",
+  "name": "the form by which the weight of the kernel's pressed liquid is read"
+ },
+ "when": "A wall hides a part of a slab's height. What it hides is one smooth function over all walks, and it is fitted together with the liquid's volume. A form of that volume is judged by how far it misses the readings when each is left out of its fit in turn. Of eight forms four miss by at most 5% more than the best one, which is among them. They are taken as equal, and the one of the fewest numbers has the place. The weight that moves farthest stands at 740 K and 5.13 GPa. In their errors the one at 740 K and 2.25 GPa and the one at 360 K and 2.22 GPa move farthest. The builder takes the function over 212.6 MPa by the same rule. Of 12 forms it turns two away, for the liquid would come back over an ice. The one that it takes misses the readings left out by 1.144 of their errors in the mean square, and the older function carried on by 1.545. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fdec195728b3123adb4998a77f9bf76531675be9840ee32203883524db7b3a13"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/pressed_forms.json"
+   },
+   "how": "this maker's own reading of the forms"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "936abdbe38d03b66362755b066bd190b6837c79c2642ababfc8e743b9c6cc4a3"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/liquid6b.mjs"
+   },
+   "how": "the forms, and the rule that takes one"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.liquid"
+   },
+   "how": "the weights"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  }
+ ],
+ "wrong_if": "The other forms of liquid6b.mjs, fitted again to the kept walks, move no weight by more than 0.01 g/cm³ or by more than two of its errors.",
+ "numbers": [
+  {
+   "name": "a weight moves by up to",
+   "value": "0.017",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "in its errors, by up to",
+   "value": "2.8",
+   "unit": "errors"
+  },
+  {
+   "name": "forms that fit as well",
+   "value": "4",
+   "unit": "forms",
+   "out_of": "8"
+  },
+  {
+   "name": "the builder's form, off the readings left out",
+   "value": "1.144",
+   "unit": "errors"
+  },
+  {
+   "name": "the older function carried on, off the same",
+   "value": "1.545",
+   "unit": "errors"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, What the build learned",
+  "label": "the form"
+ }
+}

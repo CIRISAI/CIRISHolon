@@ -1,0 +1,162 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.liquid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "Pressed to 1 GPa the liquid of the kernel's final law stands within 1.0% of real water's weight, and within 0.5% in the mean square. The function that was fitted to its walks under 212.6 MPa, carried on to 6.2 GPa, stands 0.7% off 46 pressed walks in the mean square.",
+ "about": {
+  "what": "model",
+  "name": "the liquid of the kernel's final law under pressure, beside real water and beside the function that its walks under 212.6 MPa gave"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. Slabs of 480 to 1,176 rigid waters are walked by coins at a step of 5 fs, each water at its own widths. They stand between two walls of springs, which move until they push with what is asked, and the box's sides are fixed. Real water's weight is of its reference equation, IAPWS-95, from 212.6 MPa to 1 GPa and 300 to 740 K. At 300 K the sheet has 1.105, 1.146 and 1.181 g/cm³ at 0.3, 0.5 and 0.7 GPa, and real water 1.100, 1.149 and 1.188. Over 1 GPa the liquid stands within 0.6% of the water cube page's real water, which is a published table. The 46 walks stand from 0.32 to 6.25 GPa and from 300 to 740 K. Of them 43 lie within 1.5% of the function carried on, and the farthest is 2.1% off, at 300 K and 0.33 GPa. The sheet adds one number to that function. A liquid's weight is read from the height of its slab, less a thickness that the walls hide. An error is the scatter of 20 drawings of the pressed readings, and it holds no part of the older function's own. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "344e00770062cb41f0245d2d810690646e4646fe95d5f63e7a135e31ff91b2ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "936abdbe38d03b66362755b066bd190b6837c79c2642ababfc8e743b9c6cc4a3"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/liquid6b.mjs"
+   },
+   "how": "how a slab's height is read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the liquids and the fronts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module that walks the ices, under the same law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the function that is carried on"
+  }
+ ],
+ "wrong_if": "Boxes of this law with no walls, walked between 0.3 and 6.2 GPa, read the liquid's weight more than 2% off the sheet's, or to 1 GPa more than 2% off real water's.",
+ "numbers": [
+  {
+   "name": "off real water to 1 GPa, at the most",
+   "value": "1.0",
+   "unit": "%"
+  },
+  {
+   "name": "off real water to 1 GPa, mean square",
+   "value": "0.5",
+   "unit": "%"
+  },
+  {
+   "name": "off the page's real water over 1 GPa, at the most",
+   "value": "0.6",
+   "unit": "%"
+  },
+  {
+   "name": "the function carried on, off the walks, mean square",
+   "value": "0.7",
+   "unit": "%"
+  },
+  {
+   "name": "the function carried on, off the walks, at the most",
+   "value": "2.1",
+   "unit": "%"
+  },
+  {
+   "name": "walks within 1.5% of the function carried on",
+   "value": "43",
+   "unit": "walks",
+   "out_of": "46"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The finding",
+  "label": "the liquid"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "liquid6b_sha256": "936abdbe38d03b66362755b066bd190b6837c79c2642ababfc8e743b9c6cc4a3",
+ "readings6b_sha256": "9bc07eea6f100f1e5dca8f32518f0f047c88ed608d3a6aedb2c89f3cfe78e397",
+ "pressed_sha256": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11",
+ "how": "this maker's own reading of the kept walks by liquid6b.mjs's forms: the liquid's weights formed again, and how far each moves under a form that fits as well as the taken one, in g/cm³ and in its own error; a form is told by the degrees of C2 and C3 in T0/T",
+ "walks": 46,
+ "forms": [
+  {
+   "form": "none, none",
+   "left_out": 1.4635,
+   "sound": true,
+   "equal": false,
+   "taken": false
+  },
+  {
+   "form": "0, none",
+   "left_out": 1.4046,
+   "sound": true,
+   "equal": true,
+   "taken": true
+  },
+  {
+   "form": "1, none",
+   "left_out": 1.3882,
+   "sound": true,
+   "equal": true,
+   "taken": false
+  },
+  {
+   "form": "2, none",
+   "left_out": 1.3817,
+   "sound": true,
+   "equal": true,
+   "taken": false
+  },
+  {
+   "form": "0, 0",
+   "left_out": 1.4349,
+   "sound": true,
+   "equal": false,
+   "taken": false
+  },
+  {
+   "form": "1, 0",
+   "left_out": 1.461,
+   "sound": true,
+   "equal": false,
+   "taken": false
+  },
+  {
+   "form": "1, 1",
+   "left_out": 1.3503,
+   "sound": true,
+   "equal": true,
+   "taken": false
+  },
+  {
+   "form": "2, 0",
+   "left_out": 1.4392,
+   "sound": true,
+   "equal": false,
+   "taken": false
+  }
+ ],
+ "farthest": [
+  {
+   "form": "1, 1",
+   "kelvin": 740,
+   "gpa": 5.1271,
+   "g_cm3": 0.01741,
+   "errors": 2.24
+  },
+  {
+   "form": "1, 1",
+   "kelvin": 360,
+   "gpa": 2.2185,
+   "g_cm3": 0.01523,
+   "errors": 2.799
+  },
+  {
+   "form": "1, 1",
+   "kelvin": 740,
+   "gpa": 2.2504,
+   "g_cm3": 0.01397,
+   "errors": 2.83
+  }
+ ],
+ "farthest_in_errors": [
+  {
+   "form": "1, 1",
+   "kelvin": 740,
+   "gpa": 2.2504,
+   "g_cm3": 0.01397,
+   "errors": 2.83
+  },
+  {
+   "form": "1, 1",
+   "kelvin": 360,
+   "gpa": 2.2185,
+   "g_cm3": 0.01523,
+   "errors": 2.799
+  },
+  {
+   "form": "1, 1",
+   "kelvin": 740,
+   "gpa": 5.1271,
+   "g_cm3": 0.01741,
+   "errors": 2.24
+  }
+ ],
+ "day": "2026-12-29"
+}

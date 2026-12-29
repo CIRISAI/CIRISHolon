@@ -1,0 +1,179 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "One sheet holds the kernel's own water from 182 to 750 K and to 7.5 GPa: its steam, its liquid and its ices Ih, VI and VII. Under 212.6 MPa it has the function of the sheet before, and at that join the volume, the energy, the entropy and the stiffness have no step. Its gate reads 7 of 7 tests green on seven declared waters, and 6 of 7 on this sheet.",
+ "about": {
+  "what": "model",
+  "name": "the sheet of the kernel's own water to 7.5 GPa, with ices VI and VII"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. The file has 62,268 nodes and 62,050 elements in 4,226,392 bytes. Over 212.6 MPa the liquid stands by the older function with one number more, 0.00153 on the square of ln(1 + (p − p_j)/1 GPa). Each of the two ices has a function of its own, fitted to its weights and energies and tied to the liquid's at three melting places. On every row the phase of the least free energy has the place. The gate forms the functions again by its own arithmetic. On this sheet the volume, the entropy and the energy are the slopes of the free energy within 1.7e-7 of themselves. At the join they step by 5.1e-14 of themselves, and the stiffness by 1.3e-8. Of 4,000 places under the join the kernel's reader finds 3,932 by the same bits as on the sheet before, and the others within 0.10 K. In the middle of every element it stands within 0.21 K of the function. At 2,000 places, 452 of them under 200 K, it finds the phase of the least free energy. The seventh test holds the readings to the functions, and it is red on three. 13 of 13 planted faults are caught on a declared water, and 13 of 13 on this sheet's own readings. The walks end at 6.2 GPa. From there on, over 640 K at high pressure and under 200 K the functions are carried on. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dcbbc5c83a6014156d3e809ac71557f55ad3ae207759b78aae679eff78da6d4d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the sheet"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7dc6114946dee92b96871ea60018bc40d0518187c8c3313269a86508ae3ae4b9"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/sheetgate6b.mjs"
+   },
+   "how": "the gate and its planted faults"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662023c9c72b0ee27b290fe99311814593846ca865ea74dda0f986f301512dfe"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.chain"
+   },
+   "how": "the sheet formed again byte for byte"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the sheet before"
+  }
+ ],
+ "wrong_if": "engine/kernel/sheetgate6b.mjs, run again on these bytes with --water or without, reads another count of green tests, or leaves one of the faults uncaught with --plants.",
+ "numbers": [
+  {
+   "name": "the coldest row",
+   "value": "182",
+   "unit": "K"
+  },
+  {
+   "name": "the warmest row",
+   "value": "750",
+   "unit": "K"
+  },
+  {
+   "name": "the top",
+   "value": "7.5",
+   "unit": "GPa"
+  },
+  {
+   "name": "the join",
+   "value": "212.6",
+   "unit": "MPa"
+  },
+  {
+   "name": "nodes",
+   "value": "62268",
+   "unit": "nodes"
+  },
+  {
+   "name": "elements",
+   "value": "62050",
+   "unit": "elements"
+  },
+  {
+   "name": "the file",
+   "value": "4226392",
+   "unit": "bytes"
+  },
+  {
+   "name": "tests green on the declared waters",
+   "value": "7",
+   "unit": "tests",
+   "out_of": "7"
+  },
+  {
+   "name": "tests green on this sheet",
+   "value": "6",
+   "unit": "tests",
+   "out_of": "7"
+  },
+  {
+   "name": "faults caught on a declared water",
+   "value": "13",
+   "unit": "faults",
+   "out_of": "13"
+  },
+  {
+   "name": "faults caught on this sheet's readings",
+   "value": "13",
+   "unit": "faults",
+   "out_of": "13"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The tests",
+  "label": "the pressed sheet"
+ }
+}

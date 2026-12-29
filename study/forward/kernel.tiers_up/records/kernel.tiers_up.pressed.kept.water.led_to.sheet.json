@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.kept.water.led_to.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.kept.water"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pressed.sheet"
+ },
+ "because": "The kept sheet's walks end at 212.6 MPa. The same law's water is walked on from there to 6.2 GPa, and the kept function stands under the join."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.spread.walk.led_to.ices",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.spread.walk"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pressed.ices"
+ },
+ "because": "The walk with the width has two walls of springs. Here they move until they press."
+}

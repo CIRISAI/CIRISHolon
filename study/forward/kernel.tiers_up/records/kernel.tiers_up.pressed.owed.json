@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "Why do ices VI and VII of the kernel's final law melt too cold, and where do its ices II, III, V and VIII stand?",
+ "about": {
+  "what": "model",
+  "name": "what the kernel's pressed water still lacks"
+ },
+ "when": "Ice VII melts 41 to 51 K too cold and ice VI 15 to 22 K. Parts of the law were read anew at places of these walks, on trial and not in the repository, and no cause is found. Real water has ices II, III and V from 0.2 to 0.6 GPa, and ice VIII in the cold where the sheet has ice VII. None of the four is walked. The liquid's function is not read again, as the brief asks where one tie of ice VII misses the others. The errors of the pressed numbers hold no part of the older function's own. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.melting"
+   },
+   "how": "the miss"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.misses"
+   },
+   "how": "the brief's bar on one tie"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662023c9c72b0ee27b290fe99311814593846ca865ea74dda0f986f301512dfe"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief"
+  }
+ ],
+ "wrong_if": "A record of the kernel's holds the cause with the melting places that it moves, and the four ices on one sheet with these.",
+ "decided_by": "The law's parts solved again at places of ice VII and of its melt, until their sum moves the melting by its miss or leaves the miss to the walk; and walks of ices II, III, V and VIII between the same walls, laid on the sheet and read by the same gate.",
+ "native": {
+  "id": "S6B_RESULTS.md, Not done, and not claimed",
+  "label": "owed"
+ }
+}

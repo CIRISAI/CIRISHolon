@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.pressed.ices.qualifies.falls",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pressed.ices"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.shown.falls"
+ },
+ "because": "The table of those falls carries ice Ih on to 1,000 MPa, with no walk beside it past 213. By the pressed walks ice VI has the place over 338 MPa at the falls' 205 K. The hardest fall that is kept met 300 MPa, and others met up to 401."
+}

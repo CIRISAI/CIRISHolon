@@ -1,0 +1,222 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "Both pressed ices of the kernel's final law melt too cold. Ice VII melts at 397 K at 3.5 GPa and at 469 ± 3 K at 5.07 GPa, where measurements have 448 and 510. Ice VI melts at 278 ± 3, 308 ± 3 and 332 ± 3 K at 1.0, 1.5 and 2.0 GPa, where they have 300, 327 and 347.",
+ "about": {
+  "what": "model",
+  "name": "where ices VI and VII of the kernel's final law melt"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. Slabs of 480 to 1,176 rigid waters are walked by coins at a step of 5 fs, each water at its own widths. They stand between two walls of springs, which move until they push with what is asked, and the box's sides are fixed. The misses are 41 to 51 K for ice VII and 15 to 22 K for ice VI. They count against the law or against its walk until their cause is found. A melting place is read by fronts: the upper half of a crystal is melted, and the side that grows tells on which side of the line the place lies. 29 fronts of ice VII and 34 of ice VI, each at three pressures, are read by one law of growth an ice. Alone they give 399 ± 4 and 465 ± 4 K at 3.5 and 5.07 GPa, and 294 ± 6, 310 ± 6 and 324 ± 4 K at 1.0, 1.5 and 2.0. The sheet's lines join them with the weights and the energies of each ice. Ice VI's growth is seen in the energy alone, and ice VII's in the crystal's order too. Ice VII's fronts stood on sides a little too narrow. By hand that lowers their reading by some 5 K at 5.07 GPa and some 2 K at 3.5, and it is not laid in. An error is the scatter of 20 drawings of the pressed readings, and it holds no part of the older function's own. Ice VI's measured line is of the international equation of 2011, and ice VII's is Frank, Fei and Hu's, 2004, read at second hand. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "344e00770062cb41f0245d2d810690646e4646fe95d5f63e7a135e31ff91b2ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9bc07eea6f100f1e5dca8f32518f0f047c88ed608d3a6aedb2c89f3cfe78e397"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/readings6b.mjs"
+   },
+   "how": "the law of growth and its fit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the liquids and the fronts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module that walks the ices, under the same law"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662023c9c72b0ee27b290fe99311814593846ca865ea74dda0f986f301512dfe"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.liquid"
+   },
+   "how": "the function that both ices are tied to"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  }
+ ],
+ "wrong_if": "Larger or longer fronts of this law, or its free energies counted another way, put ice VII's melting at 3.5 or 5.07 GPa, or ice VI's at 1.5 or 2.0, within 10 K of the measured one.",
+ "numbers": [
+  {
+   "name": "ice VII melts at 3.5 GPa",
+   "value": "397",
+   "unit": "K"
+  },
+  {
+   "name": "measured at 3.5 GPa",
+   "value": "448",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII melts at 5.07 GPa",
+   "value": "469",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII melts at 5.07 GPa, its error",
+   "value": "3",
+   "unit": "K"
+  },
+  {
+   "name": "measured at 5.07 GPa",
+   "value": "510",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.0 GPa",
+   "value": "278",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.0 GPa, its error",
+   "value": "3",
+   "unit": "K"
+  },
+  {
+   "name": "measured at 1.0 GPa",
+   "value": "300",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.5 GPa",
+   "value": "308",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.5 GPa, its error",
+   "value": "3",
+   "unit": "K"
+  },
+  {
+   "name": "measured at 1.5 GPa",
+   "value": "327",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 2.0 GPa",
+   "value": "332",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 2.0 GPa, its error",
+   "value": "3",
+   "unit": "K"
+  },
+  {
+   "name": "measured at 2.0 GPa",
+   "value": "347",
+   "unit": "K"
+  },
+  {
+   "name": "fronts of ice VII",
+   "value": "29",
+   "unit": "fronts"
+  },
+  {
+   "name": "fronts of ice VI",
+   "value": "34",
+   "unit": "fronts"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The finding",
+  "label": "the melting"
+ }
+}

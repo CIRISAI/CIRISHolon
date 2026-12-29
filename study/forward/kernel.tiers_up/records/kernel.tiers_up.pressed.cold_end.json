@@ -1,0 +1,110 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.cold_end",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "A sheet of water's phases needs a colder end than any face of the cube, or reads leave it. On a pressed sheet that began at 200 K the cube stopped where 60,000 atm of air were let go over cold ice, with no face under 205 K. On the sheet from 182 K the same scene plays to its end with no read off it.",
+ "about": {
+  "what": "model",
+  "name": "the cold end of the sheet of phases that the water cube's kernel reads"
+ },
+ "when": "Ice VII turns to ice VI there and swells by a tenth within a fraction of a second. Thin spray flies up and cools by several kelvins in a tick, and the read then finds no state. The first sheet was played on trial, over faces of 205 to 240 K. On this one the air is let go over faces at 205 and at 220 K, at 9 and at 15 cells a side, from 60,000 atm to 25,000 and to 1. No amount is refused and no read leaves the sheet, on kernel_s6c.wasm. The sheet is not the whole cause. Published water's cube breaks under fast rising air as well, and that module mends two causes in its read. Its first build had the one that was found first, and on the sheet from 200 K it stopped at 42.5 s with 520 amounts refused, over faces at 220 K. On the module as it stands the same scenes run to their end on a sheet from 200 K too, but 5 to 18,663 reads leave it. So on this module the scenes do not need the colder rows, and their reads do. 182 K is the coldest row at which the liquid's function is sound. No walk stands under 200 K, and the rows there are for spray alone. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6C_RESULTS.md"
+   },
+   "how": "the module's own trials"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dcbbc5c83a6014156d3e809ac71557f55ad3ae207759b78aae679eff78da6d4d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the sheet"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "662023c9c72b0ee27b290fe99311814593846ca865ea74dda0f986f301512dfe"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.rough"
+   },
+   "how": "the scenes on this sheet"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  }
+ ],
+ "wrong_if": "On kernel_s6c.wasm a sheet that sheet6b lays of the same readings from 200 K on plays the scene over faces at 205 and at 220 K with no read off it, or the sheet from 182 K does not.",
+ "numbers": [
+  {
+   "name": "the first sheet began at",
+   "value": "200",
+   "unit": "K"
+  },
+  {
+   "name": "the coldest face of the page",
+   "value": "205",
+   "unit": "K"
+  },
+  {
+   "name": "the sheet begins at",
+   "value": "182",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, What the build learned",
+  "label": "the cold end"
+ }
+}

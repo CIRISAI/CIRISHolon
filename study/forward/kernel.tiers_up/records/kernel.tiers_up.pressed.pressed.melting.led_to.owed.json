@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.pressed.melting.led_to.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pressed.melting"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pressed.owed"
+ },
+ "because": "Both ices melt too cold, and no cause is found."
+}

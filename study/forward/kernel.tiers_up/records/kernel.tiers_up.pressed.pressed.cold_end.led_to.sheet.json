@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.pressed.cold_end.led_to.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pressed.cold_end"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.pressed.sheet"
+ },
+ "because": "The first pressed sheet began at 200 K and stopped the cube. This one begins at 182 K."
+}

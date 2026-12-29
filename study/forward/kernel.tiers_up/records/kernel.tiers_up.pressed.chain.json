@@ -1,0 +1,179 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.pressed.chain",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:46:40+00:00",
+ "says": "The 214 kept walks alone form the pressed sheet. One program reads them, a second lays the sheet of what was read, and both files come out byte for byte. A walk of each of the seven kinds, walked again, gives its kept rows by bits.",
+ "about": {
+  "what": "instrument",
+  "name": "the chain from the kept walks of the kernel's pressed water to the sheet that is laid of them"
+ },
+ "when": "The reader takes 5 s and the builder 3, and no number between them is laid by hand. The builder takes the kept sheet's own readings too, for the water under 212.6 MPa. The repository's checks do both again and compare the bytes, and they walk nothing. A kept walk holds its rows and the digest of its last places, and a unit takes 5 to 40 minutes of one core. The 214 hold 2,702 ps: 42 liquids and 42 walks more that take them further, 18 slabs of ice VI and 20 of ice VII, 34 fronts of ice VII, and 34 of ice VI with 24 walks more that take them further. A liquid's first walk is kept as a start and gives no reading. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9ce634e52da63533335f987cc17b6b23d3946774b6f9450ce93a02db8714c5dc"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "344e00770062cb41f0245d2d810690646e4646fe95d5f63e7a135e31ff91b2ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5cbbcf29156f1694f8abad837bd436c999578246d7c04b10f107bafeacad3a11"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7768540358ca058a7f23d09e51e9f3dc360e82791ace832e3a14ddffc8c4a35f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dcbbc5c83a6014156d3e809ac71557f55ad3ae207759b78aae679eff78da6d4d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the sheet"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "20c97f9e690c37f65b21f218a9912833620a707c5d7a5bbe55d449a30e66dc5d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/press6b.mjs"
+   },
+   "how": "the program that walks a unit, or a kept one again"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9bc07eea6f100f1e5dca8f32518f0f047c88ed608d3a6aedb2c89f3cfe78e397"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/readings6b.mjs"
+   },
+   "how": "the reader"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "936abdbe38d03b66362755b066bd190b6837c79c2642ababfc8e743b9c6cc4a3"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/liquid6b.mjs"
+   },
+   "how": "the reader's part on the liquid"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f8527f37e651b9ffcb0f492142e677684b8c57ee03613c57e370bebc26cae92"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/crates/holon-kernel-ref/examples/sheet6b.rs"
+   },
+   "how": "the builder"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1887d667c7588630cd7890fe98ee0f271d66d7e2bf8081f01b13407619a2ee6b"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/crates/holon-kernel-ref/src/water5/fluid6b.rs"
+   },
+   "how": "the builder's functions"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the liquids and the fronts"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
+    },
+    "at": "CIRISAI/CIRISHolon 1ca4778303574b98b7ac08026fbf97e39bf22448 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+   },
+   "how": "the module that walks the ices, under the same law"
+  }
+ ],
+ "wrong_if": "readings6b.mjs on the kept walks, or sheet6b on pressed.json, gives another byte, or press6b.mjs --again finds a row of a kept walk apart from its bits.",
+ "numbers": [
+  {
+   "name": "kept walks",
+   "value": "214",
+   "unit": "walks"
+  },
+  {
+   "name": "what they hold",
+   "value": "2702",
+   "unit": "ps"
+  },
+  {
+   "name": "kinds of walk walked again by bits",
+   "value": "7",
+   "unit": "kinds",
+   "out_of": "7"
+  },
+  {
+   "name": "the sheet",
+   "value": "4226392",
+   "unit": "bytes"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, Where the units stand",
+  "label": "the chain"
+ }
+}

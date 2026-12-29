@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.pressed.pressed.sheet.related.rough",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.pressed.sheet"
+ },
+ "relation": "related",
+ "to": {
+  "record": "kernel.tiers_up.open.rough"
+ },
+ "because": "The kernel's own water stood on this table in those trials. It is in the repository now, so they can be repeated from here."
+}

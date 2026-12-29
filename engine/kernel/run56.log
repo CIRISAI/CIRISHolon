@@ -275,3 +275,6 @@ vi-p14 step: 453.11 s, 3.16 GB; 273 done, 46 left, 62 min
 l5-t08 deep: 334.47 s, 1.27 GB; 274 done, 45 left, 63 min
 l2-p14 step: 460.15 s, 3.16 GB; 275 done, 44 left, 63 min
 l2-p15 step: 438.22 s, 3.16 GB; 276 done, 43 left, 64 min
+vii-t26 deep: 205.9 s, 1.27 GB; 277 done, 42 left, 66 min
+vii-p15 step: 305.89 s, 3.16 GB; 278 done, 41 left, 67 min
+l2-p17 step: 318.27 s, 3.15 GB; 279 done, 40 left, 68 min

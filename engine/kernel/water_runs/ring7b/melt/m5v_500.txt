@@ -1,1 +1,5 @@
 m5v_500: vii molten whole, 588 waters, 500 K, 5.07 GPa, a 3.31 c 0, 7 x 7 x 6, seed 73, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 4.974 GPa  middle 1.4929 g/cm3  height 19.507 A  -33.945 kJ/mol  500.0 K  order 1.38  way2 0.790 A2  184 s
+   2.0 ps  walls 5.091 GPa  middle 1.5112 g/cm3  height 19.509 A  -34.364 kJ/mol  501.2 K  order 1.40  way2 1.206 A2  204 s
+   3.0 ps  walls 5.085 GPa  middle 1.5178 g/cm3  height 19.505 A  -34.253 kJ/mol  495.9 K  order 1.39  way2 1.622 A2  224 s
+   4.0 ps  walls 5.100 GPa  middle 1.5235 g/cm3  height 19.464 A  -34.217 kJ/mol  504.5 K  order 1.36  way2 2.074 A2  248 s

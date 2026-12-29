@@ -240,3 +240,21 @@ vii2-p013- limit: 76.49 s, 0.99 GB; 238 done, 16 left, 44 min
 vii2-t064+ wide: 52.72 s, 0.54 GB; 239 done, 15 left, 44 min
 l52-p015- ccsd: 8.37 s, 0.29 GB; 240 done, 14 left, 44 min
 l52-p015- inner: 14.43 s, 0.17 GB; 241 done, 13 left, 45 min
+l52-t065- wide: 59.5 s, 0.55 GB; 242 done, 12 left, 45 min
+vii2-t067+ wide: 59.92 s, 0.55 GB; 243 done, 11 left, 45 min
+vii2-t069+ wide: 55.49 s, 0.55 GB; 244 done, 10 left, 46 min
+l52-p015- limit: 77.42 s, 1 GB; 245 done, 9 left, 46 min
+l52-t068- wide: 55.89 s, 0.55 GB; 246 done, 8 left, 46 min
+vii2-t071+ wide: 58.13 s, 0.55 GB; 247 done, 7 left, 46 min
+l52-t072- wide: 56.04 s, 0.55 GB; 248 done, 6 left, 47 min
+vii2-t073+ wide: 55.78 s, 0.55 GB; 249 done, 5 left, 47 min
+vii2-t074- wide: 56.23 s, 0.54 GB; 250 done, 4 left, 47 min
+vii2-t076+ wide: 55.04 s, 0.54 GB; 251 done, 3 left, 47 min
+l52-p016+ ccsd: 7.73 s, 0.29 GB; 252 done, 2 left, 47 min
+l52-t077- wide: 58.72 s, 0.55 GB; 253 done, 1 left, 48 min
+vii2-t078+ wide: 59.64 s, 0.54 GB; 254 done, 0 left, 48 min
+l52-p016+ inner: 9.72 s, 0.17 GB; 255 done, 0 left, 48 min
+vii2-t080- wide: 54.98 s, 0.55 GB; 256 done, 0 left, 48 min
+l52-p016+ limit: 77.35 s, 1 GB; 257 done, 0 left, 48 min
+ended: 257 solved, 0 not, 3.18 hours of a processor
+18 of 18 solves are left, 4 at a time in 12.7 GB

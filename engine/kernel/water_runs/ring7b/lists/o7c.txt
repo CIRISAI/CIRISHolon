@@ -1,0 +1,8 @@
+on k2_365_on 24
+on k2_385_on 24
+on k3_405_on 24
+on k3_425_on 24
+on k3_445_on 24
+on k5_470_on 24
+on k5_490_on 24
+on k5_510_on 24

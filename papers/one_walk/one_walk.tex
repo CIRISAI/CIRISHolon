@@ -1762,7 +1762,7 @@ The neutrino ratio is the one prediction registered before the measurement that 
 \section*{Appendix F. Formal verification}
 \addcontentsline{toc}{section}{Appendix F. Formal verification}
 
-\textit{Appendices F, C, P and D are generated at repository commit \texttt{c3fc35b0940a}, the archived snapshot this paper cites. They are pasted unedited.}
+\textit{Appendices F, C, P and D are generated at repository commit \texttt{61c2ca27f5e2}, the archived snapshot this paper cites. They are pasted unedited.}
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no \texttt{sorry} in its code and its module is in the root import list that CI builds. Axioms are those the audit \path{lean/Audit/AxiomAudit.lean} pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}.
 
@@ -2083,8 +2083,35 @@ F.71 & Theorem 4.19 & The sixteen, read beside their corners & \texttt{Corner\al
  &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}sixteen\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}sixteen\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}sixteen\_\allowbreak{}at} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
-F.72 & Prediction 5.22 & The ripples' tilt & \texttt{Ripples\allowbreak{}Tilt.\allowbreak{}window\_\allowbreak{}ns} & \texttt{CIRISHolon.\allowbreak{}Ripples\allowbreak{}Tilt} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.73 & Prediction 5.23 & The cell & \texttt{Closed\allowbreak{}Group.\allowbreak{}cell\_\allowbreak{}of\_\allowbreak{}sixteen} & \texttt{CIRISHolon.\allowbreak{}Closed\allowbreak{}Group} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.72 & Theorem 4.20 & The rule's rows, read against the frame's parity & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}table} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}rows} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}rows} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}sign\_\allowbreak{}other\_\allowbreak{}member} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}phase\_\allowbreak{}one} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}opposite} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}backward} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}backward} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}hand} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}sign\_\allowbreak{}opposite} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}corner} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}at} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}L\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}sixteen\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}sixteen\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}rotations} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}re\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Read\_\allowbreak{}names\_\allowbreak{}an\_\allowbreak{}axis} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}fast} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}rest} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}third} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}turn\_\allowbreak{}form} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.73 & Prediction 5.22 & The ripples' tilt & \texttt{Ripples\allowbreak{}Tilt.\allowbreak{}window\_\allowbreak{}ns} & \texttt{CIRISHolon.\allowbreak{}Ripples\allowbreak{}Tilt} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.74 & Prediction 5.23 & The cell & \texttt{Closed\allowbreak{}Group.\allowbreak{}cell\_\allowbreak{}of\_\allowbreak{}sixteen} & \texttt{CIRISHolon.\allowbreak{}Closed\allowbreak{}Group} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
 \bottomrule
 \end{longtable}}
 
@@ -2101,12 +2128,12 @@ Theorem 2.30 & CIRISOntology & \texttt{Core.\allowbreak{}Third.\allowbreak{}thir
 \bottomrule
 \end{longtable}}
 
-73 results, 313 declarations; 73 proved, 0 owed.
+74 results, 340 declarations; 74 proved, 0 owed.
 
 \section*{Appendix C. Computations}
 \addcontentsline{toc}{section}{Appendix C. Computations}
 
-Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{c3fc35b0940a}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
+Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{61c2ca27f5e2}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
 
 {\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2503\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2782\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1468\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3247\linewidth-2\tabcolsep\relax}}
@@ -2359,6 +2386,7 @@ Theorem 4.16 (The hands of the corners) & Definition 1.14 (stated, graph); Defin
 Theorem 4.17 (The hand rule) & Theorem 4.16 (stated, graph); Theorem 4.13 (stated, graph); Theorem 4.10 (stated, graph); Definition 1.13 (stated, Lean, graph); Definition 1.12 (Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Theorem 4.18 (The kept reader beside a corner) & Theorem 4.16 (stated, graph); Definition 1.11 (stated, graph); Definition 1.1 (Lean); Definition 1.14 (Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
 Theorem 4.19 (The sixteen, read beside their corners) & Theorem 4.17 (stated, Lean, graph); Theorem 4.18 (stated, Lean, graph); Proposition 2.17 (stated, Lean, graph); Theorem 4.13 (stated, graph); Definition 1.1 (Lean); Definition 1.7 (Lean); Theorem 4.16 (Lean); Definition 1.13 (Lean); Theorem 2.10 (Lean) \\ \addlinespace[6pt]
+Theorem 4.20 (The rule's rows, read against the frame's parity) & Theorem 4.13 (stated, graph); Theorem 4.18 (stated, Lean, graph); Theorem 4.19 (stated, Lean, graph); Proposition 2.17 (stated, Lean, graph); Definition 1.11 (stated, graph); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.14 (Lean); Definition 1.7 (Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & none \\ \addlinespace[6pt]
 Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering) & Lemma 2.16 (stated); Proposition 2.17 (stated); Identification 3.7 (stated) \\ \addlinespace[6pt]
 Prediction 5.2 (The two gaps) & Lemma 2.16 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]

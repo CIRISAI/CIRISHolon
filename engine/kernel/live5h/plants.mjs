@@ -86,7 +86,7 @@ const PLANTS = [
   ["the own water's sheet ends at 100 MPa", () => sheetOf(SHORT, 1e8), 'W6e'],
   ["the own water's sheet is the one before, which ends at 1 GPa", () => sheetOf(LAST, 1e9), 'W6e'],
   // the two scenes of pressed ice, played through (W6h)
-  ["ice VII's molecules are taken for run at colder heats alone", () => edit(`${D}/cube-own.js`, 'const tHi = S.tHi - under;', 'const tHi = 0.8 * S.tHi - under;'), 'W6h'],
+  ["ice VII's molecules are taken for run at colder heats alone", () => edit(`${D}/cube-own.js`, 'tHi: S.tHi - under,', 'tHi: 0.8 * S.tHi - under,'), 'W6h'],
   ["the engine names an ice by the least of its cells", () => edit(`${D}/beat-engine.js`, 'if (ph[q] > tm) { tm = ph[q]; top = q; }', 'if (!top || ph[q] < tm) { tm = ph[q]; top = q; }'), 'W6h'],
   // the controls worked hard (W12)
   ["the kernel is the tier before, which refuses amounts in a hot press", () => kernelOf(S6A), 'W12a'],
@@ -158,7 +158,7 @@ const PLANTS = [
   ["the page shows states wider than the module's box", () => edit(`${D}/cube-own.js`, 'rhoLo: 13.1,', 'rhoLo: 8,'), 'W7c'],
   ["the one fluid's walls stand where a hot liquid's would", () => edit(`${D}/cube-own.js`, 'isOne(T) ? Math.max(0.3, 9.2', 'false ? Math.max(0.3, 9.2'), 'W7b', 'weight'],
   // the own water's ice VI and ice VII
-  ["the pressed ices' molecules are shown lighter than they were run", () => edit(`${D}/cube-own.js`, 'Math.floor(0.99 * r)]), rhoHi', 'Math.floor(0.95 * r)]), rhoHi'), 'W7a'],
+  ["the pressed ices' molecules are shown lighter than they were run", () => edit(`${D}/cube-own.js`, 'Math.floor(0.995 * r)]), rhoHi', 'Math.floor(0.95 * r)]), rhoHi'), 'W7a'],
   ["the pressed liquid's molecules are shown heavier than they were run", () => edit(`${D}/cube-own.js`, 'heavy: push.map(([t, r]) => [t, Math.ceil(r + 10)])', 'heavy: push.map(([t, r]) => [t, Math.ceil(r + 100)])'), 'W7a'],
   ["the walls do not close on a pressed liquid", () => edit(`${D}/cube-own.js`, 'if (past > 0) { this.closing = CLOSING;', 'if (false) { this.closing = CLOSING;'), 'W7b', 'weight'],
   ["one hydrogen of each of a crystal's molecules is laid the wrong way round", () => edit(`${D}/cube-own.js`, '.map((q) => q.x.map((s) => [s[0], s[1], s[2] + up]))', '.map(({ x: [o, a, b] }) => [o, o.map((t, c) => 2 * t - a[c]), b].map((s) => [s[0], s[1], s[2] + up]))'), 'W7d'],

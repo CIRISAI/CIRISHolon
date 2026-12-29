@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # The page's long runs on a new sheet of the kernel's own water, shared over machines. Call it from the root of a
-# checkout that holds the sheet; play.mjs stands beside this script, wherever that is.
+# checkout that holds the sheet.
 #   bash cloud.sh first|then|page [I N]     the I-th of N shares of a part, 0 to N - 1; all of it where none is named
 #   bash cloud.sh first|then|page list [N]  names the runs, with their minutes and their share; starts none
 #   bash cloud.sh join FILE...              lays walked states of the molecules (runs/*.txt) into the checkout's own_runs.txt
-#   first   the molecules' states that the sheet still asks for, the engine's check, the own water's falls, its scenes
-#           past their ends at 15, 18 and 27 cells a side, and the dives into its two ices
+#   first   the molecules' states that the sheet still asks for, the engine's check, both waters' falls, the hardest
+#           falls of real water between faces at ten cold ends, both waters' scenes past their ends at 15, 18 and 27
+#           cells a side, and the dives into the two ices of both. Three of the falls stop, as they should, and end with
+#           1: falls_cold/205_push, 205_bare and 208_push_400
 #   page    the page in Chromium: browser.cjs on a server and on the one file, the other dives, the kept pictures
 #   then    after join: the smoke test and the planted faults. The faults called rest read no molecules' states, so
 #           ONLY=plants_rest runs them with the first two parts
@@ -36,9 +38,11 @@ dive() { local m="$1" f="$2"; shift 2; go "$m" 2 "shots/$f.txt" "$page/dive.cjs"
 case "$part" in
 first)
   while IFS= read -r name; do case "$name" in "ice V"*light) m=2.5;; "ice V"*) m=1.5;; ice*) m=1;; steam*) m=0.5;; water*) m=4.5;; *) m=6;; esac; go $m 1 "runs/${name// /_}.txt" "$page/own_runs.mjs" --only "$name"; done < <(node "$page/own_runs.mjs" --left)
-  go 1 1 check.txt "$live/check.mjs"; go 3 1 falls_own.txt "$live/falls.mjs" --water own
-  for r in "15 60 0.2" "18 60 0.35" "27 40 1.1"; do read -r n past m <<< "$r"; for s in water freeze boil triple ice6 ice7 sc; do go "$m" 1 "scenes/own_${n}_$s.txt" "$here/play.mjs" own "$n" "$past" "$s"; done; done
-  for s in ice6 ice7; do for z in phone wide; do go 1.5 2 "dives/${s}_own_$z.txt" "$page/dive.cjs" "$url" "$OUT/dives" --scene "$s" --part ice --only own --sizes "$z"; done; done ;;
+  go 1 1 check.txt "$live/check.mjs"; for w in own real; do go 3 1 "falls_$w.txt" "$live/falls.mjs" --water $w; done
+  for k in 205 208 209 210 212 214 215 216 218 220; do go 1.8 1 "falls_cold/${k}_push.txt" "$live/falls.mjs" 200 --water real --cold $k; go 1.8 1 "falls_cold/${k}_bare.txt" "$live/falls.mjs" 200 --water real --cold $k --no-push; done
+  for k in 208 209; do go 3.6 1 "falls_cold/${k}_push_400.txt" "$live/falls.mjs" 400 --water real --cold $k; go 3.6 1 "falls_cold/${k}_bare_400.txt" "$live/falls.mjs" 400 --water real --cold $k --no-push; done
+  for r in "15 60 0.2" "18 60 0.35" "27 40 1.1"; do read -r n past m <<< "$r"; for w in own real; do for s in water freeze boil triple ice6 ice7 sc; do go "$m" 1 "scenes/${w}_${n}_$s.txt" "$live/scenes.mjs" $w "$n" "$past" "$s"; done; done; done
+  for w in own real; do for s in ice6 ice7; do for z in phone wide; do go 1.5 2 "dives/${s}_${w}_$z.txt" "$page/dive.cjs" "$url" "$OUT/dives" --scene "$s" --part ice --only $w --sizes "$z"; done; done; done ;;
 then)
   go 6.3 1 smoke.txt "$site/smoke.mjs"
   for i in 0 1 2; do go 8 1 "plants_w7_$i.txt" "$live/plants.mjs" --share "$i/3" W7; go 3.5 1 "plants_rest_$i.txt" "$live/plants.mjs" --share "$i/3" rest; done ;;
@@ -54,7 +58,7 @@ esac
 shares="$(printf '%s\n' "${list[@]}" | LC_ALL=C sort -t$'\t' -k1,1nr -k3,3 | LC_ALL=C awk -F'\t' -v n="$([ "$I" = list ] && echo "${3:-1}" || echo "$N")" '{ b = 0; for (i = 1; i < n; i++) if (did[i] + 0 < did[b] + 0) b = i; did[b] += $1 * $2; print b "\t" $0 }')"
 if [ "$I" = list ]; then LC_ALL=C awk -F'\t' -v n="${3:-1}" '{ printf("share %s  %5.1f min  %s%s\n", $1, $2, $4, ($3 > 1 ? "  (Chromium)" : "")); m = $2 * ($3 > 1 ? 1.6 : 1); t += m; s[$1] += m } END { printf("%.0f minutes of one core in all; the shares:", t); for (i = 0; i < n; i++) printf(" %.0f", s[i]); print "" }' <<< "$shares"; exit 0; fi
 
-mkdir -p "$OUT/shots/file" "$OUT/dives" "$OUT/scenes" "$OUT/runs"
+mkdir -p "$OUT/shots/file" "$OUT/dives" "$OUT/scenes" "$OUT/runs" "$OUT/falls_cold"
 echo "sheet $(sha256sum < "$site/sheet6b.bin" | cut -d' ' -f1), commit $(git -c gc.auto=0 -c maintenance.auto=false rev-parse HEAD 2>/dev/null || echo none)" > "$OUT/sheet.txt"
 mine() { awk -F'\t' -v i="$I" -v c="$1" '$1 == i && $3 == c' <<< "$shares" | cut -f4-; }
 side() { local w; w="$(mine "$1")"; [ -z "$w" ] || printf '%s\n' "$w" | xargs -d '\n' -P "$2" -n 1 bash "$here/cloud.sh" run; }

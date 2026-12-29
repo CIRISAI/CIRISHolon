@@ -45,11 +45,13 @@ critical points and the sheets' SHA-256.
   the readings it was built from (`readings.json`, `pressed.json`). It writes `docs/water-cube/waters.js` and
   `docs/water-cube/sheet6b.bin`, and keeps the other three in `own/`. The sheet before it stands there too
   (`own/sheet5v.bin`, `own/sheet5v.json`): the gate of the new one reads the two side by side.
-- **Check:** `node check.mjs`, 60 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
+- **Check:** `node check.mjs`, 41 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
   is the page's smoke test, and `node plants.mjs` lays its 120 planted faults (`--share 0/4` to `3/4` side by side).
-- **Three measures:** `node falls.mjs` throws both waters against the walls under their most air, and tells how much of
-  the room over it the water takes. `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh.
-  `node slivers.mjs` tells what one very short beat does to the water, by its length.
+- **Four measures:** `node falls.mjs` throws both waters against the walls under their most air, and tells how much of
+  the room over it the water takes; `--cold K` throws one of them as it would go with the faces' cold end at K.
+  `node scenes.mjs own 27` plays the scenes past their ends, for either water and at any size.
+  `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh. `node slivers.mjs` tells what one very
+  short beat does to the water, by its length.
 - **New messages:** `init` carries `water`, and takes `pace` and `whole`. `{ t: 'pace', x }` takes 1, 5, 20, `'max'`,
   or `null` for the page's own asks by `add`. `{ t: 'draw', every, slice }` sets the least milliseconds between
   states. `{ t: 'play', goal, step }` is the page's clock: run to `goal` seconds of the water, and send a state at

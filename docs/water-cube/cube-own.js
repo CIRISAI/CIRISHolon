@@ -64,8 +64,8 @@ const besideOf = (T) => 1.5 + 0.034 * Math.max(0, T - 300);
 export const gapOf = (T, rho) => isOne(T) ? Math.max(0.3, 9.2 - (rho - 445) / 40 - 0.08 * (T - 667)) : besideOf(T) - (besideOf(T) + 4.6) * (1 - Math.exp(-Math.max(0, rho - light(T)) / (145 + 0.4 * Math.max(0, T - 450))));
 // Ice VI and ice VII: cells across and up, and the walls' push, kJ/mol a square angstrom. The module's own WALL gives
 // way by an angstrom under 6 GPa, and a wall of 300 by 0.13. k_column takes a side of 18.7 angstrom or more. A crystal
-// loosens from its two walls inward, so a tall box holds a hot one better: at 440 K and 1,650 kg/m3, on its melting
-// line, ice VII of 7 by 7 by 4 cells was lost in 12 ps, and 6 by 6 by 6 held.
+// loosens from its two walls inward, so a tall box holds a hot one better: at 440 K and 1,650 kg/m3 ice VII of 7 by 7
+// by 4 cells was lost in 12 ps, and 6 by 6 by 6 held.
 export const PRESSED = { VI: { reps: [4, 4, 3], wall: 300 }, VII: { reps: [6, 6, 6], wall: 300 } };
 // What the two walls stand closer than the crystal is high, angstrom. Fitted on walks of 4 to 6 ps in which the walls
 // followed the crystal's weight until it was the cell's (own_runs.mjs --squeeze reads such a place): nine of ice VI
@@ -81,10 +81,14 @@ function pressed(kind, T, rho) {
 // least and the most weight that was run, by the heat. rhoLo and rhoHi hold at every heat
 const iceEnd = SHEET.ice[2], last = SHEET.water[SHEET.water.length - 1], push = SHEET.pressed;
 const along = (L, T) => { let i = 1; while (i < L.length - 1 && T > L[i][0]) i++; const [a, u] = L[i - 1], [b, v] = L[Math.min(i, L.length - 1)]; return b > a ? u + (v - u) * (Math.min(b, Math.max(a, T)) - a) / (b - a) : v; };
-// ice VI and ice VII between the walls, as far as the sheet has them inside the page's sliders. Ice VII's range ends
-// `under` kelvins colder. At the last heat at which it stands, its melting place under the page's most air, 2 of its
-// 216 inner molecules left their sites within 12 ps
-const ofIce = (S, under = 0) => { const tHi = S.tHi - under; return { tLo: S.tLo, tHi, light: [...S.light.filter(([t]) => t < tHi), [tHi, along(S.light, tHi)]].map(([t, r]) => [t, Math.floor(0.99 * r)]), rhoHi: Math.ceil(1.01 * S.rhoHi) }; };
+// ice VI and ice VII between the walls, as far as the sheet has them inside the page's sliders: from half a percent
+// lighter than the sheet has them, for its light line is read to that. The walls cannot pull a crystal apart, and by
+// Newton's law alone ice VI at its lightest is heavier than on the sheet: 1% under it, at 205 K and 1,309 kg/m3, its
+// inside weighed 1,335, 2.0% over the cell. On its melting line ice VII loosens from its two walls inward: at 467,
+// 487 and 507 K there 44 to 75 of its 432 molecules left their sites within 12 ps, some of the inside among them. So
+// it is shown from `under` kelvins under that line on: the points of its light line from the least weight on are the
+// melting line's, and they are laid that much colder
+const ofIce = (S, under = 0) => { const turn = S.light.reduce((a, p) => (p[1] < a[1] ? p : a))[0]; return { tLo: S.tLo, tHi: S.tHi - under, light: S.light.map(([t, r]) => [t < turn ? t : t - under, Math.floor(0.995 * r)]), rhoHi: Math.ceil(1.01 * S.rhoHi) }; };
 export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), rhoLo: Math.floor(iceEnd[1] - 6), rhoHi: Math.ceil(SHEET.heavy + 5) },
   // the liquid: from beside its steam, to 565 K, up to beside its ice or under the page's most air. Hotter than 565 K
   // it was run under pressure alone, for there it is light only near its critical point
@@ -92,7 +96,7 @@ export const OWN_RANGES = { ice: { tLo: 205, tHi: Math.round(iceEnd[0] + 1.7), r
   steam: { tLo: 400, tHi: 640, rhoLo: 13.1, rhoHi: Math.ceil(1.05 * SHEET.dense) },
   // the one fluid: the scene's cells weigh 0.89 to 1.09 of their mean, and up to 1.29 under some 690 atm
   ...(F ? { fluid: { tLo: F.tLo, tHi: F.tHi, rhoLo: Math.floor(0.88 * F.rho), rhoHi: Math.ceil(1.32 * F.rho) } } : {}),
-  ...(SHEET.ice6 ? { ice6: ofIce(SHEET.ice6) } : {}), ...(SHEET.ice7 ? { ice7: ofIce(SHEET.ice7, 20) } : {}) };
+  ...(SHEET.ice6 ? { ice6: ofIce(SHEET.ice6) } : {}), ...(SHEET.ice7 ? { ice7: ofIce(SHEET.ice7, 40) } : {}) };
 // the range of a part of the cube, and the least and the most weight that was run at a heat
 export const rangeOf = (part, kind) => OWN_RANGES[part !== "ice" ? part : { Ih: "ice", VI: "ice6", VII: "ice7" }[ICE_OF[kind]]];
 export const leastAt = (R, T) => (R.light ? along(R.light, T) : R.rhoLo), mostAt = (R, T) => (R.heavy ? along(R.heavy, T) : R.rhoHi);

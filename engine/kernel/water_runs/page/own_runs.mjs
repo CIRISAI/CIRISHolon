@@ -53,7 +53,8 @@
 // pressure. Each is run at the corners of its range and in the middle. At its lightest a crystal is nearest to its
 // melting, and there it is walked for LAST ps: a flatter box of ice VII, 7 by 7 by 4 cells, held for 5 ps at 440 K
 // and 1,650 kg/m3 and lost its crystal from the walls inward in 12. In the box of 6 by 6 by 6 cells the three layers
-// at each wall go on loosening for 20 ps and more, and the inside stays (--look; REPORT.md, section 17).
+// at each wall go on loosening for 20 ps and more, and the inside stays (--look; REPORT.md, section 17). On its
+// melting line ice VII missed these bars at three heats, so its range begins 40 K under that line (section 18).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const site = new URL('../../../../docs/water-cube/', import.meta.url), at = (f) => fileURLToPath(new URL(f, site));

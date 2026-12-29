@@ -299,7 +299,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
         },
@@ -307,7 +307,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
         },
@@ -333,7 +333,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "**The five ledgers read 0 at the end of every run of the check**"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
         },
@@ -367,7 +367,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
         }
@@ -384,7 +384,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page with the final law's sheet, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`); the 6 that touch what was changed since run on the page as it stands, all 6 caught (`water_runs/page/shots/cube_port_plants_tow.txt`) |"
         }
@@ -399,7 +399,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
+            "value": "c02f315151160fb5dbcd710ac04e05472e845538bb8edc023ecc36b7901d8033"
           },
           "quote": "| `node engine/kernel/live5h/plants.mjs` | 101 planted faults, all caught |"
         }
@@ -478,7 +478,7 @@
     "That the zoom is the kernel's scene. A second kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the cube's cells by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene.",
     "That the page loads the engine on single ticks (kernel_s5f.wasm), on which the three certificates are read. It stands beside the page. The page runs kernel_s6c.wasm, the same flow by the cells' own beats, where what slips from layer to layer takes its motion along and a cell open to the air stands at the air's push.",
     "That real water's table is the kernel's. It is published values, read through two packages. The own water's table is the kernel's walks under its final law, and past their reach the functions fitted to them, carried on.",
-    "That the own water is real water. Under 1 atm its ice melts 4.6 K under real water's and its liquid boils 1.1 K over it, and near 300 K its liquid swells by 62% too much as it warms. Under 50,000 atm its ice VII melts colder than the 510 K that measurements give. Its weight at 300 K is good to about 4 kg/m³. The page prints each miss beside the real number.",
+    "That the own water is real water. Under 1 atm its ice melts 4.6 K under real water's and its liquid boils 1.1 K over it, and near 300 K its liquid swells by 62% too much as it warms. Under 50,000 atm its ice VII melts at 488 K, 22 K under the 510 that measurements give. At 3.5 GPa its table has it 34 K too cold, and at 2.5 GPa its walks show no melting place. Its weight at 300 K is good to about 4 kg/m³. The page prints each miss beside the real number.",
     "That real water's ice VII on the page is measured. It is a published computer model, 4.4% lighter at 300 K and 50,000 atm than X-rays read, and the page says so.",
     "That every read of real water's table is answered. Thrown about between faces at 209 K, its slider's cold end, under 50,000 atm and three gravities, at 15 cells a side, its spray makes 96,705 reads that leave the table in 200 s with the page's Push at each turn, and 148,016 without it. The page counts them, and nothing is refused in those 200 s. A cell whose read is lost can pack: none does there, and between faces at 208 K, with the Push, up to 3 of the 3,375 cells do, the heaviest 42,901 kg/m³, and the cube stops at 217.5 s.",
     "That the own water's molecules in the zoom are the sheet's walk. The sheet's walks spread each molecule about its place for the quantum motion of its atoms; the page's box is walked at classical places, 0.7 to 4.5% heavier in the liquid beside its steam, and is a few nanometres wide.",

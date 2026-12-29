@@ -1,0 +1,8 @@
+file:///home/user/CIRISHolon/engine/kernel/water_runs/ring7b/on7.mjs:8
+if (from === name || !existsSync(at0)) throw new Error(`no first stage ${at0}`);
+                                             ^
+
+Error: no first stage n52/k5_510.json
+    at file:///home/user/CIRISHolon/engine/kernel/water_runs/ring7b/on7.mjs:8:46
+
+Node.js v22.24.0

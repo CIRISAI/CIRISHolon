@@ -1,0 +1,1 @@
+v10_310b: front6, 960 waters, 310 K, 1 GPa, a 6.2036 c 5.7154, 4 x 4 x 3 x 2, seed 405, 5 fs, spread, settled 1 ps

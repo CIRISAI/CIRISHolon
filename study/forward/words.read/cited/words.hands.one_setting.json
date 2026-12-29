@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.hands.one_setting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T22:54:07+00:00",
+ "says": "With the corners' own hands exactly one of the 65,536 settings of the second weak bit makes the sixteen words a family of the Standard Model, colours included. In it the product of a word's five signs is the hand of its corner. The paper's rule, a product of +1 for every word, leaves two anomaly sums there: 2592 for the cube of 12 Y, and −24 for 12 Y over the doublets.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerHands.lean hand_reading, hand_reading_mirror, product_is_the_hand, written_once, paper_rule_sums, hand_rule_sums"
+ },
+ "when": "A corner's hand is the sign of the determinant of the matrix that turns a small momentum into the beat's three parts there, over the beat's own sign. A state of hand minus is written as its antiparticle. The three corner bits are the colour's and the fourth sign is the beat bit, as in the paper. Where all sixteen have one hand the paper's rule is the one setting, as its theorem says: the two agree at the origin and at the far corner and part at the six coloured corners. The theorem says which rule fits the hands, and nothing of which one the walk takes. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822"
+    },
+    "at": "CIRISAI/CIRISHolon cf9ac4f84ad271df84765cbeb9f6411cdacc91ca lean/CIRISHolon/CornerHands.lean"
+   },
+   "how": "hand_reading, hand_reading_mirror, product_is_the_hand, written_once, rules_agree, paper_rule_sums, hand_rule_sums and paper_rule_no_family, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the hands"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "a word's charges, and the paper's parity"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_9"
+   },
+   "how": "the family that the settings are held to"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "hand_reading",
+  "label": "CIRISHolon.CornerHands"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.goal.related.words_hands_read_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.goal"
+ },
+ "relation": "related",
+ "to": {
+  "record": "words.hands.read_owed"
+ },
+ "because": "That question asks which rule the walk's read takes, and names a read whose form is fixed before it is run. This fixes the form: the engine's reader in the library's weak read, beside the corner."
+}

@@ -14,9 +14,9 @@ export function times(a, b) { const o = new Float32Array(16); for (let c = 0; c 
 // ---- how each world is lit. Colours are light, not paint: they may go over one.
 const SKIES = {
   space: { up: [0.012, 0.018, 0.05], side: [0.02, 0.03, 0.08], down: [0.008, 0.01, 0.03], sun: [-0.62, -0.42, 0.66], light: [3.4, 3.15, 2.8], fill: [0.1, 0.14, 0.26], stars: 1, cloud: 0, dim: [0.2, 0.062, 0.03], milk: [0.02, 0.16, 0.3], land: [0, 0], earth: [0, 0, 0] },
-  dusk: { up: [0.035, 0.07, 0.26], side: [0.95, 0.36, 0.25], down: [0.16, 0.13, 0.28], sun: [-0.74, 0.34, 0.36], light: [2.3, 1.15, 0.6], fill: [0.12, 0.17, 0.4], stars: 0, cloud: 0.55, dim: [0.3, 0.1, 0.06], milk: [0.05, 0.16, 0.28], land: [2, 3], earth: [0.8, 0.86, 1.0] },
+  dusk: { up: [0.012, 0.05, 0.2], side: [0.36, 0.26, 0.42], down: [0.07, 0.1, 0.22], sun: [-0.66, 0.5, 0.44], light: [1.7, 1.12, 0.82], fill: [0.1, 0.19, 0.42], stars: 0, cloud: 0.4, dim: [0.3, 0.1, 0.06], milk: [0.05, 0.16, 0.28], land: [2, 3], earth: [0.74, 0.84, 1.0] },
   day: { up: [0.09, 0.32, 0.78], side: [0.62, 0.82, 0.96], down: [0.6, 0.56, 0.5], sun: [-0.5, -0.3, 0.8], light: [3.0, 2.75, 2.35], fill: [0.4, 0.56, 0.78], stars: 0, cloud: 1, dim: [0.28, 0.055, 0.036], milk: [0.02, 0.27, 0.34], land: [-0.2, 1], earth: [0.72, 0.5, 0.34] },
-  cove: { up: [0.04, 0.24, 0.66], side: [0.56, 0.8, 0.9], down: [0.4, 0.52, 0.5], sun: [-0.3, -0.62, 0.6], light: [3.1, 2.7, 2.1], fill: [0.36, 0.52, 0.72], stars: 0, cloud: 0.9, dim: [0.24, 0.045, 0.04], milk: [0.015, 0.3, 0.32], land: [9.4, 2], earth: [0.004, 0.15, 0.21] },
+  cove: { up: [0.02, 0.2, 0.66], side: [0.46, 0.74, 0.9], down: [0.4, 0.52, 0.5], sun: [-0.3, -0.62, 0.6], light: [3.1, 2.7, 2.1], fill: [0.36, 0.52, 0.72], stars: 0, cloud: 0.9, dim: [0.24, 0.045, 0.04], milk: [0.015, 0.3, 0.32], land: [9.4, 2], earth: [0.004, 0.15, 0.21] },
 };
 
 const HEAD = `#version 300 es
@@ -28,7 +28,7 @@ uniform vec3 skyUp, skySide, skyDown, sun, light, fill, dim, milk; uniform float
 uniform sampler2DShadow tShade; uniform sampler2D tTop; uniform vec4 hotAt[6], globe; uniform vec3 hotIs[6]; uniform int hots;
 float hash(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
 float noise(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
-vec3 sky(vec3 d){ float h=d.z; if(h<=0.) return mix(skySide,skyDown,pow(-h,.4)); vec3 c=mix(skySide,skyUp,pow(h,.55)); if(cloud>0.&&h>.015){ vec2 p=d.xy/(h+.16)*1.15; float n=noise(vec3(p,clock*.012))*.6+noise(vec3(p*2.4,4.+clock*.02))*.28+noise(vec3(p*5.3,9.))*.12; c=mix(c,fill*.5+light*.27,smoothstep(.54,.76,n)*smoothstep(.03,.24,h)*cloud*.85); } return c; }
+vec3 sky(vec3 d){ float h=d.z; if(h<=0.) return mix(skySide,skyDown,pow(-h,.4)); vec3 c=mix(skySide,skyUp,pow(h,.4)); if(cloud>0.&&h>.015){ vec2 p=d.xy/(h+.16)*1.15; float n=noise(vec3(p,clock*.012))*.6+noise(vec3(p*2.4,4.+clock*.02))*.28+noise(vec3(p*5.3,9.))*.12; c=mix(c,fill*.5+light*.27,smoothstep(.54,.76,n)*smoothstep(.03,.24,h)*cloud*.85); } return c; }
 vec3 skySun(vec3 d){ float s=max(dot(d,sun),0.); if(stars>.5) return vec3(.1,.16,.3)+light*(smoothstep(.1,.95,s)*.34+pow(s,60.)*.5)+vec3(.1,.34,.7)*pow(max(0.,-d.z*.5+.5),2.)*.5; return sky(d)+light*(pow(s,900.)*9.+pow(s,60.)*.18+pow(s,6.)*.05); }
 vec3 around(vec3 n){ return mix(mix(skyDown,skySide,.35),fill,clamp(n.z*.5+.5,0.,1.)); }
 vec3 sunSpot(vec3 x){ vec4 p=toSun*vec4(x,1.); return p.xyz*.5+.5; }
@@ -112,9 +112,11 @@ float far_(vec2 u){ float d=texture(tDepth,u).r; return clip.x*clip.y/(clip.y-d*
 struct Skin { vec3 n; float z; float on; };
 Skin skin(sampler2D t, vec2 u){ vec4 w=texture(t,u); Skin s; s.on=smoothstep(.35,.8,w.a); if(w.a<.02){ s.n=vec3(0,0,1); s.z=1e4; s.on=0.; return s; } s.n.xy=w.xy/w.a; s.n.z=sqrt(max(.02,1.-dot(s.n.xy,s.n.xy))); s.n=normalize(s.n); s.z=w.z/w.a; return s; }
 vec3 place(vec2 u, float z){ return (iV*vec4((u*2.-1.)*tan_*z,-z,1.)).xyz; }
-vec3 iceOver(vec3 back, vec2 u, Skin s, float thick, bool wet){ vec3 X=place(u,s.z), n=mat3(iV)*s.n, v=normalize(eye-X); vec3 q=X*1.3; n=normalize(n+.13*(vec3(noise(q),noise(q+7.),noise(q+13.))-.5)); float nv=max(dot(n,v),0.); vec3 su=sunAt(X,n), em=embers(X,n); float wrap=max(0.,dot(n,sun)*.6+.4);
-  float veil=noise(X*.55+2.*noise(X*.31)), vein=smoothstep(.6,.78,veil); vec3 thru=back*exp(-vec3(.34,.085,.04)*thick*.9); vec3 deep=vec3(.09,.36,.56)*(around(n)*.9+su*(.22+.5*pow(max(dot(-v,sun),0.),2.))+em*.9); vec3 frost=vec3(.8,.9,.98)*(around(n)*.62+su*wrap*.34+em*.8);
-  vec3 c=mix(thru,deep,clamp(1.-exp(-thick*.2),0.,.72)); c=mix(c,frost,clamp(vein*.5+.12+.3*exp(-thick*.8),0.,.8)); float F=(wet?.01:.035)+(wet?.25:.965)*pow(1.-nv,4.); vec3 r=reflect(-v,n), h=normalize(v+sun); c=mix(c,skySun(r),F*.9); c+=su*(pow(max(dot(n,h),0.),220.)*(wet?.4:3.2)+pow(max(dot(n,h),0.),22.)*.16); c+=em*pow(1.-nv,2.)*.5; float g=hash(floor(X*6.)); c+=su*step(.994,g)*pow(max(dot(n,h),0.),3.)*1.2; return c; }
+// ice: clear enough to see through where it is thin, milky and blue where it is thick, with frost on what looks up and a bright rim
+vec3 iceOver(vec3 back, vec2 u, Skin s, float thick, bool wet){ vec3 X=place(u,s.z), n=mat3(iV)*s.n, v=normalize(eye-X); vec3 q=X*1.3; n=normalize(n+.16*(vec3(noise(q),noise(q+7.),noise(q+13.))-.5)); float nv=max(dot(n,v),0.); vec3 su=sunAt(X,n), em=embers(X,n); float wrap=max(0.,dot(n,sun)*.65+.35), behind=max(dot(-v,sun),0.);
+  float veil=noise(X*.55+2.*noise(X*.31)), vein=smoothstep(.56,.74,veil); vec3 room=around(n); vec3 thru=back*exp(-vec3(.42,.1,.05)*thick); vec3 deep=vec3(.1,.42,.62)*(room*1.15+su*(.3+.55*behind*behind)+em*1.1)+vec3(.02,.06,.09)*dot(light,vec3(.12)); vec3 frost=vec3(.84,.93,1.)*(room*.95+su*wrap*.5+em*.95);
+  vec3 c=mix(thru,deep,clamp(.34+.5*(1.-exp(-thick*.34)),0.,.86)); float top_=smoothstep(.25,.9,n.z); c=mix(c,frost,clamp(vein*.34+.2+.42*top_+.18*exp(-thick*.7),0.,.86)); float rim=pow(1.-nv,2.2); c+=(room*.75+su*(.12+.5*behind))*rim*(wet?.25:.8);
+  float F=(wet?.01:.035)+(wet?.2:.42)*pow(1.-nv,4.); vec3 r=reflect(-v,n), h=normalize(v+sun); c=mix(c,skySun(r),F); c+=su*(pow(max(dot(n,h),0.),220.)*(wet?.4:3.4)+pow(max(dot(n,h),0.),22.)*.2); c+=em*pow(1.-nv,2.)*.5; float g=hash(floor(X*6.)); c+=su*step(.994,g)*pow(max(dot(n,h),0.),3.)*1.2; return c; }
 void main(){ vec4 w0=texture(tSum,uv); float zs=far_(uv); Skin wa=skin(tWater,uv), ic=skin(tIce,uv); vec3 c=texture(tScene,uv).rgb; float glare=0.;
   if(wa.z>zs+.05) wa.on=0.; if(ic.z>zs+.05) ic.on=0.; bool iceFirst=ic.on>0.&&ic.z<wa.z+.12;
   vec2 u=uv; float tw=w0.r, ti=w0.g;
@@ -146,6 +148,10 @@ const BRIGHT_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 px; out v
 const BLUR_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 way; out vec4 o; void main(){ vec3 c=texture(t,uv).rgb*.227; c+=(texture(t,uv+way*1.385).rgb+texture(t,uv-way*1.385).rgb)*.316; c+=(texture(t,uv+way*3.231).rgb+texture(t,uv-way*3.231).rgb)*.07; o=vec4(c,1.); }`;
 const LAST_F = HEAD + `in vec2 uv; uniform sampler2D t, tGlow, tGlow2; uniform float clock, bright; out vec4 o; vec3 film(vec3 x){ x*=.72*bright; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
 void main(){ vec3 c=texture(t,uv).rgb+texture(tGlow,uv).rgb*.42+texture(tGlow2,uv).rgb*.5; c=film(c); c=pow(c,vec3(1./2.2)); vec2 q=uv-.5; c*=1.-.32*dot(q,q); float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); o=vec4(c+(g-.5)/255.,1.); }`;
+
+const EVEN_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 px; out vec4 o; float lum(vec3 c){ return dot(c,vec3(.3,.59,.11)); }
+void main(){ vec3 m=texture(t,uv).rgb; float a=lum(textureOffset(t,uv,ivec2(-1,-1)).rgb),b=lum(textureOffset(t,uv,ivec2(1,-1)).rgb),c=lum(textureOffset(t,uv,ivec2(-1,1)).rgb),d=lum(textureOffset(t,uv,ivec2(1,1)).rgb),e=lum(m); float lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d))); if(hi-lo<max(.03,hi*.1)){ o=vec4(m,1.); return; }
+  vec2 w=vec2(-((a+b)-(c+d)),(a+c)-(b+d)); float k=1./(min(abs(w.x),abs(w.y))+max((a+b+c+d)*.03,.008)); w=clamp(w*k,-8.,8.)*px; vec3 p=.5*(texture(t,uv+w*(1./3.-.5)).rgb+texture(t,uv+w*(2./3.-.5)).rgb), q=p*.5+.25*(texture(t,uv-w*.5).rgb+texture(t,uv+w*.5).rgb); float l=lum(q); o=vec4(l<lo||l>hi?p:q,1.); }`;
 
 const glow_of = T => { const e = Math.min(1.4, Math.max(0, (T - 760) / 1000)) ** 1.7 * 26; return [e, e * Math.min(0.42, Math.max(0, (T - 960) * 0.00026)), e * Math.min(0.2, Math.max(0, (T - 1650) * 0.00012))]; };
 export class Draw {
@@ -248,7 +254,7 @@ export class Draw {
 
     // glow, then the screen
     const g1 = this.picture('glow1', qw, qh, 'hdr'), g2 = this.picture('glow2', qw, qh, 'hdr'), e1 = this.picture('glow3', half(W, 12), half(H, 12), 'hdr'), e2 = this.picture('glow4', half(W, 12), half(H, 12), 'hdr'); this.into(g1); this.use('bright', QUAD, BRIGHT_F); this.set({ px: [1 / W, 1 / H] }); this.bind({ t: J }); this.fill(); const blur = (a, b, d) => { this.into(b); this.use('blur', QUAD, BLUR_F); this.set({ way: d }); this.bind({ t: a }); this.fill(); }; blur(g1, g2, [1 / qw, 0]); blur(g2, g1, [0, 1 / qh]); blur(g1, e1, [0, 0]); blur(e1, e2, [1.4 / e1.w, 0]); blur(e2, e1, [0, 1.4 / e1.h]); blur(e1, e2, [2.6 / e1.w, 0]); blur(e2, e1, [0, 2.6 / e1.h]);
-    this.into(null); this.use('last', QUAD, LAST_F); this.set({ clock: this.time, bright: w.sky === 'space' ? 1.1 : 1 }); this.bind({ t: J, tGlow: g1, tGlow2: e1 }); this.fill();
+    const plain = this.picture('plain', W, H, 'plain'); this.into(plain); this.use('last', QUAD, LAST_F); this.set({ clock: this.time, bright: w.sky === 'space' ? 1.1 : 1 }); this.bind({ t: J, tGlow: g1, tGlow2: e1 }); this.fill(); this.into(null); this.use('even', QUAD, EVEN_F); this.set({ px: [1 / W, 1 / H] }); this.bind({ t: plain }); this.fill();
   }
   hottest(T, news) {
     const all = []; for (let q = 0; q < T.length; q += PER_THING) if (T[q + 10] > 780) { const c = glow_of(T[q + 10]), k = T[q + 2] ** 2 * 1.5; all.push([T[q + 3], T[q + 4], T[q + 5], T[q + 2] ** 2 * 0.8, c.map(v => v * k)]); } if (news.tool?.name === 'torch') all.push([...news.tool.x.map((v, a) => v + (this.w.pull ? 0 : a === 2 ? 2 : 0)), 3, [34, 13, 3.4]]);

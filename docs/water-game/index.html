@@ -103,6 +103,7 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 
 /* a phone on its side: everything in one row at the bottom */
 @media (max-height: 520px) and (min-width: 560px) {
+  #worlds { width: min(720px, calc(100vw - 32px)); } #worldList { grid-template-columns: repeat(4, 1fr); }
   #tray { display: grid; grid-template-columns: minmax(230px, 300px) 1fr; align-items: center; padding-top: 4px; } #tray > * { margin: 0; max-width: none; } #dial, #job { min-height: 0; padding-right: 0; } #heat { height: 34px; } #sizes button { height: 34px; width: 38px; }
   #dare { left: auto; right: calc(120px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); max-width: 300px; } #tools { grid-template-columns: 1fr 1fr; }
 }

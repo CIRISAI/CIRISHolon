@@ -73,3 +73,17 @@ fn j_a_push_is_kept() {
         for a in 0..3 { assert!((q[a] - p[a] - j[a] as f64).abs() < 1., "push"); assert!((u[a] - t[a] - want[a]).abs() < if ice { 700. } else { 3. }, "turning"); } // ice: its parcels' own small turning is in its table and not in this sum
     }
 }
+#[test]
+fn k_a_globe_of_water_swings_and_a_wave_runs_round_it() {
+    let globe = |up: f32| { let mut s = Splash::new(56, 56, 56, 0, 8).unwrap(); s.set_pull([28., 28., 28., 14.], 98.); s.world.push(Part { a: [28.; 3], kind: 0, b: [0.; 3], r: 9. }); s.lay(); s.set_part(SMAX - 1, 0, Part { a: [28., 28., 28. + up], kind: 0, b: [0.; 3], r: 14. }); s.fill(WATER, 0, 293., 0.3); s };
+    // laid 0.8 of a cell off the middle of the pull it swings to and fro: potential flow round a core that stands still, a = 14, b = 9, n = 1
+    let swing = std::thread::spawn(move || { let mut s = globe(0.8); let (mut last, mut cross) = (1f64, vec![]); for f in 0..330 { let z = s.px[..s.n].iter().map(|p| p[2] as f64 - 28.).sum::<f64>() / s.n as f64; if (z > 0.) != (last > 0.) { cross.push((f as f64 - z / (z - last)) / 60.); } last = z; s.step(DT); }
+        let q = (9f64 / 14.).powi(3); let want = std::f64::consts::TAU / (98. / 14. * 2. * (1. - q) / (2. + q)).sqrt(); (2. * (cross[cross.len() - 1] - cross[0]) / (cross.len() - 1) as f64, want) });
+    // a cap of water let go on top of it: when is the sea highest at each 20 degrees from there, before the wave has come back?
+    let mut s = globe(0.); for _ in 0..240 { s.step(DT); }
+    let high = |s: &Splash| { let mut n = [0f64; 9]; for p in &s.px[..s.n] { let x = [p[0] as f64 - 28., p[1] as f64 - 28., p[2] as f64 - 28.]; let r = (x[0] * x[0] + x[1] * x[1] + x[2] * x[2]).sqrt(); n[(((x[2] / r).acos() / std::f64::consts::PI * 9.) as usize).min(8)] += 1.; } let edge = |b: usize| (b as f64 / 9. * std::f64::consts::PI).cos(); let mut h = [0f64; 9]; for b in 0..9 { h[b] = (3. * n[b] / 8. / (std::f64::consts::TAU * (edge(b) - edge(b + 1))) + 729.).cbrt(); } h };
+    let rest = high(&s); s.set_part(SMAX - 1, 0, Part { a: [28., 28., 43.], kind: 0, b: [0.; 3], r: 5.5 }); s.fill(WATER, 0, 293., 0.3); let mut top = [(0f64, 0f64); 9]; for f in 0..150 { let h = high(&s); for b in 0..9 { if h[b] - rest[b] > top[b].0 { top[b] = (h[b] - rest[b], f as f64 / 60.); } } s.step(DT); }
+    println!("the crest by the angle from the cap: {}", top[2..].iter().enumerate().map(|(b, t)| format!("{} deg {:.2} cells at {:.2} s", 20 * b + 50, t.0, t.1)).collect::<Vec<_>>().join(", "));
+    for b in 3..8 { assert!(top[b].1 > top[b - 1].1, "the crest runs away from the cap"); } assert!(top[8].0 > 1.4 * top[4].0, "it meets itself at the far side"); assert_eq!(s.owed(), 0);
+    let (got, want) = swing.join().unwrap(); println!("the globe's swing takes {got:.2} s, potential flow {want:.2}"); assert!((got / want - 1.).abs() < 0.05);
+}

@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number: $33.3610$ \\\\ Freedom: none \\\\ Measured: $33.45 \\pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \\pm 0.90$) \\\\ As registered or reported: consistent; the registration scores no hit below 0.5 \\% precision",
+ "says": "Number: $33.3610$ \\\\ Freedom: none \\\\ Measured: $33.32 \\pm 0.90$ (NuFIT 6.1) \\\\ As registered or reported: consistent; the registration scores no hit below 0.5 \\% precision",
  "about": {
   "what": "world",
   "name": "Prediction 5.15 (Ratio of the neutrino gaps)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 5fe8c6a1, line 1570, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at e541c86f, line 1570, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1570, {#pred:5.15}"
     }
@@ -44,8 +44,20 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
+     "path": "conformance/ERRATA_2026-12-20.md",
      "at": "the document"
     }
    },

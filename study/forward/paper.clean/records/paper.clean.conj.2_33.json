@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Conjecture 2.33 (The price's closed form)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 5fe8c6a1, line 772, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at e541c86f, line 772, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "5fe8c6a16bdd058f20aaa95fe2305b08dadbde1d",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 772, {#conj:2.33}"
     }

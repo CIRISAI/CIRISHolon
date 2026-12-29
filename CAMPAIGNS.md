@@ -1892,6 +1892,11 @@ nothing of it is built. It is to stand on S6a (`engine/kernel/briefs/TOW.md`, `e
 beat with one rule more: what the slip of steam and denser water moves from layer to layer takes its motion along.
 Without it a film of water over the ice of the kernel's own water ran away to 4,682 m/s, and the page's Triple point
 stopped at 45 s; with it the same scene stays under 28 m/s and plays on.
+Water at the size of a pool is S8a (`engine/kernel/briefs/SPLASH.md`, `engine/kernel/S8A_RESULTS.md`), a module of
+its own beside the cube's: parcels of water on a grid of cells 10 cm wide. Things float in it and stand in its way,
+ice breaks and melts, heat goes into one spot, water is poured in and let out, waves curl over and break, and froth
+makes the water lighter. `docs/water-game/` is a phone game on it: a planet of water, an ice garden, a pool and a
+breaking wave. The flow is a declared model and no result of a walk. Owed: a step's time on a phone.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
 its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins
@@ -1916,8 +1921,9 @@ carries the tiers as statements `holonc` checks (`standard/registry/`): S5a as `
 `kernel.water_rule` and S5m as `kernel.water_ground`, each naming its module and each certificate citing its record by
 digest and, where a CI gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and
 S5m's as `kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored
-at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases`, S5f as `kernel.water_flow` and S5k's bench as
-`kernel.water_bench`, builds that name no stake; and the page as `page.water_cube`, measured, with certificates for
+at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases`, S5f as `kernel.water_flow`, S5k's bench as
+`kernel.water_bench` and S8a as `kernel.water_parcels`, builds that name no stake; the game as `page.water_game`,
+measured; and the page as `page.water_cube`, measured, with certificates for
 the pinned states by bits, for the ledgers at 0 and for the cost at its first side. A kernel stake's frozen bytes are
 in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns and are named
 where they land: momentum on the composite's faces (149), a law between two coarse elements and a certificate across a

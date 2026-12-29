@@ -1,6 +1,8 @@
 // The drawing (WebGL2). Water and ice are drawn from their parcels: every parcel lays a small ball into a picture of
 // distances, that picture is smoothed, and light is bent, dimmed and mirrored at the smooth surface it gives (van der Laan,
 // Green and Sainz 2009; the smoothing keeps edges as Truong and Yuksel 2018 do). Things are round-cornered boxes and balls.
+// The hash behind the noise is from "Hash without Sine", copyright 2014 David Hoskins, MIT License. The curve that folds
+// the light into what a screen shows is Krzysztof Narkowicz's, "ACES Filmic Tone Mapping Curve" (2016).
 import { SHAPES, MEASURED, MATERIALS, KINDS, TOOLS } from './stuff.js';
 import { PER_THING } from './side.js';
 

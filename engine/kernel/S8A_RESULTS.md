@@ -66,7 +66,7 @@ spread on the buttons leave the page as large as it was (`node docs/water-game/c
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 135 of 135 on the page.
+`node docs/water-game/smoke.mjs --plants`: 139 of 139 on the page.
 
 ## The first measurements
 

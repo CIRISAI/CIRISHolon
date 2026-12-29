@@ -25,7 +25,7 @@ cube's water cannot do. Each line has its answer here, read on the referee:
 | heat goes through whole faces | four spots that heat or cool, and things with a temperature of their own | a cold spot freezes 6,517 parcels round a nickel ball on the floor, and the ice lifts it 3.2 cells |
 | a cell is 105 m wide, so no wave curls over | a cell is 10 cm, and a wall that pushes makes the wave | over a reef 30 columns hold water over air over water at one moment |
 | the water does not feel the froth | a parcel's air lightens its cell in the pressure's equation | a ball of half the water's weight lies 1.21 cells deeper in water that holds half its volume of air |
-| a fresh pool is even to the last bit | a die lays each parcel a little off its place, so each pool is laid a little differently | two starts of the die give two pools, and one start gives the same bits twice |
+| a fresh pool is even to the last bit | a die lays each parcel a little off its place, so a fresh pool is not even; a host that throws the die first gets another pool | two starts of the die give two pools, and one start gives the same bits twice |
 
 Beyond the list: ice that breaks where it is struck, melts through, comes apart and freezes together; hot things that
 boil the water at their skin along the boiling curve, with a film of steam when they are red; a pull to a middle, so the
@@ -343,9 +343,10 @@ referee.
 (shapes, materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what
 fingers ask, steps, and judges the dares), `side-worker.js` (runs it beside the page), `draw.js` (WebGL2), `game.js` (fingers,
 menus, clock), `sound.js` (every sound made from numbers), a font with its licence, four pictures of the worlds made by the
-page's own drawing, a manifest with two icons, `kernel_s8a.wasm`, and the tests: `smoke.mjs` with `players.mjs` (a hand for
-each dare, and a die that plays for ten minutes) and `browser.mjs` (a stand-in for a browser, in which `game.js` itself is
-played), and `chromium.cjs`, which opens the page in a real Chromium. It loads nothing from elsewhere.
+page's own drawing, a manifest with two icons, a picture for a link that is sent, `kernel_s8a.wasm`, and the tests:
+`smoke.mjs` with `players.mjs` (a hand for each dare, and a die that plays for ten minutes) and `browser.mjs` (a stand-in for
+a browser, in which `game.js` itself is played), and `chromium.cjs`, which opens the page in a real Chromium. It loads nothing
+from elsewhere.
 
 - **The clock.** The worker makes a step for each 1/60 s of the page's clock. On a phone that takes longer than a frame for a
   step the water runs slower. When the first 45 answers of a world with 8 parcels a cell show over 15 ms a step, the page lays
@@ -421,7 +422,7 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
 test). They stand in `plants8a.json` with the test that convicts each. `plants8a_ref.mjs` puts twenty into the referee, and
-the page has 135 of its own, `smoke.mjs --plants`.
+the page has 139 of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 

@@ -5,7 +5,8 @@
 //   node docs/water-game/smoke.mjs --plants         puts one fault at a time into a copy of the page: each must turn a line red
 //   --kernel file.wasm    plays another module than the page's own; --line 5 runs that line alone
 //
-// files    1 the page's files are here, every id that its scripts ask for is in it, and it asks nothing of another host.
+// files    1 the page's files are here, every id that its scripts ask for is in it, it asks nothing of another host, and a
+//              link that is sent to a friend has its words and its picture.
 //          2 its module is engine/kernel's, byte for byte, the one pinned there; it takes nothing from its host, and every
 //            call the page makes of it is one of its exports.
 // stuff    3 what stuff.js keeps of each shape is what the shape's parts give; nothing is thrown hotter than its stuff
@@ -50,8 +51,12 @@ function files() {
   const html = text('index.html'), scripts = fs.readdirSync(here).filter(f => /\.js$/.test(f)), all = scripts.map(text).join('\n'), lost = [], bare = all.replace(/^\s*\/\/.*$/gm, '');
   const ids = [...new Set([...bare.matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1]))]; for (const i of ids) if (!html.includes(`id="${i}"`)) lost.push(`no element #${i}`);
   const asked = [...new Set([...html.matchAll(/(?:src|href)="([\w./-]+)"/g), ...html.matchAll(/url\(["']?([\w./-]+)["']?\)/g), ...bare.matchAll(/(?:from|import|URL\()\s*\(?'(\.[^']+)'/g)].map(m => m[1]).concat(JSON.parse(text('manifest.json')).icons.map(i => i.src)))]; for (const f of asked) if (!fs.existsSync(path.join(here, f))) lost.push(`no file ${f}`);
-  const far = [...(html.replace(/<a\s[^>]*>/g, '') + bare).matchAll(/https?:\/\/[^\s"'`)<]+/g)].map(m => m[0]).filter(u => !u.startsWith('http://www.w3.org/')); for (const u of far) lost.push(`asks ${u}`);
-  line(ids.length > 20 && asked.length > 5 && !lost.length, `1 the page has its ${ids.length} elements and its ${asked.length} files, and asks nothing of another host${and(lost)}`);
+  // what a chat app reads of a link that is sent: this page's own address, its name, and a picture that is here, small enough and as large as it says. The page itself asks for none of it
+  const HOME = 'https://cirisai.github.io/CIRISHolon/water-game/', told = /<a\s[^>]*>|<meta\s[^>]*>|<link rel="canonical"[^>]*>/g, says = n => html.match(new RegExp(`<meta (?:name|property)="${n}" content="([^"]*)">`))?.[1] || '', card = says('og:image'), shot = path.join(here, card.replace(HOME, ''));
+  for (const u of [html.match(/<link rel="canonical" href="([^"]*)">/)?.[1], says('og:url')]) if (u !== HOME) lost.push(`a sent link leads to ${u}`); if (says('og:title') !== html.match(/<title>(.*)<\/title>/)[1] || says('og:description') !== says('description')) lost.push('a sent link has other words than the page');
+  if (!card.startsWith(HOME) || says('twitter:image') !== card || !fs.existsSync(shot)) lost.push('a sent link has no picture'); else { const b = fs.readFileSync(shot); let i = 2; while (i < b.length && !(b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3)) i += 2 + b.readUInt16BE(i + 2); if (b.readUInt16BE(i + 7) !== +says('og:image:width') || b.readUInt16BE(i + 5) !== +says('og:image:height') || b.length > 300000) lost.push(`a sent link's picture is ${b.readUInt16BE(i + 7)} by ${b.readUInt16BE(i + 5)}, ${b.length} bytes`); }
+  const far = [...(html.replace(told, '') + bare).matchAll(/https?:\/\/[^\s"'`)<]+/g)].map(m => m[0]).filter(u => !u.startsWith('http://www.w3.org/')); for (const u of far) lost.push(`asks ${u}`);
+  line(ids.length > 20 && asked.length > 5 && !lost.length, `1 the page has its ${ids.length} elements and its ${asked.length} files, asks nothing of another host, and a link that is sent has its picture${and(lost)}`);
   const wrong = [], own = path.join(here, MODULE), pin = path.join(repo, 'engine/kernel', MODULE), pins = path.join(repo, 'engine/kernel/pins8a.sha256'); let bytes = null;
   if (!fs.existsSync(own)) wrong.push('the page has no module'); else { bytes = fs.readFileSync(own); if (!fs.existsSync(pin) || !bytes.equals(fs.readFileSync(pin))) wrong.push(`it is not engine/kernel/${MODULE}`); if (!fs.readFileSync(pins, 'utf8').includes(`${sha(bytes)}  ${MODULE}`)) wrong.push('its digest is not in pins8a.sha256'); }
   const mod = new WebAssembly.Module(file ? fs.readFileSync(file) : bytes || new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])), has = new Set(WebAssembly.Module.exports(mod).map(e => e.name)), calls = [...new Set([...bare.matchAll(/\b(?:k|kernel)\.(w_\w+)\(/g)].map(m => m[1]))];
@@ -276,6 +281,10 @@ async function world(id) {
 // ---- the faults put in to see a line turn red
 const PLANTS = [
   { name: 'an element is gone', file: 'index.html', from: 'id="hint"', to: 'id="hints"', part: 'files', line: '1' },
+  { name: 'the page asks another host for its icon', file: 'index.html', from: '<link rel="icon" href="icon-180.png">', to: '<link rel="icon" href="https://example.com/icon-180.png">', part: 'files', line: '1' },
+  { name: 'a sent link has no picture', file: 'index.html', from: '<meta property="og:image" content="https://cirisai.github.io/CIRISHolon/water-game/share.jpg">', to: '<meta property="og:image" content="https://cirisai.github.io/CIRISHolon/water-game/planet.jpg">', part: 'files', line: '1' },
+  { name: 'a sent link leads elsewhere', file: 'index.html', from: '<meta property="og:url" content="https://cirisai.github.io/CIRISHolon/water-game/">', to: '<meta property="og:url" content="https://cirisai.github.io/CIRISHolon/water-cube/">', part: 'files', line: '1' },
+  { name: 'the picture of a sent link is not as large as it says', file: 'index.html', from: 'og:image:width" content="1200"', to: 'og:image:width" content="600"', part: 'files', line: '1' },
   { name: 'a byte of the module is another', file: MODULE, byte: 0.5, part: 'files', line: '2' },
   { name: 'a call the module has not', file: 'side.js', from: 'k.w_step(dt)', to: 'k.w_steps(dt)', part: 'files', line: '2' },
   { name: 'a duck with a longer beak', file: 'stuff.js', from: '{ a: [0.8, 0, 0.56], b: [0.2, 0.16, 0.08], r: 0.07, paint: 1 }', to: '{ a: [0.9, 0, 0.56], b: [0.3, 0.16, 0.08], r: 0.07, paint: 1 }', part: 'stuff', line: '3a' },

@@ -3,3 +3,14 @@ exit 0 after 95 s, 95 s of processor: falls_cold/208_bare.txt
 exit 0 after 170 s, 160 s of processor: falls_own.txt
 exit 0 after 221 s, 219 s of processor: falls_cold/208_bare_400.txt
 exit 0 after 231 s, 230 s of processor: falls_cold/209_bare_400.txt
+exit 0 after 117 s, 117 s of processor: falls_cold/209_bare.txt
+exit 0 after 118 s, 117 s of processor: falls_cold/210_bare.txt
+exit 0 after 120 s, 120 s of processor: falls_cold/212_bare.txt
+exit 0 after 112 s, 112 s of processor: falls_cold/214_bare.txt
+exit 0 after 126 s, 125 s of processor: falls_cold/215_bare.txt
+exit 0 after 108 s, 108 s of processor: falls_cold/216_bare.txt
+exit 0 after 46 s, 45 s of processor: scenes/own_27_boil.txt
+exit 0 after 102 s, 101 s of processor: falls_cold/218_bare.txt
+exit 0 after 99 s, 99 s of processor: falls_cold/220_bare.txt
+exit 0 after 65 s, 65 s of processor: scenes/own_27_ice6.txt
+exit 0 after 35 s, 35 s of processor: scenes/own_27_water.txt

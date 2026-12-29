@@ -1,1 +1,4 @@
 exit 0 after 160 s: shots/dive.txt
+exit 0 after 88 s: shots/dive_ice.txt
+exit 0 after 290 s: shots/dive_sc.txt
+exit 0 after 77 s: shots/whole.txt

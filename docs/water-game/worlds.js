@@ -56,7 +56,7 @@ const pool = {
 };
 
 // ---- the breaker: deep water, a slope of sand, a shallow reef
-const DEEP = 11.5, SHELF = 2.6, X0 = 32, RAMP = 14, BEACH = 76, RISE = 0.36, ROCKS = [ball(71, 4.2, 11.2, 2.3), ball(74.6, 3.4, 11.2, 1.6), box(86, 15.8, 13.6, 2.9, 3.1, 1.5, 0.5)].map(p => ({ ...p, look: 'rock' })); // the last one is what the ice tower stands on
+const DEEP = 11.5, SHELF = 2.6, X0 = 32, RAMP = 14, BEACH = 76, RISE = 0.36, ROCKS = [ball(71, 6.4, 11.2, 2.3), ball(74.5, 5.2, 11.2, 1.6), box(86, 15.8, 13.6, 2.9, 3.1, 1.5, 0.5)].map(p => ({ ...p, look: 'rock' })); // the last one is what the ice tower stands on
 const breaker = {
   id: 'breaker', name: 'Breaker', grid: [100, 22, 38], parcels: 4, air: 298, soft: 0.8, view: { at: [61, 11, 12], wide: 17.5, tall: 15, turn: [0.34, 1.3], tilt: 0.25, near: 26, most: 170 }, sky: 'cove', ground: 'sand', shut: 29, inside: [2, 2, 98, 20], first: 'duck', wall: { thick: 1.5, tall: 17, colour: [0.2, 0.42, 0.56] },
   still: [box((X0 + RAMP + 100) / 2 + 2, 11, 2 + (DEEP - SHELF) / 2 - 5, (100 - X0 - RAMP) / 2 + 2, 22, (DEEP - SHELF) / 2 + 5, 0.3), ...Array.from({ length: 6 }, (_, i) => { const x = X0 + RAMP * i / 6, h = (DEEP - SHELF) * (i + 0.5) / 6; return box((x + 100) / 2 + 2, 11, 2 + h / 2 - 5, (100 - x) / 2 + 2, 22, h / 2 + 5, 0.8); }), { a: [BEACH, 11, 2 + DEEP - SHELF], way: [-RISE / Math.hypot(1, RISE), 0, 1 / Math.hypot(1, RISE)] }].map(p => ({ ...p, look: 'none' })).concat(ROCKS),

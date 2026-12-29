@@ -101,7 +101,7 @@ export class Side {
   pull_at(x) { if (this.down) return this.down; const { middle, radius, strength } = this.world.pull, d = sub(middle, x), r = Math.max(len(d), 1e-3), a = (this.g ?? 1) * (r < radius ? strength * r / radius : strength * radius * radius / (r * r)); return d.map(v => v * a / r); }
   /// A wave from the wall: `power` 0 for a small one to 1.
   wave(power = 0.3) { const w = this.world.wave, at = v => v[0] + (v[1] - v[0]) * power; if (!w || this.waves.length > 1) return false; this.waves.push({ t: 0, time: at(w.time), stroke: at(w.stroke) }); return true; }
-  /// Five hot balls from above, spread over the garden by the kernel's own die.
+  /// Five balls from above, spread over the world.
   hail(id, o) { const [nx, ny, nz] = this.grid, u = i => { const v = Math.sin((this.frame + 1) * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); }; for (let i = 0; i < 5; i++) { const x = this.world.open ? add(this.world.pull.middle, unit([u(i) - 0.5, u(i + 9) - 0.5, u(i + 5) - 0.2]), 24) : [6 + u(i) * (nx - 12), 6 + u(i + 9) * (ny - 12), nz - 5]; this.flying.push({ id, x, v: this.world.open ? [0, 0, 0] : [0, 0, -20], wait: i * 9, lead: 0, from: x, o: { size: SIZES[o.size ?? 1], heat: o.heat ?? this.outside } }); } this.thrown += 5; }
   /// Gravity: `g` times what it is at the start. In a world with a floor the way down leans by `x` and `y` (-1 to 1).
   weigh(g = 1, x = 0, y = 0) { this.g = g; const p = this.world.pull; if (p) { this.k.w_pull(...p.middle, p.radius, p.strength * g); return; } const w = [x, y, -Math.sqrt(Math.max(0.05, 1 - Math.min(0.95, x * x + y * y)))]; this.down = w.map(v => v * 98 * g); this.k.w_pull(...this.down, 0, 0); }

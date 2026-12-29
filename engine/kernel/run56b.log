@@ -266,3 +266,6 @@ vii2-t077- wide: 55.61 s, 0.54 GB; 264 done, 1 left, 52 min
 vii2-t079+ wide: 63.33 s, 0.55 GB; 265 done, 0 left, 52 min
 vii2-p016+ inner: 12.59 s, 0.17 GB; 266 done, 0 left, 52 min
 l52-t079- wide: 64.54 s, 0.55 GB; 267 done, 0 left, 52 min
+vii2-p016+ limit: 73.55 s, 0.98 GB; 268 done, 0 left, 53 min
+ended: 268 solved, 0 not, 3.47 hours of a processor
+24 of 24 solves are left, 4 at a time in 12.7 GB

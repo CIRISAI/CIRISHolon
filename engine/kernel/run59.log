@@ -280,3 +280,5 @@ vii-p20 step: 350.99 s, 3.16 GB; 278 done, 35 left, 86 min
 l2-t12 deep: 269.71 s, 1.27 GB; 279 done, 34 left, 88 min
 l2-p24 step: 351.95 s, 3.16 GB; 280 done, 33 left, 90 min
 l5-t11 deep: 262.62 s, 1.27 GB; 281 done, 32 left, 90 min
+l5-p24 step: 342.72 s, 3.15 GB; 282 done, 31 left, 91 min
+vi-p22 step: 366.02 s, 3.16 GB; 283 done, 30 left, 94 min

@@ -1,0 +1,1 @@
+ok  real 18 freeze: 60.0 s, ends at -; ice 65.9%, T 215.0 to 282.6 K, most 0.013 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9410 beats, 22 s of the clock

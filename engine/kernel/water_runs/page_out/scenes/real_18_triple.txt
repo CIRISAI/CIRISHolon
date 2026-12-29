@@ -1,0 +1,1 @@
+ok  real 18 triple: 68.0 s, ends at 1, 8; ice 11.2%, T 272.4 to 274.5 K, most 0.015 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9588 beats, 25 s of the clock

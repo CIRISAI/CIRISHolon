@@ -1,0 +1,1 @@
+ok  real 27 ice6: 40.0 s, ends at -; ice 54.7%, T 305.0 to 322.0 K, most 1.321 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8581 beats, 55 s of the clock

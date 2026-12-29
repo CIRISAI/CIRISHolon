@@ -1,0 +1,1 @@
+ok  own 27 triple: 53.0 s, ends at 1, 13; ice 31.0%, T 267.6 to 268.6 K, most 0.085 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 11999 beats, 100 s of the clock

@@ -1,0 +1,1 @@
+ok  own 27 freeze: 40.0 s, ends at -; ice 39.9%, T 214.9 to 292.0 K, most 0.017 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8878 beats, 59 s of the clock

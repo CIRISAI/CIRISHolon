@@ -310,3 +310,6 @@ l5-t19 deep: 302.08 s, 1.27 GB; 308 done, 10 left, 124 min
 l2-t21 deep: 354.42 s, 1.27 GB; 309 done, 9 left, 125 min
 vi-p38 step: 494.94 s, 3.16 GB; 310 done, 8 left, 127 min
 vi-p41 step: 499.4 s, 3.16 GB; 311 done, 7 left, 131 min
+vii-t63 deep: 387.68 s, 1.27 GB; 312 done, 6 left, 132 min
+vii-p40 step: 526.8 s, 3.16 GB; 313 done, 5 left, 133 min
+vii-t65 deep: 371.24 s, 1.27 GB; 314 done, 4 left, 133 min

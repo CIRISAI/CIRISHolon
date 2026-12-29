@@ -298,3 +298,7 @@ l2-p44 step: 346.07 s, 3.16 GB; 296 done, 3 left, 125 min
 vii-p44 step: 340.48 s, 3.16 GB; 297 done, 2 left, 126 min
 vii-t68 deep: 266.19 s, 1.27 GB; 298 done, 1 left, 129 min
 l5-p45 step: 347.73 s, 3.16 GB; 299 done, 0 left, 129 min
+l5-p46 step: 356.13 s, 3.16 GB; 300 done, 0 left, 131 min
+l5-p48 step: 356.02 s, 3.16 GB; 301 done, 0 left, 132 min
+vii-t71 deep: 271.27 s, 1.27 GB; 302 done, 0 left, 133 min
+ended: 302 solved, 0 not, 8.49 hours of a processor

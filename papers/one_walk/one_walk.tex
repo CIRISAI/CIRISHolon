@@ -38,15 +38,15 @@
 
 \title{One walk: the object, its constants, and what they are named}
 \author{Eric Moore, Independent researcher}
-\date{19 December 2026}
+\date{19 December 2026; revised 29 December 2026}
 
 \begin{document}
 \maketitle
 
-\noindent\emph{Archived snapshot: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. The appendices name the commit they were generated at; its Lean, code and records are those of the tag.}
+\noindent\emph{The version of 19 December 2026 is archived: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. This is the revision of 29 December 2026. It adds Theorems 4.16 to 4.19, on the hands of the corners and the reader beside a corner, and the passages that cite them; Identification 3.4 names them in its object and its test, and no other numbered result is changed. The appendices name the commit they were generated at; the Lean, code and records are those of that commit.}
 
 \begin{abstract}
-We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame, three directions alike on the beat, sixteen allowed words with no anomaly, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, registered before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
+We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame, three directions alike on the beat, sixteen allowed words with no anomaly, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. Four further theorems, added in revision and checked in Lean 4, take the hand of each of the zone's eight corners from the beat: with those hands exactly one setting in 65,536 of the sixteen's last bit gives a family of the Standard Model, and the engine's reader, turned at every step, reads the hand beside a corner, where the sixteen it reads are a family on one side and the family's mirror image on the other. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, registered before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
 \end{abstract}
 
 \section*{How to read this paper}
@@ -106,7 +106,7 @@ W & the words: what each meant before and what it names here \\
 \section*{What is new here}
 \addcontentsline{toc}{section}{What is new here}
 
-Six groups of results are distinctive to the walk. They are set apart here from the arithmetic lemmas and from the results this paper credits as convergent with the literature; each is proved and checked in Lean 4.
+Seven groups of results are distinctive to the walk. They are set apart here from the arithmetic lemmas and from the results this paper credits as convergent with the literature; each is proved and checked in Lean 4.
 
 \begin{enumerate}
 \item \emph{The beat's nodes, classified} (Theorem 2.13, Identification 3.8). The beat of fifteen turned steps equals $\pm 1$ at exactly 36 momenta of the zone, in ten orbits of sizes $1, 6, 6, 3, 3, 1, 4, 4, 4, 4$, with half-trace $+1$ at 14 and $-1$ at 22, and nowhere else. The classification is complete and specific to this walk, and it is the one identification of Section 3 that is fully proved.
@@ -115,6 +115,7 @@ Six groups of results are distinctive to the walk. They are set apart here from 
 \item \emph{Antimatter's step order} (Theorems 2.9, 4.7 and 4.8). The walk's own CPT map sends the frame run backward to the frame read first, $(R_\theta T)^{-1} \mapsto T R_\theta$, and the antiparticle's frame takes the shares in the opposite step order: Stueckelberg's and Feynman's antiparticle made an operation on a discrete walk.
 \item \emph{The exact SO(10) boundary} (Theorems 4.12, 4.13 and 4.14). The one parity is the sign of the frame's cosine product at the corners; the charges leave exactly 2,592 matchings of the sixteen to the code, the stabiliser of the charge levels, $1!\,3!\,3!\,2!\,3!\,3!\,1!$; and the walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 \item \emph{The cone within residuals} (Theorem 4.1). Five residual bounds, each necessary and four of them tight, put every species' matrix within $f_s$ of one $c^2 I$, $c^2 = Z_B/Z_E$.
+\item \emph{The hands of the corners, and the reader that reads them} (Theorems 4.16 to 4.19, added in revision). The beat gives the eight corners of the zone their hands: plus at the origin and at the far corner, minus at the six between. With those hands exactly one setting of the second weak bit in 65,536 makes the sixteen a family of the Standard Model, colours included, and it is the hand rule: the product of a word's five signs is the hand of its corner. For the engine's reader, turned at every step, colour's axis carried back through the beat's fifteen reads gives a term that leaves a corner at the rates $135$, $-45$, $-1$, $3$ along colour's axis, and their sign is the hand; the sixteen it reads on one side of their corners are a family and on the other its mirror image, and the one parity is its read at the corners themselves. A reader turned once a frame reads no hand.
 \end{enumerate}
 
 \section{Define: the object}
@@ -945,10 +946,10 @@ Each reading names a mathematical object of sections 1 and 2 as a physical one. 
 \end{identification}
 
 \begin{identification}[3.4 (Sixteen is a generation)] \mkopen{}
-% {#id:3.4} uses: thm:2.11, thm:2.14; test: the map of observables
-\emph{The mathematical object:} the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14 \\
+% {#id:3.4} uses: thm:2.11, thm:2.14, thm:4.17, thm:4.19; test: the map of observables
+\emph{The mathematical object:} the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14; with the corners' hands, the hand rule, Theorem 4.17 \\
 \emph{Named as:} one generation; the unified group (Wilczek and Zee 1982; Georgi 1975; Fritzsch and Minkowski 1975: a convergent finding) \\
-\emph{The test that would confirm it:} the interacting rule's sectors, and the map from physical observables to the sixteen \\
+\emph{The test that would confirm it:} the interacting rule's sectors, and the map from physical observables to the sixteen; which of the engine's reader's two readings the light states take (Theorem 4.19) \\
 \emph{Killed by:} a sector of the interacting rule outside the sixteen, or an observable of one generation that no word carries
 \end{identification}
 
@@ -1025,7 +1026,8 @@ taken as named hypotheses returns them beside Corollary 2.26 and uses none of th
 
 \section{Prove: what is proved toward each reading, and the test that decides it}
 
-Each reading of Section 3 in turn: what is proved toward it, then the test that decides it. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.9) and antimatter's step order (Theorems 4.7 and 4.8). Identification 3.8 is proved.
+Each reading of Section 3 in turn: what is proved toward it, then the test that decides it; the subsection added in
+revision, on the hands of the corners, follows the twelve. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.9) and antimatter's step order (Theorems 4.7 and 4.8). Identification 3.8 is proved.
 
 \subsection{Top speed is light (Identification 3.1)}
 
@@ -1218,6 +1220,10 @@ The walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 
 \emph{Proof:} formally verified (F.66).
 
+These theorems count the sixteen with one hand for all. Theorems 4.16 to 4.19, in the last subsection of this section,
+take the hands of the eight corners from the beat. With them the one setting that gives a generation is the hand rule,
+and the one parity of Theorem 4.13 is the engine's reader's read at the corner momenta themselves.
+
 Test: the interacting rule's sectors, and the map from physical observables to the sixteen, which these theorems leave open.
 
 \subsection{Corners are the price's coefficient (Identification 3.5)}
@@ -1282,11 +1288,146 @@ Test: the difference of light's price and the electron's on this reader's carrie
 
 \subsection{Origin words are leptons (Identification 3.11)}
 
-Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.6). Test: the carriers' reads at the origin.
+Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.6); the hand rule and the one parity agree at the origin, whose two words are the lepton doublet's under both (Theorem 4.17). Test: the carriers' reads at the origin.
 
 \subsection{Light is in the first band (Identification 3.12)}
 
 Proved: the three directions are alike on the beat (Theorem 2.3). Test: the gapless transverse pole of the beat's first band.
+
+\subsection{The hands of the corners, and the reader beside a corner (Identifications 3.4 and 3.11)}
+
+\emph{Added in the revision of 29 December 2026.} A thing at a corner of the zone has a hand, as a glove does: the sign of
+the determinant of the three velocities with which the walk leaves the corner (Nielsen and Ninomiya 1981; Karsten and Smit
+1981). Theorems 4.9 to 4.14 count the sixteen with one hand for all. The four theorems of this subsection take the hands
+from the beat, give the one rule under which the sixteen with those hands are a family of the Standard Model, and put
+the engine's reader (Definition 1.11) beside a corner, where it reads the hand.
+
+For a corner $b$ write $u_a = \cos k_a(b) = (-1)^{b_a}$, $c = u_1 u_2 u_3$ for the frame's cosine product there, and
+$|b|$ for the number of its momenta at $\pi$; an index past $3$ is read from $1$ again. The six corners with $|b| = 1$ or
+$2$ are the \emph{coloured} corners.
+
+\begin{theorem}[4.16 (The hands of the corners)] \mkproved{}
+% {#thm:4.16} lean: CornerHands.frame_leaves, CornerHands.beat_leaves, CornerHands.velocity_det, CornerHands.hand_is_the_beats, CornerHands.rate_det_neg, CornerHands.frame_det; uses: def:1.14, def:1.5, thm:2.10
+At a corner $b$ each frame and the beat are the number $c$. At the momentum $k(b) + t\,d$ their real parts stand still at
+$t = 0$ and their three parts leave zero at rates proportional to $d_1, d_2, d_3$. For the beat the rates are
+$r_a d_a$ with
+\[r_a = c + u_a + u_a u_{a+1},\]
+the three frames' rates added. The determinant of the beat's velocities, $c\,r_1 r_2 r_3$, is $27$, $-3$, $-1$ and $1$
+at the corners with no, one, two and three momenta at $\pi$. So the \emph{hand} of a corner, the sign of that
+determinant, is plus at the origin and at the far corner and minus at the six coloured corners. The product
+$r_1 r_2 r_3$ alone is negative exactly where $|b| \ge 2$. One frame alone has the determinant $u_a$ of a single
+direction: $u_2$ for frame $0$, $u_3$ for frame $1$ and $u_1$ for frame $2$.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.68).
+
+\begin{theorem}[4.17 (The hand rule)] \mkproved{}
+% {#thm:4.17} lean: CornerHands.hand_reading, CornerHands.hand_reading_mirror, CornerHands.product_is_the_hand, CornerHands.written_once, CornerHands.rules_agree, CornerHands.hand_weak, CornerHands.paper_rule_sums, CornerHands.hand_rule_sums, CornerHands.paper_rule_no_family, CornerHands.charge_free, CornerHands.hands_allow_iff, CornerHands.one_setting, CornerHands.hands_40, CornerHands.beat_passes, CornerHands.frame_no_family, CornerHands.parity_no_family; uses: thm:4.16, thm:4.13, thm:4.10, def:1.13
+Put the sixteen states at the corner momenta, as in Theorem 4.13, give each the hand of its corner, and write a state of
+hand minus as its antiparticle, its weak isospin, hypercharge and colour reversed.
+(i) Of the 65,536 settings of the second weak bit exactly one makes the sixteen one family of the Standard Model,
+colours included. It is the \emph{hand rule}: the product of the word's five signs is the hand of its corner,
+$s_1 s_2 s_3 w_1 w_2 = \operatorname{hand}(b)$. Exactly one setting makes them the family's mirror image: the hand rule
+with every bit turned.
+(ii) Under the hand rule the sixteen states, so written, are the sixteen allowed words of Definition 1.13, each once.
+The rule is the one parity at the origin and at the far corner and its opposite at the six coloured corners, and under
+it the weak isospin is nonzero exactly at the corners with $|b| \le 1$.
+(iii) The one parity kept at all eight corners is, with the corners' hands, no family: over the sixteen
+$\sum (12Y)^3 = 2592$ and $\sum_{T_3 \neq 0} 12Y = -24$. The hand rule gives zero for both.
+(iv) The second weak bit does not enter the electric charge. A list of eight hands has a setting that gives a family
+exactly when $\sum Q = 0$ and $\sum Q^3 = 0$ over the sixteen, each state counted with the hand of its corner, and it
+never has two. Of the 256 lists of hands 40 have one, and the beat's is among them. The hands one frame alone gives the
+corners have none, and neither has the corner's parity taken for its hand; for no setting do they give the mirror image.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.69).
+
+Written with their own hands and with hand plus named left, the sixteen of the hand rule are: the left-handed lepton
+doublet at the origin; the right-handed antiquark doublet, which is the left-handed quark doublet written as its
+antiparticle, at the three corners with one momentum at $\pi$; the right-handed up and down quarks at the three corners
+with two; and the left-handed positron and antineutrino at the far corner. The weak force acts on the left-handed quark
+doublet, as in nature. The four lepton states sit where the hand rule and the one parity agree, so the origin's two
+words are the lepton doublet's under both (Identification 3.11), and every state has one electric charge under both.
+Theorem 4.17 is a finite instance of the anomaly uniqueness of Geng and Marshak (1989) and Minahan, Ramond and Warner
+(1990), as Theorem 4.10 is: a convergent finding.
+
+\begin{theorem}[4.18 (The kept reader beside a corner)] \mkproved{}
+% {#thm:4.18} lean: CornerRead.toMat_tmul, CornerRead.toMat_tconj, CornerRead.carried_is_heisenberg, CornerRead.axisAt_values, CornerRead.keptAxis_corner, CornerRead.keptTerm_corner, CornerRead.kept_leaves, CornerRead.keptRate_colour, CornerRead.keptRate_closed, CornerRead.rate_is_the_hand, CornerRead.above_level_values, CornerRead.above_level, CornerRead.balance_near, CornerRead.balance_far, CornerRead.no_one_sign, CornerRead.frameAxis_corner, CornerRead.once_a_frame; uses: thm:4.16, def:1.11
+Let $P_j(k)$ be the first $j$ steps of the beat at momentum $k$, a unit quaternion, and $B = P_{15}$ the beat. Let
+\[C(k) = \sum_{j=1}^{15} P_j^{-1}\,(e_1 + e_2 + e_3)\,P_j, \qquad \tau(k) = \sum_a C_a(k)\,B_a(k),\]
+colour's axis carried back through the steps made before each of the beat's fifteen reads, the fifteen added, and the
+beat's three parts $B_a$ along that sum.
+(i) For a unit quaternion $P$, written also for its matrix on the spin, and a vector $x$,
+$P^\dagger\,(\sigma \cdot x)\,P = \sigma \cdot (P^{-1} x P)$: a read along $x$ made after the steps $P$ is the read along
+the carried axis made before them.
+(ii) At a corner $C_a = 5 + 4\,(u_{a+1} + u_{a+2}) + 2\,u_{a+1} u_{a+2}$, which is $15$, $3$ or $-1$ as none, one or both
+of the other two momenta are at $\pi$, and $\tau = 0$.
+(iii) At $k(b) + t\,d$, $\tau$ leaves zero at the rate $\sum_a C_a r_a d_a$. Along colour's axis, $d = (1, 1, 1)$, the
+rate is
+\[33\,c + 23\,(u_1 u_2 + u_2 u_3 + u_3 u_1) + 11\,(u_1 + u_2 + u_3) = 135,\ -45,\ -1,\ 3\]
+at the corners with no, one, two and three momenta at $\pi$. Its sign is the hand of the corner. Times the beat's own
+sign $c$ it is $135$, $45$, $-1$, $-3$: positive exactly where $|b| \le 1$.
+(iv) For every $d$ the rates at the origin and at the three corners with one momentum at $\pi$ add to zero, and so do
+the rates at the far corner and at the three corners with two. For no $d$ do the eight rates have one sign.
+(v) For a reader turned once a frame the sum runs over $j = 5, 10, 15$ alone. At a corner it is $3$ along each axis, and
+$3\,(r_1 + r_2 + r_3)$ is $27$, $-9$, $3$, $-9$: positive exactly where $|b|$ is even. That is the sign $c$ of the beat,
+and no hand.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.70).
+
+\emph{Why $\tau$ is the reader's turn.} An argument on paper and a recount; neither is part of the checked statement.
+Move each of the fifteen reads of Definition 1.11 to the right of the steps made before it. By (i) the beat with its
+reads is
+\[B\,\Big(1 - i\theta\,\tfrac{1}{\sqrt 3}\,(\sigma \cdot C) \otimes \sigma_x\Big) + O(\theta^2),\]
+fifteen turns of the one kept reader, each by the spin along a carried axis. On a wave whose spin lies along the beat's
+own axis the reader is turned by $2\theta\,\tau/(\sqrt 3\,\sin\omega_B)$ at first order, $\omega_B$ the beat's angle,
+and by the opposite on the wave of the other spin. Beside a corner along colour's axis, with the rates of (iii) and the
+$r_a$ of Theorem 4.16, that is in size $30\,\theta$ at the origin, $(90/\sqrt{33})\,\theta$ at the corners with one
+momentum at $\pi$, $(2/3)\,\theta$ at those with two and $2\,\theta$ at the far corner: large where the hand rule puts
+the two doublets, and small where it puts the states the weak force leaves alone. Recounted in floating point by one
+program, with no registration: at the read's own $\theta = \pi/60$, over the whole beat and $0.001$ from each corner
+along colour's axis, the reader's record $-\langle\sigma_y\rangle$, which is $1$ at a quarter turn, has first order's
+sign in 32 cases of 32, and its size is $1.000$ at the origin, $0.67$ to $0.71$ at the corners with one momentum at
+$\pi$, $0.024$ to $0.037$ at those with two and $0.104$ at the far corner.
+
+\begin{theorem}[4.19 (The sixteen, read beside their corners)] \mkproved{}
+% {#thm:4.19} lean: CornerRead.withKept_above, CornerRead.withKept_below, CornerRead.beatEven_beside, CornerRead.weak_below, CornerRead.weak_above, CornerRead.weak_at, CornerRead.bit_below, CornerRead.bit_above, CornerRead.bit_at, CornerRead.sixteen_below, CornerRead.sixteen_above, CornerRead.sixteen_at; uses: thm:4.17, thm:4.18, prop:2.17, thm:4.13
+Take the weak read of Proposition 2.17 (v) with the kept reader deciding whether a pattern moves with the read: the read
+is on when exactly one of $\operatorname{Re} B \ge 0$ and $\tau > 0$ holds, and a state's second weak bit is its beat
+bit, turned where the read is on. Read each of the sixteen states at $k(b) + t\,(1, 1, 1)$, beside its own corner along
+colour's axis, and give it the hand of its corner. For every small enough $t < 0$ each state takes the bit of the hand
+rule, and the sixteen are one family of the Standard Model, colours included. For every small enough $t > 0$ each takes
+the other bit, and the sixteen are the family's mirror image. At $t = 0$, where $\tau = 0$, each takes the bit of the one
+parity (Theorem 4.13), and the sixteen are neither.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.71).
+
+The one parity of Theorem 4.13 is thus the read at the corner momenta themselves, where the kept reader does not turn.
+Beside a corner the reader turned at every step reads the hand: on one side of their corners $\tau$ is positive at the
+two corners of hand plus and negative at the six of hand minus, where for the reader turned once a frame the sign is the
+beat's.
+With the beat's own sign that divides the corners into the two classes of the hand rule, $|b| \le 1$ and $|b| \ge 2$,
+where the one parity divides them into even and odd. On the side $t < 0$ the weak read is on at the hand rule's class,
+and the sixteen are a generation; on the side $t > 0$ it is on at the other, and they are the generation's mirror image.
+$\tau$ changes sign through a corner because a wave's spin beside a corner turns over with the side it is on, so the free
+walk with its reader holds both readings, one on each side of every corner.
+
+A lattice that holds a family together with its mirror image, a field that pairs sixteen states, keeps every charge and
+clears the mirror image, and the third of a turn about the cube's body diagonal as what tells a theory from its
+reflection: these are N. Craig's Hamiltonian formulation of chiral lattice gauge theories (2026, arXiv:2612.33953),
+which starts from Wen's proposal (2013) and the pairing of sixteen of Fidkowski and Kitaev (2010), in the line of
+Eichten and Preskill (1986). The walk meets it in form, a convergent finding: on the walk the third of a turn about the
+body diagonal is the step from one frame to the next, the diagonal is the read's own axis (Definition 1.11), and the
+reader turned about it at every step is what reads the hand. The walk has no pairing field, and his is the construction
+to run on it.
+
+Test: the walk with its read and a pairing that keeps every charge, its form fixed before it is run: which of the two
+readings its light states take, and whether they are the sixteen, each once, with the beat's other 28 nodes cleared;
+the registered read on the engine of the reader's record beside each of the eight corners at $\pi/60$; and the rows of
+Identification 3.7 read with this reader, whose weak read, recounted in floating point, is on at the member of the first
+pair and of the third from which Computation C.5 found the walk to take more.
 
 \subsection{Reproduction of the series' computations}
 
@@ -2122,6 +2263,7 @@ hop & Old English \emph{hoppian}, to spring & one conditional shift of the walk 
 step & Old English \emph{stæpe}, a pace & a frame is five steps, a beat fifteen \\
 turn & Latin \emph{tornare}, to round off on a lathe & the three directions moved one place \\
 mirror & Latin \emph{mirari}, to look at & the frame's steps, 1, 2, 3, 2, 1, are their own mirror image \\
+hand & Old English \emph{hand}; a glove has one, and its mirror image the other & at a corner, the sign of the determinant of the three velocities with which the beat leaves it \\
 speed & Old English \emph{spēd}, success, getting on well & the top speed is one cell per frame \\
 bound & Old French \emph{bodne}, a boundary stone & nothing passes one cell per frame \\
 read & Old English \emph{r\={\ae}dan}, to counsel, to solve; Latin \emph{legere}, to gather & a meeting between a thing and what it sits in \\
@@ -2208,6 +2350,8 @@ A thing carries a word of five bits: three say which steps come before its read,
 
 The parity is the frame's own sign at its corners. Of 132 candidate groups only four are consistent, and each holds such a set. Read as the walk reads it, the sixteen are one generation of matter, and of every way to set its last bit only the walk's way gives one.
 
+Each corner has a hand, as a glove does, and the beat gives it: one hand to the origin and the far corner, the other to the six corners between. With those hands one way of setting the last bit gives a family, the weak force on the left-handed quarks as in nature, and the reader turned at every step about the cube's diagonal reads the hand beside a corner. Nielsen and Ninomiya counted a lattice's hands first. Craig's lattice tells a family from its mirror image by a third of a turn about the same diagonal, and clears the mirror image with a pairing field, which is the next thing to run on the walk. We meet them there.
+
 The frame repeats every 32 cells, so a step of three cells holds three copies of every word. We name them the three families.
 
 \subsection*{VII. The Wells and the Price}
@@ -2240,7 +2384,7 @@ CIRIS sets one goal before all its rules, Meta-Goal M-1: ``promote sustainable a
 
 The telling ends here.
 
-\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.26; II, Proposition 1.6 and Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.8, Proposition 1.9, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.7 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.9, 4.10 and 4.13 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.33; VIII, Theorems 2.28 to 2.30 and Computation C.6; IX, Lemma 2.18 and Predictions 5.23, 5.24 and 5.9; X is the afterword's own voice. The words are Appendix W.}
+\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.26; II, Proposition 1.6 and Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.8, Proposition 1.9, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.7 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.9, 4.10, 4.13 and 4.16 to 4.19 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.33; VIII, Theorems 2.28 to 2.30 and Computation C.6; IX, Lemma 2.18 and Predictions 5.23, 5.24 and 5.9; X is the afterword's own voice. The words are Appendix W.}
 
 
 \section*{Acknowledgements}

@@ -275,3 +275,5 @@ vii-t28 deep: 255.72 s, 1.27 GB; 273 done, 41 left, 75 min
 vi-p16 step: 342.95 s, 3.15 GB; 274 done, 40 left, 76 min
 vi-p18 step: 349.87 s, 3.15 GB; 275 done, 39 left, 76 min
 vii-p18 step: 348.37 s, 3.16 GB; 276 done, 38 left, 77 min
+vii-t33 deep: 255.76 s, 1.27 GB; 277 done, 37 left, 80 min
+l5-p20 step: 337.54 s, 3.16 GB; 278 done, 36 left, 81 min

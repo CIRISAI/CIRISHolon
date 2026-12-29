@@ -90,3 +90,12 @@ vii-t45 wide: 52.21 s, 0.55 GB; 88 done, 226 left, 15 min
 l5-p33 inner: 8.9 s, 0.17 GB; 89 done, 225 left, 16 min
 vi-p29 limit: 73.49 s, 1 GB; 90 done, 224 left, 16 min
 vi-p33 ccsd: 7.37 s, 0.29 GB; 91 done, 223 left, 16 min
+l5-p31 limit: 72.54 s, 0.99 GB; 92 done, 222 left, 16 min
+vi-p33 inner: 8.63 s, 0.17 GB; 93 done, 221 left, 16 min
+l5-p33 limit: 70.77 s, 0.98 GB; 94 done, 220 left, 16 min
+vii-p32 ccsd: 7.39 s, 0.29 GB; 95 done, 219 left, 16 min
+vii-t51 wide: 51.19 s, 0.55 GB; 96 done, 218 left, 17 min
+l5-t16 wide: 53.31 s, 0.55 GB; 97 done, 217 left, 17 min
+vi-p33 limit: 72.93 s, 0.99 GB; 98 done, 216 left, 17 min
+l2-p35 ccsd: 7.38 s, 0.29 GB; 99 done, 215 left, 17 min
+vii-p32 inner: 11.81 s, 0.16 GB; 100 done, 214 left, 17 min

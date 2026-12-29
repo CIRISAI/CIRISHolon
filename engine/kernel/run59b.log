@@ -256,3 +256,6 @@ ended: 252 solved, 0 not, 3.64 hours of a processor
 vii2-p004 step: 398.17 s, 3.16 GB; 1 done, 15 left, 7 min
 l52-p003 step: 417.91 s, 3.16 GB; 2 done, 14 left, 7 min
 l52-p010 step: 433.72 s, 3.16 GB; 3 done, 13 left, 7 min
+l52-p014 step: 453.29 s, 3.16 GB; 4 done, 12 left, 14 min
+vii2-p014 step: 473.98 s, 3.15 GB; 5 done, 11 left, 15 min
+vii2-p015 step: 480.73 s, 3.16 GB; 6 done, 10 left, 15 min

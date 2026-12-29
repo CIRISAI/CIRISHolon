@@ -1,1 +1,7 @@
 m2v_385: vii molten whole, 588 waters, 385 K, 2.5 GPa, a 3.39 c 0, 7 x 7 x 6, seed 74, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 2.594 GPa  middle 1.3547 g/cm3  height 20.665 A  -39.580 kJ/mol  386.7 K  order 1.35  way2 0.766 A2  155 s
+   2.0 ps  walls 2.524 GPa  middle 1.3599 g/cm3  height 20.713 A  -39.520 kJ/mol  387.4 K  order 1.57  way2 1.349 A2  173 s
+   3.0 ps  walls 2.525 GPa  middle 1.3630 g/cm3  height 20.715 A  -39.519 kJ/mol  381.7 K  order 1.25  way2 1.738 A2  189 s
+   4.0 ps  walls 2.547 GPa  middle 1.3714 g/cm3  height 20.730 A  -39.499 kJ/mol  387.8 K  order 1.28  way2 2.219 A2  210 s
+   5.0 ps  walls 2.499 GPa  middle 1.3962 g/cm3  height 20.716 A  -39.919 kJ/mol  386.6 K  order 1.25  way2 2.574 A2  227 s
+   6.0 ps  walls 2.465 GPa  middle 1.3616 g/cm3  height 20.662 A  -39.708 kJ/mol  385.3 K  order 1.36  way2 2.857 A2  245 s

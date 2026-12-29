@@ -1,0 +1,1 @@
+ge_v430_1: vii, 588 waters, 430 K, 5.07 GPa, a 3.311 c 3.311, 7 x 7 x 6 x 1, seed 1, 1.25 fs, spread, settled 3 ps

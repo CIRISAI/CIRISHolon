@@ -1,0 +1,11 @@
+exit 0 after 53 s, 53 s of processor: runs/ice_VI_205_heavy.txt
+exit 0 after 60 s, 59 s of processor: runs/ice_VII_205_heavy.txt
+exit 0 after 30 s, 30 s of processor: scenes/own_27_water.txt
+exit 0 after 111 s, 110 s of processor: runs/ice_VI_230_light.txt
+exit 0 after 20 s, 20 s of processor: scenes/own_18_freeze.txt
+exit 0 after 62 s, 62 s of processor: scenes/own_27_ice6.txt
+exit 0 after 10 s, 10 s of processor: scenes/own_15_freeze.txt
+exit 0 after 15 s, 15 s of processor: scenes/own_18_sc.txt
+exit 0 after 11 s, 11 s of processor: scenes/own_15_triple.txt
+exit 0 after 138 s, 128 s of processor: falls_own.txt
+exit 0 after 80 s: dives/ice6_own_phone.txt

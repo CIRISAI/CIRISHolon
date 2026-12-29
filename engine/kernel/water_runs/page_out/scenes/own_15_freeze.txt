@@ -1,0 +1,1 @@
+ok  own 15 freeze: 60.0 s, ends at -; ice 49.3%, T 214.8 to 281.3 K, most 0.013 GPa; refused 0, under none 0, off 0, guard undefined, ledgers 0 0 0 0 0; 6915 beats, 10 s of the clock

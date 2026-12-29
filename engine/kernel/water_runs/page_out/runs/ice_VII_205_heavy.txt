@@ -1,0 +1,1 @@
+ok    ice VII 205 heavy: 432 molecules, 19.4 by 19.4 by 17.6 angstrom, 4 ps; heat 205.4 K of 205; weight 1781.5 kg/m3 of 1778 (0.2%); energy with the bath off drifts 1.5 J/mol a molecule in 1.5 ps and swings 74, of 5113; 0 of 432 oxygens off their sites, 72 hydrogens turned; of the 216 inner ones 0 off, 0 hydrogens turned; 8.6 s of processor a picosecond

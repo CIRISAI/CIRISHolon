@@ -1,0 +1,1 @@
+ok    ice VI 205 heavy: 480 molecules, 23.8 by 23.8 by 14.5 angstrom, 4 ps; heat 205.7 K of 205; weight 1527.3 kg/m3 of 1532 (-0.3%); energy with the bath off drifts -1.8 J/mol a molecule in 1.5 ps and swings 64, of 5113; 0 of 480 oxygens off their sites, 33 hydrogens turned; of the 224 inner ones 0 off, 0 hydrogens turned; 7.9 s of processor a picosecond

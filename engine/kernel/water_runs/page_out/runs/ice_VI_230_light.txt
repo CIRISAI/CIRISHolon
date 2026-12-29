@@ -1,0 +1,1 @@
+ok    ice VI 230 light: 480 molecules, 25.2 by 25.2 by 17.2 angstrom, 12 ps; heat 230.6 K of 230; weight 1326.6 kg/m3 of 1303 (1.8%); energy with the bath off drifts 5.5 J/mol a molecule in 1.5 ps and swings 69, of 5737; 12 of 480 oxygens off their sites, 56 hydrogens turned; of the 224 inner ones 0 off, 0 hydrogens turned; 7.7 s of processor a picosecond

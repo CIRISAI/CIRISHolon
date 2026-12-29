@@ -1,0 +1,1 @@
+m20_320: vi molten whole, 640 waters, 320 K, 2 GPa, a 6.116 c 5.635, 4 x 4 x 4, seed 72, 5 fs, spread, settled 2 ps

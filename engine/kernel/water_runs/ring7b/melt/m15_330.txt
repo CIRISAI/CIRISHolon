@@ -1,0 +1,1 @@
+m15_330: vi molten whole, 640 waters, 330 K, 1.5 GPa, a 6.157 c 5.6725, 4 x 4 x 4, seed 73, 5 fs, spread, settled 2 ps

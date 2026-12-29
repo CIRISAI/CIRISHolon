@@ -30,3 +30,13 @@ places: which layers of the crystal it was laid from still stand, and how far th
 `order7.mjs`: ice VI's hydrogens. Draws that share their two faces, rings turned at random in the inside alone, each cooled
 to rest at fixed sides and walls. The square of their rest energies' spread, over the inside waters and 2RT, is how much a
 crystal gains whose hydrogens stand balanced at T. Lists `h6a`, `h6b`: 96 draws of 640 waters from two first draws.
+
+`on7.mjs`: a walk of `core7.mjs` taken further from its last places, which NAME.json holds in the same folder: fresh speeds, 0.6 ps
+that wake and settle them, the spread begun anew, and rows as before. A core with no crystal left is not walked. The lists `o7a` to
+`o7c` take the cores of ice VII 24 ps further and `o6a` to `o6f` those of ice VI 60 ps, every one of them, whatever its first stage
+has shown. `bash go.sh lists/o6a.txt n23 4`, in the folder that holds the first stage's files.
+
+`melt7.mjs`: how fast the pressed melt itself moves, by the very walk that the cores take, with no ice in it: 640 waters in ice VI's box and
+588 in ice VII's, molten at 1,500 K, 2 ps at the heat asked for, then 14 ps in which the oxygens' ways along the two sides are followed.
+Its spreading by heat says how much slower a front must go in the cold, beside the number that the cores' own law of growth finds. Lists
+`m7a` to `m7c`: `bash go.sh lists/m7a.txt melt 4`.

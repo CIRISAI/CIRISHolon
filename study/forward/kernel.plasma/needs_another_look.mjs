@@ -19,7 +19,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const STUDY = process.env.STUDY || "/home/user/cirisai/cirisstudy";
+const STUDY = process.env.STUDY || "/Users/macmini/CIRISStudy";
 const py = join(STUDY, "format", "study.py");
 const forward = dirname(here);
 const stores = [join(STUDY, "fields/nature/holon/store/records"), join(STUDY, "fields/nature/holon-documents/store/records")];

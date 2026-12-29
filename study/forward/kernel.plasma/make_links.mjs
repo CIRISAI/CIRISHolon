@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url)), rec = join(here, "records"), forward = dirname(here);
-const STUDY = process.env.STUDY || "/home/user/cirisai/cirisstudy";
+const STUDY = process.env.STUDY || "/Users/macmini/CIRISStudy";
 const COMMIT = "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147";
 const AUTHOR = "CIRISHolon forward study, Claude Fable 5.2", P = "kernel.plasma.";
 const TAG = " The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked.";

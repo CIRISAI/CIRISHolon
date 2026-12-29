@@ -3072,8 +3072,10 @@
 {"from":"conformance.gravity.bridge3.s2_2","to":"sha-256:e8f98e5eae5c06c6716b5be420e4847346441ad09bf255cea1652cb418405737","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.bridge3.s2_2"}
 {"from":"conformance.gravity.bridge3.s2_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/BRIDGE3_RESULTS.md#line 31","kind":"source","role":"place","source":"conformance.gravity.bridge3.s2_2"}
 {"from":"conformance.gravity.bridge5.s1","to":"experiment:conformance.gravity.bridge5","kind":"experiment","role":"harvested","source":"conformance.gravity.bridge5.s1"}
+{"from":"conformance.gravity.bridge5.s1","to":"kernel.plasma.choice.refuse_at_step","kind":"link","role":"led_to","source":"kernel.plasma.link.bridge5_s1.led_to.refuse_at_step"}
 {"from":"conformance.gravity.bridge5.s1","to":"sha-256:fb3dc5e637f4de57bc2a267e00a2af351e3ff9e567759386b28634ecd92dab10","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.bridge5.s1"}
 {"from":"conformance.gravity.bridge5.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/BRIDGE5_RESULTS.md#line 12","kind":"source","role":"place","source":"conformance.gravity.bridge5.s1"}
+{"from":"conformance.gravity.bridge5.s1","to":"task:B7a","kind":"use","role":"lesson","source":"kernel.plasma.use.bridge5_s1"}
 {"from":"conformance.gravity.bridge5.s1_2","to":"experiment:conformance.gravity.bridge5","kind":"experiment","role":"harvested","source":"conformance.gravity.bridge5.s1_2"}
 {"from":"conformance.gravity.bridge5.s1_2","to":"sha-256:fb3dc5e637f4de57bc2a267e00a2af351e3ff9e567759386b28634ecd92dab10","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.bridge5.s1_2"}
 {"from":"conformance.gravity.bridge5.s1_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/BRIDGE5_RESULTS.md#line 14","kind":"source","role":"place","source":"conformance.gravity.bridge5.s1_2"}
@@ -3445,9 +3447,11 @@
 {"from":"conformance.gravity.punctured_torus.s2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/PUNCTURED_TORUS_RESULTS.md#line 41","kind":"source","role":"place","source":"conformance.gravity.punctured_torus.s2"}
 {"from":"conformance.gravity.punctured_torus.s3","to":"clause:0d9c250313a3e67f#B3 — Gauss on every trajectory state, both instances","kind":"comparison","role":"sealed before, void","source":"conformance.gravity.punctured_torus.s3.vs.b3_gauss_on_every_trajectory_state_both"}
 {"from":"conformance.gravity.punctured_torus.s3","to":"experiment:conformance.gravity.punctured_torus","kind":"experiment","role":"harvested","source":"conformance.gravity.punctured_torus.s3"}
+{"from":"conformance.gravity.punctured_torus.s3","to":"kernel.plasma.choice.second_instrument","kind":"link","role":"led_to","source":"kernel.plasma.link.punctured_torus_s3.led_to.second_instrument"}
 {"from":"conformance.gravity.punctured_torus.s3","to":"sha-256:ea7ed9e1eb44a59ea10c53dcaeeac67c360c978d35d960d1302b2d3a1a8783de","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.punctured_torus.s3"}
 {"from":"conformance.gravity.punctured_torus.s3","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/PUNCTURED_TORUS_RESULTS.md#line 49","kind":"source","role":"place","source":"conformance.gravity.punctured_torus.s3"}
 {"from":"conformance.gravity.punctured_torus.s3","to":"task:B7","kind":"use","role":"limit","source":"holon.use.b7.conformance.gravity.punctured_torus.s3"}
+{"from":"conformance.gravity.punctured_torus.s3","to":"task:B7a","kind":"use","role":"lesson","source":"kernel.plasma.use.punctured_torus_s3"}
 {"from":"conformance.gravity.punctured_torus.s3_2","to":"clause:0d9c250313a3e67f#D3 — refinement: D1 and D2 verdicts identical on refined instance","kind":"comparison","role":"sealed before, void","source":"conformance.gravity.punctured_torus.s3_2.vs.d3_refinement_d1_and_d2_verdicts_identic"}
 {"from":"conformance.gravity.punctured_torus.s3_2","to":"experiment:conformance.gravity.punctured_torus","kind":"experiment","role":"harvested","source":"conformance.gravity.punctured_torus.s3_2"}
 {"from":"conformance.gravity.punctured_torus.s3_2","to":"sha-256:ea7ed9e1eb44a59ea10c53dcaeeac67c360c978d35d960d1302b2d3a1a8783de","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.punctured_torus.s3_2"}
@@ -3465,8 +3469,10 @@
 {"from":"conformance.gravity.wilson1.s1","to":"sha-256:7cfdaeac268be35f28326869fb42893085ee73b09a1aa07b7eb7dd774b9aa8d6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.wilson1.s1"}
 {"from":"conformance.gravity.wilson1.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/WILSON1_RESULTS.md#line 13","kind":"source","role":"place","source":"conformance.gravity.wilson1.s1"}
 {"from":"conformance.gravity.wilson1.s1_2","to":"experiment:conformance.gravity.wilson1","kind":"experiment","role":"harvested","source":"conformance.gravity.wilson1.s1_2"}
+{"from":"conformance.gravity.wilson1.s1_2","to":"kernel.plasma.choice.links_still","kind":"link","role":"led_to","source":"kernel.plasma.link.wilson1_s1_2.led_to.links_still"}
 {"from":"conformance.gravity.wilson1.s1_2","to":"sha-256:7cfdaeac268be35f28326869fb42893085ee73b09a1aa07b7eb7dd774b9aa8d6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.wilson1.s1_2"}
 {"from":"conformance.gravity.wilson1.s1_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/gravity/WILSON1_RESULTS.md#line 9","kind":"source","role":"place","source":"conformance.gravity.wilson1.s1_2"}
+{"from":"conformance.gravity.wilson1.s1_2","to":"task:B7a","kind":"use","role":"lesson","source":"kernel.plasma.use.wilson1_s1_2"}
 {"from":"conformance.gravity.wilson1.s1_3","to":"clause:030066dc4022069b#Plant (ii) — orientation-breaking readout must flip W2","kind":"comparison","role":"sealed before, void","source":"conformance.gravity.wilson1.s1_3.vs.plant_ii_orientation_breaking_readout_mu"}
 {"from":"conformance.gravity.wilson1.s1_3","to":"experiment:conformance.gravity.wilson1","kind":"experiment","role":"harvested","source":"conformance.gravity.wilson1.s1_3"}
 {"from":"conformance.gravity.wilson1.s1_3","to":"sha-256:7cfdaeac268be35f28326869fb42893085ee73b09a1aa07b7eb7dd774b9aa8d6","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.gravity.wilson1.s1_3"}
@@ -10740,9 +10746,11 @@
 {"from":"conformance.unify.rca_contact_tier.s0_2","to":"sha-256:a386edbc700aec8018e44d00e60c6c8cd3dc8820d63d3c04a9db30d6526a264f","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.rca_contact_tier.s0_2"}
 {"from":"conformance.unify.rca_contact_tier.s0_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/RCA_CONTACT_TIER_RESULTS.md#line 25","kind":"source","role":"place","source":"conformance.unify.rca_contact_tier.s0_2"}
 {"from":"conformance.unify.rca_contact_tier.s0_2","to":"task:A9a","kind":"use","role":"test","source":"found.a9a.local_state.use.rca_contact_tier_s0_2"}
+{"from":"conformance.unify.rca_contact_tier.s0_2","to":"task:B7a","kind":"use","role":"premise","source":"kernel.plasma.use.rca_contact_tier_s0_2"}
 {"from":"conformance.unify.rca_contact_tier.s0_3","to":"experiment:conformance.unify.rca_contact_tier","kind":"experiment","role":"harvested","source":"conformance.unify.rca_contact_tier.s0_3"}
 {"from":"conformance.unify.rca_contact_tier.s0_3","to":"sha-256:a386edbc700aec8018e44d00e60c6c8cd3dc8820d63d3c04a9db30d6526a264f","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.rca_contact_tier.s0_3"}
 {"from":"conformance.unify.rca_contact_tier.s0_3","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/RCA_CONTACT_TIER_RESULTS.md#line 31","kind":"source","role":"place","source":"conformance.unify.rca_contact_tier.s0_3"}
+{"from":"conformance.unify.rca_contact_tier.s0_3","to":"task:B7a","kind":"use","role":"premise","source":"kernel.plasma.use.rca_contact_tier_s0_3"}
 {"from":"conformance.unify.rca_contact_tier.s3","to":"experiment:conformance.unify.rca_contact_tier","kind":"experiment","role":"harvested","source":"conformance.unify.rca_contact_tier.s3"}
 {"from":"conformance.unify.rca_contact_tier.s3","to":"sha-256:a386edbc700aec8018e44d00e60c6c8cd3dc8820d63d3c04a9db30d6526a264f","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.rca_contact_tier.s3"}
 {"from":"conformance.unify.rca_contact_tier.s3","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/RCA_CONTACT_TIER_RESULTS.md#line 66","kind":"source","role":"place","source":"conformance.unify.rca_contact_tier.s3"}
@@ -10781,6 +10789,7 @@
 {"from":"conformance.unify.rca_contact_tier.s4_3","to":"task:A9a","kind":"use","role":"limit","source":"found.a9a.local_state.use.rca_contact_tier_s4_3"}
 {"from":"conformance.unify.rca_contact_tier.s4_3","to":"task:A9a","kind":"use","role":"limit","source":"found.a9a.local_state_2.mend1.use.a9a.conformance.unify.rca_contact_tier.s4_3"}
 {"from":"conformance.unify.rca_contact_tier.s4_3","to":"task:A9b","kind":"use","role":"limit","source":"found.a9b.encounter.use.prior.unify.rca_contact_tier.s4_3"}
+{"from":"conformance.unify.rca_contact_tier.s4_3","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.rca_contact_tier_s4_3"}
 {"from":"conformance.unify.rca_gauge_cone1.s0","to":"experiment:conformance.unify.rca_gauge_cone1","kind":"experiment","role":"harvested","source":"conformance.unify.rca_gauge_cone1.s0"}
 {"from":"conformance.unify.rca_gauge_cone1.s0","to":"steelman.l108.remainder_c1_c12","kind":"link","role":"qualifies","source":"weak.reties.r30.link.s0"}
 {"from":"conformance.unify.rca_gauge_cone1.s0","to":"sha-256:c18b57928556284a7dd12a90fadadc019833273565360e2ecaf662643c132a0e","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.rca_gauge_cone1.s0"}
@@ -10818,6 +10827,7 @@
 {"from":"conformance.unify.rca_gauge_cone1.s1","to":"task:A14","kind":"use","role":"test","source":"holon.use.a14.conformance.unify.rca_gauge_cone1.s1"}
 {"from":"conformance.unify.rca_gauge_cone1.s1","to":"task:F9","kind":"use","role":"test","source":"holon.use.f9.conformance.unify.rca_gauge_cone1.s1"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"experiment:conformance.unify.rca_gauge_cone1","kind":"experiment","role":"harvested","source":"conformance.unify.rca_gauge_cone1.s1_2"}
+{"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"kernel.plasma.choice.gates_and_plants","kind":"link","role":"led_to","source":"kernel.plasma.link.rca_gauge_cone1_s1_2.led_to.gates_and_plants"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"steelman.l108.remainder_c1_c12","kind":"link","role":"qualifies","source":"weak.reties.r30.link.s1_2"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"steelman.l644.three_alike","kind":"link","role":"contradicts","source":"weak.reties.r34.link.s1_2"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"sha-256:c18b57928556284a7dd12a90fadadc019833273565360e2ecaf662643c132a0e","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"conformance.unify.rca_gauge_cone1.s1_2"}
@@ -10828,6 +10838,7 @@
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"task:B13","kind":"use","role":"limit","source":"weak.reties.r30.use.b13.s1_2"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"task:B14","kind":"use","role":"limit","source":"weak.reties.r30.use.b14.s1_2"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"task:B16","kind":"use","role":"limit","source":"weak.reties.r30.use.b16.s1_2"}
+{"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"task:B7a","kind":"use","role":"lesson","source":"kernel.plasma.use.rca_gauge_cone1_s1_2"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_2","to":"task:B7b","kind":"use","role":"limit","source":"weak.reties.r30.use.b7b.s1_2"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_3","to":"clause:efbcbfdc25ceaaa5#G-GC2 positive stiffness and step stability","kind":"comparison","role":"sealed before, missed","source":"conformance.unify.rca_gauge_cone1.s1_3.vs.g_gc2_positive_stiffness_and_step_stabil"}
 {"from":"conformance.unify.rca_gauge_cone1.s1_3","to":"experiment:conformance.unify.rca_gauge_cone1","kind":"experiment","role":"harvested","source":"conformance.unify.rca_gauge_cone1.s1_3"}
@@ -15098,9 +15109,11 @@
 {"from":"engine.kernel.s0.s2","to":"sha-256:ba4b978eaa5dab2b488ea9acacb0a2ef1b3798ebba41735ff564bf68ab279d9c","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s0.s2"}
 {"from":"engine.kernel.s0.s2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S0_RESULTS.md#line 32","kind":"source","role":"place","source":"engine.kernel.s0.s2"}
 {"from":"engine.kernel.s1.s1","to":"experiment:engine.kernel.s1","kind":"experiment","role":"harvested","source":"engine.kernel.s1.s1"}
+{"from":"engine.kernel.s1.s1","to":"kernel.plasma.choice.fq3_bar","kind":"link","role":"led_to","source":"kernel.plasma.link.s1_s1.led_to.fq3_bar"}
 {"from":"engine.kernel.s1.s1","to":"sha-256:a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s1.s1"}
 {"from":"engine.kernel.s1.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S1_RESULTS.md#line 7","kind":"source","role":"place","source":"engine.kernel.s1.s1"}
 {"from":"engine.kernel.s1.s1_2","to":"experiment:engine.kernel.s1","kind":"experiment","role":"harvested","source":"engine.kernel.s1.s1_2"}
+{"from":"engine.kernel.s1.s1_2","to":"kernel.plasma.choice.instrument","kind":"link","role":"led_to","source":"kernel.plasma.link.s1_s1_2.led_to.instrument"}
 {"from":"engine.kernel.s1.s1_2","to":"sha-256:a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s1.s1_2"}
 {"from":"engine.kernel.s1.s1_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S1_RESULTS.md#line 7","kind":"source","role":"place","source":"engine.kernel.s1.s1_2"}
 {"from":"engine.kernel.s1.s2","to":"experiment:engine.kernel.s1","kind":"experiment","role":"harvested","source":"engine.kernel.s1.s2"}
@@ -15110,6 +15123,7 @@
 {"from":"engine.kernel.s1.s2_2","to":"sha-256:a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s1.s2_2"}
 {"from":"engine.kernel.s1.s2_2","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S1_RESULTS.md#line 25","kind":"source","role":"place","source":"engine.kernel.s1.s2_2"}
 {"from":"engine.kernel.s1.s2_3","to":"experiment:engine.kernel.s1","kind":"experiment","role":"harvested","source":"engine.kernel.s1.s2_3"}
+{"from":"engine.kernel.s1.s2_3","to":"kernel.plasma.choice.fq1_bar","kind":"link","role":"led_to","source":"kernel.plasma.link.s1_s2_3.led_to.fq1_bar"}
 {"from":"engine.kernel.s1.s2_3","to":"sha-256:a41df8f22d19545bd9f89a76ada5c61721f98ac747902624b82ee73f56d3793b","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s1.s2_3"}
 {"from":"engine.kernel.s1.s2_3","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S1_RESULTS.md#line 23","kind":"source","role":"place","source":"engine.kernel.s1.s2_3"}
 {"from":"engine.kernel.s1.s2_4","to":"experiment:engine.kernel.s1","kind":"experiment","role":"harvested","source":"engine.kernel.s1.s2_4"}
@@ -15193,6 +15207,7 @@
 {"from":"engine.kernel.s1r.s0_7","to":"sha-256:6722997062ce89e1611ab088fb7f1872086558c2844f50454124f73271144803","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s1r.s0_7"}
 {"from":"engine.kernel.s1r.s0_7","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S1R_RESULTS.md#line 44","kind":"source","role":"place","source":"engine.kernel.s1r.s0_7"}
 {"from":"engine.kernel.s2.s1","to":"experiment:engine.kernel.s2","kind":"experiment","role":"harvested","source":"engine.kernel.s2.s1"}
+{"from":"engine.kernel.s2.s1","to":"kernel.plasma.choice.refuse_at_step","kind":"link","role":"led_to","source":"kernel.plasma.link.s2_s1.led_to.refuse_at_step"}
 {"from":"engine.kernel.s2.s1","to":"sha-256:9926c83eaeef78fa429ca669b02f09f31d9c851a802a276d7cc9a0315dfe5f2e","kind":"run","role":"the experiment: its findings, its tests and what they gave when run again","source":"engine.kernel.s2.s1"}
 {"from":"engine.kernel.s2.s1","to":"place:CIRISAI/CIRISHolon@fd430a564803:engine/kernel/S2_RESULTS.md#line 7","kind":"source","role":"place","source":"engine.kernel.s2.s1"}
 {"from":"engine.kernel.s2.s2","to":"experiment:engine.kernel.s2","kind":"experiment","role":"harvested","source":"engine.kernel.s2.s2"}
@@ -16396,6 +16411,7 @@
 {"from":"found.a9a.local_state_2.read.reader_w","to":"sha-256:6395a67cede7efd976569dbf7c2f085cc74c82d407d320d6314f53d939e8af25","kind":"source","role":"the results file, its block and tables","source":"found.a9a.local_state_2.read.reader_w"}
 {"from":"found.a9a.local_state_2.read.reader_w","to":"sha-256:6b865fb7ddbeb912fea0b69d85f3090d638689897470e3c5d0779b29bb6977e2","kind":"source","role":"the rule's answers and order, frozen","source":"found.a9a.local_state_2.read.reader_w"}
 {"from":"found.a9a.local_state_2.read.reader_w","to":"task:A9b","kind":"use","role":"premise","source":"found.a9b.encounter.use.prior.a9a2.read.reader_w"}
+{"from":"found.a9a.local_state_2.read.reader_w","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.a9a_reader_w"}
 {"from":"found.a9a.local_state_2.read.reader_w.vs.rule_reader_w","to":"experiment:found.a9a.local_state_2","kind":"experiment","role":"forward","source":"found.a9a.local_state_2.read.reader_w.vs.rule_reader_w"}
 {"from":"found.a9a.local_state_2.read_joint.supports.rca_n_walker_s4_2","to":"experiment:found.a9a.local_state_2","kind":"experiment","role":"forward","source":"found.a9a.local_state_2.read_joint.supports.rca_n_walker_s4_2"}
 {"from":"found.a9a.local_state_2.read_occ3.repeats.joint_table_b","to":"experiment:found.a9a.local_state_2","kind":"experiment","role":"forward","source":"found.a9a.local_state_2.read_occ3.repeats.joint_table_b"}
@@ -17093,6 +17109,7 @@
 {"from":"found.a9b.encounter.read.pair_joint","to":"sha-256:1a6f017ec9f0b2196c1b4b81d75e906e6a9132e04e91ec0370dbb5b07765a297","kind":"source","role":"the results file: each answer, its sizes, the gate table, what this does not ...","source":"found.a9b.encounter.read.pair_joint"}
 {"from":"found.a9b.encounter.read.pair_joint","to":"sha-256:c02b9be44c75ce1071091f332d3d32119c1be7e8362cc1c18c2d3742f2c9fcf2","kind":"source","role":"the frozen text (unchanged since the freeze)","source":"found.a9b.encounter.read.pair_joint"}
 {"from":"found.a9b.encounter.read.pair_joint","to":"task:A9b","kind":"use","role":"test","source":"found.a9b.encounter.read.pair_joint.use.a9b"}
+{"from":"found.a9b.encounter.read.pair_joint","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.a9b_pair_joint"}
 {"from":"found.a9b.encounter.read.pair_joint.use.a9b","to":"experiment:found.a9b.encounter","kind":"experiment","role":"forward","source":"found.a9b.encounter.read.pair_joint.use.a9b"}
 {"from":"found.a9b.encounter.read.pair_joint.vs.rule_pair_joint","to":"experiment:found.a9b.encounter","kind":"experiment","role":"forward","source":"found.a9b.encounter.read.pair_joint.vs.rule_pair_joint"}
 {"from":"found.a9b.encounter.run.choice.exact_route","to":"experiment:found.a9b.encounter","kind":"experiment","role":"forward","source":"found.a9b.encounter.run.choice.exact_route"}
@@ -22532,6 +22549,315 @@
 {"from":"kernel.a5.omitted_bound.use.steelman_l56_larger_against_smaller","to":"experiment:kernel.a5.omitted_bound","kind":"experiment","role":"forward","source":"kernel.a5.omitted_bound.use.steelman_l56_larger_against_smaller"}
 {"from":"kernel.a5.omitted_bound.use.weighted_rows","to":"experiment:kernel.a5.omitted_bound","kind":"experiment","role":"forward","source":"kernel.a5.omitted_bound.use.weighted_rows"}
 {"from":"kernel.a5.omitted_bound.use.what_a4_a6_take","to":"experiment:kernel.a5.omitted_bound","kind":"experiment","role":"forward","source":"kernel.a5.omitted_bound.use.what_a4_a6_take"}
+{"from":"kernel.plasma.choice.block_no_gate","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.block_no_gate"}
+{"from":"kernel.plasma.choice.block_no_gate","to":"kernel.plasma.proof.charge_of_region","kind":"rests_on","role":"record","source":"kernel.plasma.choice.block_no_gate"}
+{"from":"kernel.plasma.choice.block_no_gate","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 152, part 3, choice 14","kind":"source","role":"place","source":"kernel.plasma.choice.block_no_gate"}
+{"from":"kernel.plasma.choice.build_mode","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"engine.kernel.s1.s1_2","kind":"rests_on","role":"record","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"engine.kernel.s2.s1","kind":"rests_on","role":"record","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"kernel.plasma.proof.gauge_step","kind":"rests_on","role":"record","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"kernel.plasma.proof.gauss_kept_scaled","kind":"rests_on","role":"record","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"kernel.plasma.proof.word_gauss_kept","kind":"rests_on","role":"record","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"kernel.plasma.proof.word_local_law","kind":"rests_on","role":"record","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:BUILD_MODE.md#section 1","kind":"source","role":"place","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:conformance/unify/reader_tier/AMEND1_REPORT.md#lines 231 and 233","kind":"source","role":"place","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/S5F_RESULTS.md#lines 23 and 24","kind":"source","role":"place","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.build_mode","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 49, part 2","kind":"source","role":"place","source":"kernel.plasma.choice.build_mode"}
+{"from":"kernel.plasma.choice.deposit_before","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.deposit_before"}
+{"from":"kernel.plasma.choice.deposit_before","to":"kernel.plasma.proof.gauss_kept_scaled","kind":"rests_on","role":"record","source":"kernel.plasma.choice.deposit_before"}
+{"from":"kernel.plasma.choice.deposit_before","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 130, part 3, choice 3","kind":"source","role":"place","source":"kernel.plasma.choice.deposit_before"}
+{"from":"kernel.plasma.choice.deposit_before","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 215, part 4, Q3","kind":"source","role":"place","source":"kernel.plasma.choice.deposit_before"}
+{"from":"kernel.plasma.choice.flux_a_cell","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.flux_a_cell"}
+{"from":"kernel.plasma.choice.flux_a_cell","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 106, part 2, the first fact that shapes the scripts","kind":"source","role":"place","source":"kernel.plasma.choice.flux_a_cell"}
+{"from":"kernel.plasma.choice.flux_a_cell","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 141, part 3, choice 8","kind":"source","role":"place","source":"kernel.plasma.choice.flux_a_cell"}
+{"from":"kernel.plasma.choice.fq1_bar","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.fq1_bar"}
+{"from":"kernel.plasma.choice.fq1_bar","to":"engine.kernel.s1.s2_3","kind":"rests_on","role":"record","source":"kernel.plasma.choice.fq1_bar"}
+{"from":"kernel.plasma.choice.fq1_bar","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 405, part 6, FQ1","kind":"source","role":"place","source":"kernel.plasma.choice.fq1_bar"}
+{"from":"kernel.plasma.choice.fq1_bar","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 413, part 6, the clock","kind":"source","role":"place","source":"kernel.plasma.choice.fq1_bar"}
+{"from":"kernel.plasma.choice.fq2_bar","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.fq2_bar"}
+{"from":"kernel.plasma.choice.fq2_bar","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 406, part 6, FQ2","kind":"source","role":"place","source":"kernel.plasma.choice.fq2_bar"}
+{"from":"kernel.plasma.choice.fq3_bar","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.fq3_bar"}
+{"from":"kernel.plasma.choice.fq3_bar","to":"engine.kernel.s1.s1","kind":"rests_on","role":"record","source":"kernel.plasma.choice.fq3_bar"}
+{"from":"kernel.plasma.choice.fq3_bar","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 407, part 6, FQ3","kind":"source","role":"place","source":"kernel.plasma.choice.fq3_bar"}
+{"from":"kernel.plasma.choice.fq3_bar","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:study/forward/kernel.plasma/model/charge_bands.out.txt#lines 1 to 6","kind":"source","role":"place","source":"kernel.plasma.choice.fq3_bar"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"engine.kernel.s1.s1_2","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"kernel.plasma.proof.coupled_local_law","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"kernel.plasma.proof.each_hand_neutral","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"kernel.plasma.proof.gauge_step","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"kernel.plasma.proof.gauss_kept_scaled","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"kernel.plasma.proof.quarter_dress_period","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"kernel.plasma.proof.word_gauss_kept","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"words.hands.derived","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"words.hands.which_allow","kind":"rests_on","role":"record","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 323, part 5, the gates","kind":"source","role":"place","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 339, part 5, the planted faults","kind":"source","role":"place","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/pins3.json#exact3","kind":"source","role":"place","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.gates_and_plants","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:study/forward/kernel.plasma/model/charge_model.out.txt#the lines that begin with plant","kind":"source","role":"place","source":"kernel.plasma.choice.gates_and_plants"}
+{"from":"kernel.plasma.choice.instrument","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.instrument"}
+{"from":"kernel.plasma.choice.instrument","to":"engine.kernel.s1.s1_2","kind":"rests_on","role":"record","source":"kernel.plasma.choice.instrument"}
+{"from":"kernel.plasma.choice.instrument","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/SPEC_S1.md#lines 120 to 126","kind":"source","role":"place","source":"kernel.plasma.choice.instrument"}
+{"from":"kernel.plasma.choice.instrument","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 149, part 3, choice 12","kind":"source","role":"place","source":"kernel.plasma.choice.instrument"}
+{"from":"kernel.plasma.choice.instrument","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 161, part 4, Q1","kind":"source","role":"place","source":"kernel.plasma.choice.instrument"}
+{"from":"kernel.plasma.choice.instrument","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 270, part 4, Q7","kind":"source","role":"place","source":"kernel.plasma.choice.instrument"}
+{"from":"kernel.plasma.choice.link_unit","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.link_unit"}
+{"from":"kernel.plasma.choice.link_unit","to":"kernel.plasma.proof.charge_in_thirds","kind":"rests_on","role":"record","source":"kernel.plasma.choice.link_unit"}
+{"from":"kernel.plasma.choice.link_unit","to":"kernel.plasma.proof.quarter_values","kind":"rests_on","role":"record","source":"kernel.plasma.choice.link_unit"}
+{"from":"kernel.plasma.choice.link_unit","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 125, part 3, choice 1","kind":"source","role":"place","source":"kernel.plasma.choice.link_unit"}
+{"from":"kernel.plasma.choice.links_still","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.links_still"}
+{"from":"kernel.plasma.choice.links_still","to":"conformance.unify.rca_contact_tier.s4_3","kind":"link","role":"related","source":"kernel.plasma.link.links_still.related.rca_contact_tier_s4_3"}
+{"from":"kernel.plasma.choice.links_still","to":"steelman.l59.independent_stiffness","kind":"link","role":"related","source":"kernel.plasma.link.links_still.related.independent_stiffness"}
+{"from":"kernel.plasma.choice.links_still","to":"paid.theorems.thm.paid1.link_action_fork","kind":"rests_on","role":"record","source":"kernel.plasma.choice.links_still"}
+{"from":"kernel.plasma.choice.links_still","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 135, part 3, choice 5","kind":"source","role":"place","source":"kernel.plasma.choice.links_still"}
+{"from":"kernel.plasma.choice.no_halving","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.no_halving"}
+{"from":"kernel.plasma.choice.no_halving","to":"engine.kernel.s1.s1_2","kind":"rests_on","role":"record","source":"kernel.plasma.choice.no_halving"}
+{"from":"kernel.plasma.choice.no_halving","to":"kernel.plasma.proof.gauss_kept_scaled","kind":"rests_on","role":"record","source":"kernel.plasma.choice.no_halving"}
+{"from":"kernel.plasma.choice.no_halving","to":"kernel.plasma.proof.quarter_values","kind":"rests_on","role":"record","source":"kernel.plasma.choice.no_halving"}
+{"from":"kernel.plasma.choice.no_halving","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 128, part 3, choice 2","kind":"source","role":"place","source":"kernel.plasma.choice.no_halving"}
+{"from":"kernel.plasma.choice.range_refusals","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.range_refusals"}
+{"from":"kernel.plasma.choice.range_refusals","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 143, part 3, choice 9","kind":"source","role":"place","source":"kernel.plasma.choice.range_refusals"}
+{"from":"kernel.plasma.choice.range_refusals","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 145, part 3, choice 10","kind":"source","role":"place","source":"kernel.plasma.choice.range_refusals"}
+{"from":"kernel.plasma.choice.range_refusals","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 87, part 2, where both bounds are derived","kind":"source","role":"place","source":"kernel.plasma.choice.range_refusals"}
+{"from":"kernel.plasma.choice.refuse_at_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.refuse_at_step"}
+{"from":"kernel.plasma.choice.refuse_at_step","to":"engine.kernel.s2.s1","kind":"rests_on","role":"record","source":"kernel.plasma.choice.refuse_at_step"}
+{"from":"kernel.plasma.choice.refuse_at_step","to":"kernel.plasma.proof.bare_charge","kind":"rests_on","role":"record","source":"kernel.plasma.choice.refuse_at_step"}
+{"from":"kernel.plasma.choice.refuse_at_step","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/SPEC_S2.md#lines 44 to 58","kind":"source","role":"place","source":"kernel.plasma.choice.refuse_at_step"}
+{"from":"kernel.plasma.choice.refuse_at_step","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 133, part 3, choice 4","kind":"source","role":"place","source":"kernel.plasma.choice.refuse_at_step"}
+{"from":"kernel.plasma.choice.residual_when","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.residual_when"}
+{"from":"kernel.plasma.choice.residual_when","to":"kernel.plasma.proof.gauss_kept_scaled","kind":"rests_on","role":"record","source":"kernel.plasma.choice.residual_when"}
+{"from":"kernel.plasma.choice.residual_when","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 147, part 3, choice 11","kind":"source","role":"place","source":"kernel.plasma.choice.residual_when"}
+{"from":"kernel.plasma.choice.runs","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.runs"}
+{"from":"kernel.plasma.choice.runs","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 284, part 4, Q8","kind":"source","role":"place","source":"kernel.plasma.choice.runs"}
+{"from":"kernel.plasma.choice.second_instrument","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.second_instrument"}
+{"from":"kernel.plasma.choice.second_instrument","to":"kernel.plasma.proof.step_bijection","kind":"rests_on","role":"record","source":"kernel.plasma.choice.second_instrument"}
+{"from":"kernel.plasma.choice.second_instrument","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 270, part 4, Q7, the test file","kind":"source","role":"place","source":"kernel.plasma.choice.second_instrument"}
+{"from":"kernel.plasma.choice.second_instrument","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:study/forward/kernel.plasma/model/charge_model.mjs#the whole file","kind":"source","role":"place","source":"kernel.plasma.choice.second_instrument"}
+{"from":"kernel.plasma.choice.side","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.side"}
+{"from":"kernel.plasma.choice.side","to":"engine.kernel.s1.s1_2","kind":"rests_on","role":"record","source":"kernel.plasma.choice.side"}
+{"from":"kernel.plasma.choice.side","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 137, part 3, choice 6","kind":"source","role":"place","source":"kernel.plasma.choice.side"}
+{"from":"kernel.plasma.choice.sixteen_fields","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.sixteen_fields"}
+{"from":"kernel.plasma.choice.sixteen_fields","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"kernel.plasma.choice.sixteen_fields"}
+{"from":"kernel.plasma.choice.sixteen_fields","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 140, part 3, choice 7","kind":"source","role":"place","source":"kernel.plasma.choice.sixteen_fields"}
+{"from":"kernel.plasma.choice.string_24","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.string_24"}
+{"from":"kernel.plasma.choice.string_24","to":"kernel.plasma.proof.charge_in_thirds","kind":"rests_on","role":"record","source":"kernel.plasma.choice.string_24"}
+{"from":"kernel.plasma.choice.string_24","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 150, part 3, choice 13","kind":"source","role":"place","source":"kernel.plasma.choice.string_24"}
+{"from":"kernel.plasma.choice.string_24","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 424, named there as underived","kind":"source","role":"place","source":"kernel.plasma.choice.string_24"}
+{"from":"kernel.plasma.choice.varied","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.choice.varied"}
+{"from":"kernel.plasma.choice.varied","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 135, part 3, choice 5","kind":"source","role":"place","source":"kernel.plasma.choice.varied"}
+{"from":"kernel.plasma.choice.varied","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 284, part 4, Q8","kind":"source","role":"place","source":"kernel.plasma.choice.varied"}
+{"from":"kernel.plasma.definition.thing","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"found.a9a.local_state_2.read.reader_w","kind":"link","role":"related","source":"kernel.plasma.link.definition_thing.related.a9a_reader_w"}
+{"from":"kernel.plasma.definition.thing","to":"found.a9b.encounter.read.pair_joint","kind":"link","role":"related","source":"kernel.plasma.link.definition_thing.related.a9b_pair_joint"}
+{"from":"kernel.plasma.definition.thing","to":"weak.reties.thm.linkread.spectrum_kept","kind":"link","role":"related","source":"kernel.plasma.link.definition_thing.related.linkread_spectrum_kept"}
+{"from":"kernel.plasma.definition.thing","to":"words.hands.read_owed","kind":"link","role":"related","source":"kernel.plasma.link.definition_thing.related.words_hands_read_owed"}
+{"from":"kernel.plasma.definition.thing","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"paper.clean.def.1_3","kind":"rests_on","role":"record","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"paper.clean.def.1_5","kind":"rests_on","role":"record","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"paper.clean.def.1_7","kind":"rests_on","role":"record","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/SPEC_S1.md#lines 9 to 46","kind":"source","role":"place","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/SPEC_S1P.md#lines 12 to 23","kind":"source","role":"place","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 33, part 1, what is not in it","kind":"source","role":"place","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 39, the set, the reader, the joint","kind":"source","role":"place","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 427, what is not claimed","kind":"source","role":"place","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.definition.thing","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:study/forward/kernel.plasma/model/charge_model.out.txt#line 15","kind":"source","role":"place","source":"kernel.plasma.definition.thing"}
+{"from":"kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_2"}
+{"from":"kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_3","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_3"}
+{"from":"kernel.plasma.link.bridge5_s1.led_to.refuse_at_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.bridge5_s1.led_to.refuse_at_step"}
+{"from":"kernel.plasma.link.coupled_local_law.related.rca_kernel_bridges_s1_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.coupled_local_law.related.rca_kernel_bridges_s1_2"}
+{"from":"kernel.plasma.link.definition_thing.related.a9a_reader_w","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.definition_thing.related.a9a_reader_w"}
+{"from":"kernel.plasma.link.definition_thing.related.a9b_pair_joint","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.definition_thing.related.a9b_pair_joint"}
+{"from":"kernel.plasma.link.definition_thing.related.linkread_spectrum_kept","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.definition_thing.related.linkread_spectrum_kept"}
+{"from":"kernel.plasma.link.definition_thing.related.words_hands_read_owed","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.definition_thing.related.words_hands_read_owed"}
+{"from":"kernel.plasma.link.dressed_pair.related.bridge6_s1","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.dressed_pair.related.bridge6_s1"}
+{"from":"kernel.plasma.link.each_hand_neutral.supports.words_hands_which_allow","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.each_hand_neutral.supports.words_hands_which_allow"}
+{"from":"kernel.plasma.link.gauge_step.qualifies.gantt_b7a","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.gauge_step.qualifies.gantt_b7a"}
+{"from":"kernel.plasma.link.gauge_step.supports.paid0_unit_gauge","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.gauge_step.supports.paid0_unit_gauge"}
+{"from":"kernel.plasma.link.gauge_step.supports.rca_contact_tier_s0_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.gauge_step.supports.rca_contact_tier_s0_2"}
+{"from":"kernel.plasma.link.lib.bare_pair.qualifies.bare_charge","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.lib.bare_pair.qualifies.bare_charge"}
+{"from":"kernel.plasma.link.lib.links_needed_both.qualifies.links_needed","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.lib.links_needed_both.qualifies.links_needed"}
+{"from":"kernel.plasma.link.lib.quarter_period.replaces.quarter_dress_period","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.lib.quarter_period.replaces.quarter_dress_period"}
+{"from":"kernel.plasma.link.lib.ramp_dress_period.replaces.ramp_dress_period","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.lib.ramp_dress_period.replaces.ramp_dress_period"}
+{"from":"kernel.plasma.link.lib.torus_step.replaces.torus_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.lib.torus_step.replaces.torus_step"}
+{"from":"kernel.plasma.link.lib.twist_conjugate.replaces.twist_conjugate","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.lib.twist_conjugate.replaces.twist_conjugate"}
+{"from":"kernel.plasma.link.link_action_fork.led_to.links_still","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.link_action_fork.led_to.links_still"}
+{"from":"kernel.plasma.link.links_needed.supports.rca_contact_tier_s0_3","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.links_needed.supports.rca_contact_tier_s0_3"}
+{"from":"kernel.plasma.link.links_still.related.independent_stiffness","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.links_still.related.independent_stiffness"}
+{"from":"kernel.plasma.link.links_still.related.rca_contact_tier_s4_3","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.links_still.related.rca_contact_tier_s4_3"}
+{"from":"kernel.plasma.link.punctured_torus_s3.led_to.second_instrument","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.punctured_torus_s3.led_to.second_instrument"}
+{"from":"kernel.plasma.link.ramp_dress_period.qualifies.rca_gauge_cone1_s1_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.ramp_dress_period.qualifies.rca_gauge_cone1_s1_2"}
+{"from":"kernel.plasma.link.rca_gauge_cone1_s1_2.led_to.gates_and_plants","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.rca_gauge_cone1_s1_2.led_to.gates_and_plants"}
+{"from":"kernel.plasma.link.s1_s1.led_to.fq3_bar","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.s1_s1.led_to.fq3_bar"}
+{"from":"kernel.plasma.link.s1_s1_2.led_to.instrument","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.s1_s1_2.led_to.instrument"}
+{"from":"kernel.plasma.link.s1_s2_3.led_to.fq1_bar","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.s1_s2_3.led_to.fq1_bar"}
+{"from":"kernel.plasma.link.s2_s1.led_to.refuse_at_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.s2_s1.led_to.refuse_at_step"}
+{"from":"kernel.plasma.link.s5f.led_to.no_halving","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.s5f.led_to.no_halving"}
+{"from":"kernel.plasma.link.thm_4_5.led_to.coupled_local_law","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.thm_4_5.led_to.coupled_local_law"}
+{"from":"kernel.plasma.link.wilson1_s1_2.led_to.links_still","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.wilson1_s1_2.led_to.links_still"}
+{"from":"kernel.plasma.link.word_local_law.qualifies.gantt_b17a","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.word_local_law.qualifies.gantt_b17a"}
+{"from":"kernel.plasma.link.word_local_law.qualifies.l69_thirds_are_charge","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.word_local_law.qualifies.l69_thirds_are_charge"}
+{"from":"kernel.plasma.link.word_local_law.related.test_id_3_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.word_local_law.related.test_id_3_2"}
+{"from":"kernel.plasma.link.words_hands_derived.led_to.each_hand_neutral","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.words_hands_derived.led_to.each_hand_neutral"}
+{"from":"kernel.plasma.link.words_hands_which_allow.led_to.gates_and_plants","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.link.words_hands_which_allow.led_to.gates_and_plants"}
+{"from":"kernel.plasma.proof.bare_charge","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.bare_charge"}
+{"from":"kernel.plasma.proof.bare_charge","to":"theorem:LinkGauss.bare_charge_sector","kind":"proof","role":"lean/CIRISHolon/LinkGauss.lean, bare_charge_sector, line 277, at fe5c9f2bd4c2","source":"kernel.plasma.proof.bare_charge"}
+{"from":"kernel.plasma.proof.bare_charge","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 72, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.bare_charge"}
+{"from":"kernel.plasma.proof.charge_in_thirds","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.charge_in_thirds"}
+{"from":"kernel.plasma.proof.charge_in_thirds","to":"theorem:WordCurrent.charge_in_thirds","kind":"proof","role":"lean/CIRISHolon/WordCurrent.lean, charge_in_thirds, line 217, q6_table, line 207, at fe5c9f2bd4c2","source":"kernel.plasma.proof.charge_in_thirds"}
+{"from":"kernel.plasma.proof.charge_in_thirds","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"kernel.plasma.proof.charge_in_thirds"}
+{"from":"kernel.plasma.proof.charge_in_thirds","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 70, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.charge_in_thirds"}
+{"from":"kernel.plasma.proof.charge_of_region","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.charge_of_region"}
+{"from":"kernel.plasma.proof.charge_of_region","to":"theorem:LinkLedger.charge_of_region","kind":"proof","role":"lean/CIRISHolon/LinkLedger.lean, charge_of_region, line 212, at fe5c9f2bd4c2","source":"kernel.plasma.proof.charge_of_region"}
+{"from":"kernel.plasma.proof.charge_of_region","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 74, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.charge_of_region"}
+{"from":"kernel.plasma.proof.coupled_local_law","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.coupled_local_law"}
+{"from":"kernel.plasma.proof.coupled_local_law","to":"conformance.unify.rca_kernel_bridges.s1_2","kind":"link","role":"related","source":"kernel.plasma.link.coupled_local_law.related.rca_kernel_bridges_s1_2"}
+{"from":"kernel.plasma.proof.coupled_local_law","to":"theorem:LinkField.coupled_local_law","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, coupled_local_law, line 720, at fe5c9f2bd4c2","source":"kernel.plasma.proof.coupled_local_law"}
+{"from":"kernel.plasma.proof.coupled_local_law","to":"paper.clean.thm.4_5","kind":"rests_on","role":"record","source":"kernel.plasma.proof.coupled_local_law"}
+{"from":"kernel.plasma.proof.coupled_local_law","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 65, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.coupled_local_law"}
+{"from":"kernel.plasma.proof.dressed_pair","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.dressed_pair"}
+{"from":"kernel.plasma.proof.dressed_pair","to":"conformance.gravity.bridge6.s1","kind":"link","role":"related","source":"kernel.plasma.link.dressed_pair.related.bridge6_s1"}
+{"from":"kernel.plasma.proof.dressed_pair","to":"theorem:LinkGauss.dressed_pair","kind":"proof","role":"lean/CIRISHolon/LinkGauss.lean, dressed_pair, line 288, at fe5c9f2bd4c2","source":"kernel.plasma.proof.dressed_pair"}
+{"from":"kernel.plasma.proof.dressed_pair","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 72, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.dressed_pair"}
+{"from":"kernel.plasma.proof.each_hand_neutral","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.each_hand_neutral"}
+{"from":"kernel.plasma.proof.each_hand_neutral","to":"words.hands.which_allow","kind":"link","role":"supports","source":"kernel.plasma.link.each_hand_neutral.supports.words_hands_which_allow"}
+{"from":"kernel.plasma.proof.each_hand_neutral","to":"theorem:WordCurrent.each_hand_neutral","kind":"proof","role":"lean/CIRISHolon/WordCurrent.lean, each_hand_neutral, line 225, at fe5c9f2bd4c2","source":"kernel.plasma.proof.each_hand_neutral"}
+{"from":"kernel.plasma.proof.each_hand_neutral","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"kernel.plasma.proof.each_hand_neutral"}
+{"from":"kernel.plasma.proof.each_hand_neutral","to":"words.hands.derived","kind":"rests_on","role":"record","source":"kernel.plasma.proof.each_hand_neutral"}
+{"from":"kernel.plasma.proof.each_hand_neutral","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 71, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.each_hand_neutral"}
+{"from":"kernel.plasma.proof.flux_of_union","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.flux_of_union"}
+{"from":"kernel.plasma.proof.flux_of_union","to":"theorem:LinkLedger.flux_of_union","kind":"proof","role":"lean/CIRISHolon/LinkLedger.lean, flux_of_union, line 219, at fe5c9f2bd4c2","source":"kernel.plasma.proof.flux_of_union"}
+{"from":"kernel.plasma.proof.flux_of_union","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 74, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.flux_of_union"}
+{"from":"kernel.plasma.proof.gauge_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.gauge_step"}
+{"from":"kernel.plasma.proof.gauge_step","to":"conformance.unify.rca_contact_tier.s0_2","kind":"link","role":"supports","source":"kernel.plasma.link.gauge_step.supports.rca_contact_tier_s0_2"}
+{"from":"kernel.plasma.proof.gauge_step","to":"paid.theorems.thm.paid0.unit_gauge","kind":"link","role":"supports","source":"kernel.plasma.link.gauge_step.supports.paid0_unit_gauge"}
+{"from":"kernel.plasma.proof.gauge_step","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:GANTT.md#line 163, B7a","kind":"link","role":"qualifies","source":"kernel.plasma.link.gauge_step.qualifies.gantt_b7a"}
+{"from":"kernel.plasma.proof.gauge_step","to":"theorem:LinkField.linkHop_gauge","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, linkHop_gauge, line 261, linkRun_gauge, line 276, at fe5c9f2bd4c2","source":"kernel.plasma.proof.gauge_step"}
+{"from":"kernel.plasma.proof.gauge_step","to":"paper.clean.def.1_3","kind":"rests_on","role":"record","source":"kernel.plasma.proof.gauge_step"}
+{"from":"kernel.plasma.proof.gauge_step","to":"paper.clean.def.1_5","kind":"rests_on","role":"record","source":"kernel.plasma.proof.gauge_step"}
+{"from":"kernel.plasma.proof.gauge_step","to":"paper.clean.def.1_7","kind":"rests_on","role":"record","source":"kernel.plasma.proof.gauge_step"}
+{"from":"kernel.plasma.proof.gauge_step","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 63, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.gauge_step"}
+{"from":"kernel.plasma.proof.gauss_kept","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.gauss_kept"}
+{"from":"kernel.plasma.proof.gauss_kept","to":"theorem:LinkField.gauss_kept","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, gauss_kept, line 1007, at fe5c9f2bd4c2","source":"kernel.plasma.proof.gauss_kept"}
+{"from":"kernel.plasma.proof.gauss_kept","to":"kernel.plasma.proof.coupled_local_law","kind":"rests_on","role":"record","source":"kernel.plasma.proof.gauss_kept"}
+{"from":"kernel.plasma.proof.gauss_kept","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 66, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.gauss_kept"}
+{"from":"kernel.plasma.proof.gauss_kept_scaled","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.gauss_kept_scaled"}
+{"from":"kernel.plasma.proof.gauss_kept_scaled","to":"theorem:LinkLedger.gauss_kept_scaled","kind":"proof","role":"lean/CIRISHolon/LinkLedger.lean, gauss_kept_scaled, line 138, at fe5c9f2bd4c2","source":"kernel.plasma.proof.gauss_kept_scaled"}
+{"from":"kernel.plasma.proof.gauss_kept_scaled","to":"kernel.plasma.proof.gauss_kept","kind":"rests_on","role":"record","source":"kernel.plasma.proof.gauss_kept_scaled"}
+{"from":"kernel.plasma.proof.gauss_kept_scaled","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 68, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.gauss_kept_scaled"}
+{"from":"kernel.plasma.proof.gauss_without_deposit","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.gauss_without_deposit"}
+{"from":"kernel.plasma.proof.gauss_without_deposit","to":"theorem:LinkField.gauss_without_deposit","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, gauss_without_deposit, line 1025, at fe5c9f2bd4c2","source":"kernel.plasma.proof.gauss_without_deposit"}
+{"from":"kernel.plasma.proof.gauss_without_deposit","to":"kernel.plasma.proof.coupled_local_law","kind":"rests_on","role":"record","source":"kernel.plasma.proof.gauss_without_deposit"}
+{"from":"kernel.plasma.proof.gauss_without_deposit","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 66, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.gauss_without_deposit"}
+{"from":"kernel.plasma.proof.invariant_quarter","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.invariant_quarter"}
+{"from":"kernel.plasma.proof.invariant_quarter","to":"theorem:LinkLedger.invariant_quarter","kind":"proof","role":"lean/CIRISHolon/LinkLedger.lean, invariant_quarter, line 107, at fe5c9f2bd4c2","source":"kernel.plasma.proof.invariant_quarter"}
+{"from":"kernel.plasma.proof.invariant_quarter","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 67, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.invariant_quarter"}
+{"from":"kernel.plasma.proof.lib.bare_pair","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.bare_pair"}
+{"from":"kernel.plasma.proof.lib.bare_pair","to":"kernel.plasma.proof.bare_charge","kind":"link","role":"qualifies","source":"kernel.plasma.link.lib.bare_pair.qualifies.bare_charge"}
+{"from":"kernel.plasma.proof.lib.bare_pair","to":"theorem:LinkJoin.bare_pair_sector","kind":"proof","role":"lean/CIRISHolon/LinkJoin.lean, bare_pair_sector, line 2083, at a15f88234a19","source":"kernel.plasma.proof.lib.bare_pair"}
+{"from":"kernel.plasma.proof.lib.bare_pair","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 72, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.bare_pair"}
+{"from":"kernel.plasma.proof.lib.current_is_response","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.current_is_response"}
+{"from":"kernel.plasma.proof.lib.current_is_response","to":"theorem:LinkJoin.current_is_response","kind":"proof","role":"lean/CIRISHolon/LinkJoin.lean, current_is_response, line 2161, at a15f88234a19","source":"kernel.plasma.proof.lib.current_is_response"}
+{"from":"kernel.plasma.proof.lib.current_is_response","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 64, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.current_is_response"}
+{"from":"kernel.plasma.proof.lib.gate_round","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.gate_round"}
+{"from":"kernel.plasma.proof.lib.gate_round","to":"theorem:LinkKernel.gate_round_one","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, gate_round_one, line 1156, at a15f88234a19","source":"kernel.plasma.proof.lib.gate_round"}
+{"from":"kernel.plasma.proof.lib.gate_round","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 75, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.gate_round"}
+{"from":"kernel.plasma.proof.lib.kernel_gauss","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.kernel_gauss"}
+{"from":"kernel.plasma.proof.lib.kernel_gauss","to":"theorem:LinkKernel.kernel_gauss_doubled","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, kernel_gauss_doubled, line 398, at a15f88234a19","source":"kernel.plasma.proof.lib.kernel_gauss"}
+{"from":"kernel.plasma.proof.lib.kernel_gauss","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 68, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.kernel_gauss"}
+{"from":"kernel.plasma.proof.lib.links_needed_both","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.links_needed_both"}
+{"from":"kernel.plasma.proof.lib.links_needed_both","to":"kernel.plasma.proof.links_needed","kind":"link","role":"qualifies","source":"kernel.plasma.link.lib.links_needed_both.qualifies.links_needed"}
+{"from":"kernel.plasma.proof.lib.links_needed_both","to":"theorem:LinkJoin.links_needed_both","kind":"proof","role":"lean/CIRISHolon/LinkJoin.lean, links_needed_both, line 2033, at a15f88234a19","source":"kernel.plasma.proof.lib.links_needed_both"}
+{"from":"kernel.plasma.proof.lib.links_needed_both","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 63, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.links_needed_both"}
+{"from":"kernel.plasma.proof.lib.pauli","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.pauli"}
+{"from":"kernel.plasma.proof.lib.pauli","to":"theorem:LinkKernel.orth_pauli","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, orth_pauli, line 172, at a15f88234a19","source":"kernel.plasma.proof.lib.pauli"}
+{"from":"kernel.plasma.proof.lib.pauli","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 66, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.pauli"}
+{"from":"kernel.plasma.proof.lib.quarter_period","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.quarter_period"}
+{"from":"kernel.plasma.proof.lib.quarter_period","to":"kernel.plasma.proof.quarter_dress_period","kind":"link","role":"replaces","source":"kernel.plasma.link.lib.quarter_period.replaces.quarter_dress_period"}
+{"from":"kernel.plasma.proof.lib.quarter_period","to":"theorem:LinkKernel.words_turn_nothing_iff","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, words_turn_nothing_iff, line 832, at a15f88234a19","source":"kernel.plasma.proof.lib.quarter_period"}
+{"from":"kernel.plasma.proof.lib.quarter_period","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 74, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.quarter_period"}
+{"from":"kernel.plasma.proof.lib.ramp_dress_period","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.ramp_dress_period"}
+{"from":"kernel.plasma.proof.lib.ramp_dress_period","to":"kernel.plasma.proof.ramp_dress_period","kind":"link","role":"replaces","source":"kernel.plasma.link.lib.ramp_dress_period.replaces.ramp_dress_period"}
+{"from":"kernel.plasma.proof.lib.ramp_dress_period","to":"theorem:LinkField.ramp_dress_period","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, ramp_dress_period, line 707, at a15f88234a19","source":"kernel.plasma.proof.lib.ramp_dress_period"}
+{"from":"kernel.plasma.proof.lib.ramp_dress_period","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 74, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.ramp_dress_period"}
+{"from":"kernel.plasma.proof.lib.torus_neutral","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.torus_neutral"}
+{"from":"kernel.plasma.proof.lib.torus_neutral","to":"theorem:LinkLedger.torus_neutral","kind":"proof","role":"lean/CIRISHolon/LinkLedger.lean, torus_neutral, line 337, at a15f88234a19","source":"kernel.plasma.proof.lib.torus_neutral"}
+{"from":"kernel.plasma.proof.lib.torus_neutral","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 73, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.torus_neutral"}
+{"from":"kernel.plasma.proof.lib.torus_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.torus_step"}
+{"from":"kernel.plasma.proof.lib.torus_step","to":"kernel.plasma.proof.torus_step","kind":"link","role":"replaces","source":"kernel.plasma.link.lib.torus_step.replaces.torus_step"}
+{"from":"kernel.plasma.proof.lib.torus_step","to":"theorem:LinkKernel.onTorus_linkHop_links","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, onTorus_linkHop_links, line 584, at a15f88234a19","source":"kernel.plasma.proof.lib.torus_step"}
+{"from":"kernel.plasma.proof.lib.torus_step","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 73, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.torus_step"}
+{"from":"kernel.plasma.proof.lib.twist_conjugate","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.twist_conjugate"}
+{"from":"kernel.plasma.proof.lib.twist_conjugate","to":"kernel.plasma.proof.twist_conjugate","kind":"link","role":"replaces","source":"kernel.plasma.link.lib.twist_conjugate.replaces.twist_conjugate"}
+{"from":"kernel.plasma.proof.lib.twist_conjugate","to":"theorem:LinkField.twist_period","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, twist_period, line 878, at a15f88234a19","source":"kernel.plasma.proof.lib.twist_conjugate"}
+{"from":"kernel.plasma.proof.lib.twist_conjugate","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 74, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.twist_conjugate"}
+{"from":"kernel.plasma.proof.lib.twist_differs","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.twist_differs"}
+{"from":"kernel.plasma.proof.lib.twist_differs","to":"theorem:LinkKernel.twist_gate_differs_side_six","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, twist_gate_differs_side_six, line 1101, at a15f88234a19","source":"kernel.plasma.proof.lib.twist_differs"}
+{"from":"kernel.plasma.proof.lib.twist_differs","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 74, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.twist_differs"}
+{"from":"kernel.plasma.proof.lib.whole_ledger","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.whole_ledger"}
+{"from":"kernel.plasma.proof.lib.whole_ledger","to":"theorem:LinkKernel.whole_ledger_xy","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, whole_ledger_xy, line 530, at a15f88234a19","source":"kernel.plasma.proof.lib.whole_ledger"}
+{"from":"kernel.plasma.proof.lib.whole_ledger","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 68, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.whole_ledger"}
+{"from":"kernel.plasma.proof.lib.whole_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.lib.whole_step"}
+{"from":"kernel.plasma.proof.lib.whole_step","to":"theorem:LinkKernel.whole_step_xy","kind":"proof","role":"lean/CIRISHolon/LinkKernel.lean, whole_step_xy, line 343, at a15f88234a19","source":"kernel.plasma.proof.lib.whole_step"}
+{"from":"kernel.plasma.proof.lib.whole_step","to":"place:CIRISAI/CIRISHolon@52a080ac6cba:engine/kernel/briefs/CHARGE.md#line 67, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.lib.whole_step"}
+{"from":"kernel.plasma.proof.links_needed","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.links_needed"}
+{"from":"kernel.plasma.proof.links_needed","to":"conformance.unify.rca_contact_tier.s0_3","kind":"link","role":"supports","source":"kernel.plasma.link.links_needed.supports.rca_contact_tier_s0_3"}
+{"from":"kernel.plasma.proof.links_needed","to":"theorem:LinkField.links_needed","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, links_needed, line 307, at fe5c9f2bd4c2","source":"kernel.plasma.proof.links_needed"}
+{"from":"kernel.plasma.proof.links_needed","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 64, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.links_needed"}
+{"from":"kernel.plasma.proof.quarter_dress_period","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.quarter_dress_period"}
+{"from":"kernel.plasma.proof.quarter_dress_period","to":"theorem:Joins.quarter_dress_period","kind":"proof","role":"study/forward/kernel.plasma/lean_holes/Joins.lean, quarter_dress_period, line 180, at fe5c9f2bd4c2","source":"kernel.plasma.proof.quarter_dress_period"}
+{"from":"kernel.plasma.proof.quarter_dress_period","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 73, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.quarter_dress_period"}
+{"from":"kernel.plasma.proof.quarter_values","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.quarter_values"}
+{"from":"kernel.plasma.proof.quarter_values","to":"theorem:LinkLedger.quarter_values","kind":"proof","role":"lean/CIRISHolon/LinkLedger.lean, quarter_values, line 68, at fe5c9f2bd4c2","source":"kernel.plasma.proof.quarter_values"}
+{"from":"kernel.plasma.proof.quarter_values","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 67, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.quarter_values"}
+{"from":"kernel.plasma.proof.ramp_dress_period","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.ramp_dress_period"}
+{"from":"kernel.plasma.proof.ramp_dress_period","to":"conformance.unify.rca_gauge_cone1.s1_2","kind":"link","role":"qualifies","source":"kernel.plasma.link.ramp_dress_period.qualifies.rca_gauge_cone1_s1_2"}
+{"from":"kernel.plasma.proof.ramp_dress_period","to":"theorem:TwistAction.ramp_dress_period","kind":"proof","role":"study/forward/kernel.plasma/lean_holes/TwistAction.lean, ramp_dress_period, line 180, at fe5c9f2bd4c2","source":"kernel.plasma.proof.ramp_dress_period"}
+{"from":"kernel.plasma.proof.ramp_dress_period","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 73, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.ramp_dress_period"}
+{"from":"kernel.plasma.proof.step_bijection","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.step_bijection"}
+{"from":"kernel.plasma.proof.step_bijection","to":"theorem:LinkField.linkHopPerm","kind":"proof","role":"lean/CIRISHolon/LinkField.lean, linkHopPerm, line 192, at fe5c9f2bd4c2","source":"kernel.plasma.proof.step_bijection"}
+{"from":"kernel.plasma.proof.step_bijection","to":"paper.clean.def.1_3","kind":"rests_on","role":"record","source":"kernel.plasma.proof.step_bijection"}
+{"from":"kernel.plasma.proof.step_bijection","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 63, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.step_bijection"}
+{"from":"kernel.plasma.proof.torus_step","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.torus_step"}
+{"from":"kernel.plasma.proof.torus_step","to":"theorem:Joins.onTorus_linkHop_periodic","kind":"proof","role":"study/forward/kernel.plasma/lean_holes/Joins.lean, onTorus_linkHop_periodic, line 77, at fe5c9f2bd4c2","source":"kernel.plasma.proof.torus_step"}
+{"from":"kernel.plasma.proof.torus_step","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 83, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.torus_step"}
+{"from":"kernel.plasma.proof.twist_conjugate","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.twist_conjugate"}
+{"from":"kernel.plasma.proof.twist_conjugate","to":"theorem:TwistAction.twist_period","kind":"proof","role":"study/forward/kernel.plasma/lean_holes/TwistAction.lean, twist_period, line 22, at fe5c9f2bd4c2","source":"kernel.plasma.proof.twist_conjugate"}
+{"from":"kernel.plasma.proof.twist_conjugate","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 73, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.twist_conjugate"}
+{"from":"kernel.plasma.proof.word_gauss_kept","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.word_gauss_kept"}
+{"from":"kernel.plasma.proof.word_gauss_kept","to":"theorem:WordCurrent.word_gauss_kept","kind":"proof","role":"lean/CIRISHolon/WordCurrent.lean, word_gauss_kept, line 172, at fe5c9f2bd4c2","source":"kernel.plasma.proof.word_gauss_kept"}
+{"from":"kernel.plasma.proof.word_gauss_kept","to":"kernel.plasma.proof.gauss_kept","kind":"rests_on","role":"record","source":"kernel.plasma.proof.word_gauss_kept"}
+{"from":"kernel.plasma.proof.word_gauss_kept","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 69, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.word_gauss_kept"}
+{"from":"kernel.plasma.proof.word_local_law","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.proof.word_local_law"}
+{"from":"kernel.plasma.proof.word_local_law","to":"paper.clean.test.id_3_2","kind":"link","role":"related","source":"kernel.plasma.link.word_local_law.related.test_id_3_2"}
+{"from":"kernel.plasma.proof.word_local_law","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:GANTT.md#line 160, B17a","kind":"link","role":"qualifies","source":"kernel.plasma.link.word_local_law.qualifies.gantt_b17a"}
+{"from":"kernel.plasma.proof.word_local_law","to":"steelman.l69.thirds_are_charge","kind":"link","role":"qualifies","source":"kernel.plasma.link.word_local_law.qualifies.l69_thirds_are_charge"}
+{"from":"kernel.plasma.proof.word_local_law","to":"theorem:WordCurrent.word_local_law","kind":"proof","role":"lean/CIRISHolon/WordCurrent.lean, word_local_law, line 164, at fe5c9f2bd4c2","source":"kernel.plasma.proof.word_local_law"}
+{"from":"kernel.plasma.proof.word_local_law","to":"kernel.plasma.proof.coupled_local_law","kind":"rests_on","role":"record","source":"kernel.plasma.proof.word_local_law"}
+{"from":"kernel.plasma.proof.word_local_law","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 69, the brief stands on it here","kind":"source","role":"place","source":"kernel.plasma.proof.word_local_law"}
+{"from":"kernel.plasma.question","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.question"}
+{"from":"kernel.plasma.question","to":"engine.kernel.s1.s1_2","kind":"rests_on","role":"record","source":"kernel.plasma.question"}
+{"from":"kernel.plasma.question","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:GANTT.md#line 163, B7a, and lines 160, 165 and 177 for B17a, B11 and B20","kind":"source","role":"place","source":"kernel.plasma.question"}
+{"from":"kernel.plasma.question","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 14, part 1, What it does","kind":"source","role":"place","source":"kernel.plasma.question"}
+{"from":"kernel.plasma.question","to":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/briefs/CHARGE.md#line 323, part 5, Done when: Q1 kernel gates 9/9, run twice","kind":"source","role":"place","source":"kernel.plasma.question"}
+{"from":"kernel.plasma.use.a9a_reader_w","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.a9a_reader_w"}
+{"from":"kernel.plasma.use.a9b_pair_joint","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.a9b_pair_joint"}
+{"from":"kernel.plasma.use.bridge5_s1","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.bridge5_s1"}
+{"from":"kernel.plasma.use.independent_stiffness","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.independent_stiffness"}
+{"from":"kernel.plasma.use.link_action_fork","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.link_action_fork"}
+{"from":"kernel.plasma.use.linkread_spectrum_kept","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.linkread_spectrum_kept"}
+{"from":"kernel.plasma.use.paid0_unit_gauge","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.paid0_unit_gauge"}
+{"from":"kernel.plasma.use.paper_clean_def_1_5","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.paper_clean_def_1_5"}
+{"from":"kernel.plasma.use.paper_clean_def_1_7","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.paper_clean_def_1_7"}
+{"from":"kernel.plasma.use.paper_clean_test_id_3_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.paper_clean_test_id_3_2"}
+{"from":"kernel.plasma.use.paper_clean_thm_4_5","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.paper_clean_thm_4_5"}
+{"from":"kernel.plasma.use.punctured_torus_s3","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.punctured_torus_s3"}
+{"from":"kernel.plasma.use.rca_contact_tier_s0_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.rca_contact_tier_s0_2"}
+{"from":"kernel.plasma.use.rca_contact_tier_s0_3","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.rca_contact_tier_s0_3"}
+{"from":"kernel.plasma.use.rca_contact_tier_s4_3","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.rca_contact_tier_s4_3"}
+{"from":"kernel.plasma.use.rca_gauge_cone1_s1_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.rca_gauge_cone1_s1_2"}
+{"from":"kernel.plasma.use.wilson1_s1_2","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.wilson1_s1_2"}
+{"from":"kernel.plasma.use.words_hands_derived","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.words_hands_derived"}
+{"from":"kernel.plasma.use.words_hands_read_owed","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.words_hands_read_owed"}
+{"from":"kernel.plasma.use.words_hands_which_allow","to":"experiment:kernel.plasma","kind":"experiment","role":"forward","source":"kernel.plasma.use.words_hands_which_allow"}
 {"from":"kernel.tiers_up.arms.arms.bond.led_to.pairs","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.arms.arms.bond.led_to.pairs"}
 {"from":"kernel.tiers_up.arms.bits","to":"kernel.tiers_up.arms.plants","kind":"control","role":"record","source":"kernel.tiers_up.arms.bits"}
 {"from":"kernel.tiers_up.arms.bits","to":"experiment:kernel.tiers_up","kind":"experiment","role":"forward","source":"kernel.tiers_up.arms.bits"}
@@ -26599,6 +26925,7 @@
 {"from":"paid.theorems.thm.paid0.unit_gauge","to":"experiment:paid.theorems","kind":"experiment","role":"forward","source":"paid.theorems.thm.paid0.unit_gauge"}
 {"from":"paid.theorems.thm.paid0.unit_gauge","to":"theorem:Paid0.unit_gauge","kind":"proof","role":"lean/CIRISHolon/Paid0.lean, unit_gauge, line 788, at 71192ea1939a","source":"paid.theorems.thm.paid0.unit_gauge"}
 {"from":"paid.theorems.thm.paid0.unit_gauge","to":"theorem:Paid0.unit_gauge","kind":"source","role":"lean/CIRISHolon/Paid0.lean, unit_gauge, line 788, at 71192ea1939a","source":"paid.theorems.thm.paid0.unit_gauge"}
+{"from":"paid.theorems.thm.paid0.unit_gauge","to":"task:B7a","kind":"use","role":"background","source":"kernel.plasma.use.paid0_unit_gauge"}
 {"from":"paid.theorems.thm.paid0.unit_gauge","to":"task:B7a","kind":"use","role":"premise","source":"paid.theorems.use.b7a.paid0.unit_gauge"}
 {"from":"paid.theorems.thm.paid0.unit_inv_cancel","to":"experiment:paid.theorems","kind":"experiment","role":"forward","source":"paid.theorems.thm.paid0.unit_inv_cancel"}
 {"from":"paid.theorems.thm.paid0.unit_inv_cancel","to":"theorem:Paid0.unit_inv_cancel","kind":"proof","role":"lean/CIRISHolon/Paid0.lean, unit_inv_cancel, line 698, at 71192ea1939a","source":"paid.theorems.thm.paid0.unit_inv_cancel"}
@@ -26717,8 +27044,10 @@
 {"from":"paid.theorems.thm.paid1.lamstar_stated","to":"theorem:Paid1.lamStar_stated","kind":"source","role":"lean/CIRISHolon/Paid1.lean, lamStar_stated, line 489, at 71192ea1939a","source":"paid.theorems.thm.paid1.lamstar_stated"}
 {"from":"paid.theorems.thm.paid1.lamstar_stated","to":"task:B4","kind":"use","role":"premise","source":"paid.theorems.use.b4.paid1.lamstar_stated"}
 {"from":"paid.theorems.thm.paid1.link_action_fork","to":"experiment:paid.theorems","kind":"experiment","role":"forward","source":"paid.theorems.thm.paid1.link_action_fork"}
+{"from":"paid.theorems.thm.paid1.link_action_fork","to":"kernel.plasma.choice.links_still","kind":"link","role":"led_to","source":"kernel.plasma.link.link_action_fork.led_to.links_still"}
 {"from":"paid.theorems.thm.paid1.link_action_fork","to":"theorem:Paid1.link_action_fork","kind":"proof","role":"lean/CIRISHolon/Paid1.lean, link_action_fork, line 896, at 71192ea1939a","source":"paid.theorems.thm.paid1.link_action_fork"}
 {"from":"paid.theorems.thm.paid1.link_action_fork","to":"theorem:Paid1.link_action_fork","kind":"source","role":"lean/CIRISHolon/Paid1.lean, link_action_fork, line 896, at 71192ea1939a","source":"paid.theorems.thm.paid1.link_action_fork"}
+{"from":"paid.theorems.thm.paid1.link_action_fork","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.link_action_fork"}
 {"from":"paid.theorems.thm.paid1.link_action_fork","to":"task:B7b","kind":"use","role":"premise","source":"paid.theorems.use.b7b.paid1.link_action_fork"}
 {"from":"paid.theorems.thm.paid1.lowers_where_light_slower","to":"experiment:paid.theorems","kind":"experiment","role":"forward","source":"paid.theorems.thm.paid1.lowers_where_light_slower"}
 {"from":"paid.theorems.thm.paid1.lowers_where_light_slower","to":"theorem:Paid1.lowers_where_light_slower","kind":"proof","role":"lean/CIRISHolon/Paid1.lean, lowers_where_light_slower, line 600, at 71192ea1939a","source":"paid.theorems.thm.paid1.lowers_where_light_slower"}
@@ -27512,6 +27841,7 @@
 {"from":"paper.clean.def.1_5","to":"theorem:StraightLine.turn","kind":"proof","role":"lean/CIRISHolon/StraightLine.lean, turn, line 424 (def), at 17d86674e275","source":"paper.clean.def.1_5"}
 {"from":"paper.clean.def.1_5","to":"theorem:WalkObject.frame_eq","kind":"proof","role":"lean/CIRISHolon/WalkObject.lean, frame_eq, line 104 (theorem), at 17d86674e275","source":"paper.clean.def.1_5"}
 {"from":"paper.clean.def.1_5","to":"place:CIRISAI/CIRISHolon@17d86674e275:papers/one_walk/one_walk.tex#line 156, {#def:1.5}","kind":"source","role":"place","source":"paper.clean.def.1_5"}
+{"from":"paper.clean.def.1_5","to":"task:B7a","kind":"use","role":"premise","source":"kernel.plasma.use.paper_clean_def_1_5"}
 {"from":"paper.clean.def.1_7","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.def.1_7"}
 {"from":"paper.clean.def.1_7","to":"theorem:CubeWalk.pos","kind":"proof","role":"lean/CIRISHolon/CubeWalk.lean, pos, line 69 (def), at 17d86674e275","source":"paper.clean.def.1_7"}
 {"from":"paper.clean.def.1_7","to":"theorem:StraightLine.beat","kind":"proof","role":"lean/CIRISHolon/StraightLine.lean, beat, line 162 (def), at 17d86674e275","source":"paper.clean.def.1_7"}
@@ -27519,6 +27849,7 @@
 {"from":"paper.clean.def.1_7","to":"theorem:WalkObject.beat_turned","kind":"proof","role":"lean/CIRISHolon/WalkObject.lean, beat_turned, line 170 (theorem), at 17d86674e275","source":"paper.clean.def.1_7"}
 {"from":"paper.clean.def.1_7","to":"theorem:WalkObject.fifteen_hops","kind":"proof","role":"lean/CIRISHolon/WalkObject.lean, fifteen_hops, line 167 (theorem), at 17d86674e275","source":"paper.clean.def.1_7"}
 {"from":"paper.clean.def.1_7","to":"place:CIRISAI/CIRISHolon@17d86674e275:papers/one_walk/one_walk.tex#line 212, {#def:1.7}","kind":"source","role":"place","source":"paper.clean.def.1_7"}
+{"from":"paper.clean.def.1_7","to":"task:B7a","kind":"use","role":"premise","source":"kernel.plasma.use.paper_clean_def_1_7"}
 {"from":"paper.clean.def.1_8","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.def.1_8"}
 {"from":"paper.clean.def.1_8","to":"theorem:ReadStack.turnBy","kind":"proof","role":"lean/CIRISHolon/ReadStack.lean, turnBy, line 33 (def), at 17d86674e275","source":"paper.clean.def.1_8"}
 {"from":"paper.clean.def.1_8","to":"theorem:ReadWidth.overlap","kind":"proof","role":"lean/CIRISHolon/ReadWidth.lean, overlap, line 32 (def), at 17d86674e275","source":"paper.clean.def.1_8"}
@@ -28090,6 +28421,7 @@
 {"from":"paper.clean.test.id_3_2","to":"paper.clean.prop.4_6","kind":"rests_on","role":"record","source":"paper.clean.test.id_3_2"}
 {"from":"paper.clean.test.id_3_2","to":"paper.clean.thm.4_4","kind":"rests_on","role":"record","source":"paper.clean.test.id_3_2"}
 {"from":"paper.clean.test.id_3_2","to":"place:CIRISAI/CIRISHolon@17d86674e275:papers/one_walk/one_walk.tex#line 931, {#id:3.2}","kind":"source","role":"place","source":"paper.clean.test.id_3_2"}
+{"from":"paper.clean.test.id_3_2","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.paper_clean_test_id_3_2"}
 {"from":"paper.clean.test.id_3_2.tests","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.test.id_3_2.tests"}
 {"from":"paper.clean.test.id_3_3","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.test.id_3_3"}
 {"from":"paper.clean.test.id_3_3","to":"paper.clean.id.3_3","kind":"link","role":"tests","source":"paper.clean.test.id_3_3.tests"}
@@ -28556,6 +28888,7 @@
 {"from":"paper.clean.thm.4_4.qualifies.steelman_l818_shares_step_order","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.thm.4_4.qualifies.steelman_l818_shares_step_order"}
 {"from":"paper.clean.thm.4_4.supports.steelman_l941_held_charge_derived","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.thm.4_4.supports.steelman_l941_held_charge_derived"}
 {"from":"paper.clean.thm.4_5","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.thm.4_5"}
+{"from":"paper.clean.thm.4_5","to":"kernel.plasma.proof.coupled_local_law","kind":"link","role":"led_to","source":"kernel.plasma.link.thm_4_5.led_to.coupled_local_law"}
 {"from":"paper.clean.thm.4_5","to":"theorem:WalkCurrent.antiRun_local_law","kind":"proof","role":"lean/CIRISHolon/WalkCurrent.lean, antiRun_local_law, line 280 (theorem), at 17d86674e275","source":"paper.clean.thm.4_5"}
 {"from":"paper.clean.thm.4_5","to":"theorem:WalkCurrent.beat_local_law","kind":"proof","role":"lean/CIRISHolon/WalkCurrent.lean, beat_local_law, line 160 (theorem), at 17d86674e275","source":"paper.clean.thm.4_5"}
 {"from":"paper.clean.thm.4_5","to":"theorem:WalkCurrent.charge_beat_local_law","kind":"proof","role":"lean/CIRISHolon/WalkCurrent.lean, charge_beat_local_law, line 382 (theorem), at 17d86674e275","source":"paper.clean.thm.4_5"}
@@ -28583,6 +28916,7 @@
 {"from":"paper.clean.thm.4_5","to":"paper.clean.def.1_5","kind":"rests_on","role":"record","source":"paper.clean.thm.4_5"}
 {"from":"paper.clean.thm.4_5","to":"paper.clean.def.1_7","kind":"rests_on","role":"record","source":"paper.clean.thm.4_5"}
 {"from":"paper.clean.thm.4_5","to":"place:CIRISAI/CIRISHolon@17d86674e275:papers/one_walk/one_walk.tex#line 1080, {#thm:4.5}","kind":"source","role":"place","source":"paper.clean.thm.4_5"}
+{"from":"paper.clean.thm.4_5","to":"task:B7a","kind":"use","role":"premise","source":"kernel.plasma.use.paper_clean_thm_4_5"}
 {"from":"paper.clean.thm.4_7","to":"experiment:paper.clean","kind":"experiment","role":"forward","source":"paper.clean.thm.4_7"}
 {"from":"paper.clean.thm.4_7","to":"steelman.l197.adjoint_order_antimatter","kind":"link","role":"supports","source":"paper.clean.thm.4_7.supports.steelman_l197_adjoint_order_antimatter"}
 {"from":"paper.clean.thm.4_7","to":"steelman.l648.cpt_antiparticles","kind":"link","role":"supports","source":"paper.clean.thm.4_7.supports.steelman_l648_cpt_antiparticles"}
@@ -28820,6 +29154,9 @@
 {"from":"place:CIRISAI/CIRISHolon@a44d861bcff4:conformance/gravity/MISFITS.md#line 96","to":"cone.b16a.quantitative.set_or_member","kind":"link","role":"led_to","source":"cone.b16a.quantitative.link.misfit_lone_read.led_to.set_or_member"}
 {"from":"place:CIRISAI/CIRISHolon@a44d861bcff4:conformance/gravity/MISFITS.md#line 97","to":"cone.b16a.quantitative.choice.reader","kind":"link","role":"led_to","source":"cone.b16a.quantitative.link.misfit_reader_left_out.led_to.choice_reader"}
 {"from":"place:CIRISAI/CIRISHolon@a44d861bcff4:conformance/gravity/MISFITS.md#line 98","to":"cone.b16a.quantitative.set_or_member","kind":"link","role":"led_to","source":"cone.b16a.quantitative.link.misfit_joint_not_measured.led_to.set_or_member"}
+{"from":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:conformance/unify/reader_tier/AMEND1_REPORT.md#line 231","to":"conformance.unify.rca_contact_tier.s0_2","kind":"link","role":"qualifies","source":"kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_2"}
+{"from":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:conformance/unify/reader_tier/AMEND1_REPORT.md#line 233","to":"conformance.unify.rca_contact_tier.s0_3","kind":"link","role":"qualifies","source":"kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_3"}
+{"from":"place:CIRISAI/CIRISHolon@fe5c9f2bd4c2:engine/kernel/S5F_RESULTS.md#line 23, F0","to":"kernel.plasma.choice.no_halving","kind":"link","role":"led_to","source":"kernel.plasma.link.s5f.led_to.no_halving"}
 {"from":"plan.reties.r17.use.b4a","to":"experiment:plan.reties","kind":"experiment","role":"forward","source":"plan.reties.r17.use.b4a"}
 {"from":"plan.reties.r18.astra_screen1","to":"experiment:plan.reties","kind":"experiment","role":"forward","source":"plan.reties.r18.astra_screen1"}
 {"from":"plan.reties.r18.astra_screen1","to":"place:CIRISAI/CIRISHolon@fd430a564803:conformance/unify/ASTRA_SCREEN1_RESULTS_2026-12-15.md#Test 1 table; What Remains Owed, item 1","kind":"source","role":"place","source":"plan.reties.r18.astra_screen1"}
@@ -33946,6 +34283,7 @@
 {"from":"steelman.l59.independent_stiffness","to":"place:CIRISAI/CIRISHolon@c6420b9adb6f:STEELMAN.md#line 59","kind":"source","role":"place","source":"steelman.l59.independent_stiffness"}
 {"from":"steelman.l59.independent_stiffness","to":"task:B10","kind":"use","role":"premise","source":"steelman.l59.independent_stiffness.use.b10"}
 {"from":"steelman.l59.independent_stiffness","to":"task:B16a","kind":"use","role":"limit","source":"cone.b16a.quantitative.use.b16a.steelman.l59.independent_stiffness"}
+{"from":"steelman.l59.independent_stiffness","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.independent_stiffness"}
 {"from":"steelman.l59.independent_stiffness","to":"task:B7b","kind":"use","role":"test","source":"steelman.l59.independent_stiffness.use.b7b"}
 {"from":"steelman.l59.independent_stiffness.use.b10","to":"experiment:steelman.claims","kind":"experiment","role":"forward","source":"steelman.l59.independent_stiffness.use.b10"}
 {"from":"steelman.l59.independent_stiffness.use.b7b","to":"experiment:steelman.claims","kind":"experiment","role":"forward","source":"steelman.l59.independent_stiffness.use.b7b"}
@@ -37091,6 +37429,7 @@
 {"from":"weak.reties.thm.linkread.spectrum_kept","to":"steelman.l805.link_read","kind":"link","role":"supports","source":"weak.reties.r8.link.spectrum_kept"}
 {"from":"weak.reties.thm.linkread.spectrum_kept","to":"theorem:LinkRead.spectrum_kept","kind":"proof","role":"lean/CIRISHolon/LinkRead.lean, spectrum_kept, line 201, at c82d662e4b61","source":"weak.reties.thm.linkread.spectrum_kept"}
 {"from":"weak.reties.thm.linkread.spectrum_kept","to":"theorem:LinkRead.spectrum_kept","kind":"source","role":"lean/CIRISHolon/LinkRead.lean, spectrum_kept, line 201, at c82d662e4b61","source":"weak.reties.thm.linkread.spectrum_kept"}
+{"from":"weak.reties.thm.linkread.spectrum_kept","to":"task:B7a","kind":"use","role":"background","source":"kernel.plasma.use.linkread_spectrum_kept"}
 {"from":"weak.reties.thm.linkread.spectrum_kept","to":"task:F3a","kind":"use","role":"premise","source":"weak.reties.r8.use.f3a.spectrum_kept"}
 {"from":"weak.reties.thm.linkread.turn_is_gturn","to":"experiment:weak.reties","kind":"experiment","role":"forward","source":"weak.reties.thm.linkread.turn_is_gturn"}
 {"from":"weak.reties.thm.linkread.turn_is_gturn","to":"steelman.l805.link_read","kind":"link","role":"supports","source":"weak.reties.r8.link.turn_is_gturn"}
@@ -37239,10 +37578,12 @@
 {"from":"weak.reties.thm.tower.rank_one_every_class","to":"task:A10","kind":"use","role":"premise","source":"weak.reties.r3.use.a10.rank_one_every_class"}
 {"from":"words.hands.derived","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.derived"}
 {"from":"words.hands.derived","to":"conformance.unify.generations1.s2","kind":"link","role":"supports","source":"words.hands.derived.supports.conformance_unify_generations1_s2"}
+{"from":"words.hands.derived","to":"kernel.plasma.proof.each_hand_neutral","kind":"link","role":"led_to","source":"kernel.plasma.link.words_hands_derived.led_to.each_hand_neutral"}
 {"from":"words.hands.derived","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"proof","role":"frame_leaves, beat_leaves, velocity_det, hand_is_the_beats, corners_derived ...","source":"words.hands.derived"}
 {"from":"words.hands.derived","to":"paper.clean.def.1_5","kind":"rests_on","role":"record","source":"words.hands.derived"}
 {"from":"words.hands.derived","to":"paper.clean.def.1_7","kind":"rests_on","role":"record","source":"words.hands.derived"}
 {"from":"words.hands.derived","to":"task:A12","kind":"use","role":"premise","source":"words.hands.use.a12.derived"}
+{"from":"words.hands.derived","to":"task:B7a","kind":"use","role":"premise","source":"kernel.plasma.use.words_hands_derived"}
 {"from":"words.hands.derived.supports.conformance_unify_generations1_s2","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.derived.supports.conformance_unify_generations1_s2"}
 {"from":"words.hands.one_setting","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.one_setting"}
 {"from":"words.hands.one_setting","to":"paper.clean.id.3_4","kind":"link","role":"qualifies","source":"words.hands.one_setting.qualifies.paper_clean_id_3_4"}
@@ -37260,16 +37601,19 @@
 {"from":"words.hands.read_owed","to":"words.hands.one_setting","kind":"rests_on","role":"record","source":"words.hands.read_owed"}
 {"from":"words.hands.read_owed","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"source","role":"value_does_not_tell and read_today, with no sorry; the axioms are propext, ...","source":"words.hands.read_owed"}
 {"from":"words.hands.read_owed","to":"task:A12","kind":"use","role":"limit","source":"words.hands.use.a12.read_owed"}
+{"from":"words.hands.read_owed","to":"task:B7a","kind":"use","role":"limit","source":"kernel.plasma.use.words_hands_read_owed"}
 {"from":"words.hands.use.a12.derived","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.derived"}
 {"from":"words.hands.use.a12.one_setting","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.one_setting"}
 {"from":"words.hands.use.a12.read_owed","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.read_owed"}
 {"from":"words.hands.use.a12.which_allow","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.use.a12.which_allow"}
 {"from":"words.hands.which_allow","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.which_allow"}
+{"from":"words.hands.which_allow","to":"kernel.plasma.choice.gates_and_plants","kind":"link","role":"led_to","source":"kernel.plasma.link.words_hands_which_allow.led_to.gates_and_plants"}
 {"from":"words.hands.which_allow","to":"words.hands.one_setting","kind":"link","role":"qualifies","source":"words.hands.which_allow.qualifies.one_setting"}
 {"from":"words.hands.which_allow","to":"sha-256:bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822","kind":"proof","role":"hands_allow_iff, one_setting, charge_free, beat_passes, frame_no_family, ...","source":"words.hands.which_allow"}
 {"from":"words.hands.which_allow","to":"paper.clean.def.1_13","kind":"rests_on","role":"record","source":"words.hands.which_allow"}
 {"from":"words.hands.which_allow","to":"words.hands.derived","kind":"rests_on","role":"record","source":"words.hands.which_allow"}
 {"from":"words.hands.which_allow","to":"task:A12","kind":"use","role":"limit","source":"words.hands.use.a12.which_allow"}
+{"from":"words.hands.which_allow","to":"task:B7a","kind":"use","role":"test","source":"kernel.plasma.use.words_hands_which_allow"}
 {"from":"words.hands.which_allow.qualifies.one_setting","to":"experiment:words.hands","kind":"experiment","role":"forward","source":"words.hands.which_allow.qualifies.one_setting"}
 {"from":"words.so10.forced.choice.classes","to":"experiment:words.so10.forced","kind":"experiment","role":"forward","source":"words.so10.forced.choice.classes"}
 {"from":"words.so10.forced.choice.classes","to":"place:CIRISAI/CIRISHolon@21dca5a84dd1:conformance/unify/SO10_FORCED_STAKE.md#section 1 part 2, rules CLASS, PREFIX and WIDE","kind":"source","role":"place","source":"words.so10.forced.choice.classes"}

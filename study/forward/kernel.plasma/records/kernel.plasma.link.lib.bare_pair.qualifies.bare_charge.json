@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.bare_pair.qualifies.bare_charge",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.proof.lib.bare_pair"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.plasma.proof.bare_charge"
+ },
+ "because": "The older is \"of one charge\" and puts the pair in a scratch file. The newer is the pair's statement in the library: the two charges \"miss Gauss's law at the first charge's site by exactly -q\". The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+}

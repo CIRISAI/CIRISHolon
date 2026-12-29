@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.current_is_response",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "With the phase for the charge and a spin rule whose two parts are orthogonal, the angle theta more on one link changes the overlap of the step with the step in the changed links: its imaginary part, summed over the sites where the parts that cross that link arrive, is the sine of theta times the current through the link.",
+ "about": {
+  "what": "model",
+  "name": "LinkJoin.current_is_response"
+ },
+ "when": "Exact, for the norm density, any links and any field, one step and one link. The derivative in theta at zero is the current (LinkJoin.current_is_derivative). The response of a whole beat is not summed, and a read built of hops carries a current that is not here. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "52a080ac6cba8a326e0f81effa57b84c13636fe1",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 64, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a15f88234a19060a8c7fd22ff30e715f1f7e1694",
+     "path": "lean/CIRISHolon/LinkJoin.lean",
+     "at": "current_is_response, line 2161"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkJoin.current_is_response"
+ }
+}

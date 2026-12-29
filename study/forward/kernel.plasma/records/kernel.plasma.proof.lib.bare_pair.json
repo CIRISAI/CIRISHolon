@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.bare_pair",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "Two opposite charges q and -q some half-cells apart with no field on the links miss Gauss's law at the first charge's site by exactly -q.",
+ "about": {
+  "what": "model",
+  "name": "LinkJoin.bare_pair_sector"
+ },
+ "when": "Exact, on the infinite grid Z^3, for a separation of at least one half-cell. LinkGauss.dressed_pair is the same pair with its string of field, which solves the law. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "52a080ac6cba8a326e0f81effa57b84c13636fe1",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 72, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a15f88234a19060a8c7fd22ff30e715f1f7e1694",
+     "path": "lean/CIRISHolon/LinkJoin.lean",
+     "at": "bare_pair_sector, line 2083"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkJoin.bare_pair_sector"
+ }
+}

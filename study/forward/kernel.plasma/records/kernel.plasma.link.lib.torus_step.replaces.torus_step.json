@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.torus_step.replaces.torus_step",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.proof.lib.torus_step"
+ },
+ "relation": "replaces",
+ "to": {
+  "record": "kernel.plasma.proof.torus_step"
+ },
+ "because": "The same statement, word for word: \"a step takes a field of period L to a field of period L\". The older was \"a scratch draft\"; the newer is a theorem of LinkKernel.lean. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+}

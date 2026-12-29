@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TREE = process.env.TREE || path.resolve(HERE, '../../..');
-const STUDY = process.env.STUDY || '/home/user/cirisai/cirisstudy';
+const STUDY = process.env.STUDY || '/Users/macmini/CIRISStudy';
 const SCR = process.env.SCRATCH || path.join(os.tmpdir(), 'kernel.plasma-soundness');
 const HIST = `${SCR}/hist.git`;
 const MAIN = 'cba3dae1e814b544b603e37aa73eef0a4d5e6e9f', BRANCH = '13728f8b70a22677fc99846c9aed30271dc335a3', LEANJOB = '162211130060';

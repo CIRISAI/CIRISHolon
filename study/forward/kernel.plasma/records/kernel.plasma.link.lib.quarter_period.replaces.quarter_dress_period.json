@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.quarter_period.replaces.quarter_dress_period",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.proof.lib.quarter_period"
+ },
+ "relation": "replaces",
+ "to": {
+  "record": "kernel.plasma.proof.quarter_dress_period"
+ },
+ "because": "The older has \"One direction only\" and \"for one angle k\". The newer has both directions and the charge in it: \"exactly when 4 divides q_w times L times k\". The older was \"a scratch draft\"; the newer is a theorem of LinkKernel.lean. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+}

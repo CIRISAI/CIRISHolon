@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.twist_differs",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "On the torus of side 6, for one field of charge 3 with the kernel's spin rule, the walk of one hop of the side is back at its start after one pass with no link and is not in a uniform link of one quarter turn.",
+ "about": {
+  "what": "model",
+  "name": "LinkKernel.twist_gate_differs_side_six"
+ },
+ "when": "Exact. The read, whether the walk returns, is unchanged by every dress of the torus's fields (LinkTwist.dressBlind_returnsAt), so one quarter turn is no period of such reads on side 6, where two quarter turns meet the period's condition (LinkKernel.twist_gate_side_six). It is one hop of six half-cells along the third axis and not the kernel's frame: the gate's own read is a run. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "52a080ac6cba8a326e0f81effa57b84c13636fe1",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 74, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "a15f88234a19060a8c7fd22ff30e715f1f7e1694",
+     "path": "lean/CIRISHolon/LinkKernel.lean",
+     "at": "twist_gate_differs_side_six, line 1101"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkKernel.twist_gate_differs_side_six"
+ }
+}

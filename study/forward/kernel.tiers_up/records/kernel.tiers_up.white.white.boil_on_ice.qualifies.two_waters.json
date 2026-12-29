@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.white.white.boil_on_ice.qualifies.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.white.boil_on_ice"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.page.two_waters"
+ },
+ "because": "Two of the page's scenes no longer lay a fresh pool: they go on from the cubes as they stand."
+}

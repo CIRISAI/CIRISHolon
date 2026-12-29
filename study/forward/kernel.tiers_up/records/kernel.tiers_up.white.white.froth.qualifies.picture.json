@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.white.white.froth.qualifies.picture",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.white.froth"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.shown.picture"
+ },
+ "because": "The picture now shows froth, which the page works out beside the kernel."
+}

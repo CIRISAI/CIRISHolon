@@ -1,0 +1,82 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.white.froth",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:52:20+00:00",
+ "says": "The water cube page whitens breaking water by the energy that the flow loses at its surface. A pull of 12, 9 and 3 m/s² for 3 s turns 211 of the cube's 225 columns more than half white by 8 s, and the push that starts the page whitens none in 20 s. The water is the same by bits with the froth and without it.",
+ "about": {
+  "what": "instrument",
+  "name": "the froth that the water cube page works out beside the kernel"
+ },
+ "when": "The kernel's own water at 15 cells a side; the start push moves it at up to 7.0 m/s. Froth starts where the loss in a kilogram can lift the surface against its weight and its pull at one size, 1.6 W/kg, and a tenth of what is over carries air down. That tenth, froth of 5% air, bubbles of 2 mm and their rise of 0.25 m/s are declared rules of thumb. No whitecap was measured beside it. The kernel keeps the air as a pressure alone, so the water does not feel the froth. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8aa37a4aec2ad9f5e649d52a8ce02625bfe9a879497c4fbb700193db57da1a86"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "638eccbd89a02404cfbdbc3288bcc4b2ad7f40b352bf8262621005b7ec7b6fc8"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67e7265655637d9207880a08f748ac0543407a3a8fe72c62655de5e9068ab14d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf2638b80d106daf63af1c5d1ee9e83e727a2df425f75ce9d17e8a2e6a95f7ba"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/beat-engine.js"
+   },
+   "how": "the engine, with its class Froth"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  }
+ ],
+ "wrong_if": "docs/water-cube/smoke-waters.mjs, run again, reads its line W11a or W11b red.",
+ "numbers": [
+  {
+   "name": "columns more than half white 8 s after the pull began",
+   "value": "211",
+   "unit": "columns",
+   "out_of": "225"
+  }
+ ],
+ "native": {
+  "id": "beat-engine.js, Froth"
+ }
+}

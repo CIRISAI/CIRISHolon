@@ -1,1 +1,21 @@
 260 of 260 solves are left, 4 at a time in 12.7 GB
+l52-t004 wide: 48.52 s, 0.55 GB; 1 done, 256 left, 1 min
+vii2-t002 wide: 49.03 s, 0.54 GB; 2 done, 255 left, 1 min
+l52-t007 wide: 49.8 s, 0.55 GB; 3 done, 254 left, 1 min
+l52-t009 wide: 50 s, 0.55 GB; 4 done, 253 left, 1 min
+vii2-p001 ccsd: 7.32 s, 0.29 GB; 5 done, 252 left, 1 min
+vii2-p001 inner: 8.21 s, 0.17 GB; 6 done, 251 left, 1 min
+l52-t012 wide: 50.56 s, 0.55 GB; 7 done, 250 left, 2 min
+l52-t015 wide: 51.18 s, 0.56 GB; 8 done, 249 left, 2 min
+vii2-t017 wide: 49.9 s, 0.55 GB; 9 done, 248 left, 2 min
+l52-p005 ccsd: 7.45 s, 0.29 GB; 10 done, 247 left, 2 min
+vii2-p001 limit: 67.61 s, 0.99 GB; 11 done, 246 left, 2 min
+l52-p005 inner: 7.95 s, 0.17 GB; 12 done, 245 left, 2 min
+vii2-t018 wide: 50.41 s, 0.55 GB; 13 done, 244 left, 3 min
+l52-t021 wide: 52.06 s, 0.55 GB; 14 done, 243 left, 3 min
+l52-t023 wide: 51.8 s, 0.55 GB; 15 done, 242 left, 3 min
+l52-p005 limit: 69.74 s, 1 GB; 16 done, 241 left, 3 min
+vii2-p006 ccsd: 7.61 s, 0.29 GB; 17 done, 240 left, 3 min
+vii2-p006 inner: 8.86 s, 0.17 GB; 18 done, 239 left, 3 min
+l52-t026 wide: 51.54 s, 0.56 GB; 19 done, 238 left, 3 min
+l52-t029 wide: 54.39 s, 0.55 GB; 20 done, 237 left, 4 min

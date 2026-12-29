@@ -1,1 +1,7 @@
 cl_vi_1_300: vi, 480 waters, 300 K, 2.3 GPa, a 6.0335 c 5.5587, 4 x 4 x 3 x 1, seed 530, 2.5 fs, heard, settled 1 ps, walls held
+   1.0 ps  walls 2.052 sides 2.005 GPa  1.4197 g/cm3  gap 15.614 A  V -47.231 wall 0.211 K 0.000 E -39.537 kJ/mol  302.1 K  far 0.7279 A2 turn 0.844  Vs-V 3.221 phi 0.208  43 s
+   2.0 ps  walls 2.121 sides 1.991 GPa  1.4150 g/cm3  gap 15.614 A  V -47.232 wall 0.219 K 0.000 E -39.530 kJ/mol  301.1 K  far 0.5766 A2 turn 0.829  Vs-V 3.242 phi 0.210  57 s
+   3.0 ps  walls 1.956 sides 1.965 GPa  1.4114 g/cm3  gap 15.614 A  V -47.416 wall 0.191 K 0.000 E -39.742 kJ/mol  297.5 K  far 0.5765 A2 turn 0.827  Vs-V 3.210 phi 0.211  72 s
+   4.0 ps  walls 1.936 sides 1.963 GPa  1.4106 g/cm3  gap 15.614 A  V -47.559 wall 0.193 K 0.000 E -39.883 kJ/mol  301.7 K  far 0.5396 A2 turn 0.818  Vs-V 3.260 phi 0.212  87 s
+   5.0 ps  walls 2.006 sides 1.901 GPa  1.4065 g/cm3  gap 15.614 A  V -47.635 wall 0.195 K 0.000 E -39.957 kJ/mol  301.6 K  far 0.4979 A2 turn 0.807  Vs-V 3.251 phi 0.213  102 s
+ended

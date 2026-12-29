@@ -1,4 +1,7 @@
-ok    clean copy: the check passes on W4, W1, W2, W3, W5, W6a, W6b, W6c, W6d, W6e, W9a, W9b, W9c, W9d, W10a, W10b, W10c, W10d, W11a, W11b, W11c, W11d, W11e, W11f
+ok    clean copy: the check passes on W4, W2, W3, W5, W6c, W9a, W9c, W10a, W10b, W10c, W11b, W11c, W11e
+ok    clean copy: the check passes on W4, W2, W3, W5, W6d, W6e, W9a, W9d, W9b, W10a, W10b, W10d, W11b, W11d, W11f
+ok    clean copy: the check passes on W1, W3, W4, W5, W6a, W6f, W9a, W9b, W9d, W10a, W10b, W10d, W11c, W11d
+ok    clean copy: the check passes on W2, W3, W4, W5, W6b, W9a, W9b, W6c, W10a, W10b, W10c, W11a, W11c, W11e
 ok    the page shows the one fluid's molecules for the own water: caught by W4
 ok    the zoom's start asks the model's verdict past the own water's rule: caught by W4
 ok    the page no longer imports waters.js: caught by W1
@@ -21,6 +24,7 @@ ok    the engine hands the kernel the six numbers in another order: caught by W6
 ok    the engine reports the melting 1 K higher than the sheet has it: caught by W6b
 ok    the freeze scene says the own water stays liquid: caught by W6c
 ok    the engine lays the own water with no guards: caught by W6d
+ok    the engine makes a beat for any time that is left, however short: caught by W6f
 ok    the side by side has the difference the wrong way round: caught by W4
 ok    the swelling is shown for half a kelvin: caught by W4
 ok    the weight at 300 K is said to be good to 1: caught by W4
@@ -68,4 +72,4 @@ ok    a folded box keeps its froth: caught by W11d
 ok    thrown water is shown wherever the flow hands on a little: caught by W11e
 ok    thrown water is shown four times as far as it flies: caught by W11e
 ok    a white is told by the way of the light and not by its share: caught by W11f
-69 of 69 planted faults caught
+70 of 70 planted faults caught, in four parts side by side (18 of 18, 18 of 18, 17 of 17, 17 of 17)

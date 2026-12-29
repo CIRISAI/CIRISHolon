@@ -307,7 +307,7 @@
           "path": "engine/kernel/S6A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
           },
           "quote": "pins at 182 records of 42 scripts, 4,577 steps"
         },
@@ -333,7 +333,7 @@
           "path": "engine/kernel/S6A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
           },
           "quote": "the five summed from memory are 0 after each of 2,233 calls of the beat and at each of 181 records, 823 times with the box folded"
         },
@@ -359,7 +359,7 @@
           "path": "engine/kernel/S6A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
           },
           "quote": "every level face is the gate's to the unit, and all else is S5h's by bits"
         },
@@ -385,7 +385,7 @@
           "path": "engine/kernel/S6A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
           },
           "quote": "the page's Triple point of the kernel's own water to 60 s: 26.8 m/s at most over 6,098 beats (bar 60), 0 amounts refused, 0 reads off the sheet, 0 guard acts, the ledgers 0"
         },
@@ -411,7 +411,7 @@
           "path": "engine/kernel/S6A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
           },
           "quote": "| boiling with steam on the floor, 61 to 81 s | 2.2 | 0.246, 0.62 | 2.34, 7.4 |"
         },
@@ -431,7 +431,7 @@
           "path": "engine/kernel/S6A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
           },
           "quote": "`node plants6a.mjs --jobs 2`: 8 of 8 planted faults, and the module with no fault is green."
         }
@@ -476,6 +476,7 @@
     "That the slip is a law of water. How fast steam and denser water trade places inside a composite is a declared rule of thumb, and stays one.",
     "That a film of water over ice runs at these speeds in nature. No measured speed is laid in or compared.",
     "That upright faces over a thin film run slowly. They still reach 301 m/s in published water's Triple point; they carry no water there.",
+    "That a beat of any length is safe. A beat under 1/256 of a tick throws the pressures of the beat after it off, in S5h as here: that one divides what the pressure missed by the length of the beat before. The page's engine makes none under 1/64 of a tick.",
     "Anything of a tick outside a beat: f_tick, f_ticks and f_settle keep the older flow's bits and tow nothing.",
     "The other scenes at 27 composites a side. The Triple point alone is read there, for 45 s and 40 s, and freezing and then boiling in the kernel's own water."
   ],

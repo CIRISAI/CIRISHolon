@@ -2,3 +2,5 @@
 l5-p01 ccsd: 7.18 s, 0.29 GB; 1 done, 313 left, 0 min
 l5-p01 inner: 8.16 s, 0.17 GB; 2 done, 312 left, 0 min
 vi-p04 ccsd: 7.37 s, 0.29 GB; 3 done, 311 left, 0 min
+vii-t01 wide: 49.42 s, 0.55 GB; 4 done, 310 left, 1 min
+vii-t04 wide: 49.14 s, 0.55 GB; 5 done, 309 left, 1 min

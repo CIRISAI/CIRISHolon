@@ -26,3 +26,7 @@ takes order from it at every heat, below its melting too, so the whole order fal
 Here no crystal touches a wall and both of its faces are fronts. Lists `n7a` to `n7c` (ice VII at 2.5, 3.5 and 5.07 GPa,
 16 ps) and `n6a` to `n6f` (ice VI at 1, 1.5 and 2 GPa, 40 ps), all on the spread walk. `hyd.mjs` reads a front's last
 places: which layers of the crystal it was laid from still stand, and how far their waters have turned.
+
+`order7.mjs`: ice VI's hydrogens. Draws that share their two faces, rings turned at random in the inside alone, each cooled
+to rest at fixed sides and walls. The square of their rest energies' spread, over the inside waters and 2RT, is how much a
+crystal gains whose hydrogens stand balanced at T. Lists `h6a`, `h6b`: 96 draws of 640 waters from two first draws.

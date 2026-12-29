@@ -10,3 +10,6 @@ one copy settled: -37.029 kJ/mol, middle 1.5878 g/cm3, 215 s
   8 ps  K middle 12.912 all 12.882 (3 kT 11.973)  U -35.263 kJ/mol  middle 1.5452 g/cm3  walls 5.077 5.118 GPa  476.1 K  H's spread 0.0796 A  height 19.177 A  order 0.065  1221 s
   9 ps  K middle 12.897 all 12.885 (3 kT 11.973)  U -35.497 kJ/mol  middle 1.5347 g/cm3  walls 4.899 5.208 GPa  476.0 K  H's spread 0.0798 A  height 19.157 A  order 0.083  1351 s
  10 ps  K middle 12.930 all 12.913 (3 kT 11.973)  U -35.859 kJ/mol  middle 1.5486 g/cm3  walls 4.999 5.161 GPa  484.0 K  H's spread 0.0803 A  height 19.170 A  order 0.069  1441 s
+ 11 ps  K middle 12.906 all 12.898 (3 kT 11.973)  U -35.662 kJ/mol  middle 1.5119 g/cm3  walls 5.203 4.894 GPa  479.1 K  H's spread 0.0803 A  height 19.194 A  order 0.069  1536 s
+ 12 ps  K middle 12.972 all 12.925 (3 kT 11.973)  U -35.588 kJ/mol  middle 1.5407 g/cm3  walls 5.072 4.993 GPa  481.6 K  H's spread 0.0804 A  height 19.127 A  order 0.051  1613 s
+ended

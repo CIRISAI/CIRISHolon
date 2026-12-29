@@ -305,3 +305,7 @@ vi-p37 step: 345.92 s, 3.16 GB; 303 done, 11 left, 113 min
 l2-p39 step: 361.12 s, 3.15 GB; 304 done, 10 left, 115 min
 vii-t62 deep: 269.63 s, 1.27 GB; 305 done, 9 left, 117 min
 l5-p42 step: 367.81 s, 3.16 GB; 306 done, 8 left, 117 min
+vi-p40 step: 371.24 s, 3.16 GB; 307 done, 7 left, 119 min
+vii-t64 deep: 273.53 s, 1.27 GB; 308 done, 6 left, 121 min
+l2-t22 deep: 253.95 s, 1.27 GB; 309 done, 5 left, 121 min
+vii-p39 step: 377.73 s, 3.15 GB; 310 done, 4 left, 122 min

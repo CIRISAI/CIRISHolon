@@ -1,1 +1,5 @@
 vii7_370_3.5_2: vii, 980 waters, 370 K, 3.5 GPa, a 3.3428 c 3.3428, 7 x 7 x 5 x 2, seed 720, 5 fs, spread, settled 1.5 ps
+   1.0 ps  walls 3.384 sides 3.521 GPa  1.5952 g/cm3  gap 32.272 A  V -42.663 wall 0.182 K 2.591 E -30.661 kJ/mol  371.6 K  far 0.0769 A2 turn 0.965  Vs-V 2.650 phi 0.119  140 s
+   2.0 ps  walls 3.442 sides 3.493 GPa  1.5964 g/cm3  gap 32.195 A  V -42.693 wall 0.185 K 2.596 E -30.684 kJ/mol  369.5 K  far 0.0778 A2 turn 0.964  Vs-V 2.678 phi 0.120  171 s
+   3.0 ps  walls 3.505 sides 3.446 GPa  1.5962 g/cm3  gap 32.238 A  V -42.822 wall 0.193 K 2.590 E -30.811 kJ/mol  371.3 K  far 0.0796 A2 turn 0.965  Vs-V 2.662 phi 0.120  204 s
+   4.0 ps  walls 3.503 sides 3.525 GPa  1.5958 g/cm3  gap 32.172 A  V -42.737 wall 0.194 K 2.603 E -30.711 kJ/mol  368.4 K  far 0.0810 A2 turn 0.964  Vs-V 2.647 phi 0.120  239 s

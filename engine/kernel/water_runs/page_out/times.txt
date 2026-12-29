@@ -8,3 +8,4 @@ exit 0 after 8 s, 7 s of processor: scenes/own_15_sc.txt
 exit 0 after 105 s, 104 s of processor: scenes/own_27_triple.txt
 exit 0 after 252 s, 250 s of processor: runs/water_527_heavy.txt
 exit 0 after 83 s: dives/ice6_own_wide.txt
+exit 0 after 183 s, 172 s of processor: plants_rest_0.txt

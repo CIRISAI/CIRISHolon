@@ -1,1 +1,4 @@
 v10_260: front6, 960 waters, 260 K, 1 GPa, a 6.185 c 5.6983, 4 x 4 x 3 x 2, seed 201, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.179 sides NaN GPa  middle 1.2507 layers NaN g/cm3  height 35.484 A  -45.411 kJ/mol  262.0 K  order 0.33 0.61 0.63 0.48 0.41 0.20 0.12 0.09 0.07 0.15  200 s
+   2.0 ps  walls 0.971 sides NaN GPa  middle 1.2661 layers NaN g/cm3  height 35.524 A  -46.029 kJ/mol  259.7 K  order 0.35 0.61 0.60 0.50 0.35 0.05 0.14 0.10 0.10 0.08  233 s
+   3.0 ps  walls 0.953 sides NaN GPa  middle 1.2732 layers NaN g/cm3  height 35.440 A  -46.135 kJ/mol  258.8 K  order 0.33 0.61 0.61 0.57 0.39 0.17 0.13 0.08 0.11 0.10  267 s

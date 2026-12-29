@@ -1,0 +1,1 @@
+vi6_240_0.8_1: vi, 480 waters, 240 K, 0.8 GPa, a 6.1502 c 5.6662, 4 x 4 x 3 x 1, seed 320, 5 fs, spread, settled 1.5 ps

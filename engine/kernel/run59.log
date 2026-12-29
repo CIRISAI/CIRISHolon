@@ -1,0 +1,8 @@
+316 of 316 solves are left, 4 at a time in 12.7 GB
+l2-p02 ccsd: 7.83 s, 0.29 GB; 1 done, 312 left, 0 min
+vi-p01 ccsd: 8.19 s, 0.29 GB; 2 done, 311 left, 0 min
+vi-p01 inner: 10.01 s, 0.16 GB; 3 done, 310 left, 0 min
+l2-p02 inner: 10.08 s, 0.16 GB; 4 done, 309 left, 0 min
+l5-p03 ccsd: 8.3 s, 0.29 GB; 5 done, 308 left, 0 min
+l5-p03 inner: 9.98 s, 0.16 GB; 6 done, 307 left, 1 min
+l2-p04 ccsd: 8.79 s, 0.29 GB; 7 done, 306 left, 1 min

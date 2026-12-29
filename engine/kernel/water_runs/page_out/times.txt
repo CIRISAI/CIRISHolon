@@ -1,1 +1,2 @@
 exit 0 after 477 s, 482 s of processor: plants_w7_0.txt
+exit 1 after 638 s, 642 s of processor: plants_w7_2.txt

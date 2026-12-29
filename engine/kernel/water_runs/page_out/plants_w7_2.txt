@@ -1,0 +1,11 @@
+ok    clean copy: the check passes on W7a, W7b, W8, W7d
+ok    the law's record goes with another sheet than the page's: caught by W7a
+ok    the walls stand 6 angstroms too close: caught by W7b
+ok    a number of the air's law is changed: caught by W8
+ok    the box's energy takes the motion half a step late: caught by W7b
+FAIL  the one fluid's walls stand where a hot liquid's would: NOT CAUGHT by W7b
+ok    the walls do not close on a pressed liquid: caught by W7b
+ok    the crystals' walls stay for the box after them: caught by W7d
+ok    the watch passes over the molecules that left a crystal's inside: caught by W7d
+ok    a refusal of the own water's ice names the published model alone: caught by W7d
+8 of 9 planted faults caught

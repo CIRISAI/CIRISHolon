@@ -1,7 +1,8 @@
 # NU-ROWS-KEPT-1 stake (DRAFT, not frozen): the neutrino rule's five rows under the engine's reader
 
 **DRAFT of 2026-12-29. Not frozen. Reviewed once, by one fresh agent (one blocker, four majors, twelve minors), and
-mended in one pass; the mend is unread. No code for this stake exists and no staked read is made.** The freeze
+mended in one pass. Sections 5, 6, 10 and 11 were mended again on 29 December on the research lead's word (line C judged row by
+row). Both mends are unreviewed. No code for this stake exists and no staked read is made.** The freeze
 and the run are the research lead's word. Campaign 118. It pays the line `CAMPAIGNS.md` owes there: "the rule's table with
 that reader in the place of one frame's part, staked before it is read."
 
@@ -15,14 +16,22 @@ numbers are `Locks.lean`'s, and its rows and weak read `NuWeakRead.lean`'s.
 ```
 task: campaign 118, the rule's rows under the reader that reads the hand
 experiment: unify.nu_rows_kept1
-status: draft, reviewed once, mended, not frozen
+status: draft, reviewed once, mended twice, the mends unreviewed, not frozen
 frozen_at: at freeze
 rule.S.quantity: the signs of R(thirdWith), R(thirdAgainst), R(rest), the kept reader's record after one beat at pi/60 a hop
 rule.S.answers: NOT-READ | S-KEPT | S-FRAME | S-OTHER
 rule.T.quantity: D3 and D1, the difference of the take between the two members of the third pair and of the first pair, the reader turned about colour's axis
 rule.T.answers: NOT-READ | T-KEPT | T-FRAME | T-NEITHER
-rule.C.quantity: whether R and D3 keep one sign over the momenta that share a row's speed along the read
-rule.C.answers: NOT-READ | C-ONE | C-PARTS
+rule.CA.quantity: R at the four momenta of thirdAgainst's speed, the row at 12 - 6 sqrt 3
+rule.CA.answers: NOT-READ | WHOLE-ON | WHOLE-OFF | PARTS
+rule.CW.quantity: R at the four momenta of thirdWith's speed, the row at 12 + 6 sqrt 3
+rule.CW.answers: NOT-READ | WHOLE-ON | WHOLE-OFF | PARTS
+rule.CR.quantity: R at the four momenta of the rest row's speed, the row at 4
+rule.CR.answers: NOT-READ | WHOLE-ON | WHOLE-OFF | PARTS
+rule.CT.quantity: D3 on the four third blocks
+rule.CT.answers: NOT-READ | ALL-MINUS | ALL-PLUS | MIXED
+rule.M.quantity: the answers of CA and CT, with the sign of R(thirdWith)
+rule.M.answers: NOT-READ | ROW-KILL | ROW-TABLE | ROW-OFF | ROW-SPLIT | ROW-PARTS
 rule.V.quantity: the answers of S and T together
 rule.V.answers: NOT-READ | KEPT-TABLE | FRAME-TABLE | SPLIT | NEITHER-TABLE
 runs: each read twice, in order, compared byte for byte
@@ -61,24 +70,24 @@ Call the fourth column the FRAME TABLE and the fifth the KEPT TABLE.
 
 **What no theorem fixes, and this stake reads:** (S) the sign of the engine's reader's own record on the rows at the
 engine's own angle; (T) which member of each pair the walk takes more from when the moving plane's reader turns about colour's
-axis; (C) whether either answer belongs to a row's speed or to the one momentum `kRow` names it by.
+axis; (C) what the reader does with each row at every momentum of the row's speed.
 
 ## 1. The question, and the object nobody has read
 
 **Which of the two tables does the walk take on the whole beat with the engine's reader, at the five momenta of `kRow`; and does
-that table hold for every momentum of a row's speed, so that three masses follow from it?**
+it read each row, and the row at `12 - 6 sqrt 3` first, at every momentum of the row's speed?**
 
-Three lines read two objects. Neither object has been read.
+The lines read two objects. Neither object has been read.
 
 1. **Line S.** `R(row)`: the engine's reader's record, `-<sigma_y>` of the reader bit, after one whole beat at `pi/60` a hop, on
    each row's own beat wave. What is on record at the rows is its first order in the angle, `keptTerm`, alone.
 2. **Line T.** The take of HOP-READ-1 with the reader's turn about colour's axis in the place of HOP-READ-1's `(1, 0, 1)/sqrt 2`.
+3. **Line C, one row at a time.** `R`, and the take, at the images of the rows: the momenta with the same speed along the read (section 3).
 
 **Why T is not HOP-READ-1 again.** NU-DOSE-1 chose the axis `(1, 0, 1)/sqrt 2` so that the read is its own CPT image
 (`NU_DOSE1_STAKE.md`, "This stake's choice"): colour's axis with its middle part taken off. Every take on record was read
 about it. `CornerRead` reads about colour's axis whole. With a middle part in the axis, the two members of a pair meet the
 read at different angles, and the difference gains terms the record's axis does not have.
-3. **Line C.** `R`, and the take, at the images of the rows: the momenta with the same speed along the read (section 3).
 
 **What this axis takes away.** `WalkCPT.spin_only_obstruction`: no half-turn on the spin alone, with conjugation or without,
 keeps the read about colour's axis. `WalkCPT.cpt_read` keeps it with the whole wave number reversed. So under this reader the
@@ -142,8 +151,10 @@ turning the signs of its two components off the read's line, or by exchanging th
 frame speed along the read, frame cosine and period, and its beat has the row's cosine (the closed forms `frame0`, `frame1`,
 `frame2`, `beat_frames`). The fast rows have no image but themselves. `thirdWith` and `thirdAgainst` have four each:
 `(+-pi/4, k1, 0)` and `(0, k1, +-pi/4)`. The rest row has four: `(+-pi/2, 0, +-pi/2)`. One frame's part gives every image of a row
-one bit; the kept term does not (section 11). So line C reads `R` at the nine images that are not the rows' own momenta
-(six of the third pair, three of the rest row), and `D3` on the three other third blocks `(-pi/4, 0)`, `(0, pi/4)`, `(0, -pi/4)`.
+one bit; the kept term does not (section 11). So line C reads each row at its four momenta: `R` at the rows' own
+momenta, which line S reads, and at the nine images that are not the rows' own momenta
+(six of the third pair, three of the rest row), and `D3` on the block `(pi/4, 0)`, which line T reads, and on the three other third
+blocks `(-pi/4, 0)`, `(0, pi/4)`, `(0, -pi/4)`. The records are judged one row at a time (CA, CW, CR) and the takes on their own (CT).
 
 **The reading, fixed here.** The member the walk takes more from is the member the orbit's light state is carried by
 (`NU_DOSE1_STAKE.md`, "The reading, fixed before the run"), so it is the row at which the weak read is on.
@@ -183,7 +194,7 @@ and `z3`, `z1` are the sums of the two members' `z`. At a constant `F` this is H
 
 ## 5. The lines (exactly one branch fires on each)
 
-NOT-READ comes first on S, on T and on C: a gate of that line red, a plant not convicted, or the two reads differing in a byte.
+NOT-READ comes first on S, on T and on every line of C: a gate of that line red, a plant not convicted, or the two reads differing in a byte.
 
 **Line S.**
 
@@ -201,14 +212,41 @@ NOT-READ comes first on S, on T and on C: a gate of that line red, a plant not c
 | **T-FRAME** | `D1 > z1` and `D3 < -z3`: more from `fastAgainst` and from `thirdWith` |
 | **T-NEITHER** | anything else; both differences are printed |
 
-**Line C.**
+**Line C, one row at a time.** `R` turns a third row's weak bit on when it is positive and the rest row's when it is negative, as on
+line S. Each of the three lines fires one branch, on the four momenta of its row's speed (section 3):
+
+| line | row, the rule's mass | the on side |
+|---|---|---|
+| **CA** | `thirdAgainst`'s speed, `12 - 6 sqrt 3` | `R > z_R` |
+| **CW** | `thirdWith`'s speed, `12 + 6 sqrt 3` | `R > z_R` |
+| **CR** | the rest row, `4` | `R < -z_R` |
+
+| branch, on each | when |
+|---|---|
+| **WHOLE-ON** | at all four momenta `R` is over `z_R` in size on the on side |
+| **WHOLE-OFF** | at all four it is over `z_R` in size on the other side |
+| **PARTS** | anything else, a `R` within `z_R` of zero included; every sign is printed |
+
+**Line CT, the takes.** A block's `D3` compares the block's two members, so this line speaks of the pair and not of one row.
 
 | branch | when |
 |---|---|
-| **C-ONE** | at every image of `thirdWith`, `thirdAgainst` and `rest`, `R` is over `z_R` in size with the sign it has at the row's own momentum, and on all four third blocks `D3` is over its bar on one side |
-| **C-PARTS** | anything else; every sign and every `D3` is printed |
+| **ALL-MINUS** | `D3 > z3` on all four third blocks: more from the `k1 = -pi/4` member on each |
+| **ALL-PLUS** | `D3 < -z3` on all four: more from the `k1 = +pi/4` member on each |
+| **MIXED** | anything else; every `D3` is printed |
 
-C is NOT-READ when S or T is.
+CA, CW, CR and CT are NOT-READ when S or T is.
+
+**Line M, the row at `12 - 6 sqrt 3`**, from CA, CT and the sign of `R(thirdWith)` at `kRow`'s momentum:
+
+| M | when |
+|---|---|
+| **NOT-READ** | S or T is NOT-READ |
+| **ROW-KILL** | CA WHOLE-ON and CT ALL-MINUS |
+| **ROW-TABLE** | CA WHOLE-OFF and CT ALL-PLUS and `R(thirdWith) > z_R` |
+| **ROW-OFF** | CA WHOLE-OFF and CT ALL-PLUS and `R(thirdWith) <= z_R` |
+| **ROW-SPLIT** | CA WHOLE-ON and CT not ALL-MINUS, or CA WHOLE-OFF and CT not ALL-PLUS |
+| **ROW-PARTS** | CA PARTS, whatever CT is |
 
 **The verdict V**, of the five momenta of `kRow`, from S and T:
 
@@ -222,36 +260,63 @@ C is NOT-READ when S or T is.
 
 ## 6. What each outcome states, the masses with it
 
-**V is a statement about the five momenta of `kRow`. The masses are stated only under C-ONE.** A mass belongs to a speed along
-the read (`NuPass.rule_is_dwell_sq`, `NuWeakRead.vRow`, `StraightLine.step8_speeds`). Under C-ONE the table holds for every
-momentum of each row's speed, and the masses are the rule's at the frame's speeds (KEPT-READ-1's reading (A)). Under C-PARTS the
-reader takes different members at momenta of one speed, and no mass table is the reader's, whatever V says. This is fixed here,
-before the read.
+**V is a statement about the five momenta of `kRow`. The masses are stated row by row, from line M and the lines of C.** A mass
+belongs to a speed along the read (`NuPass.rule_is_dwell_sq`, `NuWeakRead.vRow`, `StraightLine.step8_speeds`), at the frame's
+speeds (KEPT-READ-1's reading (A)). A row whose record is one bit at all four momenta of its speed has that bit under this
+reader, whatever the other rows do. This is fixed here, before the read. What V names, with the rule's masses beside it:
 
-| V, with C-ONE | the three masses, over the lightest | gap ratio, third row's gap over the rest row's | ordered by mass, larger gap over smaller |
-|---|---|---|---|
-| FRAME-TABLE | `1`, `4`, `12 + 6 sqrt 3 = 22.392` | `33.361` | `33.361` |
-| KEPT-TABLE | `1`, `12 - 6 sqrt 3 = 1.608`, `4` | `0.1056` | `9.466` |
+| V | rows on, at `kRow`'s momenta | the rule's masses there, over the lightest | gap ratio, third row's gap over the rest row's | ordered by mass |
+|---|---|---|---|---|
+| FRAME-TABLE | `fastAgainst`, `rest`, `thirdWith` | `1`, `4`, `12 + 6 sqrt 3 = 22.392` | `33.361` | `33.361` |
+| KEPT-TABLE | `fastAgainst`, `rest`, `thirdAgainst` | `1`, `4`, `12 - 6 sqrt 3 = 1.608` | `0.1056` | `9.466` |
 
-- **FRAME-TABLE with C-ONE:** the engine's reader takes the rule's own table. `1`, `4`, `12 + 6 sqrt 3` and `33.361` stand on it. The
-  first-order term does not give its sign on the third pair at `pi/60`, and HOP-READ-1's side there belongs to the axis
-  `(1, 0, 1)/sqrt 2`.
-- **KEPT-TABLE with C-ONE:** the engine's reader takes `thirdAgainst`, and the table it holds is `1`, `12 - 6 sqrt 3`, `4`. The measured
-  ratio, `33.32 +- 0.90` (NuFIT 6.1; `conformance/ERRATA_2026-12-20.md`, row 1), excludes that table: `9.466` is 26.5 of its
-  errors away. Identification 3.7's kill line, "the rows read on
-  the beat give masses over the lightest other than 1, 4 and 12 + 6 sqrt 3", names this outcome. `weakRead_table` stands as proved,
-  with one frame's part. The selection of `12 + 6 sqrt 3` then rests on fresh readers: one frame repeated (NU-DOSE-1, `lambda` from
-  `0.0057` to `0.6242`) and the beat with a fresh reader each frame (KEPT-READ-1, beside).
-- **FRAME-TABLE or KEPT-TABLE with C-PARTS:** the table is that of `kRow`'s five momenta and of the signs chosen there. The three
-  masses and `33.361` are neither given nor taken away by this reader, and Identification 3.7's kill line is not reached. Owed
-  then: which momenta of a speed the light state holds.
-- Under **SPLIT** the reader's record and the plane's take name different members. The third row under the engine's reader is
+**The row at `12 - 6 sqrt 3` (line M).**
+
+- **ROW-KILL:** under the engine's reader the row at `12 - 6 sqrt 3` is a light weak-read state at every momentum of its speed, by the
+  reader's record and by the plane's take. That is Identification 3.7's kill line as the paper words it, "the rows read on the
+  beat give masses over the lightest other than 1, 4 and 12 + 6 sqrt 3 beyond their error", whatever the other two rows do and
+  whichever momenta the light state holds. With CR WHOLE-ON and CW WHOLE-OFF beside it the light rows are `1`, `12 - 6 sqrt 3`, `4`, and
+  the measured ratio, `33.32 +- 0.90` (NuFIT 6.1; `conformance/ERRATA_2026-12-20.md`, row 1), excludes them: `9.466` is 26.5 of its
+  errors away. `weakRead_table` stands as proved, with one frame's part. The selection of `12 + 6 sqrt 3` then rests on fresh
+  readers: one frame repeated (NU-DOSE-1, `lambda` from `0.0057` to `0.6242`) and the beat with a fresh reader each frame
+  (KEPT-READ-1, beside).
+- **ROW-TABLE:** the engine's reader reads no momentum of the `12 - 6 sqrt 3` speed and takes `thirdWith`. Campaign 118's owed statement,
+  "the row at `12 - 6 sqrt 3` is not a light weak-read state", is read under this reader, and `12 + 6 sqrt 3` stands on it, with the
+  momenta of its speed at which the record is on printed. `1` stands on it by G-FAST, and `4` as the rest row's own line CR
+  reads. With CR WHOLE-ON the rule's `1`, `4`, `12 + 6 sqrt 3` and `33.361` stand whole.
+- **ROW-OFF:** the reader reads no momentum of the `12 - 6 sqrt 3` speed, so campaign 118's owed statement is read under it, and the
+  plane takes `thirdWith`. The record is not on at `thirdWith`'s own momentum, so the table is not given and the kill line is not
+  reached.
+- Under **ROW-SPLIT** the reader's record and the plane's take name different members, and which one the rule's pass uses is owed. With CA
+  WHOLE-ON, the record alone states that the row at `12 - 6 sqrt 3` is weak-read at every momentum of its speed; with CA WHOLE-OFF,
+  that it is weak-read at none. The take alone states the member taken on each block, printed: under ALL-PLUS the `k1 = +pi/4`
+  member on all four, under ALL-MINUS the `k1 = -pi/4` member on all four, under MIXED no one member. The kill line is not reached
+  and the table is not given.
+- **ROW-PARTS:** this reader gives the row at `12 - 6 sqrt 3` no bit. Owed: which momenta of a speed the light state holds. The kill
+  line is not reached and the table is not given.
+
+**The other two rows, stated beside.**
+
+| | the row at `12 + 6 sqrt 3` (CW) | the rest row, `4` (CR) |
+|---|---|---|
+| WHOLE-ON | weak-read at every momentum of its speed by the reader's record: the rule's third row stands on the record | weak-read at every momentum of its speed: the rule's `4` stands on the record, by the edge convention below |
+| WHOLE-OFF | weak-read at none: the record gives the rule no `12 + 6 sqrt 3` | weak-read at none: the record gives the rule no `4`, by the same convention |
+| PARTS | no bit from this reader; the momenta at which it is on are printed | no bit from this reader; the momenta at which it is on are printed |
+
+**V, at `kRow`'s five momenta.**
+
+- **FRAME-TABLE:** at these momenta the reader takes the rule's own table. The first-order term does not give its sign on the third
+  pair at `pi/60`, and HOP-READ-1's side there belongs to the axis `(1, 0, 1)/sqrt 2`.
+- **KEPT-TABLE:** at these momenta the reader takes `thirdAgainst` in the place of `thirdWith`.
+- Under **SPLIT** the reader's record and the plane's take name different members. The third row at `kRow`'s momenta is
   decided by where the reader sits, on the plane or at every site; the derivation of which one the rule's pass uses is owed.
 - **NEITHER-TABLE:** the engine's reader gives neither table; the signs and the two differences are the finding.
 - **NOT-READ:** the gate and its number.
 
-**The kills.** KEPT-TABLE with C-ONE kills "the engine's reader takes the rule's table". FRAME-TABLE kills "the kept term's table is
-the walk's at `kRow`". C-PARTS kills "the engine's reader gives the rule a table of masses". T-NEITHER by `D1 <= z1` kills the lightest row on the plane about colour's axis. No outcome moves a row of the fair
+**The kills.** ROW-KILL kills "the engine's reader takes the rule's table" and names Identification 3.7's kill line. ROW-TABLE and ROW-OFF
+kill "the row at `12 - 6 sqrt 3` is a light weak-read state under the engine's reader". FRAME-TABLE kills "the kept term's table is
+the walk's at `kRow`". CW WHOLE-OFF kills "the engine's reader's record reads the row at `12 + 6 sqrt 3`", and CR WHOLE-OFF the same for
+the row at `4`. T-NEITHER by `D1 <= z1` kills the lightest row on the plane about colour's axis. No outcome moves a row of the fair
 table, touches the registration of the ratio `33.361` (`conformance/omega/NU_GAPS1_STAKE.md`) or changes a root document or a
 paper by itself: those are the research lead's.
 
@@ -264,7 +329,7 @@ speeds in the rule, `kept_read1/BEAT_ROWS.md` gives `3.193701` for `k1 = +pi/4`,
 rest row, and no ratio there is `33.361`.
 
 **What the rest row's bit rests on.** Its beat cosine is `0`, and the tie to the even side is the record's convention
-(`WEAK_READ_NOTE.md`, "The edge"). Line S reads the reader's direction there and does not settle the convention.
+(`WEAK_READ_NOTE.md`, "The edge"). Lines S and CR read the reader's direction there and do not settle the convention.
 
 ## 7. The instrument, the tier and the machine
 
@@ -334,8 +399,8 @@ A red gate stops its line, and no staked read of that line is taken. Gates print
   read. Plant: the two starts exchanged for the other band.
 
 **Both.** **G-TABLE (EXACT, 27 and 9 cases).** The host's branch functions on every combination of signs (`+`, `-`, within the bar) give
-  section 5's tables, one branch each, and line C's on every single disagreement. Plants: the two members of the third pair
-  exchanged; one image's sign turned under C-ONE.
+  section 5's tables, one branch each, and those of CA, CW, CR, CT and M on every combination. Plants: the two members of the third pair
+  exchanged; one momentum's sign turned under a WHOLE row.
 
 plants: each plant above names what it changes. Its carrier is the gate's own: on line T the hop blocks at `L = 16` and the
 staked members, on line S the row's fifteen hops. The sector the plant acts on is the quantity its gate reads, and its fault is
@@ -350,8 +415,13 @@ amendment committed alone.
 
 ## 10. Forecast (counts zero)
 
-S-KEPT, T-KEPT, KEPT-TABLE, C-PARTS. It counts zero: everything in section 11 was seen, and a first-order term and a take about a
-neighbouring axis point that way on S and T, and the first-order term at the images points to C-PARTS.
+**The row at `12 - 6 sqrt 3`: CA WHOLE-ON, CT ALL-MINUS, ROW-KILL. The forecast is that the paper's kill line is reached.** By first order's
+sign the row is on at all four momenta, with `R_1` from `0.027` to `0.078` against a bound of `0.7305`, so first order fixes none of
+the four. No first-order statement exists for the takes about colour's axis; the forecast there rests on HOP-READ-1, which is
+about the neighbouring axis and read one block of the four.
+
+**The other rows:** CW PARTS and CR PARTS, each on at two momenta of four by first order's sign, under the same bound.
+**`kRow`'s momenta:** S-KEPT, T-KEPT, KEPT-TABLE, on the first-order term and HOP-READ-1. All of it counts zero: section 11 was seen.
 
 ## 11. Seen when this was written
 
@@ -364,6 +434,42 @@ neighbouring axis point that way on S and T, and the first-order term at the ima
   `(pi/4, -pi/4, 0)`, `+0.2500` at `(-pi/4, -pi/4, 0)` and `(0, -pi/4, -pi/4)`, `+0.3713` at `(0, -pi/4, pi/4)`. The rest row's: `-3` at
   `(pi/2, 0, pi/2)`, `+3` at `(pi/2, 0, -pi/2)`, `+1` at `(-pi/2, 0, pi/2)`, `-1` at `(-pi/2, 0, -pi/2)`. At first order the images of
   `thirdWith` and of the rest row disagree, and the kept table is that of the signs `kRow` takes.
+- **The turn of the directions, seen on 29 December before line C was redrawn.** Made by the parent session and shown to the
+  research lead, then made again for this mend with `recount.mjs`'s definitions; floating point, unreviewed. First order only: no
+  angle of the reader enters. Write `T` for `(k0, k1, k2) -> (k1, k2, k0)`, the step from one frame to the next.
+  - (a) `T` carries frame `r` to frame `r + 1` and keeps colour's axis, so the sum over the fifteen cuts is the same sum started five
+    hops later. At 20,000 random momenta `keptTerm(T k) = keptTerm(k)` within `2.4e-14` and the beat's cosine within `8.9e-16`. So `R_1`
+    takes one value on each orbit of `T`.
+  - (b) The third pair's twelve momenta are four orbits. Frame 0's speed along the line is given at each orbit's three momenta, in
+    order:
+
+    | orbit | its momenta | `keptTerm` | `R_1` at `pi/60` | frame 0's speed |
+    |---|---|---|---|---|
+    | O1 | `(pi/4, pi/4, 0)`, `(pi/4, 0, pi/4)`, `(0, pi/4, pi/4)` | `-0.7500` | `-0.1565` | `+0.5774`, `0`, `+0.5774` |
+    | O2 | `(pi/4, -pi/4, 0)`, `(-pi/4, 0, pi/4)`, `(0, pi/4, -pi/4)` | `+0.1287` | `+0.0269` | `-0.5774`, `0`, `+0.5774` |
+    | O3 | `(-pi/4, pi/4, 0)`, `(pi/4, 0, -pi/4)`, `(0, -pi/4, pi/4)` | `+0.3713` | `+0.0775` | `+0.5774`, `0`, `-0.5774` |
+    | O4 | `(-pi/4, -pi/4, 0)`, `(-pi/4, 0, -pi/4)`, `(0, -pi/4, -pi/4)` | `+0.2500` | `+0.0522` | `-0.5774`, `0`, `-0.5774` |
+
+    `thirdWith`'s four momenta `(pi/4, pi/4, 0)`, `(-pi/4, pi/4, 0)`, `(0, pi/4, pi/4)`, `(0, pi/4, -pi/4)` lie in O1, O3, O1, O2, and
+    `thirdAgainst`'s four `(pi/4, -pi/4, 0)`, `(-pi/4, -pi/4, 0)`, `(0, -pi/4, pi/4)`, `(0, -pi/4, -pi/4)` in O2, O4, O3, O4. O2 and O3 each
+    hold one momentum of each speed.
+  - (c) `R_1` at `thirdWith`'s image `(0, pi/4, -pi/4)` equals `R_1` at `thirdAgainst`'s own momentum: both are O2. S-KEPT and S-FRAME each
+    need opposite signs at `thirdWith` and `thirdAgainst`, and the line C drafted first asked that image for `thirdWith`'s sign. So
+    at first order that line gave no table at every momentum of a speed, whatever the signs. First order does not bind at the
+    engine's angle: the reader makes a quarter turn over the beat, `R` is odd in `theta`, and the reader's fresh start at the beat's
+    start breaks `T` at third order (the cubic coefficient of `R` differs between `k` and `T k` at 200 drawn momenta, no row or
+    image among them, at `pi/300` and `pi/600`).
+  - (d) By first order's sign, line S's weak bit is on at 4 of 4 momenta of `thirdAgainst`'s speed (`R_1 = +0.0269`, `+0.0522`, `+0.0775`,
+    `+0.0522`), at 2 of 4 of `thirdWith`'s (`-0.1565`, `+0.0775`, `-0.1565`, `+0.0269`) and at 2 of 4 of the rest row's (`-0.1814`,
+    `+0.0605`, `+0.1814`, `-0.0605` at `(pi/2, 0, pi/2)`, `(-pi/2, 0, pi/2)`, `(pi/2, 0, -pi/2)`, `(-pi/2, 0, -pi/2)`). The bound on
+    `|R - R_1|` is `0.7305`, so first order fixes none of the twelve signs. The rest row's opposite pairs belong to those four
+    momenta: `keptTerm(k0, 0, -k2) = -keptTerm(k0, 0, k2)` fails at random momenta.
+  - (e) The beat's own speeds a frame, by central differences of `arccos` of its cosine. Along the line: `-0.119136` at `thirdWith`'s
+    four momenta, `+0.119136` at `thirdAgainst`'s. Along colour's axis: `-0.2206` on O1, `+0.0830` on O2 and O3, `+0.0545` on O4; `-0.1925`
+    and `+0.1925` on the rest row's momenta; `+0.5774` and `-0.5774` on the fast pair. At the 30 momenta made here (the five rows, the
+    nine images and the turned copies of all) the sign of `keptTerm` is the sign of the beat's speed along colour's axis, in the
+    band `e^(-i omega)`. It is no general rule: the two signs differ at 5,775 of 20,000 random momenta.
+  - (f) Line C was redrawn, row by row, after (a) to (e) were seen, on 29 December. None of it is a read at the staked point.
 - **`NuWeakRead.weakRead_table`** and the whole table of candidates in `WEAK_READ_NOTE.md`.
 - **HOP-READ-1**, axis `(1, 0, 1)/sqrt 2`: third pair `+1.124974e-3` a beat (more from `k1 = -pi/4`), first pair `+7.700092e-3` (more from
   `k1 = -pi/8`); beside, the plane held `+4.474747e-5`, shares by size `+8.311068e-4`; least `F` `0.255979`.
@@ -399,8 +505,8 @@ M-SCREEN-SCOPE-UNSTATED, M-PARITY-PROTECT, M-DEVICE-CLASS, M-LOOP-BLIND
 - M-PROVENANCE-OVERREACH: digests are recorded for the files hashed and nothing is claimed of others. M-DEVICE-CLASS: one
   device class, the processor.
 
-**What the freeze still needs, the research lead's:** (1) the word on section 6's rule, that masses are stated only
-under C-ONE and then at the frame's speeds; (2) `CLAUDE.md`'s one review, and whether `PROCESS.md` section 4's three reviews and independent read of the mend
+**What the freeze still needs, the research lead's:** (1) the word on section 6's row-by-row rule, with ROW-KILL named as
+Identification 3.7's kill line; sections 5, 6 and 10 as mended on 29 December are unreviewed; (2) `CLAUDE.md`'s one review, and whether `PROCESS.md` section 4's three reviews and independent read of the mend
 are asked here as well, with step 5's blind second instrument; (3) the audit; (4) the freeze commit.
 
 ## 13. Prior art
@@ -427,14 +533,52 @@ Ramsey interferometer's. Convergent findings. `PRIOR_ART.md` is read for them be
    {"hypothesis": "kept", "label": "first order of keptTerm at pi/60", "reads": -2.35e11, "expect": "S-KEPT"},
    {"hypothesis": "frame", "label": "first order of the once-a-frame term at pi/12", "reads": 1.62e11, "expect": "S-FRAME"}]},
  {"kind": "plant", "id": "G-TABLE swap on S", "stake": "S3", "lands": 2.35e11, "must": "S-FRAME"},
- {"kind": "stake", "id": "C1", "quantity": "the count of the 11 agreements C-ONE asks: 9 images of R and 2 clauses, D3 one-sided and over its bars",
-  "margin": 0.5, "margin_reason": "a count is a whole number",
-  "regions": [{"name": "C-ONE", "lo": 10.5}, {"name": "C-PARTS", "hi": 10.5}],
-  "separates": [["one", "parts"]],
+ {"kind": "stake", "id": "CA", "quantity": "sum over the four momenta of the row's speed: +1 on, -1 off, 0 within z_R",
+  "margin": 0.5, "margin_reason": "the sum of four terms of size 1 or 0 is a whole number",
+  "regions": [{"name": "WHOLE-ON", "lo": 3.5}, {"name": "PARTS", "lo": -3.5, "hi": 3.5}, {"name": "WHOLE-OFF", "hi": -3.5}],
+  "separates": [["up", "down"], ["up", "parts"], ["down", "parts"]],
   "table": [
-   {"hypothesis": "one", "label": "every image agrees", "reads": 11, "expect": "C-ONE"},
-   {"hypothesis": "parts", "label": "first order: 4 images of R disagree", "reads": [5, 7], "expect": "C-PARTS"}]},
- {"kind": "plant", "id": "G-TABLE, one image's sign turned", "stake": "C1", "lands": 10, "must": "C-PARTS"},
+   {"hypothesis": "up", "label": "first order at thirdAgainst's speed", "reads": 4, "expect": "WHOLE-ON"},
+   {"hypothesis": "down", "label": "off at all four", "reads": -4, "expect": "WHOLE-OFF"},
+   {"hypothesis": "parts", "label": "two on, two off", "reads": 0, "expect": "PARTS"}]},
+ {"kind": "plant", "id": "G-TABLE on CA, one sign turned", "stake": "CA", "lands": 2, "must": "PARTS"},
+ {"kind": "stake", "id": "CW", "quantity": "sum over the four momenta of the row's speed: +1 on, -1 off, 0 within z_R",
+  "margin": 0.5, "margin_reason": "the sum of four terms of size 1 or 0 is a whole number",
+  "regions": [{"name": "WHOLE-ON", "lo": 3.5}, {"name": "PARTS", "lo": -3.5, "hi": 3.5}, {"name": "WHOLE-OFF", "hi": -3.5}],
+  "separates": [["up", "down"], ["up", "parts"], ["down", "parts"]],
+  "table": [
+   {"hypothesis": "up", "label": "on at all four", "reads": 4, "expect": "WHOLE-ON"},
+   {"hypothesis": "down", "label": "off at all four", "reads": -4, "expect": "WHOLE-OFF"},
+   {"hypothesis": "parts", "label": "first order: two on, two off", "reads": 0, "expect": "PARTS"}]},
+ {"kind": "plant", "id": "G-TABLE on CW, one sign turned", "stake": "CW", "lands": 2, "must": "PARTS"},
+ {"kind": "stake", "id": "CR", "quantity": "sum over the four momenta of the row's speed: +1 on, -1 off, 0 within z_R",
+  "margin": 0.5, "margin_reason": "the sum of four terms of size 1 or 0 is a whole number",
+  "regions": [{"name": "WHOLE-ON", "lo": 3.5}, {"name": "PARTS", "lo": -3.5, "hi": 3.5}, {"name": "WHOLE-OFF", "hi": -3.5}],
+  "separates": [["up", "down"], ["up", "parts"], ["down", "parts"]],
+  "table": [
+   {"hypothesis": "up", "label": "on at all four", "reads": 4, "expect": "WHOLE-ON"},
+   {"hypothesis": "down", "label": "off at all four", "reads": -4, "expect": "WHOLE-OFF"},
+   {"hypothesis": "parts", "label": "first order: two on, two off", "reads": 0, "expect": "PARTS"}]},
+ {"kind": "plant", "id": "G-TABLE on CR, one sign turned", "stake": "CR", "lands": 2, "must": "PARTS"},
+ {"kind": "stake", "id": "CT", "quantity": "sum over the four third blocks: +1 for D3 > z3, -1 for D3 < -z3, 0 within the bar",
+  "margin": 0.5, "margin_reason": "the sum of four terms of size 1 or 0 is a whole number",
+  "regions": [{"name": "ALL-MINUS", "lo": 3.5}, {"name": "MIXED", "lo": -3.5, "hi": 3.5}, {"name": "ALL-PLUS", "hi": -3.5}],
+  "separates": [["up", "down"], ["up", "parts"], ["down", "parts"]],
+  "table": [
+   {"hypothesis": "up", "label": "HOP-READ-1's side on all four", "reads": 4, "expect": "ALL-MINUS"},
+   {"hypothesis": "down", "label": "the other side on all four", "reads": -4, "expect": "ALL-PLUS"},
+   {"hypothesis": "parts", "label": "two blocks each way", "reads": 0, "expect": "MIXED"}]},
+ {"kind": "plant", "id": "G-TABLE on CT, one sign turned", "stake": "CT", "lands": 2, "must": "MIXED"},
+ {"kind": "branches",
+  "outcomes": {"read": ["yes", "no"], "CA": ["WHOLE-ON", "WHOLE-OFF", "PARTS"], "CT": ["ALL-MINUS", "ALL-PLUS", "MIXED"], "thirdWith": ["on", "not on"]},
+  "branches": [
+   {"id": "M NOT-READ", "when": {"read": ["no"]}},
+   {"id": "ROW-KILL", "when": {"read": ["yes"], "CA": ["WHOLE-ON"], "CT": ["ALL-MINUS"]}},
+   {"id": "ROW-TABLE", "when": {"read": ["yes"], "CA": ["WHOLE-OFF"], "CT": ["ALL-PLUS"], "thirdWith": ["on"]}},
+   {"id": "ROW-OFF", "when": {"read": ["yes"], "CA": ["WHOLE-OFF"], "CT": ["ALL-PLUS"], "thirdWith": ["not on"]}},
+   {"id": "ROW-SPLIT (on)", "when": {"read": ["yes"], "CA": ["WHOLE-ON"], "CT": ["ALL-PLUS", "MIXED"]}},
+   {"id": "ROW-SPLIT (off)", "when": {"read": ["yes"], "CA": ["WHOLE-OFF"], "CT": ["ALL-MINUS", "MIXED"]}},
+   {"id": "ROW-PARTS", "when": {"read": ["yes"], "CA": ["PARTS"]}}]},
  {"kind": "branches",
   "outcomes": {"S": ["NOT-READ", "S-KEPT", "S-FRAME", "S-OTHER"], "T": ["NOT-READ", "T-KEPT", "T-FRAME", "T-NEITHER"]},
   "branches": [

@@ -1,0 +1,1 @@
+v10_306_on: v10_306 further, vi, 1170 waters, 306 K, 1 GPa, seed 100, order 2.59 at its beginning

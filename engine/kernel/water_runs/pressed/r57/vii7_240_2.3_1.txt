@@ -1,0 +1,8 @@
+vii7_240_2.3_1: vii, 490 waters, 240 K, 2.3 GPa, a 3.357 c 3.357, 7 x 7 x 5 x 1, seed 469, 5 fs, spread, settled 1.5 ps
+   1.0 ps  walls 2.312 sides 2.285 GPa  1.5561 g/cm3  gap 15.542 A  V -43.656 wall 0.199 K 3.480 E -33.991 kJ/mol  239.3 K  far 0.1052 A2 turn 0.969  Vs-V 3.583 phi 0.324  57 s
+   2.0 ps  walls 2.345 sides 2.218 GPa  1.5531 g/cm3  gap 15.586 A  V -43.639 wall 0.206 K 3.455 E -33.991 kJ/mol  240.9 K  far 0.0997 A2 turn 0.969  Vs-V 3.565 phi 0.324  73 s
+   3.0 ps  walls 2.262 sides 2.188 GPa  1.5530 g/cm3  gap 15.599 A  V -43.815 wall 0.193 K 3.456 E -34.180 kJ/mol  240.0 K  far 0.1092 A2 turn 0.969  Vs-V 3.597 phi 0.323  94 s
+   4.0 ps  walls 2.254 sides 2.244 GPa  1.5547 g/cm3  gap 15.560 A  V -43.727 wall 0.195 K 3.470 E -34.076 kJ/mol  241.4 K  far 0.1000 A2 turn 0.969  Vs-V 3.573 phi 0.323  113 s
+   5.0 ps  walls 2.388 sides 2.182 GPa  1.5534 g/cm3  gap 15.598 A  V -43.800 wall 0.206 K 3.464 E -34.143 kJ/mol  238.2 K  far 0.1001 A2 turn 0.968  Vs-V 3.573 phi 0.324  127 s
+   6.0 ps  walls 2.278 sides 2.141 GPa  1.5470 g/cm3  gap 15.666 A  V -43.900 wall 0.198 K 3.468 E -34.248 kJ/mol  237.0 K  far 0.1075 A2 turn 0.967  Vs-V 3.585 phi 0.325  141 s
+ended

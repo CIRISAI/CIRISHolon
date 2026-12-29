@@ -1,0 +1,4 @@
+vii7_300_3.5_1: vii, 490 waters, 300 K, 3.5 GPa, a 3.328 c 3.328, 7 x 7 x 5 x 1, seed 650, 5 fs, spread, settled 1.5 ps
+   1.0 ps  walls 3.513 sides 3.237 GPa  1.6035 g/cm3  gap 15.203 A  V -41.937 wall 0.347 K 3.023 E -31.084 kJ/mol  299.0 K  far 0.0838 A2 turn 0.968  Vs-V 3.109 phi 0.198  53 s
+   2.0 ps  walls 3.478 sides 3.263 GPa  1.6072 g/cm3  gap 15.143 A  V -42.051 wall 0.339 K 3.042 E -31.186 kJ/mol  298.3 K  far 0.0747 A2 turn 0.971  Vs-V 3.142 phi 0.199  69 s
+   3.0 ps  walls 3.423 sides 3.277 GPa  1.6125 g/cm3  gap 15.085 A  V -42.144 wall 0.327 K 3.053 E -31.281 kJ/mol  302.0 K  far 0.0698 A2 turn 0.973  Vs-V 3.153 phi 0.201  84 s

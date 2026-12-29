@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.sliver.sliver.short_beat.qualifies.clock",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.sliver.short_beat"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.cells.clock"
+ },
+ "because": "The clock's beats are safe for a host that names no time nearer than 1/256 of a tick to the last beat."
+}

@@ -55,6 +55,7 @@ const PLANTS = [
   ['the engine reports the melting 1 K higher than the sheet has it', () => edit(`${D}/beat-engine.js`, 'meltSet: A.tm,', 'meltSet: A.tm + 1,'), 'W6b'],
   ['the freeze scene says the own water stays liquid', () => edit(`${D}/own-scenes.js`, 'freezes = melts && cold < W.melt;', 'freezes = false;'), 'W6c'],
   ['the engine lays the own water with no guards', () => edit(`${D}/beat-engine.js`, "this.call('f_guard', GUARD_HOT, GUARD_COLD);", "this.call('f_guard', 1e4, 0);"), 'W6d'],
+  ['the engine makes a beat for any time that is left, however short', () => edit(`${D}/beat-engine.js`, 'const SLIVER = 1 / 64;', 'const SLIVER = 1e-30;'), 'W6f'],
   ["the side by side has the difference the wrong way round", () => edit(`${D}/own-scenes.js`, 'O[key] / R[key] - 1', 'R[key] / O[key] - 1'), 'W4'],
   ["the swelling is shown for half a kelvin", () => edit(`${D}/own-scenes.js`, '"swell", "in 10,000", 1, 1, true', '"swell", "in 10,000", 1, 2, true'), 'W4'],
   ["the weight at 300 K is said to be good to 1", () => edit(`${D}/index.html`, 'good to about 4 kg/m³', 'good to about 1 kg/m³'), 'W4'],
@@ -72,7 +73,7 @@ const PLANTS = [
   ['the smoother draws two fluids as one', () => edit(`${D}/smooth.js`, 'X.fd_draw(isOne ? 1 : 0)', 'X.fd_draw(1)'), 'W9b'],
   ['the smoother gives a picture anew where nothing changed', () => edit(`${D}/smooth.js`, 'fresh = false; one = isOne;', 'one = isOne;'), 'W9c'],
   ["the engine does not hear the page's clock", () => edit(`${D}/beat-engine.js`, "case 'play':", "case 'plays':"), 'W9d'],
-  ['the engine sends its states by the clock alone', () => edit(`${D}/beat-engine.js`, '(play && cube.time >= sent + play.step)', 'false'), 'W9d'],
+  ['the engine sends its states by the clock alone', () => edit(`${D}/beat-engine.js`, '(play && cube.reached(sent + play.step))', 'false'), 'W9d'],
   // the scenes, played through (W6c)
   ["the kernel is the tier before, which refuses amounts at the own water's triple point", () => { const b = fs.readFileSync(path.join(tmp, BEFORE)), a = fs.readFileSync(path.join(tmp, K, 'kernel_s6a.wasm')); for (const d of [K, D]) fs.writeFileSync(path.join(tmp, d, 'kernel_s6a.wasm'), b); edit(`${D}/beat-side.js`, `size: ${a.length}`, `size: ${b.length}`); edit(`${D}/beat-side.js`, digest(a), digest(b)); edit(`${K}/pins6a.sha256`, digest(a), digest(b)); }, 'W6c'],
   ['a step waits for an end that never comes', () => edit(`${D}/cube-scenes.js`, 'return pressed && num.tMax < COOL_UNDER;', 'return pressed && num.tMax < COOL_UNDER - 20;'), 'W6c'],

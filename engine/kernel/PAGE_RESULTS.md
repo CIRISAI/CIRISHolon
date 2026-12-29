@@ -30,6 +30,8 @@ That machine does not reach 20 times real time in a slosh. The page then plays w
 
 **Spray is shown no further than its own speed has carried it.** In each beat the flow hands on a part of all the water of a cell, so a little of it runs ahead by one cell a beat, whatever its speed, and a thousandth of water is white already. The engine keeps, for each cell with thrown water, how far its front and its tail have come. In the hard pull, read on the module before the tow, the white of thrown water at 4 s falls from 29.5, 21.2 and 14.7% of the cube at 9, 15 and 27 cells a side to 4.8, 3.7 and 3.7%.
 
+**The engine makes no sliver of a beat.** The page's clock names the times the engine runs to. Where a picture takes over a tenth of a second to draw, as the froth's does on a slow drawer, those times lie whole steps apart, and rounding leaves one up to a millionth of a second past the last beat. The engine made a beat of that length. The kernel divides what the pressure missed by the length of the beat before (`briefs/CELLS.md`, B5), so the next beat threw the pressures off. With the picture drawn, three hard drags stopped the water on the page in 5 of 9 runs in Chromium, at 4 to 9 s of the water, with 4,502 to 79,392 reads off its sheet. Now a time nearer than 1/64 of a tick, 0.2 ms, counts as reached. The same drags hold in 6 of 6 runs, with no read off a sheet. Only the shown water hears the page's clock; in replays the same goals broke real water too. The module itself still makes such a beat where it is asked to (`S6A_RESULTS.md`, "A limit of the beat").
+
 **What the white leaves out.** No crest curls over: a cell is 105 m wide. The size of the drops and the bubbles, the tenth, the 5% and the 0.25 m/s are declared, not derived. The light is the drawer's sum over the cells: the kernel's lowest tier holds light, and nothing links it to the water. The water is drawn far clearer than real water, so that the inside shows.
 
 **The own water's molecules are moved by the kernel.** Under the own water the zoom's ice, liquid and heavier steam are walked by `docs/water-cube/kernel_s5g.wasm`, byte for byte the kernel's, under the law the sheet was made with (`own-law.bin`, 25,376 bytes), at classical places, in steps of 5 fs. 22 states were walked before the page showed any (`water_runs/page/own_runs.txt`), and all held: the box's heat is the cell's within 1%, its weight within 3% for ice, 4.5% for the liquid to 450 K and 6% over that, and with its bath off the energy keeps itself. At classical places the liquid from 300 to 565 K is 0.7 to 4.5% heavier than its sheet, which is walked spread; the page prints both weights.
@@ -60,10 +62,10 @@ Surface tension is not in the engine: neither sheet holds it. The page's rules f
 
 | check | reading |
 |---|---|
-| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 141 lines, all hold |
-| `node engine/kernel/live5h/plants.mjs` | 83 planted faults, all caught |
+| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 142 lines, all hold |
+| `node engine/kernel/live5h/plants.mjs` | 84 planted faults, all caught |
 | `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page with the final law's sheet, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`); the 6 that touch what was changed since run on the page as it stands, all 6 caught (`water_runs/page/shots/cube_port_plants_tow.txt`) |
-| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | every step green, in the runs that `water_runs/page/REPORT.md` lists, sections 12 to 14 |
+| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | every step green, in the runs that `water_runs/page/REPORT.md` lists, sections 12 to 15 |
 
 ## The finding
 

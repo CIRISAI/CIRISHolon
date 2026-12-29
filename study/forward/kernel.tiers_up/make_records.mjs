@@ -12,7 +12,8 @@
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, the water cube page's two
 // waters, that page's falls and its smooth picture, what slips from layer to layer in the cube's water, that page's
-// buttons and the white on its water, and the row of the cube's clock read from the walk of its molecules. Two groups
+// buttons and the white on its water, what one very short beat does to that water, and the row of the cube's clock
+// read from the walk of its molecules. Two groups
 // more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
@@ -23,7 +24,7 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, shown,
-//                   cells, tow, white, row, pair_trial and crossing_trial
+//                   cells, tow, white, sliver, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -91,6 +92,7 @@ const TIER = {
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   tow: { make: tow, module: "kernel_s6a.wasm", tag: "6a", results: "S6A_RESULTS.md" },
   white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
+  sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -6085,6 +6087,29 @@ function white() {
     numbers: [num("columns more than half white 8 s after the pull began", at8, "columns", of)], native: { id: "beat-engine.js, Froth" }, use: { f12: ["limit", "What the milestone's picture adds to the kernel's water, and by which declared numbers."] } });
   link("white.boil_on_ice", "qualifies", "page.two_waters", "Two of the page's scenes no longer lay a fresh pool: they go on from the cubes as they stand.", "white");
   link("white.froth", "qualifies", "shown.picture", "The picture now shows froth, which the page works out beside the kernel.", "white");
+}
+
+// ---- one very short beat, which the kernel makes where a host asks for a time a hair past the last beat
+function sliver() {
+  const whose = TIER.sliver.results, found = since(kernel(whose), TODAY), shot = (f) => kernel(`water_runs/page/shots/${f}`), site = (f) => path.join(ROOT, "docs/water-cube", f);
+  const read = fs.readFileSync(shot("slivers.txt"), "utf8"), smoke = fs.readFileSync(shot("smoke.txt"), "utf8"), seen = fs.readFileSync(shot("browser_served.txt"), "utf8"), faults = fs.readFileSync(shot("plants.txt"), "utf8");
+  if (/^FAIL/m.test(smoke) || /^RED/m.test(seen)) throw new Error("a log of the page's checks has a red line");
+  if (!/^ok .*however short: caught by W6f$/m.test(faults)) throw new Error("the planted fault of W6f is not on record as caught");
+  if ((seen.match(/^green slow: three hard drags .* it runs on, 0 reads off its sheet/gm) || []).length !== 2) throw new Error("the slow phone is not on record in both waters");
+  // own water and real water in the drag: with no short beat, cut in half, after a beat of 1/256 of a tick and of 1/2^30
+  const block = (water) => pick(read, new RegExp(`${water} water, drag: a tick is ([\\d.]+) ms; with no short beat ([\\d.]+) atm at most\\n((?:  .*\\n)+)`), "slivers.txt"), row = (rows, e) => pick(rows, new RegExp(`1/2\\^${e} tick +([\\d.]+) K apart, [\\d.]+ atm root mean square, ([\\d.]+) atm at most, (\\d+) reads off the table`), "slivers.txt");
+  const [tick, calm, mine] = block("own"), [, realCalm, theirs] = block("real"), half = row(mine, 1), fine = row(mine, 8), worst = row(mine, 30), realWorst = row(theirs, 30);
+  if (Number(fine[0]) > Number(half[0]) || Number(fine[2]) !== 0) throw new Error("a beat of 1/256 of a tick does more than a beat cut in half");
+  const [d1, d2] = pick(smoke, /W6f after a hard pull a time 1e-9 s past the last beat is asked for 20 times: the own water's digest is (\w{16}) with the asks and (\w{16}) without/, "smoke.txt"); if (d1 !== d2) throw new Error("the asks moved the water");
+  const [least] = pick(fs.readFileSync(site("beat-engine.js"), "utf8"), /^const SLIVER = 1 \/ (\d+);$/m, "beat-engine.js");
+  statement("sliver.short_beat", { found, about: "a beat of the water cube's kernel that follows a far shorter one",
+    says: `In a hard wave one beat 2^30 times shorter than a tick breaks the water cube's flow: within 0.4 s the highest pressure in the kernel's own water goes from ${calm} to ${Number(worst[1]).toFixed(0)} atm. A beat of 1/256 of a tick does less than cutting one beat in half does. The page's engine now makes no beat under 1/${least} of a tick.`,
+    when: `15 cells a side, a tick of ${tick} ms, 1.3 s after the last of three hard drags. The kernel divides what the pressure missed by the length of the beat before. It cuts no such beat itself, but makes one where its host asks for a time a hair past the last beat, as the page did when its frames were slow. Real water breaks the same way, from ${realCalm} to ${Number(realWorst[1]).toFixed(0)} atm. A still pool does not. The rule stands in the page's engine and not in the kernel.`,
+    grounds: [file("run", kernel(whose), "the record, with the table by length"), file("run", kernel("live5h/slivers.mjs"), "the program that lays the short beat"), file("run", shot("slivers.txt"), "its output"), file("run", site("beat-engine.js"), "the engine with the rule"), file("run", shot("smoke.txt"), "the page's check, whose line W6f asks for such times"), file("run", shot("browser_served.txt"), "the page in Chromium with slow frames after hard drags"), own("control", "shown.plants", "the check and its planted faults"), own("rests_on", "cells.clock", "the beat that divides by the length of the one before")],
+    wrong_if: "engine/kernel/live5h/slivers.mjs, run again on these bytes, gives other lines, or docs/water-cube/smoke-waters.mjs reads its line W6f red.",
+    numbers: [num("the highest pressure after a beat of 1/2^30 of a tick", worst[1], "atm"), num("the highest pressure without it", calm, "atm"), num("a cell's temperature apart after a beat cut in half, at most", half[0], "K"), num("a cell's temperature apart after a beat of 1/256 of a tick, at most", fine[0], "K"), num("reads off the water's table after a beat of 1/2^30 of a tick", worst[2], "reads")],
+    native: { id: "beat-engine.js, SLIVER" }, use: { f12: ["limit", "Another host of the milestone's kernel needs the same rule."] } });
+  link("sliver.short_beat", "qualifies", "cells.clock", "The clock's beats are safe for a host that names no time nearer than 1/256 of a tick to the last beat.", "sliver");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

@@ -19,6 +19,7 @@
 //         11 a finger points past a drop in the air at what lies behind it, and a throw past the planet's edge goes round it.
 //         12 what a hand, a tool and a wave do is what the player meant: a ball held still stays, a torch held still burns on,
 //            what is stuck in ice comes out, waves come one after another, and no dare is met by the wrong thing.
+//         13 nobody touches it for twenty seconds, and its water stands as high as before and in no heap.
 // page     8 game.js itself, in a stand-in for a browser (browser.mjs): it opens, keeps the clock's pace, throws at a tap and
 //            harder after a hold, turns, takes back graphics that it lost, and says so in words when it cannot go on.
 //          9 a die presses all that the page has, with messages that are late by as much as a die says: the water runs on.
@@ -119,7 +120,7 @@ async function page() {
   }
 }
 
-// ---- 4, 5, 6, 7, 11, 12
+// ---- 4, 5, 6, 7, 11, 12, 13
 async function world(id) {
   const { WORLDS } = await import('./worlds.js'), { TRAY, SIZES, MATERIALS } = await import('./stuff.js'), { open, play } = await import('./players.mjs'), w = WORLDS.find(w => w.id === id), side = await open(file || path.join(here, MODULE)), wrong = [], F = v => Number.isFinite(v), owed = () => Number(side.k.w_owed());
   const stand = () => { side.begin(id); for (let i = 0; i < 60; i++) side.step(); };
@@ -135,6 +136,10 @@ async function world(id) {
   if (asks(4)) line(!wrong.length && w.still.length <= 16, `4 ${id}: laid whole with ${side.things.size} things and ${w.still.length} still solids, both waters, quick phone and slow, and it stands for a second${and(wrong)}`);
   const met = [], not = []; if (asks(5)) for (const d of w.dares) { const q = play(side, d.id); (q.won && !q.owed ? met : not).push(`${d.id} ${q.won ? `in ${q.seconds.toFixed(1)} s` : `${(100 * q.came).toFixed(0)}% of it`}${q.owed ? `, heat owed ${q.owed}` : ''}`); }
   if (asks(5)) line(!not.length && met.length === w.dares.length, `5 ${id}: ${met.length} of ${w.dares.length} dares met by hand: ${met.join(', ')}${and(not)}`);
+  if (asks(13)) {
+    const see = () => { const cell = new Map(), [nx, ny] = side.grid, n = side.k.w_num(0); let most = 0, z = 0, wet = 0; for (let i = 0; i < n; i++) if (side.pk[i] === 1) { const [a, b, c] = [0, 1, 2].map(k => side.px[4 * i + k] | 0), q = a + nx * (b + ny * c), here = (cell.get(q) || 0) + 1; cell.set(q, here); most = Math.max(most, here); z += side.px[4 * i + 2]; wet++; } return { n, most, high: wet ? z / wet : 0 }; };
+    stand(); const was = see(); for (let i = 0; i < 1200; i++) side.step(); const now = see(), moved = now.high - was.high; line(now.n === was.n && Math.abs(moved) < 0.1 && now.most <= 2.5 * side.parcels, `13 ${id}: nobody touches it for twenty seconds: ${now.n - was.n} parcels more or less, the water's middle ${moved.toFixed(2)} cells from where it was, at most ${now.most} parcels in a cell where ${side.parcels} belong`);
+  }
   if (asks(7)) { // with a wave under way, where places are crowded
     stand(); side.wave(1); for (let i = 0; i < 40; i++) side.step(); const out = new Uint16Array(4 * 98304), n = side.parcels_into(out), raw = side.eyes, [nx, ny] = side.grid, there = new Map(), odd = []; let deep = 0, crowded = 0;
     const cell = i => [0, 1, 2].map(a => raw[4 * i + a] >> 9), key = (c, ice) => (c[0] + nx * (c[1] + ny * c[2])) * 2 + ice, ice = i => raw[4 * i + 3] & 1, steam = i => (raw[4 * i + 3] & 3) === 2; for (let i = 0; i < n; i++) if (!steam(i)) { const q = key(cell(i), ice(i)); there.set(q, (there.get(q) || 0) + 1); }
@@ -183,6 +188,8 @@ const PLANTS = [
   { name: 'a duck with a longer beak', file: 'stuff.js', from: '{ a: [0.8, 0, 0.56], b: [0.2, 0.16, 0.08], r: 0.07, paint: 1 }', to: '{ a: [0.9, 0, 0.56], b: [0.3, 0.16, 0.08], r: 0.07, paint: 1 }', part: 'stuff', line: '3a' },
   { name: 'nickel thrown when it has melted', file: 'stuff.js', from: 'top: 1400', to: 'top: 1500', part: 'stuff', line: '3b' },
   { name: 'the last digit of a heat', file: 'stuff.js', from: 'melting: 333426.192368649', to: 'melting: 333426.193368649', part: 'stuff', line: '3c' },
+  { name: 'the sea is filled up though nothing is gone', file: 'side.js', from: 'k.w_num(0) < this.begun - 40', to: 'k.w_num(0) < this.begun + 4000', part: 'breaker', line: '13' },
+  { name: 'nothing keeps the water its room', file: 'side.js', from: 'this.k.w_law(law[k], v); }', to: 'this.k.w_law(law[k], v); this.k.w_law(4, 0); }', part: 'pool', line: '13' },
   { name: 'a still solid too many', file: 'worlds.js', from: 'Array.from({ length: 6 }, (_, i) => { const x = X0 + RAMP * i / 6, h = (DEEP - SHELF) * (i + 0.5) / 6;', to: 'Array.from({ length: 14 }, (_, i) => { const x = X0 + RAMP * i / 14, h = (DEEP - SHELF) * (i + 0.5) / 14;', part: 'breaker', line: '4' },
   { name: 'the tower stands on nothing', file: 'worlds.js', from: ', box(86, 15.8, 13.6, 2.9, 3.1, 1.5, 0.5)]', to: ']', part: 'breaker', line: '4' },
   { name: 'the wall gives small waves only', file: 'side.js', from: 'v = w.stroke / w.time * 2', to: 'v = w.stroke / w.time * 0.2', part: 'breaker', line: '5' },
@@ -217,7 +224,7 @@ const PLANTS = [
   { name: 'time that is owed is thrown away', file: 'game.js', from: 'owed -= steps;', to: 'owed = Math.max(0, owed - steps);', part: 'page', line: '10' },
   { name: 'a second finger does not let go of the tool', file: 'game.js', from: "if (one.mode !== 'wait') tell({ do: 'release' });", to: "if (one.mode === 'tool' || one.mode === 'grab') tell({ do: 'release' });", part: 'page', line: '10' },
   { name: 'a quick drag does not wait to hear what it began on', file: 'game.js', from: 'f.far = true; ring.hidden = true; decide(f); }', to: "ring.hidden = true; decide(f); if (f.mode === 'wait') f.mode = 'view'; }", part: 'page', line: '10' },
-  { name: 'the view is empty for a moment when its size changes', file: 'game.js', from: 'refit = true; }', to: 'fit(); }', part: 'page', line: '10' },
+  { name: 'the view is empty for a moment when its size changes', file: 'game.js', from: 'refit = true; calm = 0; }', to: 'fit(); calm = 0; }', part: 'page', line: '10' },
   { name: 'a phone that saves its battery keeps a coarse picture', file: 'game.js', from: '{ dots(1); helps = -1; }', to: 'helps = -1;', part: 'page', line: '10' },
   { name: 'what a slow spell took from the picture never comes back', file: 'game.js', from: '{ dots(sharp / 0.84); tried = true; }', to: 'tried = true;', part: 'page', line: '10' },
   { name: 'a phone that is turned forgets how far the player had turned the view', file: 'game.js', from: 'const by = cam.turn - fitted.turn,', to: 'const by = 0,', part: 'page', line: '10' },

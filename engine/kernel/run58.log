@@ -279,3 +279,7 @@ vii-p30 step: 360.01 s, 3.16 GB; 277 done, 22 left, 101 min
 l5-p32 step: 352.04 s, 3.16 GB; 278 done, 21 left, 103 min
 vii-t48 deep: 273.38 s, 1.27 GB; 279 done, 20 left, 103 min
 vii-t50 deep: 268.48 s, 1.27 GB; 280 done, 19 left, 104 min
+l2-t17 deep: 262.21 s, 1.27 GB; 281 done, 18 left, 105 min
+vi-t18 deep: 267.56 s, 1.27 GB; 282 done, 17 left, 107 min
+vii-t52 deep: 287.47 s, 1.27 GB; 283 done, 16 left, 108 min
+vii-t53 deep: 264.44 s, 1.27 GB; 284 done, 15 left, 108 min

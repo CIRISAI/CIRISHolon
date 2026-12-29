@@ -1,0 +1,12 @@
+ok    clean copy: the check passes on W7a, W7b, W8, W7d
+ok    one byte of the molecules' kernel is changed: caught by W7a
+ok    a state that the page shows was not run: caught by W7a
+ok    the box takes in heat while its bath is off: caught by W7b
+ok    the page does not hand the air's molecules their law: caught by W8
+ok    the page does not say whose the air is: caught by W8
+ok    the pressed ices' molecules are shown lighter than they were run: caught by W7a
+ok    one hydrogen of each of a crystal's molecules is laid the wrong way round: caught by W7d
+ok    the module still counts whole layers of 120 in a crystal's box: caught by W7d
+ok    ice V is laid as ice VI: caught by W7d
+ok    the page names other numbers of molecules than its boxes of ice hold: caught by W7d
+10 of 10 planted faults caught

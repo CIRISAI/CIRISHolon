@@ -244,3 +244,7 @@ vii-t08 deep: 313.29 s, 1.27 GB; 242 done, 57 left, 53 min
 vii-t10 deep: 321.22 s, 1.27 GB; 243 done, 56 left, 53 min
 l2-t05 deep: 322.86 s, 1.27 GB; 244 done, 55 left, 54 min
 vii-p03 step: 425.19 s, 3.16 GB; 245 done, 54 left, 54 min
+l5-t04 deep: 269.21 s, 1.27 GB; 246 done, 53 left, 57 min
+vi-p09 step: 336.07 s, 3.16 GB; 247 done, 52 left, 59 min
+vii-p10 step: 338.88 s, 3.15 GB; 248 done, 51 left, 59 min
+l2-p10 step: 338.79 s, 3.16 GB; 249 done, 50 left, 59 min

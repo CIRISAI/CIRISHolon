@@ -8,3 +8,11 @@ v10_260: front6, 960 waters, 260 K, 1 GPa, a 6.185 c 5.6983, 4 x 4 x 3 x 2, seed
    7.0 ps  walls 1.037 sides NaN GPa  middle 1.3031 layers NaN g/cm3  height 34.375 A  -46.708 kJ/mol  257.8 K  order 0.15 0.60 0.59 0.64 0.38 0.06 0.10 0.06 0.06 0.10  260 s
    8.0 ps  walls 1.025 sides NaN GPa  middle 1.3094 layers NaN g/cm3  height 34.363 A  -46.621 kJ/mol  261.8 K  order 0.19 0.61 0.63 0.61 0.35 0.17 0.06 0.04 0.07 0.04  296 s
    9.0 ps  walls 0.974 sides NaN GPa  middle 1.3119 layers NaN g/cm3  height 34.358 A  -46.616 kJ/mol  261.2 K  order 0.18 0.60 0.60 0.65 0.36 0.11 0.09 0.14 0.12 0.09  331 s
+  10.0 ps  walls 1.013 sides NaN GPa  middle 1.3088 layers NaN g/cm3  height 34.312 A  -46.684 kJ/mol  259.1 K  order 0.16 0.60 0.58 0.61 0.38 0.13 0.11 0.13 0.09 0.09  365 s
+  11.0 ps  walls 1.013 sides NaN GPa  middle 1.3123 layers NaN g/cm3  height 34.331 A  -46.790 kJ/mol  259.2 K  order 0.16 0.61 0.62 0.63 0.37 0.09 0.08 0.14 0.12 0.12  399 s
+  12.0 ps  walls 1.061 sides NaN GPa  middle 1.3007 layers NaN g/cm3  height 34.364 A  -46.755 kJ/mol  257.7 K  order 0.10 0.59 0.58 0.64 0.37 0.12 0.07 0.09 0.13 0.05  432 s
+  13.0 ps  walls 1.061 sides NaN GPa  middle 1.2998 layers NaN g/cm3  height 34.485 A  -46.821 kJ/mol  259.5 K  order 0.20 0.61 0.63 0.66 0.39 0.10 0.09 0.10 0.11 0.08  466 s
+  14.0 ps  walls 0.974 sides NaN GPa  middle 1.2954 layers NaN g/cm3  height 34.482 A  -46.749 kJ/mol  260.8 K  order 0.22 0.59 0.60 0.65 0.40 0.15 0.07 0.08 0.10 0.06  500 s
+  15.0 ps  walls 1.020 sides NaN GPa  middle 1.3025 layers NaN g/cm3  height 34.405 A  -46.800 kJ/mol  258.0 K  order 0.16 0.58 0.59 0.64 0.36 0.19 0.04 0.11 0.05 0.08  534 s
+  16.0 ps  walls 1.035 sides NaN GPa  middle 1.2997 layers NaN g/cm3  height 34.458 A  -46.793 kJ/mol  260.9 K  order 0.23 0.60 0.64 0.64 0.36 0.12 0.08 0.12 0.09 0.09  568 s
+  17.0 ps  walls 1.026 sides NaN GPa  middle 1.3042 layers NaN g/cm3  height 34.461 A  -46.893 kJ/mol  258.4 K  order 0.23 0.60 0.59 0.64 0.38 0.12 0.09 0.11 0.07 0.05  602 s

@@ -4,3 +4,5 @@ known-p1 inner: 8 numbers, every one the project's by its bits; 8.35 s (8.88 s t
 known-p2 ccsd: 4 numbers, the farthest 3.7e-11 kJ/mol from the project's; 7.48 s (6.11 s then), 0.29 GB
 known-p2 step: 12 numbers, every one the project's by its bits; 328.17 s (359.97 s then), 3.16 GB
 known-t1 wide: 8 numbers, every one the project's by its bits; 51.22 s (52.8 s then), 0.55 GB
+known-t1 deep: 4 numbers, every one the project's by its bits; 248.4 s (273.33 s then), 1.27 GB
+this machine solves as the project's runs did, 5 parts by every bit

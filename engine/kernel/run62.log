@@ -78,3 +78,15 @@ vii-p25 inner: 9.48 s, 0.17 GB; 76 done, 242 left, 16 min
 vi-p25 limit: 86.43 s, 1 GB; 77 done, 241 left, 17 min
 vi-t13 wide: 65.98 s, 0.55 GB; 78 done, 240 left, 17 min
 l2-p29 ccsd: 10.08 s, 0.29 GB; 79 done, 239 left, 17 min
+vii-t36 wide: 59.08 s, 0.55 GB; 80 done, 238 left, 18 min
+l2-p29 inner: 9.42 s, 0.17 GB; 81 done, 237 left, 18 min
+vii-p25 limit: 78.37 s, 1 GB; 82 done, 236 left, 18 min
+vii-p28 ccsd: 7.87 s, 0.29 GB; 83 done, 235 left, 18 min
+vii-t41 wide: 58.23 s, 0.55 GB; 84 done, 234 left, 18 min
+vii-p28 inner: 8.98 s, 0.17 GB; 85 done, 233 left, 18 min
+l2-p30 ccsd: 7.79 s, 0.29 GB; 86 done, 232 left, 18 min
+l2-p30 inner: 9.05 s, 0.17 GB; 87 done, 231 left, 18 min
+vii-p31 ccsd: 8.58 s, 0.29 GB; 88 done, 230 left, 19 min
+l2-p29 limit: 80.94 s, 1 GB; 89 done, 229 left, 19 min
+vii-p31 inner: 13.25 s, 0.16 GB; 90 done, 228 left, 19 min
+vi-p31 ccsd: 9.11 s, 0.29 GB; 91 done, 227 left, 19 min

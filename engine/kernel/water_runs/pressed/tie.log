@@ -26,3 +26,35 @@ rest/vi_1.json: columns 4 of every 8, 360
 rest/vi_1.json: columns 5 of every 8, 360
 rest/vi_1.json: columns 6 of every 8, 360
 rest/vi_1.json: columns 7 of every 8, 360
+rest/vi_2.json: columns 0 of every 8, 720
+rest/vi_2.json: columns 1 of every 8, 720
+rest/vi_2.json: columns 2 of every 8, 720
+rest/vi_2.json: columns 3 of every 8, 720
+rest/vi_2.json: columns 4 of every 8, 720
+rest/vi_2.json: columns 5 of every 8, 720
+rest/vi_2.json: columns 7 of every 8, 720
+rest/vi_2.json: columns 6 of every 8, 720
+rest/vii_1.json: 490 waters, U -54.009524 kJ/mol a water, the largest force left 1.8e-2, the springs' two halves apart 2.3e-4; moments 1.16834 0.63481 1.80314
+rest/vii_1.json: lowest -0.0000 -0.0000 0.0070 0.0238 0.1267 ... highest 1136.3 /cm; under 0: 2; soft left out 4; drop to the exact rest -1.09e-06 kJ/mol a water
+   75.0 K  classical F -47.05229  counted F -38.11751  the count adds 8.93478  counted energy -37.64375
+  150.0 K  classical F -45.27483  counted F -39.01658  the count adds 6.25825  counted energy -36.38541
+  225.0 K  classical F -45.45244  counted F -40.71715  the count adds 4.73529  counted energy -34.50645
+  300.0 K  classical F -46.89968  counted F -43.12934  the count adds 3.77034  counted energy -32.16386
+rest/vii_2.json: 980 waters, U -56.304908 kJ/mol a water, the largest force left 1.9e-2, the springs' two halves apart 2.2e-4; moments 1.16834 0.63481 1.80314
+rest/vii_2.json: lowest -0.0000 -0.0000 0.0636 0.0704 0.1274 ... highest 1124.6 /cm; under 0: 2; soft left out 2; drop to the exact rest -5.14e-07 kJ/mol a water
+   75.0 K  classical F -49.19647  counted F -39.94020  the count adds 9.25628  counted energy -39.52345
+  150.0 K  classical F -47.27310  counted F -40.76744  the count adds 6.50566  counted energy -38.30299
+  225.0 K  classical F -47.30681  counted F -42.37583  the count adds 4.93097  counted energy -36.46536
+  300.0 K  classical F -48.61143  counted F -44.68182  the count adds 3.92961  counted energy -34.16256
+rest/vi_1.json: 480 waters, U -56.970848 kJ/mol a water, the largest force left 1.9e-2, the springs' two halves apart 4.6e-4; moments 1.16834 0.63481 1.80314
+rest/vi_1.json: lowest -0.0000 -0.0000 0.1964 0.2128 0.2239 ... highest 1176.4 /cm; under 0: 2; soft left out 2; drop to the exact rest -9.70e-07 kJ/mol a water
+   75.0 K  classical F -49.76991  counted F -39.75201  the count adds 10.01791  counted energy -39.26444
+  150.0 K  classical F -47.75220  counted F -40.63091  the count adds 7.12130  counted energy -38.10574
+  225.0 K  classical F -47.69087  counted F -42.25256  the count adds 5.43832  counted energy -36.34746
+  300.0 K  classical F -48.90002  counted F -44.54471  the count adds 4.35531  counted energy -34.12425
+rest/vi_2.json: 960 waters, U -59.451343 kJ/mol a water, the largest force left 1.8e-2, the springs' two halves apart 5.0e-4; moments 1.16834 0.63481 1.80314
+rest/vi_2.json: lowest -0.0000 -0.0000 0.0586 0.0594 0.1455 ... highest 1176.9 /cm; under 0: 2; soft left out 2; drop to the exact rest -2.14e-06 kJ/mol a water
+   75.0 K  classical F -52.14603  counted F -41.82782  the count adds 10.31821  counted energy -41.37370
+  150.0 K  classical F -50.02574  counted F -42.66484  the count adds 7.36090  counted energy -40.23813
+  225.0 K  classical F -49.86250  counted F -44.23059  the count adds 5.63191  counted energy -38.51211
+  300.0 K  classical F -50.97019  counted F -46.45521  the count adds 4.51498  counted energy -36.32400

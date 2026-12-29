@@ -1,0 +1,396 @@
+# NU-ROWS-KEPT-1 stake (DRAFT, not frozen, not reviewed): the neutrino rule's five rows under the engine's reader
+
+**DRAFT of 2026-12-29. Not frozen. Not reviewed. No code for this stake exists and no staked read is made.** The freeze
+and the run are the research lead's word. Campaign 118. It pays the line `CAMPAIGNS.md` owes there: "the rule's table with
+that reader in the place of one frame's part, staked before it is read."
+
+witness: `StraightLine.beat_axes_alike`, `HandNineReader.reads_fifteen`, `HandNineReader.kept_fifteen`,
+`CornerRead.carried_is_heisenberg`, `NuWeakRead.weakRead_table`, `NuMember.against_gap`. The spine's steps are steps 2, 3 and 8
+of `StraightLine.lean` (the beat, the thirds on one reader, the speeds of the returning patterns); the neutrino rule's
+numbers are `Locks.lean`'s, and its rows and weak read `NuWeakRead.lean`'s.
+
+## The stake block
+
+```
+task: campaign 118, the rule's rows under the reader that reads the hand
+experiment: unify.nu_rows_kept1
+status: draft, not frozen, not reviewed
+frozen_at: at freeze
+rule.S.quantity: the signs of R(thirdWith), R(thirdAgainst), R(rest), the kept reader's record after one beat at pi/60 a hop
+rule.S.answers: NOT-READ | S-KEPT | S-FRAME | S-OTHER
+rule.T.quantity: D3 and D1, the difference of the take between the two members of the third pair and of the first pair, the reader turned about colour's axis
+rule.T.answers: NOT-READ | T-KEPT | T-FRAME | T-NEITHER
+rule.V.quantity: the answers of S and T together
+rule.V.answers: NOT-READ | KEPT-TABLE | FRAME-TABLE | SPLIT | NEITHER-TABLE
+runs: each read twice, in order, compared byte for byte
+```
+
+## 0. The spine, read first, and what this stake does not test
+
+- `StraightLine.lean` step 2: the beat is three frames of five hops, `beat`, fifteen hops, each of size one or two.
+- `HandNineReader.lean` (the paper's Definition 1.11): the engine's reader is one reader bit, in `|0>` at the beat's start,
+  turned after every one of the fifteen hops by `exp(-i theta (A (x) sigma_x))`, `theta = pi/60`, `A` the spin along colour's
+  axis `(1, 1, 1)/sqrt 3`. Fifteen turns are the quarter turn: one whole bit (`reads_fifteen`, `kept_fifteen`).
+- `NuWeakRead.lean`: the five rows `kRow`; the beat at each (`beat_fast`, `beat_third`, `beat_rest`); the weak read
+  `weakRead = xor beatEven withRead`; `weakRead_table`: with one frame's part it is on at `fastAgainst`, `rest`, `thirdWith`.
+- `CornerRead.lean`: `keptTerm`, the first order in `theta` of the same reader's turn, and `weakKept = xor beatEven withKept`.
+  Its header names what it leaves out: "The reader's record at the engine's own angle `pi / 60`, past first order. It is a run
+  owed", and the rule's rows, "campaign 118's".
+- `NuPass.lean`: the rule's mass is the square of one pass's dwell. `NuMember.lean`: the read's line is the middle axis; the
+  first orbit is fixed; the third orbit's member against the read has the mass `12 - 6 sqrt 3`, and with it the gap ratio lies
+  between `0.10` and `0.11` (`against_gap`). `NuLoop.lean`: no sign of one frame's looping gives the table.
+- `ReadStack.lean`, `NuThirdRead.lean`: three thirds are whole on one kept reader; one frame repeated with a fresh reader
+  takes `thirdWith`.
+
+**What is proved and so is not staked:** the beat's parity at the five rows; both tables as functions of the signs; the
+rule's values and both gap ratios; that fifteen turns make one bit. The two tables agree on the fast pair and on the rest row
+and differ on the third pair:
+
+| row (`NuWeakRead.kRow`) | momentum a cell | beat even (Lean) | on, one frame's part | on, the kept term (recount) |
+|---|---|---|---|---|
+| `fastWith` | `(0, pi/8, 0)` | yes | no | no |
+| `fastAgainst` | `(0, -pi/8, 0)` | yes | yes | yes |
+| `rest` | `(pi/2, 0, pi/2)` | yes (cosine `0`, the tie to the even side) | yes | yes |
+| `thirdWith` | `(pi/4, pi/4, 0)` | no | **yes** | **no** |
+| `thirdAgainst` | `(pi/4, -pi/4, 0)` | no | **no** | **yes** |
+
+Call the fourth column the FRAME TABLE and the fifth the KEPT TABLE.
+
+**What no theorem fixes, and this stake reads:** (S) the sign of the engine's reader's own record on the rows at the
+engine's own angle; (T) which member of each pair the walk takes more from when the moving plane's reader turns about colour's
+axis.
+
+## 1. The question, and the object nobody has read
+
+**Which of the two tables does the walk take on the whole beat with the engine's reader, and which three masses does that
+table hold?**
+
+Two objects are read. Neither has been read.
+
+1. **Line S.** `R(row)`: the engine's reader's record, `-<sigma_y>` of the reader bit, after one whole beat at `pi/60` a hop, on
+   each row's own beat wave. What is on record at the rows is its first order in the angle, `keptTerm`, alone.
+2. **Line T.** The take of HOP-READ-1 with the reader's turn about colour's axis in the place of HOP-READ-1's `(1, 0, 1)/sqrt 2`.
+
+**Why T is not HOP-READ-1 again.** NU-DOSE-1 chose the axis `(1, 0, 1)/sqrt 2` so that the read is its own CPT image
+(`NU_DOSE1_STAKE.md`, "This stake's choice"): colour's axis with its middle part taken off. Every take on record was read
+about it. `CornerRead` reads about colour's axis whole. With a middle part in the axis, the two members of a pair meet the
+read at different angles, and the difference gains terms the record's axis does not have.
+
+The scope of "neither has been read": the hosts in this tree that call `sxr_blockm` or `sxr_turn` (`nudose1.mjs`, `kr1.mjs`,
+`hr1.mjs`, `hc1.mjs`, `pass1.mjs`, `pass2.mjs`, `gate_openl.mjs`) each fix the axis at `(1, 0, 1)/sqrt 2`; the lane's reads
+about `(1, 1, 1)/sqrt 3` have their plane across colour's diagonal, at other momenta; and `study/forward/words.read` holds the
+reader's whole turn beside the eight corners and the first order alone at the rows. Searched at c2966cf5.
+
+## 2. The three relational rows
+
+- **One thing or the set:** one walker with its reader, two things that turn each other. The quantity is a reader's record and
+  a reader's take, which one walker with one reader holds (HOP-READ-1 read the second). No beat speed is searched for a mass
+  ratio; that search is retired (campaign 118, the relational closure update) and stays retired.
+- **Which reader:** one reader, kept across the beat, turned after every hop, traced at the beat's end; a fresh reader at the
+  next beat. What is dropped with it: on line T the coherence between its two branches, once a beat. Line S reads the record
+  itself, over one beat, and drops nothing.
+- **The joint:** not measured. The two walkers of an encounter, and the interacting neutrino response on `PAIR_A` and `PAIR_B`,
+  are campaign 118's own owed runs and no part of this stake.
+
+## 3. The carriers
+
+**Common.** The beat's fifteen hops, `StraightLine.beat`, in time order. At each hop `h = 0 .. 14`: the hop, then the reader's
+turn, `theta_h = pi/60`. On the reader's branches `|+>`, `|->` of `sigma_x` the beat is
+`W_+- = V_+- E_14 ... V_+- E_0`, `E_h` the hop, `V_+- = exp(-+ i theta A)` where the read acts.
+
+**S, the reader at every site.** The engine's reader acts wherever the walker is, so a wave keeps its momentum and the beat is
+a two by two product at each row. The row's wave `psi` is the band `e^(-i omega)` of the row's beat matrix, `omega = arccos` of
+the beat's cosine: the wave whose spin lies along the beat's three parts, the wave `keptTerm` is written for. The record is
+
+`R(row) = -Im <W_- psi | W_+ psi>`,
+
+which is `-<sigma_y>` of the reader at the beat's end; it is `sin(30 theta)` on an eigenspinor of `A` that does not travel, `1`
+at `pi/60`. The weak bit is `NuWeakRead`'s form with the record in the place of one frame's part:
+
+`w(row) = xor (beatEven row) (R(row) > 0)`,
+
+with `beatEven` from Lean (`values_*`; the rest row's cosine is `0` exactly and no float decides it).
+
+**T, the plane.** HOP-READ-1's carrier, unchanged but for the axis: lane R's density block, `L = 16`, `n = 64`, base `k1 = 0`; the
+fifteen hop blocks (`sxr_blockm` on one-hop lists, `a = (0, 1, 0)`); the plane across the middle axis (`NuMember.rule_line_middle`)
+at placement (F), `(6 t + c_h) mod 32`, `c = 0 1 1 2 2 3 3 3 3 4 4 4 6 6 6`; the reader kept across the beat and traced at its
+end. The axis is `(1, 1, 1)/sqrt 3`, passed as `1 / Math.sqrt(3)` three times. The members, each its beat's band `e^(-i omega)`:
+
+| pair | block `(k0, k2)` | `m` | row |
+|---|---|---|---|
+| third | `(pi/4, 0)` | `2` | `thirdWith`, `k1 = +pi/4` |
+| third | `(pi/4, 0)` | `30` | `thirdAgainst`, `k1 = -pi/4` |
+| first | `(0, 0)` | `1` | `fastWith`, `k1 = +pi/8` |
+| first | `(0, 0)` | `31` | `fastAgainst`, `k1 = -pi/8` |
+
+The rest row is its own partner under `k1 -> -k1`, so no difference of takes reads it; line S reads it.
+
+**The reading, fixed here.** The member the walk takes more from is the member the orbit's light state is carried by
+(`NU_DOSE1_STAKE.md`, "The reading, fixed before the run"), so it is the row at which the weak read is on.
+
+## 4. Definitions and bars, fixed before any run
+
+**S.** With `eps = 2^-52`: a matrix on a vector costs `4 eps`, the hop's stored entries `23 eps`, the turn's `9 eps`, a second
+matrix on a vector `4 eps`: `40 eps` a hop a branch, `1200 eps` for fifteen hops on two branches. The start, an eigenvector
+within `64 eps` (G-MODE-S) with level gap `2 sin omega >= 0.579`, adds `221 eps`; the momenta's rounding `60 eps`; the inner
+product `8 eps`. The sum is `1489 eps`. **`z_R = 1500 eps = 3.331e-13`.**
+
+**What first order decides, and what it does not.** `W_-^dag W_+` is a product of thirty turns of size `theta`, and `R` is odd in
+`theta`, so `|R - R_1| <= sinh(30 theta) - 30 theta`, `R_1 = 2 theta keptTerm / (sqrt 3 sin omega)`. At `pi/60` the bound is
+`0.7305`.
+
+| row | `R_1` at `pi/60`, from the recount's `keptTerm` | the sign of `R` at `pi/60` |
+|---|---|---|
+| `fastWith` | `+0.9069` (`pi/(2 sqrt 3)`) | fixed, `+`: `R >= 0.176` |
+| `fastAgainst` | `-0.9069` | fixed, `-`: `R <= -0.176` |
+| `thirdWith` | `-0.1565` | not fixed |
+| `thirdAgainst` | `+0.0269` | not fixed |
+| `rest` | `-0.1814` | not fixed |
+
+So the fast pair is no part of line S: its two signs are a gate (G-FAST). Line S reads the other three.
+
+**T.** `T = 171` beats. `F(t)`: the fidelity with the start at beat `t`'s end. `G`: minus the least-squares slope of `ln F(t)` over
+beats 22 to 171. `D3 = G(m = 30) - G(m = 2)`; `D1 = G(m = 31) - G(m = 1)`. The bar is HOP-READ-1's rounding model taken beat by beat:
+`F(t)` is off by at most `delta t`, `delta = (30 n + 1) eps = 4.265e-13`, so a member's slope is off by at most
+
+`z = sum_t |w_t| (-ln(1 - delta t / F(t)))`, `w_t = (t - tbar) / sum (t - tbar)^2`, `t = 22 .. 171`,
+
+and `z3`, `z1` are the sums of the two members' `z`. At a constant `F` this is HOP-READ-1's `1.930086 (30 n + 1) eps / F`; no floor on
+`F` is chosen, and the bar grows by itself where `F` is small.
+
+## 5. The lines (exactly one branch fires on each)
+
+NOT-READ comes first on S and on T: a gate of that line red, a plant not convicted, or the two reads differing in a byte.
+
+**Line S.**
+
+| branch | when |
+|---|---|
+| **S-KEPT** | `R(thirdWith) < -z_R` and `R(thirdAgainst) > z_R` and `R(rest) < -z_R`: on at `fastAgainst`, `rest`, `thirdAgainst` |
+| **S-FRAME** | `R(thirdWith) > z_R` and `R(thirdAgainst) < -z_R` and `R(rest) < -z_R`: on at `fastAgainst`, `rest`, `thirdWith` |
+| **S-OTHER** | anything else, a `R` within `z_R` of zero included; the three signs are printed |
+
+**Line T.**
+
+| branch | when |
+|---|---|
+| **T-KEPT** | `D1 > z1` and `D3 > z3`: more from `fastAgainst` and from `thirdAgainst` |
+| **T-FRAME** | `D1 > z1` and `D3 < -z3`: more from `fastAgainst` and from `thirdWith` |
+| **T-NEITHER** | anything else; both differences are printed |
+
+**The verdict V**, from the two answers:
+
+| V | when |
+|---|---|
+| **NOT-READ** | S or T is NOT-READ |
+| **KEPT-TABLE** | S-KEPT and T-KEPT |
+| **FRAME-TABLE** | S-FRAME and T-FRAME |
+| **SPLIT** | S-KEPT and T-FRAME, or S-FRAME and T-KEPT |
+| **NEITHER-TABLE** | S-OTHER or T-NEITHER, with no NOT-READ |
+
+## 6. What each outcome states, the masses with it
+
+**The masses attach to the rows' momenta.** A row is a momentum (`NuWeakRead.kRow`), and its mass is the rule's at the speed the
+frame gives that momentum (`EndToEnd.rowCos`; KEPT-READ-1's reading (A)). This is fixed here, before the read. The three
+masses are then arithmetic on V:
+
+| V | the three masses, over the lightest | gap ratio, third row's gap over the rest row's | ordered by mass, larger gap over smaller |
+|---|---|---|---|
+| FRAME-TABLE | `1`, `4`, `12 + 6 sqrt 3 = 22.392` | `33.361` | `33.361` |
+| KEPT-TABLE | `1`, `12 - 6 sqrt 3 = 1.608`, `4` | `0.1056` | `9.466` |
+
+- **FRAME-TABLE:** the engine's reader takes the rule's own table. `1`, `4`, `12 + 6 sqrt 3` and `33.361` stand on the engine's reader.
+  The first-order term `keptTerm` does not give its sign on the third pair at `pi/60`, and HOP-READ-1's side on the third pair
+  belongs to the axis `(1, 0, 1)/sqrt 2`.
+- **KEPT-TABLE:** the engine's reader takes `thirdAgainst`. The table that reader holds is `1`, `12 - 6 sqrt 3`, `4`, and
+  `33.361` is not its ratio. `weakRead_table` stands as proved, with one frame's part. The selection of `12 + 6 sqrt 3` then rests
+  on one frame repeated with a fresh reader each frame (NU-DOSE-1) and not on the engine's reader.
+- Under **SPLIT** the reader's record and the plane's take name different members. The third row under the engine's reader is
+  decided by where the reader sits, on the plane or at every site; the derivation of which one the rule's pass uses is owed.
+- **NEITHER-TABLE:** the engine's reader gives neither table; the signs and the two differences are the finding.
+- **NOT-READ:** the gate and its number.
+
+**The kills.** KEPT-TABLE kills "the engine's reader takes the rule's table". FRAME-TABLE kills "the kept term's table is the
+walk's". T-NEITHER by `D1 <= z1` kills the lightest row on the plane about colour's axis. No outcome moves a row of the fair
+table, touches the registration of the ratio `33.361` (`conformance/omega/NU_GAPS1_STAKE.md`) or changes a root document or a
+paper by itself: those are the research lead's.
+
+**Named beside, deciding nothing.** On the beat `thirdAgainst` moves with the read, at `+0.119136`, and `thirdWith` against it. The
+paper's text after Proposition 2.17 names the member by its motion ("the member moving with the read"), under which HOP-READ-1's
+side and NU-DOSE-1's side carry one name; by momentum they are two members. The results print both names. With the beat's
+speeds in the rule, `kept_read1/BEAT_ROWS.md` gives `3.193701` for `k1 = +pi/4`, `5.155161` for `k1 = -pi/4` and `2.25` or `9` for the
+rest row, and no ratio there is `33.361`.
+
+**What the rest row's bit rests on.** Its beat cosine is `0`, and the tie to the even side is the record's convention
+(`WEAK_READ_NOTE.md`, "The edge"). Line S reads the reader's direction there and does not settle the convention.
+
+## 7. The instrument, the tier and the machine
+
+- **Line T:** KEPT-READ-1's fork, `conformance/unify/kept_read1/kernel/fork.wasm` (sha256 `3b92a917...`), hand-written WebAssembly,
+  unchanged: `sxr_blockm` takes the axis as three numbers and `sxr_turn` reads them from the block. No new kernel code. The
+  referee is `engine/crates/holon-kernel-ref/examples/kr1ref.rs`, whose `hopseries` takes the axis. The host is
+  HOP-READ-1's `hr1.mjs` with the axis as a stage argument and the bar of section 4, under `conformance/unify/nu_rows_kept1/`.
+- **Line S:** one new hand-written WebAssembly fragment, on pages of its own in a fork of that fork: it takes fifteen stored hop
+  blocks, `c`, `s`, the axis and a start, applies the hop and then the turn on each branch, and returns the two real numbers of
+  `<W_- psi | W_+ psi>`. The hops are the certified `sxr_blockm`'s at `m = 0` with the row's momentum as the base. The Rust referee
+  gains the same operations in the same order. Bit for bit means equal 64-bit words.
+- **The machine:** one processor core, Node and a Rust build. HOP-READ-1's whole read, five pairs of 171 beats, took 12 s and
+  0.02 GB. No graphics card is needed and the GPU lock is not taken. The native tier on the card is not built for this lane and
+  this stake claims none. Where a machine has the job scheduler, each stage is one job.
+- Built after the freeze, committed before any read. The results record the sha256 of the fork, the host and the referee
+  binary for each read.
+
+## 8. Gates, each with its plant
+
+A red gate stops its line, and no staked read of that line is taken. Gates print equality and the largest difference, and no
+`F`, `R` or difference of takes at a staked point. A plant fails, and its gate with it, when the gate stays green under it.
+
+**Line T.**
+- **G-FORK (EXACT).** `fork.wasm` has KEPT-READ-1's sha256. Plant: `plant_read.wasm`, one operation of `sxr_read` changed.
+- **G-REPLAY-H (EXACT).** With the axis `(1, 0, 1)/sqrt 2` the new host gives HOP-READ-1's `D3`, `3f526e7b485532ea`, and `D1`,
+  `3f7f8a21bd0f5041`, bit for bit. Plant: `theta_h = pi/120`.
+- **G-AXIS (EXACT).** The three axis words stored in the block, read back from the kernel's memory for every staked series, are
+  `1 / Math.sqrt(3)` each. Plant: the axis `(1, 0, 1)/sqrt 2`.
+- **G-TURN (EXACT).** `sxr_turn` about colour's axis and `sxr_mixb` equal the referee on every word of 32 drawn densities, odd and
+  even places, both signs. Plants: the sign turned; the mixture's weights `1` and `0`.
+- **G-HOP (within `40 eps = 8.88e-15` a word).** Each frame's five hop blocks multiply to the frame block, on both staked blocks and
+  every `m`. Plant: hops 0 and 1 of frame 0 swapped, third block, `m = 2`.
+- **G-SERIES (EXACT).** Two beats of the staked schedule on `m = 2`, kernel against referee, every `F` equal. Plant: each
+  frame's five turns placed at its start.
+- **G-PLACE (EXACT).** The places passed to `sxr_turn`, recorded at each call over two beats, are `(6 t + c_h) mod 32`. Plant: the
+  plane held for the frame.
+- **G-RESET (within `10 n eps = 1.42e-13` a word).** Hops off, plane held: one beat of fifteen turns and the mixture equals one turn
+  of `pi/4` and the mixture. Plant: the average taken after every hop.
+- **G-MIX (within `10 n eps = 1.42e-13` a word).** The same over two beats with a fresh reader each beat. Plant: the reader kept
+  across both.
+- **G-MODE-T (within `64 eps = 1.42e-14`).** Each start is an eigenvector of its beat matrix. Plant: the frame's band at `m = 2`.
+- **G-ZERO (within `(30 n + 1) eps T = 7.30e-11`).** At `theta_h = 0` each member's `F(t) = 1`. Plant: `theta_h = pi/120` about
+  `(1, 0, 1)/sqrt 2`.
+- **G-BAR (EXACT, `0` beats refused).** `delta t < F(t)` at every beat of every staked series, so the bar exists. Taken with the read.
+  Plant: a zero start, whose `F` is `0`.
+
+**Line S.**
+- **G-ROW-FORK (EXACT).** Every function body of `fork.wasm` stands byte for byte in the new fork. Plant: a new fork with
+  `plant_read.wasm`'s body.
+- **G-ROW-BIT (EXACT).** The fragment equals the referee on both words at 32 drawn sets of hops, axis, `c`, `s` and start. Plant: the
+  sign of the `-` branch turned.
+- **G-ROW-BEAT (within `120 eps = 2.66e-14` a word).** The fifteen hops at each row multiply to Lean's closed forms (`beat_fast`,
+  `beat_third`, `beat_rest`). Plant: frame 0 at all three places.
+- **G-ROW-ONE (within `z_R = 3.33e-13`).** With the hops off, on the eigenspinor of `A` at `+1`, `R = 1` at `pi/60`. Plant: fourteen turns,
+  `sin(28 pi / 60) = 0.994522`, `5.48e-3` away.
+- **G-ROW-FIRST (within `6.460e-7 + z_R`).** At `theta = pi/6000`, off the staked angle, `R` equals `R_1` at all five rows, with the
+  recount's `keptTerm`; the bar is `sinh(30 theta) - 30 theta`. This holds the fragment's reader to the reader of
+  `CornerRead`: its axis, its order and its sign. The smallest `|R_1|` there is `2.685e-4`. Plant: the reader turned once a frame by
+  `5 theta`, `-1.854e-4` at `thirdAgainst`, `4.54e-4` away.
+- **G-MODE-S (within `64 eps = 1.42e-14`).** Each row's start is an eigenvector of its beat matrix. Plant: the frame's band at
+  `thirdWith`.
+- **G-FAST (EXACT, 2 signs of 2).** `R(fastWith) > z_R` and `R(fastAgainst) < -z_R` at `pi/60`, as section 4 derives. Taken with the
+  read. Plant: the two starts exchanged for the other band.
+
+**Both.** **G-TABLE (EXACT, 27 and 9 cases).** The host's branch functions on every combination of signs (`+`, `-`, within the bar) give
+section 5's tables, one branch each. Plant: the two members of the third pair exchanged.
+
+plants: each plant above names what it changes. Its carrier is the gate's own: on line T the hop blocks at `L = 16` and the
+staked members, on line S the row's fifteen hops. The sector the plant acts on is the quantity its gate reads, and its fault is
+nonzero in it. Each is pre-checked to fire on this carrier before its gate is judged; one that does not fire is replaced by an
+amendment committed alone.
+
+## 9. Beside, deciding nothing
+
+(i) `D3` and `D1` with the axis `(1, -1, 1)/sqrt 3`, colour's axis with its middle part turned: it separates what the middle part
+brings. (ii) `D3` with the plane held for the frame, and with the shares by hop size, `pi size / 72`. (iii) For each member
+`F(1)`, `F(22)`, `F(171)`, and the difference of `-ln F(171)`: a take that levels off shows here. (iv) `R` at the five rows on
+the other band, and the size of each `R` beside `R_1`. (v) Every difference as 64-bit hex and under both namings.
+
+## 10. Forecast (counts zero)
+
+S-KEPT, T-KEPT, KEPT-TABLE. It counts zero: everything in section 11 was seen, and a first-order term and a take about a
+neighbouring axis both point that way.
+
+## 11. Seen when this was written
+
+- **The recount** (`study/forward/words.read/runs/recount.txt`, floating point, one program, unreviewed): `keptTerm` `+13.858` and
+  `-13.858` on the fast pair, `-0.75` at `k1 = +pi/4`, `+0.129` at `k1 = -pi/4`, `-3` on the rest row; its once-a-frame form `+2.7716`,
+  `-2.7716`, `+0.1036`, `-0.0178`, `-1`; the kept column of section 0's table. The reader's whole turn at `pi/60` beside the
+  eight corners, with first order's sign in 32 cases of 32. Not the whole turn at any row.
+- **`NuWeakRead.weakRead_table`** and the whole table of candidates in `WEAK_READ_NOTE.md`.
+- **HOP-READ-1**, axis `(1, 0, 1)/sqrt 2`: third pair `+1.124974e-3` a beat (more from `k1 = -pi/4`), first pair `+7.700092e-3` (more from
+  `k1 = -pi/8`); beside, the plane held `+4.474747e-5`, shares by size `+8.311068e-4`; least `F` `0.255979`.
+- **KEPT-READ-1**, the same axis: third pair `+1.594597e-4`, first pair `+1.569254e-3`; beside, a fresh reader each frame
+  `-9.033519e-5` (more from `k1 = +pi/4`), one frame repeated with the kept reader `+6.481245e-4`.
+- **NU-DOSE-1**, one frame repeated, a fresh reader each frame: `k1 = +pi/4` taken more for `lambda` from `0.0056998` to `0.6242268`,
+  `k1 = -pi/4` at `ln 2`; `Delta_3 = -1.553700760e-6` at a third of the turn.
+- **HAND-CARRIER-1 read 1**, the same axis, a fresh reader after every hop at `0.946455`: third pair `+1.262097e-4` (more from
+  `k1 = -pi/4`).
+- **NU-PASS-2:** one pass carries the dwell; it selects no member. **`BEAT_ROWS.md`:** the rows' speeds on the beat and the rule
+  at them. The measured gap ratio, `33.45 +- 0.64`, as the paper's Prediction 5.15 quotes it.
+- **Made for this draft:** the arithmetic of sections 4 and 6 (the bound, `R_1`, the bars, the ratios). No `R` at a row at `pi/60`, no `F`
+  and no take about colour's axis was computed. No sealed record was opened.
+
+## 12. Lessons, and what the freeze still needs
+
+misfits: M-PLANT-OBS, M-PLANT-SECTOR, M-HOMOG, M-VOLUME-SCALE, M-CONTROL-CANNOT-FAIL, M-PROVENANCE-OVERREACH, M-SPINE-UNREAD,
+M-REGIME, M-LONE-READ-FOR-A-JOINT, M-READER-LEFT-OUT, M-JOINT-NOT-MEASURED, M-BAR-FROM-THE-READ, M-BOUND-HYPOTHESIS-UNMET,
+M-SCREEN-SCOPE-UNSTATED, M-PARITY-PROTECT, M-DEVICE-CLASS, M-LOOP-BLIND
+
+- M-SPINE-UNREAD: section 0. M-LONE-READ-FOR-A-JOINT, M-READER-LEFT-OUT, M-JOINT-NOT-MEASURED: section 2.
+- M-REGIME: every number of this stake is at `pi/60` a hop, one reader a beat, read and traced at the beat's end; T at `L = 16`,
+  171 beats, placement (F).
+- M-VOLUME-SCALE: one box, `L = 16`; nothing is carried to another. M-HOMOG: T's read is one plane of sites, S's every site.
+- M-CONTROL-CANNOT-FAIL: the first pair fails at `D1 <= z1` and fires T-NEITHER; G-FAST fails on one sign.
+- M-BAR-FROM-THE-READ: `z_R` and `delta` come from operation counts; `z3`, `z1` take `F(t)` from the series and no difference.
+- M-BOUND-HYPOTHESIS-UNMET: section 4's bound needs `A^2 = 1` and equal turns, which the carrier constructs (`HandNineReader.colour_sq`); the
+  hypotheses of `kept_fifteen` are met by G-ROW-ONE's still spinor, and on a travelling row the record is what S reads.
+- M-PARITY-PROTECT: the beat's parity enters from Lean and no read decides it.
+- M-LOOP-BLIND: the word names `NuLoop.lean`'s theorem about one frame; no loop is read.
+- M-PROVENANCE-OVERREACH: digests are recorded for the files hashed and nothing is claimed of others. M-DEVICE-CLASS: one
+  device class, the processor.
+
+**What the freeze still needs, the research lead's:** (1) the word on section 6's naming, that the masses attach to the
+rows' momenta; (2) `CLAUDE.md`'s one review, and whether `PROCESS.md` section 4's three reviews and independent read of the mend
+are asked here as well; (3) the audit; (4) the freeze commit.
+
+## 13. Prior art
+
+As HOP-READ-1 and `CornerRead.lean`. The kept reader as an ancilla and the even mixture of two unitaries it leaves: Nielsen and
+Chuang, chapter 8, and Stinespring; the overlap `<W_- psi | W_+ psi>` read on an ancilla's `sigma_y` is the Hadamard test's, and the
+Ramsey interferometer's. Convergent findings. `PRIOR_ART.md` is read for them before a page calls anything here new.
+
+```prereview
+[
+ {"kind": "stake", "id": "T3", "quantity": "D3 over its bar z3, with D1 > z1",
+  "margin": 1, "margin_reason": "the bar is the derived rounding of the two slopes",
+  "regions": [{"name": "T-KEPT", "lo": 1}, {"name": "T-FRAME", "hi": -1}],
+  "separates": [["kept", "frame"]],
+  "table": [
+   {"hypothesis": "kept", "label": "HOP-READ-1's size, axis (1,0,1)", "reads": 3.895e8, "expect": "T-KEPT"},
+   {"hypothesis": "frame", "label": "KEPT-READ-1's fresh-reader size, axis (1,0,1)", "reads": -1.225e8, "expect": "T-FRAME"}]},
+ {"kind": "plant", "id": "G-TABLE swap on T", "stake": "T3", "lands": -3.895e8, "must": "T-FRAME"},
+ {"kind": "stake", "id": "S3", "quantity": "R(thirdWith) over z_R, with R(thirdAgainst) opposite and R(rest) negative",
+  "margin": 1, "margin_reason": "z_R is the derived rounding of R",
+  "regions": [{"name": "S-FRAME", "lo": 1}, {"name": "S-KEPT", "hi": -1}],
+  "separates": [["kept", "frame"]],
+  "table": [
+   {"hypothesis": "kept", "label": "first order of keptTerm at pi/60", "reads": -4.70e11, "expect": "S-KEPT"},
+   {"hypothesis": "frame", "label": "first order of the once-a-frame term at pi/12", "reads": 3.24e11, "expect": "S-FRAME"}]},
+ {"kind": "plant", "id": "G-TABLE swap on S", "stake": "S3", "lands": 4.70e11, "must": "S-FRAME"},
+ {"kind": "branches",
+  "outcomes": {"S": ["NOT-READ", "S-KEPT", "S-FRAME", "S-OTHER"], "T": ["NOT-READ", "T-KEPT", "T-FRAME", "T-NEITHER"]},
+  "branches": [
+   {"id": "NOT-READ (S)", "when": {"S": ["NOT-READ"]}},
+   {"id": "NOT-READ (T)", "when": {"S": ["S-KEPT", "S-FRAME", "S-OTHER"], "T": ["NOT-READ"]}},
+   {"id": "KEPT-TABLE", "when": {"S": ["S-KEPT"], "T": ["T-KEPT"]}},
+   {"id": "FRAME-TABLE", "when": {"S": ["S-FRAME"], "T": ["T-FRAME"]}},
+   {"id": "SPLIT (1)", "when": {"S": ["S-KEPT"], "T": ["T-FRAME"]}},
+   {"id": "SPLIT (2)", "when": {"S": ["S-FRAME"], "T": ["T-KEPT"]}},
+   {"id": "NEITHER-TABLE (S)", "when": {"S": ["S-OTHER"], "T": ["T-KEPT", "T-FRAME", "T-NEITHER"]}},
+   {"id": "NEITHER-TABLE (T)", "when": {"S": ["S-KEPT", "S-FRAME"], "T": ["T-NEITHER"]}}]},
+ {"kind": "numbers", "cited": [
+  {"value": "3f526e7b485532ea", "source": "conformance/unify/HOP_READ1_RESULTS.md"},
+  {"value": "3f7f8a21bd0f5041", "source": "conformance/unify/hop_read1/logs/hread_1.txt"},
+  {"value": "+1.124974e-3", "source": "conformance/unify/HOP_READ1_RESULTS.md"},
+  {"value": "+1.594597e-4", "source": "conformance/unify/KEPT_READ1_RESULTS.md"},
+  {"value": "-9.033519e-5", "source": "conformance/unify/KEPT_READ1_RESULTS.md"},
+  {"value": "5.155161", "source": "conformance/unify/kept_read1/BEAT_ROWS.md"}]}
+]
+```

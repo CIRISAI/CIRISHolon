@@ -292,3 +292,6 @@ vi-t21 deep: 272.99 s, 1.27 GB; 290 done, 9 left, 117 min
 l5-p41 step: 355.66 s, 3.16 GB; 291 done, 8 left, 119 min
 vi-p39 step: 366.66 s, 3.16 GB; 292 done, 7 left, 120 min
 vii-t61 deep: 264.22 s, 1.27 GB; 293 done, 6 left, 120 min
+vii-p41 step: 339.25 s, 3.16 GB; 294 done, 5 left, 123 min
+l5-t24 deep: 267.39 s, 1.27 GB; 295 done, 4 left, 124 min
+l2-p44 step: 346.07 s, 3.16 GB; 296 done, 3 left, 125 min

@@ -1,0 +1,15 @@
+wasm://wasm/006f09a6:1
+
+
+RuntimeError: unreachable
+    at u_fields (wasm://wasm/006f09a6:wasm-function[478]:0x1b5a5)
+    at u_run (wasm://wasm/006f09a6:wasm-function[513]:0x1edde)
+    at m_pass0 (wasm://wasm/006f09a6:wasm-function[50]:0x5c38)
+    at g_pass (wasm://wasm/006f09a6:wasm-function[843]:0x44b7e)
+    at m_forces (wasm://wasm/006f09a6:wasm-function[826]:0x43ff1)
+    at m_step (wasm://wasm/006f09a6:wasm-function[66]:0x73ce)
+    at k_steps (wasm://wasm/006f09a6:wasm-function[551]:0x25fb3)
+    at beat (file:///home/user/CIRISHolon/engine/kernel/water_runs/ring7b/on7.mjs:24:152)
+    at file:///home/user/CIRISHolon/engine/kernel/water_runs/ring7b/on7.mjs:34:35
+
+Node.js v22.24.0

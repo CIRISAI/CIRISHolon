@@ -1,1 +1,2 @@
 v15_340: front6, 960 waters, 340 K, 1.5 GPa, a 6.1633 c 5.6782, 4 x 4 x 3 x 2, seed 103, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.612 sides NaN GPa  middle 1.2917 layers NaN g/cm3  height 35.176 A  -43.136 kJ/mol  343.5 K  order 0.31 0.61 0.61 0.47 0.35 0.14 0.08 0.11 0.08 0.08  216 s

@@ -1,1 +1,3 @@
 v15_280: front6, 960 waters, 280 K, 1.5 GPa, a 6.1412 c 5.6578, 4 x 4 x 3 x 2, seed 102, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.646 sides NaN GPa  middle 1.2888 layers NaN g/cm3  height 35.105 A  -44.470 kJ/mol  282.5 K  order 0.25 0.59 0.62 0.50 0.38 0.09 0.08 0.08 0.08 0.09  201 s
+   2.0 ps  walls 1.296 sides NaN GPa  middle 1.3143 layers NaN g/cm3  height 34.924 A  -45.319 kJ/mol  281.3 K  order 0.25 0.58 0.60 0.51 0.30 0.08 0.09 0.10 0.11 0.09  232 s

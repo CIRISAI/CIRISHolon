@@ -1,1 +1,5 @@
 m15_330: vi molten whole, 640 waters, 330 K, 1.5 GPa, a 6.157 c 5.6725, 4 x 4 x 4, seed 73, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 1.378 GPa  middle 1.2797 g/cm3  height 22.689 A  -42.010 kJ/mol  332.2 K  order 1.05  way2 0.618 A2  174 s
+   2.0 ps  walls 1.506 GPa  middle 1.2705 g/cm3  height 22.625 A  -41.906 kJ/mol  329.9 K  order 1.09  way2 1.013 A2  202 s
+   3.0 ps  walls 1.476 GPa  middle 1.2772 g/cm3  height 22.553 A  -41.819 kJ/mol  329.0 K  order 0.98  way2 1.241 A2  233 s
+   4.0 ps  walls 1.424 GPa  middle 1.2869 g/cm3  height 22.428 A  -41.883 kJ/mol  331.9 K  order 1.24  way2 1.433 A2  265 s

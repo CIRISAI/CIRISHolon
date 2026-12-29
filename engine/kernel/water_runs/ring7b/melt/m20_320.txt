@@ -1,1 +1,4 @@
 m20_320: vi molten whole, 640 waters, 320 K, 2 GPa, a 6.116 c 5.635, 4 x 4 x 4, seed 72, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 2.013 GPa  middle 1.2984 g/cm3  height 21.895 A  -41.926 kJ/mol  323.0 K  order 1.05  way2 0.490 A2  202 s
+   2.0 ps  walls 1.927 GPa  middle 1.3049 g/cm3  height 21.820 A  -42.188 kJ/mol  319.6 K  order 1.11  way2 0.670 A2  232 s
+   3.0 ps  walls 1.919 GPa  middle 1.3204 g/cm3  height 21.724 A  -42.127 kJ/mol  318.8 K  order 1.11  way2 0.954 A2  260 s

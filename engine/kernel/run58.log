@@ -286,3 +286,5 @@ vii-t53 deep: 264.44 s, 1.27 GB; 284 done, 15 left, 108 min
 l2-t19 deep: 263.64 s, 1.27 GB; 285 done, 14 left, 110 min
 vii-t58 deep: 263.55 s, 1.27 GB; 286 done, 13 left, 113 min
 vii-p37 step: 343.95 s, 3.16 GB; 287 done, 12 left, 113 min
+l5-p38 step: 344.04 s, 3.16 GB; 288 done, 11 left, 114 min
+l2-p42 step: 353.42 s, 3.16 GB; 289 done, 10 left, 115 min

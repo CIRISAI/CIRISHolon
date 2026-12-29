@@ -1,1 +1,4 @@
 c5_460_12: front, 1176 waters, 460 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 12, 5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.493 sides NaN GPa  middle 1.5427 layers 1.5232 g/cm3  height 41.363 A  -40.413 kJ/mol  464.8 K  order 0.82 0.94 0.94 0.94 0.88 0.27 0.20 0.17 0.09 0.11  357 s
+   2.0 ps  walls 5.102 sides NaN GPa  middle 1.5629 layers 1.5475 g/cm3  height 40.443 A  -40.035 kJ/mol  458.3 K  order 0.85 0.94 0.93 0.92 0.83 0.27 0.12 0.12 0.14 0.12  387 s
+   3.0 ps  walls 4.646 sides NaN GPa  middle 1.5277 layers 1.5236 g/cm3  height 40.724 A  -40.243 kJ/mol  461.3 K  order 0.83 0.94 0.93 0.93 0.84 0.40 0.14 0.14 0.16 0.09  419 s

@@ -1,1 +1,2 @@
 c5_480_12: front, 1176 waters, 480 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 12, 5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.666 sides NaN GPa  middle 1.5382 layers 1.5224 g/cm3  height 41.390 A  -39.869 kJ/mol  485.1 K  order 0.80 0.94 0.94 0.92 0.83 0.48 0.13 0.07 0.13 0.07  338 s

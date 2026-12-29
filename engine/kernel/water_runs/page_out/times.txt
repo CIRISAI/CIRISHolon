@@ -1,0 +1,8 @@
+exit 1 after 21 s, 21 s of processor: falls_cold/205_push.txt
+exit 0 after 79 s, 78 s of processor: falls_cold/208_push.txt
+exit 1 after 102 s, 101 s of processor: falls_cold/208_push_400.txt
+exit 0 after 135 s, 125 s of processor: falls_real.txt
+exit 0 after 175 s, 174 s of processor: falls_cold/209_push_400.txt
+exit 0 after 76 s, 76 s of processor: falls_cold/210_push.txt
+exit 0 after 80 s, 79 s of processor: falls_cold/209_push.txt
+exit 0 after 80 s, 79 s of processor: falls_cold/212_push.txt

@@ -470,6 +470,21 @@ about the neighbouring axis and read one block of the four.
     nine images and the turned copies of all) the sign of `keptTerm` is the sign of the beat's speed along colour's axis, in the
     band `e^(-i omega)`. It is no general rule: the two signs differ at 5,775 of 20,000 random momenta.
   - (f) Line C was redrawn, row by row, after (a) to (e) were seen, on 29 December. None of it is a read at the staked point.
+  - (g) The turn `T` beyond first order, at random momenta only: no row, no image, and never `pi/60`. Made by the parent session and
+    again here with `recount.mjs`'s own `turnOf` and other seeds, after line C was redrawn; it changed nothing in it. Write
+    `d = R(T k) - R(k)`. At 2,000 momenta the largest `|d|` is `1.66e-4` at `pi/600` and `2.08e-5` at `pi/1200`, and the ratio of the two
+    `d` has median `7.998`, from `7.986` to `8.006` between its 5th and 95th percentiles: `T` is kept at first order and broken at
+    third. Nearer the engine's angle, 4,000 momenta on each of two seeds:
+
+    | angle | `R(k)` and `R(T k)` differ in sign, of 4,000 | median of `|d|` | largest `|d|` |
+    |---|---|---|---|
+    | `pi/90` | 17, 15 | `0.0014`, `0.0015` | `0.0444`, `0.0503` |
+    | `pi/75` | 25, 24 | `0.0024`, `0.0025` | `0.0749`, `0.0844` |
+    | `pi/50` | 71, 69 | `0.0080`, `0.0083` | `0.2280`, `0.2514` |
+    | `pi/45` | 86, 91 | `0.0107`, `0.0112` | `0.3008`, `0.3270` |
+
+    So on either side of `pi/60` a random momentum and its turned copy carry one sign at 97.7 to 99.6 of 100. This fixes no row:
+    `|R_1|` on O2 is `0.0269`, under the largest `|d|` at each of the four angles.
 - **`NuWeakRead.weakRead_table`** and the whole table of candidates in `WEAK_READ_NOTE.md`.
 - **HOP-READ-1**, axis `(1, 0, 1)/sqrt 2`: third pair `+1.124974e-3` a beat (more from `k1 = -pi/4`), first pair `+7.700092e-3` (more from
   `k1 = -pi/8`); beside, the plane held `+4.474747e-5`, shares by size `+8.311068e-4`; least `F` `0.255979`.

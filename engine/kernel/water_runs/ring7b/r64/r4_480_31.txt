@@ -2,3 +2,5 @@ r4_480_31: front, 1176 waters, 480 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 31, a 
 one copy settled: -38.930 kJ/mol, middle 1.5827 g/cm3, 331 s
    1.0 ps  walls 5.050 sides 0.000 GPa  middle 1.5141 layers 0.0000 g/cm3  height 40.830 A  -37.610 kJ/mol  475.7 K  order 0.83 0.88 0.90 0.88 0.79 0.24 0.08 0.12 0.10 0.11  K 13.678  646 s
    2.0 ps  walls 5.059 sides 0.000 GPa  middle 1.5027 layers 0.0000 g/cm3  height 40.717 A  -37.800 kJ/mol  475.8 K  order 0.80 0.89 0.90 0.89 0.74 0.24 0.12 0.15 0.11 0.14  K 13.666  751 s
+   3.0 ps  walls 5.057 sides 0.000 GPa  middle 1.5136 layers 0.0000 g/cm3  height 40.561 A  -37.432 kJ/mol  478.6 K  order 0.70 0.87 0.88 0.86 0.82 0.26 0.05 0.19 0.15 0.19  K 13.661  863 s
+   4.0 ps  walls 5.065 sides 0.000 GPa  middle 1.5372 layers 0.0000 g/cm3  height 40.484 A  -37.574 kJ/mol  476.7 K  order 0.77 0.91 0.90 0.90 0.81 0.31 0.16 0.17 0.13 0.08  K 13.647  968 s

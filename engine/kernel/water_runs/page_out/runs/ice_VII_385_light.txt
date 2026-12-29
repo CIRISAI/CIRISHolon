@@ -1,0 +1,1 @@
+ok    ice VII 385 light: 432 molecules, 20.3 by 20.3 by 18.9 angstrom, 12 ps; heat 384.3 K of 385; weight 1519.5 kg/m3 of 1548 (-1.8%); energy with the bath off drifts 12.5 J/mol a molecule in 1.5 ps and swings 113, of 9603; 57 of 432 oxygens off their sites, 288 hydrogens turned; of the 216 inner ones 0 off, 40 hydrogens turned; 6.6 s of processor a picosecond

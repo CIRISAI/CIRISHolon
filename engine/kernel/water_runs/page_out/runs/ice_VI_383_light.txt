@@ -1,0 +1,1 @@
+ok    ice VI 383 light: 480 molecules, 24.3 by 24.3 by 14.8 angstrom, 12 ps; heat 382.4 K of 383; weight 1437.7 kg/m3 of 1448 (-0.7%); energy with the bath off drifts 12.1 J/mol a molecule in 1.5 ps and swings 102, of 9553; 47 of 480 oxygens off their sites, 156 hydrogens turned; of the 224 inner ones 0 off, 19 hydrogens turned; 6.9 s of processor a picosecond

@@ -1,0 +1,11 @@
+exit 0 after 37 s, 37 s of processor: scenes/own_27_boil.txt
+exit 0 after 95 s, 95 s of processor: runs/ice_VI_205_light.txt
+exit 0 after 98 s, 97 s of processor: runs/ice_VII_385_light.txt
+exit 0 after 100 s, 99 s of processor: runs/ice_VI_383_light.txt
+exit 0 after 19 s, 19 s of processor: scenes/own_18_ice6.txt
+exit 0 after 22 s, 21 s of processor: scenes/own_18_triple.txt
+exit 0 after 3 s, 3 s of processor: scenes/own_15_water.txt
+exit 0 after 9 s, 9 s of processor: scenes/own_15_ice6.txt
+exit 0 after 47 s, 40 s of processor: check.txt
+exit 0 after 106 s, 105 s of processor: scenes/own_27_ice7.txt
+exit 0 after 78 s: dives/ice7_own_wide.txt

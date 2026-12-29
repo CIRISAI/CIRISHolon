@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.past.heats.supports.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.past.heats"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "kernel.tiers_up.walked.heats"
+ },
+ "because": "Slabs with every loose water laid back give the same heats of leaving and the same heat capacity within their errors."
+}

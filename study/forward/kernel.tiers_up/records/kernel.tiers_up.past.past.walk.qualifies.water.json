@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.past.walk.qualifies.water",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.past.walk"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.kept.water"
+ },
+ "because": "That record says that the walk's own error is read on another water alone. On this law's own the walk holds the liquid at 300 K too weakly, by 0.35 ± 0.07 kJ/mol a molecule, and a heat of boiling stands low by as much."
+}

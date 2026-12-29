@@ -1,0 +1,344 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.crowds",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "Sets of more than three waters drive the liquid apart harder than the kernel's final law says. On crowds of 17 waters at 300 K the solves and the law part by a slope of −1.28 ± 0.38 kJ/mol a middle water in the logarithm of the volume, at 260 K by −1.07 ± 0.30, and in ice at 240 K by −2.29 ± 0.44.",
+ "about": {
+  "what": "model",
+  "name": "what sets of more than three waters hold beyond the kernel's final law, read on whole crowds of 17 waters, on trial"
+ },
+ "when": "The solves are on trial: pyscf 2.15.1 gives them outside the kernel, in aug-cc-pVDZ on the oxygens and cc-pVDZ on the hydrogens. The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it. Past three waters it has the field's answer alone. A crowd is a middle water and its 16 nearest, solved at two volumes 0.06 apart in the logarithm. With the middle water alone, its 16 pairs and its 120 triples taken away, what stays is every larger set that holds it. The list has 120 crowds of each place, drawn by chance before any was solved. The mean field stands on 82, 74 and 36 of them, and second order on 10, 10 and 12. An error is that of the mean over the crowds. The energies part by 0.125 ± 0.053, 0.150 ± 0.061 and 0.336 ± 0.082 kJ/mol a middle water. The 32 crowds solved to both orders, each beside the law alone, have slopes of −1.05 ± 0.62, −1.18 ± 0.55 and −1.82 ± 0.83. In crowds of 5 waters the liquid's slopes at 300 and at 260 K part by 0.12 ± 0.04 and 0.07 ± 0.03, and in crowds of 9 by −0.06 ± 0.10 and 0.02 ± 0.09. By hand the slopes of 17 make the liquid at 300 K 0.84 ± 0.25% lighter, and ice at 240 K 0.32 ± 0.06%. The crowds at 300 K and those of ice are cut from walks of law 7. No walk holds these sets, and what a crowd of more than 17 adds is not read. The solves stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3080b589c0af74bf6101daa31d28eba4c6bf4783bf9365a6b73fae519e4b3179"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_crowds.json"
+   },
+   "how": "the 360 crowds one by one, as solved and as the law gives them"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d7f055107035dda56e218aec5201d45673fd559049f62e203da3495b55719dc8"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/briefs/WHOLE.md"
+   },
+   "how": "the law's own answer of a whole crowd, in two rounds"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "316cae77f875edd4ca1e759b2c585d874c7b8a12",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_0.jsonl, cold17_0.jsonl, small/second17_2.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-47"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "313933df4d03ff2adf823479bdc11be7a7ac72ba",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_1.jsonl, cold17_1.jsonl, small/second17_3.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-48"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5ea62560bdcedc244e8a12cdde82e431ea222152",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_2.jsonl, cold17_2.jsonl, small/second17_4.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-52"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "0af08866c42ba4058e2380c7e0d122c042a37018",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_3.jsonl, cold17_3.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-43"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "83cfffeca84bd4dbc9dc5791ee40c32425b9fab1",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_7.jsonl, cold17_4.jsonl, small/second17_9.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-50"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "84a66a3f7710ffd8081df10b7decf678d99abf59",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_b0.jsonl, cold17_5.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-49"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "bb82f0ac4b65312990c37f3baf3f55de840033ef",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_b1.jsonl, cold17_6.jsonl, small/second17_0.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-42"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "e462b1312edd6c2446094347856a2284f89d9e36",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_b2.jsonl, cold17_7.jsonl, small/second17_6.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-44"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "adcb6c476d3c0a369e965f43aaf8dfa5ebf1c297",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_b3.jsonl, cold17_8.jsonl, small/second17_5.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-32"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "bd6eeab9fb67a2f35fbc1721a6843ef110791f69",
+     "path": "engine/kernel/water_runs/crowd/whole",
+     "at": "whole17_c0.jsonl, small/second17_1.jsonl"
+    }
+   },
+   "how": "the solves, on the branch claude/water-runs-23"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.fourth_owed"
+   },
+   "how": "the same question of four waters, asked of the kernel's own solves"
+  }
+ ],
+ "wrong_if": "The 168 crowds of the list that are not solved, solved the same way, move one of the three slopes by three of its errors, or a wider space of the electrons takes the difference away.",
+ "numbers": [
+  {
+   "name": "the slope, the liquid at 300 K",
+   "value": "-1.28",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope, the liquid at 300 K, its error",
+   "value": "0.38",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the energy, the liquid at 300 K",
+   "value": "0.125",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the energy, the liquid at 300 K, its error",
+   "value": "0.053",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "crowds solved, the liquid at 300 K",
+   "value": "82",
+   "unit": "crowds",
+   "out_of": "120"
+  },
+  {
+   "name": "the slope, the liquid at 260 K",
+   "value": "-1.07",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope, the liquid at 260 K, its error",
+   "value": "0.30",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the energy, the liquid at 260 K",
+   "value": "0.150",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the energy, the liquid at 260 K, its error",
+   "value": "0.061",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "crowds solved, the liquid at 260 K",
+   "value": "74",
+   "unit": "crowds",
+   "out_of": "120"
+  },
+  {
+   "name": "the slope, ice at 240 K",
+   "value": "-2.29",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope, ice at 240 K, its error",
+   "value": "0.44",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the energy, ice at 240 K",
+   "value": "0.336",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the energy, ice at 240 K, its error",
+   "value": "0.082",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "crowds solved, ice at 240 K",
+   "value": "36",
+   "unit": "crowds",
+   "out_of": "120"
+  },
+  {
+   "name": "the slope of the crowds solved to both orders, the liquid at 300 K",
+   "value": "-1.05",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope of the crowds solved to both orders, the liquid at 300 K, its error",
+   "value": "0.62",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope of the crowds solved to both orders, the liquid at 260 K",
+   "value": "-1.18",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope of the crowds solved to both orders, the liquid at 260 K, its error",
+   "value": "0.55",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope of the crowds solved to both orders, ice at 240 K",
+   "value": "-1.82",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the slope of the crowds solved to both orders, ice at 240 K, its error",
+   "value": "0.83",
+   "unit": "kJ/mol a middle water"
+  },
+  {
+   "name": "the liquid at 300 K, lighter by hand",
+   "value": "0.84",
+   "unit": "%"
+  },
+  {
+   "name": "the liquid at 300 K, lighter by hand, its error",
+   "value": "0.25",
+   "unit": "%"
+  },
+  {
+   "name": "ice at 240 K, lighter by hand",
+   "value": "0.32",
+   "unit": "%"
+  },
+  {
+   "name": "ice at 240 K, lighter by hand, its error",
+   "value": "0.06",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, the finding",
+  "label": "sets of more than three waters"
+ }
+}

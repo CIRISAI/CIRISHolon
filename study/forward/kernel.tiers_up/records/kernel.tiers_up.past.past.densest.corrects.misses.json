@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.past.densest.corrects.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.past.densest"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.walked.misses"
+ },
+ "because": "That record finds no densest place down to 260 K. Walks at 250 and 240 K, and curves through nine temperatures, put one near 259 K. The walks alone still do not show the fall on the cold side, and that record's other misses stand."
+}

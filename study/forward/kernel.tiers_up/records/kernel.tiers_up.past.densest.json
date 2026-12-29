@@ -1,0 +1,398 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.densest",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "The liquid of the kernel's final law is densest near 259 K by curves through its slabs from 240 to 360 K. Real water is densest near 277 K, 18 K warmer. The walks alone do not show the fall on the cold side: from 260 to 240 K it is 0.0048 ± 0.0036 g/cm³, 1.3 errors.",
+ "about": {
+  "what": "model",
+  "name": "where the liquid of the kernel's final law is densest, by curves through its slabs from 240 to 360 K, beside real water's place"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. Real water's numbers are of its reference equations at 1 atm. The slabs hold 1,200 waters, and the density is that of the middle half of a slab's height. They read 1.0172 ± 0.0031, 1.0202 ± 0.0011, 1.0220 ± 0.0017, 1.0171 ± 0.0028, 1.0202 ± 0.0018, 1.0068 ± 0.0026, 1.0014 ± 0.0035, 0.9885 ± 0.0026 and 0.9739 ± 0.0011 g/cm³ at 240, 250, 260, 270, 280, 300, 320, 340 and 360 K, by eight, eight, eight, four, eight, eight, four, four and four walks. Nine curves, of second, third and fourth degree through the densities from 240 to 300, to 320 and to 360 K, have their tops between 252 and 264 K, and 259 K is the middle one of the nine. The same curves through real water's seven densities have theirs from 275 to 279 K. From 240 to 280 K the density stays between 1.017 and 1.022 g/cm³. The cold side is not settled. The eight walks at 240 K are read from 200 to 400 ps, and their last 100 ps stand 0.0055 ± 0.0036 g/cm³ over the 100 before them. If the density climbs on there, the place moves to the cold. The walk's own error pushes the same way, for a ring of eight copies stands over the spread walk by more at 280 K than at 300 K. The logs stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a005e2feac0d3684bafa199de6f1ecbd73bdbfb59c5d543cf62171672fb8ebac"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_slabs.json"
+   },
+   "how": "the walks one by one, line by line"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "756290d8141a40922504a44894878c0b401e7e1e",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t240_1, t240_2, t240_3, t240_4, t360_1, t360_2, t360_3, t360_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-46"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d0532c44e884581ed2948a5e3821f91ca29b653a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t240_5, t240_6, t240_7, t240_8, t340_1, t340_2, t340_3, t340_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-51"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4cce53dfc8982a356ccf664e4b07df61f6e87a87",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t250_1, t250_2, t250_3, t250_4, t280_5, t280_6, t280_7, t280_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-41"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "741618a14469557e5e84b29cca229b797bc39316",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t250_5, t250_6, t250_7, t250_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-31"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b6048f5f9e7bd525b525ce418c9cd28770473e0d",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t260_1, t260_2, t260_3, t260_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ea3b2aabb48a4eb692f2d4fb150da193ab1ce8f1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t260_5, t260_6, t260_7, t260_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8400e268882c5319657075dca3aff0eb30f76e8a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t270_1, t270_2, t270_3, t270_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ab095a3294e57629a6241915004275e34d1f67ae",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t280_1, t280_2, t280_3, t280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "adcb6c476d3c0a369e965f43aaf8dfa5ebf1c297",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t300_1, t300_2, t300_3, t300_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-32"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d7d40372e0d4d7cfd624a6973a250f8950570529",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t300_5, t300_6, t300_7, t300_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-34"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "83cfffeca84bd4dbc9dc5791ee40c32425b9fab1",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "t320_1, t320_2, t320_3, t320_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-50"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.past.walk"
+   },
+   "how": "the walk's own error at 280 and at 300 K"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.walked.liquid"
+   },
+   "how": "seven of the nine temperatures, with less of each walk's start left out"
+  }
+ ],
+ "wrong_if": "Longer walks at 240 K, or colder ones, take the middle one of the nine tops out of 252 to 264 K, or leave the curves with no top.",
+ "numbers": [
+  {
+   "name": "the densest place, the middle curve",
+   "value": "259",
+   "unit": "K"
+  },
+  {
+   "name": "the coldest top of a curve",
+   "value": "252",
+   "unit": "K"
+  },
+  {
+   "name": "the warmest top of a curve",
+   "value": "264",
+   "unit": "K"
+  },
+  {
+   "name": "the densest place, real water",
+   "value": "277",
+   "unit": "K"
+  },
+  {
+   "name": "the fall from 260 to 240 K",
+   "value": "0.0048",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the fall from 260 to 240 K, its error",
+   "value": "0.0036",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "that fall in its errors",
+   "value": "1.3",
+   "unit": "errors"
+  },
+  {
+   "name": "the liquid at 240 K",
+   "value": "1.0172",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 240 K, its error",
+   "value": "0.0031",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 250 K",
+   "value": "1.0202",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 250 K, its error",
+   "value": "0.0011",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 260 K",
+   "value": "1.0220",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 260 K, its error",
+   "value": "0.0017",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 260 K",
+   "value": "0.9971",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 270 K",
+   "value": "1.0171",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 270 K, its error",
+   "value": "0.0028",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 270 K",
+   "value": "0.9995",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K",
+   "value": "1.0202",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K, its error",
+   "value": "0.0018",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 280 K",
+   "value": "0.9999",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K",
+   "value": "1.0068",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K, its error",
+   "value": "0.0026",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 300 K",
+   "value": "0.9966",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 320 K",
+   "value": "1.0014",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 320 K, its error",
+   "value": "0.0035",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 320 K",
+   "value": "0.9894",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 340 K",
+   "value": "0.9885",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 340 K, its error",
+   "value": "0.0026",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 340 K",
+   "value": "0.9795",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 360 K",
+   "value": "0.9739",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 360 K, its error",
+   "value": "0.0011",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water at 360 K",
+   "value": "0.9674",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, the finding",
+  "label": "the densest place"
+ }
+}

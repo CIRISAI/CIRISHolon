@@ -1,0 +1,499 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.walk",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "The spread walk holds the water of the kernel's final law too weakly. With what eight copies lack added by hand, its whole energy stands over a ring's by 0.35 ± 0.07 kJ/mol a molecule in the liquid at 300 K and by 0.43 ± 0.05 in ice at 240 K, and by 0.29 ± 0.07 and 0.31 ± 0.05 with the lack counted another way. It does not make the liquid too dense: the ring's is the denser, by 0.2 ± 0.1% at 300 K.",
+ "about": {
+  "what": "model",
+  "name": "the error of the spread walk itself on the water of the kernel's final law, beside a ring of eight copies"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. Both ways move slabs of 600 rigid molecules with two free faces at a step of 5 fs. A ring's whole energy is its potential and the energy of its copies' motion. The spread walk's is its potential, the gap, and 3RT for the travel and the turning. In the liquid at 300 K every loose water is laid back on the slab after the hot start, in both. As walked the ring stands 0.51 ± 0.07 kJ/mol under the spread walk there, and 0.85 ± 0.05 in ice. Eight copies hold less motion than endless ones, and no ring of more is walked. By springs as wide as the walk's own widths they lack 0.16 kJ/mol in the liquid and 0.42 in ice. By the count on law 7's walks they lack 0.22 and 0.54. No error of either way is known. By springs the walk stands too high by 0.33 ± 0.06 or more at 280 K, where the ring's loose waters are not laid back, and by 0.30 ± 0.08 at 360 K. As walked the ring reads 1.0067 ± 0.0009 g/cm³ at 300 K, and in ice at 240 K 0.9229 ± 0.0005 where nothing pushes, beside the spread walk's 1.0048 ± 0.0012 and 0.9214 ± 0.0006. At 280 K its liquid is the denser by 0.7 ± 0.2%. Carried to endless copies it stands 0.09 ± 0.15% over the spread walk at 300 K, and 0.08 ± 0.08% under it in ice. With half the step the spread walk's liquid reads 1.0053 ± 0.0022 g/cm³ at 300 K, and with the whole 1.0048 ± 0.0012. No ring is walked under 280 K in the liquid, nor under 240 K in ice. The logs stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3fe6361e9f4ae920988009127337edc32fc44d5c69263e8c892bb44a990d0e9b"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_rings.json"
+   },
+   "how": "the rings' walks one by one, line by line"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a005e2feac0d3684bafa199de6f1ecbd73bdbfb59c5d543cf62171672fb8ebac"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_slabs.json"
+   },
+   "how": "the spread walks of the liquid, line by line"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a034f466db944fbd888efd02a79d6a6e0741408c047d71358dce140436004c2"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_ice.json"
+   },
+   "how": "the spread walks of ice, line by line"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79b658db001189b5691de41e6c04243f10947279",
+     "path": "engine/kernel/water_runs/crowd/props/ring",
+     "at": "fin280_1, fin280_2, fin280_3, fin280_4, finl_1, finl_2, finl_3, finl_4"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-37"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d7d40372e0d4d7cfd624a6973a250f8950570529",
+     "path": "engine/kernel/water_runs/crowd/props/ring",
+     "at": "finl_5, finl_6, finl_7, finl_8"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-34"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ab095a3294e57629a6241915004275e34d1f67ae",
+     "path": "engine/kernel/water_runs/crowd/props/ring",
+     "at": "finl_9, finl_10, finl_11, finl_12"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b6048f5f9e7bd525b525ce418c9cd28770473e0d",
+     "path": "engine/kernel/water_runs/crowd/props/ring",
+     "at": "finl_13, finl_14, finl_15, fin360_5, fin360_6, fin360_7, fin360_8"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ea3b2aabb48a4eb692f2d4fb150da193ab1ce8f1",
+     "path": "engine/kernel/water_runs/crowd/props/ring",
+     "at": "fin360_1, fin360_2, fin360_3, fin360_4"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8400e268882c5319657075dca3aff0eb30f76e8a",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "r300_1, r300_2, r300_3, r300_4"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8400e268882c5319657075dca3aff0eb30f76e8a",
+     "path": "engine/kernel/water_runs/crowd/props/ring",
+     "at": "fice240_1, fice240_2, fice240_3, fice240_4"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b6048f5f9e7bd525b525ce418c9cd28770473e0d",
+     "path": "engine/kernel/water_runs/crowd/loose/inner",
+     "at": "i8_1, i8_2, i16_1, i16_2"
+    }
+   },
+   "how": "the rings' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5ea62560bdcedc244e8a12cdde82e431ea222152",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "s280_1, s280_2, s280_3, s280_4, s300_1, s300_2, s300_3, s300_4, s360_1, s360_2, s360_3, s360_4"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-52"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "8400e268882c5319657075dca3aff0eb30f76e8a",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "s300_5, s300_6, s300_7, s300_8, s300_9, s300_10, s300_11, s300_12"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-36"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ab095a3294e57629a6241915004275e34d1f67ae",
+     "path": "engine/kernel/water_runs/crowd/props/half",
+     "at": "half_1, half_2, half_3, half_4"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "741618a14469557e5e84b29cca229b797bc39316",
+     "path": "engine/kernel/water_runs/crowd/props/half",
+     "at": "half_5, half_6, half_7, half_8"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-31"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ea3b2aabb48a4eb692f2d4fb150da193ab1ce8f1",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "old_1, old_2, old_3, old_4"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "04721bc2d876e658ed41a98ec846712ebc6d120f",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "k280_1, k280_2, k280_3, k280_4"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-55"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b6048f5f9e7bd525b525ce418c9cd28770473e0d",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "k300_1, k300_2, k300_3, k300_4"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79b658db001189b5691de41e6c04243f10947279",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "k360_1, k360_2, k360_3, k360_4, k360_5"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-37"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "313933df4d03ff2adf823479bdc11be7a7ac72ba",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "i240w2220_1, i240w2220_2, i240w2235_1, i240w2235_2"
+    }
+   },
+   "how": "the spread walks' logs, on the branch claude/water-runs-48"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.ring.spring"
+   },
+   "how": "what a ring's springs hold of a known motion"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.ring.bits"
+   },
+   "how": "the ring's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.ring.ice"
+   },
+   "how": "the two ways on another water's ice"
+  }
+ ],
+ "wrong_if": "Rings of sixteen copies of this law's water, or further walks of eight, put the walk's error at 300 K or in ice at none, or the spread walk's liquid at 300 K over the ring's in density by three of these errors.",
+ "numbers": [
+  {
+   "name": "the ring less the spread walk, the liquid at 300 K",
+   "value": "-0.51",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the ring less the spread walk, the liquid at 300 K, its error",
+   "value": "0.07",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "eight copies lack, by springs, the liquid at 300 K",
+   "value": "0.16",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "eight copies lack, by the count, the liquid at 300 K",
+   "value": "0.22",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by springs, the liquid at 300 K",
+   "value": "0.35",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by springs, the liquid at 300 K, its error",
+   "value": "0.07",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by the count, the liquid at 300 K",
+   "value": "0.29",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by the count, the liquid at 300 K, its error",
+   "value": "0.07",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the ring less the spread walk, ice at 240 K",
+   "value": "-0.85",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the ring less the spread walk, ice at 240 K, its error",
+   "value": "0.05",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "eight copies lack, by springs, ice at 240 K",
+   "value": "0.42",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "eight copies lack, by the count, ice at 240 K",
+   "value": "0.54",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by springs, ice at 240 K",
+   "value": "0.43",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by springs, ice at 240 K, its error",
+   "value": "0.05",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by the count, ice at 240 K",
+   "value": "0.31",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by the count, ice at 240 K, its error",
+   "value": "0.05",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high at the least, by springs, the liquid at 280 K",
+   "value": "0.33",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high at the least, by springs, the liquid at 280 K, its error",
+   "value": "0.06",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by springs, the liquid at 360 K",
+   "value": "0.30",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk too high, by springs, the liquid at 360 K, its error",
+   "value": "0.08",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the ring's liquid at 300 K",
+   "value": "1.0067",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the ring's liquid at 300 K, its error",
+   "value": "0.0009",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the ring's ice at 240 K",
+   "value": "0.9229",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the ring's ice at 240 K, its error",
+   "value": "0.0005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the ring's liquid over the walk's in density at 300 K",
+   "value": "0.2",
+   "unit": "%"
+  },
+  {
+   "name": "the ring's liquid over the walk's in density at 300 K, its error",
+   "value": "0.1",
+   "unit": "%"
+  },
+  {
+   "name": "the ring's liquid over the walk's in density at 280 K",
+   "value": "0.7",
+   "unit": "%"
+  },
+  {
+   "name": "the ring's liquid over the walk's in density at 280 K, its error",
+   "value": "0.2",
+   "unit": "%"
+  },
+  {
+   "name": "the same carried to endless copies, at 300 K",
+   "value": "0.09",
+   "unit": "%"
+  },
+  {
+   "name": "the same carried to endless copies, at 300 K, its error",
+   "value": "0.15",
+   "unit": "%"
+  },
+  {
+   "name": "the ring's ice under the walk's, carried to endless copies",
+   "value": "0.08",
+   "unit": "%"
+  },
+  {
+   "name": "the ring's ice under the walk's, carried to endless copies, its error",
+   "value": "0.08",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, the finding",
+  "label": "the walk's own error"
+ }
+}

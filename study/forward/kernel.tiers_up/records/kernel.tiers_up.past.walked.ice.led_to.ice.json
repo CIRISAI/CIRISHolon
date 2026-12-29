@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.walked.ice.led_to.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.walked.ice"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.past.ice"
+ },
+ "because": "The law's ice is walked there from 200 to 260 K, and here at 120 and 50 K."
+}

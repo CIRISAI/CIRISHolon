@@ -1,0 +1,228 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "The ice of the kernel's final law swells when it cools from 120 to 50 K, and real ice shrinks. With no faces it reads 0.9261 ± 0.0004 g/cm³ at 120 K and 0.9220 ± 0.0003 at 50 K, where real ice has 0.9323 and 0.9337. The walk is not sound at 50 K: the ice's whole energy rises on cooling there, and no body's does.",
+ "about": {
+  "what": "model",
+  "name": "the density of the ice of the kernel's final law from 120 to 50 K, beside real ice's, and the spread walk's own fault at 50 K"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. Ice is walked in slabs of 1,200 waters and of 600, at two sides of its box and at three in the thin slab at 50 K, two walks each. It is read where nothing pushes, on the lines through the sides, and no faces is twice the thick slab's number less the thin one's. An error is the scatter of two walks at one side, carried through the lines. The module forms a molecule's widths from the pushes on it, and only down to 109.4 K. So at 50 K the widths are given: all molecules have the same four, those that the springs of this ice at 120 K give at 50 K. The whole energy is −44.85 ± 0.01 kJ/mol a molecule at 120 K and −44.77 ± 0.01 at 50 K. So the walk at 50 K errs by 0.08 ± 0.01 kJ/mol more than the one at 120 K, at the least. With given widths at both temperatures slabs of 600 lose 0.0029 ± 0.0003 g/cm³, so the giving does not make the swelling. How much of it is the walk's error is not read, for no ring of copies is walked under 240 K. The ice is 0.67 ± 0.04% too light at 120 K, as at 240 K, where it is 0.69 ± 0.09%, and 1.26 ± 0.03% at 50 K. Real ice is of the equation of Feistel and Wagner, 2006. The logs stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a034f466db944fbd888efd02a79d6a6e0741408c047d71358dce140436004c2"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_ice.json"
+   },
+   "how": "the walks one by one, line by line"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ab095a3294e57629a6241915004275e34d1f67ae",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "i120w2204_1, i120w2204_2, i120w2220_1, i120w2220_2, j120w2220_1, j120w2220_2, j120w2236_1, j120w2236_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-38"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "741618a14469557e5e84b29cca229b797bc39316",
+     "path": "engine/kernel/water_runs/crowd/props/ten",
+     "at": "g120w2204_1, g120w2204_2, g120w2220_1, g120w2220_2, i050w2202_1, i050w2202_2, i050w2218_1, i050w2218_2, i050w2234_1, i050w2234_2, j050w2218_1, j050w2218_2, j050w2234_1, j050w2234_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-31"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.walked.ice"
+   },
+   "how": "the same law's ice from 200 to 260 K"
+  }
+ ],
+ "wrong_if": "A walk of this law at 50 K whose module forms the widths there, or a ring of copies there, reads the ice at or over its density at 120 K.",
+ "numbers": [
+  {
+   "name": "the ice at 120 K, no faces",
+   "value": "0.9261",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the ice at 120 K, no faces, its error",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice at 120 K",
+   "value": "0.9323",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "too light at 120 K",
+   "value": "0.67",
+   "unit": "%"
+  },
+  {
+   "name": "too light at 120 K, its error",
+   "value": "0.04",
+   "unit": "%"
+  },
+  {
+   "name": "the whole energy at 120 K, no faces",
+   "value": "-44.85",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the whole energy at 120 K, no faces, its error",
+   "value": "0.01",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the ice at 50 K, no faces",
+   "value": "0.9220",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the ice at 50 K, no faces, its error",
+   "value": "0.0003",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice at 50 K",
+   "value": "0.9337",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "too light at 50 K",
+   "value": "1.26",
+   "unit": "%"
+  },
+  {
+   "name": "too light at 50 K, its error",
+   "value": "0.03",
+   "unit": "%"
+  },
+  {
+   "name": "the whole energy at 50 K, no faces",
+   "value": "-44.77",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the whole energy at 50 K, no faces, its error",
+   "value": "0.01",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "lost from 120 to 50 K",
+   "value": "0.0041",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "lost from 120 to 50 K, its error",
+   "value": "0.0005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real ice's gain",
+   "value": "0.0014",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "lost by slabs of 600 with given widths",
+   "value": "0.0029",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "lost by slabs of 600 with given widths, its error",
+   "value": "0.0003",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the walk's error at 50 K past that at 120 K, at the least",
+   "value": "0.08",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the walk's error at 50 K past that at 120 K, at the least, its error",
+   "value": "0.01",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, the finding",
+  "label": "ice from 120 to 50 K"
+ }
+}

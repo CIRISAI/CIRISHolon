@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T20:17:07+00:00",
+ "found": "2026-12-29T08:53:45+00:00",
  "says": "Walked with its nuclei's width, the water of the kernel's final law stands at 1.012 ± 0.001 g/cm³ at 300 K and one atmosphere, good to some 0.004, and boils at 374.3 ± 0.7 K. Real water stands at 0.997 and boils at 373.1.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "f95731f1c22ca1bac7d0aff632eb529a2e416367f3b80cfbf3c1ffcf3b41b331"
+     "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
     },
-    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/S5E_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/S5E_RESULTS.md"
    },
    "how": "the record of the readings"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "b30acae3196d3b0f5bb5002cbe91850fb974b62284a7d5bed9bfed6bcde947fb"
     },
-    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/water_runs/sheet/final/out/sheet5v.json"
    },
    "how": "the function and the water's numbers"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "430d7ead88ba36aaaa14c1749ba852816c8fbfdd60d14a249559205e5cea7c2c"
     },
-    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/out/widen.json"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/water_runs/sheet/final/out/widen.json"
    },
    "how": "the errors' factor and the numbers that it widens"
   },
@@ -53,7 +53,7 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "1f9d901c358e579c352966b524ddd753b6f38513b0a8ebd6802e34d8667d5957"
+     "value": "ff2ab2e2393a0b7e1d0c97dcd019ffe3b1007a3d1301cf608125ac3d402eb793"
     },
     "at": "study/forward/kernel.tiers_up/evidence/s5e_read.json"
    },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "c2087c10bc3e395fcfd882763b09c3182b10c6243e323799f5d261b4c8b9b1ef"
     },
-    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/water_runs/sheet/kernel_row5e.wasm"
    },
    "how": "the module of the pass, the same text with the book of the walls over it"
   },
@@ -77,7 +77,7 @@
      "alg": "sha-256",
      "value": "cbfb4c54e6690710cb1e702d79e206887fb85fae9e049cb97abf32d7886eee81"
     },
-    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/out/readings.json"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/water_runs/sheet/final/out/readings.json"
    },
    "how": "the readings that the function is laid on"
   },
@@ -88,7 +88,7 @@
      "alg": "sha-256",
      "value": "2cce26d11f89ccc7a35b833b60024d8c1c1177accb9b7383803967331ea07751"
     },
-    "at": "CIRISAI/CIRISHolon 2eac8ee6c30efead388d7cdc812a897908379ae9 engine/kernel/water_runs/sheet/final/out/settled.txt"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/water_runs/sheet/final/out/settled.txt"
    },
    "how": "which rows stood still"
   },

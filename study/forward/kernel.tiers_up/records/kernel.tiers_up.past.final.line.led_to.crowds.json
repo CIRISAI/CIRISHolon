@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.final.line.led_to.crowds",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.final.line"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.past.crowds"
+ },
+ "because": "Past three waters that law has the field's answer alone, and whole crowds read what that answer leaves out."
+}

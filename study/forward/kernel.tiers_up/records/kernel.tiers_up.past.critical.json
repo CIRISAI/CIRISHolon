@@ -1,0 +1,191 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.critical",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "Hot slabs put the critical point of the kernel's final law at 649.6 ± 1.5 K, 24.3 ± 0.9 MPa and 0.341 ± 0.005 g/cm³. Real water's is at 647.096 K, 22.064 MPa and 0.322 g/cm³. The law's stands over it in all three, by 1.7, 2.5 and 3.9 errors.",
+ "about": {
+  "what": "model",
+  "name": "the critical point of the kernel's water under its final law, by hot slabs of its liquid beside its steam"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. Slabs of 600 waters stand between two walls at 590, 610, 625 and 635 K, two walks each of 300 ps with the first 60 left out, and two slabs of the cube's sheet, at 530 and 570 K, stand beside them. A part of a walk whose liquid stands in two bodies is left out. The liquid's density and the steam's part by the power 0.326 of the distance to the place, as in every fluid. The place's density is on the line of the two densities' mean, and its push on the line of the push's logarithm by 1/T. The errors are the lines' own, and the walks part by more: the first walks alone put it at 653.2 ± 3.0 K and the second at 643.3 ± 1.8 K, 2.8 joint errors apart. The four hot slabs without the sheet's two have 647.7 ± 1.9 K, 23.4 ± 1.1 MPa and 0.351 ± 0.007 g/cm³. With any one temperature left out it stands from 648.8 to 650.4 K. The sheet's function has 649 ± 9 K, 20.2 ± 2.1 MPa and 0.241 ± 0.045 g/cm³, with no reading near the place. Real water's numbers are of its reference equations. The logs stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d2e715438a038f94f6ee6a65f7b888d9600756355621c9b5b350c3a62b2b9dc7"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_critical.json"
+   },
+   "how": "the parts of the walks, each with its liquid, its steam and its push"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "977af6a66072c0cabb860fa6b0acb3e990221f8d",
+     "path": "engine/kernel/water_runs/hot",
+     "at": "reading.json, read_hot.mjs, read5h.mjs"
+    }
+   },
+   "how": "the reading of the slabs and its programs, on the branch claude/water-runs-24"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.kept.critical"
+   },
+   "how": "the place by the sheet's function"
+  }
+ ],
+ "wrong_if": "Longer slabs of this law at these temperatures, or slabs nearer the place, put one of the three numbers off by three of its errors.",
+ "numbers": [
+  {
+   "name": "the critical temperature",
+   "value": "649.6",
+   "unit": "K"
+  },
+  {
+   "name": "the critical temperature, its error",
+   "value": "1.5",
+   "unit": "K"
+  },
+  {
+   "name": "real water's critical temperature",
+   "value": "647.096",
+   "unit": "K"
+  },
+  {
+   "name": "the critical temperature over real water's, in its errors",
+   "value": "1.7",
+   "unit": "errors"
+  },
+  {
+   "name": "the critical push",
+   "value": "24.3",
+   "unit": "MPa"
+  },
+  {
+   "name": "the critical push, its error",
+   "value": "0.9",
+   "unit": "MPa"
+  },
+  {
+   "name": "real water's critical push",
+   "value": "22.064",
+   "unit": "MPa"
+  },
+  {
+   "name": "the critical push over real water's, in its errors",
+   "value": "2.5",
+   "unit": "errors"
+  },
+  {
+   "name": "the critical density",
+   "value": "0.341",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the critical density, its error",
+   "value": "0.005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "real water's critical density",
+   "value": "0.322",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the critical density over real water's, in its errors",
+   "value": "3.9",
+   "unit": "errors"
+  },
+  {
+   "name": "the critical temperature by the first walks alone",
+   "value": "653.2",
+   "unit": "K"
+  },
+  {
+   "name": "the critical temperature by the first walks alone, its error",
+   "value": "3.0",
+   "unit": "K"
+  },
+  {
+   "name": "the critical temperature by the second walks alone",
+   "value": "643.3",
+   "unit": "K"
+  },
+  {
+   "name": "the critical temperature by the second walks alone, its error",
+   "value": "1.8",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, the finding",
+  "label": "the critical point"
+ }
+}

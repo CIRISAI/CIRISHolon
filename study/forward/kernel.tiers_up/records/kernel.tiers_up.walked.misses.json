@@ -6,7 +6,7 @@
  "held": "asserted",
  "kind": "fact",
  "field": "nature",
- "found": "2026-12-28T21:15:58+00:00",
+ "found": "2026-12-29T08:53:45+00:00",
  "says": "The final law misses real water in three ways. Its liquid is too dense, by 1.0 ± 0.2% at 300 K and 2.2 ± 0.1% at 260 K. No densest place shows: from 280 down to 260 K the density stays between 1.013 and 1.019 g/cm³, where real water is densest near 277 K. Its heat capacity is 5% low.",
  "about": {
   "what": "model",
@@ -20,9 +20,9 @@
    "ref": {
     "file": {
      "alg": "sha-256",
-     "value": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
+     "value": "9215e5d6b37f425890b56254c6ebdc53ccee55190932e56f4059878d950c8040"
     },
-    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/FINAL_WALKS_RESULTS.md"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/FINAL_WALKS_RESULTS.md"
    },
    "how": "the table beside law 7, a trial's law and real water"
   },
@@ -33,7 +33,7 @@
      "alg": "sha-256",
      "value": "ef4b57b05baebabe137a3658e6d3cf923a714ec4165d51caccea679c7e39cf8f"
     },
-    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_walks_read.json"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/final_walks_read.json"
    },
    "how": "the 68 walks one by one, each under its log's digest"
   },
@@ -44,7 +44,7 @@
      "alg": "sha-256",
      "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
     },
-    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/kernel_s5a.wasm"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
    },
    "how": "the module that holds the law"
   },
@@ -55,7 +55,7 @@
      "alg": "sha-256",
      "value": "cb35cb7fd869a83b0e06840abbadb0807440c1b87517d9e1c086033378055eab"
     },
-    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae engine/kernel/walk5g.mjs"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/walk5g.mjs"
    },
    "how": "the walk's program, whose walk and lines the runs' own takes"
   },
@@ -66,7 +66,7 @@
      "alg": "sha-256",
      "value": "ed9b8a5b1b5031f884984834a82a1803a3b4d5d017571196679bb1697a5d4fe8"
     },
-    "at": "CIRISAI/CIRISHolon 920f1149fb886300305f8b6a590e68a0f049e4ae study/forward/kernel.tiers_up/evidence/final_remainders_read.json"
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/final_remainders_read.json"
    },
    "how": "what the law leaves out, by size, on trial"
   },

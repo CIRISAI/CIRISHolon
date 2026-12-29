@@ -1,0 +1,326 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.next",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "A next form of the kernel's law of water, on trial, mends part of the liquid's density and none of ice's. Its liquid reads 1.0024 ± 0.0012 g/cm³ at 300 K and 1.0118 ± 0.0024 at 260 K, where the final law's reads 1.0070 ± 0.0022 and 1.0220 ± 0.0017 and real water has 0.9966 and 0.9971. Its ice is lighter than the final law's by 0.06 to 0.15%.",
+ "about": {
+  "what": "model",
+  "name": "a next form of the kernel's law of water, on trial: the density of its liquid and of its ice beside the final law's and real water's"
+ },
+ "when": "The form is on trial. It has no tier and no gate, and the water cube page does not run on it. The final law's word for three near waters is a map of 748 numbers, and this form has them formed again on every triple that is solved, 12,758 of the cold liquid among them. It was formed before the crowds of 17 waters were read, so nothing past three waters is new in it. No number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, in slabs of 1,200 waters for the liquid and of 600 for ice, and the two laws are read over the same stretch. At 280 K the liquid reads 1.0054 ± 0.0029 g/cm³ beside the final law's 1.0202 ± 0.0018 and real water's 0.9999. It stays too dense, by 0.6 ± 0.1% at 300 K, 0.5 ± 0.3% at 280 K and 1.5 ± 0.2% at 260 K, and it still grows denser from 280 to 260 K, by 0.0065 ± 0.0037 g/cm³. Its ice reads 0.9235 ± 0.0003, 0.9201 ± 0.0005 and 0.9179 ± 0.0004 at 200, 240 and 260 K beside the final law's 0.9249 ± 0.0005, 0.9214 ± 0.0004 and 0.9184 ± 0.0009, which with no faces is too light already. The new numbers take 0.45 ± 0.25% off the liquid at 300 K, where 0.4 ± 0.2% was formed by hand for the noise of the solved triples. The logs stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a005e2feac0d3684bafa199de6f1ecbd73bdbfb59c5d543cf62171672fb8ebac"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_slabs.json"
+   },
+   "how": "the walks of the liquid, line by line"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4a034f466db944fbd888efd02a79d6a6e0741408c047d71358dce140436004c2"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_ice.json"
+   },
+   "how": "the walks of ice, line by line"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "474b3c8560b35d3a31b49eb590f8ddb845f5ca68",
+     "path": "engine/kernel/water_runs/crowd/law12/out",
+     "at": "v260_1, v260_2, v260_3, v260_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-40"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "4cce53dfc8982a356ccf664e4b07df61f6e87a87",
+     "path": "engine/kernel/water_runs/crowd/law12/out",
+     "at": "v260_5, v260_6, v260_7, v260_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-41"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "2ba1f332e0c17162445d3e1911e17f6291f2778a",
+     "path": "engine/kernel/water_runs/crowd/law12/out",
+     "at": "v280_1, v280_2, v280_3, v280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-45"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "909fe5fb9f700c56db7c831d3c453609d66f0ec9",
+     "path": "engine/kernel/water_runs/crowd/law12/out",
+     "at": "v300_1, v300_2, v300_3, v300_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-53"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "67a334da47f84823b543e61b4ce61919b16a4289",
+     "path": "engine/kernel/water_runs/crowd/law12/out",
+     "at": "v300_5, v300_6, v300_7, v300_8"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-39"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "d7d40372e0d4d7cfd624a6973a250f8950570529",
+     "path": "engine/kernel/water_runs/crowd/law12/out",
+     "at": "i200w2212_1, i200w2212_2, i200w2230_1, i200w2230_2, i240w2220_1, i240w2220_2, i240w2235_1, i240w2235_2, i260w2220_1, i260w2220_2, i260w2240_1, i260w2240_2"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-34"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "474b3c8560b35d3a31b49eb590f8ddb845f5ca68",
+     "path": "engine/kernel/water_runs/crowd/law12",
+     "at": "law12.wasm, sha256 e82b500804706a8857d9accdf4327c02450e99291cd3fbb4daf6ed48fe851128"
+    }
+   },
+   "how": "the form's module, on the branch claude/water-runs-40"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law that it is formed from"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.final.fresh"
+   },
+   "how": "the fresh triples that miss the final law's map"
+  }
+ ],
+ "wrong_if": "Further walks of this form read its liquid at 260 or at 280 K as dense as the final law's, or its ice at 240 K denser, by three of these errors.",
+ "numbers": [
+  {
+   "name": "the liquid at 260 K, the next form",
+   "value": "1.0118",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 260 K, the next form, its error",
+   "value": "0.0024",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 260 K, the final law",
+   "value": "1.0220",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 260 K, the final law, its error",
+   "value": "0.0017",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 260 K, real",
+   "value": "0.9971",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K, the next form",
+   "value": "1.0054",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K, the next form, its error",
+   "value": "0.0029",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K, the final law",
+   "value": "1.0202",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K, the final law, its error",
+   "value": "0.0018",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 280 K, real",
+   "value": "0.9999",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K, the next form",
+   "value": "1.0024",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K, the next form, its error",
+   "value": "0.0012",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K, the final law",
+   "value": "1.0070",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K, the final law, its error",
+   "value": "0.0022",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K, real",
+   "value": "0.9966",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 200 K, a slab of 600, the next form",
+   "value": "0.9235",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 200 K, a slab of 600, the next form, its error",
+   "value": "0.0003",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 200 K, a slab of 600, the final law",
+   "value": "0.9249",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 200 K, a slab of 600, the final law, its error",
+   "value": "0.0005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 200 K, a slab of 600, real",
+   "value": "0.9261",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 240 K, a slab of 600, the next form",
+   "value": "0.9201",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 240 K, a slab of 600, the next form, its error",
+   "value": "0.0005",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 240 K, a slab of 600, the final law",
+   "value": "0.9214",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 240 K, a slab of 600, the final law, its error",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 240 K, a slab of 600, real",
+   "value": "0.9213",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 260 K, a slab of 600, the next form",
+   "value": "0.9179",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 260 K, a slab of 600, the next form, its error",
+   "value": "0.0004",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 260 K, a slab of 600, the final law",
+   "value": "0.9184",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 260 K, a slab of 600, the final law, its error",
+   "value": "0.0009",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "ice at 260 K, a slab of 600, real",
+   "value": "0.9186",
+   "unit": "g/cm³"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, the finding",
+  "label": "a next form, on trial"
+ }
+}

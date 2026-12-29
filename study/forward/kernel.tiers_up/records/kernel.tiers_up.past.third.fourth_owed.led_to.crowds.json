@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.third.fourth_owed.led_to.crowds",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.third.fourth_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.past.crowds"
+ },
+ "because": "What four waters hold together is asked there of the kernel's own solves. Here a program outside the kernel solves whole crowds, on trial, and that question stays open."
+}

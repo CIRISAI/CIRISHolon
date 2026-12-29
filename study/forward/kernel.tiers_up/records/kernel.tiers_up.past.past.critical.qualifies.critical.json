@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.past.critical.qualifies.critical",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.past.critical"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.kept.critical"
+ },
+ "because": "That record's place is the sheet's function's own, with hardly a reading near it. Slabs from 590 to 635 K put the temperature inside its error, the push at 24.3 ± 0.9 MPa where the function has 20.2, and the density at 0.341 ± 0.005 g/cm³ where it has 0.241."
+}

@@ -1,0 +1,57 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "How dense are the kernel's liquid and its ice when its law holds the sets of more than three waters as the solves of whole crowds have them?",
+ "about": {
+  "what": "model",
+  "name": "the kernel's law of water with the sets of more than three waters in it"
+ },
+ "when": "No form tried on the crowds of 17 holds the difference. Beside the mean field at 300 K the law's two rounds of the field's answer leave a slope of −0.51 ± 0.16 kJ/mol a middle water. The rounds taken to their end leave −0.75 ± 0.17, and a bending shared by a water's three atoms −0.72 ± 0.19. At the solves' own strength the crowds ask for 0.0001 ± 0.0008 kJ/mol of a term for the crowding of three contacts, which is none. By hand these sets make the liquid 0.84 ± 0.25% lighter at 300 K, and ice 0.32 ± 0.06% lighter still. What makes ice too light is not among the parts read. 168 of the 360 crowds are not solved, and 32 alone are solved to second order. No solver of the kernel takes four waters, so the solves are on trial. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.past.crowds"
+   },
+   "how": "the solves beside the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.past.parts"
+   },
+   "how": "what the misses are made of"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the forms tried"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.third.fourth_owed"
+   },
+   "how": "four waters solved in the kernel"
+  }
+ ],
+ "wrong_if": "A record holds the liquid and the ice of a law that has a form for these sets in it.",
+ "decided_by": "The rest of the crowds solved, a form for the sets of more than three waters formed on them and gated as a tier of the kernel, and walks of the liquid and of ice under that law beside real water's.",
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, what is not done",
+  "label": "a form for the larger sets"
+ }
+}

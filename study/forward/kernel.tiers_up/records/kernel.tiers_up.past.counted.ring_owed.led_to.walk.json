@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.counted.ring_owed.led_to.walk",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.counted.ring_owed"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.past.walk"
+ },
+ "because": "That question asks for eight joined copies of law 7's water. Here eight copies walk the final law's, in the liquid at 300 K and in ice at 240 K."
+}

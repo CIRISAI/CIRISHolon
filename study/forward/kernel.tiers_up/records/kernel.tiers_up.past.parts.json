@@ -1,0 +1,279 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.parts",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "By hand, the parts read so far of what the kernel's final law leaves out add up to its liquid's miss at 300 K, and to none of its ice's. Together they change the liquid's density by −0.94 ± 0.40%, where it stands 1.04 ± 0.22% over real water's. They change that of ice at 240 K by −0.19 ± 0.15%, where it stands 0.69 ± 0.09% under real ice's already, and 0.88 ± 0.17% is left there.",
+ "about": {
+  "what": "model",
+  "name": "the parts that the kernel's final law leaves out, laid side by side by hand, beside the misses of its liquid at 300 K and of its ice at 240 K"
+ },
+ "when": "The seven parts are each read beside the final law, and no walk holds them all. They are sets of more than three waters; the noise of the solved triples that the map is formed on; a wider space for the pair's pull on the arms; a water's own stretch and bend together; a wider space for the pull of three past second order; the far pull of three past 14 bohr, and four waters' own far pull; and the walk's own error. On the liquid they read −0.84 ± 0.25, −0.41 ± 0.24, +0.20, −0.02 ± 0.13, −0.09 ± 0.05, +0.13 and +0.09 ± 0.15%, and on ice −0.32 ± 0.06, +0.04 ± 0.10, +0.10, +0.02 ± 0.04, −0.01 ± 0.01, +0.06 and −0.08 ± 0.08%, where + is denser. All but the walk's are on trial. A part with no error has none known, and none is counted in the sum's. What they leave of the liquid's miss is +0.10 ± 0.46%. A sum is formed before it is rounded. What makes ice too light is not among the parts. No sum is formed for the cold liquid, where the miss is twice as large. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2f6987051b44504a5148fae7d10b05eab2e13710442b41741396466ff7782c68"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_given.json"
+   },
+   "how": "the numbers that the tree already holds, each with its file"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ed9b8a5b1b5031f884984834a82a1803a3b4d5d017571196679bb1697a5d4fe8"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/final_remainders_read.json"
+   },
+   "how": "five of the parts, by size, on trial"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.past.crowds"
+   },
+   "how": "the sets of more than three waters"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.past.walk"
+   },
+   "how": "the walk's own error"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.walked.liquid"
+   },
+   "how": "the liquid's miss"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.walked.ice"
+   },
+   "how": "the ice's miss"
+  }
+ ],
+ "wrong_if": "A walk of a law that holds these parts reads its liquid at 300 K, or its ice at 240 K, off the sums here by three of their errors.",
+ "numbers": [
+  {
+   "name": "sets of more than three waters, the liquid at 300 K",
+   "value": "-0.84",
+   "unit": "%"
+  },
+  {
+   "name": "sets of more than three waters, the liquid at 300 K, its error",
+   "value": "0.25",
+   "unit": "%"
+  },
+  {
+   "name": "the noise of the solved triples that the map is formed on, the liquid at 300 K",
+   "value": "-0.41",
+   "unit": "%"
+  },
+  {
+   "name": "the noise of the solved triples that the map is formed on, the liquid at 300 K, its error",
+   "value": "0.24",
+   "unit": "%"
+  },
+  {
+   "name": "a wider space for the pair's pull on the arms, the liquid at 300 K",
+   "value": "0.20",
+   "unit": "%"
+  },
+  {
+   "name": "a water's own stretch and bend together, the liquid at 300 K",
+   "value": "-0.02",
+   "unit": "%"
+  },
+  {
+   "name": "a water's own stretch and bend together, the liquid at 300 K, its error",
+   "value": "0.13",
+   "unit": "%"
+  },
+  {
+   "name": "a wider space for the pull of three past second order, the liquid at 300 K",
+   "value": "-0.09",
+   "unit": "%"
+  },
+  {
+   "name": "a wider space for the pull of three past second order, the liquid at 300 K, its error",
+   "value": "0.05",
+   "unit": "%"
+  },
+  {
+   "name": "the far pull of three past 14 bohr, and four waters' own far pull, the liquid at 300 K",
+   "value": "0.13",
+   "unit": "%"
+  },
+  {
+   "name": "the walk's own error, the liquid at 300 K",
+   "value": "0.09",
+   "unit": "%"
+  },
+  {
+   "name": "the walk's own error, the liquid at 300 K, its error",
+   "value": "0.15",
+   "unit": "%"
+  },
+  {
+   "name": "all of them, the liquid at 300 K",
+   "value": "-0.94",
+   "unit": "%"
+  },
+  {
+   "name": "all of them, the liquid at 300 K, its error",
+   "value": "0.40",
+   "unit": "%"
+  },
+  {
+   "name": "the final law beside real water, the liquid at 300 K",
+   "value": "1.04",
+   "unit": "%"
+  },
+  {
+   "name": "the final law beside real water, the liquid at 300 K, its error",
+   "value": "0.22",
+   "unit": "%"
+  },
+  {
+   "name": "what they leave, the liquid at 300 K",
+   "value": "0.10",
+   "unit": "%"
+  },
+  {
+   "name": "what they leave, the liquid at 300 K, its error",
+   "value": "0.46",
+   "unit": "%"
+  },
+  {
+   "name": "sets of more than three waters, ice at 240 K",
+   "value": "-0.32",
+   "unit": "%"
+  },
+  {
+   "name": "sets of more than three waters, ice at 240 K, its error",
+   "value": "0.06",
+   "unit": "%"
+  },
+  {
+   "name": "the noise of the solved triples that the map is formed on, ice at 240 K",
+   "value": "0.04",
+   "unit": "%"
+  },
+  {
+   "name": "the noise of the solved triples that the map is formed on, ice at 240 K, its error",
+   "value": "0.10",
+   "unit": "%"
+  },
+  {
+   "name": "a wider space for the pair's pull on the arms, ice at 240 K",
+   "value": "0.10",
+   "unit": "%"
+  },
+  {
+   "name": "a water's own stretch and bend together, ice at 240 K",
+   "value": "0.02",
+   "unit": "%"
+  },
+  {
+   "name": "a water's own stretch and bend together, ice at 240 K, its error",
+   "value": "0.04",
+   "unit": "%"
+  },
+  {
+   "name": "a wider space for the pull of three past second order, ice at 240 K",
+   "value": "-0.01",
+   "unit": "%"
+  },
+  {
+   "name": "a wider space for the pull of three past second order, ice at 240 K, its error",
+   "value": "0.01",
+   "unit": "%"
+  },
+  {
+   "name": "the far pull of three past 14 bohr, and four waters' own far pull, ice at 240 K",
+   "value": "0.06",
+   "unit": "%"
+  },
+  {
+   "name": "the walk's own error, ice at 240 K",
+   "value": "-0.08",
+   "unit": "%"
+  },
+  {
+   "name": "the walk's own error, ice at 240 K, its error",
+   "value": "0.08",
+   "unit": "%"
+  },
+  {
+   "name": "all of them, ice at 240 K",
+   "value": "-0.19",
+   "unit": "%"
+  },
+  {
+   "name": "all of them, ice at 240 K, its error",
+   "value": "0.15",
+   "unit": "%"
+  },
+  {
+   "name": "the final law beside real water, ice at 240 K",
+   "value": "-0.69",
+   "unit": "%"
+  },
+  {
+   "name": "the final law beside real water, ice at 240 K, its error",
+   "value": "0.09",
+   "unit": "%"
+  },
+  {
+   "name": "what they leave, ice at 240 K",
+   "value": "-0.88",
+   "unit": "%"
+  },
+  {
+   "name": "what they leave, ice at 240 K, its error",
+   "value": "0.17",
+   "unit": "%"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, what the misses are made of",
+  "label": "by hand"
+ }
+}

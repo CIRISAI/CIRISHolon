@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.past.walked.misses.led_to.next",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.walked.misses"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.past.next"
+ },
+ "because": "The largest part read there of what the law leaves out is the noise of the triples that its map is formed on, and the next form has that map formed again on every triple that is solved."
+}

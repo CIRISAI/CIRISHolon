@@ -1,0 +1,248 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.past.heats",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T08:53:45+00:00",
+ "says": "Loose waters are not why the heats of the kernel's final law stand low. With every loose water laid back a molecule leaves the liquid at 300 K for 43.42 ± 0.05 kJ/mol, and real water for 43.91. Slabs that keep their loose waters gave 43.38 ± 0.07. The heat capacity from 280 to 360 K is 3,970 ± 50 J/(kg K), and real water's is 4,187.",
+ "about": {
+  "what": "model",
+  "name": "what a molecule takes to leave the liquid of the kernel's final law, read on slabs with every loose water laid back, and that liquid's heat capacity"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5, and no number of real water enters it or a walk. The walks are the spread walk's, by coins at a step of 5 fs, of rigid molecules in slabs with two free faces. Real water's numbers are of its reference equations at 1 atm. A slab of the liquid begins at 500 K, and some of its waters leave it there. Here each of them is put back on the slab's face after that start, in slabs of 1,200 waters and of 600. A reading is of four walks of 100 ps, read past 40, and of five for the 600 at 360 K. No faces is twice the thick slab less the thin one. At 280 and 360 K a molecule leaves for 44.08 ± 0.06 and 41.03 ± 0.05, beside 44.04 ± 0.04 and 41.00 ± 0.09 with the loose waters kept and 44.76 and 41.27 in real water. The three move by no more than 0.04. The heat capacity was 3,970 ± 70. What lacks at 300 K is 0.49 kJ/mol, and the walk's own error is 0.35 ± 0.07 of it by springs. At 360 K it is 0.24, and the walk's is 0.30 ± 0.08. That error is read in slabs of 600, and it is taken to be the whole liquid's. How much of the heat capacity's miss is the walk's is not read, for no ring at 280 K has its loose waters laid back. At 360 K waters leave these slabs again, in the mean 0.24 of 600 and 0.53 of 1,200. The logs stand on the branches of the runs, and no gate of this tree reads them. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ce6f72e8dfe62262a5c7a7aae9420eb20c878ecf79217cb478973a6727842487"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/PAST_THREE_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a005e2feac0d3684bafa199de6f1ecbd73bdbfb59c5d543cf62171672fb8ebac"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 study/forward/kernel.tiers_up/evidence/past_three_slabs.json"
+   },
+   "how": "the walks one by one, line by line"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "5cf650e854b35cc4cb432b4925989423e67a87b5",
+     "path": "study/forward/kernel.tiers_up/recount.mjs",
+     "at": "sha256 2f00a0ba0f9ea6a19c12e017086b1660b63c5268159dfa95e7657ca16728d955"
+    }
+   },
+   "how": "the program that forms the tables again: all 182 of its lines stand in the record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 5cf650e854b35cc4cb432b4925989423e67a87b5 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that holds the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law, whose rows hold each part of the answer apart"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the walk's module, held to its referee"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "04721bc2d876e658ed41a98ec846712ebc6d120f",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "k280_1, k280_2, k280_3, k280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-55"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b6048f5f9e7bd525b525ce418c9cd28770473e0d",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "k300_1, k300_2, k300_3, k300_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-33"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79b658db001189b5691de41e6c04243f10947279",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "k360_1, k360_2, k360_3, k360_4, k360_5"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-37"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ea3b2aabb48a4eb692f2d4fb150da193ab1ce8f1",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "K280_1, K280_2, K280_3, K280_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-35"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "977af6a66072c0cabb860fa6b0acb3e990221f8d",
+     "path": "engine/kernel/water_runs/crowd/loose/out",
+     "at": "K300_1, K300_2, K300_3, K300_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-24"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "79b658db001189b5691de41e6c04243f10947279",
+     "path": "engine/kernel/water_runs/crowd/loose/out_thick",
+     "at": "K360_1, K360_2, K360_3, K360_4"
+    }
+   },
+   "how": "the walks' logs, on the branch claude/water-runs-37"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.past.walk"
+   },
+   "how": "the walk's own error"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.walked.heats"
+   },
+   "how": "the same heats by slabs that keep their loose waters"
+  }
+ ],
+ "wrong_if": "Further slabs of this law with every loose water laid back give one of the three heats of leaving off by three of its errors, or reach real water's.",
+ "numbers": [
+  {
+   "name": "the heat of leaving at 280 K",
+   "value": "44.08",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 280 K, its error",
+   "value": "0.06",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 280 K, real water",
+   "value": "44.76",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 300 K",
+   "value": "43.42",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 300 K, its error",
+   "value": "0.05",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 300 K, real water",
+   "value": "43.91",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K",
+   "value": "41.03",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K, its error",
+   "value": "0.05",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat of leaving at 360 K, real water",
+   "value": "41.27",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "the heat capacity from 280 to 360 K",
+   "value": "3970",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the heat capacity from 280 to 360 K, its error",
+   "value": "50",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "the heat capacity, real water",
+   "value": "4187",
+   "unit": "J/(kg K)"
+  },
+  {
+   "name": "what lacks at 300 K",
+   "value": "0.49",
+   "unit": "kJ/mol"
+  },
+  {
+   "name": "what lacks at 360 K",
+   "value": "0.24",
+   "unit": "kJ/mol"
+  }
+ ],
+ "native": {
+  "id": "PAST_THREE_RESULTS.md, slabs with no loose water",
+  "label": "the heats"
+ }
+}

@@ -1,1 +1,2 @@
 ge_v430_1: vii, 588 waters, 430 K, 5.07 GPa, a 3.311 c 3.311, 7 x 7 x 6 x 1, seed 1, 1.25 fs, spread, settled 3 ps
+   1.0 ps  walls 5.072 sides 4.843 GPa  1.6444 g/cm3  gap 18.246 A  V -38.949 wall 0.522 K 2.297 E -25.404 kJ/mol  424.3 K  far 0.1005 A2 turn 0.933  Vs-V 2.338 phi 0.080  springs 370 110 203 203  widths 5.1671e-4 1.3701e-2 4.9650e-3 7.4512e-3  heats 426.2 431.7 426.7 427.5  shifts 1.1 -2.9 -1.7 -1.7  460 s

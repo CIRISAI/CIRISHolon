@@ -1,1 +1,2 @@
 gh_l480_1: liquid, 588 waters, 480 K, 5.07 GPa, a 3.32 c 3.32, 7 x 7 x 6 x 1, seed 1, 2.5 fs, spread, settled 3 ps
+   1.0 ps  walls 5.045 sides 4.805 GPa  1.4988 g/cm3  gap 19.340 A  V -34.844 wall 0.526 K 1.825 E -20.520 kJ/mol  475.1 K  far 11.9982 A2 turn 0.009  Vs-V 1.837 phi 0.044  springs 378 98 162 171  widths 4.6377e-4 1.2563e-2 4.5364e-3 6.8506e-3  heats 474.8 483.0 479.8 482.4  shifts 1.8 -3.7 -3.3 -5.9  316 s

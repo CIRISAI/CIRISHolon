@@ -1,1 +1,4 @@
 c2_500_42: front, 1176 waters, 500 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 42, 2.5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.584 sides NaN GPa  middle 1.5391 layers 1.5327 g/cm3  height 40.815 A  -39.603 kJ/mol  505.5 K  order 0.69 0.94 0.94 0.93 0.88 0.58 0.14 0.14 0.13 0.14  heats 245/199 255/204 307/244 374/323 478/422 586/530 679/651 822/771 863/826 893/871  shifts   374 s
+   2.0 ps  walls 5.166 sides NaN GPa  middle 1.5703 layers 1.5642 g/cm3  height 39.836 A  -39.049 kJ/mol  498.8 K  order 0.74 0.92 0.93 0.91 0.83 0.52 0.10 0.12 0.14 0.20  heats 275/242 306/248 334/294 387/358 475/442 575/553 644/651 702/729 724/769 777/804  shifts   433 s
+   3.0 ps  walls 4.814 sides NaN GPa  middle 1.5307 layers 1.5257 g/cm3  height 40.231 A  -39.345 kJ/mol  503.2 K  order 0.73 0.92 0.94 0.91 0.90 0.50 0.21 0.06 0.12 0.16  heats 318/287 335/303 364/343 416/384 467/452 545/556 630/621 672/692 699/694 759/748  shifts   501 s

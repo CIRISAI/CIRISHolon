@@ -5,3 +5,4 @@ v15_260: front6, 960 waters, 260 K, 1.5 GPa, a 6.1337 c 5.651, 4 x 4 x 3 x 2, se
    4.0 ps  walls 1.337 sides NaN GPa  middle 1.3330 layers NaN g/cm3  height 34.315 A  -46.175 kJ/mol  260.9 K  order 0.25 0.60 0.62 0.52 0.30 0.14 0.10 0.10 0.08 0.11  314 s
    5.0 ps  walls 1.381 sides NaN GPa  middle 1.3428 layers NaN g/cm3  height 34.102 A  -46.239 kJ/mol  259.3 K  order 0.24 0.59 0.57 0.61 0.31 0.20 0.08 0.03 0.08 0.08  349 s
    6.0 ps  walls 1.416 sides NaN GPa  middle 1.3484 layers NaN g/cm3  height 33.961 A  -46.309 kJ/mol  259.8 K  order 0.21 0.49 0.58 0.55 0.29 0.14 0.08 0.11 0.07 0.11  385 s
+   7.0 ps  walls 1.456 sides NaN GPa  middle 1.3479 layers NaN g/cm3  height 33.827 A  -46.282 kJ/mol  258.3 K  order 0.17 0.54 0.64 0.62 0.40 0.16 0.08 0.09 0.08 0.06  421 s

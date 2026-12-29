@@ -1029,6 +1029,21 @@ cargo run -q --release -p holon-kernel-ref --example pin5h 2>/dev/null >/dev/nul
   && ok "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)" \
   || no "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5h; cd kernel; sha256sum -c pins5h.sha256; node gate5h.mjs --no-cost)"
 
+# S6a (2026-12-29, build mode; kernel/briefs/TOW.md): the tow. Steam rises and denser water sinks from one layer of
+# the cube's composites to the next, and their mass now takes its share of its layer's motion along. S5h's beat left
+# that motion behind, and a film of water over the ice ran to 4,682 m/s. A build, with no stake
+# (kernel/S6A_RESULTS.md; standard/registry/kernel.slip_tow.json). The referee's own tests are in the holon-kernel-ref
+# tests above. pin6a writes pins6a.json again; pins6a.sha256 holds it, the fragments and the module, kernel_s6a.wasm,
+# which kernel/build_s6a.sh builds: S5h's fragments with src_s6a/9h_beat5.wat in place of S5h's, 303,909 bytes, 1,449
+# pages. gate6a.mjs reads five tests: the records by bits, the ledgers from memory, the tow by the gate's own whole
+# numbers with all else S5h's by bits, the film of the page's Triple point, and six of S5h's own tests on this module.
+cargo run -q --release -p holon-kernel-ref --example pin6a 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins6a.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate6a.mjs --no-cost 2>/dev/null | grep -q '^S6a kernel gates: 5/5 (182 records)'); } \
+  && ok "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6a; cd kernel; sha256sum -c pins6a.sha256; node gate6a.mjs --no-cost)"
+
 # The sheet in counts (2026-12-26, build mode; kernel/briefs/COUNTED.md): the nuclei's counts heard at the places that
 # the sheet is made from, one free energy added for the fluid and one for ice, and the readings moved by their slopes.
 # No new kernel text and no new module: build_s5n.sh lays the count past a law's last page, and with no argument it
@@ -1791,15 +1806,18 @@ fi
 # or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
 # for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
 # reads the same cells at every run.
-# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s5h.wasm. smoke-waters.mjs, which
+# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s6a.wasm. smoke-waters.mjs, which
 # smoke.mjs runs, reads that module and both sheets against their sources, forms waters.js again, reads the beats
 # against the single ticks, and reads the page's words and its side by side against waters.js. It walks the own water's
 # molecules on the page's copy of kernel/kernel_s5g.wasm: a box of the liquid and one of steam hold the cell's heat and
 # weight, and keep their energy with the bath off; every state the page shows is one that was run
 # (kernel/water_runs/page/own_runs.txt); and steam too thin for the module's box falls to the model with the page's
 # words. The air's pairs, solved from the electrons in an outside program and on trial, give the 72 places and the second
-# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). The planted faults
-# are kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
+# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). It plays every scene
+# of both waters from a pool that has the page's push, through all of its steps; presses Freeze and then Boil on one
+# cube, by the page's own functions; and reads the white on the water: froth never moves the water, by the kernel's
+# digest, a hard pull whitens most of the surface and the page's push none of it. The planted faults are
+# kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 85 in all): an element
 #     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time

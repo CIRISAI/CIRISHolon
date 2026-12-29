@@ -1,5 +1,6 @@
 //! The beat's referee (`engine/kernel/briefs/CELLS.md`, brief 24, B2 to B8): the sound walked alone at its own tick,
-//! the flow's own passes run once a beat, three looks that give the next beat's length, and the fold.
+//! the flow's own passes run once a beat, three looks that give the next beat's length, and the fold. And S6a's
+//! (`engine/kernel/briefs/TOW.md`, brief 46, T1), which is this beat with the tow of step 8 switched on.
 //!
 //! The kernel's text is typed from this comment. Every line below is one order of `+ − · /`, the square root,
 //! `floor`, `abs` and `N` (nearest, ties to even, B5 of `FLOW.md`); a bracket is a rounding; a sum of three without
@@ -67,9 +68,22 @@
 //! 7. *The pressure.* `wt = (fm + 1)/(2·fm)`. For every composite `Q ← 0.0`; one that was full before the read and is
 //!    full after it: `ms = PT − RP`; `P ← SP + wt·ms`; `PL ← P`; `SL ← SL + ms/h`; `MISS ← ms`, but 0.0 where `seen =
 //!    0`. Every other: `SL ← 0.0`, `MISS ← 0.0`, and its `P` and `PL` stay the read's.
-//! 8. `kick(D)`. `exch(dt)`, `m` times. Where `heat > 0`: `cond(D)` with `$fCap = 0.125·fm`, which is 0.125 again
-//!    after it. `guard`. `time ← time + D`, but `time ← tmax` where the beat ends the span. `ticks += 1`, `beats +=
-//!    1`, `sticks += m`.
+//! 8. `kick(D)`. `exch(dt)`, `m` times. The tow, where it is on. Where `heat > 0`: `cond(D)` with `$fCap =
+//!    0.125·fm`, which is 0.125 again after it. `guard`. `time ← time + D`, but `time ← tmax` where the beat ends the
+//!    span. `ticks += 1`, `beats += 1`, `sticks += m`.
+//!
+//!    *The tow* is off in S5h and on in S6a. What the exchanges move from layer to layer takes its share of the
+//!    motion along the layer with it. `f` is an inner x face with `P = PX`, or an inner y face with `P = PY`; `f⁺`
+//!    and `f⁻` are the same face one layer up and down.
+//!    - Before the first exchange, on the stores as `kick` leaves them, for every `f`: `s = M[b] + M[a]`, one sum of
+//!      two integers; `q[f] = fl(P[f])/fl(s)`, 0.0 where `s` is not over 0.
+//!    - Over the `m` exchanges, in integers, from 0: `U[c]` gains every `Dm` that rises from `c` to the composite
+//!      over it, and every `Mu` of the pair whose lower one is `c`; `W[c]` gains every `Md` of the pair whose upper
+//!      one is `c`. A `Dm` that leaves through the lid counts in neither. So `U` is 0 in the top layer, and `W` in
+//!      the lowest.
+//!    - After the last exchange, for every `f` and for `c = b`, then `c = a`: `X = N(q[f]·fl(U[c]))`; `P[f] −= X`;
+//!      `P[f⁺] += X`; `Y = N(q[f]·fl(W[c]))`; `P[f] −= Y`; `P[f⁻] += Y`. No `q` reads what is laid here, so the
+//!      order is free. `M`, `E` and `PZ` stay as the exchanges leave them.
 //! 9. *The crossing.* A surface that passes from one layer of composites to the next is foreseen from the masses,
 //!    before the looks turn them over. `turned`: a composite was full before the read and is not after it, or is and
 //!    was not. `dtn = f_dt()`, the next beat's tick. `cross`, in seconds, begins infinite and is the least, by `<`,
@@ -125,7 +139,7 @@
 //! along one that is not 0, open first. `f_digest` opens first. `f_fold`, `f_open`, `f_beats` give code 4 with no box
 //! laid. `f_acuity` lays `seen = 0` and `mnext = 1`.
 
-use super::flow::{nn, Flow, Fnv, EMPTY, FACE, FULL, LIM, MMIN, N_ACC, PW, R40, S18, SHARED};
+use super::flow::{nn, Flow, Fnv, Gross, EMPTY, FACE, FULL, LIM, MMIN, N_ACC, PW, R40, S18, SHARED};
 use super::phase::Phases;
 
 /// The least mass over which a face is pushed, kg/m³: `MMIN` units.
@@ -195,9 +209,15 @@ pub struct Cells {
     pub held_base: [i128; 5],
     pub held_count: [i64; 5],
     pub w: Walk,
+    /// S6a's switch: what the slip moves from layer to layer takes its motion along (step 8). It is off in S5h.
+    pub tow: bool,
+    /// `U` and `W` of the last beat with the tow on.
+    pub gross: Gross,
     /// The referee's planted faults (`tests/kernel5h_ref.rs`): 0 none; 1 the walk's last speed for its mean; 2 the
     /// pressure of the last tick for the mean; 3 the read's own push kept in the work (`Q`); 4 a fold that asks no
-    /// likeness of the energies; 5 the crossing not foreseen.
+    /// likeness of the energies; 5 the crossing not foreseen. The tow's (`tests/kernel6a_ref.rs`): 6 the face that an
+    /// amount leaves keeps it; 7 the share by the mass of one composite; 8 the quotients formed after the exchanges;
+    /// 9 the last tick's masses for the beat's; 10 the net of a pair for its gross.
     pub plant: u32,
 }
 
@@ -240,6 +260,14 @@ fn spread<T: Bits>(v: &mut Vec<T>, d: [usize; 3], to: [usize; 3], fold: i32) {
     *v = out;
 }
 
+/// The inner level faces whose upper composite is `a`: the axis (0 x, 1 y), the face, and the composite under it.
+fn level(f: &Flow, a: usize) -> impl Iterator<Item = (usize, usize, usize)> {
+    let (i, j, k) = (a % f.nx, a / f.nx % f.ny, a / f.sz);
+    let x = (i > 0).then(|| (0, a + k * f.ny + j, a - 1));
+    let y = (j > 0).then(|| (1, a + k * f.nx, a - f.nx));
+    x.into_iter().chain(y)
+}
+
 /// `$do!(array, its shape's kind)` over every kept array but the faces' across: 0 a composite's, 1 an x face's, 2 a y
 /// face's, 3 a z face's.
 macro_rules! kept {
@@ -268,6 +296,8 @@ impl Cells {
             held_base: [0; 5],
             held_count: [0; 5],
             w: Walk::default(),
+            tow: false,
+            gross: Gross::default(),
             plant: 0,
         }
     }
@@ -420,6 +450,73 @@ impl Cells {
         }
     }
 
+    /// The slip of a beat (step 8): `m` exchanges at the sound's tick and, with the tow on, what they take along.
+    fn slip(&mut self, m: i32, dt: f64) {
+        if !self.tow {
+            (0..m).for_each(|_| self.flow.exch(dt));
+            return;
+        }
+        let none = Gross { up: vec![0; self.flow.nc], down: vec![0; self.flow.nc] };
+        let mut q = self.quotients();
+        self.flow.gross = Some(none.clone());
+        for _ in 0..m {
+            if self.plant == 9 {
+                self.flow.gross = Some(none.clone());
+            }
+            self.flow.exch(dt);
+        }
+        if self.plant == 8 {
+            q = self.quotients();
+        }
+        self.gross = self.flow.gross.take().unwrap_or(none);
+        if self.plant == 10 {
+            for (up, down) in self.gross.up.iter_mut().zip(&mut self.gross.down[self.flow.sz..]) {
+                let back = (*up).min(*down);
+                (*up, *down) = (*up - back, *down - back);
+            }
+        }
+        self.lay_tow(&q);
+    }
+
+    /// The tow's quotients: each inner level face's momentum over the mass of the two composites beside it.
+    fn quotients(&self) -> [Vec<f64>; 2] {
+        let f = &self.flow;
+        let mut q = [vec![0.0; f.px.len()], vec![0.0; f.py.len()]];
+        for a in 0..f.nc {
+            for (ax, at, b) in level(f, a) {
+                let s = if self.plant == 7 { f.m[a] } else { f.m[b].wrapping_add(f.m[a]) };
+                if s > 0 {
+                    q[ax][at] = [&f.px, &f.py][ax][at] as f64 / s as f64;
+                }
+            }
+        }
+        q
+    }
+
+    /// The tow: the share of each face's momentum that goes with the mass of either composite beside it, up and down.
+    fn lay_tow(&mut self, q: &[Vec<f64>; 2]) {
+        let (f, g, kept) = (&mut self.flow, &self.gross, self.plant == 6);
+        // the faces of one layer, along x and along y
+        let layer = [(f.nx + 1) * f.ny, f.nx * (f.ny + 1)];
+        for a in 0..f.nc {
+            for (ax, at, b) in level(f, a) {
+                let p = if ax == 0 { &mut f.px } else { &mut f.py };
+                for c in [b, a] {
+                    // nothing goes up from the top layer nor down from the lowest, and no mass takes no motion
+                    for (mass, to) in [(g.up[c], at + layer[ax]), (g.down[c], at.wrapping_sub(layer[ax]))] {
+                        if mass != 0 {
+                            let x = nn(&mut f.bad, q[ax][at] * mass as f64);
+                            if !kept {
+                                p[at] = p[at].wrapping_sub(x);
+                            }
+                            p[to] = p[to].wrapping_add(x);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     /// One beat of `m` ticks, under `tmax`.
     fn beat(&mut self, m: i32, tmax: f64) {
         let fm = m as f64;
@@ -479,11 +576,9 @@ impl Cells {
                 }
             }
         }
-        // 8: the push, the slip at the sound's tick, the heat, the guards
+        // 8: the push, the slip at the sound's tick with its tow, the heat, the guards
         self.flow.kick(d);
-        for _ in 0..m {
-            self.flow.exch(dt);
-        }
+        self.slip(m, dt);
         if self.flow.heat > 0.0 {
             self.flow.f_cap = LIM * fm;
             self.flow.cond(d);

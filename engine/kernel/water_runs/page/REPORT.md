@@ -432,6 +432,37 @@ The first run of the faults left one uncaught, an engine that sends its states b
 the check's stop, a byte of the module changed. W9d now bounds the time between states, and W9a reads the digest before the
 module is compiled.
 
+## 14. White water, Boil on the ice that stands, and the kernel with the tow
+
+Two faults of the page were seen on a phone on 29 December 2026, and a third was found beside them. What was wrong and
+what is laid stands in `PAGE_RESULTS.md` ("The page now") and in `S6A_RESULTS.md`. The page runs both waters on
+`kernel_s6a.wasm` from here on.
+
+The falls of section 13 on this module (`shots/falls.txt`):
+
+| the fall of the check, 9 a side, 60° of tilt at once, 24 s | the sheet to 100 MPa: ice, heaviest cell, reads with no state | the table to 1,000 MPa |
+|---|---|---|
+| under 1 g | 100.0%, 6,194 kg/m³, 5,747 | 100.0%, 932 kg/m³, 0 |
+| under 3 g | 100.0%, 12,880 kg/m³, 43,100 | 100.0%, 932 kg/m³, 0 |
+
+The hardest falls reach 300 MPa here. 124 reads found no state, all in cells that held under 1 kg/m³ and none in a cell
+pressed past 70 MPa.
+
+**The runs.** Every step of `lay.sh` but the walks was run on this section's files, some side by side, each as a command
+of its own.
+
+1. `smoke.mjs`, 141 lines (`shots/smoke.txt`); `check.mjs`, green (`shots/check.txt`); `falls.mjs`, the table above.
+2. `plants.mjs`, 83 of 83: 69 in `shots/plants.txt`, and the 14 of the molecules in `shots/plants_w7.txt`.
+3. `t_smoke_plants.mjs`, the six of the 85 that touch a file changed here, 6 of 6 (`shots/cube_port_plants_tow.txt`). The
+   other 79 were not run again; each still finds its place in the changed files.
+4. Chromium, from a server at a phone's and a desktop's size and as one file, the dives and the whole page: green.
+   `browser.cjs` now presses Freeze and then Boil on one pair of cubes and reads the steam. `whole.cjs` waited 90 s for
+   a boil that a folded box gives at once; it now draws nothing while it waits, and waits for the whole box.
+
+The last sentence of the Boil scene and the last clause of W10d were laid after the runs of the faults and the dives. The
+13 faults of the buttons were planted again on the files with them, all 13 caught, and so were run `smoke.mjs`,
+`browser.cjs` and `whole.cjs`. `even.cjs` was not run again: section 13's table was read on the module before the tow.
+
 ## Shown before anything goes on the site
 
 - The page opens on the kernel's own water.
@@ -449,4 +480,3 @@ module is compiled.
 
 - **The swelling.** The own water swells by 62% too much near 300 K. The task: find which term of the law sets it, on the walk.
 - **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.
-- Nothing is on the site, and nothing is on `main`.

@@ -23,10 +23,11 @@ const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'do
 for (const f of [...fs.readdirSync(path.join(ROOT, 'docs/water-cube')).map((x) => `docs/water-cube/${x}`),
   'engine/kernel/kernel_s5g.wasm', 'engine/kernel/water_runs/page/own_runs.mjs', 'engine/kernel/water_runs/page/own_runs.txt', 'engine/kernel/water_runs/page/air.mjs',
   ...fs.readdirSync(path.join(ROOT, 'engine/kernel')).filter((x) => x.endsWith('.mjs')).map((x) => `engine/kernel/${x}`),
-  'engine/kernel/kernel_s5h.wasm', 'engine/kernel/pins5h.sha256', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json', 'engine/kernel/live5h/own/readings.json', 'engine/kernel/live5h/own/widen.json', 'engine/crates/holon-draw-fluid/tests/pictures.txt']) if (!FILES.includes(f) && (!f.endsWith('widen.json') || fs.existsSync(path.join(ROOT, f)))) FILES.push(f);
+  'engine/kernel/kernel_s6a.wasm', 'engine/kernel/pins6a.sha256', 'engine/crates/holon-draw-fluid/src/picture.rs', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json', 'engine/kernel/live5h/own/readings.json', 'engine/kernel/live5h/own/widen.json', 'engine/crates/holon-draw-fluid/tests/pictures.txt']) if (!FILES.includes(f) && (!f.endsWith('widen.json') || fs.existsSync(path.join(ROOT, f)))) FILES.push(f);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cube-smoke-'));
 const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } };
-const run = () => { const r = spawnSync(process.execPath, [path.join(tmp, 'docs/water-cube/smoke.mjs')], { encoding: 'utf8' }); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')) }; };
+// no fault of this list belongs to item 10, the two waters, so that item is read on the clean copy alone
+const run = (...how) => { const r = spawnSync(process.execPath, [path.join(tmp, 'docs/water-cube/smoke.mjs'), ...how], { encoding: 'utf8' }); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')) }; };
 const edit = (f, from, to) => { const p = path.join(tmp, f), s = fs.readFileSync(p, 'utf8'); if (!s.includes(from)) throw new Error(`the plant's text is not in ${f}: ${from}`); fs.writeFileSync(p, s.replace(from, to)); };
 const rebuild = () => { const r = spawnSync(process.execPath, [path.join(tmp, ENG, 'page/build_engine.mjs'), path.join(tmp, 'docs/water-cube/walk-engine.js')], { encoding: 'utf8' }); if (r.status !== 0) throw new Error('the planted engine did not build: ' + r.stderr); };
 let bad = 0;
@@ -236,7 +237,7 @@ for (const [name, want, plant] of PLANTS) {
   if (only && !name.includes(only)) continue;
   if (share && at % Number(share[2]) !== Number(share[1])) continue;
   try { fresh(); plant(); } catch (e) { line(false, `${name}: the fault was not planted (${e.message})`); continue; }
-  const r = run();
+  const r = run('--no-waters');
   const hit = r.fails.some((l) => want.test(l));
   line(r.code === 1 && hit, `${name}: the check fails on its line (${r.fails.length} line(s) failed` + (r.fails.length ? `: ${r.fails.map((l) => l.slice(6, 66)).join(' | ')}` : '') + ')');
 }

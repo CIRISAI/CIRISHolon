@@ -2,11 +2,11 @@
 // water. It answers the same messages and a few more (engine/kernel/live5h/README.md). It sends the numbers of its
 // cells where walk-engine.js sends two drawn pictures: the page draws them with Holon-draw (smooth.js). It is edited
 // by hand, and engine/kernel/live5h/check.mjs checks it against walk-engine.js.
-// The water is the kernel's: this script starts the module (engine/kernel/kernel_s5h.wasm), hands it a water's sheet
+// The water is the kernel's: this script starts the module (engine/kernel/kernel_s6a.wasm), hands it a water's sheet
 // of phases and its six numbers, and changes the water through the module's calls alone. It holds no flow and no
 // reader of the sheet of its own. The flow is a declared model, and the page claims no certified result.
 // It runs in a worker (new Worker('beat-engine.js')) or on the page's thread (self.walkEngine(post, scope)). Its
-// first message is { t: 'init', kernel: <the bytes of kernel_s5h.wasm>, sheet: <the bytes of the water's sheet>,
+// first message is { t: 'init', kernel: <the bytes of kernel_s6a.wasm>, sheet: <the bytes of the water's sheet>,
 // water: <the water's entry of waters.js>, n, T, slice, pace, whole }. A true whole keeps the box from folding.
 'use strict';
 (function (root) {
@@ -25,7 +25,7 @@ function triplesOf(b) {
 // the water's entry of waters.js. pools: how many pools the page has asked for before this one.
 function defineEngine(X, TRIPLE, WATER, pools, postMessage) {
 // The cube on the kernel: the water cube page's controls on the kernel's flow and its beats
-// (engine/kernel/kernel_s5h.wasm, its briefs engine/kernel/briefs/FLOW.md and CELLS.md). The water is the module's.
+// (engine/kernel/kernel_s6a.wasm, its briefs engine/kernel/briefs/FLOW.md, CELLS.md and TOW.md). The water is the module's.
 // Every change to it is one of the module's calls, and what the page reads it reads in the module's own memory, where
 // the brief says each array stands (B1, B2). The page gives a temperature, a pressure, a gravity and a tilt; this
 // file turns them into calls at declared rates:
@@ -73,10 +73,29 @@ const ACC = { outM: 0, lostM: 1, lidM: 2, guard: 6, face: 7, lid: 13 };
 // the words of the flow the page reads and no call returns (FLOW.md B2), in bytes from f_base()
 const W_NX = 12, W_NY = 16, W_OFFC = 44, W_C2MAX = 168, W_PMAX = 176;
 // the beat's readings (f_cell, CELLS.md B8), and the most beats that are asked for in one call
-const C_NEXT = 0, C_FOLD = 3, C_BEATS = 4, C_STICKS = 5, RUN_MAX = 4096;
+const C_NEXT = 0, C_FOLD = 3, C_BEATS = 4, C_STICKS = 5, C_COUR = 6, RUN_MAX = 4096;
 // where the surface passes from one layer of composites to the next: a composite filled to within NEAR of nothing or
 // of all, and moving by more than MOVES of itself a tick, holds the beats at one tick for the LOUD ticks that follow
 const NEAR = 0.2, MOVES = 1e-4, LOUD = 16;
+// THE WHITE OF WATER. Water, steam and ice are clear. Drops in air, bubbles in water and crystals of ice throw light
+// aside at every face they have, and together they are white. The page draws a cell as white as the sizes and the
+// shares below make it, and nothing else is white. These numbers are measured ones, declared here; none is fitted to
+// a picture.
+//   TURNED   of the light that one drop or bubble throws aside, the part that is turned back (1 less the mean cosine,
+//            0.85 for the drops of a cloud); it blocks twice its own shadow (large spheres)
+//   PULL     the pull of water's surface at 300 K, N/m (real water 0.0717, the kernel's own water 0.074 +- 0.003)
+//   WEBER    a drop is torn where the air's push on it passes this many times the pull of its surface
+//   FALL     the speed of the largest raindrops, m/s: a drop is never slower against the air than this
+//   MIST     a drop or a crystal in steam, m
+//   BUBBLE   a bubble in water, m: the largest that the stirring at which froth begins does not tear (Hinze)
+const TURNED = 0.15, PULL = 0.072, WEBER = 12, FALL = 9, MIST = 2e-5, BUBBLE = 2e-3, AIR = 287.05;
+// THE FROTH. The flow holds the air as a pressure, so its water holds no air. It does say where water runs into
+// water: there the energy of the jump of speed is lost to heat, and part of it carries air down.
+//   LIFTS    the part of that energy spent against the lift of the air (4 to 50 in a hundred are measured)
+//   HOLDS    the air's share of froth
+//   RISE     how fast the bubbles rise out of it, m/s
+//   STIRS    water slower than this everywhere makes no froth, m/s, and FROTH_STEP how often the stirring is read
+const LIFTS = 0.1, HOLDS = 0.05, RISE = 0.25, STIRS = 4, FROTH_STEP = 0.25, RHO = 1000;
 
 // X: the module's exports, with the sheet booted (p_boot). One cube at a time lives in a module.
 class Cube {
@@ -104,6 +123,8 @@ class Cube {
     this.src = src; this.names = Object.keys(src); this.slice = new Float64Array(NC);
     this.m32 = new Uint32Array(buf, base + A_FIRST + ARRAYS.indexOf('M') * A_STEP, 2 * NC);
     this.words = new DataView(buf, base);
+    this.faces3 = ['UX', 'UY', 'UZ'].map((nm) => new Float64Array(buf, base + A_FIRST + ARRAYS.indexOf(nm) * A_STEP, A_STEP / 8));
+    this.u = [new Float64Array(NC), new Float64Array(NC), new Float64Array(NC)]; this.froth = new Froth(this);
     F.M = new Float64Array(NC);           // each composite's mass in kg
     F.V = this.V; F.nx = n; F.ny = n; F.nz = n; F.dz = this.dz;
     this.F = F; this.st0 = new Uint8Array(NC); this.phi0 = new Float64Array(NC); this.laid = 0; this.loud = 0;
@@ -134,6 +155,20 @@ class Cube {
     F.pamb = this.pamb; F.g = this.gz; F.fold = X.f_cell(C_FOLD); F.lastOff = this.words.getInt32(W_OFFC, true);
     this.stale = false; return F;
   }
+  // Each composite's speed along x, y and z, m/s: the mean of its two faces'. A folded box holds one slice and has no
+  // motion across the fold.
+  speeds() {
+    const n = this.n, nx = this.words.getInt32(W_NX, true), ny = this.words.getInt32(W_NY, true), [UX, UY, UZ] = this.faces3, [u, v, w] = this.u;
+    for (let k = 0, c = 0; k < n; k++) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++, c++) {
+      const a = nx === 1 ? 0 : i, b = ny === 1 ? 0 : j, x = (k * ny + b) * (nx + 1) + a, y = (k * (ny + 1) + b) * nx + a, z = (k * ny + b) * nx + a;
+      u[c] = nx === 1 ? 0 : 0.5 * ((i ? UX[x] : 0) + (i < n - 1 ? UX[x + 1] : 0));
+      v[c] = ny === 1 ? 0 : 0.5 * ((j ? UY[y] : 0) + (j < n - 1 ? UY[y + nx] : 0));
+      w[c] = 0.5 * ((k ? UZ[z] : 0) + (k < n - 1 ? UZ[z + nx * ny] : 0));
+    }
+    return this.u;
+  }
+  // no water of the last beat was faster than this, m/s (cour: the most of a composite crossed in a tick)
+  get fastest() { return this.X.f_cell(C_COUR) * this.dz / this.X.f_dt(); }
   get time() { return this.X.f_time(); }
   get beats() { return this.X.f_cell(C_BEATS); }
   get ticks() { return this.X.f_cell(C_STICKS); }
@@ -230,7 +265,10 @@ class Cube {
     const X = this.X, w0 = performance.now(); let n = 0;
     while (X.f_time() < t) {
       const w1 = performance.now(), room = budgetMs - (w1 - w0); if (n && room <= 0) break;
-      const many = budgetMs === Infinity ? RUN_MAX : this.beatMs > 0 ? Math.max(1, Math.min(RUN_MAX, Math.floor(room / this.beatMs))) : 1, made = this.step(t, many); if (!made) break;
+      const most = budgetMs === Infinity ? RUN_MAX : this.beatMs > 0 ? Math.max(1, Math.min(RUN_MAX, Math.floor(room / this.beatMs))) : 1;
+      // while the water is fast a run is a quarter second at most, froth or none, so that the froth sees each crash
+      const many = this.fastest < STIRS ? most : Math.max(1, Math.min(most, Math.floor(FROTH_STEP / X.f_next()))), made = this.step(t, many); if (!made) break;
+      this.froth.go();
       n += made; const each = (performance.now() - w1) / made; this.beatMs = this.beatMs > 0 ? 0.8 * this.beatMs + 0.2 * each : each;
     }
     return n;
@@ -327,6 +365,124 @@ class Cube {
   digest() { return BigInt.asUintN(64, this.X.f_digest()).toString(16).padStart(16, '0'); }
 }
 
+// The froth on the water: for each column of the cube, the metres of air held in the water under its surface. It is the
+// picture's: the kernel's water neither knows of it nor feels it.
+//   Where water runs into water at a face, the composite that takes it in shares its speed, and half the mass that
+//   came in times the square of the jump is lost to heat (the donor-cell rule: FLOW.md B6). The jump is read after
+//   each composite's own slope of speed, so that a smooth swing has none and a crash has all of it.
+//   The loss in a column's top composite and the two over and under it, a square metre, is the stirring there. It
+//   breaks the surface where it can lift the water against its weight and its surface's pull at one and the same size:
+//   over (g^5 PULL / RHO)^(1/4), 1.6 W/kg at 1 g. What is over that spends LIFTS of itself on carrying air down.
+//   A layer of froth that holds a metres of air is a / HOLDS deep, and holding it there costs RHO g a^2 / (2 HOLDS).
+//   The bubbles rise out at RISE. The top water's level motion carries the froth along and gathers it.
+class Froth {
+  constructor(cube) {
+    const n = cube.n, SZ = n * n, NC = SZ * n;
+    this.cube = cube; this.t = cube.time; this.air = new Float32Array(SZ); this.next = new Float64Array(SZ); this.some = false;
+    this.lost = new Float64Array(NC); this.slope = [new Float64Array(NC), new Float64Array(NC), new Float64Array(NC)]; this.mass = new Float64Array(NC); this.top = new Int32Array(SZ);
+    // of the thrown water in each composite: 0 none seen, 1 on its way through, 2 through; how far its head and its tail
+    // are, in parts of the way across; and the part between the two
+    this.way = new Uint8Array(NC); this.was = new Uint8Array(NC); this.head = new Float32Array(NC); this.tail = new Float32Array(NC); this.seen = new Float32Array(NC);
+  }
+  // the pull down that the water feels, m/s2: weight and push together
+  get weight() { const c = this.cube; return Math.max(Math.hypot(c.gx, c.gy, c.gz), 0.05 * G0); }
+  // after a run of beats: the froth goes on by the time that passed
+  go() {
+    const c = this.cube, D = c.time - this.t, nx = c.words.getInt32(W_NX, true), ny = c.words.getInt32(W_NY, true);
+    if (nx !== c.n || ny !== c.n) { this.t = c.time; if (this.some) { this.air.fill(0); this.some = false; } this.way.fill(0); this.seen.fill(0); return; }
+    if (D < 0.8 * FROTH_STEP) return;
+    this.t = c.time; this.fly(D);
+    if (this.some || c.fastest >= STIRS) this.step(D);
+  }
+  // Thrown water is seen as far as its own speed has brought it. In each beat the flow hands on a part of all the water
+  // of a composite, so a little of it runs ahead by a composite a beat, whatever its speed; and in the air a hundred
+  // thousandth of water is seen already. So each composite with thrown water keeps a head and a tail. The head sets out
+  // where water comes in from a composite that is crossed, at the height the water stands at there, and goes at the
+  // speed of the fastest face. The tail sets out when less than half as fast a stream follows. What lies between the
+  // two is seen, and the next composite has its share only when the head is through.
+  fly(D) {
+    const c = this.cube, n = c.n, n1 = n + 1, SZ = n * n, NC = SZ * n, { ST, SET, FL, FI } = c.src, [UX, UY, UZ] = c.faces3, { way, was, head, tail, seen } = this, X = D / c.dx, Z = D / c.dz;
+    was.set(way);
+    for (let q = 0, k = 0; k < n; k++) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++, q++) {
+      const st = ST[q], d = FL[q] + FI[q];
+      if (st === EMPTY) { way[q] = 0; seen[q] = 0; continue; }
+      if (st === FULL || SET[q] || d >= 0.5) { way[q] = 2; head[q] = 1; tail[q] = 0; seen[q] = 1; continue; }
+      const x = (k * n + j) * n1 + i, y = (k * n1 + j) * n + i, z = (k * n + j) * n + i;
+      const a = i ? UX[x] * X : 0, b = i < n - 1 ? -UX[x + 1] * X : 0, e = j ? UY[y] * X : 0, f = j < n - 1 ? -UY[y + n] * X : 0, g = k ? UZ[z] * Z : 0, h = k < n - 1 ? -UZ[z + SZ] * Z : 0;   // the way made in, through each face
+      const goes = Math.max(Math.abs(a), Math.abs(b), Math.abs(e), Math.abs(f), Math.abs(g), Math.abs(h));
+      let comes = 0; if (was[q - 1] === 2) comes = a; if (was[q + 1] === 2 && b > comes) comes = b; if (was[q - n] === 2 && e > comes) comes = e; if (was[q + n] === 2 && f > comes) comes = f; if (h > comes && was[q + SZ] === 2) comes = h;
+      const under = g > comes && was[q - SZ] === 2; if (under) comes = g;
+      if (!way[q]) {
+        if (!(comes > 0)) { seen[q] = 0; continue; }
+        way[q] = 1; tail[q] = 0; head[q] = under && SET[q - SZ] ? FL[q - SZ] + FI[q - SZ] - 1 : 0;
+      }
+      head[q] = Math.min(1, head[q] + goes); if (head[q] >= 1) way[q] = 2;
+      const late = goes - 2 * comes; tail[q] = Math.max(0, tail[q] + (late > 0 ? late : -comes));
+      if (tail[q] >= 1) { way[q] = 0; seen[q] = 0; } else seen[q] = Math.max(0, head[q] - tail[q]);
+    }
+  }
+  step(D) {
+    const c = this.cube, n = c.n, SZ = n * n, NC = SZ * n, m = c.m32, k40 = R40 * c.V, { mass, top, air, next } = this, { ST, SET, FL, FI } = c.src;
+    for (let q = 0; q < NC; q++) mass[q] = (m[2 * q] + m[2 * q + 1] * W32) * k40;
+    const u = c.speeds(), g = this.weight, fast = c.fastest >= STIRS;
+    // the top of the water in each column, as the flow's own top face finds it
+    for (let q = 0; q < SZ; q++) { let a = NC - SZ + q; while (a >= 0 && !(ST[a] !== EMPTY && (ST[a] === FULL || SET[a]) && FL[a] + FI[a] >= 0.05)) a -= SZ; top[q] = a; }
+    if (fast) this.jumps(u);
+    // the froth goes with the top water: what leaves a column comes to the one beside it
+    let most = 0; for (let q = 0; q < SZ; q++) if (top[q] >= 0) most = Math.max(most, Math.abs(u[0][top[q]]) + Math.abs(u[1][top[q]]));
+    const parts = Math.max(1, Math.ceil(most * D / (0.9 * c.dx)));
+    for (let p = 0; p < parts; p++) {
+      const by = D / parts / c.dx;
+      for (let q = 0; q < SZ; q++) next[q] = air[q];
+      for (let a = 0; a < 2; a++) for (let q = 0; q < SZ; q++) {
+        if ((a ? (q / n) | 0 : q % n) === n - 1) continue;
+        const r = q + (a ? n : 1); if (top[q] < 0 || top[r] < 0) continue;
+        const v = 0.5 * (u[a][top[q]] + u[a][top[r]]), f = v * by * (v > 0 ? air[q] : air[r]); next[q] -= f; next[r] += f;
+      }
+      for (let q = 0; q < SZ; q++) air[q] = next[q] > 0 ? next[q] : 0;
+    }
+    const starts = Math.pow(g ** 5 * PULL / RHO, 0.25), area = c.dx * c.dx, W = this.lost, out = HOLDS * RISE * Math.sqrt(g / G0) * D; let some = false;
+    for (let q = 0; q < SZ; q++) {
+      const a = top[q]; let h = air[q] - out; if (!(h > 0)) h = 0;
+      if (a < 0 || FI[a] > FL[a]) h = 0;   // no water here, or ice on top of it
+      else if (fast && (a + SZ < NC || FL[a] < 0.999)) {
+        const up = a + SZ < NC ? a + SZ : -1, dn = a >= SZ ? a - SZ : -1;
+        const over = (W[a] + (up >= 0 ? W[up] : 0) + (dn >= 0 ? W[dn] : 0) - starts * (mass[a] + (dn >= 0 ? mass[dn] : 0))) / area;
+        if (over > 0) h = Math.min(HOLDS * c.dz, Math.sqrt(h * h + 2 * HOLDS * LIFTS * over * D / (RHO * g)));
+      }
+      air[q] = h; if (h > 1e-6) some = true;
+    }
+    this.some = some;
+  }
+  // the energy lost each second where water runs into water, W, in the composite that takes it in
+  jumps(u) {
+    const c = this.cube, n = c.n, SZ = n * n, NC = SZ * n, M = this.mass, W = this.lost, S = this.slope, [UX, UY, UZ] = c.faces3, n1 = n + 1;
+    W.fill(0);
+    for (let a = 0; a < 3; a++) {
+      const st = a === 0 ? 1 : a === 1 ? n : SZ, edge = a === 2 ? c.dz : c.dx;
+      for (let b = 0; b < 3; b++) { const v = u[b], s = S[b];
+        for (let q = 0; q < NC; q++) {
+          if (!(M[q] > 0)) { s[q] = 0; continue; }
+          const at = a === 0 ? q % n : a === 1 ? ((q / n) | 0) % n : (q / SZ) | 0, x = v[q];
+          // a wall gives the speed back: turned round along the wall's own axis, as it is along the others
+          let lo, hi;
+          if (at === 0) lo = a === b ? -x : x; else if (M[q - st] > 0) lo = v[q - st]; else { s[q] = 0; continue; }
+          if (at === n - 1) hi = a === b ? -x : x; else if (M[q + st] > 0) hi = v[q + st]; else { s[q] = 0; continue; }
+          const p = x - lo, r = hi - x; s[q] = p * r <= 0 ? 0 : Math.abs(p) < Math.abs(r) ? p : r;
+        }
+      }
+      for (let q = 0; q < NC; q++) {
+        const i = q % n, j = ((q / n) | 0) % n, k = (q / SZ) | 0; if ((a === 0 ? i : a === 1 ? j : k) === n - 1) continue;
+        const d = q + st; if (!(M[q] > 0 && M[d] > 0)) continue;
+        const un = a === 0 ? UX[(k * n + j) * n1 + i + 1] : a === 1 ? UY[(k * n1 + j + 1) * n + i] : UZ[d]; if (un === 0) continue;
+        let jump = 0; for (let b = 0; b < 3; b++) { const x = (u[b][d] - 0.5 * S[b][d]) - (u[b][q] + 0.5 * S[b][q]); jump += x * x; }
+        W[un > 0 ? d : q] += 0.5 * Math.abs(un) / edge * M[un > 0 ? q : d] * jump;
+      }
+    }
+    return W;
+  }
+}
+
 // What the page draws of a cell. A cell at the water's surface is drawn with its dense part lying in its lower share.
 // A partly frozen cell says how much ice it holds, not where the ice is. Where such a cell stands alone between a
 // neighbour that is all ice and one that is all liquid, it holds the edge of the ice: its ice lies against the icy
@@ -339,35 +495,43 @@ const MUSH_LO = 0.001, MUSH_HI = 0.999;
 function makeFields(nx, ny, nz) {
   const NC = nx * ny * nz;
   return { nx, ny, nz, cd: new Float32Array(NC), clf: new Float32Array(NC), cdir: new Int8Array(NC), clay: new Uint8Array(NC),
-    csa: new Float32Array(NC), chz: new Float32Array(NC), chi: new Float32Array(NC), cbub: new Float32Array(NC) };
+    mist: new Float32Array(NC), thrown: new Float32Array(NC), bubs: new Float32Array(NC) };
 }
 
-// S: the engine's cells { nx, ny, nz, V, g, M, T, FL, FI, FV, XV, XI, ST, SET, ICE }
+// S: the engine's cells { nx, ny, nz, V, g, dx, p, M, T, FL, FI, FV, XV, XI, ST, SET, ICE }, their speeds u and the
+// froth's air, and the part of each cell that its thrown water has reached
 // A state for the page's picture: LANES numbers a cell, each for all cells, x fastest, then y, then z (z is up), as
 // Holon-draw's smoother reads them (engine/crates/holon-draw-fluid): the liquid's and the ice's share of the cell; its
-// temperature in K, 0 where it holds no water; the haze of its vapour; a cloud of drops; a cloud of ice crystals; the
-// vapour inside its liquid; and how its parts lie: 1 where the dense part lies in the lower share, plus twice the
-// ice's side (0 none, else 1 to 6 for the low and the high side along x, y and z).
+// temperature in K, 0 where it holds no water; how white the drops and the crystals in its steam make it; how white the
+// water thrown into its air makes it; the metres of air in the froth of its column; how white the steam's bubbles in
+// its water make it; and how its parts lie: 1 where the dense part lies in the lower share, plus twice the ice's side
+// (0 none, else 1 to 6 for the low and the high side along x, y and z).
+//   How white: the share of the light that a layer as deep as the cell is wide throws back, from 0 to 1. Spheres of
+//   size d that fill the share f of a layer L deep turn w = 3/4 (3 TURNED f (1 - f) L / d) of the light, one after
+//   another, and the layer throws back w / (1 + w) of it. A cell 105 m wide is half white with 6 parts of mist in ten
+//   million, 6 of bubbles in 100,000, or 4 of drops at 20 m/s in 100,000.
 const LANES = 8;
 function pack(S, B, o) {
   profiles(S, B);
-  const { cd, clf, cdir, clay, csa, chz, chi, cbub } = B, NC = cd.length, { T, ST } = S;
+  const { cd, clf, cdir, clay, mist, thrown, bubs } = B, NC = cd.length, SZ = B.nx * B.ny, { T, ST } = S;
   for (let c = 0; c < NC; c++) {
     const d = cdir[c]; o[c] = cd[c] * clf[c]; o[NC + c] = cd[c] * (1 - clf[c]); o[2 * NC + c] = ST[c] === EMPTY ? 0 : T[c];
     o[7 * NC + c] = clay[c] + 2 * (d === 0 ? 0 : d < 0 ? -2 * d - 1 : 2 * d);
   }
-  o.set(csa, 3 * NC); o.set(chz, 4 * NC); o.set(chi, 5 * NC); o.set(cbub, 6 * NC);
+  o.set(mist, 3 * NC); o.set(thrown, 4 * NC); o.set(bubs, 6 * NC);
+  for (let k = 0; k < B.nz; k++) o.set(S.air, 5 * NC + k * SZ);
 }
 // each cell's dense share (cd), the liquid's part of it (clf), and whether that dense part lies in the cell's lower
 // share (clay). The page's zoom reads them too (cells).
 function profiles(S, B) {
-  const { nx, ny, nz } = B, SZ = nx * ny, { M, T, FL, FI, FV, PHI, XV, XI, ST, SET, ICE } = S, V = S.V, grav = S.g > 0;
-  const { cd, clf, cdir, clay, csa, chz, chi, cbub } = B;
-  // each cell: its dense share, the liquid's part of that, whether the dense part lies in the lower share, and what
-  // its vapour space shows
+  const { nx, ny, nz } = B, SZ = nx * ny, { T, FL, FI, FV, ST, SET, ICE } = S, grav = S.g > 0;
+  const { cd, clf, cdir, clay, mist, thrown, bubs } = B, [ux, uy, uz] = S.u, deep = 0.75 * 3 * TURNED * S.dx, white = (x) => { const w = deep * x; return w / (1 + w); };
+  // each cell: its dense share, the liquid's part of that, whether the dense part lies in the lower share, and how
+  // white it is
   for (let c = 0; c < SZ * nz; c++) {
     const st = ST[c];
-    if (st === EMPTY) { cd[c] = 0; clf[c] = 1; clay[c] = 0; csa[c] = 0; chz[c] = 0; chi[c] = 0; cbub[c] = 0; continue; }
+    mist[c] = 0; thrown[c] = 0; bubs[c] = 0;
+    if (st === EMPTY) { cd[c] = 0; clf[c] = 1; clay[c] = 0; continue; }
     const fl = FL[c] < 1 ? FL[c] : 1, fi = FI[c] < 1 ? FI[c] : 1; let d = fl + fi; if (d > 1) d = 1;
     cd[c] = d; clf[c] = d > 0 ? fl / (fl + fi) : 1;
     const k = (c / SZ) | 0, up = c + SZ, dn = c - SZ;
@@ -379,13 +543,10 @@ function profiles(S, B) {
       lay = above && below ? 1 : 0;
     }
     clay[c] = lay;
-    const rho = M[c] / V, rv = rho * XV[c], rdrop = rho * (1 - XV[c] - XI[c]), rice = rho * XI[c];
-    csa[c] = FV[c] > 0 ? Math.min(1, 0.3 * Math.log10(1 + 10 * rv)) : 0;
-    let hz = 0, hi = 0;
-    if (st === FULL && !lay && FV[c] > 0.5) { const s = Math.min(1, (FV[c] - 0.5) / 0.3); hz = s * Math.min(1, 0.3 * Math.log10(1 + 1000 * rdrop)); hi = s * Math.min(1, 0.3 * Math.log10(1 + 1000 * rice)); }
-    if (st === UNDER && !lay && d < 0.22) hz = Math.max(hz, Math.min(0.5, 2.5 * d));         // spray
-    chz[c] = hz; chi[c] = hi;
-    cbub[c] = st === FULL && !lay && d >= 0.5 ? FV[c] : 0;
+    // more than half water is water with bubbles in it, less than half is drops: in steam a mist, in air what was thrown
+    // or torn off, as large as the air's push at its speed leaves them
+    if (st === FULL) { if (!lay) { if (d >= 0.5) bubs[c] = white(FV[c] * (1 - FV[c]) / BUBBLE); else mist[c] = white(d * (1 - d) / MIST); } }
+    else if (!lay && d < 0.5) thrown[c] = S.seen[c] * white(d * (1 - d) * S.p / (AIR * T[c]) * (FALL * FALL + ux[c] * ux[c] + uy[c] * uy[c] + uz[c] * uz[c]) / (WEBER * PULL));
   }
   // Where the ice is inside each partly frozen cell (cdir): 0 where it is left spread evenly; else the axis (1 x, 2
   // y, 3 z), plus where the ice is at the cell's high side and minus where it is at the low side. The ice is given a
@@ -434,7 +595,7 @@ function make(n, T) {
 function fresh() { if (!cube.stale) return; const w0 = performance.now(); cube.sync(); wSync += performance.now() - w0; nSync++; }
 function link() {
   const F = cube.F, n = cube.n;
-  S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET, ICE: F.ICE };
+  S = { nx: n, ny: n, nz: n, V: F.V, g: F.g, p: F.pamb, dx: cube.dx, u: cube.u, air: cube.froth.air, seen: cube.froth.seen, M: F.M, T: F.T, FL: F.FL, FI: F.FI, FV: F.FV, XV: F.XV, XI: F.XI, ST: F.ST, SET: F.SET, ICE: F.ICE };
   dirty = true;
 }
 // For the page's zoom into the molecules: the cell that holds the most ice, the one that holds the most liquid and
@@ -497,7 +658,7 @@ function cells() {
   const o = { n, time: F.time, tMean: cube.stats().tMean, T: new Float32Array(NC), XI: new Float32Array(NC), XV: new Float32Array(NC), ST: new Uint8Array(NC), ICE: new Uint8Array(NC),
     RI: new Float32Array(NC), RL: new Float32Array(NC), PT: new Float32Array(NC), D: new Float32Array(NC), LAY: new Uint8Array(NC), IV: new Float32Array(NC), DIR: new Int8Array(NC), tMeltZ: new Float32Array(n),
     RV: new Float32Array(NC), FV: new Float32Array(NC), pamb: F.pamb, lawZ: new Float64Array(6 * n).fill(NaN), iceZ: new Uint8Array(n) };
-  S.g = F.g; profiles(S, B); o.D.set(B.cd); o.LAY.set(B.clay); o.DIR.set(B.cdir);
+  S.g = F.g; S.p = F.pamb; cube.speeds(); profiles(S, B); o.D.set(B.cd); o.LAY.set(B.clay); o.DIR.set(B.cdir);
   for (let c = 0; c < NC; c++) o.IV[c] = F.ST[c] !== 0 && B.cd[c] > 0 ? 1 - B.clf[c] : 0;
   for (let c = 0; c < NC; c++) {
     o.ST[c] = F.ST[c]; if (F.ST[c] === 0) continue;
@@ -526,7 +687,7 @@ function stats() {
     boilSet: A.tb, meltSet: A.tm, rhoLiq: liqV > 0 ? liq / liqV : 0, rhoVap: vapV > 0 ? s.steamMass / vapV : 0, water: WATER.name, limits: { tlo: TLO, thi: THI, ptop: PTOP / ATM }, pace, reach, beats: cube.beats, beatMs: cube.beatMs, ticksBeat, fold: F.fold, syncMs, frameMs };
 }
 function post(now) {
-  fresh(); const cells = bufs.pop(); S.g = cube.F.g; const w0 = performance.now(); pack(S, B, cells); wFill += performance.now() - w0; nFill++;
+  fresh(); const cells = bufs.pop(); S.g = cube.F.g; S.p = cube.F.pamb; const w0 = performance.now(); cube.speeds(); pack(S, B, cells); wFill += performance.now() - w0; nFill++;
   postMessage({ t: 'frame', cells, time: cube.time, work: (work + now) / 1000, s: stats() }, [cells.buffer]); dirty = false; sent = cube.time;
 }
 // The page asks for time in one of two ways: by asks for seconds (add), or by a pace, so many seconds of the water a

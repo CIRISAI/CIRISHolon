@@ -5,7 +5,7 @@
 // startEngine(opts) starts it. opts:
 //   water            the water's entry of waters.js
 //   sheet            the bytes of that water's sheet of phases (an ArrayBuffer)
-//   kernel           the bytes of kernel_s5h.wasm (an ArrayBuffer)
+//   kernel           the bytes of kernel_s6a.wasm (an ArrayBuffer)
 //   n                cells across the cube: 9, 15, 18 or 27
 //   source           the engine's script as text, for the worker. The page also carries it as a script of its own, so
 //                    that self.walkEngine stands on the page's thread too
@@ -27,7 +27,7 @@
 //   last             the last state, or null
 const SHOVE = 0.3;   // one unit of the page's push is 0.3 m/s2
 // the kernel's module as the repository holds it; smoke-waters.mjs reads this against engine/kernel/
-export const KERNEL = { file: "kernel_s5h.wasm", size: 302945, sha256: "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f" };
+export const KERNEL = { file: "kernel_s6a.wasm", size: 303909, sha256: "cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0" };
 // the sides the page offers, in cells
 export const GRIDS = [9, 15, 18, 27];
 // an engine's turn before it looks at its messages again, milliseconds: in a worker; on the page's thread, drawn

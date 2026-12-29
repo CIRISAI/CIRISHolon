@@ -55,8 +55,9 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
       for (const x of ['1', '20', 'max', '5']) { await p.click(`[data-pace="${x}"]`); await p.waitForTimeout(6000); n = await nums(p); console.log(`      pace ${x}: real water ${n.real.rate.toFixed(2)}, the kernel's own ${n.own.rate.toFixed(2)} s a second`); }
     }
     // the cold top, then the slider at its coldest; the hot floor
-    await p.click('[data-scene=freeze]'); await p.click('[data-pace="20"]');
-    n = await until(p, (q) => q.own.time > 100 && q.real.time > 100 && q.own.pools > 1 && q.real.pools > 1, 60000);
+    // the pools go on, so the clock is past 0 when the button is pressed: 100 s of the water from there
+    const at0 = await nums(p); await p.click('[data-scene=freeze]'); await p.click('[data-pace="20"]');
+    n = await until(p, (q) => ['own', 'real'].every((k) => q[k].time > at0[k].time + 100), 90000);
     say(n.real.ice > 0.3 && (FREEZES ? n.own.ice > 0.1 : n.own.ice === 0), `${name}: freeze, at ${n.real.time.toFixed(0)} s: real water ${(100 * n.real.ice).toFixed(1)}% ice, the kernel's own ${(100 * n.own.ice).toFixed(1)}%`);
     await p.click('[data-pace="1"]'); console.log('      ' + await words(p));
     if (name === 'phone') await shot(p, 'phone_real');
@@ -64,9 +65,10 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
     // a water that is all ice already can make no more: there the ice must stay, through the same 40 s
     const ice0 = FREEZES ? n.own.ice : 0.005; n = await until(p, (q) => q.own.ice > ice0 + 0.005, 40000);
     say((ice0 > 0.995 ? n.own.ice > 0.995 : n.own.ice > ice0) && n.own.off === 0, `${name}: the top at the slider's coldest, ${OWN.tlo} K, at ${n.own.time.toFixed(0)} s: the kernel's own ${(100 * n.own.ice).toFixed(1)}% ice, ${n.own.off} reads off its sheet`);
-    const pools = n.own.pools; await p.click('[data-scene=boil]');
-    n = await until(p, (q) => q.own.pools > pools && q.own.time > 125 && q.real.time > 125, 60000);
-    say(n.real.vapour > 0.001 && n.own.vapour > 0.0005, `${name}: boil, at ${n.own.time.toFixed(0)} s: steam ${(100 * n.real.vapour).toFixed(2)}% of real water, ${(100 * n.own.vapour).toFixed(2)}% of the kernel's own`);
+    // the hot plate comes under the ice as it stands: it melts, and then the water boils, in the pools of the start
+    const iced = n; await p.click('[data-scene=boil]');
+    n = await until(p, (q) => ['own', 'real'].every((k) => q[k].ice < 0.01 && q[k].vapour > 0.002), 150000);
+    say(['own', 'real'].every((k) => n[k].ice < 0.01 && n[k].vapour > 0.002 && n[k].pools === 1), `${name}: boil after the freeze, in the same pools: from ${(100 * iced.real.ice).toFixed(1)}% ice at ${iced.real.time.toFixed(0)} s to steam ${(100 * n.real.vapour).toFixed(2)}% at ${n.real.time.toFixed(0)} s in real water, from ${(100 * iced.own.ice).toFixed(1)}% at ${iced.own.time.toFixed(0)} s to ${(100 * n.own.vapour).toFixed(2)}% at ${n.own.time.toFixed(0)} s in the kernel's own`);
     await p.click('[data-pace="1"]'); console.log('      ' + await words(p));
     if (name === 'desk') { await p.click('[data-water=real]'); await p.waitForTimeout(500); await shot(p, 'desk_real'); await p.click('[data-water=own]'); await p.waitForTimeout(500); await shot(p, 'desk_own_boil'); }
     n = await nums(p); say(['own', 'real'].every((k) => n[k].ledgers === '0 0 0 0 0' && n[k].off <= OFF && !n[k].failed), `${name}: ledgers ${n.own.ledgers} and ${n.real.ledgers}, off the sheets ${n.own.off} and ${n.real.off}`);

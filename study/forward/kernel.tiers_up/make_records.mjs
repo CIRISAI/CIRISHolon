@@ -11,9 +11,9 @@
 // cube's sheet from a walk, that sheet in counts, that count with the walk's step right, heavy water beside ordinary
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, the water cube page's two
-// waters, that page's falls and its smooth picture, and the row of the cube's clock read from the walk of its
-// molecules. Two groups more hold the trials a
-// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// waters, that page's falls and its smooth picture, what slips from layer to layer in the cube's water, that page's
+// buttons and the white on its water, and the row of the cube's clock read from the walk of its molecules. Two groups
+// more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -23,7 +23,7 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, shown,
-//                   cells, row, pair_trial and crossing_trial
+//                   cells, tow, white, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -89,6 +89,8 @@ const TIER = {
   page: { make: pageNow, trial: "PAGE_RESULTS.md", results: "PAGE_RESULTS.md" },
   shown: { make: shown, trial: "live5h/falls.mjs", results: "PAGE_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
+  tow: { make: tow, module: "kernel_s6a.wasm", tag: "6a", results: "S6A_RESULTS.md" },
+  white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -6030,6 +6032,59 @@ function cells(mod) {
   link("looks.third", "led_to", "cells.clock", "The same three looks that set the walk's clocks set the cube's.", "cells");
   link("cells.slow", "qualifies", "cells.speed", "The five fast scenes have a like direction, and these four have none.");
   link("cells.slow", "led_to", "cells.place_owed", "One loud place holds the whole box back.");
+}
+
+// ---- what slips from layer to layer in the cube's water takes its motion along (S6a), and a film over the ice no longer runs away
+function tow(mod) {
+  const whose = TIER.tow.results, text = results("tow"), found = since(kernel(whose), TODAY);
+  checks("tow", found);
+  const [was, loud, beats, stop] = pick(text, /a level face reaches ([\d,]+) m\/s, (\d+) of ([\d,]+) beats hold one over 60 m\/s, and at ([\d.]+) s of the water the kernel refuses/, whose), [now, span] = pick(text, /The fastest level face of the same scene is ([\d.]+) m\/s in (\d+) s\./, whose);
+  statement("tow.film", { found, about: "a film of water over the ice of the kernel's own water, in the scene of the triple point",
+    says: `In the water cube page's Triple point scene a film of the kernel's own water stays under ${Math.ceil(now)} m/s for ${span} s, because what slips from one layer to the next now takes its motion along. Without that rule the film reached ${was} m/s and the kernel refused its numbers at ${stop} s.`,
+    when: "15 cells a side, from a fresh pool with the page's start push. Steam rises and denser water sinks between two layers by a declared rule of thumb. The older module moved their mass and heat and left their motion behind, so a film that drained sped up. The new rule adds no number: each layer's motion is shared out by the mass that comes and goes, in whole numbers, and the ledgers stay 0. The gate plays the scene to 60 s on both modules. No measured speed of a film is compared.",
+    grounds: [file("run", kernel(whose), "the record of the scenes and of the gate"), file("run", kernel("gate6a.mjs"), "the gate, which plays the scene on both modules"), file("run", mod, "the module that ran"), file("run", kernel("kernel_s5h.wasm"), "the module before it"), own("control", "tow.bits"), own("rests_on", "kept.water", "the sheet of the kernel's own water")],
+    wrong_if: "engine/kernel/gate6a.mjs, run again on these bytes, finds a level face over 60 m/s in that scene, an amount that the kernel refuses, or a ledger that is not 0.",
+    numbers: [num("the fastest level face, now", now, "m/s"), num("the fastest level face, before", was.replace(",", ""), "m/s"), num("the older module stopped at", stop, "s"), num("beats of the older module over 60 m/s", loud, "beats", beats.replace(",", ""))],
+    native: { id: "TOW.md, T1", label: "the tow" }, use: { f12: ["premise", "The milestone's page plays its Triple point scene to the end on this rule."] } });
+  link("tow.film", "qualifies", "cells.clock", "The cells' own beats now carry the motion of what slips from layer to layer. Mass, heat and the upright motion of a beat are the older module's by bits.", "tow");
+  link("tow.film", "led_to", "page.two_waters", "The page runs both of its waters on this module.", "tow");
+}
+
+// ---- the page's buttons and the white on its water: Boil heats the ice that stands, an even pool is given a push, and froth is worked out from the speeds
+function white() {
+  const whose = TIER.white.results, found = since(kernel(whose), TODAY), shot = (f) => kernel(`water_runs/page/shots/${f}`), smoke = fs.readFileSync(shot("smoke.txt"), "utf8"), seen = fs.readFileSync(shot("browser_served.txt"), "utf8"), site = (f) => path.join(ROOT, "docs/water-cube", f);
+  if (/^FAIL/m.test(smoke) || /^RED/m.test(seen)) throw new Error("a log of the page's checks has a red line");
+  const record6 = file("run", kernel(whose), "the record of the page as it stands"), logs = [file("run", shot("smoke.txt"), "the log of the page's check"), file("run", site("smoke-waters.mjs"), "the check")], page = [file("run", site("own-scenes.js"), "the scenes, and which of them go on from the cube as it stands"), file("run", site("index.html"), "the page")], control = own("control", "shown.plants", "the check and its planted faults");
+
+  const [iced, kept, gone, steam, pools] = pick(smoke, /W10d Freeze for 60 s and then Boil, as the page plays them: ([\d.]+)% is ice and ([\d.]+)% as Boil begins; the ice is gone after (\d+) s, and over 0\.5% is steam after (\d+) s; (\d+) fresh pools/, "smoke.txt"), [through] = pick(smoke, /W10d .*; the steam breaks through its flat layer after (\d+) s/, "smoke.txt");
+  if (pools !== "0") throw new Error("Boil laid a fresh pool");
+  const BY = (size) => pick(seen, new RegExp(`${size}: boil after the freeze, in the same pools: from ([\\d.]+)% ice at (\\d+) s to steam ([\\d.]+)% at (\\d+) s in real water, from ([\\d.]+)% at (\\d+) s to ([\\d.]+)% at (\\d+) s in the kernel's own`), "browser_served.txt"), desk = BY("desk"); BY("phone");
+  statement("white.boil_on_ice", { found, what: "instrument", about: "Boil pressed on a frozen cube, on the water cube page",
+    says: `On the water cube page Boil heats the cube as it stands. After 60 s of Freeze ${iced}% of the kernel's own water is ice and Boil keeps it; over the hot floor the ice is gone after ${gone} s, and over 0.5% of the water is steam after ${steam} s. The steam lies flat under the water until ${through} s, then it breaks through.`,
+    when: `9 cells a side, by the page's own functions on its engine. Pressed in Chromium at a desktop's size, 15 cells a side, the two buttons take real water from ${desk[0]}% ice at ${desk[1]} s to ${desk[2]}% steam at ${desk[3]} s, and the kernel's own from ${desk[4]}% at ${desk[5]} s to ${desk[6]}% at ${desk[7]} s. Boil and Freeze go on where both cubes stand near 1 atm and hold over half of their water. Every other scene but Water lays two fresh pools.`,
+    grounds: [record6, ...logs, ...page, file("run", kernel("live5h/browser.cjs"), "the program that presses the buttons"), file("run", shot("browser_served.txt"), "its log"), control],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again, reads its line W10d red, or live5h/browser.cjs finds a fresh pool after Boil is pressed on a frozen cube.",
+    numbers: [num("ice as Boil begins", kept, "% of the mass"), num("the ice is gone after", gone, "s"), num("over 0.5% is steam after", steam, "s"), num("the steam breaks through after", through, "s")], native: { id: "own-scenes.js, goesOn" }, use: { f12: ["premise", "The milestone's page is used by its buttons, one after another."] } });
+
+  const [apart, low, , , stack, bare] = pick(smoke, /W10c Boil from a pool the page lays: the dense shares in one layer are ([\d.]+) apart by 90 s and ([\d.]+) in a layer of the lowest three by 200 s; with no push they are ([\d.]+) and ([\d.]+); the most dense water that a layer holds over one under it at 200 s is ([\d.]+) with the push and ([\d.]+) without/, "smoke.txt");
+  statement("white.even_pool", { found, about: "a pool of the kernel's own water that is even to the last bit, over a hot floor",
+    says: `A pool that is even to the last bit stays even over a hot floor in the water cube page's engine, and its steam stacks under the water in flat layers. After one small push at the start its boil is uneven within 90 s, and at 200 s a layer holds more water than a layer under it by at most ${Math.ceil(100 * stack)}% of its volume.`,
+    when: `9 cells a side, 640 K under 1 atm, 200 s. Unpushed, one layer ends with more water than a layer under it by ${Math.round(100 * bare)}% of its volume. The push is 2.4 and 1.5 m/s² along two sides and dies away over 1.5 s. The flow has no noise of its own, so nothing in it breaks an even pool; real water is never that even. The page gives the push to every fresh pool.`,
+    grounds: [record6, ...logs, ...page, file("run", site("beat-engine.js"), "the engine"), control],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again, reads its line W10c red.",
+    numbers: [num("water in one layer over a layer under it, pushed", stack, "of the volume"), num("water in one layer over a layer under it, not pushed", bare, "of the volume"), num("shares in one layer apart by 90 s, pushed", apart, "of the volume"), num("shares apart in the lowest three layers by 200 s, pushed", low, "of the volume")],
+    native: { id: "own-scenes.js, PUSH" }, use: { f12: ["limit", "The cube's flow breaks no symmetry by itself, and the page says how it starts."] } });
+
+  const [d1, d2, most] = pick(smoke, /W11a the white never moves the water: 8 s after the start of a hard pull the kernel's digest of the water is (\w{16}) with the froth and (\w{16}) with its work taken out \((\d+) and 0 white columns\)/, "smoke.txt"), [at8, of, fastest] = pick(smoke, /W11b a pull of 12, 9 and 3 m\/s2 for 3 s whitens (\d+) of (\d+) columns over half by 8 s; the page's push alone, with water at ([\d.]+) m\/s at most, gives no mist, no thrown water, no froth and no bubbles in 20 s/, "smoke.txt"); void most;
+  if (d1 !== d2) throw new Error("the froth moved the water");
+  statement("white.froth", { found, what: "instrument", about: "the froth that the water cube page works out beside the kernel",
+    says: `The water cube page whitens breaking water by the energy that the flow loses at its surface. A pull of 12, 9 and 3 m/s² for 3 s turns ${at8} of the cube's ${of} columns more than half white by 8 s, and the push that starts the page whitens none in 20 s. The water is the same by bits with the froth and without it.`,
+    when: `The kernel's own water at 15 cells a side; the start push moves it at up to ${fastest} m/s. Froth starts where the loss in a kilogram can lift the surface against its weight and its pull at one size, 1.6 W/kg, and a tenth of what is over carries air down. That tenth, froth of 5% air, bubbles of 2 mm and their rise of 0.25 m/s are declared rules of thumb. No whitecap was measured beside it. The kernel keeps the air as a pressure alone, so the water does not feel the froth.`,
+    grounds: [record6, ...logs, file("run", site("beat-engine.js"), "the engine, with its class Froth"), control],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again, reads its line W11a or W11b red.",
+    numbers: [num("columns more than half white 8 s after the pull began", at8, "columns", of)], native: { id: "beat-engine.js, Froth" }, use: { f12: ["limit", "What the milestone's picture adds to the kernel's water, and by which declared numbers."] } });
+  link("white.boil_on_ice", "qualifies", "page.two_waters", "Two of the page's scenes no longer lay a fresh pool: they go on from the cubes as they stand.", "white");
+  link("white.froth", "qualifies", "shown.picture", "The picture now shows froth, which the page works out beside the kernel.", "white");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

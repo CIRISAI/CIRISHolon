@@ -1,16 +1,16 @@
-ok    clean copy: the check passes
-ok    one byte of the molecules' kernel is changed: caught (W7a)
-ok    a state that the page shows was not run: caught (W7a)
-ok    the box takes in heat while its bath is off: caught (W7b)
-ok    the page does not hand the air's molecules their law: caught (W8)
-ok    the page does not say whose the air is: caught (W8)
-ok    one byte of the molecules' law is changed: caught (W7b)
-ok    the box's bath is marked 5% over the cell's heat: caught (W7b)
-ok    steam too thin for the module's box is called the kernel's: caught (W7c)
-ok    the boxes are laid by another sheet's weight of the liquid: caught (W7a)
-ok    the page shows states wider than the module's box: caught (W7c)
-ok    the law's record goes with another sheet than the page's: caught (W7a)
-ok    the walls stand 6 angstroms too close: caught (W7b)
-ok    a number of the air's law is changed: caught (W8)
-ok    the box's energy takes the motion half a step late: caught (W7b)
+ok    clean copy: the check passes on W7a, W7b, W7c, W8
+ok    one byte of the molecules' kernel is changed: caught by W7a
+ok    one byte of the molecules' law is changed: caught by W7b
+ok    the law's record goes with another sheet than the page's: caught by W7a
+ok    a state that the page shows was not run: caught by W7a
+ok    the box's bath is marked 5% over the cell's heat: caught by W7b
+ok    the walls stand 6 angstroms too close: caught by W7b
+ok    the box takes in heat while its bath is off: caught by W7b
+ok    steam too thin for the module's box is called the kernel's: caught by W7c
+ok    a number of the air's law is changed: caught by W8
+ok    the page does not hand the air's molecules their law: caught by W8
+ok    the boxes are laid by another sheet's weight of the liquid: caught by W7a
+ok    the box's energy takes the motion half a step late: caught by W7b
+ok    the page does not say whose the air is: caught by W8
+ok    the page shows states wider than the module's box: caught by W7c
 14 of 14 planted faults caught

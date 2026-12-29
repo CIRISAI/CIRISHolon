@@ -1888,14 +1888,19 @@ results are not made, and no CI gate reads it. Item 4, the totals and the draw (
 referee's code is begun and banked as a patch that compiles and has never run
 (`engine/kernel/s5h_runs/begun/`); nothing else of it is built.
 A clock for each cell, where the whole cube keeps one beat today, has its brief (`engine/kernel/briefs/ROUNDS.md`), and
-nothing of it is built.
+nothing of it is built. It is to stand on S6a (`engine/kernel/briefs/TOW.md`, `engine/kernel/S6A_RESULTS.md`), S5h's
+beat with one rule more: what the slip of steam and denser water moves from layer to layer takes its motion along.
+Without it a film of water over the ice of the kernel's own water ran away to 4,682 m/s, and the page's Triple point
+stopped at 45 s; with it the same scene stays under 28 m/s and plays on.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
-its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s5h.wasm` by the cells' own beats. Its
+its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins
 (`engine/kernel/PAGE_RESULTS.md`, "The page now"). Heat passes through the cube's six faces alone. The flow is a
 declared model and no result of a walk; the walks gave the own water's table. That table is carried to 1,000 MPa for
 the cube's falls, and past 213 MPa no walk checks it. The picture draws what the engine holds, up to about a second
-behind it and at an even speed (`engine/crates/holon-draw-fluid`), and the zoom runs from the cube to the molecules
+behind it and at an even speed (`engine/crates/holon-draw-fluid`). It is white where fog, spray, bubbles and froth
+throw light back, each cell by what it holds and by its size; the froth alone is worked out by the page, from the
+engine's speeds, and the water does not feel it. The zoom runs from the cube to the molecules
 with no cut: the cube's engine drawn closer, then the clock's module (`kernel_s5t.wasm`) begun from the cube's cells
 by the page's own rule and placed one level finer at each step, then molecules with every atom in them, started from
 the clock's finest cell, each phase where a run kept it (`docs/water-cube/cube-atoms.js`). Under the own water the

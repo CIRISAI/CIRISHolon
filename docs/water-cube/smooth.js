@@ -10,11 +10,12 @@
 //   tick(dt, pace)   the page's clock goes on by dt seconds. Gives the water's time to show
 //   goal(), step()   the water's time the engine may run to, and the time from one state to the next
 //   draw(one)        the picture at the time shown: { phase, air }, each a Uint16Array of 512 x 512 x 4 half floats,
-//                    or null where it did not change. null in all where nothing changed. one: liquid and vapour are
-//                    one fluid, and no surface parts them
+//                    or null where it did not change. null in all where nothing changed. phase tells the water and
+//                    the ice, and air how white each place is. one: liquid and vapour are one fluid, and no surface
+//                    parts them
 //   speed(), wait()  seconds of the water a second of the clock, and seconds of the clock behind the engine
 // The pictures lie in the module's memory: a caller uses them before its next call.
-export const SMOOTHER = { file: "holon_draw_fluid.wasm", size: 93651, sha256: "0ef103db4991b6e2d1df59b53ce08c06d5d406ae5cff732acbcac5bd90d6a312" };
+export const SMOOTHER = { file: "holon_draw_fluid.wasm", size: 95953, sha256: "7c6c011425d51e5d8ebdc057b9c8b3cba88f5e5b8e708bfc106eb03751a0e7f5" };
 
 export async function createSmoother(bytes) {
   const X = (await WebAssembly.instantiate(bytes, {})).instance.exports;

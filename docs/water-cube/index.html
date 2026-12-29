@@ -292,18 +292,26 @@
     <p class="note">The picture adds no effects of its own. The water, the ice and the steam are drawn where the
       engine holds them, and nothing moves unless the engine moves it. The picture runs up to about a second behind the
       engine, at an even speed, because a pool that slops about takes the engine far longer than a still one. The
-      numbers beside it are the engine's newest. Water that holds steam is drawn whiter, by how much steam it
-      holds. The glass, the ground and the lamps are a stage for the cube. The tiles on the floor are a
-      ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold and red when it is hot.
+      numbers beside it are the engine's newest. The glass, the ground and the lamps are a stage for the cube. The
+      tiles on the floor are a ruler: each is 158 m across. Colours are labels: a held face is blue when it is cold
+      and red when it is hot.
       Ordinary ice is drawn white<span class="of-real">, the ices heavier than water blue, and ice VII, the heaviest,
       amber, so that you can tell them apart</span>. The real crystals are clear.</p>
+    <p class="note">White is light that drops, bubbles and froth throw back. For each cell the page works out how
+      much, from what the engine holds there and from the cell's size. A cell is 105 m wide at 15 a side, so a
+      little mist in it is white, and over boiling water the air is thick fog. Spray is water that flies through the
+      air. Froth starts where the water breaks hard enough to lift its own surface. Its bubbles rise out in seconds
+      where it is thin and in minutes where it is deep. The page works it out from the engine's speeds, and the
+      water does not feel it. How big the drops and the bubbles are is a rule of thumb. The light is the picture's
+      own and no result of the kernel. Real water this deep is almost black. Here it is drawn clear, so that you
+      can see inside.</p>
     <p class="note of-own">The zoom goes down through the kernel's own water to its molecules, and the kernel moves
       those too. They stand at the weight and the temperature of the kernel's cell. Steam too thin for the kernel's
       box is a published model, and the page says so where it shows it. <span id="air-long"></span></p>
     <p class="note">Zoom in and the picture goes from the whole cube down to molecules with no cut. Each step
       in shows 3 times the detail and slows the water's time 9 times: from 20 billion times faster than real time for
       the whole cube to about a trillion times slower among the molecules.</p>
-    <p class="note">The water is moved by the kernel's flow module (kernel_s5h.wasm). It keeps each cell's mass,
+    <p class="note">The water is moved by the kernel's flow module (kernel_s6a.wasm). It keeps each cell's mass,
       energy and push as whole numbers, and its five running sums close to the last unit. The sound keeps its small
       step, and the slow parts take steps of up to 8 of those. A direction in which the box is alike is held once. The
       flow is a model the project declares, not a result of the walk, and the page claims no certified result.<span> The middle of the zoom runs the kernel's clock module, and what that clock is told comes from
@@ -427,7 +435,7 @@
     import { OwnRunner, OWN_KERNEL, LAW, OWN_LIQUID, OWN_DT, ownRange, ownBox } from "./cube-own.js";
     import { startEngine, KERNEL, GRIDS } from "./beat-side.js";
     import { createSmoother, SMOOTHER } from "./smooth.js";
-    import { scenesOf, GOES_ON, stepDone, sideBySide, missWords, lawWords } from "./own-scenes.js";
+    import { scenesOf, goesOn, PUSH, stepDone, sideBySide, missWords, lawWords } from "./own-scenes.js";
     import WATERS from "./waters.js";
     import * as Z from "./cube-zoom.js";
     /*END MODULES*/
@@ -719,7 +727,7 @@
     function playScene(name) {
       if (!SCENES_OF.real[name]) return;
       if (lamOf(state.zoom) > 0 || zoom.lam > 0) { zoom.after = null; zoom.dive = -1; }   // a scene is the cube's: the view flies back out to it
-      if (name !== GOES_ON) freshPool(0);
+      if (!goesOn(name, KINDS.map((k) => errors[k] ? null : walks[k].num))) freshPool(0);
       for (const k of KINDS) applyStep(k, name, 0);
       for (const b of $("scenes").children) b.classList.toggle("on", b.dataset.scene === name);
     }
@@ -759,16 +767,16 @@
       $("b-pause").textContent = state.paused ? "▶ Go on" : "⏸ Pause";
       $("b-pause").classList.toggle("on", state.paused);
     });
-    // a fresh pool at 300 K under 1 atm with every control of the water at its start (the view and the speed stay)
+    // a fresh pool at 300 K under 1 atm with every control of the water at its start (the view and the speed stay). It
+    // gets one small push, so that its surface moves and no two of its columns are alike to the bit
     function freshPool(n) {
       setTilt(0, 0); setGrav(1); setPress(1); setFaces("all"); setTemp(300);
-      both((k, h, w) => { errors[k] = null; if (n) w.setGrid(n, 300); else w.reset(300); });
+      both((k, h, w) => { errors[k] = null; if (n) w.setGrid(n, 300); else w.reset(300); w.shove(...PUSH); });
     }
     function startAgain(n) {
       zoomReset(); setZoom(ZOOM_HOME);   // the cube starts again, so the zoom's own engines are dropped
       setSpeed(1); freshPool(n);
       clearScene(); say("Two fresh pools at 300 K (27 °C) under 1 atm, each given one small push so that its surface moves. Pick a scene, or set the heat and the pressure yourself.");
-      both((k, h, w) => w.shove(8, 5, 0));
     }
     $("b-reset").addEventListener("click", () => startAgain(0));
     $("sel-grid").addEventListener("change", (e) => startAgain(parseInt(e.target.value, 10) || 15));
@@ -857,8 +865,8 @@
         const c = walks[k].num;
         CMP.forEach(([, f], i) => { const s = c && c.mass > 0 ? (c.failed || errors[k] ? (i ? "" : "stopped: start again") : f(c, k)) : "…"; if (cmpCells[i][k].textContent !== s) cmpCells[i][k].textContent = s; });
       }
-      const r = cubeNow().rate, asked = state.pace, short = asked !== "max" && walk.num && cubeNow().time > 3 * asked && r < 0.9 * asked;
-      $("v-pace").textContent = zoom.held || state.paused ? "The clocks stand still" : `Reached now: ${paceText(r)} times real time` + (short ? ", all this device gives" : "");
+      const r = cubeNow().rate, asked = state.pace, short = asked !== "max" && walk.num && cubeNow().time > 3 * asked && r > 0 && r < 0.9 * asked;
+      $("v-pace").textContent = zoom.held || state.paused ? "The clocks stand still" : r > 0 ? `Reached now: ${paceText(r)} times real time` + (short ? ", all this device gives" : "") : "Reached now: still counting";
     }
     // the table's place: beside the cube on a wide screen, under the picture on a narrow one, where it folds
     const wide = window.matchMedia("(min-width: 900px)"), placeCmp = () => { (wide.matches ? $("cmp-side") : $("cmp-here")).append($("cmp")); (wide.matches ? $("cmp-side") : $("whose-here")).append($("whose")); };
@@ -1362,7 +1370,7 @@
     say($("scene-say").textContent.trim());
     setZoom(state.zoom, false); showWater(); setGrav(1); setTilt(0, 0); setSpeed(1);
     setPace(["1", "5", "20"].includes(query.get("pace")) ? Number(query.get("pace")) : query.get("pace") === "max" ? "max" : 5);
-    both((k, h, w) => { w.drawn(k === waterOn); w.shove(8, 5, 0); });   // both start with a small push, so the first view has a moving surface (the page says so)
+    both((k, h, w) => { w.drawn(k === waterOn); w.shove(...PUSH); });   // both start with a small push, so the first view has a moving surface (the page says so)
     if (SCENES_OF.real[query.get("scene")]) playScene(query.get("scene"));
     requestAnimationFrame(frame);
   </script>

@@ -1,0 +1,110 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.lines.froth",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T06:27:43+00:00",
+ "says": "The water cube page's drawer counts the white that a line of sight meets on the side of the surface where that stretch lies. After three hard drags 5.1% of the white dots of a slope of froth stand out from the four beside them. By the drawer before, which counted some of it in front of the surface, 30.3% did, as fine lines.",
+ "about": {
+  "what": "instrument",
+  "name": "the picture of a steep slope of froth on the water cube page"
+ },
+ "when": "Chromium at a phone's size, the kernel's own water at 15 cells a side, the clock stopped 6 s after the drags. A dot stands out by over 4 of 255; the check's bar is 10%. The froth's coat now gives back 0.55 of the light, the most that dense foam does in the visible by Whitlock and others 1982, read at second hand (doi 10.1029/2000GL012657); before, it gave back all of it. No photograph of foam was laid beside the picture, and a slope that is froth all over looks flat. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+    },
+    "at": "CIRISAI/CIRISHolon 67ead41c1778baf2d658830c21181e2348837768 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0ac1e3cb951319b87e327d5448ab058c9b472b7f6e6a971234f7905cd9fad846"
+    },
+    "at": "CIRISAI/CIRISHolon 67ead41c1778baf2d658830c21181e2348837768 engine/kernel/water_runs/page/REPORT.md"
+   },
+   "how": "the page's runs, section 16"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2002740684b69165f8149492330019ab39e877448bb6761728045334c1adebc5"
+    },
+    "at": "CIRISAI/CIRISHolon 67ead41c1778baf2d658830c21181e2348837768 engine/kernel/live5h/browser.cjs"
+   },
+   "how": "the program that drags the cube and reads the picture"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ee774cd7462e18ffe5ecd4a056623915ccdd608c16c6ce8718c7f47c37a7e25a"
+    },
+    "at": "CIRISAI/CIRISHolon 67ead41c1778baf2d658830c21181e2348837768 engine/kernel/water_runs/page/shots/browser_served.txt"
+   },
+   "how": "its log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c6e0601c97292200c1d86c2aae57a811d32b5a00cf8f4ca9018c6a694e99543"
+    },
+    "at": "CIRISAI/CIRISHolon 67ead41c1778baf2d658830c21181e2348837768 docs/water-cube/cube-draw.js"
+   },
+   "how": "the drawer"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a4b4db1fa5c774199f21faca067c3d17b8198625527f857f0befbd7f34e4c79f"
+    },
+    "at": "CIRISAI/CIRISHolon 67ead41c1778baf2d658830c21181e2348837768 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the page's check"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/browser.cjs, run again on the page, reads its part foam red.",
+ "numbers": [
+  {
+   "name": "white dots that stand out, now",
+   "value": "5.1",
+   "unit": "%",
+   "out_of": "16051"
+  },
+  {
+   "name": "white dots that stand out, by the drawer before",
+   "value": "30.3",
+   "unit": "%",
+   "out_of": "16311"
+  }
+ ],
+ "native": {
+  "id": "cube-draw.js, march"
+ }
+}

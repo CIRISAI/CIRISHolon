@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.lines.lines.froth.qualifies.froth",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.lines.froth"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.white.froth"
+ },
+ "because": "The froth is drawn with no fine lines, and its coat gives back a part of the light and not all of it."
+}

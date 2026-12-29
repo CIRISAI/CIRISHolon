@@ -1,1 +1,2 @@
 f3_440: front, 1176 waters, 440 K, 3.5 GPa, a 3.32, 7 x 7 x 12, seed 3, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 3.600 sides NaN GPa  middle 1.4699 layers 1.4555 g/cm3  height 42.943 A  -38.707 kJ/mol  442.1 K  order 0.75 0.91 0.89 0.89 0.63 0.17 0.04 0.11 0.13 0.11  310 s

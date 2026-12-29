@@ -1044,6 +1044,30 @@ cargo run -q --release -p holon-kernel-ref --example pin6a 2>/dev/null >/dev/nul
   && ok "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)" \
   || no "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6a; cd kernel; sha256sum -c pins6a.sha256; node gate6a.mjs --no-cost)"
 
+# holon-splash-ref: the referee of kernel tier S8a (kernel/briefs/SPLASH.md). ZERO dependencies. RELEASE: the pins are the
+# release build's, and rough play throws worlds and calls by a die.
+n_hsr=$(cargo test -q --release -p holon-splash-ref -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_hsr:-0}" -gt 0 ] \
+  && ok "holon-splash-ref reaches $n_hsr tests" \
+  || no "holon-splash-ref reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q --release -p holon-splash-ref 2>/dev/null >/dev/null \
+  && ok "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted" \
+  || no "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted"
+
+# S8a (2026-12-29, build mode; kernel/briefs/SPLASH.md): the splash. Water at the size of a pool, as parcels on a grid of
+# cells 10 cm wide, with things that float, ice that breaks and melts, heat at one spot, a spout and a drain, and waves
+# that curl over. A build, with no stake (kernel/S8A_RESULTS.md; standard/registry/kernel.water_parcels.json). pin8a
+# writes pins8a.json again; pins8a.sha256 holds it, the scripts, the fragments and the module, kernel_s8a.wasm, which
+# kernel/build_s8a.sh builds from src_s8a/ alone: 107,933 bytes, 922 pages. gate8a.mjs reads eight tests: the regime, the
+# memory's map, the records by bits, each call by bits, the books from memory, that every number is one, a world begun
+# again, and the refusals. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-splash-ref --example pin8a 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins8a.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate8a.mjs --no-cost 2>/dev/null | grep -q '^S8a kernel gates: 8/8 (308 records)'); } \
+  && ok "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-splash-ref --example pin8a; cd kernel; sha256sum -c pins8a.sha256; node gate8a.mjs --no-cost)"
+
 # The sheet in counts (2026-12-26, build mode; kernel/briefs/COUNTED.md): the nuclei's counts heard at the places that
 # the sheet is made from, one free energy added for the fluid and one for ice, and the readings moved by their slopes.
 # No new kernel text and no new module: build_s5n.sh lays the count past a law's last page, and with no argument it
@@ -1864,6 +1888,18 @@ if command -v node >/dev/null 2>&1; then
          no "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"; }
 else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
+fi
+
+# THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8a.wasm, byte for
+# byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all fifteen
+# dares by rays and messages as a finger does, and then plays at random. It needs node alone.
+if command -v node >/dev/null 2>&1; then
+  node ../docs/water-game/smoke.mjs >/dev/null 2>&1 \
+    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by hand" \
+    || { node ../docs/water-game/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by hand"; }
+else
+  no "water game page gate needs node, which is not on PATH (NOT skipped)"
 fi
 
 # The archive: root documents as they stood before a rewrite, never edited again.

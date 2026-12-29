@@ -15,6 +15,15 @@
 //            stands for a second: nothing lost, broken or adrift, and no heat owed.
 //          5 each of its dares is met by a script that plays it as a hand would (players.mjs), and none by waiting.
 //          6 six hundred steps of fingers thrown by a die: nothing breaks, no number that is not one, no heat owed.
+//          7 the drops that the picture leaves out of its skins are those with two full cells on every side, and no others.
+//         11 a finger points past a drop in the air at what lies behind it, and a throw past the planet's edge goes round it.
+//         12 what a hand, a tool and a wave do is what the player meant: a ball held still stays, a torch held still burns on,
+//            what is stuck in ice comes out, waves come one after another, and no dare is met by the wrong thing.
+// page     8 game.js itself, in a stand-in for a browser (browser.mjs): it opens, keeps the clock's pace, throws at a tap and
+//            harder after a hold, turns, takes back graphics that it lost, and says so in words when it cannot go on.
+//          9 a die presses all that the page has, with messages that are late by as much as a die says: the water runs on.
+//         10 sixty steps a second on screens of 30, 75, 120 and 144 pictures; two fingers let go of a tool; a quick drag takes
+//            the duck; what is chosen already is left alone; a turned phone keeps the view; keys; a shelf with something else on it.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,15 +32,15 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2), option = name => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
-const file = option('--kernel'), at_repo = option('--repo'), only = option('--line'), asks = n => !only || only[0] === String(n), planted = args.includes('--plants'), here = path.dirname(fileURLToPath(import.meta.url)), repo = at_repo || path.resolve(here, '../..');
-const text = f => fs.readFileSync(path.join(here, f), 'utf8'), sha = b => createHash('sha256').update(b).digest('hex'), NAMES = ['files', 'stuff', 'planet', 'garden', 'pool', 'breaker'], MODULE = 'kernel_s8a.wasm';
+const file = option('--kernel'), at_repo = option('--repo'), only = option('--line'), asks = n => !only || only.replace(/\D+$/, '') === String(n), planted = args.includes('--plants'), here = path.dirname(fileURLToPath(import.meta.url)), repo = at_repo || path.resolve(here, '../..');
+const text = f => fs.readFileSync(path.join(here, f), 'utf8'), sha = b => createHash('sha256').update(b).digest('hex'), NAMES = ['files', 'stuff', 'page', 'planet', 'garden', 'pool', 'breaker'], MODULE = 'kernel_s8a.wasm';
 let bad = 0; const line = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}`); if (!ok) bad++; }, and = (list, none = '') => list.length ? `; ${list.join('; ')}` : none;
 
 // ---- 1, 2
 function files() {
   const html = text('index.html'), scripts = fs.readdirSync(here).filter(f => /\.js$/.test(f)), all = scripts.map(text).join('\n'), lost = [], bare = all.replace(/^\s*\/\/.*$/gm, '');
   const ids = [...new Set([...bare.matchAll(/\$\('([\w-]+)'\)/g)].map(m => m[1]))]; for (const i of ids) if (!html.includes(`id="${i}"`)) lost.push(`no element #${i}`);
-  const asked = [...new Set([...html.matchAll(/(?:src|href)="([\w./-]+)"/g), ...html.matchAll(/url\(["']?([\w./-]+)["']?\)/g), ...bare.matchAll(/(?:from|import|URL\()\s*\(?'(\.[^']+)'/g)].map(m => m[1]))]; for (const f of asked) if (!fs.existsSync(path.join(here, f))) lost.push(`no file ${f}`);
+  const asked = [...new Set([...html.matchAll(/(?:src|href)="([\w./-]+)"/g), ...html.matchAll(/url\(["']?([\w./-]+)["']?\)/g), ...bare.matchAll(/(?:from|import|URL\()\s*\(?'(\.[^']+)'/g)].map(m => m[1]).concat(JSON.parse(text('manifest.json')).icons.map(i => i.src)))]; for (const f of asked) if (!fs.existsSync(path.join(here, f))) lost.push(`no file ${f}`);
   const far = [...(html.replace(/<a\s[^>]*>/g, '') + bare).matchAll(/https?:\/\/[^\s"'`)<]+/g)].map(m => m[0]).filter(u => !u.startsWith('http://www.w3.org/')); for (const u of far) lost.push(`asks ${u}`);
   line(ids.length > 20 && asked.length > 5 && !lost.length, `1 the page has its ${ids.length} elements and its ${asked.length} files, and asks nothing of another host${and(lost)}`);
   const wrong = [], own = path.join(here, MODULE), pin = path.join(repo, 'engine/kernel', MODULE), pins = path.join(repo, 'engine/kernel/pins8a.sha256'); let bytes = null;
@@ -67,10 +76,54 @@ async function stuff() {
   line(!odd.length, `3c both waters' eight numbers are what the reader gives off the sheets${and(odd)}`);
 }
 
-// ---- 4, 5, 6
+// ---- 8, 9
+/// A die of its own: xorshift32.
+const dice = seed => { let r = seed; return (n = 1) => { r ^= r << 13; r ^= r >>> 17; r ^= r << 5; return (r >>> 0) / 4294967296 * n; }; };
+async function page() {
+  const { open_page } = await import('./browser.mjs'), kernel = file ? path.resolve(file) : path.join(here, MODULE), open = o => open_page({ folder: here, kernel, ...o });
+  if (asks(8)) {
+    const off = [], is = (ok, what) => { if (!ok) off.push(what); }; let p = await open(); const last = what => p.told.findLast(m => m.do === what), all = what => p.told.filter(m => m.do === what).length; await p.run(1); is(!p.words(), `after a second it says ${p.words()}`);
+    const pace = await p.run(2); is(Math.abs(pace - 120) < 4, `${pace} steps in two seconds`); await p.touch('view', 195, 330); is(all('throw') === 1 && last('throw')?.power === 0.2, `a tap throws ${all('throw')} times, at ${last('throw')?.power}`); await p.touch('view', 195, 330, 1300); is(all('throw') === 2 && last('throw').power === 1, `a hold of 1.3 s throws at ${last('throw')?.power}`);
+    await p.touch('view', 30, 700, 300, 120, 0); is(all('throw') === 2, 'a finger that moves from empty space throws'); p.$('slow').click(); is((await p.run(1), last('go').slow), 'slow is not slow'); p.$('slow').click();
+    p.$('worldList').children.at(-1).click(); await p.run(1); p.$('wave').tell('click'); is(last('wave')?.power === 0.5, `a key on Wave sends ${last('wave')?.power}`); await p.touch('wave', 0, 0, 1300); is(all('wave') === 2 && last('wave').power === 1, `a hold on Wave sends ${last('wave')?.power}`); // a phone gives no click after a hold
+    p.gl.lost = true; p.$('view').tell('webglcontextlost'); await p.run(1); p.gl.lost = false; p.$('view').tell('webglcontextrestored'); const d = p.gl.draws; await p.run(0.5); is(!p.words() && p.gl.draws > d + 100, 'graphics that came back are not used'); is(!p.errors.length, p.errors[0]); p.close();
+    for (const [why, o, says] of [['no graphics', { graphics: false }, /cannot draw/], ['a program that does not link', { links: t => !/tSum/.test(t) }, /graphics did not start/], ['a module that is not one', { kernel: path.join(here, 'stuff.js') }, /did not load/]]) { p = await open(o); await p.run(1); is(says.test(p.words()) && p.errors.length, `${why}: it says "${p.words()}"`); p.close(); }
+    line(!off.length, `8 the page opens, keeps pace, throws at a tap and harder after a hold, takes back its graphics, and says in words what stopped it${and(off)}`);
+  }
+  if (asks(9)) {
+    const die = dice(0x2F6E2B1), one = list => list[Math.floor(die(list.length))], p = await open({ late: () => die() < 0.7 ? die(8) : die(120) }), stuck = []; await p.run(2); let acts = 0;
+    const on = id => one(p.$(id).children).click(), DO = [() => p.$('again').click(), () => p.$('again').click(), () => on('worldList'), () => on('waterIs'), () => on('gravityIs'), () => on('airIs'), () => on('soundIs'), () => on('tiles'), () => on('tools'), () => on('sizes'), () => p.$('five').click(), () => p.$('slow').click(), () => p.touch('wave', 0, 0, die(900)),
+      () => { p.$('heat').value = die(100); p.$('heat').tell('input'); p.$('heat').tell('change'); }, () => p.touch('view', die(390), die(650), die(700)), () => p.touch('view', die(390), die(650), die(700), die(200) - 100, die(200) - 100), () => { p.document.hidden = !p.document.hidden; p.document.tell('visibilitychange'); }, () => p.window.tell('resize'), () => p.$('view').tell('keydown', { key: one(['ArrowLeft', 'ArrowUp', '+', '-', ' ', 'Tab']) }),
+      () => { const v = p.$('view'), at = (k, id, x) => v.tell(k, { pointerId: id, clientX: x, clientY: 300 }); at('pointerdown', 1, 100); at('pointerdown', 2, 200); at('pointermove', 2, 100 + die(250)); at('pointerup', 1, 100); at(die() < 0.5 ? 'pointerup' : 'pointercancel', 2, 200); }];
+    for (let i = 0; i < 40 && !stuck.length; i++) { for (let k = 0; k < 10; k++) { acts++; await one(DO)(); for (let j = die(5); j > 0; j--) await p.tick(); } p.document.hidden = false; await p.run(0.5); const n = await p.run(1); if (n < 20 || p.words() || p.errors.length) stuck.push(`after ${acts} acts: ${n} steps in a second, ${p.words() || 'no word'}, ${p.errors[0] || 'no error'}`); }
+    p.close(); line(!stuck.length && acts === 400, `9 ${acts} acts of a die on the page's own buttons, with late messages: the water runs on after them${and(stuck)}`);
+  }
+  if (asks(10)) {
+    const off = [], is = (ok, what) => { if (!ok) off.push(what); }, two = (p, k, a, b, dx = 0) => { for (const [id, x] of [[1, a], [2, b]]) p.$('view').tell(k, { pointerId: id, clientX: x + dx, clientY: 300 }); }, last = (p, ...what) => p.told.findLast(m => what.includes(m.do)), count = (p, what) => p.told.filter(m => m.do === what).length; let p;
+    for (const [hz, work] of [[30, 1], [30, 8], [75, 5], [120, 5], [144, 5]]) { p = await open({ late: () => 1, work }); await p.run(1, hz); const rate = await p.run(9, hz) / 9, dots = p.$('view').width; is(Math.abs(rate - 60) < 1, `${rate.toFixed(1)} steps a second on a screen of ${hz}`); is(dots === 390, `a screen of ${hz} is left with ${dots} dots of 390`); is(!p.blank, `${p.blank} empty pictures on a screen of ${hz}`); p.close(); }
+    p = await open({ saved: { world: 'pool' } }); await p.run(1); const all = p.$('view').width; await p.run(3, 30); const few = p.$('view').width; await p.run(30); is(few < all * 0.7 && p.$('view').width === all, `a slow spell leaves ${few} dots of ${all}, and half a minute later there are ${p.$('view').width}`);
+    { const v = p.$('view'), n = [p.pictures]; await p.run(0.5, 120); n.push(p.pictures); v.tell('pointerdown', { clientX: 20, clientY: 640 }); for (let i = 1; i <= 60; i++) { v.tell('pointermove', { clientX: 20 + 2 * i, clientY: 640 }); await p.tick(1000 / 120); } n.push(p.pictures); v.tell('pointerup', { clientX: 140, clientY: 640 }); const [still, turns] = [n[1] - n[0], n[2] - n[1]]; is(still < 36 && turns > 55, `a screen of 120 gets ${still} pictures in half a second of rest and ${turns} while the view turns`); is(!p.blank, `${p.blank} empty pictures when the dots change`); p.close(); }
+    p = await open({ saved: { world: 'pool' }, late: () => 25 }); await p.run(1); p.$('tools').children[1].click(); two(p, 'pointerdown', 100, 200); await p.run(0.1); two(p, 'pointermove', 100, 200, 20); two(p, 'pointerup', 120, 220); await p.run(0.2); is(last(p, 'press', 'release').do === 'release', 'two fingers leave the torch burning');
+    p.$('view').tell('keydown', { key: ' ' }); await p.run(0.2); const lit = last(p, 'press', 'release').do; p.$('view').tell('keyup', { key: ' ' }); is(lit === 'press' && last(p, 'press', 'release').do === 'release', 'the space bar does not hold the torch');
+    const tiles = p.$('tiles').children; tiles[2].click(); tiles[2].focus(); p.$('tiles').tell('keydown', { key: 'ArrowRight' }); is(tiles[3].getAttribute('aria-checked') === 'true' && document.activeElement === tiles[3], 'an arrow key does not pick the next thing');
+    let duck = null; for (let y = 240; y < 600 && !duck; y += 30) for (let x = 45; x < 390 && !duck; x += 30) { const v = p.$('view'); v.tell('pointerdown', { clientX: x, clientY: y }); await p.run(0.08); v.tell('pointercancel', { clientX: x, clientY: y }); if (p.said.at(-1).what === 'loose') duck = [x, y]; }
+    is(duck, 'no finger finds a thing in the pool'); if (duck) { const n = count(p, 'press'); await p.touch('view', ...duck, 110, 70, -50); is(count(p, 'press') === n + 1 && last(p, 'press').tool === 'throw', 'a quick drag from a thing does not take hold of it'); await p.run(0.1); is(last(p, 'press', 'release').do === 'release', 'it is never let go'); }
+    const [torch, other] = [p.$('tools').children[1], p.$('tiles').children[3]]; torch.click(); is(torch.getAttribute('aria-checked') === 'true' && other.getAttribute('aria-checked') === 'false', 'a tool that is chosen is not marked'); torch.click(); is(torch.getAttribute('aria-checked') === 'false' && other.getAttribute('aria-checked') === 'true', 'a second tap does not put the tool away');
+    const worlds = count(p, 'world'); p.$('worldList').children[2].click(); p.$('waterIs').children[0].click(); is(count(p, 'world') === worlds, 'the world that is chosen already starts over');
+    const near = async () => { await p.run(0.1); p.$('view').tell('pointerdown', { clientX: 195, clientY: 200 }); p.$('view').tell('pointercancel', {}); await p.tick(); const [x, y, z] = last(p, 'probe').o.map((v, a) => v - [25, 20, 8][a]); return { far: Math.hypot(x, y, z), round: Math.atan2(y, x) }; }, plain = [], by = []; for (let i = 0; i < 2; i++) { plain.push(await near()); p.turn(); } await p.touch('view', 20, 640, 200, 90, 0); await p.run(2); for (let i = 0; i < 3; i++) { const d = await near(), was = plain[i % 2]; is(Math.abs(d.far - was.far) < 1, `turned ${i} times after a swipe, the eye is ${d.far.toFixed(0)} cells off and not ${was.far.toFixed(0)}`); by.push(Math.sin(d.round - was.round)); p.turn(); } p.turn(); is(by.every(b => Math.abs(b) > 0.3 && Math.abs(b - by[0]) < 0.01), `a swipe turns the view by ${by.map(b => b.toFixed(2)).join(', ')} as the phone goes over and back`);
+    is(!p.errors.length, p.errors[0]); p.close(); for (const saved of [[], 5, { done: 7, seen: [1], world: 'nowhere', water: 4 }, { done: { planet: { a: 1 }, pool: 'steam' } }]) { p = await open({ saved }); await p.run(0.5); is(!p.words() && !p.errors.length, `with ${JSON.stringify(saved)} on its shelf it says ${p.words()} ${p.errors[0] || ''}`); p.close(); }
+    { const { WORLDS } = await import('./worlds.js'), two = WORLDS[1].dares.slice(0, 2), were = two.map(d => d.test); two.forEach(d => { d.test = () => 1; }); p = await open({ saved: { world: WORLDS[1].id } }); await p.run(1); two.forEach((d, i) => { d.test = were[i]; }); is(two.every(d => p.saved().done[WORLDS[1].id].includes(d.id)) && p.$('toast').children.length === 2, 'of two dares met at once one is not told'); p.close(); }
+    for (const alone of [false, true]) { p = await open({ saved: { world: 'pool' }, leans: true, alone }); await p.run(0.5); is(p.$('tilt').hidden === !alone, alone ? 'a phone that says how it is held gets no switch for it' : 'a page in a frame has a switch that does nothing'); if (alone) { const held = async (beta, gamma) => { p.window.tell('deviceorientation', { beta, gamma }); await p.run(0.1); return last(p, 'weigh'); }; p.$('tiltIs').children[1].click(); await p.run(0.1); await held(50, 0); const w = await held(50, 20), at = () => count(p, 'weigh'); is(w && Math.hypot(w.x, w.y) > 0.08 && w.x * Math.cos(1.18) + w.y * Math.sin(1.18) > 0.08, 'a lean to the right does not lean the way down'); const far = await held(110, 75); is(Math.hypot(far.x, far.y) < 0.101, `a phone laid aslant leans the pull by ${Math.hypot(far.x, far.y).toFixed(2)}`); const n = at(); p.$('tiltIs').children[0].click(); await held(50, -20); is(at() === n + 1 && !last(p, 'weigh').x, 'it goes on when it is switched off'); } p.close(); }
+    for (const early of [false, true]) { p = await open({ saved: { world: 'planet' }, work: 20 }); await p.run(0.3); if (early) { p.$('tools').children[0].click(); await p.touch('view', 195, 400, 300); } await p.run(3); const n = p.said.filter(m => m.world).length; is(n === (early ? 1 : 2), early ? 'what was drawn on a slow phone is wiped' : 'a slow phone keeps every drop'); p.close(); }
+    line(!off.length, `10 sixty steps a second on every screen, and fingers, keys, a turned phone and an odd shelf do what they should${and(off)}`);
+  }
+}
+
+// ---- 4, 5, 6, 7, 11, 12
 async function world(id) {
   const { WORLDS } = await import('./worlds.js'), { TRAY, SIZES, MATERIALS } = await import('./stuff.js'), { open, play } = await import('./players.mjs'), w = WORLDS.find(w => w.id === id), side = await open(file || path.join(here, MODULE)), wrong = [], F = v => Number.isFinite(v), owed = () => Number(side.k.w_owed());
   const stand = () => { side.begin(id); for (let i = 0; i < 60; i++) side.step(); };
+  const { at, turn, tilt } = w.view, eye = [Math.cos(tilt) * Math.sin(turn[1]), -Math.cos(tilt) * Math.cos(turn[1]), Math.sin(tilt)].map((b, a) => at[a] + 60 * b), way = x => { const d = x.map((v, a) => v - eye[a]), l = Math.hypot(...d); return d.map(v => v / l); };
   if (asks(4)) for (const water of ['real', 'own']) for (const fine of [1, 0]) {
     let laid = 0; const say = `${water} water at ${fine ? w.parcels : 4} a cell:`, k = side.k, given = k.w_thing; side.begin(id, fine, water); laid = side.begun; const things = side.things.size, tops = side.tops.map((_, i) => side.top(i));
     if (laid < 2000 || laid > 62000) wrong.push(`${say} ${laid} parcels`); if (side.things.size !== [...side.things.values()].filter(t => t.own).length) wrong.push(`${say} a thing was refused`); for (const s of side.tops) if (!(side.piece(s.label) > 60)) wrong.push(`${say} a sculpture has no ice`);
@@ -82,8 +135,40 @@ async function world(id) {
   if (asks(4)) line(!wrong.length && w.still.length <= 16, `4 ${id}: laid whole with ${side.things.size} things and ${w.still.length} still solids, both waters, quick phone and slow, and it stands for a second${and(wrong)}`);
   const met = [], not = []; if (asks(5)) for (const d of w.dares) { const q = play(side, d.id); (q.won && !q.owed ? met : not).push(`${d.id} ${q.won ? `in ${q.seconds.toFixed(1)} s` : `${(100 * q.came).toFixed(0)}% of it`}${q.owed ? `, heat owed ${q.owed}` : ''}`); }
   if (asks(5)) line(!not.length && met.length === w.dares.length, `5 ${id}: ${met.length} of ${w.dares.length} dares met by hand: ${met.join(', ')}${and(not)}`);
-  if (!asks(6)) return; // a die of its own: xorshift32
-  let r = 0x9E3779B9 ^ id.length; const die = (n = 1) => { r ^= r << 13; r ^= r >>> 17; r ^= r << 5; return (r >>> 0) / 4294967296 * n; }, one = list => list[Math.floor(die(list.length))], seen = [], from = () => { const g = w.grid, o = [g[0] / 2 + 80 * (die(2) - 1), -60 + die(30), 20 + die(60)], to = [die(g[0]), die(g[1]), die(g[2] * 0.7)], d = to.map((v, a) => v - o[a]), l = Math.hypot(...d); return [o, d.map(v => v / l)]; };
+  if (asks(7)) { // with a wave under way, where places are crowded
+    stand(); side.wave(1); for (let i = 0; i < 40; i++) side.step(); const out = new Uint16Array(4 * 98304), n = side.parcels_into(out), raw = side.eyes, [nx, ny] = side.grid, there = new Map(), odd = []; let deep = 0, crowded = 0;
+    const cell = i => [0, 1, 2].map(a => raw[4 * i + a] >> 9), key = (c, ice) => (c[0] + nx * (c[1] + ny * c[2])) * 2 + ice, ice = i => raw[4 * i + 3] & 1, steam = i => (raw[4 * i + 3] & 3) === 2; for (let i = 0; i < n; i++) if (!steam(i)) { const q = key(cell(i), ice(i)); there.set(q, (there.get(q) || 0) + 1); }
+    const full = (c, kind) => (!w.open && c[2] < 2) || (there.get(key(c, kind)) || 0) >= side.parcels / 2, near = [[0, 0, 0], ...[0, 1, 2].flatMap(a => [-2, -1, 1, 2].map(d => [0, 1, 2].map(b => a === b ? d : 0)))];
+    for (let i = 0; i < n && odd.length < 3; i++) { const b = raw[4 * i + 3], c = cell(i), due = !steam(i) && near.every(d => full(c.map((v, a) => v + d[a]), ice(i))), want = due ? b | 0xf000 : b >= 0xf000 ? b - 0x1000 : b; deep += due; crowded += !due && b >= 0xf000; if (out[4 * i + 3] !== want || [0, 1, 2].some(a => out[4 * i + a] !== raw[4 * i + a])) odd.push(`parcel ${i} at ${c} is told as ${out[4 * i + 3] >> 12}, and ${want >> 12} is due`); }
+    line(!odd.length && deep > n / 20, `7 ${id}: the picture is told right which ${deep} of ${n} parcels lie deep, and ${crowded} crowded ones that do not${and(odd)}`);
+  }
+  if (asks(11)) {
+    const off = [], d = way(at); stand();
+    const there = side.pick(eye, d), up = side.inside(eye, d)[0] + 3; side.k.w_put(1, 0, ...eye.map((v, a) => v + d[a] * up), 0, 0, 0, 290); side.step(); const now = side.pick(eye, d); if (there.what === 'none' || up > there.t - 3) off.push(`nothing to point at: ${there.what}`); if (now.what !== there.what || Math.abs(now.t - there.t) > 1) off.push(`a drop ${up.toFixed(0)} cells off is pointed at, and not the ${there.what} at ${there.t.toFixed(0)}`);
+    const round = w.open ? [3, 5, 9].map(gap => { stand(); side.throw(eye, way(at.map((v, a) => v + [Math.cos(turn[1]), Math.sin(turn[1]), 0][a] * (w.pull.radius + gap))), 'nickel', { size: 1, power: 0.2 }); for (let i = 0; i < 800 && !side.done.has('orbit'); i++) side.step(); if (!side.done.has('orbit')) off.push(`a tap ${gap} cells past the edge does not go round`); return gap; }) : [], more = round.length ? [`taps ${round.join(', ')} cells past the edge go round`] : [];
+    if (id === 'pool') { more.push('the wand stays with a ball under water when ice covers it'); stand(); for (const t of [...side.things.values()]) if (t.b !== side.wall) side.lose(t.b); side.throw(eye, way([32, 14, 3]), 'granite', { size: 0, power: 0.05 }); for (let i = 0; i < 200; i++) side.step(); const ball = [...side.things.values()].find(t => t.kind.id === 'granite'); side.press(eye, way(ball.p), 'wand'); for (let i = 0; i < 12; i++) { side.move(eye, way(ball.p)); side.step(); } const z = side.tool.x[2]; side.release(); if (z > ball.p[2] + 4) off.push(`the wand is at a height of ${z.toFixed(1)}, and the ball at ${ball.p[2].toFixed(1)}`); }
+    side.tops.slice(-1).forEach(() => { const k = side.tops.length - 1, s = side.tops[k], mid = [0, 1, 2].map(a => s.at.reduce((m, p) => m + p[a], 0) / s.at.length), far = [mid[0] > w.grid[0] / 2 ? 8 : w.grid[0] - 8, mid[1] > w.grid[1] / 2 ? 6 : w.grid[1] - 6, 12]; more.push('only what is thrown at the ice spoils a dare about it'); for (const [x, due] of [[far, false], [mid, true]]) { stand(); side.throw(eye, way(x), 'nickel', { size: 0, power: 0.3 }); for (let i = 0; i < 50; i++) side.step(); if (side.struck(k) !== due) off.push(due ? 'a ball thrown at the ice is not noticed' : 'a ball thrown elsewhere spoils it'); } });
+    line(!off.length, `11 ${id}: a finger points past a drop in the air${more.map(m => `, ${m}`).join('')}${and(off)}`);
+  }
+  if (asks(12)) {
+    const off = [], is = (ok, what) => { if (!ok) off.push(what); }, go = (n, each, dt) => { for (let i = 0; i < n; i++) { each?.(i); side.step(dt); } }, of = id => [...side.things.values()].findLast(t => t.kind.id === id), ice = () => side.k.w_num(8);
+    const does = {
+      planet: ['a ball held over the sea by a hand that trembles stays there', () => { for (const id of ['granite', 'gold']) { stand(); const out = at.map((v, a) => v + 0.2 * (eye[a] - v)), b = side.thing(id, out.map((v, a) => v + (a === 2 ? -3 : 0))), high = []; side.press(eye, way(side.things.get(b).p), 'throw'); go(300, i => { if (i % 7 === 0) side.move(eye, way(at.map((v, a) => v + [-2, 0, -3][a] + 0.05 * Math.sin(i + 2 * a)))); if (i > 60) high.push(Math.hypot(...side.things.get(b).p.map((v, a) => v - at[a]))); }); side.release(); const hops = Math.max(...high) - Math.min(...high); is(hops < 3, `${id} hops by ${hops.toFixed(1)} cells`); } }],
+      garden: ['a torch held still burns on, and the nose comes off the snowman', () => { stand(); const n = ice(); side.press(eye, way([12.5, 22, 8.6]), 'torch'); go(180); side.release(); is(n - ice() > 1000, `the torch melts ${n - ice()} parcels in 3 s`); stand(); const c = of('carrot'), p = c.p.slice(); is(side.press(eye, way(p), 'throw') === 'grab' && side.grab.b === c.b, 'no finger finds the nose'); side.move(eye, way([p[0] + 8, p[1] - 3, p[2] - 8])); go(90); side.release(); const d = Math.hypot(...c.p.map((v, a) => v - p[a])); is(d > 5, `the nose moves ${d.toFixed(1)} cells`); }],
+      pool: ['the tap gives as much in slow motion, a torch leaves plastic whole, a boat on the floor is not afloat, and a tap beside the pool throws in', () => {
+        const tap = dt => { stand(); side.press(eye, way([24, 30, 11]), 'tap'); go(Math.round(1 / dt), null, dt); side.release(); return side.poured; }, [a, b] = [1 / 60, 1 / 240].map(tap); is(a > 500 && Math.abs(b / a - 1) < 0.03, `the tap gives ${a} parcels in a second, and ${b} in slow motion`);
+        stand(); const duck = of('duck'); side.press(eye, way(duck.p), 'torch'); go(180, () => side.move(eye, way(duck.p))); side.release(); is(duck.T > 340 && duck.T < 364, `the duck is at ${duck.T.toFixed(0)} K`);
+        stand(); const boat = of('boat'); for (let i = 0; i < 5; i++) { side.thing('gold', boat.p.map((v, a) => v + [[-1, 0, 6], [1, 0, 6], [0, 0, 8], [-1, 0, 10], [1, 0, 10]][i][a])); go(6); } go(360); is(boat.p[2] < 6 && side.aboard('boat') === 0 && !side.done.has('load'), `a boat at a height of ${boat.p[2].toFixed(1)} counts ${side.aboard('boat')}`);
+        stand(); const d = way([at[0] + 20 * Math.sin(turn[1]) + 26 * Math.cos(turn[1]), at[1] - 20 * Math.cos(turn[1]) + 26 * Math.sin(turn[1]), -6]), n = side.things.size; is(!side.inside(eye, d), 'that place is not beside the pool'); side.throw(eye, d, 'cork'); go(60); is(side.things.size === n + 1, 'a tap beside the pool throws nothing'); }],
+      breaker: ['waves that are asked for at once come one after another, a duck laid on the sand has not surfed, a throw at the front of the beach starts over the sand, and the sea is filled up with water', () => {
+        stand(); let out = 0, home = true; go(660, i => { if (i % 120 === 0) side.wave(0); const x = side.F[96 * side.wall] - side.home; if (x < 0.5) home = true; else if (x > 10 && home) { home = false; out++; } }); is(out === 3, `${out} full waves in 11 s of taps`);
+        stand(); side.thing('duck', [91, 6, 20], [0, 0, 0], { size: 0.8 }); go(240); const d = of('duck'); is(d.p[0] > 76 && d.wet < 0.1 && d.speed < 3, `the duck lies at ${d.p[0].toFixed(0)}, ${d.wet.toFixed(2)} wet`); is(!side.done.has('surf'), 'a duck laid on the sand has surfed');
+        stand(); side.throw(eye, way([93, 2, 12]), 'granite'); const { x, scale } = side.flying[0], ground = 2 + 8.9 + Math.max(0, x[0] - 76) * 0.36; is(x[0] > 80 && x[2] > ground + scale, `a ball is let go ${(ground - x[2]).toFixed(1)} cells under the sand`);
+        stand(); side.air(243); const n = ice(); side.wave(1); go(720); is(ice() < n + 400, `${ice() - n} parcels of ice more after a wave in the cold`); }],
+    }[id]; does[1](); line(!off.length, `12 ${id}: ${does[0]}${and(off)}`);
+  }
+  if (!asks(6)) return;
+  const die = dice(0x9E3779B9 ^ id.length), one = list => list[Math.floor(die(list.length))], seen = [], from = () => { const g = w.grid, o = [g[0] / 2 + 80 * (die(2) - 1), -60 + die(30), 20 + die(60)], to = [die(g[0]), die(g[1]), die(g[2] * 0.7)], d = to.map((v, a) => v - o[a]), l = Math.hypot(...d); return [o, d.map(v => v / l)]; };
   stand(); let acts = 0, held = false; const act = () => { acts++; const kind = one(TRAY), o = { size: Math.floor(die(SIZES.length)), heat: 77 + die(MATERIALS[kind.of].top + 196), power: die() }; const [a, d] = from(); if (held && die() < 0.6) { if (die() < 0.4) { side.release(); held = false; } else side.move(a, d); return; }
     const u = die(); if (u < 0.4) side.throw(a, d, kind.id, o); else if (u < 0.75) held = side.press(a, d, one(['throw', 'wand', 'torch', 'tap', 'sponge'])) !== 'free'; else if (u < 0.82) side.wave(die()); else if (u < 0.86) side.hail(kind.id, o); else if (u < 0.93) side.weigh(one([0, 0.2, 1, 1, 2]), die(2) - 1, die(2) - 1); else side.air(180 + die(200)); };
   for (let i = 0; i < 600; i++) { if (i % 5 === 0) act(); side.step(i % 90 < 12 ? 1 / 240 : 1 / 60); if (i % 20 === 19) { const n = side.look(), list = side.things_list(), news = side.news(); if (owed()) { seen.push(`step ${i}: heat owed ${owed()}`); break; } if (![...list].every(F) || ![news.fastest, news.white, news.n, news.wall, ...Object.values(news.dares)].every(F)) { seen.push(`step ${i}: a number that is not one`); break; } if (n > 98304 || side.things.size > 24) { seen.push(`step ${i}: ${n} parcels, ${side.things.size} things`); break; } } }
@@ -104,7 +189,40 @@ const PLANTS = [
   { name: 'the wand does not cool', file: 'side.js', from: '2.9, -6e6, 235, 235', to: '2.9, 0, 235, 235', part: 'pool', line: '5' },
   { name: 'the hand lets go at once', file: 'side.js', from: 'pull_hand() {\n', to: 'pull_hand() { this.grab = null;\n', part: 'pool', line: '5' },
   { name: 'a hot ball has no heat', file: 'side.js', from: 'k.w_heat(b, f.perKelvin, heat, f.toAir); if (up)', to: 'k.w_heat(b, f.perKelvin * 1e-3, heat, f.toAir); if (up)', part: 'garden', line: '5' },
-  { name: 'a thing in the hand is lost and still asked for', file: 'side.js', from: 'this.k.w_lose(b); this.things.delete(b);', to: 'this.k.w_lose(b); if (this.thrown % 7) this.things.delete(b);', part: 'planet', line: '6' },
+  { name: 'a thing is lost and still asked for', file: 'side.js', from: 'this.k.w_lose(b); this.things.delete(b);', to: 'this.k.w_lose(b);', part: 'planet', line: '6' },
+  { name: 'a crowded place is taken for a deep one', file: 'side.js', from: 'if (out[i + 3] >= 0xf000) out[i + 3] -= 0x1000; ', to: '', part: 'pool', line: '7' },
+  { name: 'a drop in the air is pointed at', file: 'side.js', from: 'else if (h < wet.t && !lone(i)) wet.t = h;', to: 'else if (h < wet.t) wet.t = h;', part: 'garden', line: '11' },
+  { name: 'a ball is let go before it is beside the planet', file: 'side.js', from: 'past ? near : Math.max(6, near - 30)', to: 'past ? near - 4 : Math.max(6, near - 30)', part: 'planet', line: '11' },
+  { name: 'the wand loses a ball once ice covers it', file: 'side.js', from: " && !(deep && best.what === 'ice')", to: '', part: 'pool', line: '11' },
+  { name: 'what is let go over the boat goes where the finger points', file: 'side.js', from: 'to = add(this.aim(h, l), up,', to: 'to = add(h.x, up,', part: 'pool', line: '5' },
+  { name: 'a ball thrown elsewhere spoils the arch', file: 'side.js', from: 'if (!o || (o.own && !o.grabbed) || (a < ICE0 && b < ICE0)) continue; this.tops.forEach(s => { if (!s.struck && this.near_top(s, this.hits[q], this.hits[q + 1])) s.struck = true; });', to: 'if (o) this.tops.forEach(s => { s.struck = true; });', part: 'garden', line: '11' },
+  { name: 'one of two dares that are met at once is not told', file: 'side.js', from: 'done: [...this.done],', to: 'done: [...this.done].slice(-1),', part: 'page', line: '10' },
+  { name: 'a lean of the phone does not lean the way down', file: 'game.js', from: "g: gravity, x: x * c - y * s, y: x * s + y * c });", to: 'g: gravity });', part: 'page', line: '10' },
+  { name: 'a hand that trembles makes its ball hop', file: 'side.js', from: 'if (!g.d || dot(d, g.d) < 1 - 8e-6) {', to: '{', part: 'planet', line: '12' },
+  { name: 'a held ball looks for its place at every step', file: 'side.js', from: " if (h.what !== 'thing') g.to = to;", to: '', part: 'planet', line: '12' },
+  { name: 'a torch burns on where the ice has gone', file: 'side.js', from: 'if (t.age % 3 === 0) this.move(this.ray.o, this.ray.d);', to: '', part: 'garden', line: '12' },
+  { name: 'what is stuck in ice stays there', file: 'side.js', from: 'if (root !== g.b && this.I[q + 57]) k.w_drive(g.b, 0, 0, 0, 0, 0, 0, 0);', to: '', part: 'garden', line: '12' },
+  { name: 'the tap gives four times the water in slow motion', file: 'side.js', from: 'Math.round(this.parcels * 9 * this.dt / STEP)', to: 'this.parcels * 9', part: 'pool', line: '12' },
+  { name: 'a torch heats plastic red hot', file: 'side.js', from: 'MATERIALS[t.kind.of].top + 273', to: '1700', part: 'pool', line: '12' },
+  { name: 'a boat on the floor counts as afloat', file: 'side.js', from: ' || t.p[2] < 2 + 0.8 * t.scale) continue;', to: ') continue;', part: 'pool', line: '12' },
+  { name: 'a tap beside the pool throws nothing', file: 'side.js', from: 'if (!hit) from[2] = this.grid[2] - 8;', to: 'if (!hit) return -1;', part: 'pool', line: '12' },
+  { name: 'a wave starts from where the wall stands', file: 'side.js', from: 'w = this.waves[0]?.t > 0 || x < this.home + 0.5 ? this.waves[0] : null;', to: 'w = this.waves[0];', part: 'breaker', line: '12' },
+  { name: 'a duck laid on the sand has surfed', file: 'worlds.js', from: ' && t.rode && ', to: ' && ', part: 'breaker', line: '12' },
+  { name: 'a ball is let go under the sand', file: 'side.js', from: 'if (i > 0) from[2] = Math.max(', to: 'if (i > 99) from[2] = Math.max(', part: 'breaker', line: '12' },
+  { name: 'the sea is filled up with ice', file: 'side.js', from: 'Math.max(this.outside, 280)', to: 'this.outside', part: 'breaker', line: '12' },
+  { name: 'what was drawn on a slow phone is wiped', file: 'side-worker.js', from: 'if (!begun) build(side.world.id);', to: 'build(side.world.id);', part: 'page', line: '10' },
+  { name: 'a hold on Wave is not heard', file: 'game.js', from: "waver.addEventListener('pointerup', ", to: "waver.addEventListener('pointerdone', ", part: 'page', line: '8' },
+  { name: 'graphics that refuse are not told', file: 'game.js', from: "draw = null; broken('The graphics did not start. Load the page again.', e); } }\nfunction brush", to: "draw = null; } }\nfunction brush", part: 'page', line: '8' },
+  { name: 'a picture that is never drawn keeps its buffer', file: 'game.js', from: 'if (state?.buffer) spare.push(state.buffer); state = null;', to: 'state = null;', part: 'page', line: '9' },
+  { name: 'time that is owed is thrown away', file: 'game.js', from: 'owed -= steps;', to: 'owed = Math.max(0, owed - steps);', part: 'page', line: '10' },
+  { name: 'a second finger does not let go of the tool', file: 'game.js', from: "if (one.mode !== 'wait') tell({ do: 'release' });", to: "if (one.mode === 'tool' || one.mode === 'grab') tell({ do: 'release' });", part: 'page', line: '10' },
+  { name: 'a quick drag does not wait to hear what it began on', file: 'game.js', from: 'f.far = true; ring.hidden = true; decide(f); }', to: "ring.hidden = true; decide(f); if (f.mode === 'wait') f.mode = 'view'; }", part: 'page', line: '10' },
+  { name: 'the view is empty for a moment when its size changes', file: 'game.js', from: 'refit = true; }', to: 'fit(); }', part: 'page', line: '10' },
+  { name: 'a phone that saves its battery keeps a coarse picture', file: 'game.js', from: '{ dots(1); helps = -1; }', to: 'helps = -1;', part: 'page', line: '10' },
+  { name: 'what a slow spell took from the picture never comes back', file: 'game.js', from: '{ dots(sharp / 0.84); tried = true; }', to: 'tried = true;', part: 'page', line: '10' },
+  { name: 'a phone that is turned forgets how far the player had turned the view', file: 'game.js', from: 'const by = cam.turn - fitted.turn,', to: 'const by = 0,', part: 'page', line: '10' },
+  { name: 'a view that turns gets every second picture only', file: 'game.js', from: 'if (state.fresh || turned || ', to: 'if (state.fresh || ', part: 'page', line: '10' },
+  { name: 'a phone laid aslant empties the pool', file: 'game.js', from: 'Math.min(1, 0.1 / ', to: 'Math.min(1, 1 / ', part: 'page', line: '10' },
 ];
 async function plants() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'water-game-')), spare = [...PLANTS.entries()]; let missed = 0;
@@ -120,7 +238,7 @@ async function plants() {
 
 const lanes = Math.max(1, Math.min(4, os.availableParallelism?.() || 1));
 const child = (script, rest) => new Promise(done => { const c = spawn(process.execPath, [script, ...rest]); let out = ''; c.stdout.on('data', b => { out += b; }); c.stderr.on('data', b => { out += b; }); c.on('close', code => done({ code, out })); });
-const DO = { files, stuff, ...Object.fromEntries(NAMES.slice(2).map(n => [n, () => world(n)])) };
+const DO = { files, stuff, page, ...Object.fromEntries(NAMES.slice(3).map(n => [n, () => world(n)])) };
 
 if (planted) await plants();
 else if (args.length) { for (const n of args) { if (!DO[n]) throw new Error(`no part ${n}: ${NAMES.join(', ')}`); await DO[n](); } process.exit(bad ? 1 : 0); }

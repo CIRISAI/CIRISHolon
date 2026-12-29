@@ -2,7 +2,8 @@
 // `soft` is the share of its spin a thing keeps in a step while it lies on the ground: sand, snow and grass give way.
 // `shut` says which sides are closed: 1 -x, 2 +x, 4 -y, 8 +y, 16 the floor. Water that leaves by an open side is gone.
 // A still solid is a ball, a box, or a slope: a point of its skin and the `way` out of it. The kernel holds sixteen.
-// Lengths in cells of 10 cm. `lay(b)` builds a world with the builder of side.js; `each(s)` is asked after every step.
+// Lengths in cells of 10 cm. `lay(b)` builds a world with the builder of side.js. A dare's `test(s)` is asked on every sixth step how
+// much of it is done, 0 to 1, and `why` says what the player has just seen.
 
 const ball = (x, y, z, r) => ({ a: [x, y, z], r }), box = (x, y, z, i, j, k, r = 0.3) => ({ a: [x, y, z], b: [i, j, k], r });
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -17,10 +18,10 @@ const planet = {
   first: 'nickel',
   lay(b) { b.water(290, ball(...MID, SEA)); b.thing('tug', [37.6, 20.4, 30.4], { size: 0.85, up: [0.76, -0.61, 0.2] }); b.thing('duck', [18.8, 20.6, 31.4], { size: 0.8, up: [-0.76, -0.6, 0.26] }); },
   dares: [
-    { id: 'orbit', name: 'Throw a ball into orbit', how: 'Throw past the edge of the planet, not at it. One full turn without touching the water counts.', test: s => s.best(t => t.turned / 6.2832) },
-    { id: 'spill', name: 'Splash 1,000 drops into space', how: 'Heavy and fast does it. Hold your finger down longer for a harder throw.', test: s => s.lost / 1000 },
-    { id: 'cap', name: 'Freeze an ice cap', how: 'Hold the freezing wand on the sea and draw circles.', test: s => s.largest() / 2500 },
-    { id: 'isle', name: 'Land the duck on the island', how: 'Drag the duck up out of the sea and let go of it over the grass.', test: s => s.best(t => t.kind.id === 'duck' && t.wet < 0.02 && !t.grabbed && far(t.p, [28, 28, TOP + 1.5]) < 4.5 && t.speed < 3 ? s.held(t, 'isle') / 2 : 0) },
+    { id: 'orbit', name: 'Throw a ball into orbit', how: 'Tap beside the planet, not on it. One full turn without touching the water counts.', why: 'It is falling all the time, and it keeps missing the planet.', test: s => s.best(t => t.turned / 6.2832) },
+    { id: 'spill', name: 'Splash 1,000 drops into space', how: 'Heavy and fast does it. Hold your finger down longer for a harder throw.', why: 'The faster a drop flies off, the farther it gets before the planet pulls it back.', test: s => s.lost / 1000 },
+    { id: 'cap', name: 'Freeze an ice cap', how: 'Hold the freezing wand on the sea and draw circles.', why: 'Ice is lighter than water, so the cap stays on top.', test: s => s.largest() / (312 * s.parcels) },
+    { id: 'isle', name: 'Land the duck on the island', how: 'Drag the duck up out of the sea and let go of it over the grass.', why: 'On a planet, down points to the middle from every side.', test: s => s.best(t => t.kind.id === 'duck' && t.wet < 0.02 && !t.grabbed && far(t.p, [28, 28, TOP + 1.5]) < 4.5 && t.speed < 3 ? s.held(t, 'isle') / 2 : 0) },
   ],
 };
 
@@ -35,10 +36,10 @@ const garden = {
     b.ice(255, true, box(33, 16, 2.9, 5.4, 3.6, 1, 0.8), ball(31.5, 16, 6.4, 3.1), ball(34, 16, 6.5, 3), ball(36.6, 16, 7.6, 2), ball(38.4, 16, 9, 1.2), ball(28.6, 16, 7, 2.2), ball(26.9, 16, 8.9, 1.5), ball(26.3, 16, 10.9, 1.25)); b.more(ball(26.9, 16, 12.8, 1.15), ball(27.9, 16, 14.5, 1.1), ball(27.8, 16, 16.2, 1.15), ball(26.4, 16, 17.3, 1.4), box(24.4, 16, 16.7, 1.1, 0.7, 0.5, 0.3));
   },
   dares: [
-    { id: 'shatter', name: 'Break the ice into 15 pieces', how: 'Pick the iron anvil or a gold ball, then hold for a hard throw at the snowman.', test: s => s.pieces() / 15 },
-    { id: 'arch', name: 'Melt the arch until it falls', how: 'Hold the torch on its legs. Throwing anything spoils it, so start over if you did.', test: s => s.thrown ? 0 : clamp((21 - s.top(1)) / 12) },
-    { id: 'pond', name: 'Melt a pond', how: 'Red-hot nickel, lots of it.', test: s => s.liquid / 7000 },
-    { id: 'quench', name: 'Cool three red-hot balls', how: 'Drop them on the ice and hear them hiss, then chill them with the freezing wand to under 100 degrees.', test: s => s.quenched / 3 },
+    { id: 'shatter', name: 'Break the ice into 30 pieces', how: 'Pick the iron anvil or a gold ball, then hold for a hard throw at the snowman.', why: 'Twice the speed hits four times as hard.', test: s => (s.pieces() - 3) / 27 },
+    { id: 'arch', name: 'Melt the arch until it falls', how: 'Move the torch across both legs until they are through. A thing thrown at it spoils it, and then you start over.', why: 'Melting ice takes as much heat as warming the same water from 0 to 80 degrees.', test: s => s.struck(1) ? 0 : clamp((21 - s.top(1)) / 9) },
+    { id: 'pond', name: 'Melt a pond', how: 'Red-hot nickel, lots of it. Water from the tap does not count.', why: 'One kilogram of nickel at 1,400 degrees melts two kilograms of ice.', test: s => (s.liquid - s.poured) / (875 * s.parcels) },
+    { id: 'quench', name: 'Cool three red-hot balls', how: 'Drop them on the ice and hear them hiss, then chill them with the freezing wand to under 100 degrees.', why: 'A red-hot ball hides in a skin of steam. Once the steam lets go, it cools fast.', test: s => s.quenched / 3 },
   ],
 };
 
@@ -48,26 +49,26 @@ const pool = {
   lay(b) { b.water(293, box(24, 20, 6.5, 20.5, 16.5, 4.5, 0)); b.thing('raft', [31, 26, 13], {}); b.thing('ring', [14, 27, 13], {}); b.thing('duck', [18, 12, 14], {}); b.thing('boat', [32, 12, 13.4], {}); },
   wave: { stroke: [3.5, 7], time: [0.55, 0.7] },
   dares: [
-    { id: 'float', name: 'Make a granite ball float', how: 'Sink a small one, then draw on it with the freezing wand until the ice lifts it off the floor.', test: s => s.best(t => t.kind.id === 'granite' && t.root >= 25 && s.piece(t.root) > 300 && t.p[2] - t.scale > 2.6 && !t.grabbed ? s.held(t, 'float') / 1.5 : 0) },
-    { id: 'bridge', name: 'Freeze a bridge from wall to wall', how: 'Draw a line across the pool with the freezing wand.', test: s => s.span(0) },
-    { id: 'load', name: 'Load the boat with three balls', how: 'Set them down gently, spread out. It has to stay afloat.', test: s => s.aboard('boat') / 3 },
-    { id: 'steam', name: 'Make 150 puffs of steam at once', how: 'Turn the heat all the way up and throw in ball after ball.', test: s => s.steam / 150 },
+    { id: 'float', name: 'Make a granite ball float', how: 'Sink a small one, then draw on it with the freezing wand until the ice lifts it off the floor.', why: 'Ice floats, and enough of it carries a stone.', test: s => s.best(t => t.kind.id === 'granite' && t.root >= 25 && s.piece(t.root) > 300 && t.p[2] - t.scale > 2.6 && !t.grabbed ? s.held(t, 'float') / 1.5 : 0) },
+    { id: 'bridge', name: 'Freeze a bridge from wall to wall', how: 'Draw a line across the pool with the freezing wand.', why: 'Ice floats on the water it was made from.', test: s => Math.max(s.span(0), s.span(1)) },
+    { id: 'load', name: 'Load the boat with three balls', how: 'Small ones. Drag each one over it and let go, spread out. It has to stay afloat.', why: 'A boat floats as long as it can push aside its own weight in water.', test: s => { const n = s.aboard('boat'); return n < 3 ? n / 3 : 0.7 + 0.3 * s.held({ b: 0 }, 'load'); } },
+    { id: 'steam', name: 'Make 500 puffs of steam at once', how: 'Turn the heat all the way up and drop in large nickel balls, one after another.', why: 'Real steam takes about 1,600 times the room of the water it came from.', test: s => s.steam / 500 },
   ],
 };
 
 // ---- the breaker: deep water, a slope of sand, a shallow reef
 const DEEP = 11.5, SHELF = 2.6, X0 = 32, RAMP = 14, BEACH = 76, RISE = 0.36, ROCKS = [ball(71, 6.4, 11.2, 2.3), ball(74.5, 5.2, 11.2, 1.6), box(86, 15.8, 13.6, 2.9, 3.1, 1.5, 0.5)].map(p => ({ ...p, look: 'rock' })); // the last one is what the ice tower stands on
 const breaker = {
-  id: 'breaker', name: 'Breaker', grid: [100, 22, 38], parcels: 4, air: 298, soft: 0.8, view: { at: [61, 11, 12], wide: 17.5, tall: 15, turn: [0.34, 1.3], tilt: 0.25, near: 26, most: 170 }, sky: 'cove', ground: 'sand', shut: 29, inside: [2, 2, 98, 20], first: 'duck', wall: { thick: 1.5, tall: 17, colour: [0.2, 0.42, 0.56] },
+  id: 'breaker', name: 'Breaker', grid: [100, 22, 38], parcels: 4, air: 298, soft: 0.8, view: { at: [61, 11, 12], stand: [66, 12.5, 12.5], wide: 18.8, tall: 15, turn: [0.34, 1.33], tilt: 0.32, near: 26, most: 170 }, sky: 'cove', ground: 'sand', shut: 29, inside: [2, 2, 98, 20], first: 'duck', wall: { thick: 1.5, tall: 17, colour: [0.2, 0.42, 0.56] },
   still: [box((X0 + RAMP + 100) / 2 + 2, 11, 2 + (DEEP - SHELF) / 2 - 5, (100 - X0 - RAMP) / 2 + 2, 22, (DEEP - SHELF) / 2 + 5, 0.3), ...Array.from({ length: 6 }, (_, i) => { const x = X0 + RAMP * i / 6, h = (DEEP - SHELF) * (i + 0.5) / 6; return box((x + 100) / 2 + 2, 11, 2 + h / 2 - 5, (100 - x) / 2 + 2, 22, h / 2 + 5, 0.8); }), { a: [BEACH, 11, 2 + DEEP - SHELF], way: [-RISE / Math.hypot(1, RISE), 0, 1 / Math.hypot(1, RISE)] }].map(p => ({ ...p, look: 'none' })).concat(ROCKS),
   // the ground as it is drawn, by the distance along the tank
   profile: [[0, 0], [X0, 0], [X0 + RAMP, DEEP - SHELF], [BEACH, DEEP - SHELF], [BEACH + 22, DEEP - SHELF + 22 * RISE], [108, DEEP - SHELF + 22 * RISE]],
-  lay(b) { b.water(296, box(50, 11, 2 + DEEP / 2, 60, 30, DEEP / 2, 0)); b.thing('duck', [52, 11, 15.6], { size: 0.8 }); b.thing('ring', [60, 7, 15.4], { size: 0.8 }); b.ice(262, false, box(86, 15.8, 19.35, 1.9, 2.1, 4.2, 0.3), box(86, 15.8, 24.15, 2.5, 2.7, 0.9, 0.2)); },
+  lay(b) { b.water(296, box(50, 11, 2 + DEEP / 2, 60, 30, DEEP / 2, 0)); b.thing('duck', [18, 11, 15.6], { size: 0.8 }); b.thing('ring', [60, 7, 15.4], { size: 0.8 }); b.ice(262, false, box(86, 15.8, 19.35, 1.9, 2.1, 4.2, 0.3), box(86, 15.8, 24.15, 2.5, 2.7, 0.9, 0.2)); },
   wave: { stroke: [11, 18], time: [1.1, 1.32] }, refill: [8, 11, 5],
   dares: [
-    { id: 'curl', name: 'Make a wave curl over', how: 'Hold Wave for a big one when the water is calm. It goes over where the deep water ends.', test: s => s.curls() / 25 },
-    { id: 'surf', name: 'Surf the duck up the beach', how: 'Put it in front of a wave. It has to come to rest on the sand.', test: s => s.best(t => t.kind.id === 'duck' && t.p[0] > BEACH && t.wet < 0.1 && !t.grabbed && t.speed < 3 ? s.held(t, 'surf') : 0) },
-    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. No throwing at it.', test: s => s.thrown ? 0 : clamp((24.6 - s.top(0)) / 3) },
+    { id: 'curl', name: 'Make a wave curl over', how: 'Hold Wave for a big one when the water is calm. It goes over where the deep water ends.', why: 'Shallow water slows the foot of the wave, and the top runs on over it.', test: s => s.age - s.surge < 5 ? s.curls() / 25 : 0 },
+    { id: 'surf', name: 'Surf the duck up the beach', how: 'Put it in the water in front of a wave. The wave has to leave it lying on the sand.', why: 'A wave carries what keeps up with it.', test: s => s.best(t => t.kind.id === 'duck' && t.rode && t.p[0] > BEACH && t.wet < 0.1 && !t.grabbed && t.speed < 3 ? s.held(t, 'surf') : 0) },
+    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. The water has to do it. If a thing you throw knocks it over, start over.', why: 'A cubic metre of water weighs a thousand kilograms.', test: s => s.struck(0) || s.age - s.surge > 8 ? 0 : clamp((24.6 - s.top(0)) / 3) },
   ],
 };
 

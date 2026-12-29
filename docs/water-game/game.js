@@ -10,101 +10,120 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 // ---- what is kept between visits
 const SHELF = 'water-game';
-const saved = (() => { try { return JSON.parse(localStorage.getItem(SHELF)) || {}; } catch { return {}; } })();
+const book = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, saved = book((() => { try { return JSON.parse(localStorage.getItem(SHELF)); } catch { return {}; } })());
 const keep = () => { try { localStorage.setItem(SHELF, JSON.stringify(saved)); } catch { /* a private window keeps nothing */ } };
-saved.done ??= {}; saved.seen ??= {};
+// what stands on the shelf is looked at before it is used: an older game could have left something else there
+saved.done = book(saved.done); saved.seen = book(saved.seen); for (const w of WORLDS) saved.done[w.id] = [saved.done[w.id]].flat().filter(id => w.dares.some(d => d.id === id));
 
 // ---- the state of play
 let world = WORLDS.find(w => w.id === saved.world) || WORLDS[0], hand = 'nickel', tool = 'throw', size = 1, heat = 20, slow = false, gravity = 1, air = 0;
 let state = null, ready = false, waiting = false, owed = 1, pace = 1, stepped = 0, began = 0, failed = false, parts = 8;
 const canvas = $('view'), sound = new Sound(); let draw; sound.mute(saved.quiet === true);
-const worker = new Worker(new URL('./side-worker.js', import.meta.url), { type: 'module' }), tell = (what, moved) => worker.postMessage(what, moved || []); let spare = [new ArrayBuffer(98304 * 8)];
+for (const k of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(k, () => sound.wake(), { capture: true, passive: true }); // a phone lets sound begin when a finger lifts, and not when it lands
+const worker = new Worker(new URL('./side-worker.js', import.meta.url), { type: 'module' }), tell = (what, moved) => worker.postMessage(what, moved || []); 
+// two buffers carry the pictures: one is filled while the other waits for the screen. A picture that is never drawn gives its own back
+let spare = [new ArrayBuffer(98304 * 8), new ArrayBuffer(98304 * 8)]; const wipe = () => { if (state?.buffer) spare.push(state.buffer); state = null; };
 
 // ---- the camera: it turns round a point of the world, and the free part of the screen is where that point is shown
-const cam = { turn: 0, tilt: 0.4, far: 60, at: [0, 0, 0], spin: 0, lift: 0 }; let sight = null, room = { top: 100, bottom: 170 }, touched = false;
+const cam = { turn: 0, tilt: 0.4, far: 60, at: [0, 0, 0], spin: 0, lift: 0 }; let sight = null, room = { top: 100, bottom: 170 }, touched = false, fitted = { far: 60, turn: 0 };
 const tall = () => canvas.clientHeight / Math.max(1, canvas.clientWidth) > 1;
-function frame_world() { const v = world.view, w = canvas.clientWidth || 390, h = canvas.clientHeight || 760, free = clamp((h - room.top - room.bottom) / h, 0.3, 1); cam.turn = v.turn[tall() ? 1 : 0]; cam.tilt = v.tilt; cam.at = v.at.slice(); cam.far = clamp(Math.max(v.wide / (TAN * w / h), v.tall / (TAN * free)), v.near, v.most); cam.spin = cam.lift = 0; }
+function frame_world() { const v = world.view, w = canvas.clientWidth || 390, h = canvas.clientHeight || 760, free = clamp((h - room.top - room.bottom) / h, 0.3, 1); cam.turn = v.turn[tall() ? 1 : 0]; cam.tilt = v.tilt; cam.at = (tall() && v.stand || v.at).slice(); cam.far = clamp(Math.max(v.wide / (TAN * w / h), v.tall / (TAN * free)), v.near, v.most); cam.spin = cam.lift = 0; fitted = { far: cam.far, turn: cam.turn }; }
 function look() {
   const w = canvas.width, h = canvas.height, { turn, tilt, far, at } = cam, back = [Math.cos(tilt) * Math.sin(turn), -Math.cos(tilt) * Math.cos(turn), Math.sin(tilt)], up = [-Math.sin(tilt) * Math.sin(turn), Math.sin(tilt) * Math.cos(turn), Math.cos(tilt)], drop = (room.bottom - room.top) / (canvas.clientHeight || h) * TAN * far; const to = at.map((v, i) => v - up[i] * drop), eye = to.map((v, i) => v + back[i] * far);
   const V = look_at(eye, to, up), near = Math.max(1, far * 0.08), P = lens(TAN, w / h, near, far + 260), iV = new Float32Array([V[0], V[4], V[8], 0, V[1], V[5], V[9], 0, V[2], V[6], V[10], 0, ...eye, 1]); sight = { eye, V, P, iV, tan: TAN, near, far: far + 260 }; return sight;
 }
 function ray(x, y) { const s = sight || look(), r = canvas.getBoundingClientRect(), a = ((x - r.left) / r.width * 2 - 1) * TAN * r.width / r.height, b = (1 - (y - r.top) / r.height * 2) * TAN, d = [0, 1, 2].map(i => s.iV[i] * a + s.iV[4 + i] * b - s.iV[8 + i]), l = Math.hypot(...d); return { o: s.eye, d: d.map(v => v / l) }; }
 const side_of = x => { if (!sight || !x) return 0; const V = sight.V, px = V[0] * x[0] + V[4] * x[1] + V[8] * x[2] + V[12], pz = -(V[2] * x[0] + V[6] * x[1] + V[10] * x[2] + V[14]); return clamp(px / Math.max(1, pz) / TAN / (canvas.width / canvas.height), -1, 1); };
-function swing(dx, dy) { cam.turn -= dx * 0.0062; cam.tilt = clamp(cam.tilt + dy * 0.0052, world.view.free ? -1.4 : 0.02, 1.45); touched = true; }
-function zoom(k) { cam.far = clamp(cam.far * k, world.view.near, world.view.most); touched = true; }
+function swing(dx, dy) { turned = true; cam.turn -= dx * 0.0062; cam.tilt = clamp(cam.tilt + dy * 0.0052, world.view.free ? -1.4 : 0.02, 1.45); touched = true; }
+function zoom(k) { turned = true; cam.far = clamp(cam.far * k, world.view.near, world.view.most); touched = true; }
 
 // ---- fingers. One finger throws, takes hold or uses the tool; from empty space it turns the view. Two always move the view.
 const fingers = new Map(), ring = $('ring'); let one = null, key = 0;
 const HOLD = 1.05, power_of = ms => clamp((ms / 1000 - 0.14) / HOLD);
 canvas.addEventListener('pointerdown', e => {
-  sound.wake(); if (e.pointerType === 'mouse' && e.button === 1) return; canvas.setPointerCapture?.(e.pointerId); const f = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), mode: 'wait', key: ++key, on: '', ray: ray(e.clientX, e.clientY) }; fingers.set(e.pointerId, f); cam.spin = cam.lift = 0; if (!ready) { f.mode = 'view'; return; }
-  if (fingers.size > 1) { if (one) { if (one.mode === 'tool' || one.mode === 'grab') tell({ do: 'release' }); one = null; } for (const g of fingers.values()) g.mode = 'view'; ring.hidden = true; return; }
+  sound.wake(); if (e.pointerType === 'mouse' && e.button === 1) return; canvas.setPointerCapture?.(e.pointerId); const f = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp, mode: 'wait', key: ++key, on: '', ray: ray(e.clientX, e.clientY) }; fingers.set(e.pointerId, f); cam.spin = cam.lift = 0; if (!ready) { f.mode = 'view'; return; }
+  if (fingers.size > 1) { if (one) { if (one.mode !== 'wait') tell({ do: 'release' }); one = null; } for (const g of fingers.values()) g.mode = 'view'; ring.hidden = true; return; }
   if (e.button === 2) { f.mode = 'view'; return; } one = f; if (tool === 'throw') tell({ do: 'probe', key: f.key, ...f.ray }); else { f.mode = 'asked'; tell({ do: 'press', key: f.key, tool, ...f.ray }); }
 });
 canvas.addEventListener('pointermove', e => {
   const f = fingers.get(e.pointerId); if (!f) return; const dx = e.clientX - f.x, dy = e.clientY - f.y; const before = fingers.size === 2 ? spread() : 0; f.x = e.clientX; f.y = e.clientY;
   if (fingers.size === 2) { const now = spread(); if (before > 1 && now > 1) zoom(before / now); swing(dx / 2, dy / 2); return; }
-  if (f.mode === 'wait' && Math.hypot(f.x - f.x0, f.y - f.y0) > 9) { if (f.on === 'loose') { f.mode = 'grab'; tell({ do: 'press', key: f.key, tool: 'throw', ...f.ray }); } else f.mode = 'view'; ring.hidden = true; }
-  if (f.mode === 'view') { swing(dx, dy); f.vx = dx; f.vy = dy; f.tv = performance.now(); } else if (f.mode === 'grab' || f.mode === 'tool' || f.mode === 'asked') f.moved = true;
+  if (f.mode === 'wait' && Math.hypot(f.x - f.x0, f.y - f.y0) > 9) { f.far = true; ring.hidden = true; decide(f); }
+  if (f.mode === 'view') { swing(dx, dy); f.vx = dx; f.vy = dy; f.tv = e.timeStamp; } else if (f.mode === 'grab' || f.mode === 'tool' || f.mode === 'asked') f.moved = true;
 });
+/// A drag that began on something loose takes hold of it, and any other turns the view. It waits until the worker has said what lay there.
+const decide = f => { if (f.on === 'loose') { f.mode = 'grab'; f.moved = true; tell({ do: 'press', key: f.key, tool: 'throw', ...f.ray }); } else if (f.on) f.mode = 'view'; };
 const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 function lift(e) {
   const f = fingers.get(e.pointerId); if (!f) return; fingers.delete(e.pointerId); if (f === one) one = null; ring.hidden = true;
   if (e.type === 'pointercancel') { if (f.mode !== 'view') tell({ do: 'release' }); return; }
-  if (f.mode === 'wait') fling(f.ray, power_of(performance.now() - f.t0)); else if (f.mode === 'grab' || f.mode === 'tool' || f.mode === 'asked') { if (f.moved) tell({ do: 'move', ...ray(f.x, f.y) }); tell({ do: 'release' }); }
-  else if (f.mode === 'view' && !fingers.size && f.tv && performance.now() - f.tv < 60 && !still.matches) { cam.spin = -f.vx * 0.0062; cam.lift = f.vy * 0.0052; }
+  if (f.mode === 'wait') { if (!f.far) fling(f.ray, power_of(e.timeStamp - f.t0)); } else if (f.mode === 'grab' || f.mode === 'tool' || f.mode === 'asked') { if (f.moved) tell({ do: 'move', ...ray(f.x, f.y) }); tell({ do: 'release' }); }
+  else if (f.mode === 'view' && !fingers.size && f.tv && e.timeStamp - f.tv < 60 && !still.matches) { cam.spin = -f.vx * 0.0062; cam.lift = f.vy * 0.0052; }
 }
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift); canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(clamp(e.deltaY, -120, 120) * 0.0013)); }, { passive: false });
-canvas.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowLeft') swing(-22, 0); else if (k === 'ArrowRight') swing(22, 0); else if (k === 'ArrowUp') swing(0, 16); else if (k === 'ArrowDown') swing(0, -16); else if (k === '+' || k === '=') zoom(0.92); else if (k === '-') zoom(1.09); else if (k === ' ' || k === 'Enter') { sound.wake(); const r = canvas.getBoundingClientRect(); if (tool === 'throw') fling(ray(r.left + r.width / 2, r.top + (room.top + r.height - room.bottom) / 2), 0.35); } else return; e.preventDefault(); });
+canvas.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowLeft') swing(-22, 0); else if (k === 'ArrowRight') swing(22, 0); else if (k === 'ArrowUp') swing(0, 16); else if (k === 'ArrowDown') swing(0, -16); else if (k === '+' || k === '=') zoom(0.92); else if (k === '-') zoom(1.09); else if (k === ' ' || k === 'Enter') { sound.wake(); if (!e.repeat && ready) { bar = e.timeStamp; if (tool !== 'throw') tell({ do: 'press', key: ++key, tool, ...middle() }); } } else return; e.preventDefault(); });
+// the space bar is a finger on the middle of the view
+let bar = 0; const middle = () => { const r = canvas.getBoundingClientRect(); return ray(r.left + r.width / 2, r.top + (room.top + r.height - room.bottom) / 2); };
+canvas.addEventListener('keyup', e => { if (bar && (e.key === ' ' || e.key === 'Enter')) { if (tool === 'throw') fling(middle(), power_of(e.timeStamp - bar)); else tell({ do: 'release' }); bar = 0; } }); canvas.addEventListener('blur', () => { if (bar && tool !== 'throw') tell({ do: 'release' }); bar = 0; });
 
 const item = () => TRAY.find(t => t.id === hand), top_of = t => MATERIALS[t.of].top, hot_of = t => Math.min(heat, top_of(t));
 function fling(r, power) { tell({ do: 'throw', ...r, id: hand, size, heat: hot_of(item()) + KELVIN, power: 0.2 + 0.8 * power }); sound.whoosh(power); learn('throw'); }
 
 // ---- the loop: the page keeps the time and asks for the steps that are due
-function ask() { if (!ready || waiting || !spare.length || document.hidden || owed < 0.75) return; const steps = owed > 1.7 && state && state.news.ms < 6 ? 2 : 1; owed = Math.max(0, owed - steps); waiting = true; const f = one; if (f && f.moved && (f.mode === 'grab' || f.mode === 'tool')) { f.moved = false; tell({ do: 'move', ...ray(f.x, f.y) }); } const b = spare.pop(); tell({ do: 'go', steps, slow, of: world.id, buffer: b }, [b]); }
+function ask() { if (!ready || waiting || !spare.length || document.hidden || owed < 0.75) return; const steps = owed > 1.7 && state && state.news.ms < 6 ? 2 : 1; owed -= steps; waiting = true; const f = one; if (f && f.moved && (f.mode === 'grab' || f.mode === 'tool')) { f.moved = false; tell({ do: 'move', ...ray(f.x, f.y) }); } const b = spare.pop(); tell({ do: 'go', steps, slow, of: world.id, buffer: b }, [b]); }
 worker.onmessage = ({ data: m }) => {
-  if (m.wrong) return broken(m.wrong);
-  if (m.world) { if (m.world !== world.id) return; parts = m.parcels; world.now = m.parcels; draw.world(world); state = null; ready = true; owed = 1; began = performance.now(); stepped = 0; if (gravity !== 1) tell({ do: 'weigh', g: gravity }); if (air) tell({ do: 'air', t: world.air + air }); ask(); return; }
-  if (m.state) { waiting = false; if (m.state.of !== world.id || !ready) { spare.push(m.buffer); return; } if (state?.buffer) spare.push(state.buffer); state = { ...m.state, drops: new Uint16Array(m.buffer), buffer: m.buffer, fresh: true }; stepped++; heard(m.state.news); return; }
-  if (m.probe) { if (one && one.key === m.probe) one.on = m.what; return; }
+  if (m.wrong) return broken(why(), m.wrong);
+  if (m.world) { if (m.world !== world.id) return; parts = m.parcels; world.now = m.parcels; draw?.world(world); wipe(); ready = true; owed = 1; fresh_count(); if (gravity !== 1) tell({ do: 'weigh', g: gravity }); if (air) tell({ do: 'air', t: world.air + air }); ask(); return; }
+  if (m.state) { waiting = false; if (m.state.of !== world.id || !ready) { spare.push(m.buffer); return; } wipe(); state = { ...m.state, drops: new Uint16Array(m.buffer), buffer: m.buffer, fresh: true }; stepped += m.state.news.steps; heard(m.state.news); ask(); return; }
+  if (m.probe) { if (one && one.key === m.probe) { one.on = m.what; if (one.mode === 'wait' && one.far) decide(one); } return; }
   if (m.pressed) { const f = [...fingers.values()].find(f => f.key === m.pressed); if (f && (f.mode === 'asked' || f.mode === 'grab')) { f.mode = m.did === 'free' ? 'view' : m.did === 'grab' ? 'grab' : 'tool'; if (m.did === 'tool') learn(tool); if (m.did === 'grab') learn('grab'); } }
 };
-worker.onerror = e => broken(e.message || 'The worker stopped.');
-let last = 0, slowest = 0, frames = 0, spell = 0, sharp = 1, lifted = 0;
+worker.onerror = e => broken(why(), e.message || 'the worker did not start');
+let last = 0, drawn_for = 0, frames = 0, spell = 0, sharp = 1, helps = 0, calm = 0, wait = 5, tried = false, turned = false, lifted = 0, refit = false; const fresh_count = () => { began = performance.now(); stepped = frames = spell = 0; };
 function tick(now) {
   requestAnimationFrame(tick); const dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); last = now; if (document.hidden || failed) return; owed = Math.min(2.2, owed + dt * 60); ask();
-  if (one && one.mode === 'wait') { const p = power_of(now - one.t0); if (now - one.t0 > 170) { ring.hidden = false; ring.style.transform = `translate(${one.x}px, ${one.y}px)`; ring.style.setProperty('--p', p.toFixed(3)); } }
+  if (one && one.mode === 'wait' && !one.far) { const p = power_of(now - one.t0); if (now - one.t0 > 170) { ring.hidden = false; ring.style.transform = `translate(${one.x}px, ${one.y}px)`; ring.style.setProperty('--p', p.toFixed(3)); } }
   if (pressed) $('wave').style.setProperty('--p', power_of(now - pressed).toFixed(3));
-  if (Math.abs(cam.spin) + Math.abs(cam.lift) > 1e-4) { cam.turn += cam.spin; cam.tilt = clamp(cam.tilt + cam.lift, world.view.free ? -1.4 : 0.02, 1.45); cam.spin *= 0.93; cam.lift *= 0.9; } else if (world.view.free && !touched && !still.matches && !fingers.size) cam.turn += dt * 0.05;
-  if (!state) return; draw.frame(look(), state, dt); if (state.fresh) { state.fresh = false; if (lifted++ === 0) opened(); spare.push(state.buffer); state.buffer = null; ask(); }
-  // a screen that cannot keep up gets fewer dots
-  spell += dt; if (++frames >= 50) { const mean = spell / frames; if (mean > 0.023 && state.news.ms < 11 && sharp > 0.5) { sharp = Math.max(0.5, sharp * 0.84); fit(); } pace = clamp(stepped / Math.max(0.5, (now - began) / 1000) / 60); began = now; stepped = 0; frames = spell = 0; $('pace').textContent = slow ? 'Slow motion, a quarter of real speed.' : pace > 0.93 ? 'Your device runs the water at real speed.' : `Your device runs the water at ${Math.round(pace * 100)}% of real speed.`; }
+  if (Math.abs(cam.spin) + Math.abs(cam.lift) > 1e-4) { turned = true; cam.turn += cam.spin; cam.tilt = clamp(cam.tilt + cam.lift, world.view.free ? -1.4 : 0.02, 1.45); cam.spin *= 0.93; cam.lift *= 0.9; } else if (world.view.free && !touched && !still.matches && !fingers.size) cam.turn += dt * 0.05;
+  // the water moves sixty times a second. A quicker screen gets more pictures only while the view turns
+  if (!state || !draw) return; drawn_for += dt; if (state.fresh || turned || drawn_for > 0.012) { const t = drawn_for; drawn_for = 0; turned = false; if (refit) { refit = false; fit(); } drawn(() => draw.frame(look(), state, t)); if (!draw) return; } if (state.fresh) { state.fresh = false; if (lifted++ === 0) opened(); spare.push(state.buffer); state.buffer = null; ask(); }
+  frames++; if ((spell += dt) >= 0.8) {
+    // a screen that cannot keep up gets fewer dots, and gets them back a step at a time while it keeps up. Where fewer do not help, something else holds it back, such as a phone that saves its battery, and it gets them all
+    const mean = spell / frames, dots = k => { sharp = clamp(k, 0.5, 1); refit = true; calm = 0; }; // a canvas that changes its size is empty until it is drawn again, so it waits for the next picture
+    if (mean > 0.023 && state.news.ms < 11 && helps >= 0) { helps ||= mean; if (tried) { tried = false; wait *= 2; } if (sharp > 0.5) dots(sharp * 0.84); else if (mean > helps * 0.93) { dots(1); helps = -1; } else { helps = 1e9; calm = 0; } } else if (mean < 0.0185 && sharp < 1 && ++calm >= wait) { dots(sharp / 0.84); tried = true; }
+    pace = clamp(stepped / ((now - began) / 1000) / 60); fresh_count(); $('pace').textContent = slow ? 'Slow motion, a quarter of real speed.' : pace > 0.93 ? 'Your device runs the water at real speed.' : `Your device runs the water at ${Math.round(pace * 100)}% of real speed.`; }
 }
 function fit() { const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio || 1, 2) * sharp; canvas.width = Math.max(160, Math.round(w * k)); canvas.height = Math.max(160, Math.round(h * k)); }
 function measure() { const t = $('tray').getBoundingClientRect(), d = $('dare').getBoundingClientRect(); room = { top: d.bottom + 8, bottom: innerHeight - t.top + 4 }; document.documentElement.style.setProperty('--tray', Math.round(t.height) + 'px'); }
-addEventListener('resize', () => { fit(); measure(); if (!touched) frame_world(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) sound.quiet(); last = performance.now(); });
+addEventListener('resize', () => { const by = cam.turn - fitted.turn, tilt = cam.tilt, near = cam.far / fitted.far; fit(); measure(); frame_world(); if (touched) Object.assign(cam, { turn: cam.turn + by, tilt, far: clamp(cam.far * near, world.view.near, world.view.most) }); }); // a phone that is turned keeps what the player did to the view, as near as it was
+ if (window.ResizeObserver) new ResizeObserver(measure).observe($('tray')); // larger letters make a taller tray
+document.addEventListener('visibilitychange', () => { if (document.hidden) sound.quiet(); last = performance.now(); fresh_count(); });
 
 // ---- the tray: a picture of every thing, as hot as it would be thrown
+/// The arrow keys go through a row of choices and pick as they go.
+const along_keys = (row, list = () => [...row.children]) => row.addEventListener('keydown', e => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!by) return; e.preventDefault(); const l = list(), b = l[(l.indexOf(document.activeElement) + by + l.length) % l.length]; b.click(); b.focus(); });
 const tiles = new Map(), PX = 128;
-function tile(kind, group) { const c = el('canvas', { width: PX, height: PX }), b = el('button', { type: 'button', className: 'tile' }, c); b.setAttribute('role', 'radio'); b.setAttribute('aria-label', kind.name); b.onclick = () => { sound.wake(); sound.tick(); choose(kind); }; $(group).append(b); tiles.set(kind.id, { b, c: c.getContext('2d'), kind, drawn: null }); }
-function paint(id) { const t = tiles.get(id), T = t.kind.parts ? 293 : hot_of(t.kind) + KELVIN; if (t.drawn === T) return; t.drawn = T; t.c.putImageData(draw.portrait(t.kind, T, PX), 0, 0); }
+function tile(kind, group) { const c = el('canvas', { width: PX, height: PX }), b = el('button', { type: 'button', className: 'tile' }, c); b.setAttribute('role', 'radio'); b.setAttribute('aria-label', kind.name); b.onclick = () => { sound.wake(); sound.tick(); choose(tool === kind.id ? item() : kind); }; $(group).append(b); tiles.set(kind.id, { b, c: c.getContext('2d'), kind, drawn: null }); }
+function paint(id) { if (!draw) return; const t = tiles.get(id), T = t.kind.parts ? 293 : hot_of(t.kind) + KELVIN; if (t.drawn === T) return; const p = drawn(() => draw.portrait(t.kind, T, PX)); if (p) { t.drawn = T; t.c.putImageData(p, 0, 0); } }
 let later = 0; function repaint(all) { if (!draw) return; paint(tool === 'throw' ? hand : tool); if (all) { clearTimeout(later); const left = [...tiles.keys()]; const go = () => { const id = left.shift(); if (!id) return; paint(id); later = setTimeout(go, 8); }; go(); } }
 function choose(kind) { if (kind.parts) tool = kind.id; else { tool = 'throw'; hand = kind.id; } show(); repaint(); hint(); const b = tiles.get(kind.id).b; if (!kind.parts) b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); }
+for (const g of ['tools', 'tiles']) along_keys($(g), () => [...tiles.values()].map(t => t.b));
+$('tiles').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('tiles').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 // the dial: from liquid nitrogen to white hot, with more room where people play
 const DIAL = [[0, -196], [16, -40], [30, 20], [42, 100], [60, 500], [80, 1000], [100, 1500]], along = (v, a, b) => { for (let i = 1; i < DIAL.length; i++) if (v <= DIAL[i][a] || i === DIAL.length - 1) { const p = DIAL[i - 1], q = DIAL[i]; return p[b] + (q[b] - p[b]) * (v - p[a]) / (q[a] - p[a]); } };
-const words = t => t < -100 ? 'cold as liquid nitrogen' : t < -4 ? 'ice cold' : t < 40 ? 'as warm as a room' : t < 95 ? 'hot' : t < 480 ? 'sizzling' : t < 700 ? 'dull red' : t < 950 ? 'red hot' : t < 1150 ? 'orange hot' : t < 1330 ? 'yellow hot' : 'white hot', degrees = t => (Math.abs(t) >= 95 ? Math.round(t / 10) * 10 : Math.round(t)).toLocaleString('en-US').replace('-', '\u2212') + ' \u00b0C';
+const words = t => t < -180 ? 'like liquid nitrogen' : t < -60 ? 'bitterly cold' : t < 1 ? 'ice cold' : t < 12 ? 'cold as a fridge' : t < 30 ? 'as warm as a room' : t < 45 ? 'warm as a bath' : t < 95 ? 'hot' : t < 480 ? 'sizzling' : t < 700 ? 'dull red' : t < 950 ? 'red hot' : t < 1150 ? 'orange hot' : t < 1330 ? 'yellow hot' : 'white hot', degrees = t => (t >= 95 ? Math.round(t / 10) * 10 : Math.round(t)).toLocaleString('en-US').replace('-', '\u2212') + ' \u00b0C';
 function show() {
   const t = item(), using = TOOLS.find(k => k.id === tool); for (const [id, q] of tiles) { const on = id === (using ? tool : hand); q.b.setAttribute('aria-checked', on); q.b.tabIndex = on ? 0 : -1; } $('dial').hidden = !!using; $('job').hidden = !using;
-  if (using) { $('jobName').textContent = using.name; $('jobDoes').textContent = using.does; } else { const h = hot_of(t), capped = heat > top_of(t) + 1; $('what').textContent = t.name; $('hot').textContent = degrees(h); $('warm').textContent = capped ? `${MATERIALS[t.of].name} ${MATERIALS[t.of].why}` : words(h); $('heat').value = along(heat, 1, 0); $('heat').style.setProperty('--top', along(top_of(t), 1, 0) + '%'); $('heat').setAttribute('aria-valuetext', `${degrees(h)}, ${words(h)}`); }
+  if (using) { $('jobName').textContent = using.name; $('jobDoes').textContent = using.does; } else { const h = hot_of(t), capped = heat > top_of(t) + 1; $('what').textContent = t.name; $('hot').textContent = degrees(h); $('warm').textContent = capped ? (t.name.startsWith(MATERIALS[t.of].name) ? '' : MATERIALS[t.of].name + ' ') + MATERIALS[t.of].why : words(h); $('heat').value = along(heat, 1, 0); $('heat').style.setProperty('--top', along(top_of(t), 1, 0) + '%'); $('heat').setAttribute('aria-valuetext', `${degrees(h)}, ${words(h)}`); }
   [...$('sizes').children].forEach((b, i) => b.setAttribute('aria-checked', i === size)); $('wave').hidden = !world.wave; $('slow').setAttribute('aria-pressed', slow);
 }
 $('heat').addEventListener('input', () => { heat = along(+$('heat').value, 0, 1); if (Math.abs(heat - 20) < 14) heat = 20; show(); repaint(); }); $('heat').addEventListener('change', () => repaint(true));
-SIZES.forEach((s, i) => { const b = el('button', { type: 'button' }); b.setAttribute('role', 'radio'); b.setAttribute('aria-label', ['Small', 'Middle size', 'Large'][i]); b.append(el('i')); b.onclick = () => { size = i; sound.wake(); sound.tick(); show(); }; $('sizes').append(b); });
+SIZES.forEach((s, i) => { const b = el('button', { type: 'button' }); b.setAttribute('role', 'radio'); b.setAttribute('aria-label', ['Small', 'Middle size', 'Large'][i]); b.append(el('i')); b.onclick = () => { size = i; sound.wake(); sound.tick(); show(); }; $('sizes').append(b); }); along_keys($('sizes'));
 $('five').onclick = () => { sound.wake(); if (tool !== 'throw') choose(item()); tell({ do: 'hail', id: hand, size, heat: hot_of(item()) + KELVIN }); sound.whoosh(0.6); learn('five'); };
 // a tap sends a small wave, and the longer it is held the bigger the next one
-let pressed = 0; const wave = p => { pressed = 0; $('wave').style.setProperty('--p', 0); tell({ do: 'wave', power: p }); learn('wave'); }; $('wave').addEventListener('pointerdown', () => { sound.wake(); pressed = performance.now(); }); $('wave').addEventListener('pointercancel', () => { pressed = 0; $('wave').style.setProperty('--p', 0); }); $('wave').onclick = () => wave(pressed ? power_of(performance.now() - pressed) : 0.5); $('slow').onclick = () => { slow = !slow; sound.wake(); sound.tick(); show(); };
+let pressed = 0; const wave = p => { pressed = 0; $('wave').style.setProperty('--p', 0); tell({ do: 'wave', power: p }); learn('wave'); }; let sent = -1e9; // a phone gives no click after a long touch, so the finger's lifting sends it, and a click counts when it came from a key
+const waver = $('wave'); waver.addEventListener('pointerdown', e => { if (e.button) return; sound.wake(); pressed = e.timeStamp; waver.setPointerCapture?.(e.pointerId); }); waver.addEventListener('pointerup', e => { if (pressed) { sent = e.timeStamp; wave(power_of(sent - pressed)); } }); waver.addEventListener('pointercancel', () => { pressed = 0; waver.style.setProperty('--p', 0); }); waver.addEventListener('contextmenu', e => e.preventDefault()); waver.onclick = e => { if (e.timeStamp - sent > 700) { sound.wake(); wave(0.5); } }; $('slow').onclick = () => { slow = !slow; sound.wake(); sound.tick(); show(); };
 
 // ---- hints: one line, and each goes away once it has been done
 const HINTS = { throw: () => world.view.free ? 'Tap the planet to throw. Hold for a harder throw.' : 'Tap to throw. Hold for a harder throw.', wand: 'Press on the water and draw.', torch: 'Hold it on something and watch.', tap: 'Hold to pour.', sponge: 'Hold on the water.', wave: 'Press Wave. Hold it for a big one.', grab: 'Drag a thing to pick it up and fling it.' };
@@ -112,32 +131,50 @@ function hint() { const next = tool !== 'throw' ? tool : !saved.seen.throw ? 'th
 function learn(what) { if (!saved.seen[what]) { saved.seen[what] = 1; keep(); } hint(); }
 
 // ---- dares
-const done_in = w => (saved.done[w.id] ||= []); let shown = null;
+const done_in = w => saved.done[w.id]; let shown = null;
 function heard(news) {
-  sound.play(news, side_of); if (news.fresh && !done_in(world).includes(news.fresh)) { done_in(world).push(news.fresh); keep(); const d = world.dares.find(d => d.id === news.fresh); sound.cheer(); try { navigator.vibrate?.([18, 40, 30]); } catch { /* no buzz here */ } toast(d.name); }
+  if (!document.hidden) sound.play(news, side_of); const won = world.dares.filter(d => news.done.includes(d.id) && !done_in(world).includes(d.id)); if (won.length) { done_in(world).push(...won.map(d => d.id)); keep(); sound.cheer(); try { navigator.vibrate?.([18, 40, 30]); } catch { /* no buzz here */ } toast(won); }
   const big = news.noises.reduce((m, n) => n.what === 'splash' || n.what === 'crack' ? Math.max(m, n.loud) : m, 0); if (big > 0.55 && !still.matches) try { navigator.vibrate?.(Math.round(6 + 14 * big)); } catch { /* no buzz here */ } dare(news.dares);
 }
-function dare(now = {}) { const left = world.dares.filter(d => !done_in(world).includes(d.id)), d = left.reduce((a, b) => !a || (now[b.id] || 0) > (now[a.id] || 0) + 0.02 ? b : a, null); const name = d ? d.name : 'Every dare is done here', part = d ? now[d.id] || 0 : 1; if (shown !== name) { shown = name; $('dareName').textContent = name; } $('dareBar').style.setProperty('--p', part.toFixed(3)); if ($('dares').open) for (const li of $('dareList').children) li.style.setProperty('--p', done_in(world).includes(li.dataset.id) ? 1 : (now[li.dataset.id] || 0).toFixed(3)); }
-function toast(text) { const t = $('toast'); t.textContent = ''; t.append(el('b', { textContent: 'Done' }), text); t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); }
-function dares() { $('dareWorld').textContent = world.name; $('dareList').replaceChildren(...world.dares.map(d => { const ok = done_in(world).includes(d.id), li = el('li', {}, el('b', { textContent: d.name }), el('span', { textContent: ok ? 'Done.' : d.how }), el('i')); li.dataset.id = d.id; li.classList.toggle('done', ok); return li; })); dare(state?.news.dares); $('dares').showModal(); }
+function dare(now = {}) { const left = world.dares.filter(d => !done_in(world).includes(d.id)), d = left.reduce((a, b) => !a || (now[b.id] || 0) > (now[a.id] || 0) + 0.02 ? b : a, null); const name = d ? d.name : 'Every dare is done here', part = d ? now[d.id] || 0 : 1; if (shown !== name) { shown = name; $('dareName').textContent = name; $('dare').setAttribute('aria-label', d ? `Dare: ${name}` : name); } $('dareBar').style.setProperty('--p', part.toFixed(3)); if ($('dares').open) for (const li of $('dareList').children) li.style.setProperty('--p', done_in(world).includes(li.dataset.id) ? 1 : (now[li.dataset.id] || 0).toFixed(3)); }
+function toast(won) { const t = $('toast'); t.replaceChildren(...won.map(d => el('b', { textContent: d.name })), ...(won.length === 1 ? [el('span', { textContent: won[0].why })] : [])); t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); }
+function dares() { $('dareWorld').textContent = world.name; $('dareList').replaceChildren(...world.dares.map(d => { const ok = done_in(world).includes(d.id), li = el('li', {}, el('b', { textContent: d.name }), el('span', { textContent: ok ? d.why : d.how }), el('i')); li.dataset.id = d.id; if (ok) { li.lastChild.setAttribute('role', 'img'); li.lastChild.setAttribute('aria-label', 'Done'); } return li; })); dare(state?.news.dares); $('dares').showModal(); }
 $('dare').onclick = dares;
 
 // ---- worlds
-function go(w) { world = w; saved.world = w.id; keep(); ready = false; state = null; touched = false; sound.quiet(); shown = null; $('name').textContent = w.name; document.body.dataset.world = w.id; hand = w.first; tool = 'throw'; heat = w.heat || 20; canvas.setAttribute('aria-label', `${w.name}. Tap to throw, drag to look around.`); show(); repaint(true); hint(); dare(); measure(); frame_world(); tell({ do: 'world', id: w.id }); tiles.get(hand).b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
-WORLDS.forEach(w => { const b = el('button', { type: 'button', className: 'card' }, el('img', { src: `pictures/${w.id}.webp`, alt: '', width: 320, height: 320 }), el('b', { textContent: w.name }), el('span')); b.dataset.id = w.id; b.onclick = () => { $('worlds').close(); go(w); }; $('worldList').append(b); });
+function go(w) { world = w; saved.world = w.id; keep(); ready = false; wipe(); touched = false; sound.quiet(); shown = null; $('name').textContent = w.name; document.body.dataset.world = w.id; hand = w.first; tool = 'throw'; heat = w.heat || 20; canvas.setAttribute('aria-label', `${w.name}. Tap to throw, drag to look around. With keys, space throws and the arrows look around.`); show(); repaint(true); hint(); dare(); measure(); frame_world(); tell({ do: 'world', id: w.id }); tiles.get(hand).b.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+WORLDS.forEach(w => { const b = el('button', { type: 'button', className: 'card' }, el('img', { src: `pictures/${w.id}.webp`, alt: '', width: 320, height: 320 }), el('b', { textContent: w.name }), el('span')); b.dataset.id = w.id; b.onclick = () => { $('worlds').close(); if (w !== world) go(w); }; $('worldList').append(b); });
 $('where').onclick = () => { for (const b of $('worldList').children) { const w = WORLDS.find(w => w.id === b.dataset.id); b.lastChild.textContent = `${done_in(w).length} of ${w.dares.length} dares done`; b.setAttribute('aria-current', w === world); } $('worlds').showModal(); };
 $('again').onclick = () => { sound.wake(); sound.tick(); const { tool: t, hand: h, heat: k } = { tool, hand, heat }; const view = { ...cam }, was = touched; go(world); hand = h; heat = k; tool = t; if (was) { Object.assign(cam, view); touched = true; } show(); repaint(true); hint(); };
 
 // ---- settings
-const choice = (id, list, now, pick) => { const g = $(id); list.forEach(([name, v]) => { const b = el('button', { type: 'button', textContent: name }); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === now); b.onclick = () => { for (const o of g.children) o.setAttribute('aria-checked', o === b); sound.wake(); sound.tick(); pick(v); }; g.append(b); }); };
+const choice = (id, list, now, pick) => { const g = $(id); list.forEach(([name, v]) => { const b = el('button', { type: 'button', textContent: name }); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === now); b.onclick = () => { if (b.getAttribute('aria-checked') === 'true') return; mark(v); sound.wake(); sound.tick(); pick(v); }; g.append(b); }); along_keys(g); const mark = v => [...g.children].forEach((b, i) => b.setAttribute('aria-checked', list[i][1] === v)); return mark; };
 choice('soundIs', [['On', true], ['Off', false]], saved.quiet !== true, on => { saved.quiet = !on; keep(); sound.mute(!on); });
 choice('gravityIs', [['Moon', 0.165], ['Earth', 1], ['Jupiter', 2.53]], 1, g => { gravity = g; tell({ do: 'weigh', g }); }); choice('airIs', [['Bitter cold', -55], ['As it was', 0], ['Baking hot', 60]], 0, a => { air = a; tell({ do: 'air', t: world.air + a }); });
-choice('waterIs', [['Real water', 'real'], ["The kernel's own", 'own']], saved.water || 'real', w => { saved.water = w; keep(); ready = false; state = null; tell({ do: 'world', id: world.id, water: w }); });
-$('more').onclick = () => $('set').showModal(); for (const d of document.querySelectorAll('dialog')) { d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.querySelector('.shut').onclick = () => d.close(); }
+choice('waterIs', [['Real water', 'real'], ["The kernel's own", 'own']], saved.water || 'real', w => { saved.water = w; keep(); ready = false; wipe(); tell({ do: 'world', id: world.id, water: w }); });
+// the way the phone is held leans the way down. A phone tells it only to a page that stands alone, so in a frame there is no such row
+let level = null, leant = 0; const lean = e => {
+  const now = performance.now(); if (e.beta == null || world.view.free || now - leant < 60) return; leant = now; const r = Math.PI / 180, a = (screen.orientation?.angle ?? 0) * r, gx = Math.sin(e.gamma * r) * Math.cos(e.beta * r), gy = -Math.sin(e.beta * r), sx = gx * Math.cos(a) - gy * Math.sin(a), sy = gx * Math.sin(a) + gy * Math.cos(a); level ??= [sx, sy];
+  // a tenth of the pull at most, so that a phone that lies aslant does not empty the pool
+  let x = (sx - level[0]) * 0.6, y = (sy - level[1]) * 0.6; const most = Math.min(1, 0.1 / Math.max(1e-6, Math.hypot(x, y))); x *= most; y *= most; const c = Math.cos(cam.turn), s = Math.sin(cam.turn); tell({ do: 'weigh', g: gravity, x: x * c - y * s, y: x * s + y * c });
+};
+if (window.top === window && window.DeviceOrientationEvent && matchMedia('(pointer: coarse)').matches) $('tilt').hidden = false;
+const tilts = choice('tiltIs', [['Off', false], ['On', true]], false, async on => { level = null; if (!on) { removeEventListener('deviceorientation', lean); tell({ do: 'weigh', g: gravity }); return; } const ask = DeviceOrientationEvent.requestPermission; let may = true; if (ask) try { may = await ask.call(DeviceOrientationEvent) === 'granted'; } catch { may = false; } if (may) addEventListener('deviceorientation', lean); else tilts(false); });
+$('more').onclick = () => $('set').showModal(); for (const d of document.querySelectorAll('dialog')) { d.addEventListener('click', e => { const r = d.getBoundingClientRect(); if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); }); d.querySelector('.shut').onclick = () => d.close(); }
 
 // ---- the start
-function broken(why) { if (failed) return; failed = true; $('load').hidden = false; $('load').classList.add('bad'); $('loadSays').textContent = why; }
+const why = () => state ? 'The water stopped. Load the page again to go on.' : 'The water did not load. Look at the connection and load the page again.';
+function broken(words, cause) { if (cause) console.error(cause); if (failed) return; failed = true; sound.quiet(); $('load').hidden = false; $('load').classList.add('bad'); $('loadSays').textContent = words; $('retry').hidden = false; }
 function opened() { $('load').hidden = true; measure(); if (!touched) frame_world(); }
-try { draw = new Draw(canvas); } catch (e) { broken(/webgl2|float/.test(String(e)) ? 'This browser cannot draw the water. It needs WebGL 2, which newer phones and browsers have.' : String(e.message || e)); }
-canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); broken('The graphics stopped. Load the page again to go on.'); });
-if (draw) { TOOLS.forEach(t => tile(t, 'tools')); TRAY.forEach(t => tile(t, 'tiles')); fit(); go(world); tell({ do: 'start', kernel: KERNEL, world: world.id, water: saved.water || 'real', fine: 1 }); requestAnimationFrame(t => { last = t; tick(t); }); }
+/// Draws, and says so when the phone's graphics refuse. Graphics that were taken away come back by themselves.
+function drawn(f) { try { return f(); } catch (e) { if (draw?.gl.isContextLost()) return; draw = null; broken('The graphics did not start. Load the page again.', e); } }
+function brush() { try { draw = new Draw(canvas); } catch (e) { draw = null; broken(/webgl2|float/.test(String(e)) ? 'This browser cannot draw the water. It needs WebGL 2, which newer phones and browsers have.' : 'The graphics did not start. Load the page again.', e); } }
+// a phone takes the graphics away from a page that nobody looks at, and gives them back later. The water waits for them
+let gone = 0; const waited = () => { if (document.hidden) gone = setTimeout(waited, 4000); else broken('The graphics stopped. Load the page again to go on.'); };
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); draw = null; clearTimeout(gone); gone = setTimeout(waited, 8000); });
+canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); if (failed) return; brush(); if (draw && ready) { world.now = parts; draw.world(world); } });
+brush();
+// the kernel counts four numbers at a time, and a browser from before 2023 on an iPhone cannot. This small module asks
+const fours = (() => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch { return false; } })();
+if (!fours) broken('This browser is too old for the water. Update it, or open the page in a newer one.');
+else if (draw) { TOOLS.forEach(t => tile(t, 'tools')); TRAY.forEach(t => tile(t, 'tiles')); fit(); go(world); tell({ do: 'start', kernel: KERNEL, world: world.id, water: saved.water || 'real', fine: 1 }); requestAnimationFrame(t => { last = t; tick(t); }); }

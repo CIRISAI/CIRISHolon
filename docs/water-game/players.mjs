@@ -8,7 +8,7 @@ import { WORLDS } from './worlds.js';
 
 const HOT = 1400 + 273.15, FAR = 95;
 /// Where the camera stands when a world opens.
-const eye = ({ at, turn, tilt }) => [at[0] + FAR * Math.cos(tilt) * Math.sin(turn[1]), at[1] - FAR * Math.cos(tilt) * Math.cos(turn[1]), at[2] + FAR * Math.sin(tilt)];
+const eye = ({ at: middle, stand: at = middle, turn, tilt }) => [at[0] + FAR * Math.cos(tilt) * Math.sin(turn[1]), at[1] - FAR * Math.cos(tilt) * Math.cos(turn[1]), at[2] + FAR * Math.sin(tilt)];
 /// The finger's ray through the place `x`.
 const through = (side, x) => { const o = eye(side.world.view), d = x.map((v, a) => v - o[a]), l = Math.hypot(...d); return [o, d.map(v => v / l)]; };
 const between = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
@@ -50,11 +50,12 @@ const PLAY = {
   arch(p) { for (const x of [14, 30]) for (const z of [6, 8, 10]) p.drag('torch', [[x - 1.5, 41.6, z], [x + 1.5, 41.6, z], [x - 1.5, 41.6, z]], 50); p.wait(200); },
   pond(p) { for (let i = 0; i < 9 && !p.won; i++) { p.s.hail('nickel', { size: 2, heat: HOT }); p.wait(200); } },
   quench(p) { for (let i = 0; i < 6; i++) { p.toss([14 + i * 3, 8 + i % 3, 4], 'nickel', { size: 0, heat: HOT, power: 0 }); p.wait(25); } p.wait(90); for (const t of p.find('nickel')) if (p.sees(t)) p.hold('wand', t, 400, 0, 0, () => t.cooled); },
-  float(p) { p.toss([24, 20, 3], 'granite', { size: 0, power: 0.05 }); p.wait(200); for (let i = 0; i < 4 && !p.won; i++) { p.hold('wand', p.find('granite')[0], 150, 1.8, 1); p.wait(30); } p.wait(200); },
+  float(p) { p.toss([32, 14, 3], 'granite', { size: 0, power: 0.05 }); p.wait(200); for (let i = 0; i < 4 && !p.won; i++) { p.hold('wand', p.find('granite')[0], 150, 1.8, 1); p.wait(30); } p.wait(200); },
   bridge(p) { for (let i = 0; i < 3 && !p.won; i++) p.drag('wand', [[6.5, 20, 11], [24, 20, 11], [44, 20, 11], [24, 20, 11], [6.5, 20, 11]], 110); p.wait(30); },
   load(p) {
     const [boat] = p.find('boat'); for (let i = 0; i < 3; i++) { p.toss([18 + 5 * i, 24, 11], 'oak', { size: 0, power: 0 }); p.wait(70); }
-    p.find('oak').forEach((t, i) => { const F = p.s.F, m = 96 * boat.b + 16, [x, y] = [[-4, 0], [-1.6, 1.3], [-0.8, -1.3]][i], in_boat = () => [0, 1, 2].map(a => boat.p[a] + F[m + a] * x + F[m + 4 + a] * y); p.drag('throw', [() => t.p, in_boat, in_boat, in_boat], 40); p.wait(70); }); p.wait(120);
+    // one after another to the back, the middle and the front of the boat
+    p.find('oak').forEach((t, i) => { const m = 96 * boat.b + 16, to = () => boat.p.map((v, a) => v + p.s.F[m + 4 * a] * 3.6 * (i - 1)); p.drag('throw', [() => t.p, to, to, to], 40); p.wait(70); }); p.wait(120);
   },
   steam(p) { for (let i = 0; i < 8 && !p.won; i++) { p.s.hail('nickel', { size: 2, heat: HOT }); p.wait(70); } },
   curl(p) { p.wait(30); p.s.wave(1); p.wait(200); },

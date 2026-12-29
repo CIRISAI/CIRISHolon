@@ -1548,7 +1548,8 @@ about any sample of material.
   about colour's axis after every hop, is `+13.858` and `-13.858` on the fast pair, `-0.75` and `+0.129` on the third
   pair and `-3` on the rest row.
   The rows read against the frame's phase (2026-12-29, `lean/CIRISHolon/RowRead.lean`, 23 theorems, zero errors, the
-  goal on record before its proof in `study/forward/rows.read/`, branch `claude/corner-read`): the corners' parity is
+  goal on record before its proof in `study/forward/rows.read/`, the paper One walk's Theorem 4.20, branch
+  `claude/corner-read`): the corners' parity is
   the frame's phase (`Forced.corner_phase`). The three frames of the beat have one phase, the same at a momentum, at its
   opposite and with the directions turned, where the beat's cosine at a momentum and at its opposite differ by
   `2 sin k0 sin k1 sin k2 (1 - cos k0 cos k1 cos k2)^2` (`beat_hand`). Beside every corner the frame's parity is the

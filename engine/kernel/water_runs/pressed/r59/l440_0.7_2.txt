@@ -2,3 +2,9 @@ l440_0.7_2: liquid, 1176 waters, 440 K, 0.7 GPa, a 3.35, 7 x 7 x 12, seed 1510, 
    1.0 ps  walls 0.782 sides 0.707 GPa  middle 1.1236 layers 1.0960 g/cm3  height 55.766 A  -37.908 kJ/mol  440.8 K  order 0.10 0.11 0.05 0.05 0.07 0.09 0.07 0.11 0.05 0.06  358 s
    2.0 ps  walls 0.822 sides 0.691 GPa  middle 1.1254 layers 1.0970 g/cm3  height 55.503 A  -37.807 kJ/mol  442.4 K  order 0.08 0.16 0.08 0.11 0.09 0.12 0.12 0.09 0.13 0.11  399 s
    3.0 ps  walls 0.607 sides 0.682 GPa  middle 1.1233 layers 1.0985 g/cm3  height 55.669 A  -37.797 kJ/mol  440.4 K  order 0.12 0.07 0.11 0.03 0.09 0.08 0.07 0.13 0.09 0.12  442 s
+   4.0 ps  walls 0.578 sides 0.735 GPa  middle 1.1223 layers 1.0964 g/cm3  height 55.489 A  -37.939 kJ/mol  439.2 K  order 0.14 0.12 0.09 0.05 0.08 0.05 0.12 0.09 0.03 0.16  484 s
+   5.0 ps  walls 0.680 sides 0.720 GPa  middle 1.1217 layers 1.1020 g/cm3  height 55.313 A  -37.740 kJ/mol  441.7 K  order 0.09 0.05 0.09 0.08 0.11 0.05 0.04 0.08 0.06 0.09  527 s
+   6.0 ps  walls 0.854 sides 0.711 GPa  middle 1.1260 layers 1.0988 g/cm3  height 55.562 A  -37.417 kJ/mol  435.7 K  order 0.16 0.08 0.13 0.09 0.13 0.07 0.04 0.17 0.08 0.11  572 s
+   7.0 ps  walls 0.643 sides 0.667 GPa  middle 1.1202 layers 1.0927 g/cm3  height 55.901 A  -37.579 kJ/mol  442.1 K  order 0.11 0.10 0.11 0.06 0.11 0.08 0.10 0.08 0.11 0.08  618 s
+   8.0 ps  walls 0.806 sides 0.680 GPa  middle 1.1170 layers 1.0956 g/cm3  height 55.783 A  -37.613 kJ/mol  440.7 K  order 0.03 0.09 0.16 0.08 0.10 0.08 0.16 0.10 0.09 0.12  660 s
+ended

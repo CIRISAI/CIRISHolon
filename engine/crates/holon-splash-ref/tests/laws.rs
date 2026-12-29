@@ -74,6 +74,14 @@ fn j_a_push_is_kept() {
     }
 }
 #[test]
+fn l_water_keeps_its_room_beside_a_slot() {
+    // four walls like a pool's, and a wall that waves are made with a tenth of a cell off them: the cells in its corners are touched by cut ones only
+    let mut s = Splash::new(28, 20, 22, 16, 8).unwrap(); for (a, b) in [([2.25f32, 10., 8.], [1.25f32, 8., 6.6]), ([25.75, 10., 8.], [1.25, 8., 6.6]), ([14., 2.25, 8.], [12., 1.25, 6.6]), ([14., 17.75, 8.], [12., 1.25, 6.6])] { s.world.push(Part { a, kind: 1, b, r: 0.3 }); } s.lay();
+    let w = s.thing(13, 1., 200., 1e4, [1e6; 3], 1e6, 0.2, 0.2, [4.8, 10., 12.6], [0.; 3]) as usize; s.set_part(13, 0, Part { a: [0.; 3], kind: 1, b: [1.2, 6.4, 10.6], r: 0.1 }); s.drive(w, 1, [0.; 3], [0.; 3]); s.set_part(SMAX - 1, 0, Part { a: [14., 10., 6.5], kind: 1, b: [10.5, 6.5, 4.5], r: 0. }); let laid = s.fill(WATER, 0, 293., 0.3);
+    let most = |s: &Splash| { let mut n = vec![0u32; s.nc]; for i in 0..s.n { let p = s.px[i]; n[p[0] as usize + 28 * (p[1] as usize + 20 * p[2] as usize)] += 1; } *n.iter().max().unwrap() }; let first = most(&s);
+    for _ in 0..900 { s.step(DT); } let last = most(&s); println!("{laid} parcels: the fullest cell holds {first}, and {last} after 15 s"); assert!(s.n as i32 == laid && last <= 24, "water has gathered in a corner: {last} parcels in a cell");
+}
+#[test]
 fn k_a_globe_of_water_swings_and_a_wave_runs_round_it() {
     let globe = |up: f32| { let mut s = Splash::new(56, 56, 56, 0, 8).unwrap(); s.set_pull([28., 28., 28., 14.], 98.); s.world.push(Part { a: [28.; 3], kind: 0, b: [0.; 3], r: 9. }); s.lay(); s.set_part(SMAX - 1, 0, Part { a: [28., 28., 28. + up], kind: 0, b: [0.; 3], r: 14. }); s.fill(WATER, 0, 293., 0.3); s };
     // laid 0.8 of a cell off the middle of the pull it swings to and fro: potential flow round a core that stands still, a = 14, b = 9, n = 1

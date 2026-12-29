@@ -76,10 +76,12 @@ impl Splash {
         if self.jv.len() >= JMAX { return; } let v = match a { 0 => [1., 0., 0., s, 0., q[2], -q[1], 0.], 1 => [0., 1., 0., s, -q[2], 0., q[0], 0.], _ => [0., 0., 1., s, q[1], -q[0], 0., 0.] };
         self.jv.push(v); self.ji.push([c as u32, d as u32, b as u32, a as u32 | (own as u32) << 8]);
     }
-    /// Call 5. Which cells hold water (1), which are solid (2), and the table of the pressure.
+    /// Call 5. Which cells hold water (1), which are solid (2), and the table of the pressure. A cell that holds more than half
+    /// again its room is under water however little of it is open: a nook that only cut cells touch would else draw water in for
+    /// good and never push it back.
     pub fn mark(&mut self) {
         let (nx, sz) = (self.nx, self.sz); let st = [1, nx, sz]; let n = self.rows.len();
-        for q in 0..n { for c in self.span(q) { let [v, _, o, _] = self.cc[c]; self.ty[c] = if self.wn[c] & 2 != 0 || o < 0.1 { 2 } else if o >= 0.5 && v >= 0.5 * o { 1 } else { 0 }; } }
+        for q in 0..n { for c in self.span(q) { let [v, _, o, _] = self.cc[c]; self.ty[c] = if self.wn[c] & 2 != 0 || o < 0.1 { 2 } else if (o >= 0.5 && v >= 0.5 * o) || v > 1.5 * o { 1 } else { 0 }; } }
         // a cell that a solid cuts, with water beside it and no open air, is under water
         for q in 0..n { for c in self.span(q) { if self.ty[c] != 0 || self.cc[c][2] > 0.8 { continue; } let (mut air, mut wat) = (0, 0); for d in [c - 1, c + 1, c - nx, c + nx, c - sz, c + sz] { let t = self.ty[d]; if t == 1 { wat += 1; } else if t != 2 && self.cc[d][2] > 0.5 { air += 1; } } if air == 0 && wat > 0 { self.ty[c] = 3; } } }
         self.blocks.clear(); self.cells = 0;
@@ -117,15 +119,18 @@ impl Splash {
     }
     fn dot4(&self, a: &[f32], b: &[f32]) -> f32 { let mut s = [0f32; 4]; for &k in &self.blocks { let k = k as usize; for i in 0..4 { s[i] += a[k + i] * b[k + i]; } } (s[0] + s[1]) + (s[2] + s[3]) }
     /// Conjugate gradients (Hestenes and Stiefel) with the diagonal taken out. The right side is in `r`, the answer goes to `p`.
+    /// It stops where the table gives `s` less than a tenth over `max` squared of what the diagonal alone would give: so many
+    /// rounds cannot settle so soft a direction, and in water shut in on all sides the step along it has no end. `sd` is the
+    /// diagonal's share of `s` by its own rule: that of `z`, and `g` squared of the last one's.
     fn solve(&mut self, max: i32, tol: f32, movers: bool, warm: bool) -> i32 {
         for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { self.s[c] = if warm { self.p[c] } else { 0. }; if !warm { self.p[c] = 0.; } } }
         if warm { self.times(movers); for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { self.r[c] -= self.q[c]; } } }
         for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { let z = self.r[c] * self.di[c]; self.z[c] = z; self.s[c] = z; } }
-        let mut rz = self.dot4(&self.r, &self.z); let lim = (tol * tol) * self.cells as f32; let mut it = 0;
+        let mut rz = self.dot4(&self.r, &self.z); let mut sd = rz; let lim = (tol * tol) * self.cells as f32; let least = 0.1 / (max * max) as f32; let mut it = 0;
         while it < max { let rr = self.dot4(&self.r, &self.r); self.res = rr; if rr <= lim || !(rz > 0.) { break; }
-            self.times(movers); let sq = self.dot4(&self.s, &self.q); if !(sq > 0.) { break; } let a = rz / sq;
+            self.times(movers); let sq = self.dot4(&self.s, &self.q); if !(sq > least * sd) { break; } let a = rz / sq;
             for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { self.p[c] += a * self.s[c]; self.r[c] -= a * self.q[c]; self.z[c] = self.r[c] * self.di[c]; } }
-            let r2 = self.dot4(&self.r, &self.z); let g = r2 / rz; rz = r2; for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { self.s[c] = self.z[c] + g * self.s[c]; } } it += 1; }
+            let r2 = self.dot4(&self.r, &self.z); let g = r2 / rz; rz = r2; sd = r2 + (g * g) * sd; for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { self.s[c] = self.z[c] + g * self.s[c]; } } it += 1; }
         for t in 0..self.blocks.len() { let b = self.blocks[t] as usize; for c in b..b + 4 { self.s[c] = 0.; } }
         it
     }

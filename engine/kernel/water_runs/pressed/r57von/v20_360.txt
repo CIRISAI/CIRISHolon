@@ -1,0 +1,2 @@
+v20_360: front6, 960 waters, 360 K, 2 GPa, a 6.1251 c 5.6431, 4 x 4 x 3 x 2, seed 114, 5 fs, spread, settled 0.3 ps
+   1.0 ps  walls 2.082 sides NaN GPa  middle 1.3528 layers NaN g/cm3  height 33.117 A  -42.652 kJ/mol  361.0 K  order 0.09 0.36 0.55 0.55 0.34 0.11 0.09 0.11 0.11 0.07  53 s

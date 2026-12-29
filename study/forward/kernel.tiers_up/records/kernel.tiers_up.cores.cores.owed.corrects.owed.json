@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.owed.corrects.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.owed"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.pressed.owed"
+ },
+ "because": "Ice VI melts within 8 K of its measured places, with errors of 2 to 3 K, once no wall touches it. So that half of the question falls. Ice VII's stands, and so does the one on the four other ices."
+}

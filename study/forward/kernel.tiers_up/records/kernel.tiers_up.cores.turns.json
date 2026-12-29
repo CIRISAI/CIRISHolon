@@ -1,0 +1,144 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.turns",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "On the sheet laid by the cores the liquid of the kernel's final law turns to ice VI at 305 K under 1.20 ± 0.03 GPa, where the water cube page's real water does under 1.07. Its ice VI holds against ice VII at 300 K up to 2.96 ± 0.17 GPa, where that water's holds up to 2.13.",
+ "about": {
+  "what": "model",
+  "name": "where the water of the kernel's final law turns to ice VI and to ice VII"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. The two places are where the free energies of two phases are equal on the sheet's functions, and no walk was asked to turn. 11,800 atm of air turn the liquid at 305 K, where the page's real water wants 10,600. The first edition's sheet was tied at melting places that were read too cold, and it had these places at 1.44 ± 0.06 and 2.96 ± 0.11 GPa. The new ties move the first. The second stands, within the errors of both sheets. The liquid, ice Ih and ice VI meet at 229.02 ± 1.48 K and 0.292 ± 0.009 GPa, and the liquid, ice VI and ice VII at 383.8 ± 9.3 K and 2.98 ± 0.21 GPa. From 182 to 229 K ice Ih gives way to ice VI at 292 to 317 MPa. Real water has ices II, III and V between, and they are not walked. At 300 K and 2.5 GPa the sheet still has ice VI, at 1.459 g/cm³, where real water is ice VII at 1.60. So this law holds ice VII too loosely beside its ice VI, as it does beside its liquid. The page's real water is a published table, and its ice VII a published computer model. An error is the scatter of 20 drawings of the pressed readings, and it holds no part of the older function's own. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e93da5f78f99b8a10905f33537244f1cad8309923085444ede2f3ba68616c808"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "41de3c495cf6e138d9f689811a6b133b266e513b261f88c599c4061f9db18da2"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.melting"
+   },
+   "how": "the places that the ices are tied at"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cores.sheet"
+   },
+   "how": "the gate, with its planted faults"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.ices"
+   },
+   "how": "the weights, and the first edition's places"
+  }
+ ],
+ "wrong_if": "The free energies of these phases under this law, counted another way or tied at places read by longer cores, put the liquid's turn to ice VI at 305 K more than 0.1 GPa off the one told here, or ice VI's to ice VII at 300 K more than 0.4 GPa.",
+ "numbers": [
+  {
+   "name": "the liquid at 305 K turns to ice VI at",
+   "value": "1.20",
+   "unit": "GPa"
+  },
+  {
+   "name": "the liquid at 305 K turns to ice VI at, its error",
+   "value": "0.03",
+   "unit": "GPa"
+  },
+  {
+   "name": "the page's real water does at",
+   "value": "1.07",
+   "unit": "GPa"
+  },
+  {
+   "name": "the first edition had it at",
+   "value": "1.44",
+   "unit": "GPa"
+  },
+  {
+   "name": "the first edition had it at, its error",
+   "value": "0.06",
+   "unit": "GPa"
+  },
+  {
+   "name": "ice VI at 300 K gives way to ice VII at",
+   "value": "2.96",
+   "unit": "GPa"
+  },
+  {
+   "name": "ice VI at 300 K gives way to ice VII at, its error",
+   "value": "0.17",
+   "unit": "GPa"
+  },
+  {
+   "name": "the page's real water's does at",
+   "value": "2.13",
+   "unit": "GPa"
+  },
+  {
+   "name": "the first edition had that at",
+   "value": "2.96",
+   "unit": "GPa"
+  },
+  {
+   "name": "the first edition had that at, its error",
+   "value": "0.11",
+   "unit": "GPa"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The finding",
+  "label": "where one gives way to another"
+ }
+}

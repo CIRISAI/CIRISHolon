@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.turns.qualifies.ices",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.turns"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.pressed.ices"
+ },
+ "because": "The weights told there stand. The places where one phase gives way to another, told among its conditions, hang on the melting. On the sheet laid by the cores the liquid turns to ice VI at 305 K under 1.20 ± 0.03 GPa, from 1.44 ± 0.06, and ice VI gives way to ice VII at 300 K under 2.96 ± 0.17, from 2.96 ± 0.11. The new ties move the first. The second stands, within the errors of both sheets."
+}

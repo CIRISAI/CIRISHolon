@@ -1,0 +1,164 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.bars",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "Five bars were set for the reading of the pressed ices' melting by cores before a row of its walks was read, and by the cores with thick melts, which give the sheet its ties, four of them are met. One is missed: ice VII shows no melting place at 2.5 GPa, and the errors of the others are 3.8 to 13.1 K where 10 were allowed.",
+ "about": {
+  "what": "instrument",
+  "name": "the reading of the pressed ices' melting by an ice between two layers of its melt"
+ },
+ "when": "A core is an ice between two layers of its melt. The middle waters of a crystal are held while the others melt at 1,500 K, and then all are let go. So the ice touches no wall, and both of its faces are fronts. This reading is the third. The first was by fronts, an ice on a wall under its melt, and the second by cores with thin melts. Each was left after its places had been seen beside the measured ones: the first for what the wall takes from an ice, and the second when cores of another size moved its places. So the bars say how well the new reading agrees with itself, and each change of it was made with the miss known. The thin cores were read by the first three of these bars, and missed these: a place and its error, 3.3 to 11.7 K; the older fronts, 2.4 joint errors. The rule stands in the brief with its bars, and with each change and its hour. No commit holds it from before the rows were read, so the brief's word alone tells that order. It dates what was changed or added on 2026-12-29 from 14:29 to 19:34 UTC. By the rule as it was first written the thick cores read 344 ± 22, 416 ± 6 and 494 ± 2 K for ice VII at 2.5, 3.5 and 5.07 GPa and 309 ± 9, 330 ± 5 and 347 ± 5 K for ice VI at 1.0, 1.5 and 2.0. By another law of growth, whose units are several waters, they read 402 ± 4 and 486 ± 1 K for ice VII at 3.5 and 5.07 GPa and 298 ± 14, 323 ± 6 and 346 ± 4 K for ice VI at 1.0, 1.5 and 2.0. The bars, and what the thick cores read: a melting place at every pressure with an error of 10 K or less, 3.8 to 13.1 K and none for ice VII at 2.5 GPa; the lower and the upper half of the slab, each by itself, within 2 joint errors, 0.7 at the most; the 63 older fronts by the side of their melt alone within 2 joint errors of the cores, 1.3; ice VII tied to the liquid at one pressure alone within 20 K at the other, 6.9; and the five places within 2 errors of the sheet's functions, 0.5. The ties of ice VII at 3.5 and 5.07 GPa are laid over the thick cores' own places by 7.6 ± 7.2 and 3.4 ± 5.2 K, by what the place of an ice of 18 layers stands over that of one of ten. With the errors joined they are 409.2 ± 9.8 and 489.8 ± 5.5 K. The first bar, the fourth and the last are read by those ties. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b196ebf06d1c9f5fa6ebdf5c4af0ae5126eab9320aee2803b05848e8a3e8c14"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief, with the rule of the reading in its part 8"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e866621e89c5d84c6a00b04c42e0f7dec2634a972f7570b330a075c1cde9c987"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/cores_sides.json"
+   },
+   "how": "this maker's own reading of the kept walks, front by front"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "41de3c495cf6e138d9f689811a6b133b266e513b261f88c599c4061f9db18da2"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e93da5f78f99b8a10905f33537244f1cad8309923085444ede2f3ba68616c808"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ee6fa330476b1fb20fe07efb209090f6b840cceb7397387b3f16bcdd64504c48"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/readings6b.mjs"
+   },
+   "how": "the reader: the law of growth and its fit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a143bbf88d42c73212bf4f213c75b5d57e5e6a926eb94849e676e137a4f59622"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.wall"
+   },
+   "how": "why the first reading was left"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.size"
+   },
+   "how": "why the second one was left"
+  }
+ ],
+ "wrong_if": "readings6b.mjs on the kept walks, or sheet6b on pressed.json with one tie of ice VII at a time, puts one of these numbers on the other side of its bar.",
+ "numbers": [
+  {
+   "name": "bars met",
+   "value": "4",
+   "unit": "bars",
+   "out_of": "5"
+  },
+  {
+   "name": "the least error of a melting place",
+   "value": "3.8",
+   "unit": "K"
+  },
+  {
+   "name": "the largest error of a melting place",
+   "value": "13.1",
+   "unit": "K"
+  },
+  {
+   "name": "the two halves of the cores apart, at the most",
+   "value": "0.7",
+   "unit": "joint errors"
+  },
+  {
+   "name": "the older fronts by their melt's side off the thick cores, at the most",
+   "value": "1.3",
+   "unit": "joint errors"
+  },
+  {
+   "name": "the older fronts by their melt's side off the thin cores, at the most",
+   "value": "2.4",
+   "unit": "joint errors"
+  },
+  {
+   "name": "pressures at which the thick cores show no place",
+   "value": "1",
+   "unit": "pressures",
+   "out_of": "6"
+  },
+  {
+   "name": "ice VII tied at one pressure alone, off at the other, at the most",
+   "value": "6.9",
+   "unit": "K"
+  },
+  {
+   "name": "the five places off the sheet's functions, at the most",
+   "value": "0.5",
+   "unit": "errors"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, What it does",
+  "label": "the five bars"
+ }
+}

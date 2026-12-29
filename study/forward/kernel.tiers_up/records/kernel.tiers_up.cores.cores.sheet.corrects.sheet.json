@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.sheet.corrects.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.sheet"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.pressed.sheet"
+ },
+ "because": "That file's ices are tied at melting places that were read too cold. This one takes its place, with 62,360 nodes and 62,142 elements. Its count of green tests, its span and its join are the same."
+}

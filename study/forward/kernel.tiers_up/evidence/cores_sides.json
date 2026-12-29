@@ -1,0 +1,2317 @@
+{
+ "readings6b_sha256": "ee6fa330476b1fb20fe07efb209090f6b840cceb7397387b3f16bcdd64504c48",
+ "walks_sha256": "5c3bddb7873f746a7f82cfa4288072d24961e28015ab9549e8ed7d78f721b359",
+ "pressed_sha256": "41de3c495cf6e138d9f689811a6b133b266e513b261f88c599c4061f9db18da2",
+ "how": "this maker's own reading of the kept walks by readings6b.mjs's functions. The height of a front is cut in ten slices: the first four are the wall's side and the other six the melt's. A drift is the slope of the order in time, a ps, with its error. A mean of drifts stands with the scatter of that mean, and a place with its error, K. Where the law puts a place more than ten kelvins outside the temperatures walked at its push there is none: `carried_on` is what the law gives, `walked` the coldest and the warmest of those cores, and `without_a_place` has their drifts. The fronts at such a push count on neither side of the melting. `pushed_over` is how far the walls push over what is asked, GPa, in the mean over the cores. Beside the places of the thick cores and of the thin ones stand those by their lower and their upper half, and those of the older fronts by the melt's side, each with the same cores' rise of the speed. What stands off is told in joint errors. `size` is the thick cores less the thin ones: how much slower a face melts at like temperatures, angstrom a ps, and how far the place stands over. `one_law` holds both sets to one law of growth, each drift as the speed of a face. `sets` has the cores of ice VII by their size at 3.5 and 5.07 GPa, each set by a law of its own. `steps` is the speed of a face of the first set less that of the second at like temperatures, angstrom a ps, over nought where the ice grows. `ice_left_in_both` is that step over the pairs with ice left in both cores at the end, and `others` names the rest. `ties_over` is how far ice VII's ties are laid over the thick cores' places",
+ "ices": [
+  {
+   "ice": "vii",
+   "thick": {
+    "cores": 38,
+    "chi2": 65.62,
+    "free": 68,
+    "pushed_over": 0.0721,
+    "places": [
+     {
+      "gpa": 2.5,
+      "kelvin": null,
+      "error": null,
+      "carried_on": [
+       296.74,
+       64.46
+      ],
+      "walked": [
+       335,
+       402
+      ]
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 401.59,
+      "error": 6.69
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 486.44,
+      "error": 1.81
+     }
+    ],
+    "without_a_place": [
+     {
+      "gpa": 2.5,
+      "cores": [
+       {
+        "unit": "thick:335:2.5:87",
+        "kelvin": 335,
+        "order": [
+         0.00332,
+         0.01134
+        ]
+       },
+       {
+        "unit": "thick:340:2.5:81",
+        "kelvin": 340,
+        "order": [
+         -0.00902,
+         0.01142
+        ]
+       },
+       {
+        "unit": "thick:345:2.5:71",
+        "kelvin": 345,
+        "order": [
+         0.00547,
+         0.0117
+        ]
+       },
+       {
+        "unit": "thick:350:2.5:82",
+        "kelvin": 350,
+        "order": [
+         -0.0074,
+         0.01178
+        ]
+       },
+       {
+        "unit": "thick:352:2.5:88",
+        "kelvin": 352,
+        "order": [
+         -0.00169,
+         0.01146
+        ]
+       },
+       {
+        "unit": "thick:355:2.5:72",
+        "kelvin": 355,
+        "order": [
+         -0.02404,
+         0.01162
+        ]
+       },
+       {
+        "unit": "thick:360:2.5:83",
+        "kelvin": 360,
+        "order": [
+         -0.01645,
+         0.01126
+        ]
+       },
+       {
+        "unit": "thick:365:2.5:73",
+        "kelvin": 365,
+        "order": [
+         -0.01716,
+         0.01189
+        ]
+       },
+       {
+        "unit": "thick:370:2.5:84",
+        "kelvin": 370,
+        "order": [
+         -0.02897,
+         0.01155
+        ]
+       },
+       {
+        "unit": "thick:372:2.5:89",
+        "kelvin": 372,
+        "order": [
+         -0.03216,
+         0.01248
+        ]
+       },
+       {
+        "unit": "thick:375:2.5:74",
+        "kelvin": 375,
+        "order": [
+         -0.04247,
+         0.01154
+        ]
+       },
+       {
+        "unit": "thick:380:2.5:85",
+        "kelvin": 380,
+        "order": [
+         -0.06384,
+         0.01537
+        ]
+       },
+       {
+        "unit": "thick:385:2.5:75",
+        "kelvin": 385,
+        "order": [
+         -0.07371,
+         0.01446
+        ]
+       },
+       {
+        "unit": "thick:395:2.5:76",
+        "kelvin": 395,
+        "order": [
+         -0.05621,
+         0.01695
+        ]
+       },
+       {
+        "unit": "thick:402:2.5:90",
+        "kelvin": 402,
+        "order": [
+         -0.13844,
+         0.02456
+        ]
+       }
+      ]
+     }
+    ],
+    "lower": [
+     {
+      "gpa": 2.5,
+      "kelvin": null,
+      "error": null,
+      "carried_on": [
+       279.75,
+       1.82
+      ],
+      "walked": [
+       335,
+       402
+      ]
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 401.71,
+      "error": 12.47
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 488.59,
+      "error": 2.8
+     }
+    ],
+    "upper": [
+     {
+      "gpa": 2.5,
+      "kelvin": null,
+      "error": null,
+      "carried_on": [
+       307.44,
+       72.45
+      ],
+      "walked": [
+       335,
+       402
+      ]
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 398.18,
+      "error": 15.72
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 485.8,
+      "error": 3.19
+     }
+    ],
+    "lower_off_upper": [
+     null,
+     0.1759,
+     0.6574
+    ],
+    "fronts_by_the_melts_side": [
+     {
+      "gpa": 2.5,
+      "kelvin": 371.09,
+      "error": 8.44
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 418.5,
+      "error": 10.75
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 491.43,
+      "error": 4.75
+     }
+    ],
+    "fronts_off_cores": [
+     null,
+     1.3354,
+     0.9815
+    ]
+   },
+   "thin": {
+    "cores": 24,
+    "chi2": 46.52,
+    "free": 35,
+    "pushed_over": 0.0504,
+    "places": [
+     {
+      "gpa": 2.5,
+      "kelvin": 339.67,
+      "error": 11.71
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 394.7,
+      "error": 4.5
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 476.46,
+      "error": 3.69
+     }
+    ],
+    "lower": [
+     {
+      "gpa": 2.5,
+      "kelvin": 336.89,
+      "error": 17.51
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 390.63,
+      "error": 11.58
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 474.97,
+      "error": 4.96
+     }
+    ],
+    "upper": [
+     {
+      "gpa": 2.5,
+      "kelvin": 322.14,
+      "error": 31.64
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 395.46,
+      "error": 6.68
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 476.75,
+      "error": 3.53
+     }
+    ],
+    "lower_off_upper": [
+     0.4079,
+     -0.3614,
+     -0.2924
+    ],
+    "fronts_by_the_melts_side": [
+     {
+      "gpa": 2.5,
+      "kelvin": 370.31,
+      "error": 7.67
+     },
+     {
+      "gpa": 3.5,
+      "kelvin": 417.05,
+      "error": 9.47
+     },
+     {
+      "gpa": 5.07,
+      "kelvin": 490.4,
+      "error": 4.44
+     }
+    ],
+    "fronts_off_cores": [
+     2.1893,
+     2.1313,
+     2.4155
+    ]
+   },
+   "size": [
+    {
+     "gpa": 2.5,
+     "pairs": 7,
+     "face_melts_slower": [
+      0.0481,
+      0.0218
+     ]
+    },
+    {
+     "gpa": 3.5,
+     "pairs": 6,
+     "face_melts_slower": [
+      0.1083,
+      0.0255
+     ],
+     "kelvin_over": 6.89,
+     "error": 8.06,
+     "joint_errors": 0.8547
+    },
+    {
+     "gpa": 5.07,
+     "pairs": 6,
+     "face_melts_slower": [
+      0.1352,
+      0.0271
+     ],
+     "kelvin_over": 9.99,
+     "error": 4.1,
+     "joint_errors": 2.4334
+    }
+   ],
+   "one_law": {
+    "chi2": 189.63,
+    "free": 111
+   },
+   "sets": {
+    "narrow": {
+     "cells_wide": 6,
+     "layers_of_ice": 10,
+     "layers_of_melt": 5,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 18.43,
+     "free": 26,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 386.56,
+       "error": 4.84
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 468.68,
+       "error": 4.21
+      }
+     ]
+    },
+    "seven": {
+     "cells_wide": 7,
+     "layers_of_ice": 10,
+     "layers_of_melt": 5,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 35.56,
+     "free": 26,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 401.06,
+       "error": 12.42
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 469.65,
+       "error": 9.44
+      }
+     ]
+    },
+    "eight": {
+     "cells_wide": 8,
+     "layers_of_ice": 8,
+     "layers_of_melt": 5,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 61,
+     "free": 25,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 383.62,
+       "error": 4.95
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 459.42,
+       "error": 4.66
+      }
+     ]
+    },
+    "lean": {
+     "cells_wide": 6,
+     "layers_of_ice": 8,
+     "layers_of_melt": 5,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 38.62,
+     "free": 26,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 383.7,
+       "error": 5.97
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 456,
+       "error": 2.52
+      }
+     ]
+    },
+    "six": {
+     "cells_wide": 6,
+     "layers_of_ice": 10,
+     "layers_of_melt": 7,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 75.73,
+     "free": 24,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 397.61,
+       "error": 5.53
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 476.26,
+       "error": 3.79
+      }
+     ]
+    },
+    "thin": {
+     "cells_wide": 7,
+     "layers_of_ice": 10,
+     "layers_of_melt": 7,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 33.74,
+     "free": 22,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 394.54,
+       "error": 5.47
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 476.81,
+       "error": 3.26
+      }
+     ]
+    },
+    "deep": {
+     "cells_wide": 6,
+     "layers_of_ice": 18,
+     "layers_of_melt": 7,
+     "faces_read": 2,
+     "cores": 16,
+     "chi2": 29.96,
+     "free": 26,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 405.2,
+       "error": 4.54
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 479.63,
+       "error": 3.53
+      }
+     ]
+    },
+    "thick": {
+     "cells_wide": 6,
+     "layers_of_ice": 10,
+     "layers_of_melt": 11,
+     "faces_read": 2,
+     "cores": 23,
+     "chi2": 48.87,
+     "free": 40,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 401.33,
+       "error": 11.72
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 486.69,
+       "error": 1.95
+      }
+     ]
+    },
+    "under": {
+     "cells_wide": 6,
+     "layers_of_ice": 10,
+     "layers_of_melt": 5,
+     "faces_read": 1,
+     "cores": 16,
+     "chi2": 7.13,
+     "free": 12,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": null,
+       "error": null,
+       "carried_on": [
+        335.69,
+        22.1
+       ],
+       "walked": [
+        395,
+        440
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 473.34,
+       "error": 10.75
+      }
+     ]
+    },
+    "over": {
+     "cells_wide": 6,
+     "layers_of_ice": 10,
+     "layers_of_melt": 17,
+     "faces_read": 1,
+     "cores": 16,
+     "chi2": 10.98,
+     "free": 11,
+     "places": [
+      {
+       "gpa": 3.5,
+       "kelvin": 402.06,
+       "error": 10.23
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 483.12,
+       "error": 5.25
+      }
+     ]
+    }
+   },
+   "steps": {
+    "a box of 6 cells less one of 7, seven layers of melt": {
+     "pairs": 16,
+     "faster": [
+      0.019435,
+      0.013235
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        0.019262,
+        0.018126
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        0.019633,
+        0.019371
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 8,
+      "faster": [
+       0.020226,
+       0.014848
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 415,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 425,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 435,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 445,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 490,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 500,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 510,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 520,
+       "melted_through": "six and thin"
+      }
+     ]
+    },
+    "the same, five layers of melt": {
+     "pairs": 16,
+     "faster": [
+      -0.010569,
+      0.008574
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        -0.011697,
+        0.012043
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        -0.00941,
+        0.01221
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 15,
+      "faster": [
+       -0.015839,
+       0.008761
+      ]
+     },
+     "others": [
+      {
+       "gpa": 5.07,
+       "kelvin": 485,
+       "melted_through": "seven"
+      }
+     ]
+    },
+    "the same, both": {
+     "pairs": 32,
+     "faster": [
+      -0.001699,
+      0.007196
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 16,
+       "faster": [
+        -0.002215,
+        0.010031
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 16,
+       "faster": [
+        -0.001152,
+        0.010329
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 23,
+      "faster": [
+       -0.006526,
+       0.007546
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 415,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 425,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 435,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 445,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 490,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 500,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 510,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 520,
+       "melted_through": "six and thin"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 485,
+       "melted_through": "seven"
+      }
+     ]
+    },
+    "a box of 7 cells with ten layers of ice less one of 8 with eight": {
+     "pairs": 16,
+     "faster": [
+      0.044338,
+      0.008771
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        0.043697,
+        0.011816
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        0.045125,
+        0.013089
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 12,
+      "faster": [
+       0.011378,
+       0.009544
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 395,
+       "melted_through": "eight"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 405,
+       "melted_through": "eight"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 475,
+       "melted_through": "eight"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 485,
+       "melted_through": "seven and eight"
+      }
+     ]
+    },
+    "a box of 6 cells less one of 8, eight layers of ice": {
+     "pairs": 16,
+     "faster": [
+      -0.001028,
+      0.008611
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        0.007738,
+        0.011593
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        -0.011818,
+        0.012862
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 12,
+      "faster": [
+       -0.009617,
+       0.009139
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 395,
+       "melted_through": "lean and eight"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 405,
+       "melted_through": "lean and eight"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 475,
+       "melted_through": "lean and eight"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 485,
+       "melted_through": "lean and eight"
+      }
+     ]
+    },
+    "ten layers of ice less eight, five layers of melt": {
+     "pairs": 16,
+     "faster": [
+      0.029226,
+      0.008604
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        0.02739,
+        0.012007
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        0.031163,
+        0.012336
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 12,
+      "faster": [
+       0.012969,
+       0.009352
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 395,
+       "melted_through": "lean"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 405,
+       "melted_through": "lean"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 475,
+       "melted_through": "lean"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 485,
+       "melted_through": "lean"
+      }
+     ]
+    },
+    "eighteen layers of ice less ten, seven layers of melt": {
+     "pairs": 16,
+     "faster": [
+      0.040403,
+      0.014392
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        0.051938,
+        0.020011
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        0.028042,
+        0.020714
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 8,
+      "faster": [
+       0.003727,
+       0.017319
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 415,
+       "melted_through": "six"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 425,
+       "melted_through": "six"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 435,
+       "melted_through": "six"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 445,
+       "melted_through": "deep and six"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 490,
+       "melted_through": "six"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 500,
+       "melted_through": "deep and six"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 510,
+       "melted_through": "deep and six"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 520,
+       "melted_through": "deep and six"
+      }
+     ]
+    },
+    "seventeen layers of melt less eleven": {
+     "pairs": 16,
+     "faster": [
+      -0.025669,
+      0.024626
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 8,
+       "faster": [
+        -0.011963,
+        0.034409
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 8,
+       "faster": [
+        -0.040062,
+        0.03526
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 9,
+      "faster": [
+       -0.005808,
+       0.029775
+      ]
+     },
+     "others": [
+      {
+       "gpa": 3.5,
+       "kelvin": 425,
+       "melted_through": "thick"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 430,
+       "melted_through": "over"
+      },
+      {
+       "gpa": 3.5,
+       "kelvin": 440,
+       "melted_through": "over and thick"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 495,
+       "melted_through": "over"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 500,
+       "melted_through": "over"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 505,
+       "melted_through": "over and thick"
+      },
+      {
+       "gpa": 5.07,
+       "kelvin": 510,
+       "melted_through": "over and thick"
+      }
+     ]
+    },
+    "five layers of melt less five": {
+     "pairs": 4,
+     "faster": [
+      -0.002917,
+      0.040839
+     ],
+     "by": [
+      {
+       "gpa": 3.5,
+       "pairs": 2,
+       "faster": [
+        0.013405,
+        0.058432
+       ]
+      },
+      {
+       "gpa": 5.07,
+       "pairs": 2,
+       "faster": [
+        -0.018504,
+        0.057102
+       ]
+      }
+     ],
+     "ice_left_in_both": {
+      "pairs": 4,
+      "faster": [
+       -0.002917,
+       0.040839
+      ]
+     },
+     "others": []
+    }
+   },
+   "ties_over": [
+    {
+     "gpa": 3.5,
+     "kelvin": 7.59,
+     "error": 7.16
+    },
+    {
+     "gpa": 5.07,
+     "kelvin": 3.37,
+     "error": 5.18
+    }
+   ],
+   "fronts_by_all_slices": [
+    {
+     "gpa": 2.5,
+     "kelvin": null,
+     "error": null,
+     "carried_on": [
+      301.21,
+      129.42
+     ],
+     "walked": [
+      320,
+      380
+     ]
+    },
+    {
+     "gpa": 3.5,
+     "kelvin": 395.82,
+     "error": 8.77
+    },
+    {
+     "gpa": 5.07,
+     "kelvin": 474.47,
+     "error": 3.61
+    }
+   ],
+   "under": {
+    "fronts": 14,
+    "wall_falls_in": 14,
+    "wall": [
+     -0.0177,
+     0.0037
+    ],
+    "melt": [
+     0.0339,
+     0.0065
+    ]
+   },
+   "over": {
+    "fronts": 7,
+    "wall_falls_in": 7,
+    "wall": [
+     -0.0825,
+     0.0243
+    ],
+    "melt": [
+     -0.0252,
+     0.0084
+    ]
+   },
+   "fronts": [
+    {
+     "unit": "front:320:2.5:3",
+     "kelvin": 320,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.00563,
+      0.01949
+     ],
+     "melt": [
+      0.02745,
+      0.0202
+     ]
+    },
+    {
+     "unit": "front:330:2.5:4",
+     "kelvin": 330,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.0054,
+      0.01953
+     ],
+     "melt": [
+      0.0187,
+      0.02099
+     ]
+    },
+    {
+     "unit": "front:340:2.5:3",
+     "kelvin": 340,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.01448,
+      0.01962
+     ],
+     "melt": [
+      0.01189,
+      0.02018
+     ]
+    },
+    {
+     "unit": "front:340:2.5:5",
+     "kelvin": 340,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.02752,
+      0.02009
+     ],
+     "melt": [
+      0.02259,
+      0.0208
+     ]
+    },
+    {
+     "unit": "front:350:2.5:4",
+     "kelvin": 350,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.02351,
+      0.02021
+     ],
+     "melt": [
+      0.00134,
+      0.0224
+     ]
+    },
+    {
+     "unit": "front:360:2.5:3",
+     "kelvin": 360,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.03259,
+      0.02036
+     ],
+     "melt": [
+      0.01323,
+      0.02078
+     ]
+    },
+    {
+     "unit": "front:370:2.5:5",
+     "kelvin": 370,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.03667,
+      0.0205
+     ],
+     "melt": [
+      -0.01991,
+      0.02
+     ]
+    },
+    {
+     "unit": "front:380:2.5:3",
+     "kelvin": 380,
+     "gpa": 2.5,
+     "under": null,
+     "wall": [
+      -0.05057,
+      0.02083
+     ],
+     "melt": [
+      -0.00886,
+      0.0213
+     ]
+    },
+    {
+     "unit": "front:380:3.5:4",
+     "kelvin": 380,
+     "gpa": 3.5,
+     "under": true,
+     "wall": [
+      -0.01157,
+      0.01956
+     ],
+     "melt": [
+      0.0195,
+      0.0222
+     ]
+    },
+    {
+     "unit": "front:390:3.5:5",
+     "kelvin": 390,
+     "gpa": 3.5,
+     "under": true,
+     "wall": [
+      -0.01103,
+      0.01957
+     ],
+     "melt": [
+      -0.00864,
+      0.01995
+     ]
+    },
+    {
+     "unit": "front:400:3.5:3",
+     "kelvin": 400,
+     "gpa": 3.5,
+     "under": true,
+     "wall": [
+      -0.02223,
+      0.02011
+     ],
+     "melt": [
+      0.02278,
+      0.02043
+     ]
+    },
+    {
+     "unit": "front:400:3.5:6",
+     "kelvin": 400,
+     "gpa": 3.5,
+     "under": true,
+     "wall": [
+      -0.01331,
+      0.01971
+     ],
+     "melt": [
+      0.01831,
+      0.0204
+     ]
+    },
+    {
+     "unit": "front:410:3.5:5",
+     "kelvin": 410,
+     "gpa": 3.5,
+     "under": false,
+     "wall": [
+      -0.03084,
+      0.02081
+     ],
+     "melt": [
+      0.01498,
+      0.02074
+     ]
+    },
+    {
+     "unit": "front:420:3.5:4",
+     "kelvin": 420,
+     "gpa": 3.5,
+     "under": false,
+     "wall": [
+      -0.04524,
+      0.01957
+     ],
+     "melt": [
+      -0.02221,
+      0.02165
+     ]
+    },
+    {
+     "unit": "front:440:3.5:3",
+     "kelvin": 440,
+     "gpa": 3.5,
+     "under": false,
+     "wall": [
+      -0.16647,
+      0.02931
+     ],
+     "melt": [
+      -0.04362,
+      0.0208
+     ]
+    },
+    {
+     "unit": "front:400:5.07:3",
+     "kelvin": 400,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.01418,
+      0.02144
+     ],
+     "melt": [
+      0.07019,
+      0.02341
+     ]
+    },
+    {
+     "unit": "front:410:5.07:4",
+     "kelvin": 410,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.00194,
+      0.02119
+     ],
+     "melt": [
+      0.05851,
+      0.02289
+     ]
+    },
+    {
+     "unit": "front:420:5.07:3",
+     "kelvin": 420,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.01643,
+      0.02138
+     ],
+     "melt": [
+      0.05472,
+      0.02261
+     ]
+    },
+    {
+     "unit": "front:430:5.07:5",
+     "kelvin": 430,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.00639,
+      0.01967
+     ],
+     "melt": [
+      0.04264,
+      0.02104
+     ]
+    },
+    {
+     "unit": "front:440:5.07:3",
+     "kelvin": 440,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.01474,
+      0.02222
+     ],
+     "melt": [
+      0.02931,
+      0.02256
+     ]
+    },
+    {
+     "unit": "front:440:5.07:4",
+     "kelvin": 440,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.00635,
+      0.02132
+     ],
+     "melt": [
+      0.05267,
+      0.02695
+     ]
+    },
+    {
+     "unit": "front:450:5.07:5",
+     "kelvin": 450,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.00631,
+      0.02012
+     ],
+     "melt": [
+      0.03539,
+      0.01977
+     ]
+    },
+    {
+     "unit": "front:470:5.07:3",
+     "kelvin": 470,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.03596,
+      0.02345
+     ],
+     "melt": [
+      0.06588,
+      0.02184
+     ]
+    },
+    {
+     "unit": "front:480:5.07:3",
+     "kelvin": 480,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.03948,
+      0.02039
+     ],
+     "melt": [
+      0.01226,
+      0.02104
+     ]
+    },
+    {
+     "unit": "front:480:5.07:5",
+     "kelvin": 480,
+     "gpa": 5.07,
+     "under": true,
+     "wall": [
+      -0.04824,
+      0.02093
+     ],
+     "melt": [
+      0.0012,
+      0.02013
+     ]
+    },
+    {
+     "unit": "front:490:5.07:4",
+     "kelvin": 490,
+     "gpa": 5.07,
+     "under": false,
+     "wall": [
+      -0.06426,
+      0.02007
+     ],
+     "melt": [
+      -0.05547,
+      0.02321
+     ]
+    },
+    {
+     "unit": "front:490:5.07:6",
+     "kelvin": 490,
+     "gpa": 5.07,
+     "under": false,
+     "wall": [
+      -0.03883,
+      0.02128
+     ],
+     "melt": [
+      -0.02012,
+      0.02321
+     ]
+    },
+    {
+     "unit": "front:500:5.07:3",
+     "kelvin": 500,
+     "gpa": 5.07,
+     "under": false,
+     "wall": [
+      -0.04826,
+      0.02489
+     ],
+     "melt": [
+      -0.02111,
+      0.02314
+     ]
+    },
+    {
+     "unit": "front:510:5.07:3",
+     "kelvin": 510,
+     "gpa": 5.07,
+     "under": false,
+     "wall": [
+      -0.18356,
+      0.0383
+     ],
+     "melt": [
+      -0.02873,
+      0.02516
+     ]
+    }
+   ]
+  },
+  {
+   "ice": "vi",
+   "thick": {
+    "cores": 24,
+    "chi2": 10.75,
+    "free": 40,
+    "pushed_over": 0.0226,
+    "places": [
+     {
+      "gpa": 1,
+      "kelvin": 298.01,
+      "error": 13.06
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 323.81,
+      "error": 5.41
+     },
+     {
+      "gpa": 2,
+      "kelvin": 346.54,
+      "error": 3.84
+     }
+    ],
+    "lower": [
+     {
+      "gpa": 1,
+      "kelvin": 299.65,
+      "error": 34.76
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 328.45,
+      "error": 12.9
+     },
+     {
+      "gpa": 2,
+      "kelvin": 347.91,
+      "error": 10.28
+     }
+    ],
+    "upper": [
+     {
+      "gpa": 1,
+      "kelvin": 280.73,
+      "error": 101.31
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 321.86,
+      "error": 20.61
+     },
+     {
+      "gpa": 2,
+      "kelvin": 347.14,
+      "error": 10.31
+     }
+    ],
+    "lower_off_upper": [
+     0.1767,
+     0.2713,
+     0.0527
+    ],
+    "fronts_by_the_melts_side": [
+     {
+      "gpa": 1,
+      "kelvin": 303.18,
+      "error": 27.22
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 331.47,
+      "error": 14.64
+     },
+     {
+      "gpa": 2,
+      "kelvin": 347.93,
+      "error": 10.67
+     }
+    ],
+    "fronts_off_cores": [
+     0.1713,
+     0.4909,
+     0.1232
+    ]
+   },
+   "thin": {
+    "cores": 24,
+    "chi2": 5.95,
+    "free": 40,
+    "pushed_over": 0.0141,
+    "places": [
+     {
+      "gpa": 1,
+      "kelvin": 294.33,
+      "error": 11.69
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 324.16,
+      "error": 4.42
+     },
+     {
+      "gpa": 2,
+      "kelvin": 349.92,
+      "error": 3.33
+     }
+    ],
+    "lower": [
+     {
+      "gpa": 1,
+      "kelvin": 289.34,
+      "error": 43.98
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 324.31,
+      "error": 12.17
+     },
+     {
+      "gpa": 2,
+      "kelvin": 353.41,
+      "error": 9.79
+     }
+    ],
+    "upper": [
+     {
+      "gpa": 1,
+      "kelvin": 285.42,
+      "error": 61.28
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 324.04,
+      "error": 15.39
+     },
+     {
+      "gpa": 2,
+      "kelvin": 347.45,
+      "error": 9.77
+     }
+    ],
+    "lower_off_upper": [
+     0.052,
+     0.0139,
+     0.4311
+    ],
+    "fronts_by_the_melts_side": [
+     {
+      "gpa": 1,
+      "kelvin": 303.71,
+      "error": 27.22
+     },
+     {
+      "gpa": 1.5,
+      "kelvin": 331.91,
+      "error": 15.12
+     },
+     {
+      "gpa": 2,
+      "kelvin": 348.67,
+      "error": 10.72
+     }
+    ],
+    "fronts_off_cores": [
+     0.3165,
+     0.4922,
+     -0.1117
+    ]
+   },
+   "size": [
+    {
+     "gpa": 1,
+     "pairs": 7,
+     "face_melts_slower": [
+      0.0132,
+      0.0251
+     ],
+     "kelvin_over": 3.68,
+     "error": 17.53,
+     "joint_errors": 0.2101
+    },
+    {
+     "gpa": 1.5,
+     "pairs": 7,
+     "face_melts_slower": [
+      0.0064,
+      0.0232
+     ],
+     "kelvin_over": -0.35,
+     "error": 6.99,
+     "joint_errors": -0.0496
+    },
+    {
+     "gpa": 2,
+     "pairs": 7,
+     "face_melts_slower": [
+      -0.0034,
+      0.0221
+     ],
+     "kelvin_over": -3.38,
+     "error": 5.08,
+     "joint_errors": -0.6654
+    }
+   ],
+   "one_law": {
+    "chi2": 18.99,
+    "free": 88
+   },
+   "fronts_by_all_slices": [
+    {
+     "gpa": 1,
+     "kelvin": 258.38,
+     "error": 82.12
+    },
+    {
+     "gpa": 1.5,
+     "kelvin": 287.33,
+     "error": 47.22
+    },
+    {
+     "gpa": 2,
+     "kelvin": 309.82,
+     "error": 23.01
+    }
+   ],
+   "under": {
+    "fronts": 22,
+    "wall_falls_in": 22,
+    "wall": [
+     -0.006,
+     0.0008
+    ],
+    "melt": [
+     0.0035,
+     0.0007
+    ]
+   },
+   "over": {
+    "fronts": 12,
+    "wall_falls_in": 12,
+    "wall": [
+     -0.021,
+     0.0033
+    ],
+    "melt": [
+     -0.0049,
+     0.0015
+    ]
+   },
+   "fronts": [
+    {
+     "unit": "front6:260:1:201",
+     "kelvin": 260,
+     "gpa": 1,
+     "under": true,
+     "wall": [
+      -0.00139,
+      0.01054
+     ],
+     "melt": [
+      0.00083,
+      0.01059
+     ]
+    },
+    {
+     "unit": "front6:280:1:200",
+     "kelvin": 280,
+     "gpa": 1,
+     "under": true,
+     "wall": [
+      -0.00518,
+      0.01063
+     ],
+     "melt": [
+      0.00098,
+      0.01054
+     ]
+    },
+    {
+     "unit": "front6:280:1:407",
+     "kelvin": 280,
+     "gpa": 1,
+     "under": true,
+     "wall": [
+      -0.00411,
+      0.01187
+     ],
+     "melt": [
+      0.00182,
+      0.01188
+     ]
+    },
+    {
+     "unit": "front6:290:1:400",
+     "kelvin": 290,
+     "gpa": 1,
+     "under": true,
+     "wall": [
+      -0.0045,
+      0.01191
+     ],
+     "melt": [
+      0.0011,
+      0.01189
+     ]
+    },
+    {
+     "unit": "front6:290:1:404",
+     "kelvin": 290,
+     "gpa": 1,
+     "under": true,
+     "wall": [
+      -0.00631,
+      0.01189
+     ],
+     "melt": [
+      0.00142,
+      0.01188
+     ]
+    },
+    {
+     "unit": "front6:300:1:202",
+     "kelvin": 300,
+     "gpa": 1,
+     "under": false,
+     "wall": [
+      -0.00935,
+      0.0112
+     ],
+     "melt": [
+      -0.00206,
+      0.0111
+     ]
+    },
+    {
+     "unit": "front6:300:1:403",
+     "kelvin": 300,
+     "gpa": 1,
+     "under": false,
+     "wall": [
+      -0.0059,
+      0.01191
+     ],
+     "melt": [
+      0.00039,
+      0.01195
+     ]
+    },
+    {
+     "unit": "front6:310:1:401",
+     "kelvin": 310,
+     "gpa": 1,
+     "under": false,
+     "wall": [
+      -0.01486,
+      0.01193
+     ],
+     "melt": [
+      0.00007,
+      0.01186
+     ]
+    },
+    {
+     "unit": "front6:310:1:405",
+     "kelvin": 310,
+     "gpa": 1,
+     "under": false,
+     "wall": [
+      -0.0091,
+      0.01195
+     ],
+     "melt": [
+      0.00085,
+      0.0119
+     ]
+    },
+    {
+     "unit": "front6:320:1:402",
+     "kelvin": 320,
+     "gpa": 1,
+     "under": false,
+     "wall": [
+      -0.03015,
+      0.01326
+     ],
+     "melt": [
+      -0.00866,
+      0.01314
+     ]
+    },
+    {
+     "unit": "front6:320:1:406",
+     "kelvin": 320,
+     "gpa": 1,
+     "under": false,
+     "wall": [
+      -0.01413,
+      0.0132
+     ],
+     "melt": [
+      -0.00355,
+      0.01312
+     ]
+    },
+    {
+     "unit": "front6:260:1.5:207",
+     "kelvin": 260,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00162,
+      0.01051
+     ],
+     "melt": [
+      0.00124,
+      0.01055
+     ]
+    },
+    {
+     "unit": "front6:280:1.5:102",
+     "kelvin": 280,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00273,
+      0.01053
+     ],
+     "melt": [
+      0.00487,
+      0.0106
+     ]
+    },
+    {
+     "unit": "front6:290:1.5:204",
+     "kelvin": 290,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00263,
+      0.01049
+     ],
+     "melt": [
+      0.00686,
+      0.01052
+     ]
+    },
+    {
+     "unit": "front6:290:1.5:304",
+     "kelvin": 290,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00961,
+      0.01073
+     ],
+     "melt": [
+      0.00162,
+      0.0108
+     ]
+    },
+    {
+     "unit": "front6:300:1.5:101",
+     "kelvin": 300,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00711,
+      0.01053
+     ],
+     "melt": [
+      0.00936,
+      0.01053
+     ]
+    },
+    {
+     "unit": "front6:310:1.5:203",
+     "kelvin": 310,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00238,
+      0.01056
+     ],
+     "melt": [
+      0.00315,
+      0.0106
+     ]
+    },
+    {
+     "unit": "front6:310:1.5:301",
+     "kelvin": 310,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.00366,
+      0.01084
+     ],
+     "melt": [
+      0.00527,
+      0.01089
+     ]
+    },
+    {
+     "unit": "front6:320:1.5:100",
+     "kelvin": 320,
+     "gpa": 1.5,
+     "under": true,
+     "wall": [
+      -0.01241,
+      0.01111
+     ],
+     "melt": [
+      -0.00186,
+      0.0114
+     ]
+    },
+    {
+     "unit": "front6:330:1.5:300",
+     "kelvin": 330,
+     "gpa": 1.5,
+     "under": false,
+     "wall": [
+      -0.0124,
+      0.01113
+     ],
+     "melt": [
+      -0.0021,
+      0.01098
+     ]
+    },
+    {
+     "unit": "front6:340:1.5:103",
+     "kelvin": 340,
+     "gpa": 1.5,
+     "under": false,
+     "wall": [
+      -0.0258,
+      0.01138
+     ],
+     "melt": [
+      -0.00839,
+      0.01131
+     ]
+    },
+    {
+     "unit": "front6:350:1.5:306",
+     "kelvin": 350,
+     "gpa": 1.5,
+     "under": false,
+     "wall": [
+      -0.02357,
+      0.01834
+     ],
+     "melt": [
+      -0.00373,
+      0.01595
+     ]
+    },
+    {
+     "unit": "front6:300:2:106",
+     "kelvin": 300,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00125,
+      0.01063
+     ],
+     "melt": [
+      0.0054,
+      0.01064
+     ]
+    },
+    {
+     "unit": "front6:310:2:206",
+     "kelvin": 310,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00959,
+      0.01057
+     ],
+     "melt": [
+      0.0044,
+      0.01067
+     ]
+    },
+    {
+     "unit": "front6:310:2:305",
+     "kelvin": 310,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00823,
+      0.01089
+     ],
+     "melt": [
+      0.00388,
+      0.0109
+     ]
+    },
+    {
+     "unit": "front6:320:2:105",
+     "kelvin": 320,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00165,
+      0.01069
+     ],
+     "melt": [
+      0.00851,
+      0.01059
+     ]
+    },
+    {
+     "unit": "front6:320:2:501",
+     "kelvin": 320,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00669,
+      0.01187
+     ],
+     "melt": [
+      0.00947,
+      0.01189
+     ]
+    },
+    {
+     "unit": "front6:330:2:205",
+     "kelvin": 330,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.01239,
+      0.0107
+     ],
+     "melt": [
+      0.00411,
+      0.01059
+     ]
+    },
+    {
+     "unit": "front6:330:2:302",
+     "kelvin": 330,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00844,
+      0.01082
+     ],
+     "melt": [
+      0.00173,
+      0.01093
+     ]
+    },
+    {
+     "unit": "front6:340:2:104",
+     "kelvin": 340,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.00925,
+      0.01119
+     ],
+     "melt": [
+      0.00464,
+      0.01129
+     ]
+    },
+    {
+     "unit": "front6:340:2:500",
+     "kelvin": 340,
+     "gpa": 2,
+     "under": true,
+     "wall": [
+      -0.01091,
+      0.01194
+     ],
+     "melt": [
+      -0.00207,
+      0.01189
+     ]
+    },
+    {
+     "unit": "front6:350:2:303",
+     "kelvin": 350,
+     "gpa": 2,
+     "under": false,
+     "wall": [
+      -0.03598,
+      0.01558
+     ],
+     "melt": [
+      -0.00465,
+      0.01495
+     ]
+    },
+    {
+     "unit": "front6:360:2:107",
+     "kelvin": 360,
+     "gpa": 2,
+     "under": false,
+     "wall": [
+      -0.03994,
+      0.01591
+     ],
+     "melt": [
+      -0.01033,
+      0.01592
+     ]
+    },
+    {
+     "unit": "front6:370:2:307",
+     "kelvin": 370,
+     "gpa": 2,
+     "under": false,
+     "wall": [
+      -0.03115,
+      0.01888
+     ],
+     "melt": [
+      -0.01664,
+      0.01827
+     ]
+    }
+   ]
+  }
+ ],
+ "day": "2026-12-29"
+}

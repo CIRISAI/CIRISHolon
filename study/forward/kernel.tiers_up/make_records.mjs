@@ -13,11 +13,12 @@
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, what the final law leaves out
 // past three waters, the water cube page's two waters, that page's falls and its smooth picture, what slips from
 // layer to layer in the cube's water, the air's push on the cells of it that are open to the air, that water pressed
-// between its walk's two walls until it is ice VI and ice VII, that page's buttons and the white on its water, what
-// one very short beat does to that water, the lines that its drawer left in the froth, the nucleus's weak side with
-// one word turned, two nitrogen molecules with the law of their pull, and the row of the cube's clock read from the
-// walk of its molecules. Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from
-// end to end, and the fit of the law's numbers. Code only.
+// between its walk's two walls until it is ice VI and ice VII, the melting of those two ices read again where no
+// wall touches them, that page's buttons and the white on its water, what one very short beat does to that water,
+// the lines that its drawer left in the froth, the nucleus's weak side with one word turned, two nitrogen molecules
+// with the law of their pull, and the row of the cube's clock read from the walk of its molecules. Two groups more
+// hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's
+// numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -27,8 +28,8 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, past, page,
-//                   shown, cells, tow, open, pressed, white, sliver, lines, weak, nitrogen, row, pair_trial and
-//                   crossing_trial
+//                   shown, cells, tow, open, pressed, cores, white, sliver, lines, weak, nitrogen, row, pair_trial
+//                   and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -37,7 +38,10 @@
 //   --out DIR       the folder that takes records/, cited/ and evidence/ (default: this one)
 // The records of a group take the place of that group's older ones. A group is left out while its module is absent,
 // or while no count of its gate is on record: a reading of a module with no gate has no control. Its older records
-// stay, and the last line names it.
+// stay, and the last line names it. So is a group whose files have moved on: `page` and `shown` tell an older page,
+// and `pressed` tells the first edition of tier S6b. The second edition is told by `cores`. It holds what that
+// edition reads otherwise, with a link to each record of `pressed` that it corrects or narrows, and the records of
+// `pressed` stay as they are.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -98,6 +102,7 @@ const TIER = {
   tow: { make: tow, module: "kernel_s6a.wasm", tag: "6a", results: "S6A_RESULTS.md" },
   open: { make: openToAir, module: "kernel_s6c.wasm", tag: "6c", results: "S6C_RESULTS.md" },
   pressed: { make: pressed, trial: "S6B_RESULTS.md", results: "S6B_RESULTS.md" },
+  cores: { make: cores, trial: "S6B_RESULTS.md", results: "S6B_RESULTS.md" },
   white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   lines: { make: lines, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
@@ -6722,11 +6727,11 @@ function openToAir(mod) {
     "what gives a drained cell its speed.", "open");
 }
 
-// ---- the cube's water pressed to 60,000 atm (S6b): the walks kept between two walls, what they read of the liquid
-// and of ices VI and VII, and the sheet that is laid of them. The group has no module of its own: the walks run on
-// S5a's text and on S5e's, and the cube plays the sheet on S6c's. The sheet's numbers stand in sheet6b.json, and what
-// the results print of them is held to that file. What the results tell of real water, of the gate and of the trials
-// is read from their own sentences.
+// ---- the cube's water pressed to 60,000 atm (S6b, first edition): the walks kept between two walls, what they read
+// of the liquid and of ices VI and VII, and the sheet that is laid of them. The group has no module of its own: the
+// walks run on S5a's text and on S5e's, and the cube plays the sheet on S6c's. The sheet's numbers stand in
+// sheet6b.json, and what the results print of them is held to that file. What the results tell of real water, of the
+// gate and of the trials is read from their own sentences.
 async function pressed(res) {
   const whose = TIER.pressed.results, found = since(res, TODAY), text = results("pressed").replaceAll("**", "");
   const get = (re) => pick(text, re, whose), mine = (f) => kernel(`live5h/own/${f}`);
@@ -7275,6 +7280,1145 @@ async function pressed(res) {
   link("pressed.form", "qualifies", "pressed.liquid", "The walks that the liquid is held to have weights that lean " +
     `on a chosen form, by up to ${shift} g/cm³.`, "pressed");
   link("pressed.melting", "led_to", "pressed.owed", "Both ices melt too cold, and no cause is found.", "pressed");
+}
+
+// ---- the two pressed ices' melting read again (S6b, second edition): an ice between two layers of its melt touches
+// no wall. Such cores were walked with thin melts first and with thick ones after them. The thick ones give the
+// melting places, and the thin ones and those of other sizes stand beside them as a check of size. The group
+// `pressed` speaks of the first edition, at commit 1ca4778303, and its melting places come from ices on a wall. The
+// second edition's walks, readings, sheet and results have taken those files' place, so that group is left out on
+// this tree and its older records stand. This one tells what the second edition reads otherwise, with a link to each
+// older record that it corrects or narrows. The older numbers are read from those records.
+async function cores(res) {
+  const whose = TIER.cores.results, found = since(res, TODAY), text = results("cores").replaceAll("**", "");
+  const get = (re) => pick(text, re, whose), mine = (f) => kernel(`live5h/own/${f}`);
+  const bin = path.join(ROOT, "docs/water-cube/sheet6b.bin"), walked = kernel("water_runs/pressed");
+  const laid = read(mine("sheet6b.json")), asked = read(mine("pressed.json")), N = laid.numbers;
+  const plainly = (x) => x.replace(/^\+/, "").replace("−", "-").replaceAll(",", "").replace(/^-(0(?:\.0+)?)$/, "$1"),
+    count = (x) => Number(plainly(x));
+  const one = (name, said, unit, of) => num(name, plainly(said), unit, of);
+  const both = (name, said, unit) => said.split(" ± ").map((x, k) => one(k ? `${name}, its error` : name, x, unit));
+  // a number of the results held to a number of the tier's files: no further off than its last decimal rounds
+  const near = (x, value, more = 1e-9) =>
+    Math.abs(count(x) - value) <= (0.5 * (10 ** -(x.split(".")[1]?.length ?? 0))) + more;
+  const agree = (what, said, value, error) => {
+    const [v, e] = said.split(" ± ");
+    if (!near(v, value) || (e !== undefined && !near(e, error))) {
+      throw new Error(`${whose} has ${said} for ${what}, and the files ${value} ± ${error}`);
+    }
+  };
+  const same = (what, a, b) => { if (a !== b) throw new Error(`${whose} tells ${a} ${what}, and the files ${b}`); };
+  const ends = (v) => [Math.min(...v), Math.max(...v)],
+    span = (v) => [...new Set(ends(v.map((x) => (typeof x === "number" ? x : count(x)))))].join(" to ");
+  const first = (x) => x.replace(/^./, (c) => c.toUpperCase());
+  // a number of a record of the first edition
+  const told = (name, what) => {
+    const all = read(path.join(OUT, "records", `${EXP}.pressed.${name}.json`)).numbers;
+    const of = (k) => all.find((n) => n.name === k)?.value;
+    if (of(what) === undefined) throw new Error(`the record pressed.${name} has no number "${what}"`);
+    return [of(what), of(`${what}, its error`)].filter(Boolean).join(" ± ");
+  };
+
+  // the finding's table: real water measured, the water cube page's real water, and this sheet
+  const table = fs.readFileSync(res, "utf8").split("**Real water, measured**")[0].split("\n");
+  const row = (name) => {
+    const line = table.find((l) => l.startsWith(`| ${name} |`));
+    if (!line) throw new Error(`${whose} has no row "${name}" in its finding`);
+    const [real, page, its] = line.split("|").slice(2, -1).map((x) => x.trim());
+    return { real, page, its };
+  };
+  const held = (name, key) => {
+    const r = row(name);
+    agree(name, r.its, N[key].value, N[key].error);
+    return r;
+  };
+  const [six1, six15, six2] = [["ice VI melts at 1.0 GPa, K", 1], ["at 1.5 GPa", 1.5], ["at 2.0 GPa", 2]]
+    .map(([name, p]) => held(name, `the liquid freezes at ${p} GPa`));
+  const seven35 = row("ice VII melts at 3.5 GPa, K"), seven507 = held("at 5.07 GPa", "ice VII melts at 5.066 GPa");
+  const toSix = held("the liquid turns to ice VI at 305 K, GPa", "the liquid turns to ice VI at 305 K: pressure");
+  const toSeven = held("ice VI turns to ice VII at 300 K, GPa", "ice VI turns to ice VII at 300 K: pressure");
+  const P = laid.pressed_readings, tie = (ice, p) => P.find((r) => r.what.startsWith(`tie ${ice},`) && r.p === p);
+  agree("ice VII's melting at 3.5 GPa", seven35.its, tie("vii", 3.5).function);
+  // the table of the melting places: what the fronts, the thin cores and the thick ones read, and the sheet beside
+  // the thick ones. Where the thick cores show no place the table has `none`, pressed.json no tie, and the sheet its
+  // own line
+  const lines = fs.readFileSync(res, "utf8").split("\n"), cellsOf = (l) => l.split("|").slice(1, -1)
+    .map((x) => x.trim());
+  const tableOf = (head) => {
+    const at = lines.indexOf(head);
+    if (at < 0) throw new Error(`${whose} has no table "${head}"`);
+    return lines.slice(at + 2, lines.indexOf("", at)).map(cellsOf);
+  };
+  // a table by the first words of its head, each row as its cells in the order of the columns that are named
+  const columnsOf = (start, ...names) => {
+    const [head, ...more] = lines.filter((l) => l.startsWith(start));
+    if (!head || more.length) throw new Error(`${whose} has ${head ? "more than one" : "no"} table "${start}"`);
+    const at = names.map((re) => cellsOf(head).findIndex((x) => re.test(x)));
+    return tableOf(head).map((cells) => at.map((k) => cells[k]));
+  };
+  // the paragraph that the results have where ice VII's ties are laid over the thick cores' own places: what each is
+  // laid over them by, and the ties
+  const PM = "([−+]?[\\d.]+ ± [\\d.]+)", LAIDSO = new RegExp("The ties of ice VII at 3\\.5 and 5\\.07 GPa are laid " +
+    `over the thick cores' own places\\. .{0,400}? stands over that of the ice of ten, ${PM} and ${PM} K, and the ` +
+    `three errors are joined\\. So the ties are ${PM} and ${PM} K\\.`).exec(text)?.slice(1);
+  const alikeTo = (x, [v, e]) => { const [a, b] = x.split(" ± "); return near(a, v) && near(b, e); };
+  const six6 = columnsOf("| melting, K |", /^melting, K$/, /^the thin cores$/, /^the thick cores$/, /^the sheet$/,
+    /^errors off /, /^the ties?\b/);
+  const PLACED = [["vi", 1], ["vi", 1.5], ["vi", 2], ["vii", 2.5], ["vii", 3.5], ["vii", 5.07]].map(([ice, p], k) => {
+    const [name, thin, said, its, off, laidAt] = six6[k], of = asked.ties.find((t) => t.a === ice && t.p === p),
+      none = said === "none";
+    if (!name.endsWith(`at ${p.toFixed(p === 5.07 ? 2 : 1)} GPa`)) {
+      throw new Error(`${whose} has "${name}" where ice ${ice} at ${p} GPa is looked for`);
+    }
+    if (none === Boolean(of) || none !== (off === "")) throw new Error(`${whose} has ${said} for ice ${ice} at ` +
+      `${p} GPa, and pressed.json ${of ? "a" : "no"} tie there`);
+    if (none) return { ice, p, thin, its };
+    // the table has the tie, or the thick cores' own place where a tie is laid off it. That one is held to this
+    // maker's reading below
+    if (laidAt) agree(`the tie of ice ${ice} at ${p} GPa`, laidAt, ...of.T);
+    if (!LAIDSO) agree(`ice ${ice} by the thick cores at ${p} GPa`, said, ...of.T);
+    agree(`ice ${ice} on the sheet at ${p} GPa`, its, tie(ice, p).function);
+    agree(`ice ${ice}'s errors apart at ${p} GPa`, off, tie(ice, p).errors_apart);
+    return { ice, p, said, thin, its, tied: alikeTo(said, of.T) };
+  });
+  same("melting places", PLACED.filter((x) => x.said).length, asked.ties.length);
+
+  // the walks: all that are listed are kept, and the results count them
+  const listed = read(path.join(walked, "units6b.json")).units;
+  const files = fs.readdirSync(walked).filter((f) => f.endsWith(".json") && f !== "units6b.json").sort();
+  const walks = files.map((f) => read(path.join(walked, f))), ofKind = (k) => walks.filter((w) => w.kind === k);
+  const longest = (k) => Math.max(...ofKind(k).map((w) => w.ps));
+  // the kinds of the thick cores, which the places are read from, and of the thin ones, for ices VII and VI, and of
+  // the walks that take each further
+  const THICK = ["thick", "thick6"], THIN = ["core", "core6"], SIZES = "size", further = (k) => `on${k}`;
+  const [many, ps] = get(/(\d+) walks, ([\d,]+) ps together, give/);
+  same("walks", count(many), walks.length);
+  same("ps", count(ps), walks.reduce((s, w) => s + w.rows.length, 0));
+  same("units", listed.length, walks.length);
+  const [many7, many6, warmths, first7, first6, on7, on6] = get(new RegExp("There are (\\d+) such cores of ice VII " +
+    "and (\\d+) of ice VI, at three pressures each and at ([\\w ]+?) temperatures a pressure\\. Each walks (\\d+) " +
+    "ps for ice VII and (\\d+) ps for ice VI, and where ice is left it goes on from its last places, (\\d+) ps and " +
+    "(\\d+) ps\\."));
+  const kept6 = (of) => THICK.map(of).join();
+  same("thick cores", `${many7},${many6}`, kept6((k) => ofKind(k).length));
+  same("ps of a thick core", `${first7},${first6}`, kept6(longest));
+  same("ps further", `${on7},${on6}`, kept6((k) => longest(further(k))));
+  const heats = THICK.flatMap((k) => [...new Set(ofKind(k).map((w) => w.gpa))]
+    .map((p) => new Set(ofKind(k).filter((w) => w.gpa === p).map((w) => w.kelvin)).size));
+  same("temperatures a pressure", warmths, span(heats.map(String)));
+
+  // this maker's own reading of the kept walks by readings6b.mjs's functions: the places by the thick cores and by
+  // the thin ones, by either half of them and by the older fronts, what parts the two sets, the cores of ice VII by
+  // their size, and what the order of those fronts does on the wall's side and on the melt's
+  const all6 = createHash("sha256");
+  files.forEach((f) => all6.update(sha(path.join(walked, f))));
+  const R6 = await import(pathToFileURL(kernel("readings6b.mjs")).href);
+  // the steps between two sets of ice VII's cores, by the reader's names, and the sets that each sets side by side
+  const PAIRED = { "a box of 6 cells less one of 7, seven layers of melt": [["six", "thin"]],
+    "the same, five layers of melt": [["narrow", "seven"]], "the same, both": [["six", "thin"], ["narrow", "seven"]],
+    "a box of 7 cells with ten layers of ice less one of 8 with eight": [["seven", "eight"]],
+      "a box of 6 cells less one of 8, eight layers of ice": [["lean", "eight"]],
+    "ten layers of ice less eight, five layers of melt": [["narrow", "lean"]],
+      "eighteen layers of ice less ten, seven layers of melt": [["deep", "six"]],
+    "seventeen layers of melt less eleven": [["over", "thick"]],
+      "five layers of melt less five": [["under", "narrow"]] };
+  const reading = standing("cores_sides.json", false, { readings6b_sha256: sha(kernel("readings6b.mjs")),
+    walks_sha256: all6.digest("hex"), pressed_sha256: sha(mine("pressed.json")) }, () => {
+    const given = R6.walksOf(walked), all7 = R6.readOf(given), found6 = all7.melts,
+      to = (x, d) => Number(x.toFixed(d));
+    if (R6.textOf(R6.pressedOf(all7)) !== fs.readFileSync(mine("pressed.json"), "utf8")) {
+      throw new Error("what the kept walks read here is not pressed.json");
+    }
+    const mean = (v) => v.reduce((s, x) => s + x, 0) / v.length;
+    const scatter = (v) => Math.sqrt(v.reduce((s, x) => s + ((x - mean(v)) ** 2), 0) / (v.length - 1) / v.length);
+    const both6 = (v) => [mean(v), scatter(v)].map((x) => to(x, 4)), short = (v) => v.map((x) => to(x, 5));
+    // a place that the law only carries on, more than ten kelvins outside the temperatures walked at its push, is
+    // none
+    const places = (m) => m.melts.map(({ p, T, error, walked: walked6, out }) => (out
+      ? { gpa: p, kelvin: null, error: null, carried_on: [to(T, 2), to(error, 2)], walked: walked6 }
+      : { gpa: p, kelvin: to(T, 2), error: to(error, 2) }));
+    // the cores of ice VII by their size, each set by a law of growth of its own over the two pressures at which all
+    // of them stand, and how much faster a face of the first set of a step grows than one of the second at like
+    // temperatures. Beside a step stands what it comes to over the pairs with ice left in both cores, and the names
+    // of the others: two ices of unlike thickness part most where the thinner one has melted through
+    const by6 = all7.sizes, gone = (name) => PAIRED[name].flatMap(([a, b]) => by6.sets[a].F.flatMap((f) => by6.sets[b]
+      .F
+      .filter((g) => g.p === f.p && g.T === f.T && !(f.left && g.left))
+        .map((g) => ({ gpa: f.p, kelvin: f.T, melted_through: [[a, f], [b, g]].filter(([, x]) => !x.left)
+        .map(([x]) => x).join(" and ") }))));
+    const other = {
+      sets: Object.fromEntries(Object.entries(by6.sets).filter(([, { F }]) => F.length)
+        .map(([name, { wide, ice, melt, one, F }]) => {
+        const own6 = R6.meltsOf(F.filter((c) => c.p > 3), "vii");
+        return [name, { cells_wide: wide, layers_of_ice: ice, layers_of_melt: melt, faces_read: one ? 1 : 2,
+          cores: own6.walks.length, chi2: to(own6.chi2, 2), free: own6.free, places: places(own6) }];
+      })),
+      steps: Object.fromEntries(by6.steps.filter(({ all }) => all.pairs).map(({ name, by, all, left }) => [name,
+        { pairs: all.pairs, faster: all.by.map((y) => to(y, 6)),
+        by: by.map(({ p, slower, pairs: n }) => ({ gpa: p, pairs: n, faster: slower.map((y) => to(y, 6)) })),
+        ice_left_in_both: { pairs: left.pairs, ...(left.pairs > 0 && { faster: left.by.map((y) => to(y, 6)) }) },
+          others: gone(name) }])),
+      // how far ice VII's ties stand over the thick cores' places, where ten layers of ice are too few
+      ties_over: all7.lift.map(({ p, T, error }) => ({ gpa: p, kelvin: to(T, 2), error: to(error, 2) })),
+    };
+    const ices = found6.map((x) => {
+      const [wall, melt, whole] = [[0, 4], [4, 10], [0, 10]].map((part) => R6.frontsOf(given, x.ice, part));
+      const line = Object.fromEntries(x.melts.filter(({ out }) => !out).map(({ p, T }) => [p, T]));
+      const lacks = (...l) => l.some(({ out }) => out);
+      const off = (a, b) => a.melts.map((y, i) => (lacks(y, b.melts[i]) ? null
+        : to((y.T - b.melts[i].T) / Math.hypot(y.error, b.melts[i].error), 4)));
+      const chi = ({ chi2, free }) => ({ chi2: to(chi2, 2), free });
+      // the places of one set of cores, and beside them those by its lower and its upper half and those of the older
+      // fronts
+      const setOf = (F, kinds) => {
+        const [lower, upper, beside] = R6.besideOf(given, x.ice, F.Q, kinds).map(([, m]) => m);
+        const without = F.melts.filter(({ out }) => out).map(({ p }) => ({ gpa: p, cores: F.walks
+          .filter((c) => c.p === p).map(({ unit, T, order }) => ({ unit, kelvin: T, order: short(order) })) }));
+        return { cores: F.walks.length, ...chi(F), pushed_over: to(mean(F.walks.map((c) => c.over)), 4),
+          places: places(F), ...(without.length > 0 && { without_a_place: without }), lower: places(lower),
+          upper: places(upper),
+          lower_off_upper: off(lower, upper), fronts_by_the_melts_side: places(beside), fronts_off_cores: off(beside,
+            F) };
+      };
+      const size = R6.sizeOf(given, x.ice);
+      // which side of the melting a front stands on is told where the thick cores show a place
+      const fronts = wall.map((f, i) => ({ unit: f.unit, kelvin: f.T, gpa: f.p, under: line[f.p] === undefined ? null
+        : f.T < line[f.p],
+        wall: short(f.order), melt: short(melt[i].order) }));
+      const group = (under) => {
+        const of = wall.map((f, i) => [f.order[0], melt[i].order[0]]).filter((_, i) => fronts[i].under === under);
+        const [w, m] = [0, 1].map((k) => of.map((drifts) => drifts[k]));
+        return { fronts: of.length, wall_falls_in: w.filter((d) => d < 0).length, wall: both6(w), melt: both6(m) };
+      };
+      return { ice: x.ice, thick: setOf(x, THICK), thin: setOf(size.thin, THIN),
+        size: size.by.map(({ p, slower, pairs }, i) => {
+          const [a, b] = [x, size.thin].map((m) => m.melts[i]), error = Math.hypot(a.error, b.error);
+          return { gpa: p, pairs, face_melts_slower: slower.map((y) => to(y, 4)),
+            ...(!lacks(a, b) && { kelvin_over: to(a.T - b.T, 2),
+            error: to(error, 2), joint_errors: to((a.T - b.T) / error, 4) }) };
+        }), one_law: chi(size.both), ...(x.ice === "vii" && other),
+        fronts_by_all_slices: places(R6.meltsOf(whole, x.ice, x.Q)), under: group(true), over: group(false),
+        fronts };
+    });
+    return { how: "this maker's own reading of the kept walks by readings6b.mjs's functions. The height of a front " +
+      "is cut in ten slices: the first four are the wall's side and the other six the melt's. A drift is the slope " +
+      "of the order in time, a ps, with its error. A mean of drifts stands with the scatter of that mean, and a " +
+      "place with its error, K. Where the law puts a place more than ten kelvins outside the temperatures walked " +
+      "at its push there is none: `carried_on` is what the law gives, `walked` the coldest and the warmest of " +
+      "those cores, and `without_a_place` has their drifts. The fronts at such a push count on neither side of the " +
+      "melting. `pushed_over` is how far the walls push over what is asked, GPa, in the mean over the cores. " +
+      "Beside the places of the thick cores and of the thin ones stand those by their lower and their upper half, " +
+      "and those of the older fronts by the melt's side, each with the same cores' rise of the speed. What stands " +
+      "off is told in joint errors. `size` is the thick cores less the thin ones: how much slower a face melts at " +
+      "like temperatures, angstrom a ps, and how far the place stands over. `one_law` holds both sets to one law " +
+      "of growth, each drift as the speed of a face. `sets` has the cores of ice VII by their size at 3.5 and 5.07 " +
+      "GPa, each set by a law of its own. `steps` is the speed of a face of the first set less that of the second " +
+      "at like temperatures, angstrom a ps, over nought where the ice grows. `ice_left_in_both` is that step over " +
+      "the pairs with ice left in both cores at the end, and `others` names the rest. `ties_over` is how far ice " +
+      "VII's ties are laid over the thick cores' places", ices };
+  });
+  const [seven, six] = ["vii", "vi"].map((ice) => read(reading).ices.find((x) => x.ice === ice));
+  const LINES = pick(flat(kernel("readings6b.mjs")), /const LINE = \{ vii: (\d+), vi: (\d+) \};/, "readings6b.mjs");
+  const OWNPUSH = get(new RegExp("So each walk has the melting place of its own mean push, along a line of (\\d+) " +
+    "K a GPa in ice VII and (\\d+) in ice VI\\."));
+  same("K a GPa, the lines along which a walk's own push is told", OWNPUSH.join(), LINES.join());
+  const PUSHED = ` The walls push by more than what is asked, by ${seven.thick.pushed_over.toFixed(2)} GPa in the ` +
+    `mean over these cores of ice VII and by ${six.thick.pushed_over.toFixed(2)} over those of ice VI. So each ` +
+    `walk is held to the melting place at its own mean push, along ${LINES[0]} K a GPa in ice VII and ${LINES[1]} ` +
+    "in ice VI, and a place is told at the push that is asked.";
+  const inK = ({ kelvin, error }) => `${kelvin.toFixed(0)} ± ${error.toFixed(0)}`, under6 = (p) => (p === 1 || p === 2
+    ? p.toFixed(1) : String(p));
+  // the places of a set and the pressures at which it has them: "402 ± 7 and 486 ± 2 K at 3.5 and 5.07 GPa"
+  const has = (l) => l.filter((x) => x.kelvin !== null), gpas = (l) => list(l.map((x) => under6(x.gpa)));
+  const lacking = (l) => (has(l).length < l.length ? " and show no place at " +
+    `${gpas(l.filter((x) => x.kelvin === null))}` : "");
+  const placesAt = (l, unit = " GPa") => `${list(has(l).map(inK))} K at ${gpas(has(l))}${unit}${lacking(l)}`;
+  // the pressures at which ice VII's thick cores show no place
+  const bare = seven.thick.places.filter((x) => x.kelvin === null);
+  if (has(six.thick.places).length !== 3 ||
+    bare.length > 1) throw new Error("other places are missing than one of ice VII's");
+
+  const [digest] = get(/The law is tier S5a's, digest `([0-9a-f]{16})`\./);
+  if (!laid.law.includes(digest)) throw new Error(`${whose} tells another law than sheet6b.json`);
+  const LAW = `The law is S5a's, by its record ${digest}. No measured weight, heat or push of water enters it, a ` +
+    "walk or the sheet.";
+  const [hot] = get(new RegExp("The middle waters of a crystal are held at their places while the others melt at " +
+    "([\\d,]+) K, and then all are let go: a core\\."));
+  const [melt7, melt6] = get(new RegExp("Each of its two melts is some (\\d+) Å thick beside ice VII and (\\d+) Å " +
+    "beside ice VI\\."));
+  const [melt12] = get(/their melts were thin, some (\d+) Å each\./);
+  const CORE = "A core is an ice between two layers of its melt. The middle waters of a crystal are held while the " +
+    `others melt at ${hot} K, and then all are let go. So the ice touches no wall, and both of its faces are fronts.`;
+  const only = (k, what) => {
+    const all = [...new Set(ofKind(k).map(what))];
+    if (all.length !== 1) throw new Error(`the kept walks of the kind ${k} differ: ${all.join(" and ")}`);
+    return all[0];
+  };
+  const [thick7, thick6, thin7, thin6] = [...THICK, ...THIN].map((k) => big(only(k, (w) => w.n)));
+  // the walks of some kinds of cores that the kernel stopped before their time, by the list. A kind has one time, the
+  // longest of its walks
+  const stopped = (kinds, whose6) => {
+    const soon = kinds.flatMap((k) => [k, further(k)]).flatMap((k) => {
+      const v = listed.filter((u) => u.kind === k).map((u) => u.ps), whole = Math.max(...v);
+      return v.filter((x) => x < whole).map((x) => ({ x, whole }));
+    });
+    if (!soon.length) return "";
+    const alone1 = soon.length === 1, their = alone1 ? "its" : "their",
+      wholes = [...new Set(soon.map(({ whole }) => whole))].sort((a, b) => a - b);
+    const times = wholes.map((whole) => {
+      const v = soon.filter((y) => y.whole === whole).map(({ x }) => x),
+        after = `after ${[...new Set(ends(v))].join(" to ")} of ${their} ${whole} ps`;
+      return wholes.length > 1 ? `${word(v.length)} ${after}` : after;
+    });
+    return ` ${first(word(soon.length))} of ${whose6} ended sooner, ${list(times)}, for the kernel stops where a ` +
+      "molecule has more partners than its pass has room for.";
+  };
+  const WALK = "The waters are rigid and are walked by coins at a step of 5 fs, each at its own widths, between " +
+    "two walls of springs that push with what is asked.";
+  const ERRORS = `An error is the scatter of ${laid.pressed_draws.made} drawings of the pressed readings, and it ` +
+    "holds no part of the older function's own.";
+  const record6 = file("run", res, "the record of the readings");
+  const brief = file("source", kernel("briefs/PRESSED.md"), "the brief, with the rule of the reading in its part 8");
+  const sheet6 = file("run", mine("sheet6b.json"), "the sheet's functions and numbers, and its readings beside them");
+  const readings = file("run", mine("pressed.json"), "what the kept walks read");
+  const list6 = file("run", path.join(walked, "units6b.json"), "the units, a line each; their walks stand beside it");
+  const own6 = file("run", reading, "this maker's own reading of the kept walks, front by front");
+  const reader = file("run", kernel("readings6b.mjs"), "the reader: the law of growth and its fit");
+  const wasm = file("run", kernel("kernel_s5a.wasm"), "the module that walks the cores and the fronts");
+  const law = [own("rests_on", "final.line", "the law"), own("rests_on", "spread.walk", "the walk with the width")];
+  const label = (part, name) => ({ id: `S6B_RESULTS.md, ${part}`, label: name });
+
+  // ---- why the fronts told too low
+  const [slices, fronts] = get(new RegExp("Read apart, the (\\w+) slices on the wall lose order in all (\\d+) of " +
+    "them, on both sides of the melting line\\."));
+  const X = "([+−]?[\\d.]+ ± [\\d.]+)";
+  // where no place is read, no front stands under one or over it, and the text says so
+  const NOFRONTS = bare.length ? ` Its fronts at ${gpas(bare).replaceAll(".", "\\.")} GPa are in none of these ` +
+    "means, for no place is read there\\." : "";
+  const moves = get(new RegExp(`In ice VII the wall's side falls by ${X} a ps under the melting places and by ${X} ` +
+    `over them, and the melt's side moves by ${X} and ${X}\\.${NOFRONTS} In ice VI the wall's side falls by ${X} ` +
+    `and ${X}, and the melt's side moves by ${X} and ${X}\\.`));
+  const every = [seven, six].flatMap((x) => x.fronts), aside = every.filter((x) => x.under === null);
+  same("slices on the wall", WORDS.indexOf(slices), 4);
+  same("fronts whose wall's side loses order", count(fronts), every.filter(({ wall: [d] }) => d < 0).length);
+  same("fronts", count(fronts), every.length);
+  [seven, six].forEach((x, i) => [x.under, x.over].forEach((g, k) => {
+    agree("the wall's side", moves[(4 * i) + k], -g.wall[0], g.wall[1]);
+    agree("the melt's side", moves[(4 * i) + 2 + k], g.melt[0], g.melt[1]);
+  }));
+  const small = every.filter(({ wall: [d, error] }) => Math.abs(d) < error).length;
+  // how much warmer the same fronts melt by the side of their melt alone than by their whole height
+  const best = [seven, six].map((x) => {
+    const pairs = x.thick.fronts_by_the_melts_side.map((melt, i) => ({ gpa: melt.gpa, melt,
+      whole: x.fronts_by_all_slices[i] }))
+      .filter(({ melt, whole }) => has([melt, whole]).length === 2);
+    const far = ({ melt, whole }) => Math.hypot(melt.error, whole.error);
+    return pairs.reduce((p, q) => (far(q) < far(p) ? q : p));
+  });
+  if (!best.every(({ melt, whole }) => melt.kelvin > whole.kelvin)) throw new Error("a front by its whole height " +
+    `melts no colder: ${JSON.stringify(best)}`);
+  const goes = (d) => `${d.startsWith("−") ? "falls" : "rises"} by ${d.replace(/^[+−]/, "")}`;
+  const [w7, o7, m7, n7, w6, o6, m6, n6] = moves;
+  const molten = walks.filter((w) => w.kind === "front" && R6.moltenAt(w)).length;
+  same("fronts of ice VII", seven.fronts.length + molten, ofKind("front").length);
+  if (aside.some((x) => x.gpa !== bare[0]?.gpa)) throw new Error("a front stands on neither side of the melting at " +
+    "a pressure where the cores show a place");
+  const ASIDE = !aside.length ? "" : ` The ${aside.length} fronts of ice VII at ${gpas(bare)} GPa are in none of ` +
+    "these means, for the thick cores show no melting place there.";
+  // the places of the same fronts read in two ways, told with their pressures again only where those differ
+  const twoWays = ({ fronts_by_all_slices: a, thick: { fronts_by_the_melts_side: b } }, how) => `${placesAt(a)}, ` +
+    `and ${how}${gpas(has(a)) === gpas(has(b)) ? list(has(b).map(inK)) : placesAt(b)}`;
+  statement("cores.wall", { found, about: "an ice that stands on a wall of the kernel's walk, beside its own melt",
+    says: "An ice that stands on a wall of the kernel's walk loses order there on both sides of its melting line, " +
+      `so a front that is read by its whole height melts too cold. All ${fronts} kept fronts lose order on the ` +
+      `wall's side. By the side of their melt alone the same fronts melt at ${inK(best[0].melt)} K in ice VII at ` +
+      `${under6(best[0].gpa)} GPa, where their whole height gives ${inK(best[0].whole)}, and at ` +
+      `${inK(best[1].melt)} K in ice VI at ${under6(best[1].gpa)} GPa, where it gives ${inK(best[1].whole)}.`,
+    when: `${LAW} ${WALK} A front is a crystal whose lower part stands on a wall under its own melt. Its height is ` +
+      `cut in ten slices: ${slices} on the wall, and six over them on the melt's side. A drift is the slope of the ` +
+      `order in time. In ${small} of the ${fronts} fronts the fall on the wall's side is smaller than its own ` +
+      "error, and its sign is the same in all. The numbers here are means over some fronts, each with the scatter " +
+      `of that mean. Under the places where the thick cores melt, the wall's side of ${seven.under.fronts} fronts ` +
+      `of ice VII falls by ${w7} a ps, and the melt's side ${goes(m7)}. Over them the wall's side of ` +
+      `${seven.over.fronts} fronts falls by ${o7}, and the melt's side ${goes(n7)}. In ice VI the wall's side of ` +
+      `${six.under.fronts} fronts falls by ${w6} under those places, and the melt's side ${goes(m6)}. Over them ` +
+      `that of ${six.over.fronts} falls by ${o6}, and the melt's side ${goes(n6)}.${ASIDE} By the order of their ` +
+      `whole height the fronts of ice VII melt at ${twoWays(seven, "by the melt's side at ")}. Those of ice VI ` +
+      `melt at ${twoWays(six, "by the melt's side at ")}. These places are read by the order alone, with the thick ` +
+      "cores' own rise of the speed with the temperature. The first edition read the energy too. " +
+      `${first(word(molten))} fronts more of ice VII have molten whole and are left out.`,
+    grounds: [record6, own6, reader, list6, wasm, brief, ...law],
+    wrong_if: "Fronts of either ice, walked anew under the places where the thick cores melt, keep the order of " +
+      "the four slices on the wall in the mean, or the kept fronts of an ice, read by their whole height, melt no " +
+      "colder at the push told here than by the side of their melt.",
+    numbers: [num("fronts that lose order on the wall's side", fronts, "fronts", fronts),
+      num("fronts whose fall there is smaller than its own error", small, "fronts", fronts),
+      ...both("ice VII under its melting, the wall's side loses", w7, "of the order a ps"),
+      ...both("ice VII over its melting, the wall's side loses", o7, "of the order a ps"),
+      ...both("ice VI under its melting, the wall's side loses", w6, "of the order a ps"),
+      ...both("ice VI over its melting, the wall's side loses", o6, "of the order a ps"),
+      ...["VII", "VI"].flatMap((ice, k) => [["melt", "the melt's side"], ["whole", "their whole height"]]
+        .flatMap(([by, name]) =>
+        both(`ice ${ice}'s fronts melt at ${under6(best[k].gpa)} GPa by ${name}`, inK(best[k][by]), "K")))],
+    native: label("What the build learned", "the wall"),
+    use: { f12: ["lesson", "How the melting of the cube's own ices was read too cold, and what a reading of it has " +
+      "to leave out."] } });
+
+  const shifted = seven.ties_over, tiesNow = [["vii", seven], ["vi", six]].flatMap(([ice, x]) => has(x.thick.places)
+    .map(({ gpa, kelvin, error }) => {
+    const more = (ice === "vii" && shifted.find((y) => y.gpa === gpa)) || { kelvin: 0, error: 0 };
+    return { ice, gpa, place: kelvin + more.kelvin, error: Math.hypot(error, more.error),
+      said: asked.ties.find((t) => t.a === ice && t.p === gpa).T };
+  }));
+  const astray = tiesNow.filter(({ place, error, said: [T, e] }) => Math.abs(T - place) > 0.06 ||
+    Math.abs(e - error) > 0.06).map(({ gpa, ice }) => `${gpa} GPa in ice ${ice.toUpperCase()}`);
+  if (astray.length) throw new Error(`the ties at ${list(astray)} are neither the thick cores' places nor those ` +
+    "with what a thicker ice adds");
+  if (Boolean(shifted.length) !== Boolean(LAIDSO)) throw new Error("ice VII's ties stand over the thick cores' " +
+    `places by ${JSON.stringify(shifted)}, and ${whose} has ${LAIDSO ? "a" : "no"} paragraph on ties that are laid ` +
+    "over the thick cores' own places");
+  const RISEN = shifted.map(({ gpa, kelvin, error }, i) => {
+    const by = LAIDSO[i].replace("+", ""), at = LAIDSO[i + shifted.length];
+    agree(`the shift of the tie at ${gpa} GPa`, by, kelvin, error);
+    agree(`the tie at ${gpa} GPa`, at, ...asked.ties.find((t) => t.a === "vii" && t.p === gpa).T);
+    return { by, at, gpa };
+  });
+  const OFTEN = `by what the place of an ice of ${seven.sets.deep.layers_of_ice} layers stands over that of one of ` +
+    "ten";
+  const MOVED = !RISEN.length ? "" : ` The ties of ice VII at ${gpas(RISEN)} GPa are laid over the thick cores' ` +
+    `own places by ${list(RISEN.map((x) => x.by))} K, ${OFTEN}. With the errors joined they are ` +
+    `${list(RISEN.map((x) => x.at))} K.`;
+  // what speaks against the shift: the thick cores hold to one law of growth, and the set that the thicker ice is set
+  // beside does not
+  const chi = ({ chi2, free }) => `${chi2.toFixed(0)} for ${free}`, beside6 = seven.sets.six;
+  const MAYBE = new RegExp("The shift may be more than the thick cores need: they hold to their one law of growth, " +
+    "with a chi2 of (\\d+ for \\d+), and the ice of ten layers under \\d+ Å does not, with (\\d+ for \\d+)\\.")
+    .exec(text);
+  if (MAYBE) same("chi2, the thick cores and the ice of ten layers that the thicker one is set beside",
+    `${MAYBE[1]}, ${MAYBE[2]}`, `${chi(seven.thick)}, ${chi(beside6)}`);
+  const TOOFAR = RISEN.length && MAYBE ? " That shift may be more than the thick cores need. They hold to their " +
+    `one law of growth, with a chi2 of ${chi(seven.thick)}, and the ice of ten layers that stood beside the ` +
+    `thicker one does not, with ${chi(beside6)}.` : "";
+  const TIEDBY = RISEN.length ? "which give the sheet its ties" : "which the sheet is tied to";
+  const BYTIES = RISEN.length ? `${MOVED} The first bar, the fourth and the last are read by those ties.` : "";
+  const RAISED = RISEN.length ? ", ice VII's moved for what a thicker ice does," : ",";
+  const NORICE = RISEN.length ? `, and neither is what an ice of ${seven.sets.deep.layers_of_ice} layers still does`
+    : "";
+  const ICELEFT = RISEN.length ? ` An ice VII of ${seven.sets.deep.layers_of_ice} layers melts later than one of ` +
+    `ten, and whether ${seven.sets.deep.layers_of_ice} are enough is not read.`
+    : " Ten layers of ice VII are enough within the errors.";
+  const OVERTHEM = RISEN.length ? ` An ice of ${seven.sets.deep.layers_of_ice} layers melts later than one of ten, ` +
+    "so ice VII's ties are laid over those places." : "";
+  PLACED.filter(({ said, tied }) => said && !tied).forEach(({ ice, p, said }) => {
+    const { kelvin, error } = (ice === "vi" ? six : seven).thick.places.find((y) => y.gpa === p);
+    agree(`ice ${ice} by the thick cores at ${p} GPa`, said, kelvin, error);
+  });
+  // the places that the thick cores give by themselves: the table's, and this maker's own reading where a tie is laid
+  // off one
+  const [alone6, alone7] = [six, seven].map((x) => has(x.thick.places).map(({ gpa, kelvin, error }) => {
+    const { said } = PLACED.find((y) => y.ice === x.ice && y.p === gpa), [T, wideness] = said.split(" ± ").map(count);
+    return { gpa: under6(gpa), said: Math.max(Math.abs(T - kelvin), Math.abs(wideness - error)) < 0.06 ? said
+      : `${kelvin.toFixed(1)} ± ${error.toFixed(1)}` };
+  }));
+
+  // ---- how thick a melt a core wants
+  const X3 = `${X}, ${X} and ${X}`, SOME = `(${X.slice(1, -1)}(?:(?:, | and )${X.slice(1, -1)})*)`,
+    parted = (x) => x.split(/, | and /);
+  const slower = get(new RegExp(`a face of the thick cores of ice VII melts slower by ${X3} Å a ps at the three ` +
+    "pressures\\."));
+  const [thickest, over7, thinnest, at7, over6, at6] = get(new RegExp("The thick cores of ice VII, with (\\d+) Å " +
+    `of melt on either side, stand ${SOME} K over the thin ones, with (\\d+) Å, at ([\\d., and]+) GPa, and ice ` +
+    `VI's stand ${SOME} K over at ([\\d., and]+)\\.(?= )`));
+  same("Å of melt", `${thickest},${thinnest}`, `${melt7},${melt12}`);
+  slower.forEach((x, i) => agree("a face of ice VII, slower", x, ...seven.size[i].face_melts_slower));
+  const apart2 = [[seven, over7, at7], [six, over6, at6]].map(([x, said, at]) => {
+    const l = x.size.filter((y) => y.kelvin_over !== undefined);
+    same("GPa, where both sets of cores show a place", at, gpas(l));
+    return l.map((y, i) => { agree("the thick cores' places over the thin ones'", parted(said)[i], y.kelvin_over,
+      y.error); return { ...y, said: parted(said)[i], at: under6(y.gpa) }; });
+  });
+  const [apart7, apart6] = apart2;
+  PLACED.forEach(({ ice, p, thin }) => {
+    const { kelvin, error } = (ice === "vi" ? six : seven).thin.places.find((y) => y.gpa === p);
+    agree(`ice ${ice} by the thin cores`, thin, kelvin, error);
+  });
+  same("chi2, both sets of ice VII by one law",
+    ...[get(/One law of growth does not hold both sets: its chi2 is (\d+ for \d+)\./)[0], chi(seven.one_law)]);
+  const [alike6, chi6] = get(new RegExp("In ice VI a face of the two sets moves alike, within ([\\d.]+) joint " +
+    "errors, and one law holds both: chi2 (\\d+ for \\d+)\\."));
+  const far6 = Math.max(...six.size.map(({ face_melts_slower: [d, e] }) => Math.abs(d) / e)),
+    places6 = Math.max(...apart6.map((x) => Math.abs(x.joint_errors)));
+  agree("a face of ice VI in the two sets", alike6, far6);
+  same("chi2, both sets of ice VI by one law", chi6, chi(six.one_law));
+  // a crystal's box: its cells along a side and up
+  const boxes = [THICK[0], THIN[0]].map((k) => only(k, (w) => `${w.na} × ${w.na} × ${w.nz}`));
+  const minus = (x, d) => (Math.abs(x) < 0.5 * (10 ** -d) ? 0 : x).toFixed(d).replace("-", "−"),
+    pm = (x, e, d) => `${minus(x, d)} ± ${e.toFixed(d)}`;
+  // the pressures at which ice VII's place is further off than its error, and those at which it is not
+  const told7 = apart7.filter((x) => x.joint_errors > 1), not7 = apart7.filter((x) => !told7.includes(x));
+  if (!told7.some((x) => x.face_melts_slower[0] > 2 * x.face_melts_slower[1])) {
+    throw new Error(`thick melts move ice VII by ${over7} K: no reading of size`);
+  }
+  // the sets of ice VII's cores by their size: each row of the results' table is one set of this maker's own reading,
+  // found by its box, its cores and its places
+  const wide6 = tableOf(lines.find((l) => l.startsWith("| cores of ice VII |"))),
+    at6s = cellsOf(lines.find((l) => l.startsWith("| cores of ice VII |")));
+  const column = (re) => at6s.findIndex((x) => re.test(x)), [cCells, cIce, cMelt, cMany] = [/^cells wide/,
+    /^layers of ice/, /^melt beside a face/, /^cores$/].map(column);
+  const rowOf = ([name, its]) => {
+    const l = wide6.filter((x) => count(x[cCells]) === its.cells_wide && count(x[cIce]) === its.layers_of_ice &&
+      count(x[cMany]) === its.cores && its.places.every((y, k) => {
+      const [T, e] = x.at(k - 2).split(" ± ");
+      return y.kelvin === null ? T === "none" : near(T, y.kelvin, 0.006) && near(e, y.error, 0.006);
+    }));
+    if (l.length !== 1) throw new Error(`${l.length} rows of the table of sizes in ${whose} are the set "${name}" ` +
+      "of the kept walks");
+    return [name, { ...its, melt: l[0][cMelt] }];
+  };
+  const byName = Object.fromEntries(Object.entries(seven.sets).map(rowOf)), sets = Object.values(byName);
+  same("sets of cores", wide6.length, sets.length);
+  const thickOf = new Map(sets.map((x) => [x.layers_of_melt, x.melt]));
+  sets.forEach((x) => same(`Å for ${x.layers_of_melt} layers of melt`, x.melt, thickOf.get(x.layers_of_melt)));
+  same("Å of the thin cores' melts and of the thick ones'", [byName.thin.melt, byName.thick.melt].join(),
+    [melt12, melt7].join());
+  // a step between two sets: how much higher a face's speed stands in the first, over nought where the ice grows. The
+  // results tell each by its number
+  const step = (name) => {
+    const { pairs, faster: [d, e], ice_left_in_both: rest, others } = seven.steps[name],
+      told6 = ([x, y]) => `${Math.abs(x).toFixed(3)} ± ${y.toFixed(3)}`, said = told6([d, e]);
+    if (!text.includes(said)) throw new Error(`${whose} nowhere has ${said}, the step "${name}" of the kept walks`);
+    const way = d < 0 ? "lower" : "higher", held = Math.abs(d) <= 2 * e;
+    // a step past two of its errors is told with their number
+    return { said, way, pairs, held, rest, others, tells: `${said} ${way}`,
+      over: `${held ? "" : `${(Math.abs(d) / e).toFixed(1)} errors `}over ${pairs}`,
+      faster: `${d < 0 ? "−" : ""}${said}`,
+      alone: rest.faster && `${told6(rest.faster)} ${rest.faster[0] < 0 ? "lower" : "higher"}`,
+        alone_held: !rest.faster || Math.abs(rest.faster[0]) <= 2 * rest.faster[1] };
+  };
+  const [W12, W8, W, W78, L8, N8, D18, U29, C8] = Object.keys(PAIRED).map(step);
+  same("steps between sets", Object.keys(seven.steps).length, Object.keys(PAIRED).length);
+  // what follows from each, by the rule in the brief's part 8: the width at 6 and 7 cells and the melt of 19 Å have
+  // to stand for the ties to be the thick cores' own
+  const [WORDWIDTH] = get(/The box's width ([^.]*)\./);
+  if (!WORDWIDTH.startsWith("is cleared") || ![W, U29, C8].every((x) => x.held)) {
+    throw new Error(`${whose} says that the box's width ${WORDWIDTH}, and the kept walks have ` +
+      `${[W, U29, C8].map((x) => x.faster).join("; ")}`);
+  }
+  if ((!D18.held && D18.way === "higher") !== Boolean(RISEN.length)) throw new Error("a thicker ice melts " +
+    `${D18.tells} Å a ps, and ice VII's ties are ${RISEN.length ? "" : "not "}laid over the thick cores' places`);
+  if (D18.held && !/ten layers of ice are enough within the errors/.test(text)) throw new Error(`${whose} does not ` +
+    `say that ten layers of ice are enough, and the kept walks have ${D18.faster}`);
+  const SIX8 = `With ices of ${word(byName.lean.layers_of_ice)} layers it is ${L8.tells} in a box of 6 cells than ` +
+    `in one of 8, ${L8.over}${L8.held ? "" : ", so a box of 8 cells parts from one of 6 at like heights"}.`;
+  const BOX = `In a box of 6 cells a face's speed is ${W.said} Å a ps ${W.way} than in one of 7, over ${W.pairs} ` +
+    `pairs: ${W12.tells} with melts of ${byName.six.melt} Å, ${W12.over}, and ${W8.tells} with melts of ` +
+    `${byName.narrow.melt}, ${W8.over}. ` +
+    `${SIX8}${[W, W12, W8, L8].every((x) => x.held) ? " Each of these steps is within two of its errors." : ""}`;
+  const MELT = `Beside ${byName.over.melt} Å of melt it is ${U29.tells} than beside ${melt7}, ${U29.over}. Those ` +
+    `faces are the upper ones of ices set low in their box. The lower ones, with ${byName.under.melt} Å, are the ` +
+    `control: they are ${C8.tells} than faces with ${byName.narrow.melt} Å on either side, ${C8.over}.`;
+  // the steps between two ices of unlike thickness. The step to the boxes of eight cells holds the width as well, for
+  // want of room, and the results say where it sits: in the warmest cores, whose ice melted through
+  const gone8 = W78.others, warmest = seven.sets.eight.places.every(({ gpa }) => {
+    const heats8 = ofKind(SIZES).filter((w) => w.gpa === gpa && w.na === byName.eight.cells_wide)
+      .map((w) => w.kelvin), there = gone8.filter((x) => x.gpa === gpa).map((x) => x.kelvin);
+    return there.every((T) => heats8.filter((x) => x > T).every((x) => there.includes(x)));
+  });
+  if (!W78.held && !(W78.alone_held && gone8.length && warmest)) throw new Error("the step to the boxes of 8 cells " +
+    `does not sit in the warmest cores alone: ${JSON.stringify(W78.rest)}`);
+  const ROOM = `A box of 8 cells has room for an ice of ${word(byName.eight.layers_of_ice)} layers and not of ten, ` +
+    `for the module lays 1,200 waters at the most. In one of 7 with ten layers the speed is ${W78.tells} than ` +
+    `there, ${W78.over}.`;
+  const INSIX = `In boxes of 6 cells it is ${N8.tells} on ten layers of ice than on ` +
+    `${word(byName.lean.layers_of_ice)}, with melts of ${byName.narrow.melt} Å, ${N8.over}, and ${D18.tells} on ` +
+    `${word(byName.deep.layers_of_ice)} than on ten, with melts of ${byName.deep.melt} Å, ${D18.over}.`;
+  // those that stand past two of their errors, named as such before they are told, and after it what they come to
+  // over the pairs in which neither ice melted through
+  const PAST = [W78, N8, D18].filter((x) => !x.held), one6 = PAST.length === 1;
+  const STANDPAST = one6 ? "step stands past two of its errors, and in it the ice's thickness differs"
+    : "steps stand past two of their errors, and in each the ice's thickness differs";
+  const BYICE = PAST.length ? `${first(word(PAST.length))} ${STANDPAST}. ` : "";
+  const SITS = PAST.every((x) => x.alone_held) ? `${one6 ? "This step sits" : "Each of these steps sits"} in the ` +
+    "pairs in which an ice melted through before its walk ended. Over those with ice left in both"
+    : "Over the pairs with ice left in both";
+  const ALONE = !PAST.length ? "" : ` ${SITS} ${one6 ? "it is" : "they are"} ` +
+    `${list(PAST.map((x) => `${x.alone}`))}, over ${list(PAST.map((x) => String(x.rest.pairs)))}.`;
+  const DEEP18 = `an ice of ${word(byName.deep.layers_of_ice)} layers`;
+  const UNLESS = D18.held ? `${DEEP18} in place of ten moves it by more than two errors` : `a face on ${DEEP18} ` +
+    `melts ${D18.way === "higher" ? "no slower" : "no faster"} than one on an ice of ten`;
+  const LATER = "So the steps come of ices that melt through, and the law of growth goes through such cores as " +
+    `well.${MOVED}${TOOFAR} The brief's rule asks for the shift, and that rule was set before a row of the ices of ` +
+    `${word(byName.deep.layers_of_ice)} layers was read.`;
+  const SOONER = "So a thicker ice melts sooner, and by the brief's rule nothing is moved for it.";
+  const ENOUGH = D18.held ? "So ten layers of ice are enough within the errors." : D18.way === "higher" ? LATER
+    : SOONER;
+  const ICE = `${BYICE}${ROOM} ${INSIX}${ALONE} ${ENOUGH}`;
+  const more7 = ofKind(SIZES).length, [told80] = get(/So (\d+) more cores of ice VII were walked/);
+  same("cores of other sizes", count(told80), more7);
+  same("ps of such a core, and further", [SIZES, further(SIZES)].map(longest).join(), [THICK[0], further(THICK[0])]
+    .map(longest).join());
+  // the sizes that they have, and what the rule leaves open
+  const more6 = Object.entries(byName).filter(([name]) => name !== "thin" && name !== "thick").map(([, x]) => x);
+  const all7 = (what) => list([...new Set(more6.map(what))].sort((a, b) => a - b).map(String)),
+    CELLS = all7((x) => x.cells_wide);
+  const OFSIZE = `in boxes of ${CELLS} cells, with melts of ${all7((x) => Number(x.melt))} Å and with ices of ` +
+    `${all7((x) => x.layers_of_ice)} layers`;
+  if (!text.includes(OFSIZE)) throw new Error(`${whose} tells other sizes than ${OFSIZE}`);
+  const [leaves] = get(/leaves? ([\d.]+ ± [\d.]+) K to the thick cores \(on trial\)/), CLEARED = L8.held ? CELLS
+    : "6 and 7";
+  const SAME6 = list(["narrow", "six", "thick", "over"].map((x) => [byName[x].places.at(-1), byName[x].melt])
+    .filter(([y]) => y.kelvin !== null).map(([y, d], i) => `${inK(y)}${i ? "" : " K"} with ${d}${i ? "" : " Å"}`));
+  const WITHIN7 = !not7.length ? "" : `At ${list(not7.map((x) => x.at))} GPa the place moves by ` +
+    `${list(not7.map((x) => x.said))} K, ${not7.length > 1 ? "each " : ""}less than its error. `;
+  const BARE7 = !bare.length ? "" : `At ${gpas(bare)} GPa the thick cores show no melting place, and their faces ` +
+    "alone are held against those of the thin ones. ";
+  const COLDER = list(told7.map((x) => `${x.said} K colder at ${x.at} GPa`)),
+    PAIRS7 = list(seven.size.map((x) => word(x.pairs)));
+  const faces6 = six.size.filter((x) => Math.abs(x.face_melts_slower[0]) > 2 * x.face_melts_slower[1]);
+  // what a thicker ice moves, and what is left open
+  const HIGHER = RISEN.length ? " So ice VII's ties are laid over the thick cores' places, " +
+    `${list(RISEN.map((x) => `by ${x.by} K at ${under6(x.gpa)} GPa`))}.` : "";
+  const DEEPEST = Math.max(...sets.map((x) => x.layers_of_ice)), ICES = all7((x) => x.layers_of_ice);
+  const LEFTOPEN = RISEN.length ? [`The width is read at ${CLEARED} cells alone.`, `Whether an ice of ${DEEPEST} ` +
+    "layers is thick enough is not read, for none thicker was walked."] : [`The width is read at ${CLEARED} cells ` +
+    `alone, and the ice at ${ICES} layers.`];
+  const SLOWER6 = faces6.length ? `more than twice its error at ${gpas(faces6)} GPa`
+    : "less than twice its error everywhere";
+  statement("cores.size", { found, about: "an ice of the kernel's final law between two layers of its melt, each " +
+    "of which ends at a wall",
+    says: "Ice VII of the kernel's final law melts at a lower temperature between thin layers of its melt that end " +
+      `at walls than between thicker ones. With melts of some ${melt12} Å in place of some ${melt7} its melting ` +
+      `place comes out ${COLDER}. At like temperatures a face of it melts faster between the thin ones, by ` +
+      `${list(slower)} Å a ps at ${gpas(seven.size)} GPa. A box of 6 cells in place of 7 moves a face's speed by ` +
+      `${W.faster} Å a ps, and an ice of ${word(byName.deep.layers_of_ice)} layers in place of ten by ` +
+      `${D18.faster}.${HIGHER}`,
+    when: `${LAW} ${CORE} ${WALK} A thin core has ${boxes[1]} cells, ${thin7} waters, and a thick one ${boxes[0]}, ` +
+      `${thick7} waters, each with ten layers of ice. So these two sets differ in the width of the box as well. To ` +
+      `read the box, the melts and the ice each by itself, ${more7} cores more were walked, ${OFSIZE}. None of ` +
+      `them lays a place by itself.${stopped([THIN[0], SIZES], "the walks of the thin cores and of these")} A ` +
+      "drift of the order is told as the speed of one face, over nought where the ice grows, and each difference " +
+      "is a mean over pairs of cores at one temperature and one push. The thick cores and the thin ones have " +
+      `${PAIRS7} such pairs at the three pressures. ${BOX} ${MELT} ${ICE} In boxes of 6 cells alone, with ten ` +
+      `layers of ice and each set by a law of its own, the melting place at 5.07 GPa is ${SAME6}. ` +
+      `${WITHIN7}${BARE7}One law of growth for the thick and the thin cores leaves a chi2 of ` +
+      `${chi(seven.one_law)}, and a law for each leaves ${chi(seven.thick)} and ${chi(seven.thin)}. The check was ` +
+      "set because the fronts, read by the side of their melt alone, stood warmer than the thin cores. By all " +
+      `walks they do so by ${list(seven.thin.fronts_off_cores.filter((x) => x !== null).map((x) => minus(x, 1)))} ` +
+      `joint errors. ${first(word(2 + LEFTOPEN.length))} things are left open. On trial, a law by which a wall ` +
+      `lowers the place less and less with the melt's thickness leaves ${leaves} K to the thick cores. ` +
+      `${LEFTOPEN.join(" ")} And ice VI has no such walks. It was walked with melts of some ${melt12} and ${melt6} ` +
+      "Å: a face of it is slower between the thick ones by " +
+      `${list(six.size.map((x) => pm(...x.face_melts_slower, 2)))} Å a ps at ${gpas(six.size)} GPa, ${SLOWER6}, ` +
+      `and its places part by ${places6.toFixed(1)} joint errors at the most.`,
+    grounds: [record6, own6, reader, list6, wasm, brief, ...law],
+    wrong_if: `Cores of ice VII walked anew in boxes of one width, with melts of some ${melt12} Å and of ${melt7} ` +
+      `Å or more, melt at places that part by less than their joint error at ${list(told7.map((x) => x.at))} GPa, ` +
+      "or a box of 6 cells in place of 7 moves a face's speed by half as much as the thicker melt does, or " +
+      `${UNLESS}.`,
+    numbers: [...apart7.flatMap((x) => both(`ice VII between thick melts melts warmer at ${x.at} GPa`, x.said, "K")),
+      ...seven.size.flatMap((x, i) => both(`a face of it melts slower at ${under6(x.gpa)} GPa`, slower[i], "Å a ps")),
+      num("cores of other sizes", more7, "cores"),
+      ...[["a face grows faster in a box of 6 cells than in one of 7", W],
+        [`the same with melts of ${byName.six.melt} Å`, W12], [`the same with melts of ${byName.narrow.melt} Å`, W8],
+        ["a face grows faster in a box of 6 cells than in one of 8, ices of eight layers", L8],
+          [`a face grows faster beside ${byName.over.melt} Å of melt than beside ${melt7}`, U29],
+        [`the control, two sets of faces with ${byName.narrow.melt} Å`, C8], ["a face grows faster in a box of 7 " +
+          "cells on ten layers of ice than in one of 8 on eight", W78],
+        ["a face grows faster on ten layers of ice than on eight", N8],
+          [`a face grows faster on ${word(byName.deep.layers_of_ice)} layers of ice than on ten`, D18]]
+        .flatMap(([name, x]) => [...both(name, x.faster, "Å a ps"), num(`${name}, its pairs`, x.pairs, "pairs")]),
+      ...apart6.flatMap((x) => both(`ice VI between thick melts melts warmer at ${x.at} GPa`, x.said, "K"))],
+    native: label("What the build learned", "the thin melt"),
+    use: { f12: ["lesson", "What size of a core an ice wants before its melting place can be told."] } });
+
+  // ---- the bars that were set with the rule
+  const cellOf = (name, said) => {
+    const met = said.includes(": green"), its = said.replace(/( at the most)?: .*$/, "").replace(" K", "");
+    if (met === said.includes("**missed**")) throw new Error(`${whose} tells a bar neither met nor missed: ${name}`);
+    return { said: its, met };
+  };
+  const bars = columnsOf("| bar of the new reading |", /^bar of the new reading$/, /^allowed$/,
+    /^the (?:thick cores|ties)\b/, /^the thin cores$/).map(([name, allowed, thick, thin]) =>
+    ({ name, allowed: /([\d.]+)(?: K)?$/.exec(allowed)[1], ...cellOf(name, thick), thin: thin ? cellOf(name, thin)
+      : null }));
+  const [wide, halves, apart, alone, tied] = bars;
+  [[wide, "a melting place, and its error"], [halves, "the lower and the upper half"],
+    [apart, `the ${fronts} fronts`],
+    [alone, "ice VII tied at one pressure alone"], [tied, "the ties on the sheet (P7)"]].forEach(([bar, name]) => {
+    if (!bar?.name.startsWith(name)) throw new Error(`${whose} has another bar than "${name}": ${bar?.name}`);
+  });
+  const errorsOf = asked.ties.map((t) => t.T[1]), ties6 = P.filter((r) => r.what.startsWith("tie"));
+  const farthest = (set, k) => Math.max(...[seven, six].flatMap((x) => x[set][k]).filter((x) => x !== null)
+    .map(Math.abs));
+  const errors12 = [seven, six].flatMap((x) => has(x.thin.places).map((y) => y.error)), bare12 = [seven, six]
+    .flatMap((x) => x.thin.places).length - errors12.length;
+  same("K, the errors of the melting places", wide.said, ends(errorsOf).map((x) => x.toFixed(1)).join(" to "));
+  const lowHigh = wide.thin.said.split(" to ");
+  if (!ends(errors12).every((x, i) => near(lowHigh.at(-i), x, 0.006))) throw new Error(`${whose} tells ` +
+    `${wide.thin.said} K, and the files ${errors12}`);
+  agree("the two halves of the thick cores", halves.said, farthest("thick", "lower_off_upper"));
+  agree("the two halves of the thin cores", halves.thin.said, farthest("thin", "lower_off_upper"));
+  agree("the fronts by the melt's side", apart.said, farthest("thick", "fronts_off_cores"));
+  agree("the fronts beside the thin cores", apart.thin.said, farthest("thin", "fronts_off_cores"));
+  const farTie = Math.max(...ties6.map((r) => Math.abs(r.errors_apart)));
+  agree("the ties", tied.said, farTie);
+  // the first bar asks a place at every pressure, and an error that is small enough
+  bars.forEach((bar) => {
+    [[bar, errorsOf, bare.length], [bar.thin, errors12, bare12]].filter(([its]) => its)
+      .forEach(([cell, errors, lacking]) => {
+      const its = bar === wide ? Math.max(...errors) : bar === tied ? farTie : count(cell.said),
+        green = its <= count(bar.allowed) && !(bar === wide && lacking);
+      if (cell.met !== green) throw new Error(`${whose} tells ${its} of ${bar.allowed} wrongly`);
+    });
+  });
+  // where ice VII is tied at one pressure alone, its other ties
+  const OTHERS = has(seven.thick.places).length > 2 ? "the two others" : "the other", MANY6 = word(ties6.length);
+  same("ties on the sheet", ties6.length, asked.ties.length);
+  const misses = [
+    [wide, [...(bare.length ? [`ice VII shows no melting place at ${gpas(bare)} GPa`] : []),
+      ...(Math.max(...errorsOf) > count(wide.allowed)
+        ? [`${bare.length ? "the errors of the others are" : "the error of a melting place is"} ${wide.said} K ` +
+        `where ${wide.allowed} were allowed`] : [])].join(", and ")],
+    [halves, `the two halves of the slab stand ${halves.said} joint errors apart where ${halves.allowed} were ` +
+      "allowed"],
+    [apart, `the older fronts by their melt's side stand ${apart.said} joint errors off the cores where ` +
+      `${apart.allowed} were allowed`],
+    [alone, `ice VII tied at one pressure alone gives its melting at ${OTHERS} up to ${alone.said} K off where ` +
+      `${alone.allowed} were allowed`],
+    [tied, `the ties stand ${tied.said} errors off the sheet's functions where ${tied.allowed} were allowed`],
+  ].filter(([bar]) => !bar.met).map(([, said]) => said);
+  const met = bars.length - misses.length;
+  const [set] = get(new RegExp("How the cores are read, with (\\w+) bars, was written down before a row of them " +
+    "was read\\."));
+  same("bars", WORDS.indexOf(set), bars.length);
+  const howMany = misses.length ? `${word(met)} of them ${met > 1 ? "are" : "is"} met` : "all are met";
+  const which = !misses.length ? "" : ` ${misses.length > 1 ? "Missed are these" : "One is missed"}: ` +
+    `${misses.join("; ")}.`;
+  const rule = flat(kernel("briefs/PRESSED.md"))
+    .split("**What was changed while they walked**")[1]?.split(" **")[0] ?? "";
+  const [day] = pick(rule, /each change written down with its hour, (\d{4}-\d\d-\d\d) UTC/, "PRESSED.md");
+  // a change may have more than one hour, and the changes stand by their first ones
+  const hours = [...rule.matchAll(/ - (\d\d:\d\d)(?:(?:, | and )\d\d:\d\d)*[,:] /g)].map((m) => m[1]);
+  if (!hours.length || hours.join() !== [...hours].sort()
+    .join()) throw new Error(`the brief's changes are not told by their hours: ${hours}`);
+  const [firstRule] = get(/By the rule as it was first written the thick cores read (.*?)\.(?= [A-Z|]|$)/);
+  const [otherLaw] = get(new RegExp("By another law of growth, whose units are several waters and whose slowing is " +
+    "the melt's own, they read (.*?)\\.(?= [A-Z|]|$)"));
+  // the bars that the thin cores were read by, and how they came out
+  const thinOf = bars.filter((b) => b.thin), thinMissed = thinOf.filter((b) => !b.thin.met);
+  const SHORT = new Map([[wide, "a place and its error"], [halves, "the two halves"], [apart, "the older fronts"]]);
+  const thinSaid = !thinMissed.length ? "and met them" : `and missed ${thinMissed.length > 1 ? "these" : "one"}: ` +
+    `${thinMissed.map((b) => `${SHORT.get(b)}, ${b.thin.said}${b === wide ? " K" : " joint errors"}`).join("; ")}`;
+  statement("cores.bars", { found, what: "instrument", about: "the reading of the pressed ices' melting by an ice " +
+    "between two layers of its melt",
+    says: `${first(set)} bars were set for the reading of the pressed ices' melting by cores before a row of its ` +
+      `walks was read, and by the cores with thick melts, ${TIEDBY}, ${howMany}.${which}`,
+    when: `${CORE} This reading is the third. The first was by fronts, an ice on a wall under its melt, and the ` +
+      "second by cores with thin melts. Each was left after its places had been seen beside the measured ones: the " +
+      "first for what the wall takes from an ice, and the second when cores of another size moved its places. So " +
+      "the bars say how well the new reading agrees with itself, and each change of it was made with the miss " +
+      `known. The thin cores were read by the first ${word(thinOf.length)} of these bars, ${thinSaid}. The rule ` +
+      "stands in the brief with its bars, and with each change and its hour. No commit holds it from before the " +
+      `rows were read, so the brief's word alone tells that order. It dates what was changed or added on ${day} ` +
+      `from ${hours[0]} to ${hours.at(-1)} UTC. By the rule as it was first written the thick cores read ` +
+      `${firstRule}. By another law of growth, whose units are several waters, they read ${otherLaw}. The bars, ` +
+      `and what the thick cores read: a melting place at every pressure with an error of ${wide.allowed} K or ` +
+      `less, ${wide.said} K${bare.length ? ` and none for ice VII at ${gpas(bare)} GPa` : ""}; the lower and the ` +
+      `upper half of the slab, each by itself, within ${halves.allowed} joint errors, ${halves.said} at the most; ` +
+      `the ${fronts} older fronts by the side of their melt alone within ${apart.allowed} joint errors of the ` +
+      `cores, ${apart.said}; ice VII tied to the liquid at one pressure alone within ${alone.allowed} K at ` +
+      `${OTHERS}, ${alone.said}; and the ${MANY6} places within ${tied.allowed} errors of the sheet's functions, ` +
+      `${tied.said}.${BYTIES}`,
+    grounds: [record6, brief, own6, readings, sheet6, reader, list6,
+      own("rests_on", "cores.wall", "why the first reading was left"),
+      own("rests_on", "cores.size", "why the second one was left")],
+    wrong_if: "readings6b.mjs on the kept walks, or sheet6b on pressed.json with one tie of ice VII at a time, " +
+      "puts one of these numbers on the other side of its bar.",
+    numbers: [num("bars met", met, "bars", bars.length),
+      num("the least error of a melting place", Math.min(...errorsOf).toFixed(1), "K"),
+      num("the largest error of a melting place", Math.max(...errorsOf).toFixed(1), "K"),
+      one("the two halves of the cores apart, at the most", halves.said, "joint errors"),
+      one("the older fronts by their melt's side off the thick cores, at the most", apart.said, "joint errors"),
+      one("the older fronts by their melt's side off the thin cores, at the most", apart.thin.said, "joint errors"),
+      num("pressures at which the thick cores show no place", bare.length, "pressures", 6),
+      one(`ice VII tied at one pressure alone, off at ${OTHERS}, at the most`, alone.said, "K"),
+      one(`the ${MANY6} places off the sheet's functions, at the most`, tied.said, "errors")],
+    native: label("What it does", "the five bars"),
+    use: { f12: ["test", "What the reading was asked to hold before its walks were read, and what of it held."] } });
+
+  // ---- the melting of both ices
+  const cold7 = get(/The sheet has it (\d+) K too cold at 3\.5 GPa and (\d+) K at 5\.07\./).map(count);
+  const [within6] = get(new RegExp("The sheet has its melting within (\\d+) K of the measured one at 1\\.0, 1\\.5 " +
+    "and 2\\.0 GPa\\.")).map(count);
+  const PLACES = [["VII", "3.5", seven35], ["VII", "5.07", seven507], ["VI", "1.0", six1], ["VI", "1.5", six15],
+    ["VI", "2.0", six2]].map(([ice, gpa, r]) => {
+    const name = `ice ${ice} melts at ${gpa} GPa`, its = count(r.its.split(" ± ")[0]), was = told("melting", name);
+    return { ice, gpa, name, ...r, was, off: its - count(r.real), rose: its - count(was.split(" ± ")[0]) };
+  });
+  PLACES.slice(0, 2).forEach((x, k) => {
+    if (Math.abs(x.off + cold7[k]) > 1) throw new Error(`${whose} has ${cold7[k]} K too cold for ${x.its} beside ` +
+      `${x.real}`);
+  });
+  const gap6 = Math.max(...PLACES.slice(2).map((x) => Math.abs(x.off))), within = Math.max(within6, gap6);
+  if (within - Math.min(within6, gap6) > 1) throw new Error(`${whose} has ice VI within ${within6} K, and its ` +
+    `table ${gap6}`);
+  if (!(within < Math.max(...cold7) && Math.min(...cold7) > 0)) {
+    throw new Error(`ice VI misses by ${within} K and ice VII by ${cold7}: these words are of ice VII's miss, the ` +
+      "largest");
+  }
+  const errors6 = PLACES.slice(2).map((x) => count(x.its.split(" ± ")[1])), sure6 = [...new Set(ends(errors6))]
+    .join(" to ");
+  // how far other cores would have to put a place for this statement to be wrong: half of ice VII's least miss, and
+  // twice ice VI's largest error
+  const five = (x, up) => Math.max(5, 5 * Math[up ? "ceil" : "floor"](x / 5));
+  const far7 = five(Math.min(...cold7) / 2, false), farVI = five(2 * Math.max(...errors6), true);
+  const alone3 = (ice, l) => l.flatMap((x) => both(`ice ${ice} by its cores alone at ${x.gpa} GPa`, x.said, "K"));
+  // ice VII's ties where they are laid over those places, and by what
+  const TIES7 = RISEN.flatMap((x) => [...both(`ice VII's tie at ${under6(x.gpa)} GPa`, x.at, "K"),
+    ...both(`that tie over the thick cores' place at ${under6(x.gpa)} GPa`, x.by, "K")]);
+  const aloneAt = (l) => `${list(l.map((x) => x.said))} K at ${list(l.map((x) => x.gpa))}`;
+  // the pressure at which ice VII's cores show no place: what the law of growth would give, what each core does, and
+  // the sheet's own line
+  const NOPLACE = bare.map(({ gpa, carried_on: [T, error], walked: [coldest, warmest] }) => {
+    const its = seven.thick.without_a_place.find((x) => x.gpa === gpa).cores, at = under6(gpa).replace(".", "\\.");
+    const [law7, from, until6] = get(new RegExp(`At ${at} GPa ice VII's cores show no melting place, and no tie is ` +
+      `laid there\\. The law of growth puts it at ${X} K, outside the (\\d+) to (\\d+) K that were walked, and a ` +
+      "place that is only carried on is none\\."));
+    agree(`ice VII at ${gpa} GPa, carried on`, law7, T, error);
+    same("K, the coldest and the warmest core", `${from} to ${until6}`, `${coldest} to ${warmest}`);
+    const [calm, a, b, melting, rest6, c] = get(new RegExp("The (\\w+) cores from (\\d+) to (\\d+) K stand still " +
+      "within two of their errors, and (\\w+) of the (\\w+) from (\\d+) K on melt by more\\. None grows\\."));
+    const does = ({ order: [d, e] }) => d / e, [low, high] = [its.filter((x) => x.kelvin <= count(b)),
+      its.filter((x) => x.kelvin >= count(c))];
+    same("cores that stand still, and that melt", [calm, a, melting, rest6].join(), [word(low.length), coldest,
+      word(high.filter((x) => does(x) <= -2).length), word(high.length)].join());
+    if (low.length + high.length !== its.length || low.some((x) => Math.abs(does(x)) >= 2) ||
+      its.some((x) => does(x) >= 2)) throw new Error(`the cores at ${gpa} GPa do otherwise than ${whose} tells`);
+    const [line6, how] = get(new RegExp("The sheet's own line there, tied at 3\\.5 and 5\\.07 GPa, stands at " +
+      "([\\d.]+) K\\. (.*?)(?= Two readings stood before this one)"));
+    same("K, the sheet's own line there", line6, PLACED.find((x) => x.ice === "vii" && x.p === gpa).its);
+    // how that line lies to the cores: none that melts under it, and none that stands still more than 20 K over it
+    const amiss = its.filter((x) => (does(x) <= -2 ? x.kelvin < count(line6) : x.kelvin > count(line6) + 20));
+    same("that the cores and the sheet's line go together", how.startsWith("No core that melts lies under it, and " +
+      "none that stands still lies over it"), !amiss.length);
+    const [real7, still7, melt9] = get(new RegExp(`At ${at} GPa, where measurements have (\\d+), the cores show no ` +
+      "place: up to (\\d+) K they stand still, and from (\\d+) K on they melt\\."));
+    same("K, up to which they stand still and from which they melt", `${still7}, ${melt9}`, `${b}, ${c}`);
+    return { said: ` At ${under6(gpa)} GPa ice VII's cores show no melting place, and the sheet is not tied there. ` +
+      `The ${calm} from ${a} to ${b} K stand still within two of their errors, ${melting} of the ${rest6} from ` +
+      `${c} K on melt by more, and none grows. The law of growth would put the place at ${law7} K, outside the ` +
+      `${from} to ${until6} K that were walked. The sheet's own line, tied at the two other pressures, stands at ` +
+      `${line6} K there, where measurements have ${real7}. ${how}`,
+      says: ` At ${under6(gpa)} GPa its cores show no melting place: up to ${b} K they stand still, and from ${c} ` +
+        "K on they melt.",
+      wrong: `, or cores of ice VII walked longer at ${under6(gpa)} GPa grow at one of the temperatures told here`,
+      numbers: [one(`the warmest core of ice VII that stands still at ${under6(gpa)} GPa with all colder ones`, b,
+        "K"), one(`the coldest one that melts there`, c, "K"), one("the sheet's own line there", line6, "K"),
+        one("measured there", real7, "K")] };
+  })[0] ?? { said: "", says: "", wrong: "", numbers: [] };
+  const [was35, was507, was1, was15, was2] = PLACES.map((x) => x.was);
+  statement("cores.melting", { found, about: "where ices VI and VII of the kernel's final law melt",
+    says: `Read by an ice between two layers of its melt, some ${melt6} to ${melt7} Å each, ice VII of the ` +
+      `kernel's final law melts too cold: at ${seven35.its} K at 3.5 GPa and at ${seven507.its} K at 5.07 GPa, ` +
+      `where measurements have ${seven35.real} and ${seven507.real}.${NOPLACE.says} Ice VI melts within ${within} ` +
+      `K of the measured places, at ${six1.its}, ${six15.its} and ${six2.its} K at 1.0, 1.5 and 2.0 GPa, where ` +
+      `they have ${six1.real}, ${six15.real} and ${six2.real}.`,
+    when: `${LAW} ${CORE} ${WALK} A core of ice VII has ${thick7} waters and one of ice VI ${thick6}. There are ` +
+      `${many7} of ice VII and ${many6} of ice VI, at three pressures each and at ${warmths} temperatures a ` +
+      `pressure. They are walked ${first7} ps in ice VII and ${first6} in ice VI, and those with ice left ${on7} ` +
+      `and ${on6} ps more.${stopped(THICK, "these walks")} One law of growth goes through all cores of an ice, by ` +
+      `the drift of the crystal's order and by that of the energy, and its zeros are the melting places.${PUSHED} ` +
+      `Alone they give ${aloneAt(alone7)} GPa for ice VII, and ${aloneAt(alone6)} for ice ` +
+      `VI.${MOVED}${TOOFAR}${NOPLACE.said} The sheet's lines join the places with the weights and the energies of ` +
+      `each ice, and the places told first are the sheet's. Cores of ice VII with melts of some ${melt12} Å give ` +
+      `${placesAt(seven.thin.places)}, and those of ice VI ${placesAt(six.thin.places, "")}. The first edition's ` +
+      "fronts, ices on a wall, read by the side of their melt alone, give " +
+      `${placesAt(seven.thick.fronts_by_the_melts_side)} and ${placesAt(six.thick.fronts_by_the_melts_side, "")}. ` +
+      `Neither set lays a place. What a melt of ${melt6} to ${melt7} Å still takes off a place is in no ` +
+      `error${NORICE}. Ice VII's misses, ${cold7[0]} K at 3.5 GPa and ${cold7[1]} at 5.07, count against the law ` +
+      `or against its walk until their cause is found. The first edition's sheet had ice VII's places at ${was35} ` +
+      `and ${was507} K and ice VI's at ${was1}, ${was15} and ${was2}. This reading took the place of the two ` +
+      "before it after their numbers had been seen beside the measured ones, and no measured number enters it. " +
+      `${ERRORS} Ice VI's measured line is of the international equation of 2011, and ice VII's is Frank, Fei and ` +
+      "Hu's, 2004, read at second hand.",
+    grounds: [record6, sheet6, readings, list6, reader, own6, wasm, brief, ...law,
+      own("rests_on", "pressed.liquid", "the function that both ices are tied to"),
+      own("control", "cores.bars", "how well the reading agrees with itself"),
+      own("control", "cores.size", "what the size of a core does to the places"),
+      own("mentions", "pressed.melting", "the first edition's places")],
+    wrong_if: "Larger or longer cores of this law, or its free energies counted another way, put ice VII's melting " +
+      `at 3.5 or 5.07 GPa within ${far7} K of the measured one, or one of ice VI's three places more than ${farVI} ` +
+      `K off the one told here${NOPLACE.wrong}.`,
+    numbers: [...PLACES.flatMap((x) => [...both(x.name, x.its, "K"), one(`${x.name}, measured`, x.real, "K")]),
+      ...alone3("VII", alone7), ...alone3("VI", alone6), ...TIES7, ...NOPLACE.numbers,
+      num("cores of ice VII", many7, "cores"), num("cores of ice VI", many6, "cores")],
+    native: label("The finding", "the melting"),
+    use: { f12: ["premise", "Where the cube's own water freezes under a push: ice VI near where real ice VI does, " +
+      "and ice VII " + `${span(cold7)} K too cold.`] } });
+
+  // ---- the sheet as it is laid now, and its gate
+  const [nodes, elements, bytes, cold, warm, top] = get(new RegExp("`sheet6b\\.bin` has ([\\d,]+) nodes and " +
+    "([\\d,]+) elements, ([\\d,]+) bytes, from (\\d+) to (\\d+) K and to ([\\d.]+) GPa\\."));
+  same("of the sheet", [nodes, elements, bytes, cold, warm, top].map(count).join(), [laid.sheet.nodes,
+    laid.sheet.elements, fs.statSync(bin).size, laid.region.Tmin, laid.region.Tmax, laid.top / 1e9].join());
+  const [declared, tests, green, reds] = get(new RegExp("functions are known: (\\d+) of (\\d+), in about a " +
+    "minute\\. With `--water` it reads the seven on this sheet, in \\d+ s: (\\d+) of \\d+\\. P1 to P6 are green, " +
+    "and P7 is red on (\\w+) readings?, as declared\\."));
+  const [caught, faults, caught2, faults2] = get(new RegExp("`node sheetgate6b\\.mjs --plants`: (\\d+) of (\\d+) " +
+    "caught on a declared water in \\d+ s, and with `--water` (\\d+) of (\\d+) on this sheet's own readings"));
+  const allowed7 = lines.find((l) => l.startsWith("| P7 the readings |")).split("|")[2].split("; ")
+    .map((x) => parseInt(x, 10));
+  const red = P.filter((r) => Math.abs(r.errors_apart) > allowed7[r.what.startsWith("tie") ? 1 : 0]);
+  const NAMED = new RegExp("- (the liquid at|ice VII?'s melting at) ([^:;|]*?): read ([\\d.]+ ± [\\d.]+) " +
+    "(g/cm³|K|kJ/mol), the function ([\\d.]+), (−?[\\d.]+) errors[;.]", "g");
+  const named = [...text.matchAll(NAMED)].map(([, what, place, was, unit, by, errors]) =>
+    ({ name: `${what} ${place}`, was, unit, by, errors }));
+  same("readings over the gate's bar", named.length, red.length);
+  same("readings over the gate's bar", WORDS.indexOf(reds), red.length);
+  named.forEach((n, i) => {
+    agree(n.name, n.was, red[i].read, red[i].error);
+    agree(n.name, n.by, red[i].function);
+    agree(n.name, n.errors, red[i].errors_apart);
+  });
+  const [low7, bar7] = get(new RegExp("FP3 (?:holds|is missed): tied to the liquid at [\\d.]+(?: or at [\\d.]+)* " +
+    "GPa alone, ice VII's function gives the melting at the others? (?:within|up to) ([\\d.]+) K (?:of|off) the " +
+    "ties? there, where (\\d+) K were allowed\\."));
+  same("K, ice VII tied at one pressure alone", `${low7} of ${bar7}`, `${alone.said} of ${alone.allowed}`);
+  const [took, laying] = get(new RegExp("forms `pressed\\.json` of them in (\\d+) s, and no number of that file is " +
+    "laid by hand\\. The builder makes `sheet6b\\.bin` of it in (\\d+) s, byte for byte the committed one\\."));
+  const [joinAt] = get(/Under ([\d.]+) MPa it is the present sheet's function\./);
+  agree("the join", joinAt, laid.join / 1e6);
+  const crate = (f) => path.join(ROOT, "engine/crates/holon-kernel-ref", f), few = red.length > 1;
+  // how a tie is taken out where ice VII is tied at one pressure alone
+  const LIGHT = OTHERS === "the other" ? "the tie at the other with an error of 100,000 K, so that it bears"
+    : "the ties at the two others with errors of 100,000 K, so that they bear";
+  const rows = red.every((r) => r.what.startsWith("liquid")) ? (few ? "rows of the liquid" : "row of the liquid")
+    : (few ? "readings" : "reading");
+  statement("cores.sheet", { found, about: "the sheet of the kernel's own water to 7.5 GPa, laid on the melting " +
+    "places that the cores with thick melts give",
+    says: `Laid on the melting places that the cores with thick melts give${RAISED} the pressed sheet of the ` +
+      `kernel's own water stands within its gate's bars at ${P.length - red.length} of its ${P.length} readings. ` +
+      `${few ? "The others are these" : "The other is this"}: ` +
+      `${named.map((n) => `${n.name}, ${n.errors} errors off`).join("; ")}. Tied to the liquid at one pressure ` +
+      `alone, ice VII's function gives its melting at ${OTHERS} ` +
+      `${alone.met ? `within ${low7} K of` : `up to ${low7} K off`} the ${OTHERS === "the other" ? "tie" : "ties"} ` +
+      `there, where the brief allowed ${bar7}.`,
+    when: `${LAW} The file has ${nodes} nodes and ${elements} elements in ${bytes} bytes, from ${cold} to ${warm} ` +
+      `K and to ${top} GPa. It takes the place of the first edition's, which had ${big(told("sheet", "nodes"))} ` +
+      `nodes in ${big(told("sheet", "the file"))} bytes. Under ${joinAt} MPa both have the function of the sheet ` +
+      `before. The reader forms the readings of the ${many} kept walks in ${took} s, and the builder the sheet of ` +
+      `them in ${laying}, byte for byte the files told here. The gate reads ${declared} of ${tests} tests green on ` +
+      `seven declared waters and ${green} of ${tests} on this sheet. The seventh holds a row to ${allowed7[0]} of ` +
+      `its errors and a melting place to ${allowed7[1]}, and no bar is moved for the ` +
+      `${few ? `${word(red.length)} ` : ""}${rows} that it names. The ${MANY6} melting places stand within ` +
+      `${tied.said} errors of the functions. ${caught} of ${faults} planted faults are caught on a declared water, ` +
+      `and ${caught2} of ${faults2} on this sheet's own readings. For ice VII at one pressure alone the builder is ` +
+      `given ${LIGHT} nothing. No program of the repository makes that run by itself.`,
+    grounds: [record6, sheet6, file("run", bin, "the sheet"), readings,
+      file("run", kernel("sheetgate6b.mjs"), "the gate and its planted faults"), reader,
+      file("run", crate("examples/sheet6b.rs"), "the builder"),
+      file("run", crate("src/water5/fluid6b.rs"), "the builder's functions"), brief, ...law,
+      own("rests_on", "kept.water", "the sheet before"),
+      own("rests_on", "cores.melting", "the places that the ices are tied at"),
+      own("mentions", "pressed.sheet", "the first edition's sheet")],
+    wrong_if: "engine/kernel/sheetgate6b.mjs, run again on these bytes with --water, names other readings than " +
+      `${few ? "these" : "this one"} or another count of green tests, or sheet6b, given one tie of ice VII at a ` +
+      `time, melts it more than ${low7} K off the tie at ` +
+      `${OTHERS === "the other" ? "the other" : "one of the others"}.`,
+    numbers: [one("nodes", nodes, "nodes"), one("elements", elements, "elements"), one("the file", bytes, "bytes"),
+      num("tests green on the declared waters", declared, "tests", tests),
+      num("tests green on this sheet", green, "tests", tests),
+      num("readings over the gate's bar", red.length, "readings", P.length),
+      ...named.flatMap((n) => [...both(`${n.name}, read`, n.was, n.unit), one(`${n.name}, the function`, n.by,
+        n.unit),
+        one(`${n.name}, apart`, n.errors, "errors")]),
+      one(`ice VII tied at one pressure alone, off at ${OTHERS}, at the most`, low7, "K"),
+      one("the brief's bar on it", bar7, "K"),
+      num("faults caught on a declared water", caught, "faults", faults),
+      num("faults caught on this sheet's readings", caught2, "faults", faults2)],
+    native: label("The tests", "the pressed sheet, second edition"),
+    use: { f8: ["test", "The gate's own arithmetic beside the builder's, on the sheet as it is laid now."],
+      f12: ["premise", "The sheet on which the milestone's cube can press its own water until it freezes."] } });
+
+  // ---- where this water turns to ice VI and to ice VII
+  const [air, airReal] = get(new RegExp("At 305 K this water turns to ice VI at ([\\d,]+) atm, where (?:the page's " +
+    ")?real water does at ([\\d,]+)\\."));
+  const atm = N["the liquid turns to ice VI at 305 K: pressure"].value / 1.01325e-4;
+  same("atm, the liquid turns to ice VI", count(air), 100 * Math.round(atm / 100));
+  const [stays, stays7] = get(new RegExp("So at 300 K and 2\\.5 GPa the sheet still has ice VI, at ([\\d.]+) " +
+    "g/cm³, where real water is ice VII at ([\\d.]+)\\."));
+  const [wasSix, wasSeven] = ["the liquid at 305 K turns to ice VI at", "ice VI at 300 K gives way to ice VII at"]
+    .map((x) => told("ices", x));
+  const three = (name) => pick(text, new RegExp(`\\| ${name} \\| ([\\d.]+ ± [\\d.]+) \\| ([\\d.]+ ± [\\d.]+) GPa ` +
+    "\\|"), whose);
+  const [T1, p1] = three("the liquid, ice Ih and ice VI"), [T2, p2] = three("the liquid, ice VI and ice VII");
+  // the line on which ice Ih gives way to ice VI, from the coldest row to the liquid: its temperatures and pressures
+  const cross = laid.line_tables.find(({ phases: [a, b] }) => a === 2 && b === 4).at;
+  const [low, high] = ends(cross.map(([, p]) => p / 1e6)).map((x) => x.toFixed(0));
+  const [from, until] = ends(cross.map(([T]) => T)).map((x) => x.toFixed(0));
+  // which of the two places the new ties have moved past the joint error of the two editions
+  const pastBoth = (now, was) => {
+    const [[a, ea], [b, eb]] = [now, was].map((x) => x.split(" ± ").map(count));
+    return Math.abs(a - b) > Math.hypot(ea, eb);
+  };
+  const [SIXMOVED, SEVENMOVED] = [pastBoth(toSix.its, wasSix), pastBoth(toSeven.its, wasSeven)];
+  const NEWTIES = SIXMOVED && SEVENMOVED ? "The new ties move both."
+    : SIXMOVED ? "The new ties move the first. The second stands, within the errors of both sheets."
+      : SEVENMOVED ? "The new ties move the second. The first stands, within the errors of both sheets."
+        : "Both stand, within the errors of both sheets.";
+  // twice the error of a place, to a tenth
+  const twice = (r) => Math.max(0.1, Math.ceil(20 * count(r.its.split(" ± ")[1])) / 10).toFixed(1);
+  statement("cores.turns", { found, about: "where the water of the kernel's final law turns to ice VI and to ice VII",
+    says: "On the sheet laid by the cores the liquid of the kernel's final law turns to ice VI at 305 K under " +
+      `${toSix.its} GPa, where the water cube page's real water does under ${toSix.page}. Its ice VI holds against ` +
+      `ice VII at 300 K up to ${toSeven.its} GPa, where that water's holds up to ${toSeven.page}.`,
+    when: `${LAW} The two places are where the free energies of two phases are equal on the sheet's functions, and ` +
+      `no walk was asked to turn. ${air} atm of air turn the liquid at 305 K, where the page's real water wants ` +
+      `${airReal}. The first edition's sheet was tied at melting places that were read too cold, and it had these ` +
+      `places at ${wasSix} and ${wasSeven} GPa. ${NEWTIES} The liquid, ice Ih and ice VI meet at ${T1} K and ${p1} ` +
+      `GPa, and the liquid, ice VI and ice VII at ${T2} K and ${p2} GPa. From ${from} to ${until} K ice Ih gives ` +
+      `way to ice VI at ${low} to ${high} MPa. Real water has ices II, III and V between, and they are not walked. ` +
+      `At 300 K and 2.5 GPa the sheet still has ice VI, at ${stays} g/cm³, where real water is ice VII at ` +
+      `${stays7}. So this law holds ice VII too loosely beside its ice VI, as it does beside its liquid. The ` +
+      `page's real water is a published table, and its ice VII a published computer model. ${ERRORS}`,
+    grounds: [record6, sheet6, readings, ...law,
+      own("rests_on", "cores.melting", "the places that the ices are tied at"),
+      own("control", "cores.sheet", "the gate, with its planted faults"),
+      own("mentions", "pressed.ices", "the weights, and the first edition's places")],
+    wrong_if: "The free energies of these phases under this law, counted another way or tied at places read by " +
+      `longer cores, put the liquid's turn to ice VI at 305 K more than ${twice(toSix)} GPa off the one told here, ` +
+      `or ice VI's to ice VII at 300 K more than ${twice(toSeven)} GPa.`,
+    numbers: [...both("the liquid at 305 K turns to ice VI at", toSix.its, "GPa"),
+      one("the page's real water does at", toSix.page, "GPa"), ...both("the first edition had it at", wasSix, "GPa"),
+      ...both("ice VI at 300 K gives way to ice VII at", toSeven.its, "GPa"),
+      one("the page's real water's does at", toSeven.page, "GPa"),
+      ...both("the first edition had that at", wasSeven, "GPa")],
+    native: label("The finding", "where one gives way to another"),
+    use: { f12: ["premise", "The air that the cube's own water wants before it turns to ice VI, and what it wants " +
+      "for ice VII."] } });
+
+  // ---- what is still owed: ice VII alone
+  const [need, need35] = get(new RegExp("Some ([\\d.]+) kJ/mol a molecule more between ice VII and its melt would " +
+    "close the gap in its melting at 5\\.07 GPa, and some ([\\d.]+) at 3\\.5\\."));
+  const parts = tableOf("| read anew | solved less the law, kJ/mol a molecule |");
+  const [sum] = get(/Together they come to ([−\d.]+ ± [\d.]+) kJ\/mol, where/), [much, unsure] = sum.split(" ± ")
+    .map(count);
+  const added = parts.reduce((s, [, x]) => s + count(x.split(" ± ")[0]), 0);
+  if (Math.abs(much - added) > 0.051) throw new Error(`${whose} tells ${sum} for parts that come to ${added}`);
+  // the parts lift the melting where they are under zero: how far they reach, with their error, towards what is
+  // missing at either pressure
+  const reach = Number((unsure - much).toFixed(2)), closed = [[need35, "3.5"], [need, "5.07"]]
+    .filter(([n]) => reach >= count(n)).map(([, p]) => p);
+  const REACH = !closed.length ? "so they do not close the gap"
+    : `so within their error they may close the gap at ${list(closed)} ` +
+      `GPa${closed.length > 1 ? "" : ", and not the other"}`;
+  const [rings, spreads] = get(new RegExp("Other fronts were walked on trial at 5\\.07 GPa and read by the melt's " +
+    "side alone\\. By rings of four copies, [^.]*?, they melt at ([\\d.]+ ± [\\d.]+) K, and by the spread walk at " +
+    "([\\d. ±and]+) K\\."));
+  // what a wall still takes from a core through its melt, by the results' own words
+  const [rest] = get(new RegExp("A core's melts end at a wall\\. (.*?)(?= - [A-Z])"));
+  const [light, lighter] = get(/Ice VII comes out (\d) to (\d)% too light/);
+  const [ices1, ices2] = get(/Real water has ices II, III and V between, from ([\d.]+) to ([\d.]+) GPa,/);
+  statement("cores.owed", { found, kind: "question", about: "what the kernel's pressed water still lacks",
+    says: "Why does ice VII of the kernel's final law melt too cold, and where do its ices II, III, V and VIII " +
+      "stand?",
+    when: `Ice VII melts ${span(cold7)} K too cold and is ${light} to ${lighter}% too light, and ice VI melts ` +
+      `within ${within} K of its measured places, with errors of ${sure6} K. Some ${need} kJ/mol a molecule more ` +
+      `between ice VII and its melt would close the gap at 5.07 GPa, and some ${need35} at 3.5. Parts of the law ` +
+      "were read anew near 5 GPa, on trial and not in the repository. Each is ice VII's less its melt's, solved " +
+      "less the law, in kJ/mol a molecule, and one under zero lifts the melting: " +
+      `${parts.map(([name, x]) => `${name}, ${x}`).join("; ")}. Together they come to ${sum}, ${REACH}. A core's ` +
+      `melts end at walls. ${rest}${ICELEFT} The nuclei are not its cause: on trial too, fronts walked by rings of ` +
+      `four copies melt at ${rings} K at 5.07 GPa and fronts by the spread walk at ${spreads}, all by the side of ` +
+      `their melt. Real water has ices II, III and V from ${ices1} to ${ices2} GPa, and ice VIII in the cold where ` +
+      "the sheet has ice VII. None of the four is walked. The errors of the pressed numbers hold no part of the " +
+      "older function's own.",
+    grounds: [own("rests_on", "cores.melting", "the miss"),
+      own("rests_on", "cores.wall", "why ice VI is out of the question"),
+      own("rests_on", "cores.size", "what the size of a core does to the places"), record6, brief],
+    wrong_if: "A record of the kernel's holds the cause with the melting places that it moves, and the four ices " +
+      "on one sheet with these.",
+    decided_by: "The law's parts solved again at places of ice VII and of its melt, in crowds that no longer " +
+      "change with their size, until their sum moves the melting by its miss or leaves the miss to the walk; and " +
+      "walks of ices II, III, V and VIII between the same walls, laid on the sheet and read by the same gate.",
+    native: label("Not done, and not claimed", "owed"),
+    use: { f12: ["limit", "Until it is answered the cube's own ice VII stands in the wrong places under a " +
+      "push."] } });
+
+  // ---- how the two editions stand to each other
+  link("cores.wall", "led_to", "cores.size", "The fronts lose order on the wall, so an ice was walked that touches " +
+    "none. The same fronts, read by the side of their melt alone, stood warmer than those cores of ice VII, so " +
+    "cores with thicker melts were walked.", "cores");
+  link("cores.size", "led_to", "cores.melting", "The cores of ice VII with thin melts melt at a lower temperature, " +
+    `so the places are read by those with thick ones alone.${OVERTHEM}`, "cores");
+  const kept = misses.length ? `${word(met)} of its ${set} bars ${met > 1 ? "are" : "is"} met`
+    : `its ${set} bars are met`;
+  link("cores.bars", "qualifies", "cores.melting", "Two readings were left for this one after their numbers had " +
+    `been seen, and ${kept}.`, "cores");
+  // the places that the older record names in its own `wrong_if`: ice VI's at 1.0 GPa is not one of them
+  const rose = (ice) => PLACES.filter((x) => x.ice === ice).map((x) => x.rose), warmth = (v) => v.every((x) => x > 0)
+    ? `${span(v)} K warmer` : `${list(v.map((x) => String(x).replace("-", "−")))} K off the older ones`;
+  const reached = PLACES.filter((x) => x.gpa !== "1.0" && Math.abs(x.off) <= 10), ices = ["VI", "VII"]
+    .map((ice) => reached.filter((x) => x.ice === ice)).filter((l) => l.length);
+  const near10 = ices.map((l) => `ice ${l[0].ice}'s at ${list(l.map((x) => x.gpa))} GPa`), many10 = reached.length > 1
+    ? "do" : "does";
+  const OWN = !reached.length ? "" : " By that record's own words it is wrong when a place comes within 10 K of " +
+    `the measured one, and ${list(near10)} ${many10}.`;
+  link("cores.melting", "corrects", "pressed.melting", "Its places were read by ices on a wall, which takes order " +
+    `from an ice at every temperature. By this reading the sheet has ice VI's places ${warmth(rose("VI"))} and ice ` +
+    `VII's ${warmth(rose("VII"))}.${OWN} Ice VII still melts too cold.`, "cores");
+  link("cores.sheet", "corrects", "pressed.sheet", "That file's ices are tied at melting places that were read too " +
+    `cold. This one takes its place, with ${nodes} nodes and ${elements} elements. Its count of green tests, its ` +
+    "span and its join are the same.", "cores");
+  same("tests green, as the first edition", green, told("sheet", "tests green on this sheet"));
+  same("the span and the join, as the first edition", [cold, warm, top, joinAt].join(),
+    ["the coldest row", "the warmest row", "the top", "the join"].map((x) => told("sheet", x)).join());
+  // the rows that both editions name
+  const again = named.filter((n) => n.name.startsWith("the liquid"));
+  again.forEach((n) => {
+    same(`g/cm³, ${n.name}, as the first edition`, n.was, told("misses", `${n.name}, read`));
+    same(`g/cm³, ${n.name}, as the first edition`, n.by, told("misses", `${n.name}, the function`));
+  });
+  same("rows of the liquid over the bar, as the first edition", again.length,
+    Number(told("misses", "readings over the gate's bar")) - 1);
+  const sixNow = Math.abs(tie("vi", 1).errors_apart).toFixed(1), single = alone.met
+    ? `Ice VII tied at one pressure alone gives its melting at ${OTHERS} within ${low7} K of the tie there, inside ` +
+      "the brief's bar."
+    : `Ice VII tied at one pressure alone still misses the brief's bar, by up to ${low7} K beside the tie there.`;
+  link("cores.sheet", "corrects", "pressed.misses", "By the thick cores ice VI's melting at 1.0 GPa stands " +
+    `${sixNow} errors off its function, ` +
+    `${tied.met ? "so it is no miss of the sheet" : "and a melting place is over the bar still"}. ${single} The ` +
+    `${word(again.length)} rows of the liquid stand as that record tells them.`, "cores");
+  const moved = Math.max(...[["ice VI at 300 K and 2.0 GPa", "at 300 K and 2.0 GPa"], ["ice VI at 300 K and 1.5 GPa"],
+    ["ice VII at 300 K and 5.07 GPa", "at 300 K and 5.07 GPa"], ["ice VII at 300 K and 3.5 GPa"],
+    ["ice VII at 300 K and 6.08 GPa", "at 300 K and 6.08 GPa"]].map(([name, now = name]) =>
+    Math.abs(count(told("ices", name).split(" ± ")[0]) - count(row(now).its.split(" ± ")[0]))));
+  link("cores.turns", "qualifies", "pressed.ices", "The weights told there " +
+    `stand${moved < 0.0005 ? "" : ` within ${moved.toFixed(3)} g/cm³`}. The places where one phase gives way to ` +
+    "another, told among its conditions, hang on the melting. On the sheet laid by the cores the liquid turns to " +
+    `ice VI at 305 K under ${toSix.its} GPa, from ${wasSix}, and ice VI gives way to ice VII at 300 K under ` +
+    `${toSeven.its}, from ${wasSeven}. ${NEWTIES}`, "cores");
+  // the falls on the page's older table, and the pressure at which ice VI takes the place at their temperature
+  const falls = read(path.join(OUT, "records", `${EXP}.pressed.pressed.ices.qualifies.falls.json`)).because;
+  const [gaveWay, fallAt, hardest, others] = pick(falls, new RegExp("ice VI has the place over (\\d+) MPa at the " +
+    "falls' (\\d+) K\\. The hardest fall that is kept met (\\d+) MPa, and others met up to (\\d+)\\."),
+    "the link of pressed.ices to shown.falls");
+  const next = cross.findIndex(([T]) => T >= Number(fallAt)), [[Ta, pa], [Tb, pb]] = cross.slice(next - 1, next + 1);
+  const gives = ((pa + (((pb - pa) * (fallAt - Ta)) / (Tb - Ta))) / 1e6).toFixed(0);
+  // the line's own error, MPa: the one of the place where the liquid, ice Ih and ice VI meet
+  const wideline = 1000 * count(p1.split(" ± ")[1]), over8 = (x) => Number(x) - Number(gives);
+  const UNDER = over8(others) <= 0 ? "All stay under it." : over8(hardest) > wideline ? "Both are over it."
+    : Math.abs(over8(hardest)) <= wideline ? "The first stands at it within the line's error of " +
+      `${wideline.toFixed(0)} MPa, and the others are over it.` : "The kept ones stay under it.";
+  link("cores.turns", "qualifies", "shown.falls", `By the cores' places ice VI has the place over ${gives} MPa at ` +
+    `the falls' ${fallAt} K, where the first edition's sheet had ${gaveWay}. The hardest fall that is kept met ` +
+    `${hardest} MPa, and others met up to ${others}. ${UNDER} The table of those falls carries ice Ih on to there.`,
+    "cores");
+  link("cores.melting", "led_to", "cores.owed", "Ice VII alone melts too cold, and the whole cause is not found.",
+    "cores");
+  link("cores.owed", "corrects", "pressed.owed", `Ice VI melts within ${within} K of its measured places, with ` +
+    `errors of ${sure6} K, once no wall touches it. So that half of the question falls. Ice VII's stands, and so ` +
+    "does the one on the four other ices.", "cores");
 }
 
 // ---- the page's buttons and the white on its water: Boil heats the ice that stands, an even pool is given a push, and froth is worked out from the speeds

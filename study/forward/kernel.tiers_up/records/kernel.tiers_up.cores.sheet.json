@@ -1,0 +1,255 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.sheet",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "Laid on the melting places that the cores with thick melts give, ice VII's moved for what a thicker ice does, the pressed sheet of the kernel's own water stands within its gate's bars at 87 of its 89 readings. The others are these: the liquid at 300 K and 0.33 GPa, 3.3 errors off; the liquid at 300 K and 0.72 GPa, −3.7 errors off. Tied to the liquid at one pressure alone, ice VII's function gives its melting at the other within 6.9 K of the tie there, where the brief allowed 20.",
+ "about": {
+  "what": "model",
+  "name": "the sheet of the kernel's own water to 7.5 GPa, laid on the melting places that the cores with thick melts give"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. The file has 62,360 nodes and 62,142 elements in 4,232,648 bytes, from 182 to 750 K and to 7.5 GPa. It takes the place of the first edition's, which had 62,268 nodes in 4,226,392 bytes. Under 212.6 MPa both have the function of the sheet before. The reader forms the readings of the 650 kept walks in 12 s, and the builder the sheet of them in 11, byte for byte the files told here. The gate reads 7 of 7 tests green on seven declared waters and 6 of 7 on this sheet. The seventh holds a row to 3 of its errors and a melting place to 2, and no bar is moved for the two rows of the liquid that it names. The five melting places stand within 0.5 errors of the functions. 13 of 13 planted faults are caught on a declared water, and 13 of 13 on this sheet's own readings. For ice VII at one pressure alone the builder is given the tie at the other with an error of 100,000 K, so that it bears nothing. No program of the repository makes that run by itself. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e93da5f78f99b8a10905f33537244f1cad8309923085444ede2f3ba68616c808"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8601826e90ca6d2dc7a31070f6c0840d35bdb7fa0dfa1a4bd11e72e0105703cb"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the sheet"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "41de3c495cf6e138d9f689811a6b133b266e513b261f88c599c4061f9db18da2"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c31697049dc4602197b822c4a57b9a7ac3145c035d4ee0330904ba4d61dcc413"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/sheetgate6b.mjs"
+   },
+   "how": "the gate and its planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ee6fa330476b1fb20fe07efb209090f6b840cceb7397387b3f16bcdd64504c48"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/readings6b.mjs"
+   },
+   "how": "the reader: the law of growth and its fit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f8527f37e651b9ffcb0f492142e677684b8c57ee03613c57e370bebc26cae92"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/crates/holon-kernel-ref/examples/sheet6b.rs"
+   },
+   "how": "the builder"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1887d667c7588630cd7890fe98ee0f271d66d7e2bf8081f01b13407619a2ee6b"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/crates/holon-kernel-ref/src/water5/fluid6b.rs"
+   },
+   "how": "the builder's functions"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b196ebf06d1c9f5fa6ebdf5c4af0ae5126eab9320aee2803b05848e8a3e8c14"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief, with the rule of the reading in its part 8"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the sheet before"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.melting"
+   },
+   "how": "the places that the ices are tied at"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.sheet"
+   },
+   "how": "the first edition's sheet"
+  }
+ ],
+ "wrong_if": "engine/kernel/sheetgate6b.mjs, run again on these bytes with --water, names other readings than these or another count of green tests, or sheet6b, given one tie of ice VII at a time, melts it more than 6.9 K off the tie at the other.",
+ "numbers": [
+  {
+   "name": "nodes",
+   "value": "62360",
+   "unit": "nodes"
+  },
+  {
+   "name": "elements",
+   "value": "62142",
+   "unit": "elements"
+  },
+  {
+   "name": "the file",
+   "value": "4232648",
+   "unit": "bytes"
+  },
+  {
+   "name": "tests green on the declared waters",
+   "value": "7",
+   "unit": "tests",
+   "out_of": "7"
+  },
+  {
+   "name": "tests green on this sheet",
+   "value": "6",
+   "unit": "tests",
+   "out_of": "7"
+  },
+  {
+   "name": "readings over the gate's bar",
+   "value": "2",
+   "unit": "readings",
+   "out_of": "89"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, read",
+   "value": "1.088",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, read, its error",
+   "value": "0.007",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, the function",
+   "value": "1.111",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.33 GPa, apart",
+   "value": "3.3",
+   "unit": "errors"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, read",
+   "value": "1.196",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, read, its error",
+   "value": "0.003",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, the function",
+   "value": "1.185",
+   "unit": "g/cm³"
+  },
+  {
+   "name": "the liquid at 300 K and 0.72 GPa, apart",
+   "value": "-3.7",
+   "unit": "errors"
+  },
+  {
+   "name": "ice VII tied at one pressure alone, off at the other, at the most",
+   "value": "6.9",
+   "unit": "K"
+  },
+  {
+   "name": "the brief's bar on it",
+   "value": "20",
+   "unit": "K"
+  },
+  {
+   "name": "faults caught on a declared water",
+   "value": "13",
+   "unit": "faults",
+   "out_of": "13"
+  },
+  {
+   "name": "faults caught on this sheet's readings",
+   "value": "13",
+   "unit": "faults",
+   "out_of": "13"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The tests",
+  "label": "the pressed sheet, second edition"
+ }
+}

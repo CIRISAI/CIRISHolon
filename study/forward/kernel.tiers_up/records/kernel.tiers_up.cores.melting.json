@@ -1,0 +1,346 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "Read by an ice between two layers of its melt, some 17 to 19 Å each, ice VII of the kernel's final law melts too cold: at 414 K at 3.5 GPa and at 488 ± 6 K at 5.07 GPa, where measurements have 448 and 510. At 2.5 GPa its cores show no melting place: up to 352 K they stand still, and from 355 K on they melt. Ice VI melts within 8 K of the measured places, at 292 ± 2, 323 ± 2 and 347 ± 3 K at 1.0, 1.5 and 2.0 GPa, where they have 300, 327 and 347.",
+ "about": {
+  "what": "model",
+  "name": "where ices VI and VII of the kernel's final law melt"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. A core is an ice between two layers of its melt. The middle waters of a crystal are held while the others melt at 1,500 K, and then all are let go. So the ice touches no wall, and both of its faces are fronts. The waters are rigid and are walked by coins at a step of 5 fs, each at its own widths, between two walls of springs that push with what is asked. A core of ice VII has 1,152 waters and one of ice VI 1,170. There are 38 of ice VII and 24 of ice VI, at three pressures each and at 8 to 15 temperatures a pressure. They are walked 16 ps in ice VII and 40 in ice VI, and those with ice left 24 and 60 ps more. One law of growth goes through all cores of an ice, by the drift of the crystal's order and by that of the energy, and its zeros are the melting places. The walls push by more than what is asked, by 0.07 GPa in the mean over these cores of ice VII and by 0.02 over those of ice VI. So each walk is held to the melting place at its own mean push, along 45 K a GPa in ice VII and 55 in ice VI, and a place is told at the push that is asked. Alone they give 401.6 ± 6.7 and 486.4 ± 1.8 K at 3.5 and 5.07 GPa for ice VII, and 298.0 ± 13.1, 323.8 ± 5.4 and 346.5 ± 3.8 K at 1.0, 1.5 and 2.0 for ice VI. The ties of ice VII at 3.5 and 5.07 GPa are laid over the thick cores' own places by 7.6 ± 7.2 and 3.4 ± 5.2 K, by what the place of an ice of 18 layers stands over that of one of ten. With the errors joined they are 409.2 ± 9.8 and 489.8 ± 5.5 K. That shift may be more than the thick cores need. They hold to their one law of growth, with a chi2 of 66 for 68, and the ice of ten layers that stood beside the thicker one does not, with 76 for 24. At 2.5 GPa ice VII's cores show no melting place, and the sheet is not tied there. The five from 335 to 352 K stand still within two of their errors, eight of the ten from 355 K on melt by more, and none grows. The law of growth would put the place at 297 ± 64 K, outside the 335 to 402 K that were walked. The sheet's own line, tied at the two other pressures, stands at 351.7 K there, where measurements have 386. No core that melts lies under it, and none that stands still lies over it by more than 20 K. The sheet's lines join the places with the weights and the energies of each ice, and the places told first are the sheet's. Cores of ice VII with melts of some 12 Å give 340 ± 12, 395 ± 5 and 476 ± 4 K at 2.5, 3.5 and 5.07 GPa, and those of ice VI 294 ± 12, 324 ± 4 and 350 ± 3 K at 1.0, 1.5 and 2.0. The first edition's fronts, ices on a wall, read by the side of their melt alone, give 371 ± 8, 419 ± 11 and 491 ± 5 K at 2.5, 3.5 and 5.07 GPa and 303 ± 27, 331 ± 15 and 348 ± 11 K at 1.0, 1.5 and 2.0. Neither set lays a place. What a melt of 17 to 19 Å still takes off a place is in no error, and neither is what an ice of 18 layers still does. Ice VII's misses, 34 K at 3.5 GPa and 22 at 5.07, count against the law or against its walk until their cause is found. The first edition's sheet had ice VII's places at 397 and 469 ± 3 K and ice VI's at 278 ± 3, 308 ± 3 and 332 ± 3. This reading took the place of the two before it after their numbers had been seen beside the measured ones, and no measured number enters it. An error is the scatter of 20 drawings of the pressed readings, and it holds no part of the older function's own. Ice VI's measured line is of the international equation of 2011, and ice VII's is Frank, Fei and Hu's, 2004, read at second hand. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e93da5f78f99b8a10905f33537244f1cad8309923085444ede2f3ba68616c808"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/sheet6b.json"
+   },
+   "how": "the sheet's functions and numbers, and its readings beside them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "41de3c495cf6e138d9f689811a6b133b266e513b261f88c599c4061f9db18da2"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/live5h/own/pressed.json"
+   },
+   "how": "what the kept walks read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a143bbf88d42c73212bf4f213c75b5d57e5e6a926eb94849e676e137a4f59622"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ee6fa330476b1fb20fe07efb209090f6b840cceb7397387b3f16bcdd64504c48"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/readings6b.mjs"
+   },
+   "how": "the reader: the law of growth and its fit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e866621e89c5d84c6a00b04c42e0f7dec2634a972f7570b330a075c1cde9c987"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/cores_sides.json"
+   },
+   "how": "this maker's own reading of the kept walks, front by front"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the cores and the fronts"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b196ebf06d1c9f5fa6ebdf5c4af0ae5126eab9320aee2803b05848e8a3e8c14"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief, with the rule of the reading in its part 8"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.liquid"
+   },
+   "how": "the function that both ices are tied to"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cores.bars"
+   },
+   "how": "how well the reading agrees with itself"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.cores.size"
+   },
+   "how": "what the size of a core does to the places"
+  },
+  {
+   "role": "mentions",
+   "ref": {
+    "record": "kernel.tiers_up.pressed.melting"
+   },
+   "how": "the first edition's places"
+  }
+ ],
+ "wrong_if": "Larger or longer cores of this law, or its free energies counted another way, put ice VII's melting at 3.5 or 5.07 GPa within 10 K of the measured one, or one of ice VI's three places more than 10 K off the one told here, or cores of ice VII walked longer at 2.5 GPa grow at one of the temperatures told here.",
+ "numbers": [
+  {
+   "name": "ice VII melts at 3.5 GPa",
+   "value": "414",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII melts at 3.5 GPa, measured",
+   "value": "448",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII melts at 5.07 GPa",
+   "value": "488",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII melts at 5.07 GPa, its error",
+   "value": "6",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII melts at 5.07 GPa, measured",
+   "value": "510",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.0 GPa",
+   "value": "292",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.0 GPa, its error",
+   "value": "2",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.0 GPa, measured",
+   "value": "300",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.5 GPa",
+   "value": "323",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.5 GPa, its error",
+   "value": "2",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 1.5 GPa, measured",
+   "value": "327",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 2.0 GPa",
+   "value": "347",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 2.0 GPa, its error",
+   "value": "3",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI melts at 2.0 GPa, measured",
+   "value": "347",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII by its cores alone at 3.5 GPa",
+   "value": "401.6",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII by its cores alone at 3.5 GPa, its error",
+   "value": "6.7",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII by its cores alone at 5.07 GPa",
+   "value": "486.4",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII by its cores alone at 5.07 GPa, its error",
+   "value": "1.8",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI by its cores alone at 1.0 GPa",
+   "value": "298.0",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI by its cores alone at 1.0 GPa, its error",
+   "value": "13.1",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI by its cores alone at 1.5 GPa",
+   "value": "323.8",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI by its cores alone at 1.5 GPa, its error",
+   "value": "5.4",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI by its cores alone at 2.0 GPa",
+   "value": "346.5",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI by its cores alone at 2.0 GPa, its error",
+   "value": "3.8",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's tie at 3.5 GPa",
+   "value": "409.2",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's tie at 3.5 GPa, its error",
+   "value": "9.8",
+   "unit": "K"
+  },
+  {
+   "name": "that tie over the thick cores' place at 3.5 GPa",
+   "value": "7.6",
+   "unit": "K"
+  },
+  {
+   "name": "that tie over the thick cores' place at 3.5 GPa, its error",
+   "value": "7.2",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's tie at 5.07 GPa",
+   "value": "489.8",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's tie at 5.07 GPa, its error",
+   "value": "5.5",
+   "unit": "K"
+  },
+  {
+   "name": "that tie over the thick cores' place at 5.07 GPa",
+   "value": "3.4",
+   "unit": "K"
+  },
+  {
+   "name": "that tie over the thick cores' place at 5.07 GPa, its error",
+   "value": "5.2",
+   "unit": "K"
+  },
+  {
+   "name": "the warmest core of ice VII that stands still at 2.5 GPa with all colder ones",
+   "value": "352",
+   "unit": "K"
+  },
+  {
+   "name": "the coldest one that melts there",
+   "value": "355",
+   "unit": "K"
+  },
+  {
+   "name": "the sheet's own line there",
+   "value": "351.7",
+   "unit": "K"
+  },
+  {
+   "name": "measured there",
+   "value": "386",
+   "unit": "K"
+  },
+  {
+   "name": "cores of ice VII",
+   "value": "38",
+   "unit": "cores"
+  },
+  {
+   "name": "cores of ice VI",
+   "value": "24",
+   "unit": "cores"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, The finding",
+  "label": "the melting"
+ }
+}

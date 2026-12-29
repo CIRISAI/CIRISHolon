@@ -1,0 +1,326 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.size",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "Ice VII of the kernel's final law melts at a lower temperature between thin layers of its melt that end at walls than between thicker ones. With melts of some 12 Å in place of some 19 its melting place comes out 10 ± 4 K colder at 5.07 GPa. At like temperatures a face of it melts faster between the thin ones, by 0.05 ± 0.02, 0.11 ± 0.03 and 0.14 ± 0.03 Å a ps at 2.5, 3.5 and 5.07 GPa. A box of 6 cells in place of 7 moves a face's speed by −0.002 ± 0.007 Å a ps, and an ice of 18 layers in place of ten by 0.040 ± 0.014. So ice VII's ties are laid over the thick cores' places, by 7.6 ± 7.2 K at 3.5 GPa and by 3.4 ± 5.2 K at 5.07 GPa.",
+ "about": {
+  "what": "model",
+  "name": "an ice of the kernel's final law between two layers of its melt, each of which ends at a wall"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. A core is an ice between two layers of its melt. The middle waters of a crystal are held while the others melt at 1,500 K, and then all are let go. So the ice touches no wall, and both of its faces are fronts. The waters are rigid and are walked by coins at a step of 5 fs, each at its own widths, between two walls of springs that push with what is asked. A thin core has 7 × 7 × 12 cells, 1,176 waters, and a thick one 6 × 6 × 16, 1,152 waters, each with ten layers of ice. So these two sets differ in the width of the box as well. To read the box, the melts and the ice each by itself, 112 cores more were walked, in boxes of 6, 7 and 8 cells, with melts of 8, 12 and 29 Å and with ices of 8, 10 and 18 layers. None of them lays a place by itself. Five of the walks of the thin cores and of these ended sooner, three after 12 to 15 of their 16 ps and two after 12 to 18 of their 24 ps, for the kernel stops where a molecule has more partners than its pass has room for. A drift of the order is told as the speed of one face, over nought where the ice grows, and each difference is a mean over pairs of cores at one temperature and one push. The thick cores and the thin ones have seven, six and six such pairs at the three pressures. In a box of 6 cells a face's speed is 0.002 ± 0.007 Å a ps lower than in one of 7, over 32 pairs: 0.019 ± 0.013 higher with melts of 12 Å, over 16, and 0.011 ± 0.009 lower with melts of 8, over 16. With ices of eight layers it is 0.001 ± 0.009 lower in a box of 6 cells than in one of 8, over 16. Each of these steps is within two of its errors. Beside 29 Å of melt it is 0.026 ± 0.025 lower than beside 19, over 16. Those faces are the upper ones of ices set low in their box. The lower ones, with 8 Å, are the control: they are 0.003 ± 0.041 lower than faces with 8 Å on either side, over 4. Three steps stand past two of their errors, and in each the ice's thickness differs. A box of 8 cells has room for an ice of eight layers and not of ten, for the module lays 1,200 waters at the most. In one of 7 with ten layers the speed is 0.044 ± 0.009 higher than there, 5.1 errors over 16. In boxes of 6 cells it is 0.029 ± 0.009 higher on ten layers of ice than on eight, with melts of 8 Å, 3.4 errors over 16, and 0.040 ± 0.014 higher on 18 than on ten, with melts of 12 Å, 2.8 errors over 16. Each of these steps sits in the pairs in which an ice melted through before its walk ended. Over those with ice left in both they are 0.011 ± 0.010 higher, 0.013 ± 0.009 higher and 0.004 ± 0.017 higher, over 12, 12 and 8. So the steps come of ices that melt through, and the law of growth goes through such cores as well. The ties of ice VII at 3.5 and 5.07 GPa are laid over the thick cores' own places by 7.6 ± 7.2 and 3.4 ± 5.2 K, by what the place of an ice of 18 layers stands over that of one of ten. With the errors joined they are 409.2 ± 9.8 and 489.8 ± 5.5 K. That shift may be more than the thick cores need. They hold to their one law of growth, with a chi2 of 66 for 68, and the ice of ten layers that stood beside the thicker one does not, with 76 for 24. The brief's rule asks for the shift, and that rule was set before a row of the ices of 18 layers was read. In boxes of 6 cells alone, with ten layers of ice and each set by a law of its own, the melting place at 5.07 GPa is 469 ± 4 K with 8 Å, 476 ± 4 with 12, 487 ± 2 with 19 and 483 ± 5 with 29. At 3.5 GPa the place moves by 7 ± 8 K, less than its error. At 2.5 GPa the thick cores show no melting place, and their faces alone are held against those of the thin ones. One law of growth for the thick and the thin cores leaves a chi2 of 190 for 111, and a law for each leaves 66 for 68 and 47 for 35. The check was set because the fronts, read by the side of their melt alone, stood warmer than the thin cores. By all walks they do so by 2.2, 2.1 and 2.4 joint errors. Four things are left open. On trial, a law by which a wall lowers the place less and less with the melt's thickness leaves 12 ± 9 K to the thick cores. The width is read at 6, 7 and 8 cells alone. Whether an ice of 18 layers is thick enough is not read, for none thicker was walked. And ice VI has no such walks. It was walked with melts of some 12 and 17 Å: a face of it is slower between the thick ones by 0.01 ± 0.03, 0.01 ± 0.02 and 0.00 ± 0.02 Å a ps at 1.0, 1.5 and 2.0 GPa, less than twice its error everywhere, and its places part by 0.7 joint errors at the most. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e866621e89c5d84c6a00b04c42e0f7dec2634a972f7570b330a075c1cde9c987"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/cores_sides.json"
+   },
+   "how": "this maker's own reading of the kept walks, front by front"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ee6fa330476b1fb20fe07efb209090f6b840cceb7397387b3f16bcdd64504c48"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/readings6b.mjs"
+   },
+   "how": "the reader: the law of growth and its fit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a143bbf88d42c73212bf4f213c75b5d57e5e6a926eb94849e676e137a4f59622"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the cores and the fronts"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b196ebf06d1c9f5fa6ebdf5c4af0ae5126eab9320aee2803b05848e8a3e8c14"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief, with the rule of the reading in its part 8"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  }
+ ],
+ "wrong_if": "Cores of ice VII walked anew in boxes of one width, with melts of some 12 Å and of 19 Å or more, melt at places that part by less than their joint error at 5.07 GPa, or a box of 6 cells in place of 7 moves a face's speed by half as much as the thicker melt does, or a face on an ice of 18 layers melts no slower than one on an ice of ten.",
+ "numbers": [
+  {
+   "name": "ice VII between thick melts melts warmer at 3.5 GPa",
+   "value": "7",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII between thick melts melts warmer at 3.5 GPa, its error",
+   "value": "8",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII between thick melts melts warmer at 5.07 GPa",
+   "value": "10",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII between thick melts melts warmer at 5.07 GPa, its error",
+   "value": "4",
+   "unit": "K"
+  },
+  {
+   "name": "a face of it melts slower at 2.5 GPa",
+   "value": "0.05",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face of it melts slower at 2.5 GPa, its error",
+   "value": "0.02",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face of it melts slower at 3.5 GPa",
+   "value": "0.11",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face of it melts slower at 3.5 GPa, its error",
+   "value": "0.03",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face of it melts slower at 5.07 GPa",
+   "value": "0.14",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face of it melts slower at 5.07 GPa, its error",
+   "value": "0.03",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "cores of other sizes",
+   "value": "112",
+   "unit": "cores"
+  },
+  {
+   "name": "a face grows faster in a box of 6 cells than in one of 7",
+   "value": "-0.002",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster in a box of 6 cells than in one of 7, its error",
+   "value": "0.007",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster in a box of 6 cells than in one of 7, its pairs",
+   "value": "32",
+   "unit": "pairs"
+  },
+  {
+   "name": "the same with melts of 12 Å",
+   "value": "0.019",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "the same with melts of 12 Å, its error",
+   "value": "0.013",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "the same with melts of 12 Å, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "the same with melts of 8 Å",
+   "value": "-0.011",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "the same with melts of 8 Å, its error",
+   "value": "0.009",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "the same with melts of 8 Å, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "a face grows faster in a box of 6 cells than in one of 8, ices of eight layers",
+   "value": "-0.001",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster in a box of 6 cells than in one of 8, ices of eight layers, its error",
+   "value": "0.009",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster in a box of 6 cells than in one of 8, ices of eight layers, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "a face grows faster beside 29 Å of melt than beside 19",
+   "value": "-0.026",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster beside 29 Å of melt than beside 19, its error",
+   "value": "0.025",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster beside 29 Å of melt than beside 19, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "the control, two sets of faces with 8 Å",
+   "value": "-0.003",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "the control, two sets of faces with 8 Å, its error",
+   "value": "0.041",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "the control, two sets of faces with 8 Å, its pairs",
+   "value": "4",
+   "unit": "pairs"
+  },
+  {
+   "name": "a face grows faster in a box of 7 cells on ten layers of ice than in one of 8 on eight",
+   "value": "0.044",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster in a box of 7 cells on ten layers of ice than in one of 8 on eight, its error",
+   "value": "0.009",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster in a box of 7 cells on ten layers of ice than in one of 8 on eight, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "a face grows faster on ten layers of ice than on eight",
+   "value": "0.029",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster on ten layers of ice than on eight, its error",
+   "value": "0.009",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster on ten layers of ice than on eight, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "a face grows faster on 18 layers of ice than on ten",
+   "value": "0.040",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster on 18 layers of ice than on ten, its error",
+   "value": "0.014",
+   "unit": "Å a ps"
+  },
+  {
+   "name": "a face grows faster on 18 layers of ice than on ten, its pairs",
+   "value": "16",
+   "unit": "pairs"
+  },
+  {
+   "name": "ice VI between thick melts melts warmer at 1.0 GPa",
+   "value": "4",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI between thick melts melts warmer at 1.0 GPa, its error",
+   "value": "18",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI between thick melts melts warmer at 1.5 GPa",
+   "value": "0",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI between thick melts melts warmer at 1.5 GPa, its error",
+   "value": "7",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI between thick melts melts warmer at 2.0 GPa",
+   "value": "-3",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI between thick melts melts warmer at 2.0 GPa, its error",
+   "value": "5",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, What the build learned",
+  "label": "the thin melt"
+ }
+}

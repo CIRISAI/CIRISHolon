@@ -1,0 +1,68 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "Why does ice VII of the kernel's final law melt too cold, and where do its ices II, III, V and VIII stand?",
+ "about": {
+  "what": "model",
+  "name": "what the kernel's pressed water still lacks"
+ },
+ "when": "Ice VII melts 22 to 34 K too cold and is 1 to 3% too light, and ice VI melts within 8 K of its measured places, with errors of 2 to 3 K. Some 0.6 kJ/mol a molecule more between ice VII and its melt would close the gap at 5.07 GPa, and some 0.8 at 3.5. Parts of the law were read anew near 5 GPa, on trial and not in the repository. Each is ice VII's less its melt's, solved less the law, in kJ/mol a molecule, and one under zero lifts the melting: the pairs and the threes under 4 Å, solved again at 576 places of these walks, +0.12 ± 0.19; the answer of a water's own bonds to the push of its neighbours, +0.11 ± 0.07; the sets of four waters and more, in crowds of fifteen, a quarter of a middle water's, −0.27 ± 0.04; the hydrogens, had the crystal its own choice of them, −0.23 ± 0.04. Together they come to −0.3 ± 0.2, so they do not close the gap. A core's melts end at walls. Beside ice VII they are 19 Å thick, and ice under 29 Å melts no later within the errors. A law by which the wall lowers the place less and less with the melt's thickness, through the seven sets with ten layers of ice, would still leave 12 ± 9 K to the thick cores (on trial). Ice VI has no such walks: its cores with 12 Å and with 17 Å agree. An ice VII of 18 layers melts later than one of ten, and whether 18 are enough is not read. The nuclei are not its cause: on trial too, fronts walked by rings of four copies melt at 489 ± 3 K at 5.07 GPa and fronts by the spread walk at 481 ± 3 and 486 ± 4, all by the side of their melt. Real water has ices II, III and V from 0.2 to 0.6 GPa, and ice VIII in the cold where the sheet has ice VII. None of the four is walked. The errors of the pressed numbers hold no part of the older function's own. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.melting"
+   },
+   "how": "the miss"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.wall"
+   },
+   "how": "why ice VI is out of the question"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.size"
+   },
+   "how": "what the size of a core does to the places"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b196ebf06d1c9f5fa6ebdf5c4af0ae5126eab9320aee2803b05848e8a3e8c14"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief, with the rule of the reading in its part 8"
+  }
+ ],
+ "wrong_if": "A record of the kernel's holds the cause with the melting places that it moves, and the four ices on one sheet with these.",
+ "decided_by": "The law's parts solved again at places of ice VII and of its melt, in crowds that no longer change with their size, until their sum moves the melting by its miss or leaves the miss to the walk; and walks of ices II, III, V and VIII between the same walls, laid on the sheet and read by the same gate.",
+ "native": {
+  "id": "S6B_RESULTS.md, Not done, and not claimed",
+  "label": "owed"
+ }
+}

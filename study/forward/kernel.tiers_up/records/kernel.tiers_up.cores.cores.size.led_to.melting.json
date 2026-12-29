@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.size.led_to.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.size"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.cores.melting"
+ },
+ "because": "The cores of ice VII with thin melts melt at a lower temperature, so the places are read by those with thick ones alone. An ice of 18 layers melts later than one of ten, so ice VII's ties are laid over those places."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.bars.qualifies.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.bars"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.cores.melting"
+ },
+ "because": "Two readings were left for this one after their numbers had been seen, and four of its five bars are met."
+}

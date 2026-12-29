@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.melting.corrects.melting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.melting"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.pressed.melting"
+ },
+ "because": "Its places were read by ices on a wall, which takes order from an ice at every temperature. By this reading the sheet has ice VI's places 14 to 15 K warmer and ice VII's 17 to 19 K warmer. By that record's own words it is wrong when a place comes within 10 K of the measured one, and ice VI's at 1.5 and 2.0 GPa do. Ice VII still melts too cold."
+}

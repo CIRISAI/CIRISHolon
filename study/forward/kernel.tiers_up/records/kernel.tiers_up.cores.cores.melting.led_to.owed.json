@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.melting.led_to.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.melting"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.cores.owed"
+ },
+ "because": "Ice VII alone melts too cold, and the whole cause is not found."
+}

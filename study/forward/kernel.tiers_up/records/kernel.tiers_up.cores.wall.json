@@ -1,0 +1,198 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.cores.wall",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T20:35:40+00:00",
+ "says": "An ice that stands on a wall of the kernel's walk loses order there on both sides of its melting line, so a front that is read by its whole height melts too cold. All 63 kept fronts lose order on the wall's side. By the side of their melt alone the same fronts melt at 491 ± 5 K in ice VII at 5.07 GPa, where their whole height gives 474 ± 4, and at 348 ± 11 K in ice VI at 2.0 GPa, where it gives 310 ± 23.",
+ "about": {
+  "what": "model",
+  "name": "an ice that stands on a wall of the kernel's walk, beside its own melt"
+ },
+ "when": "The law is S5a's, by its record aa5b41eeeec36cc5. No measured weight, heat or push of water enters it, a walk or the sheet. The waters are rigid and are walked by coins at a step of 5 fs, each at its own widths, between two walls of springs that push with what is asked. A front is a crystal whose lower part stands on a wall under its own melt. Its height is cut in ten slices: four on the wall, and six over them on the melt's side. A drift is the slope of the order in time. In 36 of the 63 fronts the fall on the wall's side is smaller than its own error, and its sign is the same in all. The numbers here are means over some fronts, each with the scatter of that mean. Under the places where the thick cores melt, the wall's side of 14 fronts of ice VII falls by 0.018 ± 0.004 a ps, and the melt's side rises by 0.034 ± 0.006. Over them the wall's side of 7 fronts falls by 0.083 ± 0.024, and the melt's side falls by 0.025 ± 0.008. In ice VI the wall's side of 22 fronts falls by 0.006 ± 0.001 under those places, and the melt's side rises by 0.004 ± 0.001. Over them that of 12 falls by 0.021 ± 0.003, and the melt's side falls by 0.005 ± 0.002. The 8 fronts of ice VII at 2.5 GPa are in none of these means, for the thick cores show no melting place there. By the order of their whole height the fronts of ice VII melt at 396 ± 9 and 474 ± 4 K at 3.5 and 5.07 GPa and show no place at 2.5, and by the melt's side at 371 ± 8, 419 ± 11 and 491 ± 5 K at 2.5, 3.5 and 5.07 GPa. Those of ice VI melt at 258 ± 82, 287 ± 47 and 310 ± 23 K at 1.0, 1.5 and 2.0 GPa, and by the melt's side at 303 ± 27, 331 ± 15 and 348 ± 11. These places are read by the order alone, with the thick cores' own rise of the speed with the temperature. The first edition read the energy too. Five fronts more of ice VII have molten whole and are left out. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "12667bb551f8bd70aabd8cf807b30bdb08c46356b544ea3e46f1284acfccee72"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/S6B_RESULTS.md"
+   },
+   "how": "the record of the readings"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e866621e89c5d84c6a00b04c42e0f7dec2634a972f7570b330a075c1cde9c987"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/cores_sides.json"
+   },
+   "how": "this maker's own reading of the kept walks, front by front"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ee6fa330476b1fb20fe07efb209090f6b840cceb7397387b3f16bcdd64504c48"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/readings6b.mjs"
+   },
+   "how": "the reader: the law of growth and its fit"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a143bbf88d42c73212bf4f213c75b5d57e5e6a926eb94849e676e137a4f59622"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/water_runs/pressed/units6b.json"
+   },
+   "how": "the units, a line each; their walks stand beside it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "28a8d1de7a14a06c55d6e8c64c923d6794dabe8cdb009079b182daa735f9e192"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/kernel_s5a.wasm"
+   },
+   "how": "the module that walks the cores and the fronts"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8b196ebf06d1c9f5fa6ebdf5c4af0ae5126eab9320aee2803b05848e8a3e8c14"
+    },
+    "at": "CIRISAI/CIRISHolon 55de315556af29913ebc520691b7891882d40501 engine/kernel/briefs/PRESSED.md"
+   },
+   "how": "the brief, with the rule of the reading in its part 8"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.walk"
+   },
+   "how": "the walk with the width"
+  }
+ ],
+ "wrong_if": "Fronts of either ice, walked anew under the places where the thick cores melt, keep the order of the four slices on the wall in the mean, or the kept fronts of an ice, read by their whole height, melt no colder at the push told here than by the side of their melt.",
+ "numbers": [
+  {
+   "name": "fronts that lose order on the wall's side",
+   "value": "63",
+   "unit": "fronts",
+   "out_of": "63"
+  },
+  {
+   "name": "fronts whose fall there is smaller than its own error",
+   "value": "36",
+   "unit": "fronts",
+   "out_of": "63"
+  },
+  {
+   "name": "ice VII under its melting, the wall's side loses",
+   "value": "0.018",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VII under its melting, the wall's side loses, its error",
+   "value": "0.004",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VII over its melting, the wall's side loses",
+   "value": "0.083",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VII over its melting, the wall's side loses, its error",
+   "value": "0.024",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VI under its melting, the wall's side loses",
+   "value": "0.006",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VI under its melting, the wall's side loses, its error",
+   "value": "0.001",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VI over its melting, the wall's side loses",
+   "value": "0.021",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VI over its melting, the wall's side loses, its error",
+   "value": "0.003",
+   "unit": "of the order a ps"
+  },
+  {
+   "name": "ice VII's fronts melt at 5.07 GPa by the melt's side",
+   "value": "491",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's fronts melt at 5.07 GPa by the melt's side, its error",
+   "value": "5",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's fronts melt at 5.07 GPa by their whole height",
+   "value": "474",
+   "unit": "K"
+  },
+  {
+   "name": "ice VII's fronts melt at 5.07 GPa by their whole height, its error",
+   "value": "4",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's fronts melt at 2.0 GPa by the melt's side",
+   "value": "348",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's fronts melt at 2.0 GPa by the melt's side, its error",
+   "value": "11",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's fronts melt at 2.0 GPa by their whole height",
+   "value": "310",
+   "unit": "K"
+  },
+  {
+   "name": "ice VI's fronts melt at 2.0 GPa by their whole height, its error",
+   "value": "23",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "S6B_RESULTS.md, What the build learned",
+  "label": "the wall"
+ }
+}

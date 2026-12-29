@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.sheet.corrects.misses",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.sheet"
+ },
+ "relation": "corrects",
+ "to": {
+  "record": "kernel.tiers_up.pressed.misses"
+ },
+ "because": "By the thick cores ice VI's melting at 1.0 GPa stands 0.5 errors off its function, so it is no miss of the sheet. Ice VII tied at one pressure alone gives its melting at the other within 6.9 K of the tie there, inside the brief's bar. The two rows of the liquid stand as that record tells them."
+}

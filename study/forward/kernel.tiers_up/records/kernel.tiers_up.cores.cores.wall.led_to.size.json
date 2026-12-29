@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.wall.led_to.size",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.wall"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.cores.size"
+ },
+ "because": "The fronts lose order on the wall, so an ice was walked that touches none. The same fronts, read by the side of their melt alone, stood warmer than those cores of ice VII, so cores with thicker melts were walked."
+}

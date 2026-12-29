@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.cores.cores.turns.qualifies.falls",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.turns"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.shown.falls"
+ },
+ "because": "By the cores' places ice VI has the place over 299 MPa at the falls' 205 K, where the first edition's sheet had 338. The hardest fall that is kept met 300 MPa, and others met up to 401. The first stands at it within the line's error of 9 MPa, and the others are over it. The table of those falls carries ice Ih on to there."
+}

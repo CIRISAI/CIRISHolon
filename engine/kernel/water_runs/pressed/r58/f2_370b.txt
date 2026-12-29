@@ -1,0 +1,1 @@
+f2_370b: front, 1176 waters, 370 K, 2.5 GPa, a 3.37, 7 x 7 x 12, seed 5, 5 fs, spread, settled 1 ps

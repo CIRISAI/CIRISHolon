@@ -14,3 +14,9 @@ the energy of the crystal alone and of its melt alone (tier S5e's sums). `kernel
   and how far each bath's own temperature stands from the walk's.
 
 No outside water model is built or run and no measured value of water is read.
+
+`thermo7.mjs` reads at what heat a walk draws its places: for each kind of motion the mean square of a water's push over kT
+times its mean spring. `--mode plain` walks as the classical fronts do (the module's own step, one rescaling bath).
+
+Lists `m57`, `m60`, `m61`: fronts of the plain walk at 2.5 fs (`c2_…`) and 1.25 fs (`c1_…`), and of the walk with every width
+zero at 2.5 fs (`bh_…`), beside the plain ones at 5 fs, which melted at 506 K.

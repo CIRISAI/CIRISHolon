@@ -267,13 +267,14 @@ impl Splash {
     /// The pull at each face. Called when the pull is set.
     pub fn haul(&mut self) { for k in 0..self.nz { for j in 0..self.ny { for i in 0..self.nx { let c = i + self.nx * j + self.sz * k; let o = [i as f32, j as f32, k as f32]; let g = |a: usize| { let mut x = [o[0] + 0.5, o[1] + 0.5, o[2] + 0.5]; x[a] = o[a]; self.pull_at(x)[a] }; let g = [g(0), g(1), g(2)]; self.gu[c] = g[0]; self.gv[c] = g[1]; self.gw[c] = g[2]; } } } }
     pub fn set_pull(&mut self, p: [f32; 4], gs: f32) { self.pull = p; self.gs = gs; self.haul(); }
-    pub fn enth(&self, t: f32) -> i32 { use law::*; let l = &self.law; if t < l[TM] { -self.lm + (((t - l[TM]) * l[CI]) * HU) as i32 } else if t <= l[TB] { (((t - l[TM]) * l[CW]) * HU) as i32 } else { (self.hb + self.lv) + (((t - l[TB]) * l[CS]) * HU) as i32 } }
+    /// The heat of a parcel at `t`, held between 20 and 2000 K so that it stays far from the end of its 32 bits.
+    pub fn enth(&self, t: f32) -> i32 { use law::*; let l = &self.law; let t = cl(t, 20., 2000.); if t < l[TM] { -self.lm + (((t - l[TM]) * l[CI]) * HU) as i32 } else if t <= l[TB] { (((t - l[TM]) * l[CW]) * HU) as i32 } else { (self.hb + self.lv) + (((t - l[TB]) * l[CS]) * HU) as i32 } }
     /// The temperature of a parcel: three slopes and two flats, added.
     #[inline(always)] pub fn temp(&self, h: i32) -> f32 { let a = (h + self.lm).min(0) as f32 * self.ici; let b = h.max(0).min(self.hb) as f32 * self.icw; let c = (h - self.hb - self.lv).max(0) as f32 * self.ics; ((self.law[law::TM] + a) + b) + c }
     /// One more parcel. Under zero: there is no room, or the place is outside.
     pub fn put(&mut self, kind: u8, label: u8, x: [f32; 3], v: [f32; 3], t: f32) -> i32 {
         let n = [self.nx, self.ny, self.nz]; if self.n >= NPMAX { return -1; } for a in 0..3 { if !(x[a] >= 2.01 && x[a] <= n[a] as f32 - 2.01) { return -2; } }
-        let h = self.enth(t); self.px.push([x[0], x[1], x[2], 0.]); self.pv.push([v[0], v[1], v[2], 1.]); self.ph.push(h); self.pt.push(t); self.pk.push(kind); self.pl.push(label); self.n += 1; self.books.put += h as i64; self.books.n_put += 1;
+        let h = self.enth(t); let t = self.temp(h); self.px.push([x[0], x[1], x[2], 0.]); self.pv.push([v[0], v[1], v[2], 1.]); self.ph.push(h); self.pt.push(t); self.pk.push(kind); self.pl.push(label); self.n += 1; self.books.put += h as i64; self.books.n_put += 1;
         if kind == ICE && label != 0 { let m = &mut self.mv[label as usize]; if m.on == 0 { *m = MOVER0; m.on = 1; m.root = label as i32; m.e = self.law[law::EI]; m.mu = self.law[law::MUI]; } m.np += 1; }
         self.n as i32 - 1
     }
@@ -291,7 +292,7 @@ impl Splash {
     }
     /// A piece of ice stands fast on the floor, or is let go.
     pub fn anchor(&mut self, b: usize, on: i32) { let m = &mut self.mv[b]; if b >= ICE0 && m.on != 0 { m.anchor = on; m.fixed = on; } }
-    pub fn tool(&mut self, k: usize, p: [f32; 3], r: f32, q: f32, tlo: f32, thi: f32, label: i32) { let (lo, hi) = (self.enth(tlo), self.enth(thi)); self.tools[k] = Tool { p, r, q, lo, hi, label }; }
+    pub fn tool(&mut self, k: usize, p: [f32; 3], r: f32, q: f32, tlo: f32, thi: f32, label: i32) { let (lo, hi) = (self.enth(tlo), self.enth(thi)); self.tools[k] = Tool { p, r, q: cl(q, -4e7, 4e7), lo, hi, label }; }
     /// A parcel goes: the last one takes its place.
     pub fn take(&mut self, i: usize) { self.books.out += self.ph[i] as i64; self.px.swap_remove(i); self.pv.swap_remove(i); self.ph.swap_remove(i); self.pt.swap_remove(i); self.pk.swap_remove(i); self.pl.swap_remove(i); self.n -= 1; }
     /// A part of a shape. The host gives the parts about the shape's own middle of mass.

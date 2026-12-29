@@ -20,6 +20,7 @@ pub fn run(w: &mut Option<Splash>, line: &str) -> Option<f64> {
         "turn" => { let m = &mut s.mv[i(0) as usize]; m.q = [g(1), g(2), g(3), g(4)]; m.turn(); 0. }
         "drive" => { s.drive(i(0) as usize, i(1), p(2), p(5)); 0. }
         "lose" => { s.drop_thing(i(0) as usize); 0. }
+        "shove" => { s.shove(i(0) as usize, p(1), p(4)); 0. }
         "tool" => { s.tool(i(0) as usize, p(1), g(4), g(5), g(6), g(7), i(8)); 0. }
         "pour" => s.pour(i(0), p(1), g(4), p(5), g(8)) as f64,
         "drain" => s.drain(i(0), p(1), g(4)) as f64,

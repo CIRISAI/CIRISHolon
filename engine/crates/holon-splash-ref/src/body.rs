@@ -18,6 +18,13 @@ impl Splash {
     /// The way out of part `k` of a thing at `x`.
     pub fn way(&self, b: usize, x: [f32; 3], k: usize) -> [f32; 3] { let m = &self.mv[b]; let l = mul(tab(&m.r, sub(x, v3(m.p))), m.s[3]); out(&m.r, part_way(&self.shapes[m.shape as usize].p[k], l)) }
     pub fn hit(&mut self, a: usize, b: usize, c: [f32; 3], n: [f32; 3], d: f32, e: f32, mu: f32) { if self.hits.len() >= HMAX { return; } let (a, b) = (self.mv[a].root as usize, self.mv[b].root as usize); if a == b { return; } let vn0 = dot(sub(self.mv[a].at(c), self.mv[b].at(c)), n); self.hits.push(Hit { c: [c[0], c[1], c[2], d], n: [n[0], n[1], n[2], 0.], jt: [0.; 4], jn: 0., vn0, e, mu, a: a as i32, b: b as i32, give: 0., pad: 0 }); }
+    /// A push `j` (mass times speed) at the spot `x` of a thing or a piece of ice. A thing in ice passes it to its piece, and
+    /// a piece to its parcels and to all that is frozen into it. What is held or stands fast takes none.
+    pub fn shove(&mut self, b: usize, x: [f32; 3], j: [f32; 3]) {
+        if b == 0 || self.mv[b].on == 0 || self.mv[b].fixed != 0 { return; } let l = self.mv[b].root as usize; let o = self.mv[l]; if o.fixed != 0 { return; } let (dv, dw) = (mul(j, o.v[3]), tab(&o.i, cross(sub(x, v3(o.p)), j)));
+        for m in self.mv[1..].iter_mut() { if m.on == 0 || m.root as usize != l { continue; } let v = add(dv, cross(dw, sub(v3(m.p), v3(o.p)))); for a in 0..3 { m.v[a] += v[a]; m.w[a] += dw[a]; } }
+        if l >= ICE0 { for i in 0..self.n { if self.pk[i] == ICE && self.pl[i] as usize == l { let v = add(dv, cross(dw, sub(v3(self.px[i]), v3(o.p)))); for a in 0..3 { self.pv[i][a] += v[a]; } } } }
+    }
     /// Call 1. Where things and pieces of ice meet the walls, the still world and one another.
     pub fn meet(&mut self) {
         self.hits.clear();

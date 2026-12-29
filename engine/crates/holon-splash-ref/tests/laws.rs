@@ -41,7 +41,7 @@ fn e_the_flow_through_every_cell_is_zero() {
 #[test]
 fn f_heat_and_parcels_are_counted() {
     let mut s = pool([32, 28, 40], 12.); let lay = |s: &mut Splash, z: f32| { s.set_part(SMAX - 1, 0, Part { a: [22., 14., z], kind: 1, b: [4., 4., 3.], r: 0.5 }); s.fill(ICE, 40, 250., 0.) }; lay(&mut s, 13.); s.set_part(SMAX - 1, 0, Part { a: [64., 64., 8.], kind: 1, b: [64., 64., 6.], r: 0. }); s.fill(WATER, 0, 300., 0.3);
-    let b = ball(&mut s, 2.5, 8.9, [10., 14., 20.]); s.warm_thing(b, s.mv[b].w[3] * 8. * 500. * HU, 1400., 1e5); s.tool(0, [24., 8., 13.], 2.5, -4e6, 240., 240., 41);
+    let b = ball(&mut s, 2.5, 8.9, [10., 14., 20.]); s.mv[b].s[0] = 500.; s.warm_thing(b, s.mv[b].w[3] * 8. * 500. * HU, 1400., 1e5); s.tool(0, [24., 8., 13.], 2.5, -4e6, 240., 240., 41);
     for f in 0..240 { if f % 3 == 0 { s.pour(20, [6., 6., 30.], 1.5, [0., 0., -20.], 340.); s.drain(10, [28., 24., 3.], 3.); } for k in 0..STEPS { s.call(k, DT); assert_eq!(s.owed(), 0, "after call {k} of step {f}"); } let b = &s.books; assert_eq!(s.n as i64, b.n_put - b.n_lost - b.n_sky - b.n_drain); }
     println!("ice {}, steam {}, poured {}, drained {}, gone to the sky {}, all heat counted", s.nice, s.nsteam, s.books.n_put, s.books.n_drain, s.books.n_sky); assert!(s.nsteam > 0 && s.books.n_drain > 100 && s.nice > 1000);
 }
@@ -62,4 +62,14 @@ fn h_ice_floats_breaks_melts_and_lifts() {
     let mut s = pool([32, 32, 30], 12.); let b = ball(&mut s, 1.1, 8.9, [16., 16., 5.]); s.mv[b].s[0] = 98.; s.warm_thing(b, s.mv[b].w[3] * 8. * 444. * HU, 270., 0.); s.fill(WATER, 0, 276., 0.3); for f in 0..240 { let a = f as f32 / 6.; s.tool(0, [16. + 2.4 * a.cos(), 16. + 2.4 * a.sin(), 5. + (f % 60) as f32 / 15.], 3., -4e6, 240., 240., 40); s.step(DT); } s.tools[0] = Tool::default(); for _ in 0..180 { s.step(DT); } println!("a nickel ball in {} parcels of ice lies {:.1} cells over the floor", s.mv[40].np, s.mv[b].p[2] - 2.); assert!(s.mv[b].root == 40 && s.mv[b].p[2] > 5.);
 }
 #[test]
-fn i_the_same_calls_give_the_same_bits() { let run = |seed: u32| { let mut s = pool([24, 24, 28], 10.); s.rng = seed; let b = ball(&mut s, 2., 8.9, [12., 12., 20.]); s.warm_thing(b, s.mv[b].w[3] * 8. * 500. * HU, 1300., 0.); s.fill(WATER, 0, 300., 0.3); for _ in 0..90 { s.step(DT); } sha::sha256(&s.bytes()) }; let (a, b, c) = (run(7), run(7), run(8)); assert_eq!(a, b); assert_ne!(a, c); }
+fn i_the_same_calls_give_the_same_bits() { let run = |seed: u32| { let mut s = pool([24, 24, 28], 10.); s.rng = seed; let b = ball(&mut s, 2., 8.9, [12., 12., 20.]); s.mv[b].s[0] = 320.; s.warm_thing(b, s.mv[b].w[3] * 8. * 500. * HU, 1300., 0.); s.fill(WATER, 0, 300., 0.3); for _ in 0..90 { s.step(DT); } sha::sha256(&s.bytes()) }; let (a, b, c) = (run(7), run(7), run(8)); assert_eq!(a, b); assert_ne!(a, c); }
+#[test]
+fn j_a_push_is_kept() {
+    // on a thing, and on a piece of ice with a thing frozen in: the whole gets the push and its turning, no more and no less
+    let sums = |s: &Splash, l: usize| { let (mut p, mut t) = ([0f64; 3], [0f64; 3]); let add = |p: &mut [f64; 3], t: &mut [f64; 3], m: f64, x: [f32; 4], v: [f32; 4]| { let (x, v) = ([x[0] as f64, x[1] as f64, x[2] as f64], [v[0] as f64, v[1] as f64, v[2] as f64]); for a in 0..3 { p[a] += m * v[a]; t[a] += m * (x[(a + 1) % 3] * v[(a + 2) % 3] - x[(a + 2) % 3] * v[(a + 1) % 3]); } }; if l >= ICE0 { for i in 0..s.n { if s.pl[i] as usize == l { add(&mut p, &mut t, s.v0 as f64, s.px[i], s.pv[i]); } } } for b in 1..ICE0 { let m = &s.mv[b]; if m.on != 0 && m.root as usize == l { add(&mut p, &mut t, m.w[3] as f64, m.p, m.v); for a in 0..3 { t[a] += m.ib[a] as f64 * m.w[a] as f64; } } } (p, t) };
+    for ice in [false, true] {
+        let mut s = Splash::new(32, 32, 32, 63, 8).unwrap(); s.set_pull([0.; 4], 0.); s.lay(); let b = ball(&mut s, 1.5, 8.9, [16.5, 16., 16.]); if ice { s.set_part(SMAX - 1, 0, Part { a: [16., 16., 16.], kind: 1, b: [6., 4., 3.], r: 0. }); s.fill(ICE, 40, 250., 0.); s.mv[b].root = 40; } let l = if ice { 40 } else { b }; s.call(0, DT); let (p, t) = sums(&s, l); let (x, j) = ([20f32, 15., 17.], [900f32, -500., 700.]); s.shove(b, x, j); let (q, u) = sums(&s, l);
+        let want = [x[1] as f64 * j[2] as f64 - x[2] as f64 * j[1] as f64, x[2] as f64 * j[0] as f64 - x[0] as f64 * j[2] as f64, x[0] as f64 * j[1] as f64 - x[1] as f64 * j[0] as f64]; println!("ice {ice}: pushed {:?}, asked {j:?}; turned {:?}, asked {want:?}", [q[0] - p[0], q[1] - p[1], q[2] - p[2]], [u[0] - t[0], u[1] - t[1], u[2] - t[2]]);
+        for a in 0..3 { assert!((q[a] - p[a] - j[a] as f64).abs() < 1., "push"); assert!((u[a] - t[a] - want[a]).abs() < if ice { 700. } else { 3. }, "turning"); } // ice: its parcels' own small turning is in its table and not in this sum
+    }
+}

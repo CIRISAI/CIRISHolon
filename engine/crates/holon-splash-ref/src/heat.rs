@@ -8,6 +8,8 @@ pub const BOIL: [[f32; 2]; 12] = [[-1e9, 6.], [-130., 6.], [-100., 1.], [0., 1.]
 pub fn boil(s: f32) -> f32 { let mut k = 1; while k < 11 && s >= BOIL[k][0] { k += 1; } let (a, b) = (BOIL[k - 1], BOIL[k]); a[1] + (b[1] - a[1]) * ((s - a[0]) / (b[0] - a[0])) }
 /// The share of a hot skin's heat that goes straight to steam.
 pub fn film(s: f32) -> f32 { cl((s - 60.) * (1. / 140.), 0., 1.) * 0.6 }
+/// The most heat a cell gives each of its parcels at once.
+pub const MOST: i64 = 250_000_000;
 /// How deep a thing's heat reaches into the water round it, in cells.
 pub const SKIN: f32 = 0.8;
 
@@ -32,19 +34,20 @@ impl Splash {
         for r in 0..nr { for c in self.warm_span(r) { if self.cn[c] > 0 { self.ts[c] /= self.cn[c] as f32; } } }
         let (uc, ua, ta) = (self.law[UC] * hdt, self.law[UA] * hdt, self.law[TA]);
         for r in 0..nr { for c in self.warm_span(r) { if self.cn[c] == 0 { continue; } let t = self.ts[c]; let mut open = 0; for (s, d) in [(0, c - 1), (1, c + 1), (0, c - nx), (1, c + nx), (0, c - sz), (1, c + sz)] { if self.cn[d] == 0 { if self.ty[d] != 2 { open += 1; } } else if s == 1 { let q = ((self.ts[d] - t) * uc) as i32 as i64; self.hq[c] += q; self.hq[d] -= q; } } if open > 0 { let q = (((ta - t) * ua) * open as f32) as i32 as i64; self.hq[c] += q; self.books.air -= q; } } }
-        for r in 0..nr { for c in self.warm_span(r) { if self.cn[c] > 0 { let n = self.cn[c] as i64; let q = self.hq[c] / n; self.hs[c] = q as i32; self.hq[c] -= q * n; } } }
-        let mut tb = [0f32; ICE0]; for b in 1..ICE0 { let m = &mut self.mv[b]; m.u = [0; 4]; m.fizz = 0.; if m.on != 0 && m.cap > 0. { tb[b] = Splash::thing_temp(m); } }
+        for r in 0..nr { for c in self.warm_span(r) { if self.cn[c] > 0 { let n = self.cn[c] as i64; let q = (self.hq[c] / n).clamp(-MOST, MOST); self.hs[c] = q as i32; self.hq[c] -= q * n; } } } // what a parcel cannot take at once waits in the cell
         let (mix, ut, uti, tbo, usw, usa) = (self.law[MIX] * hdt, self.law[UT] * hdt, self.law[UTI], self.law[TB], self.law[USW] * hdt, (self.law[USA] * hdt) as i32); self.hot = 0;
+        let mut tb = [0f32; ICE0]; for b in 1..ICE0 { let m = &mut self.mv[b]; m.u = [0; 4]; m.fizz = 0.; if m.on != 0 && m.cap > 0. { tb[b] = Splash::thing_temp(m); } }
         for i in 0..self.n {
             let c = self.cell(self.px[i]); let t = self.pt[i];
             if self.pk[i] == STEAM { let wet = self.cn[c] > 0; let q = if wet { (((t - self.ts[c]) * usw) as i32).max(0) } else { usa }; self.ph[i] -= q; if wet { self.hq[c] += q as i64; } else { self.books.air += q as i64; } continue; }
             let q = ((self.ts[c] - t) * mix) as i32; self.hq[c] -= q as i64; let mut h = self.ph[i] + (self.hs[c] + q); let ice = self.pk[i] == ICE;
             for b in self.nm[c] { let b = b as usize; if b == 0 || self.mv[b].on == 0 { continue; } let d = self.gap(b, v3(self.px[i])).0; if d > SKIN { continue; }
                 let m = &mut self.mv[b]; if ice { m.u[0] += 1; let l = self.pl[i] as i32; if l != 0 { if m.u[3] == 0 { m.u[2] = l; m.u[3] = 1; } else if m.u[2] == l { m.u[3] += 1; } else { m.u[3] -= 1; } } } else { m.u[1] += 1; }
-                if m.cap <= 0. { continue; } let s = tb[b] - tbo; let q = (((tb[b] - t) * ut) * if ice { uti } else { boil(s) }) as i32; let k = if ice || s <= 60. { 0 } else { (q as f32 * film(s)) as i32 }; m.heat -= q as i64; m.bank += k as i64; h += q - k; }
+                if m.cap <= 0. { continue; } let s = tb[b] - tbo; // it trades at its temperature of this moment, so that a light one cannot overshoot
+                let w = ut * if ice { uti } else { boil(s) }; let q = ((Splash::thing_temp(m) - t) * (w / (1. + w / m.cap))) as i32; let k = if ice || s <= 60. { 0 } else { (q as f32 * film(s)) as i32 }; m.heat -= q as i64; m.bank += k as i64; h += q - k; }
             self.ph[i] = h; if h > self.hb { self.hot = 1; }
         }
-        for b in 1..ICE0 { let m = &mut self.mv[b]; if m.on == 0 || m.cap <= 0. || m.air <= 0. { continue; } let t = tb[b]; let k = (((t - ta) * (1. + self.law[GLOW] * ((t * t) * t))) * (1. - m.wet)) * (m.air * dt); let q = k as i64; m.heat -= q; self.books.air += q; }
+        for b in 1..ICE0 { let m = &mut self.mv[b]; if m.on == 0 || m.cap <= 0. || m.air <= 0. { continue; } let t = tb[b]; let w = ((1. + self.law[GLOW] * ((t * t) * t)) * (1. - m.wet)) * (m.air * dt); let q = ((t - ta) * (w / (1. + w / m.cap))) as i64; m.heat -= q; self.books.air += q; }
     }
     /// The stretch of row `r` that holds heat.
     #[inline(always)] fn warm_span(&self, r: usize) -> std::ops::Range<usize> { let a = self.nx * r; if self.hr[r] == 0 { a..a } else { a + self.hl[r] as usize..a + self.hr[r] as usize } }
@@ -54,9 +57,9 @@ impl Splash {
         if self.frame & 1 != 0 { return; }
         let (lm, lv, hb) = (self.lm, self.lv, self.hb); let froze = -(lm / 10) * 9; let thaw = -(lm / 10); let steam = self.law[law::STEAMV];
         if self.hot != 0 {
-            // a cell boils when what its parcels hold above the boil makes a whole parcel of steam: one goes, the others pay
+            // a parcel that holds enough goes by itself; else a cell boils when what its parcels hold above the boil makes a whole parcel of steam: one goes, the others pay
             for r in 0..self.ny * self.nz { for c in self.warm_span(r) { self.ex[c] = 0; } }
-            for i in 0..self.n { if self.pk[i] != STEAM && self.ph[i] > hb { let c = self.cell(self.px[i]); self.ex[c] += (self.ph[i] - hb) as i64; } }
+            for i in 0..self.n { if self.pk[i] == STEAM || self.ph[i] <= hb { continue; } let own = self.ph[i] - hb; if own >= lv { self.pk[i] = STEAM; self.pl[i] = 0; self.px[i][3] = steam; } else { let c = self.cell(self.px[i]); self.ex[c] += own as i64; } }
             for i in 0..self.n { if self.pk[i] == STEAM || self.ph[i] <= hb { continue; } let c = self.cell(self.px[i]); if self.ex[c] >= lv as i64 { self.ex[c] = -((lv - (self.ph[i] - hb)) as i64); self.ph[i] = hb + lv; self.pk[i] = STEAM; self.pl[i] = 0; self.px[i][3] = steam; } }
             for i in 0..self.n { if self.pk[i] == STEAM || self.ph[i] <= hb { continue; } let c = self.cell(self.px[i]); let q = self.ex[c]; if q < 0 { let g = ((self.ph[i] - hb) as i64).min(-q); self.ph[i] -= g as i32; self.ex[c] = q + g; } }
         }

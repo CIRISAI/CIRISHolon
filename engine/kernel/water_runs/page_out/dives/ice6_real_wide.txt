@@ -1,0 +1,11 @@
+green wide, real: the scene ice6 at 108 s: 100.0% ice, 305.0 to 305.9 K between faces at 305 K
+green wide, real water: the dive into the ice of the scene ice6 ends in 1080 atoms' worth of molecules, moved by the page's model, at level 23.22
+      z-size: 2.28 nm wide
+      z-eng: 360 molecules of ice VI · moved by a model
+      z-what: The picture shows a part of the cube 2.28 nm wide and 2.28 nm tall, around the ice (column 8, row 8, layer 1 of 15 from the floor). It is drawn by the kernel's heat clock: the module kernel_s5t.wasm, 80,704 bytes, checked on this page against the digest the repository's gates hold. The view is 27 cells across, each 1.86 nm wide. That is level 2 of the kernel's mesh; level 2 is its finest. The mesh keeps 20,255 cells for the whole cube, and the page has had it placed 19 times. The ice at this pressure is ice VI, so the clock is given that ice's own numbers for heat, read from the cube's sheet of water's phases: it melts at 313.6 K here.
+      m-what: 360 molecules of ice VI in a box 1.86 by 1.86 by 2.28 nm. Every atom is drawn: 360 red oxygens and 720 white hydrogens. They stand for the ice in the heat clock's finest cell at the middle of the view. That cell is 1.86 nm wide and at 305.0 K (32 °C). The cube's cell around it (column 8, row 8, layer 1 of 15 from the floor) is under 12.1k atm, and its ice weighs 1,367 kg/m³. The molecules are run at that temperature and that weight.
+      m-num: The crystal, checked over the last 0.8 ps (so far): 360 of 360 oxygens are on their crystal sites, and 719 of 720 hydrogens point at the same neighbour as at the start. Hydrogen bonds each molecule has now: 3.83 (4 in a perfect crystal). Their own temperature now: 315 K (so few molecules swing some kelvins around the cell's). Time shown so far: 0.77 ps.
+      m-clock: One second on your screen is 0.16 picoseconds here (asked 1.00; this device gives 0.16). Time runs 6.3 trillion times slower than real time. At this pace one second of the cube would take 200,000 years to watch. The model of water is TIP4P/2005: each molecule is stiff, and they move by Newton's law in steps of 2 femtoseconds.
+      mol-say: You are zoomed in, and the cube's clock stands still. Tap Whole cube, or zoom out, to go back.
+green wide, real: the cube's ledgers 0 0 0 0 0; 0 errors 
+all green

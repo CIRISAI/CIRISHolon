@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Remark 2.39 (Superpartners)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 911, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at e541c86f, line 913, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 911, {#rem:2.39}"
+     "at": "line 913, {#rem:2.39}"
     }
    },
    "how": "the paper states it (Remark 2.39, mark none)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "STEELMAN.md",
      "at": "the document"
     }

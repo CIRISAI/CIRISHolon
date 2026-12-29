@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "rows.read.use.c19.goal",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "rows.read.goal"
+ },
+ "task": "C19",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "Until it is proved, which rows the engine's reader takes with the spine's parity is seen in floating point and not shown. Proved, it is first order: the rows on the beat at the reader's own angle stay a run owed."
+}

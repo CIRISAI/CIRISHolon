@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 2.1 (Top speed)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 301, draft for the research lead of 2026-12-19, not posted. 4 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at e541c86f, line 303, draft for the research lead of 2026-12-19, not posted. 4 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 301, {#thm:2.1}"
+     "at": "line 303, {#thm:2.1}"
     }
    },
    "how": "the paper states it (Theorem 2.1, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "lean/CIRISHolon/StraightLine.lean",
      "at": "step1_one_cell_per_frame, line 417 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "lean/CIRISHolon/OneRule.lean",
      "at": "frame_oneRule, line 37 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "lean/CIRISHolon/OneRule.lean",
      "at": "oneRule_sharp, line 47 (theorem)"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "lean/CIRISHolon/OneRule.lean",
      "at": "step1_iff_oneRule, line 51 (theorem)"
     }

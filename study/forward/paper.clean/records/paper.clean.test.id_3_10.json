@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.10 (The walk's reader)"
  },
- "when": "WHAT: the difference of light's price and the electron's on that reader's carrier, computed with the carriers as hypotheses. CONFIRMS: the difference of light's price and the electron's, computed on the kept reader's carrier with the carriers as hypotheses, is the one the reading requires. KILLS: on that carrier at full strength light's one-loop price and the electron's differ by more than 2e-5, or light's price on the reader's two branches differs by more than 2e-5. DECIDED BY: the difference of the two prices on the reader's carrier. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 3a844f13, line 996; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
+ "when": "WHAT: the difference of light's price and the electron's on that reader's carrier, computed with the carriers as hypotheses. CONFIRMS: the difference of light's price and the electron's, computed on the kept reader's carrier with the carriers as hypotheses, is the one the reading requires. KILLS: on that carrier at full strength light's one-loop price and the electron's differ by more than 2e-5, or light's price on the reader's two branches differs by more than 2e-5. DECIDED BY: the difference of the two prices on the reader's carrier. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at e541c86f, line 998; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "3a844f1363ffaa66820e2ba5c54bde46c0f778d7",
+     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 996, {#id:3.10}"
+     "at": "line 998, {#id:3.10}"
     }
    },
    "how": "the paper states the result and the test that decides it (Identification 3.10)"

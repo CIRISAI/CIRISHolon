@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.goal.qualifies.words_read_rows",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.goal"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "words.read.rows"
+ },
+ "because": "That record reads the term against the beat's sign and finds the third pair's other member. The spine's parity is the frame's phase, and the two part at the third rows."
+}

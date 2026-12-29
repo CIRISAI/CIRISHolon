@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.record_owed.tests.paper_clean_id_3_7",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.record_owed"
+ },
+ "relation": "tests",
+ "to": {
+  "record": "paper.clean.id.3_7"
+ },
+ "because": "The rule's rows read on the beat by the engine's reader at its own angle."
+}

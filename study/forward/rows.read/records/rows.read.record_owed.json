@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.record_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "Does the engine's reader, at its own angle of π/60 a hop over the whole beat, keep on the rule's rows the sign that first order gives, and what does it read at the other momenta with a row's speed along the read?",
+ "about": {
+  "what": "model",
+  "name": "the engine's reader's record on the rule's rows, at its own angle"
+ },
+ "when": "First order has the sign on every row (rows.read.table). On the third pair and the rest row the first-order turn is small against what the later orders can add over a quarter turn, so first order does not fix the sign there; on the fast pair it does. At first order, with the directions and the signs turned, the read is on at three of the third pair's twelve momenta and at six of the rest row's twelve (rows.read.recount). No read on the kernel is on record. A stake for it is drafted and not frozen (conformance/unify/NU_ROWS_KEPT1_STAKE.md, on its own branch). Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "rows.read.table"
+   },
+   "how": "first order on the rows"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "rows.read.recount"
+   },
+   "how": "first order at a row's turned momenta"
+  }
+ ],
+ "wrong_if": "A record holds the engine's reader's own record for a walker at each of the rule's rows.",
+ "decided_by": "A registered read on the kernel of the reader's record at the rows and at the momenta of their speeds, its branches fixed before it is run."
+}

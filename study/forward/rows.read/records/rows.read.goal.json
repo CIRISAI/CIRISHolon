@@ -1,0 +1,71 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.goal",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T04:14:05+00:00",
+ "says": "Does the engine's reader, kept across the beat and turned after every hop about colour's axis, when it is read against one frame's own phase, take exactly the three rows that the neutrino rule gives the masses 1, 4 and 12 + 6√3, and still give the sixteen states beside their corners as one family of the Standard Model?",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/RowRead.lean, its statements as written before their proofs"
+ },
+ "when": "The form of the read is fixed here, before the proof. The parity is the frame's phase, as the spine has it at a corner (Forced.corner_phase, Forced.odd_iff_phase, Forced.forced_iff_phase): even where the cosine of the frame's phase, cos k0 cos k1 cos k2, is not negative. The direction is the kept reader's term (CornerRead.keptTerm), first order in the read's angle. The read is on where the two differ. This form was chosen after the term's values on the rows were seen. words.read.rows holds them, −0.75 and +0.129 on the third pair, and says that the read which takes the beat's sign for the parity (CornerRead.weakKept) gives the third pair's other member. The frame's phase and the beat's sign are one beside every corner and part at the third rows, where their cosines are 1/2 and −(1 + 2√2)/4. Seen before this was written, in floating point, by working programs that are not in the repository: every statement of the file. The kept term on the five rows is 13.8582, −13.8582, −3, −0.75 and 0.128680, and the read is on at fastAgainst, rest and thirdWith. The two parities are equal beside all eight corners at steps up to 0.2 along colour's axis and first differ at a step of 0.3075. With the directions turned the frame's cosine and the kept term are the same at 20,000 random momenta, to 1.1e-16 and 2.5e-14. The beat's cosine at a momentum and at its opposite differ by 2 sin k0 sin k1 sin k2 (1 − cos k0 cos k1 cos k2)² to 1.6e-15. At 7,866 of 20,000 random momenta the frame's phase and the beat's sign have different parity. Of the third pair's twelve momenta the read is on at three, the row at +π/4 and its two turned copies; of the rest row's twelve it is on at six. The question says nothing past first order: the reader's record at its own angle of π/60 is a run owed (conformance/unify/NU_ROWS_KEPT1_STAKE.md, a draft on its own branch). It says nothing of the speeds that give the rows their masses, which are one frame's (NuPass.rule_is_dwell_sq), and nothing of the beat's other 28 nodes. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "76df2facfdef59e5a54d7c8cc45dcd860f565a658fdbd802b7a1ba0d58408410"
+    },
+    "at": "CIRISAI/CIRISHolon 74189f2226c1611fe6114e63cb352c8a5a8b03fe lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "the statements, each with its proof open: frame_phase_one, frameEven_corner, frame_backward, beat_backward, frameEven_opposite, frameEven_turned, beat_hand, beat_sign_opposite, frameEven_beside, weakFrame_beside, weakFrame_at, frameL_beside, frame_sixteen_below, frame_sixteen_above, keptTerm_rows, frameEven_rows, weakFrame_table, beat_sign_other_member, keptTerm_rotations, beat_re_turned, keptTerm_turned, weakFrame_turned and weakRead_names_an_axis"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the kept reader's term"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.rows"
+   },
+   "how": "the term's values on the rule's five rows, read with the beat's sign"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.sixteen"
+   },
+   "how": "the sixteen read beside their corners"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the engine's reader"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.lemma.2_16"
+   },
+   "how": "the rule and its rows"
+  }
+ ],
+ "wrong_if": "Lean refuses one of the statements as it is written at this commit, or one of them has to be changed to be proved.",
+ "decided_by": "lean/CIRISHolon/RowRead.lean checked whole with no sorry and the three standard axioms, these statements unchanged: frame_phase_one, frameEven_corner, frame_backward, beat_backward, frameEven_opposite, frameEven_turned, beat_hand, beat_sign_opposite, frameEven_beside, weakFrame_beside, weakFrame_at, frameL_beside, frame_sixteen_below, frame_sixteen_above, keptTerm_rows, frameEven_rows, weakFrame_table, beat_sign_other_member, keptTerm_rotations, beat_re_turned, keptTerm_turned, weakFrame_turned and weakRead_names_an_axis.",
+ "native": {
+  "id": "weakFrame_table",
+  "label": "CIRISHolon.RowRead"
+ }
+}

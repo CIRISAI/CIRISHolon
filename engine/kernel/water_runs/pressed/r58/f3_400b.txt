@@ -1,1 +1,5 @@
 f3_400b: front, 1176 waters, 400 K, 3.5 GPa, a 3.32, 7 x 7 x 12, seed 6, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 3.665 sides NaN GPa  middle 1.4836 layers 1.4640 g/cm3  height 42.466 A  -39.859 kJ/mol  403.8 K  order 0.78 0.90 0.93 0.92 0.80 0.29 0.07 0.08 0.10 0.12  315 s
+   2.0 ps  walls 3.507 sides NaN GPa  middle 1.4527 layers 1.4472 g/cm3  height 42.093 A  -40.442 kJ/mol  399.2 K  order 0.72 0.91 0.91 0.90 0.81 0.37 0.14 0.14 0.08 0.14  366 s
+   3.0 ps  walls 3.468 sides NaN GPa  middle 1.4650 layers 1.4523 g/cm3  height 41.727 A  -40.514 kJ/mol  401.0 K  order 0.67 0.89 0.92 0.91 0.79 0.30 0.12 0.11 0.08 0.08  416 s
+   4.0 ps  walls 3.436 sides NaN GPa  middle 1.4895 layers 1.4605 g/cm3  height 41.535 A  -40.500 kJ/mol  401.2 K  order 0.67 0.88 0.90 0.90 0.86 0.39 0.12 0.06 0.07 0.09  467 s

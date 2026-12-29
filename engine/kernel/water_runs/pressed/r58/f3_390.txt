@@ -1,1 +1,5 @@
 f3_390: front, 1176 waters, 390 K, 3.5 GPa, a 3.32, 7 x 7 x 12, seed 5, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 3.643 sides NaN GPa  middle 1.4776 layers 1.4568 g/cm3  height 42.456 A  -40.064 kJ/mol  390.7 K  order 0.62 0.89 0.91 0.90 0.79 0.39 0.11 0.10 0.13 0.10  323 s
+   2.0 ps  walls 3.456 sides NaN GPa  middle 1.4481 layers 1.4422 g/cm3  height 42.238 A  -40.532 kJ/mol  394.7 K  order 0.57 0.87 0.90 0.91 0.82 0.46 0.22 0.07 0.08 0.15  376 s
+   3.0 ps  walls 3.480 sides NaN GPa  middle 1.4811 layers 1.4481 g/cm3  height 41.819 A  -40.753 kJ/mol  388.8 K  order 0.55 0.87 0.91 0.91 0.82 0.51 0.15 0.09 0.14 0.11  426 s
+   4.0 ps  walls 3.456 sides NaN GPa  middle 1.5153 layers 1.4520 g/cm3  height 41.564 A  -40.898 kJ/mol  388.8 K  order 0.59 0.91 0.91 0.91 0.80 0.43 0.12 0.08 0.07 0.13  479 s

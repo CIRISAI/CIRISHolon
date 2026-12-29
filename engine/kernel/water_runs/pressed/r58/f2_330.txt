@@ -1,1 +1,5 @@
 f2_330: front, 1176 waters, 330 K, 2.5 GPa, a 3.37, 7 x 7 x 12, seed 4, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 2.587 sides NaN GPa  middle 1.4341 layers 1.4249 g/cm3  height 42.546 A  -42.017 kJ/mol  332.9 K  order 0.64 0.91 0.92 0.89 0.71 0.17 0.10 0.11 0.13 0.07  311 s
+   2.0 ps  walls 2.452 sides NaN GPa  middle 1.4133 layers 1.4156 g/cm3  height 42.417 A  -42.863 kJ/mol  330.0 K  order 0.56 0.89 0.92 0.90 0.75 0.21 0.13 0.18 0.07 0.08  360 s
+   3.0 ps  walls 2.543 sides NaN GPa  middle 1.4091 layers 1.4107 g/cm3  height 42.296 A  -42.944 kJ/mol  328.5 K  order 0.55 0.87 0.92 0.91 0.80 0.24 0.10 0.10 0.16 0.06  407 s
+   4.0 ps  walls 2.421 sides NaN GPa  middle 1.4193 layers 1.4125 g/cm3  height 42.054 A  -43.080 kJ/mol  329.6 K  order 0.55 0.87 0.92 0.91 0.79 0.26 0.05 0.14 0.13 0.13  456 s

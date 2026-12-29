@@ -1,0 +1,4 @@
+v_u0.5_5 vii 480 5.07 12 3.32 7 6 5 --u 0.5 --copies 8 --settle 2 --still 3
+v_u0.5_6 vii 480 5.07 12 3.32 7 6 6 --u 0.5 --copies 8 --settle 2 --still 3
+l_u0.5_5 liquid 480 5.07 12 3.32 7 6 5 --u 0.5 --copies 8 --settle 5 --still 3
+l_u0.5_6 liquid 480 5.07 12 3.32 7 6 6 --u 0.5 --copies 8 --settle 5 --still 3

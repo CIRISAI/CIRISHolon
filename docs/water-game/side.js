@@ -28,7 +28,7 @@ export class Side {
     if (!k.w_begin(nx, ny, nz, w.shut, this.parcels)) throw new Error('This world does not fit the kernel.'); this.water_is(water);
     NAMES.forEach((n, s) => SHAPES[n].parts.forEach((p, i) => { const c = MEASURED[n].middle; k.w_part(s, i, p.b ? 1 : 0, p.a[0] - c[0], p.a[1] - c[1], p.a[2] - c[2], ...(p.b || [0, 0, 0]), p.r); }));
     if (w.pull) { this.down = null; k.w_pull(...w.pull.middle, w.pull.radius, w.pull.strength); } else { this.down = [0, 0, -98]; k.w_pull(0, 0, -98, 0, 0); }
-    this.air(w.air); for (const p of w.still) k.w_world(p.b ? 1 : 0, ...p.a, ...(p.b || [0, 0, 0]), p.r); k.w_lay();
+    this.air(w.air); for (const p of w.still) if (k.w_world(p.way ? 2 : p.b ? 1 : 0, ...p.a, ...(p.way || p.b || [0, 0, 0]), p.r || 0) < 0) throw new Error('This world has too many still solids.'); k.w_lay();
     this.things = new Map(); this.order = []; this.label = ICE0 + 14; this.tool = null; this.grab = null; this.flying = []; this.noises = []; this.wall = 0; this.waves = []; this.frame = 0; this.age = 0; this.dt = STEP; this.met = new Map();
     this.lost = 0; this.steam = 0; this.liquid = 0; this.quenched = 0; this.blows = 0; this.thrown = 0; this.done = new Set(); this.now = {}; this.marks = new Map(); this.tops = []; this.loud = 0;
     if (w.wall) { const [x0, y0, , y1] = w.inside, at = this.home = x0 === 2 ? 2 : x0 + w.wall.thick + 0.1, high = w.shut === 16 ? w.wall.tall / 2 : nz; const b = k.w_thing(13, 1, 200, 1e4, 1e6, 1e6, 1e6, 1e6, 0.2, 0.2, at, (y0 + y1) / 2, w.shut === 16 ? 2 + high : nz / 2, 0, 0, 0); k.w_part(13, 0, 1, 0, 0, 0, w.wall.thick, w.shut === 16 ? (y1 - y0) / 2 - 0.1 : ny, high, 0.1); k.w_drive(b, 1, 0, 0, 0, 0, 0, 0); this.wall = b; }
@@ -144,7 +144,9 @@ export class Side {
       if (t.peak > 1000 && T < 373 && !t.cooled) { t.cooled = true; this.quenched++; } t.peak = Math.max(t.peak, T); t.p = p; t.v = v; t.wet = wet; t.T = T;
       const lim = this.world.open ? 60 : 12; if (p.some((c, a) => !(c > -lim && c < this.grid[a] + lim))) this.lose(t.b);
     }
-    const nh = k.w_num(4); for (let i = 0; i < nh; i++) { const q = 20 * i, v = -this.hits[q + 13]; if (v < 7) continue; const a = this.hitsI[q + 16], b = this.hitsI[q + 17], id = a * 64 + b, last = this.met.get(id) || -99; if (this.frame - last < 7) continue; this.met.set(id, this.frame); const o = this.things.get(a) || this.things.get(b), ice = a >= ICE0 || b >= ICE0; this.noises.push({ what: ice ? 'chink' : 'knock', of: o ? o.kind.of : 'ice', loud: Math.min(1, v / 90), size: o ? o.scale : 2, x: [this.hits[q], this.hits[q + 1], this.hits[q + 2]] }); }
+    // sand, snow and grass give way, so what rolls on them comes to rest
+    const nh = k.w_num(4), soft = this.world.soft ? this.world.soft ** (this.dt / STEP) : 1; for (let i = 0; i < nh && soft < 1; i++) { const a = this.hitsI[20 * i + 16]; if (this.hitsI[20 * i + 17] === 0 && this.things.has(a) && !this.I[96 * a + 57]) for (let l = 8; l < 11; l++) F[96 * a + l] *= soft; }
+    for (let i = 0; i < nh; i++) { const q = 20 * i, v = -this.hits[q + 13]; if (v < 7) continue; const a = this.hitsI[q + 16], b = this.hitsI[q + 17], id = a * 64 + b, last = this.met.get(id) || -99; if (this.frame - last < 7) continue; this.met.set(id, this.frame); const o = this.things.get(a) || this.things.get(b), ice = a >= ICE0 || b >= ICE0; this.noises.push({ what: ice ? 'chink' : 'knock', of: o ? o.kind.of : 'ice', loud: Math.min(1, v / 90), size: o ? o.scale : 2, x: [this.hits[q], this.hits[q + 1], this.hits[q + 2]] }); }
     const nb = k.w_num(6); for (let i = 0; i < nb; i++) { this.blows++; this.noises.push({ what: 'crack', loud: Math.min(1, Math.sqrt(this.blowsF[8 * i + 3] / 4e5)), x: [this.blowsF[8 * i], this.blowsF[8 * i + 1], this.blowsF[8 * i + 2]] }); }
     if (fizz) this.noises.push({ what: 'hiss', loud: Math.min(1, fizz / 25) });
     this.lost = Number(this.books[6]); this.steam = k.w_num(9);
@@ -189,6 +191,6 @@ const SEA_UNDER = w => w.pull.radius + 0.8;
 function from_up(u) { if (u[2] < -0.9999) return [0, 1, 0, 0]; const q = [1 + u[2], -u[1], u[0], 0], l = Math.hypot(...q); return q.map(v => v / l); }
 /// Where a ray meets a ball or a box (1e9: nowhere). `soft` widens it, for thumbs.
 function ray_part(p, o, d, soft = 0) {
-  const e = sub(o, p.a); if (!p.b) { const r = p.r + soft, a = dot(d, d), b = dot(e, d), c = dot(e, e) - r * r, q = b * b - a * c; if (q < 0) return 1e9; const t = (-b - Math.sqrt(q)) / a; return t > 0 ? t : 1e9; }
+  const e = sub(o, p.a); if (p.way) { const n = dot(d, p.way), t = -dot(e, p.way) / n; return n < 0 && t > 0 ? t : 1e9; } if (!p.b) { const r = p.r + soft, a = dot(d, d), b = dot(e, d), c = dot(e, e) - r * r, q = b * b - a * c; if (q < 0) return 1e9; const t = (-b - Math.sqrt(q)) / a; return t > 0 ? t : 1e9; }
   let a = 0, b = 1e9; for (let i = 0; i < 3; i++) { const h = p.b[i] + soft; if (Math.abs(d[i]) < 1e-9) { if (Math.abs(e[i]) > h) return 1e9; continue; } const x = (-h - e[i]) / d[i], y = (h - e[i]) / d[i]; a = Math.max(a, Math.min(x, y)); b = Math.min(b, Math.max(x, y)); } return b > a && a > 0 ? a : 1e9;
 }

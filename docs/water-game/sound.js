@@ -1,6 +1,6 @@
 // Every sound is made here from noise and a few tones when something happens in the water; there are no recordings.
 const MATTER = { // ratios of the tones, how long they ring, the lowest tone of a middle-sized ball
-  nickel: [[1, 2.76, 5.4, 8.9], 0.55, 620], iron: [[1, 2.4, 4.8, 7.7], 0.8, 460], copper: [[1, 2.7, 5.2], 0.6, 560], gold: [[1, 2.5, 4.4], 0.2, 380], granite: [[1, 1.8, 3.1], 0.05, 340], glass: [[1, 2.3, 4.1, 6.2], 0.28, 1500], oak: [[1, 2.2, 3.4], 0.08, 260], cork: [[1, 1.7], 0.035, 330], rubber: [[1, 1.5], 0.09, 120], foam: [[1], 0.04, 150], plastic: [[1, 2.1, 3.3], 0.05, 520], ice: [[1, 1.9, 3.7, 5.8], 0.07, 1900],
+  nickel: [[1, 2.76, 5.4, 8.9], 0.55, 620], iron: [[1, 2.4, 4.8, 7.7], 0.8, 460], gold: [[1, 2.5, 4.4], 0.2, 380], granite: [[1, 1.8, 3.1], 0.05, 340], glass: [[1, 2.3, 4.1, 6.2], 0.28, 1500], oak: [[1, 2.2, 3.4], 0.08, 260], cork: [[1, 1.7], 0.035, 330], rubber: [[1, 1.5], 0.09, 120], foam: [[1], 0.04, 150], plastic: [[1, 2.1, 3.3], 0.05, 520], ice: [[1, 1.9, 3.7, 5.8], 0.07, 1900],
 };
 export class Sound {
   constructor() { this.on = true; this.last = {}; this.busy = 0; }

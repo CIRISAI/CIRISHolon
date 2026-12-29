@@ -1,5 +1,7 @@
 // The worlds: how big, what pulls, what stands still, what is in them at the start, and the dares of each.
+// `soft` is the share of its spin a thing keeps in a step while it lies on the ground: sand, snow and grass give way.
 // `shut` says which sides are closed: 1 -x, 2 +x, 4 -y, 8 +y, 16 the floor. Water that leaves by an open side is gone.
+// A still solid is a ball, a box, or a slope: a point of its skin and the `way` out of it. The kernel holds sixteen.
 // Lengths in cells of 10 cm. `lay(b)` builds a world with the builder of side.js; `each(s)` is asked after every step.
 
 const ball = (x, y, z, r) => ({ a: [x, y, z], r }), box = (x, y, z, i, j, k, r = 0.3) => ({ a: [x, y, z], b: [i, j, k], r });
@@ -9,7 +11,7 @@ const clamp = v => Math.min(1, Math.max(0, v));
 // ---- the water planet
 const MID = [28, 28, 28], SEA = 10.2, TOP = 40.6;
 const planet = {
-  id: 'planet', name: 'Water planet', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: MID, radius: SEA, strength: 62 }, air: 293,
+  id: 'planet', name: 'Water planet', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: MID, radius: SEA, strength: 62 }, air: 293, soft: 0.85,
   view: { at: MID, wide: 14.5, tall: 15.5, turn: [0.35, 0.35], tilt: 0.42, near: 26, most: 120, free: true }, sky: 'space',
   still: [{ ...ball(...MID, 3.6), look: 'core' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass' }],
   first: 'nickel',
@@ -24,7 +26,7 @@ const planet = {
 
 // ---- the ice garden: a snowman, an arch and a swan
 const garden = {
-  id: 'garden', name: 'Ice garden', grid: [44, 60, 46], parcels: 8, air: 268, view: { at: [22, 28, 11], wide: 18.5, tall: 19, turn: [0.24, 0.2], tilt: 0.33, near: 26, most: 130 }, sky: 'dusk', ground: 'snow', shut: 16,
+  id: 'garden', name: 'Ice garden', grid: [44, 60, 46], parcels: 8, air: 268, soft: 0.9, view: { at: [22, 28, 11], wide: 18.5, tall: 19, turn: [0.24, 0.2], tilt: 0.33, near: 26, most: 130 }, sky: 'dusk', ground: 'snow', shut: 16,
   still: [box(22, 2.8, 2.2, 21, 1.4, 1.7, 1.2), box(22, 57.2, 2.2, 21, 1.4, 1.7, 1.2), box(2.8, 30, 2.2, 1.4, 28, 1.7, 1.2), box(41.2, 30, 2.2, 1.4, 28, 1.7, 1.2)].map(p => ({ ...p, look: 'snow' })), first: 'nickel', heat: 1400,
   lay(b) {
     b.thing('coal', [11.5, 19.5, 23.2], { heat: 255 }); b.thing('coal', [13.7, 19.5, 23.2], { heat: 255 }); b.thing('carrot', [12.6, 18.5, 21.9], { heat: 255 });
@@ -54,18 +56,18 @@ const pool = {
 };
 
 // ---- the breaker: deep water, a slope of sand, a shallow reef
-const DEEP = 11.5, SHELF = 2.6, X0 = 32, RAMP = 14, BEACH = 76, RISE = 0.36, ROCKS = [ball(71, 4.2, 11.2, 2.3), ball(74.6, 3.4, 11.2, 1.6)].map(p => ({ ...p, look: 'rock' }));
+const DEEP = 11.5, SHELF = 2.6, X0 = 32, RAMP = 14, BEACH = 76, RISE = 0.36, ROCKS = [ball(71, 4.2, 11.2, 2.3), ball(74.6, 3.4, 11.2, 1.6), box(86, 15.8, 13.6, 2.9, 3.1, 1.5, 0.5)].map(p => ({ ...p, look: 'rock' })); // the last one is what the ice tower stands on
 const breaker = {
-  id: 'breaker', name: 'Breaker', grid: [100, 22, 38], parcels: 4, air: 298, view: { at: [61, 11, 12], wide: 17.5, tall: 15, turn: [0.34, 1.3], tilt: 0.25, near: 26, most: 170 }, sky: 'cove', ground: 'sand', shut: 29, inside: [2, 2, 98, 20], first: 'duck', wall: { thick: 1.5, tall: 17, colour: [0.2, 0.42, 0.56] },
-  still: [box((X0 + RAMP + 100) / 2 + 2, 11, 2 + (DEEP - SHELF) / 2 - 5, (100 - X0 - RAMP) / 2 + 2, 22, (DEEP - SHELF) / 2 + 5, 0.3), ...Array.from({ length: 6 }, (_, i) => { const x = X0 + RAMP * i / 6, h = (DEEP - SHELF) * (i + 0.5) / 6; return box((x + 100) / 2 + 2, 11, 2 + h / 2 - 5, (100 - x) / 2 + 2, 22, h / 2 + 5, 0.8); }), ...Array.from({ length: 11 }, (_, i) => box(BEACH + 2 * i + 15, 11, 2 + DEEP - SHELF + 2 * RISE * (i + 0.5) - 5, 15, 22, 5, 0.6))].map(p => ({ ...p, look: 'none' })).concat(ROCKS),
+  id: 'breaker', name: 'Breaker', grid: [100, 22, 38], parcels: 4, air: 298, soft: 0.8, view: { at: [61, 11, 12], wide: 17.5, tall: 15, turn: [0.34, 1.3], tilt: 0.25, near: 26, most: 170 }, sky: 'cove', ground: 'sand', shut: 29, inside: [2, 2, 98, 20], first: 'duck', wall: { thick: 1.5, tall: 17, colour: [0.2, 0.42, 0.56] },
+  still: [box((X0 + RAMP + 100) / 2 + 2, 11, 2 + (DEEP - SHELF) / 2 - 5, (100 - X0 - RAMP) / 2 + 2, 22, (DEEP - SHELF) / 2 + 5, 0.3), ...Array.from({ length: 6 }, (_, i) => { const x = X0 + RAMP * i / 6, h = (DEEP - SHELF) * (i + 0.5) / 6; return box((x + 100) / 2 + 2, 11, 2 + h / 2 - 5, (100 - x) / 2 + 2, 22, h / 2 + 5, 0.8); }), { a: [BEACH, 11, 2 + DEEP - SHELF], way: [-RISE / Math.hypot(1, RISE), 0, 1 / Math.hypot(1, RISE)] }].map(p => ({ ...p, look: 'none' })).concat(ROCKS),
   // the ground as it is drawn, by the distance along the tank
   profile: [[0, 0], [X0, 0], [X0 + RAMP, DEEP - SHELF], [BEACH, DEEP - SHELF], [BEACH + 22, DEEP - SHELF + 22 * RISE], [108, DEEP - SHELF + 22 * RISE]],
-  lay(b) { b.water(296, box(50, 11, 2 + DEEP / 2, 60, 30, DEEP / 2, 0)); b.thing('duck', [52, 11, 15.6], { size: 0.8 }); b.thing('ring', [60, 7, 15.4], { size: 0.8 }); b.ice(262, false, box(86, 15.8, 18.5, 1.9, 2.1, 4.2, 0.3), box(86, 15.8, 23.3, 2.5, 2.7, 0.9, 0.2)); },
+  lay(b) { b.water(296, box(50, 11, 2 + DEEP / 2, 60, 30, DEEP / 2, 0)); b.thing('duck', [52, 11, 15.6], { size: 0.8 }); b.thing('ring', [60, 7, 15.4], { size: 0.8 }); b.ice(262, false, box(86, 15.8, 19.35, 1.9, 2.1, 4.2, 0.3), box(86, 15.8, 24.15, 2.5, 2.7, 0.9, 0.2)); },
   wave: { stroke: [11, 18], time: [1.1, 1.32] }, refill: [8, 11, 5],
   dares: [
     { id: 'curl', name: 'Make a wave curl over', how: 'Hold Wave for a big one when the water is calm. It goes over where the deep water ends.', test: s => s.curls() / 25 },
     { id: 'surf', name: 'Surf the duck up the beach', how: 'Put it in front of a wave. It has to come to rest on the sand.', test: s => s.best(t => t.kind.id === 'duck' && t.p[0] > BEACH && t.wet < 0.1 && !t.grabbed && t.speed < 3 ? s.held(t, 'surf') : 0) },
-    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'No throwing at it. Hold Wave until the ring is full.', test: s => s.thrown ? 0 : clamp((23.4 - s.top(0)) / 3) },
+    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. No throwing at it.', test: s => s.thrown ? 0 : clamp((24.6 - s.top(0)) / 3) },
   ],
 };
 

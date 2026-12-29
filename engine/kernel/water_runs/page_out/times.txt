@@ -1,1 +1,2 @@
 exit 0 after 101 s: shots/dive_steam.txt
+exit 0 after 331 s: shots/dive_sc.txt

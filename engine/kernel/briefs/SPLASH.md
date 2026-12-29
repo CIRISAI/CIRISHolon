@@ -97,6 +97,8 @@ nickel cools in seconds and not in minutes. The page says so in one line.
 | the first fall of a sunk ball of 2.7 and of 8.9 | 54.2 and 83.6 cells/s² | 52.1 and 82.4: the ball carries half its water with it |
 | the fastest parcel of a pool after 3 s of rest | 0.44 cells/s | 0 |
 | the flow left over in a cell of water, root mean square, at worst in 60 steps | 0.0299 cells/s | 0; the solve stops at 0.03 |
+| a globe of water 5 cells deep round a core of 9, laid off its middle: the time of a swing | 3.06 s | potential flow: 2.95 s |
+| a cap of water let go on that globe: when its crest passes 50, 90 and 150 degrees, and how high it stands at the far side | 0.67, 1.20 and 2.05 s; 1.88 cells, against 0.97 halfway | a ring of waves gathers again at the far side |
 | a hard ball of iron at 15 m/s on a pillar of ice | 13 pieces in 3 blows | |
 | a wave from a wall that moves 1.8 m in 1.32 s, on the breaker's reef | 58 columns that overhang; 3,313 of 37,140 parcels leave at the open beach | |
 | milliseconds a step on one core, the referee compiled to WebAssembly | 23.5 for 98,304 parcels; 15.5 for a planet of 61,696; 4.9 for ice of 22,052 | |
@@ -359,10 +361,10 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 | P7 begun again | the scripts one after another on one instance, last first: the same records |
 | P8 refusals | what B5 refuses gives its number and leaves the state as it was |
 | P9 the cost | a pool of 45,000 parcels with a boat, a raft, a ring and a duck in it takes 6 ms a step or less, on one core of this machine with nothing beside it |
-| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would |
+| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would; six hundred steps of random fingers stop nothing and owe no heat |
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
-test). They stand in `plants8a.json` with the test that convicts each.
+test). They stand in `plants8a.json` with the test that convicts each. The page has thirteen of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 

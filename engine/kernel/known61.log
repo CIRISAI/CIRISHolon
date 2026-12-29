@@ -1,1 +1,4 @@
 known-p1 ccsd: 4 numbers, the farthest 6.0e-10 kJ/mol from the project's; 7.32 s (6.06 s then), 0.29 GB
+known-p1 limit: 16 numbers, every one the project's by its bits; 69.55 s (76.02 s then), 0.99 GB
+known-p1 inner: 8 numbers, every one the project's by its bits; 8.35 s (8.88 s then), 0.16 GB
+known-p2 ccsd: 4 numbers, the farthest 3.7e-11 kJ/mol from the project's; 7.48 s (6.11 s then), 0.29 GB

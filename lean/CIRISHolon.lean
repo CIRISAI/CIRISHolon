@@ -211,3 +211,6 @@ import CIRISHolon.SharedThree
 import CIRISHolon.JointArms
 import CIRISHolon.FirstOrder
 import CIRISHolon.CornerHands
+import CIRISHolon.LinkField
+import CIRISHolon.LinkGauss
+import CIRISHolon.WordCurrent

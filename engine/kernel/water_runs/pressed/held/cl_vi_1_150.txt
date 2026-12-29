@@ -1,0 +1,7 @@
+cl_vi_1_150: vi, 480 waters, 150 K, 2.3 GPa, a 6.0335 c 5.5587, 4 x 4 x 3 x 1, seed 530, 2.5 fs, classical, settled 1 ps, walls held
+   1.0 ps  walls 1.554 sides 1.483 GPa  1.4645 g/cm3  gap 15.614 A  V -52.746 wall 0.131 K 0.000 E -48.874 kJ/mol  151.3 K  far 0.1265 A2 turn 0.960  Vs-V NaN phi 0.000  27 s
+   2.0 ps  walls 1.543 sides 1.419 GPa  1.4620 g/cm3  gap 15.614 A  V -52.982 wall 0.129 K 0.000 E -49.111 kJ/mol  150.4 K  far 0.1171 A2 turn 0.958  Vs-V NaN phi 0.000  41 s
+   3.0 ps  walls 1.518 sides 1.477 GPa  1.4620 g/cm3  gap 15.614 A  V -53.064 wall 0.125 K 0.000 E -49.198 kJ/mol  149.9 K  far 0.1067 A2 turn 0.957  Vs-V NaN phi 0.000  55 s
+   4.0 ps  walls 1.509 sides 1.385 GPa  1.4609 g/cm3  gap 15.614 A  V -53.111 wall 0.121 K 0.000 E -49.248 kJ/mol  150.6 K  far 0.1029 A2 turn 0.956  Vs-V NaN phi 0.000  72 s
+   5.0 ps  walls 1.515 sides 1.394 GPa  1.4601 g/cm3  gap 15.614 A  V -53.114 wall 0.124 K 0.000 E -49.249 kJ/mol  150.2 K  far 0.1053 A2 turn 0.956  Vs-V NaN phi 0.000  86 s
+ended

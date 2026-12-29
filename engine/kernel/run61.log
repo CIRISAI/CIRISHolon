@@ -310,3 +310,7 @@ vii-t64 deep: 273.53 s, 1.27 GB; 308 done, 6 left, 121 min
 l2-t22 deep: 253.95 s, 1.27 GB; 309 done, 5 left, 121 min
 vii-p39 step: 377.73 s, 3.15 GB; 310 done, 4 left, 122 min
 vi-t22 deep: 264.65 s, 1.27 GB; 311 done, 3 left, 124 min
+vi-p44 step: 362.74 s, 3.16 GB; 312 done, 2 left, 127 min
+vii-p45 step: 382.56 s, 3.15 GB; 313 done, 1 left, 128 min
+l5-p47 step: 393.09 s, 3.16 GB; 314 done, 0 left, 128 min
+vii-t69 deep: 281.57 s, 1.27 GB; 315 done, 0 left, 129 min

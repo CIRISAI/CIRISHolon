@@ -313,3 +313,5 @@ vi-p41 step: 499.4 s, 3.16 GB; 311 done, 7 left, 131 min
 vii-t63 deep: 387.68 s, 1.27 GB; 312 done, 6 left, 132 min
 vii-p40 step: 526.8 s, 3.16 GB; 313 done, 5 left, 133 min
 vii-t65 deep: 371.24 s, 1.27 GB; 314 done, 4 left, 133 min
+l2-t23 deep: 316.11 s, 1.27 GB; 315 done, 3 left, 136 min
+vi-t23 deep: 350.5 s, 1.27 GB; 316 done, 2 left, 137 min

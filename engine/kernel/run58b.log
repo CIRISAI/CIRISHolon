@@ -133,3 +133,14 @@ l52-p045 inner: 12.34 s, 0.17 GB; 131 done, 109 left, 31 min
 vii2-p046 limit: 113.14 s, 0.99 GB; 132 done, 108 left, 32 min
 vii2-p048 ccsd: 11.18 s, 0.29 GB; 133 done, 107 left, 32 min
 vii2-t224 wide: 75.93 s, 0.55 GB; 134 done, 106 left, 32 min
+vii2-p048 inner: 15.8 s, 0.17 GB; 135 done, 105 left, 33 min
+l52-t226 wide: 92.02 s, 0.55 GB; 136 done, 104 left, 33 min
+l52-p045 limit: 117.93 s, 0.99 GB; 137 done, 103 left, 33 min
+l52-t229 wide: 89.81 s, 0.55 GB; 138 done, 102 left, 34 min
+vii2-p048 limit: 121.74 s, 1 GB; 139 done, 101 left, 34 min
+l52-t232 wide: 92.89 s, 0.55 GB; 140 done, 100 left, 34 min
+l52-t234 wide: 91.46 s, 0.55 GB; 141 done, 99 left, 34 min
+l52-t237 wide: 81.71 s, 0.55 GB; 142 done, 98 left, 35 min
+vii2-t239 wide: 92.58 s, 0.55 GB; 143 done, 97 left, 36 min
+l52-t001+ wide: 98.26 s, 0.55 GB; 144 done, 96 left, 36 min
+l52-t003- wide: 89.97 s, 0.56 GB; 145 done, 95 left, 36 min

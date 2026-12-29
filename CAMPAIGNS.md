@@ -1549,7 +1549,8 @@ about any sample of material.
   pair and `-3` on the rest row. On the fast pair and the rest row it gives the weak read that one frame's part gives
   (`NuWeakRead.weakRead_table`); on the third pair the member with the kept read is the one at `k1 = -pi/4`, the
   member HOP-READ-1 found the walk takes, where one frame's part has the one at `+pi/4`. Owed: the rule's table with
-  that reader in the place of one frame's part, staked before it is read.
+  that reader in the place of one frame's part, staked before it is read. Its draft stake, not frozen, is
+  `conformance/unify/NU_ROWS_KEPT1_STAKE.md` on branch `claude/nu-rows-kept-stake`.
   **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** a
   three-frame Floquet clock lift alone cannot recover the `33.361` ratio from beat-carried speeds (`clock_cube`,
   `lift_velocity`). One-body beat-velocity searches are retired. **Owed (relational only):** interacting neutrino

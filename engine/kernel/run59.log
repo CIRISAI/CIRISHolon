@@ -290,3 +290,7 @@ vii-p27 step: 373.44 s, 3.15 GB; 288 done, 25 left, 101 min
 vi-p28 step: 376 s, 3.16 GB; 289 done, 24 left, 103 min
 l5-p28 step: 377.96 s, 3.16 GB; 290 done, 23 left, 104 min
 vii-t47 deep: 305.99 s, 1.27 GB; 291 done, 22 left, 105 min
+vi-p30 step: 417.9 s, 3.16 GB; 292 done, 21 left, 108 min
+vi-t16 deep: 360.35 s, 1.27 GB; 293 done, 20 left, 110 min
+l2-p31 step: 435.01 s, 3.16 GB; 294 done, 19 left, 110 min
+l2-t16 deep: 300.15 s, 1.27 GB; 295 done, 18 left, 110 min

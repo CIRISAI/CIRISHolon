@@ -4,4 +4,5 @@
 the walk's two walls under the page's law, digest `0xaa5b41eeeec36cc5`. The usage of each stands in its head.
 `bash go.sh LIST OUT [N]` walks a list, N walks at a time: it first makes the ices' module from `kernel_s5a.wasm` by
 `law5e.mjs lay` and reads its digest. A walk writes `OUT/NAME.txt` and `OUT/NAME.json`; one that stands is not walked
-again. `lists/fronts56.txt`, `lists/ices57.txt` and `lists/fronts58.txt` are the shares of three machines.
+again. `lists/fronts56.txt`, `lists/ices57.txt`, `lists/fronts58.txt` and `lists/liquids59.txt` are the shares of four
+machines.

@@ -11,3 +11,6 @@ f5_480c: front, 1176 waters, 480 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 5, 5 fs, 
   10.0 ps  walls 4.891 sides NaN GPa  middle 1.6089 layers 1.5418 g/cm3  height 40.696 A  -36.693 kJ/mol  480.9 K  order 0.65 0.84 0.89 0.89 0.84 0.57 0.04 0.15 0.09 0.10  728 s
   11.0 ps  walls 5.098 sides NaN GPa  middle 1.6066 layers 1.5365 g/cm3  height 40.901 A  -37.054 kJ/mol  479.9 K  order 0.54 0.83 0.87 0.90 0.86 0.52 0.11 0.14 0.03 0.07  767 s
   12.0 ps  walls 5.077 sides NaN GPa  middle 1.5991 layers 1.5287 g/cm3  height 41.060 A  -36.984 kJ/mol  480.7 K  order 0.38 0.84 0.89 0.89 0.84 0.60 0.13 0.11 0.14 0.06  806 s
+  13.0 ps  walls 5.063 sides NaN GPa  middle 1.6023 layers 1.5266 g/cm3  height 41.126 A  -36.986 kJ/mol  483.0 K  order 0.36 0.77 0.88 0.87 0.83 0.51 0.14 0.10 0.09 0.04  848 s
+  14.0 ps  walls 4.927 sides NaN GPa  middle 1.5911 layers 1.5282 g/cm3  height 41.016 A  -36.821 kJ/mol  482.9 K  order 0.40 0.75 0.88 0.89 0.84 0.63 0.23 0.06 0.12 0.10  886 s
+ended

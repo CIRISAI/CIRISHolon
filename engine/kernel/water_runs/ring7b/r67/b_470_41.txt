@@ -1,0 +1,1 @@
+b_470_41: front, 1176 waters, 470 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 41, 5 fs, bare, settled 1 ps

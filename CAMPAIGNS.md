@@ -1908,7 +1908,11 @@ A clock for each cell, where the whole cube keeps one beat today, has its brief 
 nothing of it is built. It is to stand on S6a (`engine/kernel/briefs/TOW.md`, `engine/kernel/S6A_RESULTS.md`), S5h's
 beat with one rule more: what the slip of steam and denser water moves from layer to layer takes its motion along.
 Without it a film of water over the ice of the kernel's own water ran away to 4,682 m/s, and the page's Triple point
-stopped at 45 s; with it the same scene stays under 28 m/s and plays on.
+stopped at 45 s; with it the same scene stays under 28 m/s and plays on. S6c (`engine/kernel/briefs/OPEN.md`,
+`engine/kernel/S6C_RESULTS.md`) is S6a with two clauses more in its read, for a cube under pressed air. A composite
+that shares its room and loses its read takes the air's push as it is, and a full one that is open to the air and
+lies far under that push shares its room. Of 272 presses towards 50,000 atm it breaks none and S6a 12. The page runs
+on S6a.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
 its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins

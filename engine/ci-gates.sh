@@ -1072,6 +1072,24 @@ cargo run -q --release -p holon-kernel-ref --example pin6a 2>/dev/null >/dev/nul
   && ok "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)" \
   || no "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6a; cd kernel; sha256sum -c pins6a.sha256; node gate6a.mjs --no-cost)"
 
+# S6c (2026-12-29, build mode; kernel/briefs/OPEN.md): the air's push on the composites that are open to it. Where no
+# read answers for a composite that shares its room, S6a leaves it an old push, and under rising air the next kick
+# throws its water until the numbers break. It now takes the air's push. A full composite that is open to the air and
+# lies far under its push, by more than ten atmospheres and a fiftieth of it, now shares its room. A build, with no
+# stake (kernel/S6C_RESULTS.md; standard/registry/kernel.open_to_air.json). The referee's own tests are in the
+# holon-kernel-ref tests above. pin6c writes pins6c.json again; pins6c.sha256 holds it, the fragments and the module,
+# kernel_s6c.wasm, which kernel/build_s6c.sh builds: S6a's fragments with src_s6c/9f_flow5.wat in place of S5h's,
+# 303,973 bytes, 1,449 pages. gate6c.mjs reads five tests: the records by bits, S6a's own in air of ten atmospheres
+# and under; the ledgers from memory; the two rules by the gate's own walk of the composites with all else S6a's by
+# bits; published water pressed between cold and between hot faces through the page's engine, where S6a's module
+# stops; and four of S6a's own tests on this module.
+cargo run -q --release -p holon-kernel-ref --example pin6c 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins6c.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate6c.mjs --no-cost 2>/dev/null | grep -q '^S6c kernel gates: 5/5 (202 records)'); } \
+  && ok "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (pins6c.sha256; S6c 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6c; cd kernel; sha256sum -c pins6c.sha256; node gate6c.mjs --no-cost)"
+
 # The sheet in counts (2026-12-26, build mode; kernel/briefs/COUNTED.md): the nuclei's counts heard at the places that
 # the sheet is made from, one free energy added for the fluid and one for ice, and the readings moved by their slopes.
 # No new kernel text and no new module: build_s5n.sh lays the count past a law's last page, and with no argument it

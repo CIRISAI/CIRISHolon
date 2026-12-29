@@ -12,6 +12,10 @@
 //! scratch is laid by a function of its own, and the passes are open to the beat. No bit of a tick turns on it.
 //! S6a (`engine/kernel/briefs/TOW.md`, brief 46, T1) asks the exchange for the gross masses that it moves up and down
 //! a layer: `gross`, kept where a beat lays one and none elsewhere. No bit of a tick turns on it either.
+//! S6c (`engine/kernel/briefs/OPEN.md`, brief 49, O1) lays a bar in the read: `part` and `bar`, the second infinite
+//! for every tier before it, which then reads as it did, and `opened`, how often the bar's clause alone let the
+//! medium in. It also lets a composite whose read is lost follow the medium: `follows`, off for every tier before it,
+//! and `followed`, how often that moved a push.
 
 use super::phase::{fin, Phases};
 
@@ -261,6 +265,18 @@ pub struct Flow {
     pub f_cap: f64,
     /// S6a: the masses that the exchanges move, summed while a record of them is laid here.
     pub gross: Option<Gross>,
+    /// S6c: how far an open composite's own push lies under the medium's before it shares its room as soon as its
+    /// water takes less than all of it: by more than `bar`, Pa, under this part of the medium's.
+    pub part: f64,
+    /// Infinite until a run lays one.
+    pub bar: f64,
+    /// S6c: how often that clause alone opened a composite that the older window leaves full, since the flow was
+    /// made. It is the referee's own word: no reading of a module holds it.
+    pub opened: i64,
+    /// S6c: whether a composite that was not full takes the medium's pressure where no read answers.
+    pub follows: bool,
+    /// S6c: how often that moved its push, since the flow was made. It is the referee's own word as well.
+    pub followed: i64,
     pub(super) s: Scratch,
     /// The referee's planted faults (`tests/kernel5f_ref.rs`): 0 none; 1 a full composite found empty books
     /// nothing; 2 the sideways carry of z momentum rounds its fourth part on its own; 3 a thin face's velocity is
@@ -354,6 +370,11 @@ impl Flow {
             c2: Vec::new(),
             f_cap: LIM,
             gross: None,
+            part: 1.0,
+            bar: f64::INFINITY,
+            opened: 0,
+            follows: false,
+            followed: 0,
             s: Scratch::default(),
             plant: 0,
         }
@@ -414,7 +435,9 @@ impl Flow {
         let (nfx, nfy, nfz) = ((nx + 1) * ny * nz, nx * (ny + 1) * nz, nx * ny * (nz + 1));
         let ph = std::mem::take(&mut self.ph);
         let (refusals, why, plant, law) = (self.refusals, self.why, self.plant, self.law);
+        let (part, bar, opened, follows, followed) = (self.part, self.bar, self.opened, self.follows, self.followed);
         *self = Flow::new(ph);
+        (self.part, self.bar, self.opened, self.follows, self.followed) = (part, bar, opened, follows, followed);
         self.law = law;
         self.refusals = refusals;
         self.why = why;
@@ -1104,7 +1127,9 @@ impl Flow {
                                 st = 2;
                             } else {
                                 eu = self.rph(e0 + pv, self.elp[c]);
-                                if eu >= 0 && self.ph.out[2] < (if open_top { v } else { 0.9 * v }) {
+                                let lacks = p0 < self.part * pamb - self.bar;
+                                if eu >= 0 && self.ph.out[2] < (if open_top || lacks { v } else { 0.9 * v }) {
+                                    self.opened += (!open_top && !(self.ph.out[2] < 0.9 * v)) as i64;
                                     st = 1;
                                     self.e[c] = self.e[c].wrapping_add(qv);
                                 } else if ef >= 0 {
@@ -1127,6 +1152,10 @@ impl Flow {
                         if st < 0 {
                             self.off += 1;
                             self.offc = c as i32;
+                            if self.follows && was != FULL {
+                                self.followed += (self.p[c] != pamb) as i64;
+                                (self.p[c], self.pt[c], self.pl[c]) = (pamb, pamb, pamb);
+                            }
                         } else if st == 2 {
                             let div = (ub - ua) / dx + (vb - va) / dy + (wb - wa) / dz;
                             let c2 = self.ph.p_c2();

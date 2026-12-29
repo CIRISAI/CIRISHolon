@@ -28,16 +28,16 @@ pub fn go(r: &mut Run) {
     let name = r.name.clone();
     let pushed = name.split_once('.').and_then(|(own, m)| PUSHED.iter().find(|p| p.0 == own).map(|p| (p.1, m)));
     match pushed {
-        Some((scene, m)) => push(r, scene, m.parse().expect("the ticks of a beat")),
+        Some((scene, m)) => push(r, water5f::steps(scene), m.parse().expect("the ticks of a beat")),
         None => r.go(),
     }
 }
 
-/// A scene's opening, then its beats under the push and without it.
-fn push(r: &mut Run, scene: &str, m: i32) {
+/// A scene's opening, which ends at its first ticks, then its beats under the push and without it.
+pub(crate) fn push(r: &mut Run, scene: impl IntoIterator<Item = Step>, m: i32) {
     let (mut medium, mut dz, mut made) = (Medium::still(), 0.0, 0);
     r.hand();
-    for s in water5f::steps(scene).into_iter().take_while(|s| !matches!(s, Step::Ticks(..))) {
+    for s in scene.into_iter().take_while(|s| !matches!(s, Step::Ticks(..))) {
         r.step(s, &mut medium, &mut dz);
     }
     r.step(Step::Push(PUSH[0], PUSH[1]), &mut medium, &mut dz);

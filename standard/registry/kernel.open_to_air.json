@@ -1,0 +1,430 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.open_to_air",
+  "name": "the composites of the cube's water that are open to the air stand at the air's push, also where their read is lost",
+  "plain": "In the cube's water a cell that shares its room with the air stands at the air's push. Where the table gives no state for such a cell, its read is lost, and the older module left it the push that it had before. Under rising air that push falls behind, and the next step throws a thin film by the difference, until the numbers break or the time stands still. Such a cell now takes the air's push as it is. A full cell that stands open to the air could also lie far under the air's push. It now shares its room with the air once its own push lies under 0.98 of the air's by more than ten atmospheres, and that takes away most of the lost reads. In air of ten atmospheres and under every bit is the older module's as long as no such read is lost. Of 272 presses towards 50,000 atm none breaks, where the older module breaks 12. The water cube page still runs on the module before it (`kernel.slip_tow`).",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the flow's box, up to 27 composites a side, each 58 m across at 27 a side and 175 m at 9, held whole or as one slice of a like direction; its amounts, energies and momenta as whole numbers; and for each composite whether it is empty, full, or shares its room with the air, as its last read says",
+    "unit_log10_m": 2
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s6c.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.slip_tow",
+      "relation": "function",
+      "basis": {
+        "path": "engine/kernel/S6C_RESULTS.md",
+        "quote": "is S6a's module with two clauses more in its read, in `src_s6c/9f_flow5.wat`. In air of ten atmospheres and under it gives S6a's bits while no composite that shares its room loses its read."
+      }
+    },
+    {
+      "id": "kernel.water_cells",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_flow",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_sheet",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S6C_RESULTS.md",
+      "quote": "is S6a's module with two clauses more in its read, in `src_s6c/9f_flow5.wat`. In air of ten atmospheres and under it gives S6a's bits while no composite that shares its room loses its read."
+    },
+    {
+      "path": "engine/kernel/S6C_RESULTS.md",
+      "quote": "**A composite whose read is lost was left at an old push.** A composite that shares its room stands at the air's push by its read. Where no read answers for it, it is lost, and S6a leaves it the push of its last read."
+    },
+    {
+      "path": "engine/kernel/S6C_RESULTS.md",
+      "quote": "**With its push at the air's no press breaks.** A composite that was not full and whose read is lost now takes the air's push as it is."
+    },
+    {
+      "path": "engine/kernel/S6C_RESULTS.md",
+      "quote": "**With the air let in, fewer reads are lost.** An open composite whose own push lies under 0.98 of the air's by more than ten atmospheres now shares its room with the air as soon as its water takes less than all of it."
+    },
+    {
+      "path": "engine/kernel/S6C_RESULTS.md",
+      "quote": "**It changes nothing in thin air.** Each of S6a's 39 scripts in air of ten atmospheres and under has S6a's records by bits."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, every cell, count, account and ledger of the box, folded or not, the beat's head and the state's digest after it is opened"
+    },
+    {
+      "id": "sums",
+      "reads": "the five ledgers of mass, of energy and of momentum along three ways, summed by the gate from the kernel's memory"
+    },
+    {
+      "id": "opened",
+      "reads": "whether each composite is empty, full or shared after one beat, its push beside the air's, whether its read was lost, and every word that the read writes"
+    },
+    {
+      "id": "scene",
+      "reads": "the counts of refused amounts and of reads off the sheet at the end of two scenes of the page's engine"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "the module equals its pins at every record; every script in air of ten atmospheres and under has S6a's records; the files are the bytes `pins6c.sha256` lists"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins6c.json, by holon-kernel-ref's examples/pin6c.rs), and in air of ten atmospheres and under the pins of the module before (engine/kernel/pins6a.json)",
+            "over": "every record of 46 scripts: 202 records over 5,913 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sums/gate",
+      "readers": [
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "the gate sums the five from memory: 0 at every record"
+          },
+          "budget": {
+            "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
+            "agrees_with": "0, what a ledger with nothing lost reads",
+            "over": "3,072 places: after each of 2,871 calls of the beat and at each of 201 records, 823 of them with the box folded"
+          },
+          "reads": [
+            "sums"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "opened/own_walk",
+      "readers": [
+        {
+          "id": "own_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "those over the bar share their room, and every other keeps S6a's state. Where a read is lost under moving air, a composite that was not full stands at the air's push, and a full one at S6a's"
+          },
+          "budget": {
+            "quantity": "the state of a composite after one beat, against the one that the gate foretells from the states before it and from the push that the older module's read gave; the push of a composite whose read is lost, against the air's; and what the read wrote in every composite that the two rules leave, against the older module's",
+            "agrees_with": "the gate's own walk of the composites, and engine/kernel/kernel_s6a.wasm from the same memory",
+            "over": "60 pairs of beats at 9 composites a side, of 1 and of 3 ticks, over six states of a tilted pool under some 1,000 atmospheres whose air is raised by 35 to 120, and 34 pairs of beats of a pinned script in whose rising air 26 reads are lost"
+          },
+          "reads": [
+            "opened"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "scene/nothing_refused",
+      "readers": [
+        {
+          "id": "nothing_refused",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "plays through the page's own engine to 30 s: nothing refused, no read off the sheet"
+          },
+          "budget": {
+            "quantity": "the amounts that the kernel refuses and the reads off the sheet, summed, over 30 s of published water under air that rises to 50,000 atm, through the page's engine: at 15 composites a side between faces at 220 K in pieces of 0.1 s, and at 9 a side between faces at 550 K in pieces of 0.5 s",
+            "bound": 0,
+            "unit": "count"
+          },
+          "reads": [
+            "scene"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "the module equals its pins at every record; every script in air of ten atmospheres and under has S6a's records; the files are the bytes `pins6c.sha256` lists"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins6c.json, by holon-kernel-ref's examples/pin6c.rs), and in air of ten atmospheres and under the pins of the module before (engine/kernel/pins6a.json)",
+            "over": "every record of 46 scripts: 202 records over 5,913 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "the gate sums the five from memory: 0 at every record"
+          },
+          "budget": {
+            "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
+            "agrees_with": "0, what a ledger with nothing lost reads",
+            "over": "3,072 places: after each of 2,871 calls of the beat and at each of 201 records, 823 of them with the box folded"
+          },
+          "reads": [
+            "sums"
+          ]
+        },
+        {
+          "id": "own_walk",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "those over the bar share their room, and every other keeps S6a's state. Where a read is lost under moving air, a composite that was not full stands at the air's push, and a full one at S6a's"
+          },
+          "budget": {
+            "quantity": "the state of a composite after one beat, against the one that the gate foretells from the states before it and from the push that the older module's read gave; the push of a composite whose read is lost, against the air's; and what the read wrote in every composite that the two rules leave, against the older module's",
+            "agrees_with": "the gate's own walk of the composites, and engine/kernel/kernel_s6a.wasm from the same memory",
+            "over": "60 pairs of beats at 9 composites a side, of 1 and of 3 ticks, over six states of a tilted pool under some 1,000 atmospheres whose air is raised by 35 to 120, and 34 pairs of beats of a pinned script in whose rising air 26 reads are lost"
+          },
+          "reads": [
+            "opened"
+          ]
+        },
+        {
+          "id": "nothing_refused",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/OPEN.md",
+            "quote": "plays through the page's own engine to 30 s: nothing refused, no read off the sheet"
+          },
+          "budget": {
+            "quantity": "the amounts that the kernel refuses and the reads off the sheet, summed, over 30 s of published water under air that rises to 50,000 atm, through the page's engine: at 15 composites a side between faces at 220 K in pieces of 0.1 s, and at 9 a side between faces at 550 K in pieces of 0.5 s",
+            "bound": 0,
+            "unit": "count"
+          },
+          "reads": [
+            "scene"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S6c on S6a's fragments: published water's sheet under air to 50,000 atm at 9, 15, 18 and 27 composites a side, and the kernel's own water on the table of tier S6b, from 182 K to 7.5 GPa, under air to 60,000 atm; faces at 205 to 640 K; beats of 1 to 8 ticks as the kernel picks them; whole numbers for the ledgers and binary64 for the quotients; the runs of 2026-12-29 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+          },
+          "quote": "pins at 202 records of 46 scripts, 5,913 steps"
+        },
+        {
+          "gate": "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (pins6c.sha256; S6c 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sums/gate",
+        "of": "reader",
+        "reader": "gate"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+          },
+          "quote": "the five summed from memory are 0 after each of 2,871 calls of the beat and at each of 201 records, 823 times with the box folded"
+        },
+        {
+          "gate": "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (pins6c.sha256; S6c 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "opened/own_walk",
+        "of": "reader",
+        "reader": "own_walk"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+          },
+          "quote": "258 composites are turned, each foreseen by the gate, and 43,482 keep S6a's words by bits"
+        },
+        {
+          "gate": "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (pins6c.sha256; S6c 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "scene/nothing_refused",
+        "of": "reader",
+        "reader": "nothing_refused"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "count"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+          },
+          "quote": "at 15 a side over faces at 220 K, in pieces of 0.1 s, with 0 amounts refused, 0 reads off the sheet and 3,007 guard acts, and at 9 a side over faces at 550 K, in pieces of 0.5 s, with 0, 0 and 16,722"
+        },
+        {
+          "gate": "the kernel, S6c: the committed kernel_s6c.wasm meets the referee's pins (pins6c.sha256; S6c 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants6c.mjs, one edit each: no first rule, its ten atmospheres at 0 and a hundred times too high, the lack read with its sign turned, closed composites taken with the open ones, the bar against 1 atm in place of the air, the fiftieth of the air's push left out, a lost composite that keeps its old push, a lost full one that takes the air's push as well, and a lost one with one of its three pushes laid; a fault is caught when a test that is green with no fault is red",
+      "planted": 10,
+      "caught": 10,
+      "evidence": [
+        {
+          "path": "engine/kernel/S6C_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+          },
+          "quote": "`node plants6c.mjs --jobs 1`: 10 of 10 planted faults, and the module with no fault is green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "the_bar": {
+      "value": 1013250,
+      "unit": "Pa",
+      "source": {
+        "path": "engine/kernel/briefs/OPEN.md",
+        "quote": "`LACK` is 1,013,250 Pa. `P0` is that read's own push"
+      }
+    },
+    "the_part_of_the_airs_push": {
+      "value": 0.98,
+      "unit": "1",
+      "source": {
+        "path": "engine/kernel/briefs/OPEN.md",
+        "quote": "own push lies under 0.98 of the air's by more than ten atmospheres"
+      }
+    },
+    "deepest_lack_before": {
+      "value": 1.18,
+      "unit": "GPa",
+      "source": {
+        "path": "engine/kernel/S6C_RESULTS.md",
+        "quote": "one composite lies 1.18 GPa under the air on S6a's module"
+      }
+    },
+    "presses_that_break_before": {
+      "value": 12,
+      "unit": "of 272",
+      "source": {
+        "path": "engine/kernel/S6C_RESULTS.md",
+        "quote": "Of 272 presses S6a breaks 12, and this module breaks none."
+      }
+    },
+    "presses_that_break": {
+      "value": 0,
+      "unit": "of 272",
+      "source": {
+        "path": "engine/kernel/S6C_RESULTS.md",
+        "quote": "Of 272 presses S6a breaks 12, and this module breaks none."
+      }
+    }
+  },
+  "not_claimed": [
+    "That ten atmospheres and a fiftieth of the air's push are a law of water. They are a choice, and under them the nine tenths stay a rule of thumb.",
+    "That no press can break. The counts say how many broke of those that were made.",
+    "That no read is lost any more. In 10 of 80 presses at 9 composites a side one still is, and what gives a drained film its speed is left as it was.",
+    "That the older module always stops in the scenes of the gate. It stops in the cuts of the time that the gate takes, and plays on in others.",
+    "Published water under 60,000 atm. Its table ends at 6.5 GPa, and ten rough steps at 15 composites a side still stop there.",
+    "Anything of the kernel's own water on the table that the page has today, which ends at 1,000 MPa. These runs stand on the table of tier S6b, which comes into the tree after this one."
+  ],
+  "owed": [
+    "A face that has lost its mass and keeps only its mass times its speed, with the rest handed to the face that the water went to.",
+    "An answer for a composite whose energy lies past the sheet's ends.",
+    "The water cube page on this module."
+  ]
+}

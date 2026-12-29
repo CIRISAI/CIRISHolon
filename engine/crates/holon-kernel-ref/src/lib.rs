@@ -65,6 +65,9 @@ pub mod water5h;
 // S6a's scripts on the beat with the tow, water5::beat5 (kernel/briefs/TOW.md, T4).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water6a;
+// S6c's scripts on the read with two clauses more, water5::flow (kernel/briefs/OPEN.md, O3).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod water6c;
 // S5z's scripts on what a third water adds, water5::sum5 (kernel/briefs/THIRD.md, B8).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod water5z;

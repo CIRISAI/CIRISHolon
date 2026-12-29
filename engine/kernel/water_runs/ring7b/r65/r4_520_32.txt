@@ -9,3 +9,5 @@ one copy settled: -37.936 kJ/mol, middle 1.5759 g/cm3, 418 s
    7.0 ps  walls 5.069 sides 0.000 GPa  middle 1.5316 layers 0.0000 g/cm3  height 40.840 A  -34.908 kJ/mol  515.5 K  order 0.62 0.81 0.84 0.76 0.58 0.40 0.15 0.04 0.05 0.08  K 14.438  1884 s
    8.0 ps  walls 5.068 sides 0.000 GPa  middle 1.5425 layers 0.0000 g/cm3  height 40.871 A  -35.006 kJ/mol  515.5 K  order 0.55 0.81 0.83 0.78 0.56 0.25 0.08 0.16 0.18 0.16  K 14.449  2010 s
    9.0 ps  walls 5.060 sides 0.000 GPa  middle 1.5487 layers 0.0000 g/cm3  height 40.820 A  -34.756 kJ/mol  516.6 K  order 0.51 0.78 0.83 0.78 0.57 0.25 0.14 0.10 0.08 0.08  K 14.452  2150 s
+  10.0 ps  walls 5.079 sides 0.000 GPa  middle 1.5364 layers 0.0000 g/cm3  height 40.872 A  -34.610 kJ/mol  514.0 K  order 0.56 0.76 0.84 0.77 0.47 0.20 0.07 0.11 0.09 0.14  K 14.459  2297 s
+  11.0 ps  walls 5.063 sides 0.000 GPa  middle 1.5442 layers 0.0000 g/cm3  height 40.904 A  -34.716 kJ/mol  516.3 K  order 0.47 0.76 0.82 0.73 0.42 0.19 0.12 0.11 0.10 0.07  K 14.453  2424 s

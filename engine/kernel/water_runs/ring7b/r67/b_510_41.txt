@@ -1,1 +1,2 @@
 b_510_41: front, 1176 waters, 510 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 41, 5 fs, bare, settled 1 ps
+   1.0 ps  walls 5.030 sides NaN GPa  middle 1.5346 layers 1.5040 g/cm3  height 41.344 A  -38.614 kJ/mol  515.6 K  order 0.70 0.91 0.91 0.87 0.73 0.27 0.13 0.02 0.13 0.04  heats 488/506 507/513 504/533 516/522 516/512 512/523 516/509 533/534 531/543 535/528  shifts -3 -3 -3 -4  341 s

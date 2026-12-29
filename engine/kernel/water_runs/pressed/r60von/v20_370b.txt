@@ -25,3 +25,8 @@ v20_370b: front6, 960 waters, 370 K, 2 GPa, a 6.1287 c 5.6464, 4 x 4 x 3 x 2, se
   24.0 ps  walls 2.024 sides NaN GPa  middle 1.3362 layers NaN g/cm3  height 33.721 A  -40.610 kJ/mol  370.4 K  order 0.10 0.09 0.07 0.06 0.09 0.10 0.08 0.09 0.06 0.11  996 s
   25.0 ps  walls 2.046 sides NaN GPa  middle 1.3253 layers NaN g/cm3  height 33.717 A  -40.671 kJ/mol  370.1 K  order 0.08 0.10 0.04 0.10 0.05 0.11 0.09 0.16 0.06 0.10  1027 s
   26.0 ps  walls 2.106 sides NaN GPa  middle 1.3140 layers NaN g/cm3  height 33.773 A  -40.903 kJ/mol  371.6 K  order 0.08 0.08 0.06 0.07 0.12 0.09 0.11 0.11 0.14 0.05  1060 s
+  27.0 ps  walls 2.012 sides NaN GPa  middle 1.3218 layers NaN g/cm3  height 33.848 A  -40.946 kJ/mol  367.3 K  order 0.07 0.09 0.11 0.14 0.13 0.06 0.10 0.13 0.13 0.06  1093 s
+  28.0 ps  walls 1.934 sides NaN GPa  middle 1.3175 layers NaN g/cm3  height 33.792 A  -40.683 kJ/mol  370.1 K  order 0.08 0.10 0.08 0.09 0.11 0.08 0.12 0.04 0.07 0.05  1132 s
+  29.0 ps  walls 1.982 sides NaN GPa  middle 1.3226 layers NaN g/cm3  height 33.688 A  -41.020 kJ/mol  367.9 K  order 0.03 0.13 0.08 0.08 0.11 0.09 0.08 0.08 0.10 0.06  1176 s
+  30.0 ps  walls 2.065 sides NaN GPa  middle 1.3210 layers NaN g/cm3  height 33.707 A  -41.123 kJ/mol  368.7 K  order 0.16 0.07 0.11 0.15 0.07 0.08 0.09 0.09 0.10 0.08  1210 s
+ended

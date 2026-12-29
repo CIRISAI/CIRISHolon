@@ -1,0 +1,1 @@
+w5_490_22: front, 1176 waters, 490 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 22, 5 fs, spread, settled 1 ps

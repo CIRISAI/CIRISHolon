@@ -1,1 +1,2 @@
 v20_310: front6, 960 waters, 310 K, 2 GPa, a 6.1069 c 5.6263, 4 x 4 x 3 x 2, seed 206, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.858 sides NaN GPa  middle 1.3296 layers NaN g/cm3  height 34.422 A  -43.782 kJ/mol  312.5 K  order 0.33 0.55 0.61 0.50 0.42 0.12 0.09 0.12 0.10 0.10  230 s

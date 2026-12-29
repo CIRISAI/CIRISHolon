@@ -1,0 +1,1 @@
+l440_1.2_2: liquid, 1176 waters, 440 K, 1.2 GPa, a 3.35, 7 x 7 x 12, seed 1567, 5 fs, spread, settled 0.7 ps

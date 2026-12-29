@@ -33,3 +33,5 @@ exit 0 after 11 s, 10 s of processor: scenes/real_15_triple.txt
 exit 0 after 18 s, 17 s of processor: scenes/real_15_ice7.txt
 exit 0 after 81 s: dives/ice6_real_phone.txt
 exit 0 after 93 s: dives/ice6_own_phone.txt
+exit 0 after 50 s: dives/ice7_real_phone.txt
+exit 0 after 80 s: dives/ice7_own_phone.txt

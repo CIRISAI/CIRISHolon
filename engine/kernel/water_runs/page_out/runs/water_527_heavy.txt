@@ -1,0 +1,1 @@
+ok    water 527 heavy: 360 molecules, 21.0 by 21.0 by 11.4 angstrom, 4 ps; heat 526.0 K of 527; weight 1561.8 kg/m3 of 1550 (0.8%; the mean of 2 starts, 8 ps each, from 0.6 to 1.0%); energy with the bath off drifts -15.0 J/mol a molecule in 1.5 ps and swings 200, of 13145; largest piece 100%; 6.5 s of processor a picosecond

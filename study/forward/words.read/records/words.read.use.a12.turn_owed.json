@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.turn_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.turn_owed"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "The theorems are first order in the read's angle; the engine's angle is π/60."
+}

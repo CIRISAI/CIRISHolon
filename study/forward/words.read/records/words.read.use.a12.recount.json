@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.recount",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.recount"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "The theorems' numbers by a second way, and the reader's whole turn at the engine's own angle."
+}

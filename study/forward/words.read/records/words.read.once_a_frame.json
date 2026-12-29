@@ -1,0 +1,42 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.once_a_frame",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "A reader turned once a frame reads no hand. At a corner each whole frame returns colour's axis as it was, so three reads add to 3 along each axis, and the term leaves the corner along colour's axis at the rates 27, −9, 3 and −9: positive exactly at the corners of even parity, which is the beat's own sign there.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerRead.lean frameAxis_corner, once_a_frame"
+ },
+ "when": "The same term with three reads, one after each frame, in the place of fifteen. The rate is 3 times the sum of the beat's own three rates (words.hands.derived). Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7356e6565b73fc44a068e2b40f53c607fdebea215304168391f7d412c6b77fd9"
+    },
+    "at": "CIRISAI/CIRISHolon 2bb86310a7a08ca86f091c8e1dd6448344a7d44f lean/CIRISHolon/CornerRead.lean"
+   },
+   "how": "frameAxis_corner and once_a_frame, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the rates at which the beat leaves a corner"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "once_a_frame",
+  "label": "CIRISHolon.CornerRead"
+ }
+}

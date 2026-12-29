@@ -1,0 +1,18 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.sixteen.credits.craig_2612_33953",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.sixteen"
+ },
+ "relation": "credits",
+ "to": {
+  "file": {
+   "alg": "sha-256",
+   "value": "fd02d6b27c15eb4bb55ff1d2f86a8395eeee17a561dfbe20f6fe49c813793c6d"
+  },
+  "at": "N. Craig, Hamiltonian Formulation of Chiral Lattice Gauge Theories, arXiv:2612.33953 (21 December 2026): its source file chiral-gauge.tex"
+ },
+ "because": "A convergent finding, credited to N. Craig. His lattice holds a family of left-handed states with its right-handed mirror image, clears the mirror image with a field that pairs sixteen states and keeps every charge, and tells the theory from its reflection by the third of a turn about the cube's body diagonal. On the walk that third of a turn is the step from one frame to the next and the diagonal is the read's own axis: the reader turned about it at every hop gives a family on one side of each corner and its mirror image on the other. The walk has no proof that the mirror side or its other 28 nodes are cleared. Read on 2026-12-29: the letter, and section 8B of its supplement."
+}

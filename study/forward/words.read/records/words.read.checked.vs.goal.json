@@ -1,0 +1,55 @@
+{
+ "spec": "ciris/study/0",
+ "type": "comparison",
+ "id": "words.read.checked.vs.goal",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.checked"
+ },
+ "stake": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "6f418972f0514271fd69b9ef32251052de18f457",
+   "path": "study/forward/words.read/records/words.read.goal.json",
+   "at": "wrong_if and decided_by"
+  }
+ },
+ "clause": "wrong_if, on the sixteen statements that decided_by names",
+ "expected": "Lean checks the file whole with no sorry and the three standard axioms, and none of the named statements is changed to be proved.",
+ "chance": {
+  "missing": "the goal gives none"
+ },
+ "sealed": "before",
+ "sealed_by": [
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "f03f907b2e810f7f1700c3684c56dc9038f7fecd",
+    "path": "lean/CIRISHolon/CornerRead.lean",
+    "at": "the statements, each proof open, 2026-12-29T01:15:52+00:00; an ancestor of the proofs' commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "6f418972f0514271fd69b9ef32251052de18f457",
+    "path": "study/forward/words.read/records/words.read.goal.json",
+    "at": "the goal, 2026-12-29T01:16:26+00:00; an ancestor of the proofs' commit"
+   }
+  },
+  {
+   "place": {
+    "repo": "CIRISAI/CIRISHolon",
+    "commit": "2bb86310a7a08ca86f091c8e1dd6448344a7d44f",
+    "path": "lean/CIRISHolon/CornerRead.lean",
+    "at": "the proofs, on record 2026-12-29T01:34:34+00:00"
+   }
+  }
+ ],
+ "runs": {
+  "planned": 1,
+  "finished": 1
+ },
+ "state": "scored",
+ "match": "met"
+}

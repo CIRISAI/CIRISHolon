@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.sixteen.led_to.side_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.sixteen"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "words.read.side_owed"
+ },
+ "because": "The reader tells a family from its mirror image and leaves both on the walk."
+}

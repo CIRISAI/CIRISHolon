@@ -1,0 +1,35 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.turn_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "Does the kernel's own reader, at its angle of π/60 and over many beats, keep beside every corner the sign that first order gives?",
+ "about": {
+  "what": "model",
+  "name": "the kernel's reader beside a corner, at its own angle"
+ },
+ "when": "First order is proved up to one step (words.read.one_read), and a recount of one beat in floating point has the sign in 32 of 32 cases (words.read.recount). No read on the kernel is on record. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "first order"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.recount"
+   },
+   "how": "one beat, made again in floating point"
+  }
+ ],
+ "wrong_if": "A record holds the kernel's reader's own record for a walker beside each of the eight corners.",
+ "decided_by": "A registered read on the kernel of the reader's record for a walker beside each of the eight corners."
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.sixteen",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.sixteen"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "The second weak bit that the engine's reader gives a state beside its corner: the hand rule's on one side, the mirror image's on the other, the paper's only at the corner itself."
+}

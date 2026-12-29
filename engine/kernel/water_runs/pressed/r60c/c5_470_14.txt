@@ -14,3 +14,5 @@ c5_470_14: front, 1176 waters, 470 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 14, 5 f
   13.0 ps  walls 5.023 sides NaN GPa  middle 1.6318 layers 1.5858 g/cm3  height 39.781 A  -40.375 kJ/mol  471.4 K  order 0.83 0.91 0.91 0.92 0.91 0.81 0.35 0.16 0.11 0.15  1158 s
   14.0 ps  walls 5.053 sides NaN GPa  middle 1.6469 layers 1.5846 g/cm3  height 39.799 A  -40.572 kJ/mol  469.7 K  order 0.82 0.89 0.90 0.91 0.90 0.84 0.40 0.18 0.13 0.10  1228 s
   15.0 ps  walls 5.143 sides NaN GPa  middle 1.6664 layers 1.5973 g/cm3  height 39.597 A  -40.643 kJ/mol  470.7 K  order 0.82 0.91 0.91 0.92 0.91 0.85 0.48 0.24 0.07 0.05  1299 s
+  16.0 ps  walls 5.119 sides NaN GPa  middle 1.6568 layers 1.5874 g/cm3  height 39.728 A  -40.719 kJ/mol  470.5 K  order 0.78 0.91 0.91 0.91 0.89 0.86 0.51 0.19 0.11 0.08  1368 s
+ended

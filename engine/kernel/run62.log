@@ -253,3 +253,5 @@ l5-t10+ wide: 52.52 s, 0.55 GB; 251 done, 67 left, 44 min
 l5-t12- wide: 54.32 s, 0.55 GB; 252 done, 66 left, 45 min
 vii-t34+ wide: 51.69 s, 0.55 GB; 253 done, 65 left, 45 min
 vii-t36- wide: 52.95 s, 0.55 GB; 254 done, 64 left, 45 min
+vii-t02 deep: 265.93 s, 1.27 GB; 255 done, 63 left, 49 min
+vii-t05 deep: 280.69 s, 1.27 GB; 256 done, 62 left, 50 min

@@ -1,0 +1,275 @@
+{
+ "what": "Numbers that the tree already holds and PAST_THREE_RESULTS.md sets beside its own; none enters a reading",
+ "units": "g/cm3; kJ/mol; J/(kg K); K and MPa for the critical point; a pair is a number and its error",
+ "sources": [
+  {
+   "path": "engine/kernel/FINAL_WALKS_RESULTS.md",
+   "commit": "920f1149fb886300305f8b6a590e68a0f049e4ae",
+   "sha256": "23c26ce35f6a49d334300bee3c39035a8f4afc810820eb041ce94309f1c83ab6"
+  },
+  {
+   "path": "study/forward/kernel.tiers_up/evidence/final_remainders_read.json",
+   "commit": "fe651048822158b2cea62cccf4f25aadc609a520",
+   "sha256": "ed9b8a5b1b5031f884984834a82a1803a3b4d5d017571196679bb1697a5d4fe8"
+  },
+  {
+   "path": "engine/kernel/S5E_RESULTS.md",
+   "commit": "1d791bc434e0a79b08922978d6dbb4a9b368724a",
+   "sha256": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+  },
+  {
+   "path": "engine/kernel/briefs/SPREAD.md",
+   "commit": "db07b5bf964d14c3d2f8e5d1e38cedb238296d96",
+   "sha256": "7e7de63706081dd782bb70af0033b20a7badde4b1eb39bb67177fe907c58605c"
+  },
+  {
+   "path": "engine/kernel/S5I_RESULTS.md",
+   "commit": "04487ef5f55029273c003d0bba4f53753dd140c6",
+   "sha256": "2cc2eca740ce66a8de4b251981e4842334286285273892dd7c5dd9a3d72b5a27"
+  },
+  {
+   "path": "engine/kernel/s5i_runs/rows.jsonl",
+   "commit": "04487ef5f55029273c003d0bba4f53753dd140c6",
+   "sha256": "2484db1e3c0be0fb1f06fc9e0b7a901cecb6f3bda6d78532a6b83522196fe6a5"
+  },
+  {
+   "path": "engine/kernel/src_s5g/9z_spread5.wat",
+   "commit": "db07b5bf964d14c3d2f8e5d1e38cedb238296d96",
+   "sha256": "7feba97218271a81089b71532411dccc5949ed7bafc4fca657e58ca92dcb0a3e"
+  }
+ ],
+ "real": {
+  "liquid 260": 0.9971,
+  "liquid 270": 0.9995,
+  "liquid 280": 0.9999,
+  "liquid 300": 0.9966,
+  "liquid 320": 0.9894,
+  "liquid 340": 0.9795,
+  "liquid 360": 0.9674,
+  "ice 200": 0.9261,
+  "ice 240": 0.9213,
+  "ice 260": 0.9186,
+  "heat of leaving 280": 44.76,
+  "heat of leaving 300": 43.91,
+  "heat of leaving 360": 41.27,
+  "heat capacity": 4187.0,
+  "ice 120": 0.9323,
+  "ice 50": 0.9337,
+  "densest near": 277,
+  "critical": [
+   647.096,
+   22.064,
+   0.322
+  ]
+ },
+ "real_is": "the reference equations that FINAL_WALKS_RESULTS.md names: IAPWS-95 for the liquid and its critical point, and the equation of Feistel and Wagner, 2006, for ice",
+ "final_law": {
+  "liquid 260": [
+   1.0188,
+   0.0011
+  ],
+  "liquid 270": [
+   1.0134,
+   0.0031
+  ],
+  "liquid 280": [
+   1.0193,
+   0.002
+  ],
+  "liquid 300": [
+   1.007,
+   0.0022
+  ],
+  "liquid 320": [
+   0.9996,
+   0.0026
+  ],
+  "liquid 340": [
+   0.9875,
+   0.0024
+  ],
+  "liquid 360": [
+   0.973,
+   0.0009
+  ],
+  "ice 200, a slab of 600": [
+   0.9249,
+   0.0005
+  ],
+  "ice 240, a slab of 600": [
+   0.9214,
+   0.0004
+  ],
+  "ice 260, a slab of 600": [
+   0.9184,
+   0.0009
+  ],
+  "ice 240, no faces": [
+   0.9149,
+   0.0008
+  ],
+  "heat of leaving 280": [
+   44.04,
+   0.04
+  ],
+  "heat of leaving 300": [
+   43.38,
+   0.07
+  ],
+  "heat of leaving 360": [
+   41.0,
+   0.09
+  ],
+  "heat capacity": [
+   3970.0,
+   70.0
+  ]
+ },
+ "sheet_critical": [
+  [
+   649.0,
+   9.0
+  ],
+  [
+   20.2,
+   2.1
+  ],
+  [
+   0.241,
+   0.045
+  ]
+ ],
+ "wells": {
+  "what": "four joined wells beside exact states, on trial: how far the potential by coins with a bath a kind stands over the exact, kJ/mol, in the two readings of briefs/SPREAD.md",
+  "over_the_exact": [
+   0.03,
+   0.06
+  ]
+ },
+ "eight_copies": {
+  "what": "law 7's water on a ring of copies, S5I: by the count on a classical walk, the energy of the motion and what of it eight copies lack, kJ/mol a molecule, a pair for each walk; and the density of the classical walk and of four copies read whole, g/cm3",
+  "places": {
+   "ice 240": {
+    "energy": [
+     [
+      8.7888,
+      0.0132
+     ],
+     [
+      8.6757,
+      0.0181
+     ]
+    ],
+    "lacking": [
+     [
+      0.5984,
+      0.0012
+     ],
+     [
+      0.586,
+      0.0017
+     ]
+    ],
+    "density_classical": [
+     0.9356,
+     0.0003
+    ],
+    "density_whole": [
+     0.9028,
+     0.0006
+    ]
+   },
+   "liquid 300": {
+    "energy": [
+     [
+      5.5254,
+      0.0128
+     ]
+    ],
+    "lacking": [
+     [
+      0.2516,
+      0.0007
+     ]
+    ],
+    "density_classical": [
+     1.0126,
+     0.0033
+    ],
+    "density_whole": [
+     0.9894,
+     0.0092
+    ]
+   }
+  }
+ },
+ "own_widths": {
+  "what": "the module forms a molecule's widths from the pushes on it only where the free widths of the three turnings have squares that sum to this fraction of a rad^2 at most",
+  "turnings_at_most": [
+   1,
+   9
+  ]
+ },
+ "by_hand": {
+  "what": "kJ/mol a molecule a unit of the logarithm of the volume squared: a slope over it is a density",
+  "ice": 176,
+  "liquid": 38
+ },
+ "remainders": [
+  {
+   "what": "the noise of the solved triples that the map is formed on",
+   "ice": [
+    0.04,
+    0.1
+   ],
+   "liquid": [
+    -0.41,
+    0.24
+   ]
+  },
+  {
+   "what": "a wider space for the pair's pull on the arms",
+   "ice": [
+    0.1,
+    null
+   ],
+   "liquid": [
+    0.2,
+    null
+   ]
+  },
+  {
+   "what": "a water's own stretch and bend together",
+   "ice": [
+    0.02,
+    0.04
+   ],
+   "liquid": [
+    -0.02,
+    0.13
+   ]
+  },
+  {
+   "what": "a wider space for the pull of three past second order",
+   "ice": [
+    -0.006,
+    0.009
+   ],
+   "liquid": [
+    -0.087,
+    0.054
+   ]
+  },
+  {
+   "what": "the far pull of three past 14 bohr, and four waters' own far pull",
+   "ice": [
+    0.06,
+    null
+   ],
+   "liquid": [
+    0.13,
+    null
+   ]
+  }
+ ]
+}

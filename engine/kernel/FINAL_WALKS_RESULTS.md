@@ -29,9 +29,11 @@ capacity from 280 to 360 K is 5% low, 3,970 ± 70 J/(kg K) beside 4,187. Waters 
 **The liquid's oxygens stand where real water's stand.** At 300 K the nearest are at 2.810 Å beside 2.80 ± 0.01, and
 the second shell is at 4.503 ± 0.014 Å beside 4.5.
 
-**No densest place shows.** From 280 down to 260 K the density stays between 1.013 and 1.019 g/cm³. Real water is
-densest near 277 K. At 270 K the density still climbs when the walks end, by 0.0017 ± 0.0006 g/cm³ in 10 ps. At 260 K
-it stands level past 100 ps, at 1.0220 ± 0.0017.
+**The densest place is too cold.** From 280 down to 260 K the density stays between 1.013 and 1.019 g/cm³. Real water
+is densest near 277 K. At 270 K the density still climbs when the walks end, by 0.0017 ± 0.0006 g/cm³ in 10 ps. At 260
+K it stands level past 100 ps, at 1.0220 ± 0.0017. Walks at 250 and 240 K stand in `PAST_THREE_RESULTS.md`, and curves
+through the slabs from 240 to 360 K have their tops between 252 and 264 K. The middle one stands at 259 K. The walks
+alone do not show the fall on the cold side.
 
 ## The table
 
@@ -106,15 +108,17 @@ loose water lacks the 43 kJ/mol that a water of the liquid holds. That is 0.07 k
 at 300 K have every loose water laid back on the slab's face after the hot start, and no line of theirs holds one.
 Past 40 ps they read −41.260 ± 0.032 kJ/mol a molecule. The four counted ones read −40.743 ± 0.062 there, with 7.9
 waters loose in the mean. So the same slab without them stands 0.52 ± 0.07 kJ/mol deeper, 0.065 ± 0.009 for each.
-The thick slabs begin the same way, and no count of theirs is read, nor of the thin ones at 280 and 360 K. A number
-with no faces moves only by the difference between a thin and a thick slab's counts. Each water of that difference
-is worth 0.07 kJ/mol in a heat of leaving and some 50 J/(kg K) in the heat capacity. The potentials under "The
-walk's own error" are of slabs that begin at 500 K too, with no count of their loose waters. One of 600 is worth
-0.08 kJ/mol there, and the ring stands 0.197 ± 0.079 deeper. A density is read in the middle half of a slab, where
-no loose water stands: past 40 ps it is 1.0086 ± 0.0019 g/cm³ in the four slabs without them and 1.0042 ± 0.0024 in
-the four counted ones. Ice has no such start. The counted walks are on `claude/water-runs-35` at
-`0550fb4b8aa2762572011771a947e3e62ba27ba7`, and those with no loose water on `claude/water-runs-33` at
-`578e6537335265ced5aca357b0825da5db242c3c`, both in `engine/kernel/water_runs/crowd/loose/out`.
+The thick slabs begin the same way, and no count of theirs is read, nor of the thin ones at 280 and 360 K. Slabs of
+both thicknesses with every loose water laid back give the same heats of leaving, within the errors
+(`PAST_THREE_RESULTS.md`). A number with no faces moves only by the difference between a thin and a thick slab's
+counts. Each water of that difference is worth 0.07 kJ/mol in a heat of leaving and some 50 J/(kg K) in the heat
+capacity. The potentials under "The walk's own error" are of slabs that begin at 500 K too, with no count of their
+loose waters. One of 600 is worth 0.08 kJ/mol there, and the ring stands 0.197 ± 0.079 deeper. A density is read in
+the middle half of a slab, where no loose water stands: past 40 ps it is 1.0086 ± 0.0019 g/cm³ in the four slabs
+without them and 1.0042 ± 0.0024 in the four counted ones. Ice has no such start. The counted walks are on
+`claude/water-runs-35` at `0550fb4b8aa2762572011771a947e3e62ba27ba7`, and those with no loose water on
+`claude/water-runs-33` at `578e6537335265ced5aca357b0825da5db242c3c`, both in
+`engine/kernel/water_runs/crowd/loose/out`.
 
 ## How thick a slab must be
 
@@ -170,7 +174,9 @@ and the liquid's is read as it stands.
 On this reading the spread walk does not make a liquid too dense. It makes it lighter than the ring does, by up to
 about a hundredth. So the 1.0% by which the final law's liquid is too dense at 300 K is not laid to the walk. With the
 ring's nuclei the miss stands larger, not smaller, where the final law's liquid moves as this water's does. The
-reading is of 2.2 errors on four walks of the ring. It is a reading and no finding.
+reading is of 2.2 errors on four walks of the ring. It is a reading and no finding. On the final law's own water the
+ring, read as it stands, is the denser too, by 0.2 ± 0.1% at 300 K and by 0.7 ± 0.2% at 280 K
+(`PAST_THREE_RESULTS.md`).
 
 The thick slab still climbs past 40 ps, by 0.0013 ± 0.0004 g/cm³ in 10 ps, and past 60 ps it reads 0.9999 ± 0.0034.
 The 24 walks one by one, each under its log's digest, stand in
@@ -179,12 +185,15 @@ The 24 walks one by one, each under its log's digest, stand in
 ## What is not done
 
 - The melting place, the boiling place and the critical point are not in this file. They stand in the cube's sheet of
-  this law, `S5E_RESULTS.md`. Its conductivities are classical walks, so no flow is read under the spread.
-- The liquid is walked here no colder than 260 K, and its densest place is open.
-- Rings of eight copies on the final law's own liquid at 300 K, twelve walks. The walk's own error is read on another
-  water alone.
-- Groups past three waters beyond the field's two rounds, read on whole crowds of 17 waters. A later file names them
-  by size.
+  this law, `S5E_RESULTS.md`, and the critical point by slabs in `PAST_THREE_RESULTS.md`. The sheet's conductivities
+  are classical walks, so no flow is read under the spread.
+- The liquid is walked here no colder than 260 K. Its walks at 250 and 240 K and its densest place stand in
+  `PAST_THREE_RESULTS.md`.
+- The walk's own error is read here on another water alone. Rings of eight copies on the final law's own water stand
+  in `PAST_THREE_RESULTS.md`, in the liquid at 280, 300 and 360 K and in ice at 240 K.
+- Groups past three waters beyond the field's two rounds are not in this file. `PAST_THREE_RESULTS.md` reads them on
+  trial, on whole crowds of 17 waters. By hand they make the liquid 0.84 ± 0.25% lighter at 300 K, and ice at 240 K
+  0.32 ± 0.06%.
 - No gate of the tree reads these walks.
 
 ## Where the walks stand

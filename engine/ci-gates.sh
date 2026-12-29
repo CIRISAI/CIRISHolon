@@ -1194,6 +1194,25 @@ cargo run -q --release -p holon-kernel-ref --example pin5e 2>/dev/null >/dev/nul
   && ok "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (pins5e.sha256; gate5e.mjs 12 of 12 lines, without the springs' walks, the classical and the thin end, the book and the cost)" \
   || no "the kernel, S5e: the committed kernel_s5e.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5e; cd kernel; sha256sum -c pins5e.sha256; node gate5e.mjs --no-cost)"
 
+# Past three waters (2026-12-29): what the final law leaves out past three waters, the walk's own error beside rings
+# of copies, the densest place, ice toward 0 K, the critical point by slabs, and a next form of the law on trial
+# (kernel/PAST_THREE_RESULTS.md). Its solves and its walks ran on other machines, and no gate reads them again. This
+# line reads the file alone: study/forward/kernel.tiers_up/recount.mjs forms every number of its tables from the seven
+# files past_three_*.json of evidence/ beside it and holds each against the text, in some two seconds. The plant is
+# one digit of the critical temperature in the table of a copy: the recount has to read red there and nowhere else.
+if command -v node >/dev/null 2>&1; then
+  p_dir=$(mktemp -d); p_run=../study/forward/kernel.tiers_up/recount.mjs
+  sed 's/| \*\*649\.6 ± 1\.5 K\*\* |/| **649.7 ± 1.5 K** |/' kernel/PAST_THREE_RESULTS.md > "$p_dir/planted.md"
+  p_red=$(node "$p_run" "$p_dir/planted.md" 2>/dev/null); p_code=$?; rm -rf "$p_dir"
+  node "$p_run" kernel/PAST_THREE_RESULTS.md >/dev/null 2>&1 \
+    && [ "$p_code" -eq 1 ] && [ "$(grep -c '^NOT' <<<"$p_red")" -eq 1 ] \
+    && ok "the kernel, past three waters: the results' tables formed again from evidence, one planted digit red" \
+    || no "the kernel, past three waters: the results' tables formed again from evidence, one planted digit red \
+(node study/forward/kernel.tiers_up/recount.mjs engine/kernel/PAST_THREE_RESULTS.md)"
+else
+  no "the kernel, past three waters: the recount needs node, which is not on PATH (NOT skipped)"
+fi
+
 # The kernel's stakes as frozen files (standard/HSL-DRAFT.md 4.5: a stake statement names the stake's file as frozen,
 # by digest; standard/registry/kernel.stake_s5r.json, kernel.stake_s5m.json and kernel.stake_s5w.json name these). A kernel stake is the
 # last section of SCAFFOLD.md at its freeze commit, and an amendment the last section of kernel/SPEC_S5.md at its

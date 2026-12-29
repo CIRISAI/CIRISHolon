@@ -1,0 +1,69 @@
+{
+ "what": "The hot slabs of the final law, 600 waters between two walls: the parts of 50 ps (24 ps in the sheet's two slabs) that hold one body of liquid beside its steam",
+ "units": "kelvin; liquid and steam in g/cm3; push of the walls in MPa",
+ "law": {
+  "record_digest": "aa5b41eeeec36cc5"
+ },
+ "exponent": 0.326,
+ "sources": [
+  {
+   "branch": "claude/water-runs-24",
+   "commit": "29d323705c1aa98dd28b7b5f49ce873a98d334be",
+   "path": "engine/kernel/water_runs/hot/reading.json",
+   "sha256": "e7613e6e7460eb1663d9f4ff1bd0df8fe73dba45c3c0b0ccb91d3ef9d4b9b196"
+  },
+  {
+   "branch": "claude/water-runs-24",
+   "commit": "29d323705c1aa98dd28b7b5f49ce873a98d334be",
+   "path": "engine/kernel/water_runs/hot/read_hot.mjs",
+   "sha256": "43971fe884c6a0de97cef739e06134d1a4acbf10f8a8ee71c34bf7669a7abaa5"
+  },
+  {
+   "branch": "claude/water-runs-24",
+   "commit": "29d323705c1aa98dd28b7b5f49ce873a98d334be",
+   "path": "engine/kernel/water_runs/hot/read5h.mjs",
+   "sha256": "85b52806824ac13f2245443100d6003154a970268a56411c6d776ce65f40ff2f"
+  }
+ ],
+ "raw": "the blocks of 2 ps stand on the same branch: the sheet's in 440e6661b36f549a486ce56d15ba1e27dfea058f, the first walks' in 28a0edfb3948a15e69b72a5ec5aff8935924f78f, the second's in e02fe454bae71e1180e0f536f270faf48e8ee175",
+ "parts": [
+  {"walk":"the sheet's","kelvin":530,"liquid":0.795556,"steam":0.01667,"push":2.40768},
+  {"walk":"the sheet's","kelvin":530,"liquid":0.77806,"steam":0.017561,"push":2.93006},
+  {"walk":"the sheet's","kelvin":530,"liquid":0.787568,"steam":0.022504,"push":4.5998},
+  {"walk":"the sheet's","kelvin":530,"liquid":0.792946,"steam":0.016062,"push":3.55566},
+  {"walk":"the sheet's","kelvin":530,"liquid":0.8012,"steam":0.011113,"push":1.91358},
+  {"walk":"the sheet's","kelvin":570,"liquid":0.735138,"steam":0.041695,"push":5.38295},
+  {"walk":"the sheet's","kelvin":570,"liquid":0.717045,"steam":0.061054,"push":7.63855},
+  {"walk":"the sheet's","kelvin":570,"liquid":0.721317,"steam":0.072339,"push":7.82252},
+  {"walk":"the sheet's","kelvin":570,"liquid":0.74466,"steam":0.048684,"push":8.55504},
+  {"walk":"the sheet's","kelvin":570,"liquid":0.713046,"steam":0.045086,"push":7.61293},
+  {"walk":"first walk","kelvin":590,"liquid":0.663909,"steam":0.059201,"push":10.28871},
+  {"walk":"first walk","kelvin":590,"liquid":0.69461,"steam":0.058673,"push":10.74849},
+  {"walk":"first walk","kelvin":590,"liquid":0.665447,"steam":0.055025,"push":10.56842},
+  {"walk":"first walk","kelvin":590,"liquid":0.677375,"steam":0.061381,"push":11.07291},
+  {"walk":"first walk","kelvin":610,"liquid":0.653378,"steam":0.100815,"push":14.02998},
+  {"walk":"first walk","kelvin":610,"liquid":0.617948,"steam":0.077572,"push":13.36161},
+  {"walk":"first walk","kelvin":610,"liquid":0.612117,"steam":0.120228,"push":14.9298},
+  {"walk":"first walk","kelvin":610,"liquid":0.641184,"steam":0.088271,"push":14.928},
+  {"walk":"first walk","kelvin":625,"liquid":0.630075,"steam":0.112109,"push":17.47956},
+  {"walk":"first walk","kelvin":635,"liquid":0.548026,"steam":0.170403,"push":20.19721},
+  {"walk":"first walk","kelvin":635,"liquid":0.569062,"steam":0.115082,"push":17.15651},
+  {"walk":"first walk","kelvin":635,"liquid":0.55789,"steam":0.173477,"push":19.59652},
+  {"walk":"first walk","kelvin":635,"liquid":0.574604,"steam":0.140384,"push":21.43595},
+  {"walk":"second walk","kelvin":590,"liquid":0.690993,"steam":0.054392,"push":10.808},
+  {"walk":"second walk","kelvin":590,"liquid":0.68743,"steam":0.063328,"push":10.46144},
+  {"walk":"second walk","kelvin":590,"liquid":0.682002,"steam":0.052711,"push":9.72195},
+  {"walk":"second walk","kelvin":590,"liquid":0.688008,"steam":0.043543,"push":9.21328},
+  {"walk":"second walk","kelvin":610,"liquid":0.6221,"steam":0.111225,"push":16.08258},
+  {"walk":"second walk","kelvin":610,"liquid":0.63121,"steam":0.082993,"push":13.68433},
+  {"walk":"second walk","kelvin":610,"liquid":0.642318,"steam":0.076955,"push":14.18216},
+  {"walk":"second walk","kelvin":610,"liquid":0.644943,"steam":0.09614,"push":15.2418},
+  {"walk":"second walk","kelvin":625,"liquid":0.589123,"steam":0.138159,"push":17.63027},
+  {"walk":"second walk","kelvin":625,"liquid":0.576185,"steam":0.110371,"push":13.66965},
+  {"walk":"second walk","kelvin":625,"liquid":0.573742,"steam":0.118174,"push":16.06623},
+  {"walk":"second walk","kelvin":625,"liquid":0.493124,"steam":0.125779,"push":18.28382},
+  {"walk":"second walk","kelvin":635,"liquid":0.514511,"steam":0.204863,"push":19.30212},
+  {"walk":"second walk","kelvin":635,"liquid":0.521831,"steam":0.147719,"push":20.80082},
+  {"walk":"second walk","kelvin":635,"liquid":0.564029,"steam":0.192045,"push":18.8794}
+ ]
+}

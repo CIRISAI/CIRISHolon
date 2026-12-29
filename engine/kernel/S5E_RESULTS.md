@@ -53,8 +53,8 @@ where a sheet has no such reading. For ice's conduction no published value was r
   K beside 2.7, 7.7 errors over and 62% too large. The function's expansion is 2.4 ± 0.3 at 280 K and −2.1 ± 1.6 at
   260 K, 1.4 errors from none, so a densest place is not settled here.
 - **The liquid is too dense, most in the cold**: by 1.9% at 280 K, 1.5% at 300 K and 0.9% at 350 K. That and the
-  expansion are one miss. The same law's walks in slabs have it too, and they show no densest place
-  (`FINAL_WALKS_RESULTS.md`).
+  expansion are one miss. The same law's walks in slabs have it too (`FINAL_WALKS_RESULTS.md`). Curves through them
+  have their tops near 259 K, and real water is densest near 277 K (`PAST_THREE_RESULTS.md`).
 - **It boils 1.1 ± 0.7 K too hot**, and its heat of boiling there is 0.7% low. Its steam at 300 K pushes with 3.51 ±
   0.09 kPa beside 3.54, 0.2 errors low.
 - **Its ice melts 4.6 K too cold**, 1.1 errors. The heat of melting is 6% low, 2.0 errors. Where it melts the ice
@@ -63,7 +63,8 @@ where a sheet has no such reading. For ice's conduction no published value was r
 - **The critical temperature stands inside its error.** The pressure is 0.8 errors low. The density, 0.24 ± 0.05 g/cm³
   beside 0.322, is 1.8 errors low, and it is the least sure number of the sheet: between 0.11 and 0.65 g/cm³ no box is
   walked under 670 K. The first sheet had 641 ± 14 K, 17.7 ± 3.6 MPa and 0.18 ± 0.07 g/cm³. Ten dense boxes far from
-  the place, walked anew, moved it, so it is still the function's place and no reading of it.
+  the place, walked anew, moved it, so it is still the function's place and no reading of it. Hot slabs near the place
+  read all three numbers over real water's (`PAST_THREE_RESULTS.md`).
 - **The liquid conducts too well**, 0.79 ± 0.07 W/m/K beside 0.64, 2.3 errors over. That walk is classical.
 
 **The errors are the function's own.** The walls' and the molecules' pushes on a box are two readings of one number.
@@ -286,16 +287,18 @@ The sheet's own gate was red. The energies come from the columns alone now, as i
 
 ## Not done, and not claimed
 
-- **Each molecule draws its own spread** (issue #556), as in `S5G_RESULTS.md`. The spread walk's own error is read on
-  another water alone, beside a ring of copies (`FINAL_WALKS_RESULTS.md`).
+- **Each molecule draws its own spread** (issue #556), as in `S5G_RESULTS.md`. The spread walk's own error is read
+  beside a ring of copies, on this law's own water (`PAST_THREE_RESULTS.md`) and on another
+  (`FINAL_WALKS_RESULTS.md`).
 - **The conductivities are classical walks** of this law.
-- **No ice is walked under 200 K**, so the sheet has no reading beside the older sheets' two rows of colder ice.
+- **No ice under 200 K is in this sheet**, so it has no reading beside the older sheets' two rows of colder ice. Slabs
+  of this law's ice at 120 and 50 K stand in `PAST_THREE_RESULTS.md`.
 - **The free energies drift.** The ends that this law adds move by up to 0.013 kJ/mol between a reading's halves, and
   the gaps that the spread opens by up to 0.033, 6.3 joint errors at the most. By the first halves alone the ice melts
   at 268.6 K and by the second at 268.5, beside an error of 4 K.
-- **No slab is read near the critical point.** Slabs at 590, 610, 625 and 635 K, with a wider head and longer reads,
-  are the better reading of the line of boiling and of that point. They are walked apart from this sheet, and none is
-  in it.
+- **No slab near the critical point is in this sheet.** Slabs at 590, 610, 625 and 635 K, with a wider head and longer
+  reads, are the better reading of the line of boiling and of that point. They are walked apart from this sheet, and
+  they put the point at 649.6 ± 1.5 K, 24.3 ± 0.9 MPa and 0.341 ± 0.005 g/cm³ (`PAST_THREE_RESULTS.md`).
 - **The baths' rate was not walked against the ice's and the free energies' readings at whole spans.** One column of
   ice at 0.4 of the span reads the same energy at 1 as at 10 a ps at 200, 220 and 240 K, and 2.0 joint errors lower at
   260 K.

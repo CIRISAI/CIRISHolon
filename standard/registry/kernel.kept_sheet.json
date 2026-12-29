@@ -451,7 +451,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| E0 bits | the referee's pins | 632 records of 8 scripts |"
         },
@@ -477,7 +477,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| S1 a spring's energy | within 1% of the closed form | 0.030% at most |"
         }
@@ -500,7 +500,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| S2 a spring's free energy | within 1% of the closed form | under 0.001% |"
         }
@@ -523,7 +523,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| S3 one function | the energy within 1% of the free energy's slope | 0.024% |"
         }
@@ -546,7 +546,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| S4 zero | widths of zero are the classical walk by bits | equal, on the fork and the pass's module, and a unit |"
         }
@@ -569,7 +569,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| S4g the fork | S5g's bits over 40 steps | equal |"
         },
@@ -595,7 +595,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| N1 the record | another law's record: its digest, and 40 steps by bits | equal; 13,654 bytes move |"
         },
@@ -621,7 +621,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "| S6 the book | the fork's bits; two gauges within three joint errors | equal; 82.8 ± 8.5 and 88.6 ± 8.3 MPa |"
         }
@@ -638,7 +638,7 @@
           "path": "engine/kernel/S5E_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7"
+            "value": "f7c36a10555a76fbaf4e5ea6f70cfebce85dc0fba21096abee88754c5d219eb6"
           },
           "quote": "`node plants5e.mjs`: 25 of 25 caught, in two processes side by side."
         }
@@ -739,14 +739,14 @@
     "A match with real water. The liquid's expansion at 300 K stands 7.7 errors over real water's, and it is 1.9% too dense at 280 K and 1.5% at 300 K.",
     "An error of 0.001 g/cm³ for the liquid's density at 280 and 300 K, which is the function's own. Two readings of the dense boxes part there, and the density is good to some 0.004 g/cm³.",
     "What the law alone moves, or the way of the width alone, between this sheet and law 7's two. The columns differ by both.",
-    "A motion that neighbours share. Each molecule draws its own spread (issue #556), and no ring of copies walks this law.",
+    "A motion that neighbours share. Each molecule draws its own spread (issue #556), and this sheet is not walked by a ring of copies. Beside rings of eight copies on this law the spread walk's whole energy stands 0.29 to 0.43 kJ/mol a molecule too high (engine/kernel/PAST_THREE_RESULTS.md).",
     "The three conductivities under the spread. They are classical walks of the law.",
-    "A densest place of the liquid, and ice under 200 K.",
+    "A densest place of the liquid, and ice under 200 K. Slabs of this law read both apart from the sheet (engine/kernel/PAST_THREE_RESULTS.md).",
     "The melting by the fronts. Ice grows on them at no temperature by three errors, and that bar is missed. The melting is that of the free energies, from law 7's classical 284 ± 4 K.",
     "The springs' walks, the classical and the thin end, the book and the cost in CI. Its form of the gate runs twelve lines of 22, and the results tell the others."
   ],
   "owed": [
-    "Hot slabs with a wider head and longer reads, at 590, 610, 625 and 635 K, for the line of boiling and the critical point.",
+    "The hot slabs at 590, 610, 625 and 635 K laid in the sheet's function, for its line of boiling and its critical point. They are read apart from it and put that point at 649.6 ± 1.5 K, 24.3 ± 0.9 MPa and 0.341 ± 0.005 g/cm³ (engine/kernel/PAST_THREE_RESULTS.md).",
     "The conductivities under the spread."
   ]
 }

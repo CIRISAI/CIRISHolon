@@ -1871,10 +1871,15 @@ planted faults are caught. The record's digest is `0xaa5b41eeeec36cc5`. **Owed**
 third.
 The final law's walks stand beside real water in `engine/kernel/FINAL_WALKS_RESULTS.md`: 68, made on cloud machines,
 with no number of real water in the law or a walk. In slabs of 1,200 waters the liquid is 0.6 ± 0.1% too dense at 360
-K, 1.0 ± 0.2% at 300 K and 1.9 ± 0.2% at 280 K, and no densest place shows down to 260 K. Ice at 240 K with no faces
-reads 0.9149 ± 0.0008 g/cm³, 0.7% too light, where law 7's is 2.8% and the trial's 1.6%. The heat of leaving the
-liquid is 1.2% low at 300 K, and its heat capacity 5%. The nearest oxygens stand at 2.810 Å beside 2.80 ± 0.01. No
-gate of the tree reads these walks.
+K, 1.0 ± 0.2% at 300 K and 1.9 ± 0.2% at 280 K. Ice at 240 K with no faces reads 0.9149 ± 0.0008 g/cm³, 0.7% too
+light, where law 7's is 2.8% and the trial's 1.6%. The heat of leaving the liquid is 1.2% low at 300 K, and its heat
+capacity 5%. The nearest oxygens stand at 2.810 Å beside 2.80 ± 0.01. No gate of the tree reads these walks.
+What that law leaves out past three waters is read on trial (`engine/kernel/PAST_THREE_RESULTS.md`): by hand, crowds
+of 17 waters make the liquid 0.84 ± 0.25% lighter at 300 K, and ice at 240 K, too light already, 0.32 ± 0.06%. Beside
+rings of eight copies the spread walk holds its waters too weakly, by 0.29 to 0.43 kJ/mol a molecule, and it does not
+make the liquid too dense. Curves through slabs from 240 to 360 K put the densest place near 259 K, where real water's
+is near 277 K, and hot slabs put the critical point at 649.6 ± 1.5 K and 24.3 ± 0.9 MPa. **Owed**: a form for sets of
+more than three waters, and the cause of ice's miss.
 The cube's whole sheet is read from such walks by tier S5e (`engine/kernel/briefs/KEPT.md`,
 `engine/kernel/S5E_RESULTS.md`). At one atmosphere this law's water stands at 1.012 ± 0.001 g/cm³ at 300 K, good to
 some 0.004 by two readings, boils at 374.3 ± 0.7 K and melts at 269 ± 4 K, and one fluid stands above 649 ± 9 K and

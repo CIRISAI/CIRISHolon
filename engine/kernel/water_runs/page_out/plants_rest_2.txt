@@ -1,0 +1,32 @@
+ok    clean copy: the check passes on W1, W2, W3, W4, W5, W6a, W6d, W6g, W6e, W6h, W12b, W9a, W9b, W9d, W6c, W10a, W10b, W10d, W11b, W11c, W11d, W11f
+ok    the page no longer imports waters.js: caught by W1
+ok    the engine calls the kernel by a name it does not have: caught by W2
+ok    one byte of the own water's sheet is changed: caught by W3
+ok    words on the own water are typed into the page: caught by W4
+ok    the switch's button for real water is taken out: caught by W4
+ok    the page takes the whole sheet for the room over the slider: caught by W4
+ok    the words name the own water's place for ice VI as real water's: caught by W5
+ok    the boil scene's words read a number the water does not have: caught by W5
+ok    the engine hands the kernel the six numbers in another order: caught by W6a
+ok    the engine lays the own water with no guards: caught by W6d
+ok    the own water's slider ends under its critical point: caught by W5
+ok    the scene of the one fluid stays under the critical pressure: caught by W6g
+ok    a real number of the side by side is typed: caught by W4
+ok    the own water's sheet ends at 100 MPa: caught by W6e
+ok    the engine names an ice by the least of its cells: caught by W6h
+ok    the engine ends each beat after a fifth of a tick: caught by W12b
+ok    the drawer looks for the surface at another share than the smoother lays: caught by W9a
+ok    the smoother is told the engine's work for the water's time: caught by W9b
+ok    the engine does not hear the page's clock: caught by W9d
+ok    a step waits for an end that never comes: caught by W6c
+ok    the white in front of the surface is counted by the share of the place: caught by W9a
+ok    the smoother is not given the froth and the bubbles: caught by W9b
+ok    the pressure that a cube goes to is not asked: caught by W10a
+ok    every button lays a fresh pool: caught by W10b
+ok    the page's first pools get no push: caught by W10b
+ok    the ice is dropped when Boil begins: caught by W10d
+ok    nothing holds the surface against the stirring: caught by W11b
+ok    a tenth of the froth is lost from column to column: caught by W11c
+ok    a folded box keeps its froth: caught by W11d
+ok    a white is told by the way of the light and not by its share: caught by W11f
+30 of 30 planted faults caught

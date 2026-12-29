@@ -7,3 +7,4 @@ exit 0 after 98 s, 97 s of processor: runs/ice_VII_507_light.txt
 exit 0 after 11 s, 10 s of processor: scenes/own_15_ice7.txt
 exit 0 after 21 s, 21 s of processor: runs/ice_heavy.txt
 exit 0 after 71 s: dives/ice7_own_phone.txt
+exit 0 after 352 s, 237 s of processor: plants_rest_2.txt

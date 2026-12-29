@@ -1,1 +1,2 @@
 c1_470_42: front, 1176 waters, 470 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 42, 1.25 fs, classical, settled 1 ps
+   1.0 ps  walls 4.613 sides NaN GPa  middle 1.5556 layers 1.5180 g/cm3  height 40.556 A  -40.096 kJ/mol  472.1 K  order 0.78 0.94 0.94 0.93 0.90 0.54 0.18 0.14 0.18 0.19  heats 226/171 245/176 270/217 333/304 427/414 551/494 663/639 747/719 819/800 828/829  shifts   874 s

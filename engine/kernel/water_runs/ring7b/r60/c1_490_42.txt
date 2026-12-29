@@ -1,1 +1,2 @@
 c1_490_42: front, 1176 waters, 490 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 42, 1.25 fs, classical, settled 1 ps
+   1.0 ps  walls 4.638 sides NaN GPa  middle 1.5245 layers 1.5107 g/cm3  height 40.820 A  -39.507 kJ/mol  494.5 K  order 0.82 0.94 0.92 0.93 0.82 0.29 0.10 0.07 0.10 0.14  heats 244/196 262/192 281/229 331/311 443/417 618/527 706/650 799/745 810/811 905/833  shifts   873 s

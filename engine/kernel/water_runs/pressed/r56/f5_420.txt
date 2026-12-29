@@ -1,1 +1,4 @@
 f5_420: front, 1176 waters, 420 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 3, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 5.022 sides NaN GPa  middle 1.5648 layers 1.5465 g/cm3  height 41.124 A  -38.668 kJ/mol  419.9 K  order 0.82 0.92 0.92 0.94 0.87 0.62 0.18 0.09 0.08 0.07  243 s
+   2.0 ps  walls 4.819 sides NaN GPa  middle 1.5421 layers 1.5408 g/cm3  height 40.654 A  -39.235 kJ/mol  417.2 K  order 0.83 0.91 0.91 0.89 0.86 0.67 0.18 0.09 0.15 0.10  281 s
+   3.0 ps  walls 4.907 sides NaN GPa  middle 1.5833 layers 1.5439 g/cm3  height 40.340 A  -39.201 kJ/mol  421.1 K  order 0.77 0.91 0.92 0.91 0.91 0.67 0.27 0.13 0.14 0.08  319 s

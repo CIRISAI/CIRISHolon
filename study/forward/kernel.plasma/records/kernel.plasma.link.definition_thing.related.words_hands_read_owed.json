@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.definition_thing.related.words_hands_read_owed",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.definition.thing"
+ },
+ "relation": "related",
+ "to": {
+  "record": "words.hands.read_owed"
+ },
+ "because": "The older leaves open whether \"a word is a label that a walker carries, and not a corner\". The newer takes one side by definition, \"A word is a label on a field here\", and so gives no evidence for either. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

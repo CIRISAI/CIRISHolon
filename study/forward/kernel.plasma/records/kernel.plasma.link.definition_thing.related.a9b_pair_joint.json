@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.definition_thing.related.a9b_pair_joint",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.definition.thing"
+ },
+ "relation": "related",
+ "to": {
+  "record": "found.a9b.encounter.read.pair_joint"
+ },
+ "because": "The older: \"PAIR-JOINT reads JOINT-WRITTEN\", a joint made by a meeting. The newer has \"a contact between fields\" outside its edges and \"each field walks alone\", so its joint is the Gauss residual and not the older's. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

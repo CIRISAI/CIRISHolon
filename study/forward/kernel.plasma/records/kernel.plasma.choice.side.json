@@ -24,6 +24,13 @@
      "at": "line 137, part 3, choice 6"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1_2"
+   },
+   "how": "the side of S1's whole-number walk is 32. Taken as generated, not re-checked."
   }
  ],
  "numbers": [

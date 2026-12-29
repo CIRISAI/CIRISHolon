@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.words_hands_which_allow.led_to.gates_and_plants",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "words.hands.which_allow"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.gates_and_plants"
+ },
+ "because": "The older: \"No list of a single frame's passes\". The newer's \"G8 the hands' charge lists\" takes the frame's list as its control, which has to be refused. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

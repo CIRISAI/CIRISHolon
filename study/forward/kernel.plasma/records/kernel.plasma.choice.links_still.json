@@ -24,6 +24,13 @@
      "at": "line 135, part 3, choice 5"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paid.theorems.thm.paid1.link_action_fork"
+   },
+   "how": "the fork that leaves the links' own step open, B7b's. Taken as generated, not re-checked."
   }
  ]
 }

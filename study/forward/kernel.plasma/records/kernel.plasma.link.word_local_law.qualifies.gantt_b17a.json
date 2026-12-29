@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.word_local_law.qualifies.gantt_b17a",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.proof.word_local_law"
+ },
+ "relation": "qualifies",
+ "to": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+   "path": "GANTT.md",
+   "at": "line 160, B17a"
+  }
+ },
+ "because": "The older: \"No current, source or continuity check is on record\". The newer puts a current weighted by the word charges and its law in Lean, \"For several fields with whole-number charges q_w in one link field\", and the free walk's was there before it (paper.clean.thm.4_5). The interacting walk's current, the source and the continuity run stay owed. The line is the research lead's to change. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+}

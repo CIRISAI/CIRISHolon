@@ -46,6 +46,25 @@
      "at": "line 270, part 4, Q7"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1_2"
+   },
+   "how": "S1's whole-number walk, which stands beside the new fragment unchanged. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/SPEC_S1.md",
+     "at": "lines 120 to 126"
+    }
+   },
+   "how": "S1's whole-number walk and its exports. Taken as generated, not re-checked."
   }
  ],
  "numbers": [

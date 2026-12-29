@@ -36,6 +36,27 @@
      "at": "linkHop_gauge, line 261, linkRun_gauge, line 276"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_3"
+   },
+   "how": "the step of the walk, which the link-field step is with every link 0. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_5"
+   },
+   "how": "the frame, one of the lists of steps the statement names. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_7"
+   },
+   "how": "the beat, one of the lists of steps the statement names. Taken as generated, not re-checked."
   }
  ],
  "native": {

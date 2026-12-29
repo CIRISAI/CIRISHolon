@@ -58,6 +58,58 @@
     }
    },
    "how": "the model printed 0 links where the joint ledger is not the sum of the four single ones, over beat; the model is no referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_3"
+   },
+   "how": "the step of the walk. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_5"
+   },
+   "how": "the frame's five steps and their turning. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_7"
+   },
+   "how": "the beat of three frames. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "the charges a field may carry. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/SPEC_S1.md",
+     "at": "lines 9 to 46"
+    }
+   },
+   "how": "the sub-step and frame 0. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/SPEC_S1P.md",
+     "at": "lines 12 to 23"
+    }
+   },
+   "how": "the three frames of the beat and their halvings, 4, 3 and 3. Taken as generated, not re-checked."
   }
  ]
 }

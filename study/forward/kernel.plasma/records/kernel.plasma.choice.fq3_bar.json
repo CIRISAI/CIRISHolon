@@ -36,6 +36,13 @@
     }
    },
    "how": "the band estimate, by a second program: 0.018917, 0.018917, 0.455690 against 0.157947 with no flux, on 8 by 32 by 32 momenta"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1"
+   },
+   "how": "the moment rate with no flux, 0.157947. Taken as generated, not re-checked."
   }
  ],
  "numbers": [

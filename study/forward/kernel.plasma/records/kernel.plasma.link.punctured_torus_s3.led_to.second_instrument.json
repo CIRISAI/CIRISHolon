@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.punctured_torus_s3.led_to.second_instrument",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "conformance.gravity.punctured_torus.s3"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.second_instrument"
+ },
+ "because": "The older: \"the refined step is non-bijective\" and \"breaks the refined Gauss constraint\". The brief answers that lesson (M-NONBIJECTIVE-STEP) with a proof that the step is one to one and, in the newer, \"beat run back to its start by bits\". The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

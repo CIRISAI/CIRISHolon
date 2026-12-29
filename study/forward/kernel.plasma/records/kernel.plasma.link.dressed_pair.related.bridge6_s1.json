@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.dressed_pair.related.bridge6_s1",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.proof.dressed_pair"
+ },
+ "relation": "related",
+ "to": {
+  "record": "conformance.gravity.bridge6.s1"
+ },
+ "because": "The older: \"the Wilson-dressed projector commutes with the joint Gauss action at every vertex\", on finite groups. The newer is the same remedy for whole-number charges on the grid: a pair with its string of field will \"solve Gauss's law at every site\". The models differ, so neither is evidence for the other. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+}

@@ -24,6 +24,32 @@
      "at": "line 133, part 3, choice 4"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.bare_charge"
+   },
+   "how": "a bare charge does not solve Gauss's law. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s2.s1"
+   },
+   "how": "a tier that holds an open state and refuses to hand it up, the form this choice names. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/SPEC_S2.md",
+     "at": "lines 44 to 58"
+    }
+   },
+   "how": "S2's closure rule. Taken as generated, not re-checked."
   }
  ]
 }

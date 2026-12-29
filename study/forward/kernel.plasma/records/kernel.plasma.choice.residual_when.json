@@ -24,6 +24,13 @@
      "at": "line 147, part 3, choice 11"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept_scaled"
+   },
+   "how": "the residual is kept between the calls that form it. Taken as generated, not re-checked."
   }
  ]
 }

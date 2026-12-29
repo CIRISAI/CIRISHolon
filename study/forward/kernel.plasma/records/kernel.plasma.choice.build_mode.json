@@ -36,6 +36,72 @@
     }
    },
    "how": "the rule the choice is made under"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1_2"
+   },
+   "how": "its walk is S1's. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s2.s1"
+   },
+   "how": "a row of the brief's basis: a tier that refuses. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauge_step"
+   },
+   "how": "one of the identities the build stands on. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.word_local_law"
+   },
+   "how": "one of the identities the build stands on. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.word_gauss_kept"
+   },
+   "how": "one of the identities the build stands on. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept_scaled"
+   },
+   "how": "one of the identities the build stands on. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/S5F_RESULTS.md",
+     "at": "lines 23 and 24"
+    }
+   },
+   "how": "a ledger in whole numbers that closes to the unit. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "conformance/unify/reader_tier/AMEND1_REPORT.md",
+     "at": "lines 231 and 233"
+    }
+   },
+   "how": "link phases in a kernel already, on the amended binary. Taken as generated, not re-checked."
   }
  ]
 }

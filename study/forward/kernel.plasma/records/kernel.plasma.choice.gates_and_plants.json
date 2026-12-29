@@ -47,6 +47,81 @@
     }
    },
    "how": "34 planted edits, each red in the model on the scripts of sides 6 to 9 and the refusals; the model is no referee"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1_2"
+   },
+   "how": "G5 holds the free fields to S1's whole-number digests. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the hands by which G8's two lists are chosen. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.which_allow"
+   },
+   "how": "no single frame's list passes, G8's control. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauge_step"
+   },
+   "how": "the identity a gate reads. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.coupled_local_law"
+   },
+   "how": "the identity a gate reads. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.word_gauss_kept"
+   },
+   "how": "the identity a gate reads. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept_scaled"
+   },
+   "how": "the identity a gate reads. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.quarter_dress_period"
+   },
+   "how": "the identity a gate reads. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.each_hand_neutral"
+   },
+   "how": "the identity a gate reads. Taken as generated, not re-checked."
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/pins3.json",
+     "at": "exact3"
+    }
+   },
+   "how": "the seven digests G5 is held to. Taken as generated, not re-checked."
   }
  ],
  "numbers": [

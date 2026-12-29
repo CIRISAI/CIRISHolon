@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.amend1_report.qualifies.rca_contact_tier_s0_2",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+   "path": "conformance/unify/reader_tier/AMEND1_REPORT.md",
+   "at": "line 231"
+  }
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "conformance.unify.rca_contact_tier.s0_2"
+ },
+ "because": "The older gives \"4.74e-17\" with no binary named. The report puts it beside \"4.86e-17\" for the same check after the pulse places were amended, so the older number holds for the kernel before the amendment only. Brief 47 cites the amended number. Both are taken as generated, not re-checked."
+}

@@ -36,6 +36,13 @@
      "at": "word_local_law, line 164"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.coupled_local_law"
+   },
+   "how": "the Lean proof is made from it. Taken as generated, not re-checked."
   }
  ],
  "native": {

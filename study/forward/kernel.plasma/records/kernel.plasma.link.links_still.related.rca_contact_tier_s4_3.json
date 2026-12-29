@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.links_still.related.rca_contact_tier_s4_3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.choice.links_still"
+ },
+ "relation": "related",
+ "to": {
+  "record": "conformance.unify.rca_contact_tier.s4_3"
+ },
+ "because": "The older, of its own tier: \"Neither a dynamical gauge field nor a many-body state follows from it alone.\" The newer has the same limit by choice: \"The links stand still\", so \"two charges exert no force on each other in this tier\". The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

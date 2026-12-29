@@ -24,6 +24,13 @@
      "at": "line 152, part 3, choice 14"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.charge_of_region"
+   },
+   "how": "the block's sum follows from the residual. Taken as generated, not re-checked."
   }
  ]
 }

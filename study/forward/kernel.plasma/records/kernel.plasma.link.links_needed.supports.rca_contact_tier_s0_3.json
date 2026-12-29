@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.links_needed.supports.rca_contact_tier_s0_3",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "kernel.plasma.proof.links_needed"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "conformance.unify.rca_contact_tier.s0_3"
+ },
+ "because": "The older: \"Omitting contact, dropping links and reversing K gave discrepancies 0.00501, 0.03932 and 0.00737.\" The newer says why dropped links must show: \"a phase that differs along a step needs its links\". It says nothing of the size, or of the other two faults. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+}

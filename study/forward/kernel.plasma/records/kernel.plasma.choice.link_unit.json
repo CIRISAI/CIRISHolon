@@ -24,6 +24,20 @@
      "at": "line 125, part 3, choice 1"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.charge_in_thirds"
+   },
+   "how": "every word's charge is a whole number of thirds. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.quarter_values"
+   },
+   "how": "each phase is one of four. Taken as generated, not re-checked."
   }
  ]
 }

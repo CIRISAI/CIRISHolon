@@ -35,6 +35,13 @@
      "at": "line 424, named there as underived"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.charge_in_thirds"
+   },
+   "how": "24 is the sum of |charge| in thirds over the sixteen. Taken as generated, not re-checked."
   }
  ],
  "numbers": [

@@ -35,6 +35,13 @@
      "at": "line 413, part 6, the clock"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s2_3"
+   },
+   "how": "the 12 ms a frame at side 64 that the estimate is scaled from. Taken as generated, not re-checked."
   }
  ],
  "numbers": [

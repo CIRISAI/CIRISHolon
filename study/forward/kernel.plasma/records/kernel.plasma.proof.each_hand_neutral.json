@@ -43,6 +43,13 @@
     "record": "words.hands.derived"
    },
    "how": "the hands of the corners by which the two sets are told apart. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_13"
+   },
+   "how": "the word charges. Taken as generated, not re-checked."
   }
  ],
  "native": {

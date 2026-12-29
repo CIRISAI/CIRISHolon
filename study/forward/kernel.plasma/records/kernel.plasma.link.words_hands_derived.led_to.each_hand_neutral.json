@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.words_hands_derived.led_to.each_hand_neutral",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "record": "words.hands.derived"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.proof.each_hand_neutral"
+ },
+ "because": "The older: \"the origin and the far corner have hand plus and the six coloured corners hand minus\". The newer sums the charges over those two sets: \"With the hands the beat gives the corners\". The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+}

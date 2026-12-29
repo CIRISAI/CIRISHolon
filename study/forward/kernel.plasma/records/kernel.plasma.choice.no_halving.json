@@ -24,6 +24,27 @@
      "at": "line 128, part 3, choice 2"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1_2"
+   },
+   "how": "the walk carried in whole numbers without its halving, as S1 carries it. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept_scaled"
+   },
+   "how": "a residual of 0 stays 0 under the scaling. Taken as generated, not re-checked."
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.quarter_values"
+   },
+   "how": "each phase is one of four. Taken as generated, not re-checked."
   }
  ]
 }

@@ -36,6 +36,13 @@
     }
    },
    "how": "a Node model of part 4 that stands beside it; no referee, and it made no pin"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.step_bijection"
+   },
+   "how": "the run back to its start. Taken as generated, not re-checked."
   }
  ]
 }

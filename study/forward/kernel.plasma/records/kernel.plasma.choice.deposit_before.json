@@ -35,6 +35,13 @@
      "at": "line 215, part 4, Q3"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept_scaled"
+   },
+   "how": "the order, times 4 and then the deposit at the new scale, is its 4 (E - J). Taken as generated, not re-checked."
   }
  ]
 }

@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.s5f.led_to.no_halving",
+ "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "from": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+   "path": "engine/kernel/S5F_RESULTS.md",
+   "at": "line 23, F0"
+  }
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.no_halving"
+ },
+ "because": "The older: \"the five ledgers are 0 after each of 12,352,826 calls of 37 scripts\", with stores in whole numbers. The newer keeps its values and its ledger so that \"they stay whole numbers\", for the same exact zero. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

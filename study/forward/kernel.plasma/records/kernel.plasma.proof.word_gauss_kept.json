@@ -36,6 +36,13 @@
      "at": "word_gauss_kept, line 172"
     }
    }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept"
+   },
+   "how": "the Lean proof is made from it. Taken as generated, not re-checked."
   }
  ],
  "native": {

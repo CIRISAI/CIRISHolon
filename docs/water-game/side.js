@@ -18,7 +18,7 @@ export class Side {
     const k = this.k, b = k.memory.buffer; if (this.buffer === b && this.seen === this.count) return; this.buffer = b; this.seen = this.count;
     const nc = k.w_num(24), at = i => k.w_at(i) >>> 0, most = 98304;
     this.F = new Float32Array(b, at(71), 96 * 64); this.I = new Int32Array(b, at(71), 96 * 64); this.B = new BigInt64Array(b, at(71), 48 * 64); this.px = new Float32Array(b, at(0), 4 * most); this.pv = new Float32Array(b, at(1), 4 * most); this.pk = new Uint8Array(b, at(4), most); this.pl = new Uint8Array(b, at(5), most);
-    this.cc = new Float32Array(b, at(9), 4 * nc); this.ty = new Uint8Array(b, at(24), nc); this.hits = new Float32Array(b, at(68), 20 * 512); this.hitsI = new Int32Array(b, at(68), 20 * 512); this.blowsF = new Float32Array(b, at(70), 64); this.books = new BigInt64Array(b, at(75), 10); this.eyes = new Uint16Array(b, at(76), 4 * most);
+    this.cc = new Float32Array(b, at(9), 4 * nc); this.fu = new Float32Array(b, at(6), 2 * nc); this.fv = new Float32Array(b, at(7), 2 * nc); this.ty = new Uint8Array(b, at(24), nc); this.hits = new Float32Array(b, at(68), 20 * 512); this.hitsI = new Int32Array(b, at(68), 20 * 512); this.blowsF = new Float32Array(b, at(70), 64); this.books = new BigInt64Array(b, at(75), 10); this.eyes = new Uint16Array(b, at(76), 4 * most);
   }
 
   // ---- a world
@@ -113,7 +113,7 @@ export class Side {
   pull_at(x) { if (this.down) return this.down; const { middle, radius, strength } = this.world.pull, d = sub(middle, x), r = Math.max(len(d), 1e-3), a = (this.g ?? 1) * (r < radius ? strength * r / radius : strength * radius * radius / (r * r)); return d.map(v => v * a / r); }
   /// A wave from the wall: `power` 0 for a small one to 1. One more can wait until the wall is home. A sculpture that still stands
   /// is as good as new to it.
-  wave(power = 0.3) { const w = this.world.wave, at = v => v[0] + (v[1] - v[0]) * power; if (!w || this.waves.length > 1) return false; this.waves.push({ t: 0, time: at(w.time), stroke: at(w.stroke) }); this.tops.forEach((s, i) => { if (this.top(i) > s.high - 1) s.struck = false; }); return true; }
+  wave(power = 0.3) { const w = this.world.wave, at = v => v[0] + (v[1] - v[0]) * power; if (!w || this.waves.length > 1) return false; this.waves.push({ t: 0, time: at(w.time), stroke: at(w.stroke) }); this.tops.forEach((s, i) => { if (this.top(i) > s.high - 1) s.struck = s.burnt = false; }); return true; }
   /// Five balls from above, spread over the world.
   hail(id, o) { const [nx, ny, nz] = this.grid, u = i => { const v = Math.sin((this.frame + 1) * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); }; for (let i = 0; i < 5; i++) { const x = this.world.open ? add(this.world.pull.middle, unit([u(i) - 0.5, u(i + 9) - 0.5, u(i + 5) - 0.2]), 24) : [6 + u(i) * (nx - 12), 6 + u(i + 9) * (ny - 12), nz - 5]; this.flying.push({ id, x, v: this.world.open ? [0, 0, 0] : [0, 0, -20], wait: i * 9, lead: 0, from: x, o: { size: SIZES[o.size ?? 1], heat: o.heat ?? this.outside } }); } this.thrown += 5; }
   /// Gravity: `g` times what it is at the start. In a world with a floor the way down leans by `x` and `y` (-1 to 1).
@@ -204,8 +204,16 @@ export class Side {
   span(a) { const lo = new Float32Array(LAST).fill(999), hi = new Float32Array(LAST), n = this.k.w_num(0); for (let i = 0; i < n; i++) if (this.pk[i] === ICE && this.pl[i]) { const l = this.pl[i], v = this.px[4 * i + a]; if (v < lo[l]) lo[l] = v; if (v > hi[l]) hi[l] = v; } let m = 0; const from = a === 0 && this.wall ? this.F[96 * this.wall] + this.world.wall.thick : this.world.inside[a], to = this.world.inside[2 + a]; for (let l = ICE0; l < LAST; l++) if (hi[l] > 0) m = Math.max(m, (Math.min(hi[l], to - 0.6) - Math.max(lo[l], from + 0.6)) / (to - from - 1.2)); return m > 0.985 ? 1 : m * 0.98; }
   /// How many things lie in the boat while it floats. One that stands on the floor does not.
   aboard(shape) { for (const t of this.things.values()) { if (t.kind.shape !== shape || t.wet > 0.85 || t.wet < 0.02 || t.p[2] < 2 + 0.8 * t.scale) continue; const m = 96 * t.b, F = this.F; if (F[m + 26] < 0.8) return 0; let n = 0; for (const o of this.things.values()) { if (o === t || o.grabbed || o.speed > 6 || o.kind.shape !== 'ball') continue; const d = sub(o.p, t.p), l = [0, 1, 2].map(l => F[m + 16 + l] * d[0] + F[m + 20 + l] * d[1] + F[m + 24 + l] * d[2]); if (Math.abs(l[0]) < t.scale && Math.abs(l[1]) < t.scale * 0.55 && l[2] > 0 && l[2] < 9) n++; } return n; } return 0; }
-  /// Columns that hold water over air over water: a lip that has gone over.
-  curls() { const [nx, ny, nz] = this.grid, sz = nx * ny, cc = this.cc, by = [...this.things.values()].filter(t => !t.own).map(t => [t.p[0], t.p[1], t.scale + 4]); let n = 0; for (let j = 3; j < ny - 3; j += 1) for (let i = 30; i < nx - 8; i++) { let st = 0; for (let k = 2; k < nz - 2; k++) { const q = 4 * (i + nx * j + sz * k), v = cc[q], o = cc[q + 2]; if ((st === 0 || st === 2) && v > 0.6 * o && o > 0.5) st++; else if (st === 1 && v < 0.1) st = 2; } if (st === 3 && !by.some(([x, y, r]) => Math.hypot(i + 0.5 - x, j + 0.5 - y) < r)) n++; } return n; }
+  /// Columns where a lip has gone over: water over open air over water, with the upper water on its way to the beach. A splash
+  /// flies every way, so each column of it that does not run to the beach takes two off. What lies in the sea hides nothing.
+  curls() {
+    const [nx, ny, nz] = this.grid, sz = nx * ny, { cc, fu, fv } = this; let n = 0;
+    for (let j = 3; j < ny - 3; j++) for (let i = 30; i < nx - 8; i++) {
+      let st = 0, c = 0; for (let k = 2; k < nz - 2 && st < 3; k++) { c = i + nx * j + sz * k; const w = cc[4 * c], o = cc[4 * c + 2]; if (st !== 1 && w > 0.6 * o && o > 0.5) st++; else if (st === 1 && w < 0.1 && o > 0.5) st = 2; }
+      if (st === 3) { const u = fu[2 * c] + fu[2 * c + 2], v = fv[2 * c] + fv[2 * (c + nx)]; n += u > 12 && u > 2 * Math.abs(v) ? 1 : -2; }
+    }
+    return Math.max(0, n);
+  }
 
   // ---- the picture
   look() { this.k.w_look(); const n = this.k.w_num(0); let water = 0, white = 0; const e = this.eyes; for (let i = 3; i < 4 * n; i += 4) { const b = e[i]; if ((b & 3) === 0) { water++; white += (b >> 7) & 31; } } this.white = white / 31 / Math.max(water, 1); return n; }

@@ -1,14 +1,14 @@
-// The page in a real browser, by hand: node docs/water-game/chromium.cjs [DIR] [--only phone,side,small,desk,frame]
+// The page in a real browser, by hand: node docs/water-game/chromium.cjs [DIR] [--only phone,side,small,little,low,desk,frame]
 // It needs Playwright with its Chromium. smoke.mjs opens each world for a moment there too, where there is one; this is the
-// long look. It serves the page's files from this machine, opens them at four sizes, and reads the page as a player has it:
-// the water runs, no error, nothing asked of another host, every button whole on the screen, 44 points or more, and no words
-// under 13. A finger throws, two fingers that spread on the buttons leave the page as large as it was, and each world opens
+// long look. It serves the page's files from this machine, opens them at six sizes, and reads the page as a player has it:
+// the water runs, no error, nothing asked of another host, every button whole on the screen, 44 points or more, none on
+// another, and no words under 13. A finger throws, two fingers that spread on the buttons leave the page as large as it was, and each world opens
 // and is drawn. The last one is a frame that is shut off from its own address. DIR gets a picture of each. The picture is
 // drawn in software where there is no graphics card, and is slow there; the water runs beside it all the same.
 // The last line is `water game in Chromium: all lines hold`, and the program ends red where they do not.
 const fs = require('fs'), http = require('http'), path = require('path'), { chromium } = require('playwright');
 const args = process.argv.slice(2), at = args.indexOf('--only'), only = at < 0 ? null : args.splice(at, 2)[1].split(','), dir = args[0] && path.resolve(args[0]);
-const SIZES = { phone: [390, 844, 2], side: [844, 390, 2], small: [360, 640, 2], desk: [1280, 800, 1] }, WORLDS = ['planet', 'garden', 'pool', 'breaker'];
+const SIZES = { phone: [390, 844, 2], side: [844, 390, 2], small: [360, 640, 2], little: [320, 454, 2], low: [740, 280, 2], desk: [1280, 800, 1] }, WORLDS = ['planet', 'garden', 'pool', 'breaker'];
 const KIND = { '.js': 'text/javascript', '.html': 'text/html', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json' };
 let bad = 0; const line = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}`); if (!ok) bad++; }, and = list => list.length ? `; ${list.join('; ')}` : '';
 const server = http.createServer((q, r) => { const u = q.url.split('?')[0]; if (u === '/frame') { r.writeHead(200, { 'content-type': 'text/html' }); r.end('<body style="margin:0"><iframe sandbox="allow-scripts" src="/index.html" style="border:0;width:100vw;height:100vh"></iframe>'); return; }
@@ -17,6 +17,7 @@ const server = http.createServer((q, r) => { const u = q.url.split('?')[0]; if (
 // what a player's eye would find wrong: a button off the screen or too small for a finger, words that are too small
 const wrong = () => { const off = [], w = innerWidth, h = innerHeight, on = e => { const r = e.getBoundingClientRect(); return r.width > 0 && getComputedStyle(e).visibility !== 'hidden' ? r : null; }, top = document.querySelector('dialog[open]') || document;
   for (const b of top.querySelectorAll('button, input')) { const r = on(b), name = b.getAttribute('aria-label') || b.textContent || b.id; if (!r || b.closest('dialog') !== (top === document ? null : top)) continue; if (r.width < 44 || r.height < 44) off.push(`${name} is ${Math.round(r.width)} by ${Math.round(r.height)}`); if (!b.closest('#tiles, dialog') && (r.left < 0 || r.top < 0 || r.right > w + 0.5 || r.bottom > h + 0.5)) off.push(`${name} is off the screen`); }
+  const all = [...document.querySelectorAll('button')].filter(e => !e.closest('dialog, #load, #tiles') && on(e)); if (top === document) all.forEach((a, i) => { for (const b of all.slice(i + 1)) { const [p, q] = [on(a), on(b)]; if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1) off.push(`${a.getAttribute('aria-label') || a.textContent.trim()} lies on ${b.getAttribute('aria-label') || b.textContent.trim()}`); } });
   for (const e of top.querySelectorAll('*')) if (on(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13) off.push(`"${e.textContent.trim().slice(0, 20)}" is ${getComputedStyle(e).fontSize}`);
   if (document.documentElement.scrollWidth > w) off.push('the page is wider than the screen'); return off; };
 // how many colours the picture has, read right after it is drawn. One that failed is a single colour

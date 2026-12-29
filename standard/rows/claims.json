@@ -31,7 +31,6 @@
   "222b4e4c65306ba92af90a37bce69bd9d9965fe4f230fe368b4f5ff489ff6cb3": "standard/registry/kernel.arms_pulls.json",
   "22507043890be7c037f16b16637399cd0ffd0041fa48661e1248a92c893c19ff": "engine/kernel/kernel_s5l.wasm",
   "22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76": "engine/kernel/kernel_s5f.wasm",
-  "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0": "standard/registry/kernel.water_parcels.json",
   "249acecdc3938b7a86d5b003aacf49a88406d65a8492966b08da0d1dc46b22f9": "standard/registry/qvm.mps.json",
   "2513066c4646038cd14ddf906ea5f6573a9d911bdb53cfeacf6c81e4ae75c04a": "standard/registry/cosmos.frame_join.json",
   "2527bc17cb0a7081b1cc6487f9065899cad6ddb02b5fb5afa04f41a7e1daea37": "engine/kernel/S5A_RESULTS.md",
@@ -82,6 +81,7 @@
   "4e93ac2886b476d05152daccd8af4430db718025a204145b0453370ba3409601": "engine/kernel/kernel_s4p.wasm",
   "4f02d75b8cec14efb367447fdeb94a42fb77bd9cb3f13ca1a013540d93594f7c": "standard/registry/ladder.baryon.json",
   "4f1078da668e934a4fb6e5a874014f29a69241ee82fd3a95697dff961cd5adee": "standard/registry/kernel.electron_solve.json",
+  "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3": "standard/registry/kernel.water_parcels.json",
   "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f": "engine/crates/holon-baryo/src/two_sector.rs",
   "51d1389c948a1146687a6be240534558ebe3f335b13355fb0b415013ea2977a8": "engine/kernel/S4W_RESULTS.md",
   "52141c78d115ad7a708c7768d2c0797bda42365b850572f2ae8aacd92104dcdd": "standard/registry/ladder.cosmic_web.json",
@@ -103,6 +103,7 @@
   "65ee6835ab96d775413fdb0dae5b93503970b316033c38d311676374c23f778d": "standard/registry/kernel.water_clock.json",
   "67641a238368cd1a2d255c2cf50f02d07c1ea68a1f6bdcbeb4947c30050c478d": "engine/kernel/S3C_RESULTS.md",
   "682cf5048c3d038b40d495c5368a0f8961ed5321e5d553fd6c631a8c84288d46": "engine/kernel/kernel_s4n.wasm",
+  "688fe416a25419f6747a1ffa21f731beb6c92051707b9862bcd0f4511bf66dcb": "engine/kernel/S8A_RESULTS.md",
   "68d22cd80c1cb78dbe94260dcef4cfa967971dfe86e65f39387f7d3f779d031f": "engine/kernel/S4N_RESULTS.md",
   "6d59c85bcf7ba3c2846f3a1fb05b0d5ff9564bae79cf1d3af2223bdca0d1babe": "engine/kernel/S4T_RESULTS.md",
   "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51": "engine/crates/holon-baryo/examples/frame_join.rs",
@@ -122,7 +123,6 @@
   "7ad549982959fcc816ae9fe8e4015593dd59f9127ba9e6114cee06f4232cd089": "standard/registry/kernel.water_final.json",
   "7b765fc7315e8e8e1dbce864d7e8180d93596c8a56100aff512f1fd0696be38f": "engine/kernel/S5_RESULTS.md",
   "7d24537050d45dbf8b93b9bd1a1e344610d3f84c9af41baf36639ae0323f0cb3": "engine/kernel/kernel_s5e.wasm",
-  "7d8be926a8b21e6fa36b328a2b2f42d7ca4f6681020aa1025fc076a311315de2": "engine/kernel/S8A_RESULTS.md",
   "7db3422568d21cdf7c9eb27a4fee2e25fc9c997e85aea3fa9d6e9098bfec5efa": "standard/registry/tiers.continuum.json",
   "7de635048a5137b1e8228242a6d1fcf29e1402ef6d49418728f61a057da2b996": "standard/registry/kernel.slip_tow.json",
   "7ebd239969271e9146d30b140989442bf4335491bf328d0bf4f16d3afc6cd03d": "engine/kernel/S5S_RESULTS.md",
@@ -216,13 +216,13 @@
   "f49314ff84b91833650228fe1fafb88c3843b9eb8e7b0f8d012219502a0ce788": "standard/registry/ladder.water.json",
   "f6aef8612d6f8ec57a00a7adfa8a2868af5895983a059196e1dc59a30c1f2ebd": "conformance/water_observatory/TSCAN_HBOND_SEARCH_RESULTS.md",
   "f6f0565a18fbcbd4ae988e937e5eac6eca8862fec2c85ef1f3afb41333f0ce1f": "standard/registry/cosmos.frame_walk.json",
+  "f746f5e9c8af3c35c8aed1d90ebd87ff85b96569b27b988d3189e47752e2d96b": "standard/registry/page.water_game.json",
   "f75d4e6b3cb63ce4bbcb41f571f459fa8ae6537f4c496e982f6f3f12c0d949a8": "engine/kernel/kernel_s3c.wasm",
   "f7b3a19ae08661b1181466e8385cc0e6ddc9426463573cb8a823ec0c82f55ebc": "engine/kernel/kernel_s5t.wasm",
   "f8b0c99ba0352b41e1d63d64e7f804e43b348084425c34052dd5d996b3f86b50": "standard/registry/sandbox.sandbox.json",
   "fb4a8500efe3e2526640afebcdcac97bd183e21ec8b18d739e6b58f8bc79f307": "standard/registry/tiers.molecule.json",
   "fbb8caadbb49911eecb9b91cea38c6c9c94d25a4e1583359a0d445c71daf809f": "standard/registry/sandbox.gauge.json",
-  "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7": "engine/kernel/S5E_RESULTS.md",
-  "ff8d1f6132c9e7a41a7b0874f1a2aa853d100f486e470e09489095d3bc3aa28e": "standard/registry/page.water_game.json"
+  "fee9751c488f0b32ec3a88a08eed4f78fdc1c5e53096f4122f470d57afce64e7": "engine/kernel/S5E_RESULTS.md"
  },
  "claims": [
   {
@@ -5430,13 +5430,13 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+   "declaration": "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
    "evidence_refs": [
-    "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+    "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1c62527e12c9cee6679d141cc53d0579da1753f08dd5eef2ed1b3bcb1dcc6318",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
-    "7d8be926a8b21e6fa36b328a2b2f42d7ca4f6681020aa1025fc076a311315de2",
+    "688fe416a25419f6747a1ffa21f731beb6c92051707b9862bcd0f4511bf66dcb",
     "ae562103c55e0b2e5550972b075beb239f3f66d32e4a3b1e78191b8d1043041b",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ]
@@ -5452,13 +5452,13 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+   "declaration": "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
    "evidence_refs": [
-    "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+    "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1c62527e12c9cee6679d141cc53d0579da1753f08dd5eef2ed1b3bcb1dcc6318",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
-    "7d8be926a8b21e6fa36b328a2b2f42d7ca4f6681020aa1025fc076a311315de2",
+    "688fe416a25419f6747a1ffa21f731beb6c92051707b9862bcd0f4511bf66dcb",
     "ae562103c55e0b2e5550972b075beb239f3f66d32e4a3b1e78191b8d1043041b",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ]
@@ -5474,13 +5474,13 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+   "declaration": "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
    "evidence_refs": [
-    "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+    "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1c62527e12c9cee6679d141cc53d0579da1753f08dd5eef2ed1b3bcb1dcc6318",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
-    "7d8be926a8b21e6fa36b328a2b2f42d7ca4f6681020aa1025fc076a311315de2",
+    "688fe416a25419f6747a1ffa21f731beb6c92051707b9862bcd0f4511bf66dcb",
     "ae562103c55e0b2e5550972b075beb239f3f66d32e4a3b1e78191b8d1043041b",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
@@ -5508,12 +5508,12 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+   "declaration": "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
    "evidence_refs": [
-    "234ccb9ccd66c6b518465f04acf2b3176702794cee20e6de4f8c00fade5bc1d0",
+    "5009480331215dc065caa28ba681ffb7bb839a072516f3f32e5cc9c64e1f5aa3",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
-    "7d8be926a8b21e6fa36b328a2b2f42d7ca4f6681020aa1025fc076a311315de2",
+    "688fe416a25419f6747a1ffa21f731beb6c92051707b9862bcd0f4511bf66dcb",
     "ae562103c55e0b2e5550972b075beb239f3f66d32e4a3b1e78191b8d1043041b",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ],
@@ -6591,13 +6591,13 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "ff8d1f6132c9e7a41a7b0874f1a2aa853d100f486e470e09489095d3bc3aa28e",
+   "declaration": "f746f5e9c8af3c35c8aed1d90ebd87ff85b96569b27b988d3189e47752e2d96b",
    "evidence_refs": [
-    "ff8d1f6132c9e7a41a7b0874f1a2aa853d100f486e470e09489095d3bc3aa28e",
+    "f746f5e9c8af3c35c8aed1d90ebd87ff85b96569b27b988d3189e47752e2d96b",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "1c62527e12c9cee6679d141cc53d0579da1753f08dd5eef2ed1b3bcb1dcc6318",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",
-    "7d8be926a8b21e6fa36b328a2b2f42d7ca4f6681020aa1025fc076a311315de2",
+    "688fe416a25419f6747a1ffa21f731beb6c92051707b9862bcd0f4511bf66dcb",
     "ae562103c55e0b2e5550972b075beb239f3f66d32e4a3b1e78191b8d1043041b",
     "ef1d687fba02e7c04bbf0455044a58e7ca7f32b662c7a36dd40d44389384c8bc"
    ]

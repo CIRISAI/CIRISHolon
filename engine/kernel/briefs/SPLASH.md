@@ -342,11 +342,11 @@ referee.
 `docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the four worlds and the fifteen dares), `stuff.js`
 (shapes, materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what
 fingers ask, steps, and judges the dares), `side-worker.js` (runs it beside the page), `draw.js` (WebGL2), `game.js` (fingers,
-menus, clock), `sound.js` (every sound made from numbers), a font with its licence, four pictures of the worlds made by the
-page's own drawing, a manifest with two icons, a picture for a link that is sent, `kernel_s8a.wasm`, and the tests:
-`smoke.mjs` with `players.mjs` (a hand for each dare, and a die that plays for ten minutes) and `browser.mjs` (a stand-in for
-a browser, in which `game.js` itself is played), and `chromium.cjs`, which opens the page in a real Chromium. It loads nothing
-from elsewhere.
+menus, clock), `sound.js` (every sound made from numbers), a font and a hash with their licences, four pictures of the worlds
+made by the page's own drawing, a manifest with two icons, a picture for a link that is sent, `kernel_s8a.wasm`, and the
+tests: `smoke.mjs` with `players.mjs` (a hand for each dare, and a die that plays for ten minutes) and `browser.mjs` (a
+stand-in for a browser, in which `game.js` itself is played), and `chromium.cjs`, which opens the page in a real Chromium. It
+loads nothing from elsewhere.
 
 - **The clock.** The worker makes a step for each 1/60 s of the page's clock. On a phone that takes longer than a frame for a
   step the water runs slower. When the first 45 answers of a world with 8 parcels a cell show over 15 ms a step, the page lays
@@ -368,7 +368,12 @@ from elsewhere.
 - **The ground.** Sand, snow and grass give way, so a thing that lies on them keeps 0.8 to 0.9 of its spin a step at each spot
   where it touches, and comes to rest. That rule is the page's and not the kernel's.
 - **The dares** are read from the state on every sixth step: a turn round the planet without touching water, a piece of ice
-  that spans the pool, a wave with water over air over water. What the water has to do counts only after a wave.
+  that spans the pool, a wave with water over air over water. The upper water of such a wave runs to the beach, and a
+  splash flies every way, so a splash is no such wave, and a toy in the sea hides none. What the water has to do counts
+  only after a wave.
+- **The phones.** A swipe on the page is no way back and no reload. On the smallest screens the tools stand in one row, so
+  that no button lies on another. A browser that is too old, a phone with no memory left, graphics that refuse and a file
+  that does not come are each named in words.
 
 ### B10. The picture
 
@@ -418,11 +423,11 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 | P7 begun again | the scripts one after another on one instance, last first, after every call was made once with no world: the same records |
 | P8 refusals | what B5 refuses gives its number or stops the call, and leaves the state as it was; what B5 and B6 say does nothing, does nothing |
 | P9 the cost | a pool of 45,000 parcels with a boat, a raft, a ring and a duck in it takes 6 ms a step or less, on one core of this machine with nothing beside it |
-| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone and a desk, and in a frame that is shut off from its own address |
+| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it, a browser that is too old and a phone with no memory left among them; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console, and on the smallest screens no button lies on another. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame that is shut off from its own address |
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
 test). They stand in `plants8a.json` with the test that convicts each. `plants8a_ref.mjs` puts twenty into the referee, and
-the page has 139 of its own, `smoke.mjs --plants`.
+the page has 151 of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 

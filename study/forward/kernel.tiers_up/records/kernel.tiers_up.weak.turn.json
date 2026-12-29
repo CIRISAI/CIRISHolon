@@ -1,0 +1,98 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.weak.turn",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T07:34:10+00:00",
+ "says": "The kernel turns one down of a neutron into an up. The three words still close, a proton stands, and a charge of −1 has left. Of the six ways to turn one word of a nucleon two make a neutron a proton, two a proton a neutron, and two leave a closed set that is neither.",
+ "about": {
+  "what": "model",
+  "name": "one word of a nucleon turned in the kernel"
+ },
+ "when": "A turn moves a word's beat bit and leaves its colour. Each set's charge is summed from its words before and after. Which turns a free nucleus has the energy for is not this statement's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a24c38c59a75fcbc9e923a0bb12b2d8f09278abc1d923bbd043d51e0d7f5fd73"
+    },
+    "at": "CIRISAI/CIRISHolon f0b618b7fdae06dbdb01fb01590d8e74ab1f4d39 engine/kernel/kernel_s3w.wasm"
+   },
+   "how": "the module, run by make_records.mjs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+    },
+    "at": "CIRISAI/CIRISHolon f0b618b7fdae06dbdb01fb01590d8e74ab1f4d39 engine/kernel/S3W_RESULTS.md"
+   },
+   "how": "the record of the gate, and the measured numbers beside"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.weak.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.nucleus.closing"
+   },
+   "how": "which three words close"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.weak.hand"
+   },
+   "how": "where a word turns"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "steelman.l390.forced_charge"
+   },
+   "how": "a word's charge in closed form"
+  }
+ ],
+ "wrong_if": "w_set gives another set, charge or kind at one of the six turns.",
+ "numbers": [
+  {
+   "name": "a neutron made a proton",
+   "value": "2",
+   "unit": "turns",
+   "out_of": "3"
+  },
+  {
+   "name": "a proton made a neutron",
+   "value": "2",
+   "unit": "turns",
+   "out_of": "3"
+  },
+  {
+   "name": "a set that is neither",
+   "value": "2",
+   "unit": "turns",
+   "out_of": "6"
+  },
+  {
+   "name": "the charge that leaves a neutron",
+   "value": "-1",
+   "unit": "of a proton's"
+  }
+ ],
+ "native": {
+  "id": "WEAK.md, B4",
+  "label": "the set"
+ }
+}

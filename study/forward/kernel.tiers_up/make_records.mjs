@@ -13,7 +13,7 @@
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, the water cube page's two
 // waters, that page's falls and its smooth picture, what slips from layer to layer in the cube's water, that page's
 // buttons and the white on its water, what one very short beat does to that water, the lines that its drawer left in the
-// froth, and the row of the cube's clock read from the walk of its molecules. Two groups
+// froth, the nucleus's weak side with one word turned, and the row of the cube's clock read from the walk of its molecules. Two groups
 // more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
@@ -24,7 +24,7 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, shown,
-//                   cells, tow, white, sliver, lines, row, pair_trial and crossing_trial
+//                   cells, tow, white, sliver, lines, weak, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -94,6 +94,7 @@ const TIER = {
   white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   lines: { make: lines, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
+  weak: { make: weakSide, module: "kernel_s3w.wasm", tag: "3w", results: "S3W_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -6129,6 +6130,91 @@ function lines() {
     numbers: [num("white dots that stand out, now", now, "%", dots), num("white dots that stand out, by the drawer before", was, "%", dotsWas.replace(",", ""))],
     native: { id: "cube-draw.js, march" }, use: { f12: ["limit", "What the milestone's picture shows of froth, and by which declared number."] } });
   link("lines.froth", "qualifies", "white.froth", "The froth is drawn with no fine lines, and its coat gives back a part of the light and not all of it.", "lines");
+}
+
+// ---- the nucleus's weak side (S3w): one word of a nucleon turned, the hand read beside its corner. The module is run here, and a number that
+// the results print otherwise stops the group. The measured numbers are the results' own.
+function weakSide(mod) {
+  const neg = (x) => String(x).replace("-", "−"), whose = TIER.weak.results, text = results("weak"), found = since(kernel(whose), TODAY), X = load(mod);
+  checks("weak", found);
+  X.w_init();
+  const get = (re) => pick(text, re, whose).map((s) => Number(s.replace("−", "-"))), whole = (i) => X.w_num(i), same = (a, b, what) => { if (a !== b) throw new Error(`${whose} prints ${what} ${b}, and the module gives ${a}`); };
+  const pis = (w) => (w & 1) + (w >> 1 & 1) + (w >> 2 & 1), corners = Array.from({ length: 16 }, (_, w) => { const read = X.w_read(w); return { w, pis: pis(w), read, hand: whole(2), acts: whole(3) }; });
+  const by = [0, 1, 2, 3].map((n) => corners.filter((c) => c.pis === n)), reads = by.map((c) => { if (new Set(c.map((x) => `${x.read} ${x.hand} ${x.acts}`)).size !== 1) throw new Error("corners alike by their πs read apart"); return c[0]; });
+  const [r0, r1, r2, r3] = get(/The read beside a corner is (\d+) with no `π`, (−\d+) with one, (−\d+) with two and (\d+) with three/);
+  [r0, r1, r2, r3].forEach((r, n) => same(reads[n].read, r, `the read with ${n} πs`));
+  const acts = corners.filter((c) => c.w < 8 && c.acts).length;
+  const sets = [0, 1].flatMap((z) => [0, 1, 2].map((i) => { X.w_set(z, i); return { from: z, words: [whole(4), whole(5), whole(6)], charge: whole(7) / 6, gone: whole(8) / 6, kind: whole(9) }; }));
+  const turned = (from, to) => sets.filter((s) => s.from === from && s.kind === to), stray = sets.filter((s) => s.kind === -1);
+  X.w_strengths(); const [F, G, N, muP, muN] = [10, 11, 12, 13, 14].map(whole);
+  X.w_hands(); const [a, A, B, D] = [16, 17, 18, 19].map(whole);
+  X.w_neutron(); const [energy, , integral, rate, life] = [0, 1, 2, 3, 4].map((i) => X.w_val(i));
+  const [ratio, ratioErr] = get(/It is −5\/3\. The measured value is (−[\d.]+) ± ([\d.]+)\./), over = Math.abs(G / F / ratio) - 1;
+  const [printed, lived, livedErr] = get(/The kernel reads ([\d.]+) s\. The measured life is ([\d.]+) ± ([\d.]+) s/), [with_] = get(/with the measured `λ` the same sum reads (\d+) s/);
+  same(life.toFixed(1), String(printed), "a life of");
+  const again = life * (1 + 3 * (G / F) ** 2) / (1 + 3 * ratio ** 2);
+  same(again.toFixed(0), String(with_), "with the measured ratio a life of");
+  const [sum, measuredSum] = get(new RegExp(`The kernel reads ${A + B}/${D}, which is ([\\d.]+)\\. The measured sum is ([\\d.]+)\\.`)), [paper] = get(new RegExp(`The module with the paper's rule planted in it reads (−\\d+)/${D}\\.`));
+  same(((A + B) / D).toFixed(3), sum.toFixed(3), "A + B as");
+  const mirrors = [["beryllium-7", 2], ["boron-9", 3], ["carbon-11", 4], ["neon-19", 8]].map(([name, row]) => {
+    if (X.w_mirror(row) !== 1) throw new Error(`row ${row} has no mirror`);
+    const q = X.w_val(0), [said, real] = get(new RegExp(`\\| ${name} \\| [^|]+ \\| [^|]+ \\| ([\\d.]+) \\| ([\\d.]+) \\|`));
+    same(q.toFixed(4), said.toFixed(4), `for ${name}`);
+    return { name, q, real, off: 100 * (q / real - 1), positron: whole(21) === 1 };
+  });
+  const run = [file("run", mod, "the module, run by make_records.mjs"), file("run", kernel(whose), "the record of the gate, and the measured numbers beside")], control = own("control", "weak.bits"), known = "The measured number was known before the brief was written, and no test reads it.";
+
+  statement("weak.hand", { found, about: "the hand of a corner of the walk, read in the kernel",
+    says: `Beside a corner of the walk the kernel reads a whole number: ${r0} with no π, ${neg(r1)} with one, ${neg(r2)} with two and ${r3} with three. Its sign is the corner's hand. Laid against the beat's own sign it picks ${word(acts)} of the eight corners, those with one π or none, and there the weak force acts.`,
+    when: "The reader is kept over a beat's fifteen hops and turned a little after each about the axis on which the three colours lie alike. The numbers are counted at the corner in whole numbers, and the gate reads them a second way from the true beat. They are not proved here. That the weak force goes by the corner's hand is the brief's choice, and the printed paper's rule is another.",
+    grounds: [...run, control, cite("rests_on", "words.hands.derived", "the hands of the eight corners, proved another way"), cite("rests_on", "words.hands.one_setting", "with these hands the sixteen words are one family of the Standard Model"), cite("mentions", "words.hands.read_owed", "the question that this read bears on")],
+    wrong_if: "w_read gives another number at one of the sixteen words, or its sign is not the hand that words.hands.derived proves.",
+    numbers: [...reads.map((c, n) => num(`the read with ${n} πs`, c.read, "a whole number")), num("corners where the weak force acts", acts, "corners", 8)],
+    native: { id: "WEAK.md, B2", label: "the read beside a corner" }, use: { f12: ["premise", "The nucleus's words turn by this hand, and it is read and not declared."] } });
+  statement("weak.turn", { found, about: "one word of a nucleon turned in the kernel",
+    says: `The kernel turns one down of a neutron into an up. The three words still close, a proton stands, and a charge of ${neg(turned(0, 1)[0].gone)} has left. Of the six ways to turn one word of a nucleon ${word(turned(0, 1).length)} make a neutron a proton, ${word(turned(1, 0).length)} a proton a neutron, and ${word(stray.length)} leave a closed set that is neither.`,
+    when: "A turn moves a word's beat bit and leaves its colour. Each set's charge is summed from its words before and after. Which turns a free nucleus has the energy for is not this statement's.",
+    grounds: [...run, control, own("rests_on", "nucleus.closing", "which three words close"), own("rests_on", "weak.hand", "where a word turns"), cite("rests_on", "steelman.l390.forced_charge", "a word's charge in closed form")],
+    wrong_if: "w_set gives another set, charge or kind at one of the six turns.",
+    numbers: [num("a neutron made a proton", turned(0, 1).length, "turns", 3), num("a proton made a neutron", turned(1, 0).length, "turns", 3), num("a set that is neither", stray.length, "turns", 6), num("the charge that leaves a neutron", turned(0, 1)[0].gone, "of a proton's")],
+    native: { id: "WEAK.md, B4", label: "the set" }, use: { f12: ["premise", "Item 28's nucleus can change its charge from here on, a word at a time."] } });
+  statement("weak.strengths", { found, about: "how strongly a nucleon turns with its spin and without it",
+    says: `By the count of its three words a neutron turns with its spin ${G / 6}/${F / 6} as strongly as without it, and with the other sign: −1.667. The measured ratio is ${neg(ratio)} ± ${ratioErr}, and the count is ${Math.round(100 * over)}% over it.`,
+    when: `The three words share one place state, which leaves one state for a nucleon of spin up. Their own motion is left out. The same count gives the neutron's moment as ${neg(muN / 18)}/${muP / 18} of the proton's, −0.667, where the measured one is ${neg(get(/\| the neutron's moment over the proton's \| [^|]+ \| (−[\d.]+) \|/)[0])}. ${known}`,
+    grounds: [...run, control, own("rests_on", "weak.hand", "the sign: the quark and the electron have the same hand"), own("rests_on", "nucleus.closing", "the three words, one of each colour")],
+    wrong_if: "The sum over the six orders of three words gives another strength, or the measured ratio is another.",
+    numbers: [num("without the spin", F, "tops over 18"), num("with the spin", G, "tops over 18"), num("the state's norm", N, "the bottom"), num("the count's ratio", (-G / F).toFixed(4), "the strength with the spin over the one without"), num("the measured ratio", ratio, "the same"), num("its error", ratioErr, "the same"), num("the count over the measured", (100 * over).toFixed(1), "%")],
+    native: { id: "WEAK.md, B5", label: "the strengths" }, use: { f12: ["limit", "The largest gap of the nucleus's weak side is this ratio."] } });
+  statement("weak.leaving", { found, about: "how an electron and an antineutrino leave a turned neutron",
+    says: `The kernel gives the three numbers of a neutron's fall as a = ${neg(a)}/${D}, A = ${neg(A)}/${D} and B = ${B}/${D}. A + B is ${A + B}/${D}, over 0 as the measured ${measuredSum} is. With the printed paper's rule in the module it is ${neg(paper)}/${D}.`,
+    when: `a goes with the angle between the electron and the antineutrino, A with the angle between the electron and the neutron's spin, B with the antineutrino's. All three follow from the ratio of the strengths. B less A is 1 less a for every ratio. The sign of A + B tells the two rules apart, whatever the ratio's size. ${known} The sign was measured long before.`,
+    grounds: [...run, file("run", kernel("plants3w.mjs"), "the planted faults, the paper's rule among them"), control, own("rests_on", "weak.strengths", "the ratio, with its sign"), cite("mentions", "words.hands.one_setting", "the paper's rule beside these hands")],
+    wrong_if: "The measured A + B is under 0, or w_hands gives another top.",
+    numbers: [num("a", a, "tops over 84"), num("A", A, "tops over 84"), num("B", B, "tops over 84"), num("A + B", ((A + B) / D).toFixed(4), "the kernel's"), num("A + B, measured", measuredSum, "as measured"), num("A + B by the paper's rule", (paper / D).toFixed(4), "the module with that rule planted")],
+    native: { id: "WEAK.md, B6", label: "the hands" }, use: { f12: ["premise", "Of the two rules on record for the second weak bit, the one laid in the kernel gives the sign that is measured."] } });
+  statement("weak.life", { found, about: "the mean life of a free neutron by the kernel's count",
+    says: `The kernel reads a free neutron's mean life as ${life.toFixed(1)} s. The measured one is ${lived} ± ${livedErr} s, so the kernel's is ${Math.round(100 * (1 - life / lived))}% short. With the measured ratio of the strengths the same sum reads ${again.toFixed(0)} s.`,
+    when: `Fermi's constant, the electron's mass, light's coupling and the masses of a neutron and a hydrogen atom are declared, and no number is fitted. Light's pull on the electron is the simple factor, and light's own correction is left out. ${known}`,
+    grounds: [...run, control, own("rests_on", "weak.strengths", "the strengths, and the miss that makes the life short"), cite("rests_on", "engine.kernel.s3.s1", "the declared masses")],
+    wrong_if: "A sum over the electron's energy with the same numbers gives another life, or the measured ratio in it does not bring it near the measured life.",
+    numbers: [num("the kernel's life", life.toFixed(2), "s"), num("the measured life", lived, "s"), num("its error", livedErr, "s"), num("with the measured ratio", again.toFixed(1), "s"), num("the energy set free", energy.toFixed(6), "MeV"), num("the sum over the energies", integral.toFixed(6), "in the electron's mass"), num("the rate", rate.toFixed(9), "a second")],
+    native: { id: "WEAK.md, B7", label: "the rate" }, use: { f12: ["limit", "The life is short by the ratio's miss alone, within 1.4%."] } });
+  statement("weak.mirrors", { found, about: "the energies of four mirror nuclei by the kernel's count",
+    says: `By the count the kernel gives the energy between four pairs of mirror nuclei: ${list(mirrors.map((m) => `${m.q.toFixed(2)} MeV at ${m.name}`))}. The measured ones are ${list(mirrors.map((m) => m.real.toFixed(2)))}.`,
+    when: `Two mirror nuclei differ in one word's kind and in their charge's own energy, taken as spread evenly in a ball of the declared radius. ${mirrors[1].name[0].toUpperCase() + mirrors[1].name.slice(1)} is ${Math.round(mirrors[1].off)}% over, and the cause is not read. That such a nucleus holds together is not claimed: boron-9 does not. ${known}`,
+    grounds: [...run, control, own("rests_on", "nucleus.mass", "the count: a neutron weighs what a proton does"), cite("rests_on", "engine.kernel.s3.s1", "the declared radii and masses")],
+    wrong_if: "w_mirror gives another energy at one of the four rows.",
+    numbers: mirrors.flatMap((m) => [num(`${m.name}, the kernel's`, m.q.toFixed(4), "MeV"), num(`${m.name}, measured`, m.real, "MeV"), num(`${m.name}, the kernel's over the measured`, m.off.toFixed(2), "%")]),
+    native: { id: "WEAK.md, B7", label: "the mirrors" }, use: { f12: ["background", "What the count and the charge alone say of a nucleus's weak side, beside what is measured."] } });
+  statement("weak.ratio_owed", { found, kind: "question", about: "the ratio of a neutron's two strengths",
+    says: "Does the motion of the three words in a nucleon take the ratio of its strengths from the count's −1.667 to the measured −1.275?",
+    when: "The count holds the three words in one place state. The brief lays the gap to their motion, which it leaves out, and no run shows it.",
+    grounds: [own("rests_on", "weak.strengths", "the gap"), own("rests_on", "weak.life", "what the gap does to the life"), file("source", kernel("briefs/WEAK.md"), "the brief's choice 2")],
+    wrong_if: "A record holds the ratio read on a nucleon of three moving words.",
+    decided_by: "The hadron's state of three moving words, derived on the walk with no measured ratio in it, and the two strengths read on that state.",
+    native: { id: "WEAK.md, choice 2", label: "owed by the hadron" }, use: { f12: ["limit", "Until it is answered a neutron's life in the kernel is 38% short."] } });
+  link("nucleus.closing", "led_to", "weak.turn", "The sets that close are the ones whose words the weak side turns.", "weak");
+  link("weak.strengths", "led_to", "weak.ratio_owed", "The ratio is 31% over the measured one, and the words' motion is what the count leaves out.", "weak");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

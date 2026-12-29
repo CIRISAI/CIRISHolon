@@ -1,0 +1,103 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.weak.life",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T07:34:10+00:00",
+ "says": "The kernel reads a free neutron's mean life as 545.4 s. The measured one is 878.4 ± 0.5 s, so the kernel's is 38% short. With the measured ratio of the strengths the same sum reads 866 s.",
+ "about": {
+  "what": "model",
+  "name": "the mean life of a free neutron by the kernel's count"
+ },
+ "when": "Fermi's constant, the electron's mass, light's coupling and the masses of a neutron and a hydrogen atom are declared, and no number is fitted. Light's pull on the electron is the simple factor, and light's own correction is left out. The measured number was known before the brief was written, and no test reads it. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a24c38c59a75fcbc9e923a0bb12b2d8f09278abc1d923bbd043d51e0d7f5fd73"
+    },
+    "at": "CIRISAI/CIRISHolon f0b618b7fdae06dbdb01fb01590d8e74ab1f4d39 engine/kernel/kernel_s3w.wasm"
+   },
+   "how": "the module, run by make_records.mjs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+    },
+    "at": "CIRISAI/CIRISHolon f0b618b7fdae06dbdb01fb01590d8e74ab1f4d39 engine/kernel/S3W_RESULTS.md"
+   },
+   "how": "the record of the gate, and the measured numbers beside"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.weak.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.weak.strengths"
+   },
+   "how": "the strengths, and the miss that makes the life short"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s3.s1"
+   },
+   "how": "the declared masses"
+  }
+ ],
+ "wrong_if": "A sum over the electron's energy with the same numbers gives another life, or the measured ratio in it does not bring it near the measured life.",
+ "numbers": [
+  {
+   "name": "the kernel's life",
+   "value": "545.36",
+   "unit": "s"
+  },
+  {
+   "name": "the measured life",
+   "value": "878.4",
+   "unit": "s"
+  },
+  {
+   "name": "its error",
+   "value": "0.5",
+   "unit": "s"
+  },
+  {
+   "name": "with the measured ratio",
+   "value": "865.7",
+   "unit": "s"
+  },
+  {
+   "name": "the energy set free",
+   "value": "0.782347",
+   "unit": "MeV"
+  },
+  {
+   "name": "the sum over the energies",
+   "value": "1.691779",
+   "unit": "in the electron's mass"
+  },
+  {
+   "name": "the rate",
+   "value": "0.001833641",
+   "unit": "a second"
+  }
+ ],
+ "native": {
+  "id": "WEAK.md, B7",
+  "label": "the rate"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.weak.nucleus.closing.led_to.turn",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.nucleus.closing"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.weak.turn"
+ },
+ "because": "The sets that close are the ones whose words the weak side turns."
+}

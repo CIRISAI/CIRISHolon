@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.weak.weak.strengths.led_to.ratio_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.weak.strengths"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.weak.ratio_owed"
+ },
+ "because": "The ratio is 31% over the measured one, and the words' motion is what the count leaves out."
+}

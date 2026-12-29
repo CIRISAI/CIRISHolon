@@ -1,0 +1,50 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.weak.ratio_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T07:34:10+00:00",
+ "says": "Does the motion of the three words in a nucleon take the ratio of its strengths from the count's −1.667 to the measured −1.275?",
+ "about": {
+  "what": "model",
+  "name": "the ratio of a neutron's two strengths"
+ },
+ "when": "The count holds the three words in one place state. The brief lays the gap to their motion, which it leaves out, and no run shows it. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.weak.strengths"
+   },
+   "how": "the gap"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.weak.life"
+   },
+   "how": "what the gap does to the life"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8511013d6ac30e487c5f9714baabc72cd2717ed655fb4b3beb7a8eaaa574a91e"
+    },
+    "at": "CIRISAI/CIRISHolon f0b618b7fdae06dbdb01fb01590d8e74ab1f4d39 engine/kernel/briefs/WEAK.md"
+   },
+   "how": "the brief's choice 2"
+  }
+ ],
+ "wrong_if": "A record holds the ratio read on a nucleon of three moving words.",
+ "decided_by": "The hadron's state of three moving words, derived on the walk with no measured ratio in it, and the two strengths read on that state.",
+ "native": {
+  "id": "WEAK.md, choice 2",
+  "label": "owed by the hadron"
+ }
+}

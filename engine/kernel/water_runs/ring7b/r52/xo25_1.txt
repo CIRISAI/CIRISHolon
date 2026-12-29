@@ -1,1 +1,2 @@
 xo25_1: vii, 588 waters, 480 K, 5.07 GPa, a 3.32 c 3.32, 7 x 7 x 6 x 1, seed 1, 2.5 fs, spread, settled 3 ps
+   1.0 ps  walls 5.187 sides 4.996 GPa  1.6097 g/cm3  gap 18.541 A  V -36.921 wall 0.568 K 1.932 E -22.448 kJ/mol  479.6 K  far 0.1759 A2 turn 0.832  Vs-V 1.958 phi 0.050  springs 364 103 182 184  widths 4.6394e-4 1.2527e-2 4.5147e-3 6.8216e-3  heats 478.3 478.3 478.6 481.5  shifts -1.8 1.8 -1.4 -3.0  203 s

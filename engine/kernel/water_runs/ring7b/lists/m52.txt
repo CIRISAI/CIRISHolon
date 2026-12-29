@@ -1,0 +1,4 @@
+gap xo25_1 vii 480 5.07 12 3.32 3.32 7 6 1 1 --settle 3 --mode spread --tau 2.5
+gap xo25_2 vii 480 5.07 12 3.32 3.32 7 6 1 2 --settle 3 --mode spread --tau 2.5
+gap xo125_1 vii 480 5.07 12 3.32 3.32 7 6 1 1 --settle 3 --mode spread --tau 1.25
+gap xo125_2 vii 480 5.07 12 3.32 3.32 7 6 1 2 --settle 3 --mode spread --tau 1.25

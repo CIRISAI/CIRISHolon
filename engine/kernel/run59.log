@@ -305,3 +305,5 @@ l2-p41 step: 465.33 s, 3.16 GB; 303 done, 10 left, 124 min
 l5-t21 deep: 328.13 s, 1.27 GB; 304 done, 9 left, 126 min
 l5-p40 step: 460.42 s, 3.15 GB; 305 done, 8 left, 127 min
 vi-t20 deep: 330.85 s, 1.27 GB; 306 done, 7 left, 129 min
+vii-t60 deep: 321.27 s, 1.27 GB; 307 done, 6 left, 130 min
+l5-p43 step: 417.52 s, 3.16 GB; 308 done, 5 left, 133 min

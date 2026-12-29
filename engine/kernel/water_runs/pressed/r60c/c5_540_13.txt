@@ -1,1 +1,2 @@
 c5_540_13: front, 1176 waters, 540 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 13, 5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.811 sides NaN GPa  middle 1.5278 layers 1.5021 g/cm3  height 41.805 A  -38.274 kJ/mol  542.5 K  order 0.79 0.95 0.93 0.90 0.84 0.33 0.09 0.10 0.17 0.12  654 s

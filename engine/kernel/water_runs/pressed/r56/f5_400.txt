@@ -8,3 +8,7 @@ f5_400: front, 1176 waters, 400 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 3, 5 fs, s
    7.0 ps  walls 4.981 sides NaN GPa  middle 1.6314 layers 1.5736 g/cm3  height 39.748 A  -39.523 kJ/mol  401.4 K  order 0.83 0.93 0.94 0.93 0.91 0.70 0.29 0.11 0.13 0.08  474 s
    8.0 ps  walls 5.204 sides NaN GPa  middle 1.6433 layers 1.5776 g/cm3  height 39.760 A  -39.610 kJ/mol  399.6 K  order 0.82 0.90 0.90 0.92 0.90 0.75 0.29 0.14 0.13 0.05  517 s
    9.0 ps  walls 5.018 sides NaN GPa  middle 1.6288 layers 1.5686 g/cm3  height 39.831 A  -39.810 kJ/mol  399.6 K  order 0.82 0.92 0.91 0.91 0.89 0.75 0.30 0.18 0.11 0.07  557 s
+  10.0 ps  walls 5.131 sides NaN GPa  middle 1.6354 layers 1.5715 g/cm3  height 39.835 A  -39.782 kJ/mol  401.6 K  order 0.84 0.92 0.92 0.90 0.90 0.76 0.37 0.14 0.08 0.05  597 s
+  11.0 ps  walls 5.304 sides NaN GPa  middle 1.6352 layers 1.5709 g/cm3  height 39.820 A  -39.789 kJ/mol  398.8 K  order 0.82 0.90 0.90 0.90 0.90 0.83 0.34 0.21 0.08 0.10  638 s
+  12.0 ps  walls 5.134 sides NaN GPa  middle 1.6609 layers 1.5870 g/cm3  height 39.603 A  -39.883 kJ/mol  397.3 K  order 0.74 0.89 0.91 0.91 0.92 0.82 0.38 0.15 0.09 0.14  679 s
+ended

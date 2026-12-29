@@ -1,0 +1,5 @@
+l740_0.7: liquid, 588 waters, 740 K, 0.7 GPa, a 3.35, 7 x 7 x 6, seed 817, 5 fs, spread, settled 0.7 ps
+   1.0 ps  walls 0.740 sides 0.613 GPa  middle 0.9634 layers 1.0155 g/cm3  height 32.650 A  -27.183 kJ/mol  741.4 K  order 0.11 0.17 0.21 0.23 0.17 0.16 0.07 0.11 0.06 0.09  24 s
+   2.0 ps  walls 0.607 sides 0.678 GPa  middle 0.9555 layers 1.0551 g/cm3  height 32.610 A  -27.137 kJ/mol  737.9 K  order 0.13 0.08 0.23 0.11 0.12 0.12 0.13 0.17 0.16 0.14  35 s
+   3.0 ps  walls 0.741 sides 0.657 GPa  middle 0.9527 layers 1.0499 g/cm3  height 32.194 A  -26.786 kJ/mol  745.6 K  order 0.17 0.04 0.19 0.10 0.18 0.11 0.25 0.08 0.17 0.06  47 s
+   4.0 ps  walls 0.694 sides 0.675 GPa  middle 0.9523 layers 1.0602 g/cm3  height 32.177 A  -27.235 kJ/mol  740.2 K  order 0.15 0.19 0.18 0.14 0.03 0.12 0.06 0.05 0.14 0.05  58 s

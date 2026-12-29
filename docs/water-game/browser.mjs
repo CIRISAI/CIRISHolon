@@ -15,8 +15,8 @@ function audio(clock) {
 }
 
 let opened = 0;
-/// Opens the page of `folder`. `late()`: how many ms the next message is under way. `work`: how many ms a step takes. `links(text)`: whether a program with that text links. `leans`: a phone that says how it is held, `asked`: what it answers when it is asked first, and `alone`: a page in no frame. `shut`: a frame that may start no worker from a file. `sounds`: one that can sound.
-export async function open_page({ folder, kernel, saved = {}, late = () => 0, work = 0, links = () => true, graphics = true, leans = false, asked = null, alone = true, shut = false, sounds = false, wide = 390, tall = 844 }) {
+/// Opens the page of `folder`. `late()`: how many ms the next message is under way. `work`: how many ms a step takes. `links(text)`: whether a program with that text links. `leans`: a phone that says how it is held, `asked`: what it answers when it is asked first, and `alone`: a page in no frame. `shut`: a frame that may start no worker from a file. `sounds`: one that can sound. `lacks()`: takes something away from the browser before the page is read, and gives what puts it back. `old`: one that cannot read the game's scripts.
+export async function open_page({ folder, kernel, saved = {}, late = () => 0, work = 0, links = () => true, graphics = true, leans = false, asked = null, alone = true, shut = false, sounds = false, lacks = null, old = false, wide = 390, tall = 844 }) {
   let side = null, clock = 1000, leap = 0, empty = false, blank = 0, pictures = 0, frame = null, timers = [], count = 0; const post = [], due = { page: 0, side: 0 }, told = [], said = [], errors = [], ids = new Map(), dialogs = [], my = ++opened, put = (k, value) => Object.defineProperty(globalThis, k, { value, writable: true, configurable: true });
   class Hears { ears = {}; addEventListener(k, f) { (this.ears[k] ||= []).push(f); } removeEventListener(k, f) { this.ears[k] = this.ears[k]?.filter(g => g !== f); } tell(k, more = {}) { const e = { type: k, target: this, button: 0, pointerId: 1, timeStamp: clock, preventDefault() {}, ...more }; for (const f of this.ears[k] || []) f(e); this[`on${k}`]?.(e); } }
   class Bit extends Hears {
@@ -41,7 +41,7 @@ export async function open_page({ folder, kernel, saved = {}, late = () => 0, wo
   put('postMessage', (m, moved) => send('page', m, moved)); put('onmessage', null); put('Worker', class extends Hears { constructor(url) { if (shut && !/^blob:/.test(url)) throw new Error('no worker from a file here'); super(); worker = this; this.url = url; } postMessage(m, moved) { told.push(m); send('side', m, moved); } });
   const say = console.error; console.error = e => errors.push(String(e?.stack || e));
   const page = {
-    $: id => ids.get(id), gl, told, said, errors, window, document, heard, ear, saved: () => JSON.parse(shelf.get('water-game')), get clock() { return clock; }, get blank() { return blank; }, get pictures() { return pictures; }, words: () => ids.get('load').hidden ? '' : ids.get('loadSays').textContent || 'still filling', close() { console.error = say; frame = null; },
+    $: id => ids.get(id), gl, told, said, errors, window, document, heard, ear, saved: () => JSON.parse(shelf.get('water-game')), get clock() { return clock; }, get blank() { return blank; }, get pictures() { return pictures; }, words: () => ids.get('load').hidden ? '' : ids.get('loadSays').textContent || 'still filling', close() { console.error = say; frame = null; back?.(); },
     /// One picture's time: what is due is handed over, then the page draws. `pictures` counts those it drew, and `blank` those it left empty.
     async tick(ms = 1000 / 60) {
       const end = clock + ms; for (;;) { const i = post.reduce((b, q, i) => q.at <= end && (b < 0 || q.at < post[b].at) ? i : b, -1); if (i < 0) break; const [{ to, what, at }] = post.splice(i, 1); clock = Math.max(clock, at); if (to === 'side') { leap = what.do === 'go' ? work * what.steps : 0; await side({ data: what }); leap = 0; } else { if (!what.state) said.push(what); else for (const n of what.state.news.noises) heard.add(n.what); worker.onmessage({ data: what }); } }
@@ -54,6 +54,7 @@ export async function open_page({ folder, kernel, saved = {}, late = () => 0, wo
     /// A finger on `on`, `ms` long, that moves by dx, dy.
     async touch(on, x, y, ms = 60, dx = 0, dy = 0) { const b = typeof on === 'string' ? ids.get(on) : on, at = (k, a) => b.tell(k, { clientX: x + dx * a, clientY: y + dy * a }); at('pointerdown', 0); const n = Math.max(1, Math.round(ms * 0.06)); for (let i = 1; i <= n; i++) { await page.tick(ms / n); if (dx || dy) at('pointermove', i / n); } at('pointerup', 1); },
   };
+  const back = lacks?.(), small = fs.readFileSync(path.join(folder, 'index.html'), 'utf8').match(/<script>([^]*?)<\/script>/)[1], reads = globalThis.Function; if (old) globalThis.Function = class { constructor() { throw new SyntaxError('Unexpected token'); } }; try { (0, eval)(small); } finally { globalThis.Function = reads; } if (old) return page;
   await import(`${pathToFileURL(path.join(folder, 'game.js'))}?${my}`);
   if (/^blob:/.test(worker?.url)) { // a worker that fetches the file itself. What it is told before that is there has to wait
     let there; globalThis.fetch_side = url => there = import(`${url}?${my}`); (0, eval)(`(() => { ${(await (await resolveObjectURL(worker.url)).text()).replace('import(', 'fetch_side(')} })()`);

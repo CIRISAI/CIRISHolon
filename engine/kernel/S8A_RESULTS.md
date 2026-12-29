@@ -38,9 +38,10 @@ processes.
 wave. The page's copy of the module is the pinned one, byte for byte. Scripted fingers meet all fifteen of its dares on
 that module, and after each of them the heat's books read 0. A die that plays for ten minutes in each world breaks nothing,
 and no heat is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this machine, the page was opened at
-the sizes of a phone, a phone held sideways, a small phone and a desk, and in a frame. The water runs and is drawn in every
-world, no error comes, every button is whole on the screen and 44 points or more, a finger throws, and two fingers that
-spread on the buttons leave the page as large as it was (`node docs/water-game/chromium.cjs`).
+the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a
+frame. The water runs and is drawn in every world, no error comes, every button is whole on the screen, 44 points or more
+and none on another, a finger throws, and two fingers that spread on the buttons leave the page as large as it was
+(`node docs/water-game/chromium.cjs`).
 
 ## The tests
 
@@ -60,13 +61,13 @@ spread on the buttons leave the page as large as it was (`node docs/water-game/c
 | P7 begun again | 150 worlds begun one after another on one instance give the pins' records, the first of them after 44 calls with no world, and the largest grid begins as new before them and after them |
 | P8 refusals | 187 answers are the ones due, and what is refused leaves all as it was |
 | P9 the cost | 2.67 ms a step for the pool at rest, the median of five processes, against 6 |
-| P10 the page | every line is green, 42 of them |
+| P10 the page | every line is green, 43 of them |
 
 ## The planted faults
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 139 of 139 on the page.
+`node docs/water-game/smoke.mjs --plants`: 151 of 151 on the page.
 
 ## The first measurements
 

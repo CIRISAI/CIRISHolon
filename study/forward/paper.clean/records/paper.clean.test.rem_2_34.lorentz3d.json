@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "the test of Remark 2.34 (Registered checks of the instrument)"
  },
- "when": "WHAT: LORENTZ-3D: the partners on the beat, with light on the beat's first band. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: LORENTZ3D_STAKE (frozen 2026-12-03 at 2b771103, not read). Stated in papers/one_walk/one_walk.tex on main at e541c86f, line 781; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: LORENTZ-3D: the partners on the beat, with light on the beat's first band. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: LORENTZ3D_STAKE (frozen 2026-12-03 at 2b771103, not read). Stated in papers/one_walk/one_walk.tex on main at a12e2a4f, line 784; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "e541c86ff75e6290fdd0a5190ee98b4ecb087a35",
+     "commit": "a12e2a4f56aad995875c0fdc9ce2a4d3033e6ad5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 781, {#rem:2.34}"
+     "at": "line 784, {#rem:2.34}"
     }
    },
    "how": "Remark 2.34 lists it among the registered checks that wait to be read"

@@ -251,3 +251,5 @@ vii-t36+ wide: 52.13 s, 0.55 GB; 249 done, 65 left, 39 min
 vii-t01 deep: 261.8 s, 1.27 GB; 250 done, 64 left, 43 min
 vii-t04 deep: 260.27 s, 1.27 GB; 251 done, 63 left, 43 min
 l5-p01 step: 355.38 s, 3.16 GB; 252 done, 62 left, 45 min
+vi-p04 step: 371.38 s, 3.16 GB; 253 done, 61 left, 46 min
+l5-t02 deep: 281.01 s, 1.27 GB; 254 done, 60 left, 48 min

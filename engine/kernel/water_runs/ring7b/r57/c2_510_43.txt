@@ -1,1 +1,2 @@
 c2_510_43: front, 1176 waters, 510 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 43, 2.5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.633 sides NaN GPa  middle 1.5295 layers 1.5326 g/cm3  height 40.934 A  -39.161 kJ/mol  513.0 K  order 0.82 0.92 0.92 0.93 0.90 0.42 0.15 0.10 0.08 0.07  heats 240/193 264/190 290/243 357/329 452/419 585/554 724/682 809/781 925/852 948/930  shifts   465 s

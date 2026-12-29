@@ -1,1 +1,2 @@
 c2_460_43: front, 1176 waters, 460 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 43, 2.5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.648 sides NaN GPa  middle 1.5496 layers 1.5341 g/cm3  height 40.680 A  -40.485 kJ/mol  465.5 K  order 0.80 0.94 0.95 0.93 0.88 0.30 0.06 0.08 0.06 0.07  heats 201/153 221/161 270/206 340/299 421/405 568/509 642/624 739/692 829/836 825/816  shifts   506 s

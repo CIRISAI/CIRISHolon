@@ -1,1 +1,2 @@
 c2_480_44: front, 1176 waters, 480 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 44, 2.5 fs, classical, settled 1 ps
+   1.0 ps  walls 4.577 sides NaN GPa  middle 1.5504 layers 1.5149 g/cm3  height 40.772 A  -39.912 kJ/mol  484.1 K  order 0.70 0.93 0.94 0.92 0.89 0.47 0.15 0.12 0.07 0.05  heats 226/165 248/174 303/225 363/300 452/399 563/532 650/620 762/742 837/783 871/899  shifts   494 s

@@ -14,3 +14,15 @@ the energy of the crystal alone and of its melt alone (tier S5e's sums). `kernel
   and how far each bath's own temperature stands from the walk's.
 
 No outside water model is built or run and no measured value of water is read.
+
+`thermo7.mjs` reads at what heat a walk draws its places: for each kind of motion the mean square of a water's push over kT
+times its mean spring. `--mode plain` walks as the classical fronts do (the module's own step, one rescaling bath).
+
+Lists `m57`, `m60`, `m61`: fronts of the plain walk at 2.5 fs (`c2_…`) and 1.25 fs (`c1_…`), and of the walk with every width
+zero at 2.5 fs (`bh_…`), beside the plain ones at 5 fs, which melted at 506 K.
+
+`core7.mjs`: ice VII or ice VI with its own melt on both sides. In the fronts above the crystal stands on a wall, and the wall
+takes order from it at every heat, below its melting too, so the whole order falls where the front itself stands still.
+Here no crystal touches a wall and both of its faces are fronts. Lists `n7a` to `n7c` (ice VII at 2.5, 3.5 and 5.07 GPa,
+16 ps) and `n6a` to `n6f` (ice VI at 1, 1.5 and 2 GPa, 40 ps), all on the spread walk. `hyd.mjs` reads a front's last
+places: which layers of the crystal it was laid from still stand, and how far their waters have turned.

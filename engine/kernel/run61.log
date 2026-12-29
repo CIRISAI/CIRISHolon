@@ -290,3 +290,6 @@ vii-t40 deep: 294.51 s, 1.27 GB; 288 done, 26 left, 93 min
 vi-t15 deep: 296.22 s, 1.27 GB; 289 done, 25 left, 93 min
 vii-t45 deep: 275.92 s, 1.27 GB; 290 done, 24 left, 97 min
 vi-p29 step: 363.48 s, 3.16 GB; 291 done, 23 left, 98 min
+l5-p31 step: 350.59 s, 3.16 GB; 292 done, 22 left, 99 min
+l5-p33 step: 348.13 s, 3.16 GB; 293 done, 21 left, 99 min
+vii-t51 deep: 263.4 s, 1.27 GB; 294 done, 20 left, 101 min

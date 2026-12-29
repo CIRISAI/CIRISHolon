@@ -2,11 +2,11 @@
 // water. It answers the same messages and a few more (engine/kernel/live5h/README.md). It sends the numbers of its
 // cells where walk-engine.js sends two drawn pictures: the page draws them with Holon-draw (smooth.js). It is edited
 // by hand, and engine/kernel/live5h/check.mjs checks it against walk-engine.js.
-// The water is the kernel's: this script starts the module (engine/kernel/kernel_s6a.wasm), hands it a water's sheet
+// The water is the kernel's: this script starts the module (engine/kernel/kernel_s6c.wasm), hands it a water's sheet
 // of phases and its six numbers, and changes the water through the module's calls alone. It holds no flow and no
 // reader of the sheet of its own. The flow is a declared model, and the page claims no certified result.
 // It runs in a worker (new Worker('beat-engine.js')) or on the page's thread (self.walkEngine(post, scope)). Its
-// first message is { t: 'init', kernel: <the bytes of kernel_s6a.wasm>, sheet: <the bytes of the water's sheet>,
+// first message is { t: 'init', kernel: <the bytes of kernel_s6c.wasm>, sheet: <the bytes of the water's sheet>,
 // water: <the water's entry of waters.js>, n, T, slice, pace, whole }. A true whole keeps the box from folding.
 'use strict';
 (function (root) {
@@ -25,7 +25,8 @@ function triplesOf(b) {
 // the water's entry of waters.js. pools: how many pools the page has asked for before this one.
 function defineEngine(X, TRIPLE, WATER, pools, postMessage) {
 // The cube on the kernel: the water cube page's controls on the kernel's flow and its beats
-// (engine/kernel/kernel_s6a.wasm, its briefs engine/kernel/briefs/FLOW.md, CELLS.md and TOW.md). The water is the module's.
+// (engine/kernel/kernel_s6c.wasm; its briefs are FLOW.md, CELLS.md, TOW.md and OPEN.md in engine/kernel/briefs). The
+// water is the module's.
 // Every change to it is one of the module's calls, and what the page reads it reads in the module's own memory, where
 // the brief says each array stands (B1, B2). The page gives a temperature, a pressure, a gravity and a tilt; this
 // file turns them into calls at declared rates:
@@ -89,10 +90,13 @@ const NEAR = 0.2, MOVES = 1e-4, LOUD = 16;
 //            0.85 for the drops of a cloud); it blocks twice its own shadow (large spheres)
 //   PULL     the pull of water's surface at 300 K, N/m (real water 0.0717, the kernel's own water 0.074 +- 0.003)
 //   WEBER    a drop is torn where the air's push on it passes this many times the pull of its surface
-//   FALL     the speed of the largest raindrops, m/s: a drop is never slower against the air than this
+//   RAIN     the air's push that carries the largest raindrops as they fall, Pa: 9 m/s in air of 1 atm. It is a
+//            drop's own weight over its shadow, so it is the same in any air, and on no drop is the push less
 //   MIST     a drop or a crystal in steam, m
 //   BUBBLE   a bubble in water, m: the largest that the stirring at which froth begins does not tear (Hinze)
-const TURNED = 0.15, PULL = 0.072, WEBER = 12, FALL = 9, MIST = 2e-5, BUBBLE = 2e-3, AIR = 287.05;
+//   AIR      the air as a gas, J/kg/K
+//   ROOM     the room that the air's molecules take themselves, m3/kg (van der Waals' b, by its 132.5 K and 3.77 MPa)
+const TURNED = 0.15, PULL = 0.072, WEBER = 12, RAIN = 95, MIST = 2e-5, BUBBLE = 2e-3, AIR = 287.05, ROOM = 1.26e-3;
 // THE FROTH. The flow holds the air as a pressure, so its water holds no air. It does say where water runs into
 // water: there the energy of the jump of speed is lost to heat, and part of it carries air down.
 //   LIFTS    the part of that energy spent against the lift of the air (4 to 50 in a hundred are measured)
@@ -552,7 +556,7 @@ function profiles(S, B) {
     // more than half water is water with bubbles in it, less than half is drops: in steam a mist, in air what was thrown
     // or torn off, as large as the air's push at its speed leaves them
     if (st === FULL) { if (!lay) { if (d >= 0.5) bubs[c] = white(FV[c] * (1 - FV[c]) / BUBBLE); else mist[c] = white(d * (1 - d) / MIST); } }
-    else if (!lay && d < 0.5) thrown[c] = S.seen[c] * white(d * (1 - d) * S.p / (AIR * T[c]) * (FALL * FALL + ux[c] * ux[c] + uy[c] * uy[c] + uz[c] * uz[c]) / (WEBER * PULL));
+    else if (!lay && d < 0.5) thrown[c] = S.seen[c] * white(d * (1 - d) * (RAIN + S.p / (AIR * T[c] + ROOM * S.p) * (ux[c] * ux[c] + uy[c] * uy[c] + uz[c] * uz[c])) / (WEBER * PULL));
   }
   // Where the ice is inside each partly frozen cell (cdir): 0 where it is left spread evenly; else the axis (1 x, 2
   // y, 3 z), plus where the ice is at the cell's high side and minus where it is at the low side. The ice is given a

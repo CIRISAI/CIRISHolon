@@ -40,7 +40,7 @@ for byte (`cmp`). `sheet5v.bin` has 2,684,244 bytes, sha256 865d6fa0...ac03, 39,
 | the critical point | 680.2 K, 30.09 MPa | 13.4 K, 3.06 MPa |
 | the liquid at 300 K and 1 atm | 991.6 kg/m³ | 1.3 kg/m³ |
 | the sheet's span | 200 to 750 K, to 100 MPa | |
-| the sliders | 205 to 640 K; the air to 70 MPa (691 atm) | |
+| the sliders of that page | 205 to 640 K; the air to 70 MPa (691 atm) | |
 
 **The engine's check**, `node check.mjs`, 37.5 s of processor: all green (`live7c/check.txt`).
 
@@ -172,9 +172,9 @@ no conflict. The two-water page is now `docs/water-cube/index.html`; `engine/ker
 (`atoms/check_runs.mjs`): ice, water from 250 to 620 K, steam and air from 208 to 640 K. Those runs are of the
 model at a temperature and a weight, whichever water's cell names them. The range `fluid`, from 650 K, is real
 water's: it is over real water's critical point, 647.1 K, and the own water's is at 680 K (law 7 in counts, give or
-take 13 K). The own water's view does not use it:
+take 13 K). The own water's view does not use it. So it was on law 7's sheet; section 17 has the page's one fluid now:
 
-- its slider ends at 640 K (`waters.js`), under the 650 K where the range begins;
+- its slider ended at 640 K (`waters.js`), under the 650 K where the range begins;
 - the page's rule `molSays` refuses the own water's molecules wherever `isFluid` holds, with words of its own, and
   every verdict the page takes goes through that rule (W4, with two planted faults).
 
@@ -253,7 +253,8 @@ A liquid of 360 molecules walked under the law starts the view (`own-liquid.bin`
 **Pace.** 0.16 to 0.19 picoseconds a second in Chromium here, for 360 molecules, beside a picture drawn on the same
 processors; 1.00 is asked. The page prints the pace it reaches and says that it is the visitor's device's.
 
-**22 states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page shows.
+**22 states walked, all held** (`own_runs.mjs`, `own_runs.txt`): the corners and the middle of every range the page
+showed then. The log holds the page's states of today (section 18).
 
 | read | bar | reading |
 |---|---|---|
@@ -313,8 +314,9 @@ middles start at least 4.2 angstrom apart, and the engine stops where two atoms 
 | 10 states, 208 to 640 K, 0.001 to 100 atm (`air_runs.txt`) | a gas; heat within 2% | all; within 0.4% |
 
 Six planted faults, all caught (`node air.mjs --plants`), and two more in `plants.mjs`. The page says: solved by the
-kernel's method in an outside program, pyscf; on trial; no part of the kernel solves them yet; what water vapour does to
-air is not in them, and water among the air stays the published model.
+kernel's method in an outside program, pyscf; on trial; of the six pairs the kernel itself has solved one so far, two
+nitrogen molecules (`../../S4A_RESULTS.md`), and the page's air does not run on it; what water vapour does to air is not
+in them, and water among the air stays the published model.
 
 ## 10. The faults planted, and the run of the whole
 
@@ -364,8 +366,8 @@ The sheet is machine 53's (claude/water-runs-53, a36fc36f6, `water_runs/sheet/fi
 | oxygens off their sites, 15 ps | under a sixth | 0 to 4 of 360 |
 | the liquid's largest piece, to 450 K; over it | 95%; 90% | 99%; 95% |
 
-The one point is 649 K and 20.2 MPa. The heaviest steam read is 121 kg/m³ at 640 K, a gas, and the slider ends at 640 K, so the
-page shows no one fluid for this water. The nearest to a bar is the thin liquid at 565 K: 4.5% of 6%.
+The one point is 649 K and 20.2 MPa. The heaviest steam read is 121 kg/m³ at 640 K, a gas. The one fluid came after this
+section (section 17). The nearest to a bar is the thin liquid at 565 K: 4.5% of 6%.
 
 **The page's words.** The table has one row more, the swelling near 300 K: the kernel reads it from both sheets, over 295 to
 305 K. Under the table stands how good the weight at 300 K is. Each has a check and a planted fault.
@@ -436,7 +438,7 @@ module is compiled.
 
 Two faults of the page were seen on a phone on 29 December 2026, and a third was found beside them. What was wrong and
 what is laid stands in `PAGE_RESULTS.md` ("The page now") and in `S6A_RESULTS.md`. The page runs both waters on
-`kernel_s6a.wasm` from here on.
+`kernel_s6a.wasm` from here to section 17, and on `kernel_s6c.wasm` after it.
 
 The falls of section 13 on this module (`shots/falls.txt`):
 
@@ -517,20 +519,314 @@ it the line met. The light at a place was not read again far from the place wher
 4. `whole.cjs`: green. Of the 85 older faults, the one that edits the drawer was run again: caught on its line.
    `check.mjs`, `falls.mjs`, `even.cjs` and the dives were not run again.
 
+## 17. The one fluid, and ice VI and ice VII between the kernel's walls
+
+**The slider** of the own water ends at 680 K, or 70 K under its sheet's hot end where that is colder; the sheet ends
+at 750 K. `own-scenes.js` then plays the scene Supercritical by its own rule: 236 atm first, then every face at 667 K.
+Real water stays at its 690 K. The air's top is as it was, a third of the most that the walks read.
+
+**The cube**, 15 a side, from a fresh pool with its push: over 649 K in every cell from about 77 s. At 162 s it stands
+at 666.6 to 670.1 K and weighs 461 to 549 kg/m³ from the top to the floor; ledgers 0, refused 0, off the sheet 0. With
+every face led from 300 to 680 K, 10 K in each second, under 691, 500, 236, 1 and 0.006 atm: no read off the sheet.
+Under 1 atm the hot guard at 730 K acted 25 times in one run of two, while thin steam stood beside the walls. Its heat
+is counted apart from the faces.
+
+**The zoom's end in that fluid** (`own_runs.txt`): the water's box of 360 molecules, with walls closer to it than to a
+hot liquid.
+
+| state | weight against the cell's (bar 6%) | middle layers, heaviest over lightest (bar 1.5) |
+|---|---|---|
+| 667 K, 506 kg/m³ | 1.1% | 1.22 |
+| 658 K, 445 kg/m³ | 1.2% | 1.38 |
+| 658 K, 668 kg/m³ | 0.3% | 1.08 |
+| 685 K, 445 kg/m³ | −1.8% | 1.27 |
+| 685 K, 668 kg/m³ | 1.3% | 1.05 |
+
+The weight is that of the box's middle half, as the liquid's is. How far apart the walls stand was read from 36 walks
+with other starts than the check's. Near its critical point this fluid is easily pressed: single walks swing by 5%. So
+it has 8 starts, as the cold liquid has. The box that must part (`own_runs.mjs --slab`), 565 K and 400 kg/m³, parts by
+4.12 times. `--slab` is run by hand and is not a step of `lay.sh`.
+
+**Ice VI and ice VII** stand in the kernel's box between its two walls. The crystals and their hydrogens are the ones
+that `cube-atoms.js` draws by the ice rules for the published model, laid on the arm and the angle of the kernel's
+law. One thing in them is measured: the proportions of ice VI's cell, 5.698 to 6.181, and the places in it that its
+molecules begin at. The page says so of the box. Ice VII's cell is a cube. The module counts a column in 120 waters.
+So the count is set to the crystal's after the column is laid, and the walls are made stiffer: 300 kJ/mol for a square
+angstrom, and 40 for every other box.
+
+| | cells across, and up | molecules | a side, Å | heats, K | weights, kg/m³ |
+|---|---|---|---|---|---|
+| ice VI | 4 by 4, 3 | 480 | 24.1 to 25.1 | 240 to 350 | 1,320 to 1,480; from 1,380 at 350 K |
+| ice VII | 6 by 6, 6 | 432 | 19.4 to 20.2 | 240 to 440 | 1,560 to 1,770; from 1,650 at 440 K |
+
+`k_column` takes a side of 18.7 Å and more. The two light ends rise with the heat, for a hot light crystal melts. They
+and the heavy ends are typed in `cube-own.js`, for this section's sheet holds neither ice. Section 18's sheet holds
+both, and sets them.
+
+*Where the walls stand.* Such an ice stands only under a push. Its sides and its layers give it the cell's weight, and
+the walls stand closer than it is high by `squeezeOf`: 1.61 + 0.0073u − 0.00003u² Å for ice VI, with u = ρ − 1,400 +
+0.4(T − 300), and 1.64 + 0.0023u − 0.0000067u² Å for ice VII, with u = ρ − 1,650 + 0.25(T − 300). Behind them stand 15
+walks of 4 to 6 ps in which the walls followed the crystal's weight until it was the cell's (`own_runs.mjs
+--squeeze`): nine of ice VI, whose walls pushed with 0.15 to 2.95 GPa, and six of ice VII, 1.9 to 7.5 GPa. The rule
+stands within 0.12 Å of the first and 0.03 Å of the second. The walks are classical, as all of the zoom's are, so a
+crystal needs less push for its weight than on a sheet that is walked spread.
+
+*What holds and what loosens.* The layer at a wall has lost half of its bonds. In a light crystal some molecules of
+the quarter next to each wall leave their sites: in ice VII at 340 K and 1,570 kg/m³ 20 of 432 by 5 ps, 27 by 7.5 and
+26 at 10. The inner half keeps every site, and that is the bar.
+
+| state | walked, ps | weight against the cell's (bar 2%) | energy with the bath off, drift in 1.5 ps, J/mol a molecule | off their sites | of them in the inner half (bar 0) |
+|---|---|---|---|---|---|
+| ice VI, 240 K, 1,320 kg/m³ | 12 | 1.3% | 3.4 | 3 of 480 | 0 of 224 |
+| ice VI, 300 K, 1,340 kg/m³ | 12 | 0.6% | 4.7 | 6 of 480 | 0 of 224 |
+| ice VI, 350 K, 1,380 kg/m³ | 12 | −0.1% | 5.6 | 31 of 480 | 0 of 224 |
+| ice VI, 300 K, 1,400 kg/m³ | 4 | 0.4% | −3.1 | 0 of 480 | 0 of 224 |
+| ice VI, 240 K, 1,480 kg/m³ | 4 | 0.0% | 4.3 | 0 of 480 | 0 of 224 |
+| ice VI, 350 K, 1,480 kg/m³ | 4 | 0.1% | −1.7 | 4 of 480 | 0 of 224 |
+| ice VII, 240 K, 1,560 kg/m³ | 12 | 0.3% | 4.7 | 24 of 432 | 0 of 216 |
+| ice VII, 340 K, 1,570 kg/m³ | 12 | −0.4% | −5.8 | 26 of 432 | 0 of 216 |
+| ice VII, 440 K, 1,650 kg/m³ | 12 | −0.3% | 31.8 | 19 of 432 | 0 of 216 |
+| ice VII, 300 K, 1,650 kg/m³ | 4 | 0.1% | 3.7 | 2 of 432 | 0 of 216 |
+| ice VII, 240 K, 1,770 kg/m³ | 4 | 0.1% | −4.1 | 0 of 432 | 0 of 216 |
+| ice VII, 440 K, 1,770 kg/m³ | 4 | 0.0% | −11.8 | 0 of 432 | 0 of 216 |
+
+*A taller box was needed.* Ice VII in 7 by 7 cells, 4 high, 392 molecules, held for 5 ps at 440 K and 1,650 kg/m³ and
+lost its crystal from the walls inward in 12. In 6 by 6 cells, 6 high, it stands there.
+
+*A longer look* (`own_runs.mjs --look`). The bars are read after 4 to 12 ps. Past them the three layers at each wall
+of a hot light ice VII go on loosening, and the six in the middle stay. In walks of 30 ps 63 and 44 of 432 had left
+their sites by the end at 440 K and 1,650 kg/m³, with two starts, 52 at 440 K and 1,680, and 56 at 400 K and 1,620. In
+the last two most of them had by 20 ps. Of the inner 216 one had left in the second walk and one in the third. The
+inside then stood 1.1 to 2.1% lighter than the cell. The page counts both, all of the crystal and its inner half.
+
+*The order counts.* The module has room for 320 partners that come after a molecule in its list. A crystal handed over
+cell by cell passes that at 440 K and 1,770 kg/m³, and the module stops within 20 steps. So its molecules are handed
+over by their heights, and then no molecule has over 198.
+
+*What a refusal says.* Where neither the kernel's law nor the published model was run, the page now names both. It
+named the model's bounds alone.
+
+On this section's sheet no cell of the own water asks for these two boxes, for it ends before both ices. The check lays
+them by themselves (W7d), and the page says so. Ices II, III and V are laid by nobody.
+
+The page's way to the two boxes was tried on a copy whose own water read real water's table. A dive into ice VI at 313
+K and 1,364 kg/m³ and one into ice VII at 340 K and 1,630 kg/m³ ended in the kernel's molecules, at 1,369 and 1,635
+kg/m³, with every inner molecule on its site, at 0.07 and 0.06 picoseconds a second. The copy is not kept, and no
+number of it is on the page.
+
+**The runs**, on this section's files.
+
+1. `smoke.mjs`, 157 lines. 14 are new: the scene's steps (W5), the scene played from a pushed pool (W6g), one state of
+   the one fluid (W7b), and eleven on ice VI and ice VII (W7d). One line of W4 and one of W7a are written anew.
+2. `plants.mjs`, 101 of 101. 16 are new, five in the one fluid and eleven in the two ices. One was not caught at
+   first: the crystal handed over cell by cell. The check took one step at each corner of the ranges, and that box
+   stops within 20. It now takes 40 where the ice is heaviest.
+3. `browser.cjs`, the new part `fluid`, from a server: green at both sizes, twice. The own water is one fluid in
+   every cell at 100 s of its clock, 662 to 677 K, and real water at 146 to 223 s. The five ledgers are 0 in both, no
+   read left a sheet, and the page raised no error.
+4. `dive.cjs --scene sc --only own`: green at both sizes. The dive ends in 360 molecules of the one fluid moved by the
+   kernel, at 0.18 and 0.20 picoseconds a second.
+5. `own_runs.mjs`: the twelve states of the two ices, `--slab`, and again one state of the one fluid and one of
+   ordinary ice, which gave their lines. The other 21 older states and the other four of the one fluid stand as they
+   were walked, under the same law.
+6. Five of the 85 older faults (`t_smoke_plants.mjs`) edit `index.html`. They were run again, and each is caught on
+   its line.
+7. Not run again: `lay.sh` as a whole, `check.mjs`, `falls.mjs`, `even.cjs`, `whole.cjs`, the other parts of
+   `browser.cjs`, the other dives, and the rest of the older faults. The logs and the pictures in `shots/` are section
+   16's.
+
+## 18. The pressed sheet, the own water's Ice VI and Ice VII, and the module of the cells open to the air
+
+**The sheet** is tier S6b's (`S6B_RESULTS.md`), of the same law record as section 12's: `sheet6b.bin`, 4,232,648
+bytes, sha256 8601826e...03cb (`waters.js` has the whole). Its builder takes two files of readings, the first walks'
+and those of the walks under more pressure. Both stand in `live5h/own/`, `readings.json` and `pressed.json`. The sheet
+before it stands there too, `sheet5v.bin`, for the new sheet's gate reads the two side by side. The page takes all it
+needs from the sheet by one run of `waters.mjs`, and the zoom its weights by `set_law.mjs --sheet`; `lay.sh` runs
+both.
+
+**The module** is tier S6c's (`S6C_RESULTS.md`), `kernel_s6c.wasm`, 303,973 bytes. Its size and its digest stand in
+one place of the page, `beat-side.js`.
+
+**Two rules** set the sliders of both waters, in `waters.mjs`. The air stops at the greatest whole ten thousand atm,
+60,000 at most, that lies 1 GPa under the sheet's end and, for the own water, 2% under the greatest pressure that its
+walks read. The faces stop at 205 K, or 9 K over the sheet's cold end where that is warmer, and the guard stands 3 K
+over that.
+
+| | the sheet's end, up to the slider's heat | the walks read up to | the air stops at | the faces' cold end | the guard | the sheet's cold end |
+|---|---|---|---|---|---|---|
+| real water | 6.5 GPa | | 50,000 atm | 209 K | 212 K | 200 K |
+| the kernel's own | 7.5 GPa | 6.25 GPa | 60,000 atm | 205 K | 208 K | 182 K |
+
+**The scenes Ice VI and Ice VII of the own water** are made from its sheet (`own-scenes.js`). Ice VI is real water's
+step, 305 K under 12,000 atm, where the sheet holds ice VI at that place with a tenth of the pressure to spare on both
+sides. Else it is the lowest whole thousand atm at 305 K where the sheet does. Else it is the warmest whole ten
+kelvins, down to 240, at which the sheet holds ice VI over a fifth of a pressure, in the middle of that stretch. A
+sheet with no ice VI plays real water's step, and the words say what the water is there. Here the liquid turns to ice
+VI at 11,800 atm at 305 K, and the step is 14,000 atm. Ice VII is real water's scene, 300 K to 50,000 atm and then
+every face hot: at real water's 440 K, or at the hottest whole ten kelvins that lies 20 K or more under where the own
+ice melts, whichever is colder. Here that ice melts at 488 K, and the faces go to 440 K.
+
+**The falls and the sloshes under the most air** (`node engine/kernel/live5h/falls.mjs`; `shots/falls.txt` is its part
+on the own water). Each entry has the most that a cell of the water is pressed with, how much of that lies over the
+air's own, and the reads that left the sheet.
+
+| 60° of tilt | the own water, 1.42 GPa of room | real water, 1.43 GPa of room |
+|---|---|---|
+| the check's fall, 1 g, 9 a side | not run | 5.29 GPa, 0.22 over it, 0 |
+| the check's fall, 3 g, 9 a side | not run | 5.35 GPa, 0.28 over it, 2 |
+| the hardest falls, 3 g, 15 a side | not run | 5.88 GPa, 0.81 over it, 96,705 |
+| the hardest slosh, 3 g, 9 a side | not run | 5.68 GPa, 0.61 over it, 0 |
+| the hardest slosh, 3 g, 15 a side | not run | 5.75 GPa, 0.68 over it, 0 |
+
+In every run nothing is refused and the ledgers are 0.
+
+**Real water's coldest face is 209 K, for the hardest falls.** It was 205 K, with the guard at 208. There the cube
+stops in the hardest falls that the page allows, at 64.8 s with the page's Push at each turn and at 84.9 s without it:
+spray of ice VII falls under 200 K, where its sheet begins, and the kernel refuses amounts. Between faces at 209 K,
+with the guard at 212, it runs whole for 200 s, with the Push and without. Thrown on, it runs whole for 400 s, with
+the Push and without. Between faces at 208 K the cube stops at 217.5 s with the Push. The falls are 15 cells a side,
+three gravities, 60 degrees of tilt and back every 12 s, under 50,000 atm. The table has their first 200 s. Each entry
+has the reads that leave the sheet and, where the run is whole, the most that a cell holds, in kg/m³; ice VII weighs
+1,662 there:
+
+| faces; guard | with the Push | without |
+|---|---|---|
+| 205 K; 208 K, as the page had them | stops at 64.8 s, 933,583 | stops at 84.9 s, 649,829 |
+| 208 K; 211 K | 144,811; 42,901 | 170,703; 2,044 |
+| 209 K; 212 K, as the page has them | 96,705; 1,694 | 148,016; 1,694 |
+| 210 K; 213 K | 62,563; 1,694 | 136,528; 1,694 |
+| 212 K; 215 K | 537,447; 12,788 | 13,598; 1,693 |
+| 214 K; 217 K | 69; 1,690 | 99; 1,690 |
+| 215 K; 218 K | 94; 1,698 | 793; 1,690 |
+| 216 K; 219 K | 55; 1,689 | 80; 1,689 |
+| 218 K; 221 K | 19; 1,689 | 79; 1,689 |
+| 220 K; 223 K | 20; 1,688 | 4; 1,688 |
+
+The guard has to stay under 213 K, for the scenes Freeze and Triple point hold their top face there. At 210 K, with
+the guard at 213, the smoke test's let-go (W12b) loses 54 reads; at 209 K it loses none.
+
+At 205 K the same falls run whole for 130 s under one gravity, with 28 reads off the sheet, and for 200 s at 9 cells a
+side, with 10,691. The first reads leave the sheet at 44.75 s, in spray of 100 to 400 kg/m³ at 201 to 219 K. At 208 K
+with the Push 122,849 of the 144,811 lost reads are in cells that hold under 1 kg/m³. The engine on single ticks keeps
+its slider's end at 205 K and its guard at 208, for the referee's pins were read with them. `lay.sh` throws the own
+water alone, for real water's sheet does not change with a new one.
+
+**A cell that has lost its reading can pack.** The kernel leaves such a cell the temperature that it was last read at
+(`briefs/FLOW.md`, B6) and holds it at the air's push (`S6C_RESULTS.md`). Its guard goes by that temperature (B10). So
+where that lies over the guard nothing warms the cell, and nothing holds its neighbours back. At 208 K with the Push
+it happens to a cell at the floor's edge at 135.15 s. It was last read at 214.3 K. Then its heat falls under the
+coldest row of the sheet, 2,934 kJ/kg, its neighbours close into it, and by 191 s it holds 42,901 kg/m³, 26 times what
+ice VII weighs there. From 135 s to 200 s at most three of the 3,375 cells hold over twice that weight at once, and at
+most 2.5% of the water lies over that weight in them. Between 210 s and the stop, at 217.5 s, it is at most four
+cells, and 1,587,233 of the run's 1,736,020 lost reads fall in those seconds. At 212 K with the Push cells pack too,
+from 188 s on, so a warmer end of the slider is no mend. Cells have packed in each of the three runs that stop, and
+besides in none but the one at 212 K with the Push. The ledgers stay at 0 in the first 200 s. The own water's heaviest
+cell holds 1,811 kg/m³ in 200 s of the same falls under its 60,000 atm, where ice VII weighs 1,762.
+
+**Hard handling is in the smoke test** (W12), 9 cells a side. It is not run on this sheet yet.
+
+Their planted faults: *a.* the module before this one, which stops at 550 K at 18.5 s; *b.* the own water's guard at
+190 K, 8 K over its sheet's cold end; *c.* real water's air to 60,000 atm.
+
+**The white under hard air** (W11g). The size of the drops of thrown water goes by the air's weight, and the page took
+the air as an ideal gas: 40,000 kg/m³ under 50,000 atm at 440 K, which no air can weigh. So the drops came out far too
+small and too white. Now the air's molecules take a room of their own, b = R·Tc/(8·pc) = 0.00126 m³/kg by its critical
+point, 132.5 K and 3.77 MPa, and it weighs 778. Real water's Ice VII at 15 cells a side shows it. At 41 s four cells
+at the cube's back edges hold 9.1, 6.7 and 0.3 millionths of their room and 1.4 billionths of it. They were 1.00,
+1.00, 0.98 and 0.17 white, and with that alone they would be 0.97, 0.95, 0.45 and 0.00. The largest drop was taken
+never to go slower against the air than 9 m/s, the largest raindrop's speed in air of 1 atm. In air as heavy as water
+it falls far slower. What stays is the push that carries it, 95 Pa, for that is its own weight over its shadow. With
+that push in place of the speed they are 0.84, 0.65, 0.04 and 0.00. The first two hold 15 and 11 g of ice in a cubic
+metre, and a cloud in the sky holds about 0.3. Under 1 atm the air's weight changes by 0.15%. The seven scenes of both
+waters were played at 15 a side to 200 s at the most and their thrown water's white was added up: it changes under
+10,000 atm and more, by a third of a cell in the own water's Triple point at 30 s, and nowhere else by over three
+hundredths of a cell.
+
+**The molecules of the pressed cells.** Three ranges of `cube-own.js` take their ends from the sheet (`waters.js`,
+`own.states`): ice VI and ice VII their least weight along the heats, their greatest, and the hottest heat at which
+they stand under the page's most air; the liquid its weight beside its ice and under the most air. `own_runs.txt`
+holds a state at each corner, and between. A corner counts as run where a walk of it at its heat stood at its weight,
+or past it by a twentieth at most. So a new sheet asks for the corners that moved outwards (`own_runs.mjs --left`),
+and `lay.sh` walks those. 14 of the 52 are still to be walked: ice heavy, water 527 heavy, ice VI 205 light, ice VI
+230 light, ice VI 270 light, ice VI 330 light, ice VI 383 light, ice VI 205 heavy, ice VI 383 heavy, ice VII 205
+light, ice VII 385 light, ice VII 507 light, ice VII 205 heavy and ice VII 507 heavy.
+
+*Where the walls stand on a pressed liquid.* Beside its steam they stand g = 1.5 + 0.034(T − 300) Å farther apart than
+the liquid is high, as before. With u the cell's weight less the liquid's beside its steam at that heat, in kg/m³,
+they stand g − (g + 4.6)(1 − exp(−u/D)) Å farther, D = 145 + 0.4(T − 450) over 450 K and 145 under it: so a hard
+pressed liquid stands between walls 4.6 Å closer than it is high. Behind the rule stand 11 walks of 12 ps in which the
+walls followed the weight of the liquid's middle until it was the cell's (`own_runs.mjs --walls`), at 300 to 640 K and
+1,000 to 1,546 kg/m³. It stands within 0.3 Å of each. The saved liquid is laid into no flatter a box than 0.9 of its
+own height, and the walls close on it in the first 300 steps.
+
+| the liquid under pressure | starts of 8 ps | weight against the cell's (bar 4.5% to 450 K, 6% over it) | energy with the bath off, drift in 1.5 ps, J/mol a molecule |
+|---|---|---|---|
+| 640 K, 1,000 kg/m³ | 4 | −0.2% | 14.2 |
+| 270 K, 1,234 kg/m³ | 4 | −0.2% | −7.6 |
+| 300 K, 1,280 kg/m³ | 2 | −0.8% | −3.4 |
+| 450 K, 1,492 kg/m³ | 2 | 2.0% | −19.4 |
+| 507 K, 1,556 kg/m³ | 2 | 1.1% | 0.5 |
+| 640 K, 1,522 kg/m³ | 2 | −1.2% | 14.5 |
+| 300 K, 1,050 kg/m³ | 4 | −0.1% | −0.9 |
+| 300 K, 1,100 kg/m³ | 2 | 0.2% | −3.7 |
+| 300 K, 1,200 kg/m³ | 2 | 0.8% | −1.5 |
+| 440 K, 1,100 kg/m³ | 2 | 0.1% | −0.2 |
+| 440 K, 1,250 kg/m³ | 2 | −0.4% | 3.3 |
+| 440 K, 1,400 kg/m³ | 2 | −0.7% | −17.1 |
+| 450 K, 936 kg/m³ | 4 | −0.8% | −10.2 |
+| 640 K, 1,250 kg/m³ | 2 | 0.1% | 26.3 |
+
+| the ices | walked, ps | weight against the cell's (bar 2%) | energy, the same drift | off their sites | of them in the inner half (bar 0) |
+|---|---|---|---|---|---|
+| ice VI, 365 K, 1,451 kg/m³ | 12 | −0.1% | 24.7 | 30 of 480 | 0 of 224 |
+| ice VI, 300 K, 1,400 kg/m³ | 4 | 0.4% | −3.1 | 0 of 480 | 0 of 224 |
+| ice VII, 365 K, 1,551 kg/m³ | 12 | −1.0% | −5.7 | 43 of 432 | 0 of 216 |
+| ice VII, 300 K, 1,650 kg/m³ | 4 | 0.1% | 3.7 | 2 of 432 | 0 of 216 |
+
+*On its melting line* ice VII loosens inside too. At 507 K and 1,668 kg/m³ 2 of its 216 inner molecules left their
+sites in 12 ps. So its range ends 20 K under the hottest heat at which the sheet has it under the page's most air, at
+507 K. A hotter cell of ice VII shows no molecules, and the page says why.
+
+*At 440 K under 50,000 atm*, the end of the scene Ice VII, the layers at the two walls loosen in 20 to 30 ps and the
+inner half keeps its sites. The page counts both, and says beside the count that the loose ones are the layers at the
+walls of this small box.
+
+**The pictures are kept at the engine's pace** (`still.cjs`). Without a graphics card one picture takes 2 to 4 s to
+draw. The clock of the water in front goes on by a tenth of a second a picture at the most
+(`engine/crates/holon-draw-fluid/src/play.rs`), so a picture taken while the page drew read 0.03 times real time in
+front and 1.0 behind. `dive.cjs`, `whole.cjs` and `live5h/browser.cjs` now hold the drawing until a picture is wanted,
+draw it once and stand on it. With the drawing held the water in front runs at the pace asked for.
+
+**The runs**, on this section's files.
+
+1. `smoke.mjs`: not run on this sheet yet. New are the rule of the sliders and what the words say of the sheet (W3,
+   W5), the own water's Ice VI and Ice VII at 15 cells a side to 60 s past their ends (W6h), the pressed liquid at 440
+   K (W7b), and the hard handling (W12).
+2. `plants.mjs`: 120 faults in its list, none of them run on this sheet yet. Three were not caught at first, and their
+   lines were written anew: the beats that end after a fifth of a tick (W12b), real water's air to 60,000 atm (W12c),
+   and ice VII heated past its melting (W5).
+3. `check.mjs`: not run on this sheet yet. `falls.mjs`: the own water not run on this sheet yet.
+
 ## Shown before anything goes on the site
 
 - The page opens on the kernel's own water.
-- **The final sheet:** `bash engine/kernel/water_runs/page/lay.sh READINGS.json --law RECORD.bin`. Without the law's record a
-  new sheet turns the smoke test red, for the zoom's law and the sheet's must be one. After it, the numbers of
-  `PAGE_RESULTS.md` ("The page now"), `CAMPAIGNS_PARAGRAPH.md` and the statement's words on the law are to be written again,
-  and `holonc.py --write` run: they are not made by `lay.sh`.
+- **A new sheet:** `bash engine/kernel/water_runs/page/lay.sh READINGS.json PRESSED.json`, and `--law RECORD.bin` where it
+  is of another law. Without the record such a sheet stops `lay.sh` at its second step, for the zoom's law and the
+  sheet's must be one. After it, the numbers of `PAGE_RESULTS.md` ("The page now"), `CAMPAIGNS_PARAGRAPH.md` and the
+  statement's words on the law are to be written again, and `holonc.py --write` run: they are not made by `lay.sh`.
 - `page.water_cube.json`, `PAGE_RESULTS.md` and the CI block's words are written for the page as it stands.
   `CAMPAIGNS_PARAGRAPH.md` holds the paragraph for `CAMPAIGNS.md`, which is not edited here. The statement's three
   certificates are still of the engine on single ticks, which the page no longer loads. The statement says so.
-- The page loads 2.12 MB and 2.68 MB of sheets, 0.30 MB of the cube's kernel and 1.82 MB of the molecules', where the
+- The page loads 2.12 MB and 4.23 MB of sheets, 0.30 MB of the cube's kernel and 1.82 MB of the molecules', where the
   page on the site loads 2.12 and 0.12 MB.
 
 ## Not done
 
+- **A slow drawer slows the water in front.** The clock of the water in front goes on by a tenth of a second a picture
+  at the most. So a device that draws 5 pictures a second shows it at half the pace asked for, however fast its engine
+  is, and the page says that this is all the device gives. From 10 pictures a second on it keeps the pace.
+- **A cell that has lost its reading can pack** (section 18). In real water's hardest falls with the Push such cells
+  stand in the cube when it stops, at 217.5 s. The task: the module's guard has to act on a lost cell by its heat, for
+  the temperature that the cell was last read at says nothing of it.
 - **The swelling.** The own water swells by 62% too much near 300 K. The task: find which term of the law sets it, on the walk.
 - **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.

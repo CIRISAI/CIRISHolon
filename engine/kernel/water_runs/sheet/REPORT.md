@@ -108,8 +108,9 @@ replaced and what stays.
 | `bash water_runs/sheet/walk.sh AT_ONCE SHARE OF FOLDER` | every machine its share, from 0 | a unit's `.json`, `.txt` and `.done`; those are what a machine commits |
 | `bash water_runs/sheet/finish.sh FOLDER` | one machine, at the end | `FOLDER/out`: `readings.json`, `sheet5v.json`, `sheet5v.bin`, `gate.txt` |
 
-`walk.sh` needs Node alone. `finish.sh` needs cargo for the builder. The page takes the folder:
-`bash engine/kernel/water_runs/page/lay.sh engine/kernel/water_runs/sheet/FOLDER/out`.
+`walk.sh` needs Node alone. `finish.sh` needs cargo for the builder. The page takes `FOLDER/out/readings.json`, its
+`region.pmax` set to 1000, with the readings of the same law's walks under more pressure (`S6B_RESULTS.md`):
+`bash engine/kernel/water_runs/page/lay.sh READINGS.json PRESSED.json`.
 
 **The folders.**
 

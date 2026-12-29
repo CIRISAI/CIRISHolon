@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "page.water_cube",
   "name": "the water cube page: two cubes of water moved by the kernel's modules as you watch, real water and the kernel's own, with a zoom that runs through the kernel's clock module to molecules with every atom in them",
-  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch, twice: once as real water and once as the kernel's own. A switch chooses which is drawn. Both are moved by one kernel module (docs/water-cube/kernel_s6a.wasm, which is engine/kernel/kernel_s6a.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from its water's table, and five ledgers, of mass, of energy and of the three momenta, read 0. Real water's table holds published values, made from measured numbers (engine/kernel/sheet5.bin). The own water's holds what the kernel's walks gave under the law the kernel solved from the electrons (docs/water-cube/sheet5v.bin: the final law, its record's digest aa5b41eeeec36cc5; built to 1,000 MPa, for a fall in the cube presses far harder than the air, and past 213 MPa it is the function fitted to the walks, which no walk checks), and the page prints side by side where the two differ. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of the page's controls. The picture draws what the engine holds. It is white where fog, spray, bubbles and froth throw light back, each cell by what it holds and by its size; the page works out the froth alone, from the engine's speeds, and the water does not feel it. A module of Holon-draw (docs/water-cube/holon_draw_fluid.wasm, built from engine/crates/holon-draw-fluid) plays the engine's states up to about a second behind it, at an even speed, and lays the surface where the cells' shares put it. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, fewer where the molecules' box is wider; then a box of rigid molecules with every atom in it. Under the own water the ice, the liquid and steam of 13.1 kg/m³ and more are walked by the kernel's module (docs/water-cube/kernel_s5g.wasm, byte for byte) under the own water's law, at classical places, 120 to 360 molecules. Thinner steam, all of real water's molecules and water among the air are published models (docs/water-cube/cube-atoms.js). Nitrogen, oxygen and argon push each other by sums solved from the electrons in an outside program, on trial (docs/water-cube/air-law.js). The page names each where it shows it. Each box is shown only inside the temperatures and weights at which a run kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
+  "plain": "A box of water 1,578.6 m across and 2,104.8 m tall, half full, cut into 9, 15, 18 or 27 cells a side and computed as you watch, twice: once as real water and once as the kernel's own. A switch chooses which is drawn. Both are moved by one kernel module (docs/water-cube/kernel_s6c.wasm, which is engine/kernel/kernel_s6c.wasm byte for byte): each cell's mass and energy and each face's momentum are whole numbers, each cell reads its phase, temperature and pressure from its water's table, and five ledgers, of mass, of energy and of the three momenta, read 0. Real water's table holds published values, made from measured numbers (engine/kernel/sheet5.bin). The own water's holds what the kernel's walks gave under the law the kernel solved from the electrons (docs/water-cube/sheet6b.bin: the final law, its record's digest aa5b41eeeec36cc5; it ends at 7.5 GPa, its walks read up to 6.2, and past them it is the functions fitted to them, carried on, which no walk checks), and the page prints side by side where the two differ. The air stops 1 GPa or more under a table's end, for a fall in the cube presses far harder than the air: at 60,000 atm over the own water and at 50,000 over real water. Heat enters and leaves only through the cube's six faces, each held at a temperature or closed, and a scene is a list of steps of the page's controls. The picture draws what the engine holds. It is white where fog, spray, bubbles and froth throw light back, each cell by what it holds and by its size; the page works out the froth alone, from the engine's speeds, and the water does not feel it. A module of Holon-draw (docs/water-cube/holon_draw_fluid.wasm, built from engine/crates/holon-draw-fluid) plays the engine's states up to about a second behind it, at an even speed, and lays the surface where the cells' shares put it. The zoom runs from the whole cube to the molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock module (engine/kernel/kernel_s5t.wasm, byte for byte), begun from the cube's cells by the page's own rule and placed one level finer 19 times, fewer where the molecules' box is wider; then a box of rigid molecules with every atom in it. Under the own water the ices, the liquid, steam of 13.1 kg/m³ and more and the one fluid over its critical point (658 to 685 K, 445 to 668 kg/m³) are walked by the kernel's module (docs/water-cube/kernel_s5g.wasm, byte for byte) under the own water's law, at classical places, 120 to 360 molecules, and 480 of ice VI and 432 of ice VII. Ice VI's begin in the measured places of real ice VI's cell and keep its measured proportions; no weight, heat or push of the own water is measured. Thinner steam, all of real water's molecules and water among the air are published models (docs/water-cube/cube-atoms.js). Nitrogen, oxygen and argon push each other by sums solved from the electrons in an outside program, on trial (docs/water-cube/air-law.js). The kernel itself has solved one of their six pairs (`kernel.nitrogen`), and the page's air does not run on it. The page names each where it shows it. Each box is shown only inside the temperatures and weights at which a run kept the phase. The cube's clock is held while the zoom is closer than 175 m. The flow is a model the project declares, not a result of the walk; the zoom's hand-downs are the page's own rule, and nothing the zoom shows is certified.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -11,7 +11,7 @@
   },
   "step": {
     "kind": "computed",
-    "engine": "docs/water-cube/kernel_s6a.wasm"
+    "engine": "docs/water-cube/kernel_s6c.wasm"
   },
   "below": [
     {
@@ -27,11 +27,11 @@
       "relation": "context"
     },
     {
-      "id": "kernel.slip_tow",
+      "id": "kernel.open_to_air",
       "relation": "function",
       "basis": {
         "path": "engine/kernel/PAGE_RESULTS.md",
-        "quote": "Both run on `docs/water-cube/kernel_s6a.wasm`, which is `engine/kernel/kernel_s6a.wasm` byte for byte, by the cells' own beats (`beat-engine.js`)."
+        "quote": "Both waters run on `docs/water-cube/kernel_s6c.wasm`, which is `engine/kernel/kernel_s6c.wasm` byte for byte, by the cells' own beats (`beat-engine.js`)."
       }
     },
     {
@@ -39,11 +39,11 @@
       "relation": "context"
     },
     {
-      "id": "kernel.kept_sheet",
+      "id": "kernel.pressed_sheet",
       "relation": "function",
       "basis": {
         "path": "engine/kernel/PAGE_RESULTS.md",
-        "quote": "The other is the kernel's own water, on the sheet the kernel's walks gave (`sheet5v.bin`): here the final law, its record's digest aa5b41eeeec36cc5, walked spread; it is the second sheet of that law."
+        "quote": "The other is the kernel's own water, on the sheet the kernel's walks gave (`sheet6b.bin`): here the final law, its record's digest aa5b41eeeec36cc5, walked spread."
       }
     },
     {
@@ -74,7 +74,7 @@
     },
     {
       "path": "engine/kernel/PAGE_RESULTS.md",
-      "quote": "**The own water's table ends at 1,000 MPa.**"
+      "quote": "**One rule sets where the air stops, for both waters**"
     },
     {
       "path": "engine/kernel/PAGE_RESULTS.md",
@@ -106,7 +106,7 @@
     },
     {
       "path": "BUILD_MODE.md",
-      "quote": "It runs two waters side by side on one module (`engine/kernel/kernel_s6a.wasm`, byte for byte), the flow by the cells' own beats."
+      "quote": "It runs two waters side by side on one module (`engine/kernel/kernel_s6c.wasm`, byte for byte), the flow by the cells' own beats."
     },
     {
       "path": "BUILD_MODE.md",
@@ -280,7 +280,7 @@
       }
     }
   ],
-  "regime": "the three certificates are of the engine on single ticks that stands beside the page and that the page no longer loads (docs/water-cube/walk-engine.js, built from cube_k.mjs, cube_fields.mjs and page/walk_worker_tail.js beside the cube port) on the flow module (sha256 22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76) and the sheet engine/kernel/sheet5.bin (sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d), through the messages the page sends: 9 and 15 composites a side for the pins, 9 for the scenes and the walk, 15, 18 and 27 for the cost; Node 22 on x86-64 Linux, the runs of 2026-12-24 that PAGE_RESULTS.md names. The times are one machine's. The page's own engine (docs/water-cube/beat-engine.js on kernel_s6a.wasm, sha256 cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0) is read against that one, not against the pins: 0.118 K and 0.462 kg/m³, root mean square over the cells, after 30 s of real water under a cold top at 9 a side.",
+  "regime": "the three certificates are of the engine on single ticks that stands beside the page and that the page no longer loads (docs/water-cube/walk-engine.js, built from cube_k.mjs, cube_fields.mjs and page/walk_worker_tail.js beside the cube port) on the flow module (sha256 22e72426dcba35b926616f35099651bbd07112cba21f41326d3ead4e912bda76) and the sheet engine/kernel/sheet5.bin (sha256 1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d), through the messages the page sends: 9 and 15 composites a side for the pins, 9 for the scenes and the walk, 15, 18 and 27 for the cost; Node 22 on x86-64 Linux, the runs of 2026-12-24 that PAGE_RESULTS.md names. The times are one machine's. The page's own engine (docs/water-cube/beat-engine.js on kernel_s6c.wasm, sha256 4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454) is read against that one, not against the pins: 0.118 K and 0.462 kg/m³, root mean square over the cells, after 30 s of real water under a cold top at 9 a side.",
   "certificates": [
     {
       "kind": "bound",
@@ -299,7 +299,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
           "quote": "A fresh pool at 9 and at 15 composites a side has the digest the referee pins after `settle`: `c3bb12042e16032c` and `6767ca095f7bdb43`."
         },
@@ -307,7 +307,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
           "quote": "Twelve states, each equal to its pin, with pictures going out on the way."
         },
@@ -333,7 +333,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
           "quote": "**The five ledgers read 0 at the end of every run of the check**"
         },
@@ -341,7 +341,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
           "quote": "In each, no amount was refused, no mass read under 0 and no read left the sheet."
         },
@@ -367,7 +367,7 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
           "quote": "Through the page's messages with pictures going out, a scene takes 0.074 to 0.211 of the water's time over 150 s and 0.106 to 0.274 in its worst 10 s."
         }
@@ -384,24 +384,24 @@
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
           "quote": "| `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page with the final law's sheet, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`); the 6 that touch what was changed since run on the page as it stands, all 6 caught (`water_runs/page/shots/cube_port_plants_tow.txt`) |"
         }
       ]
     },
     {
-      "what": "the faults planted by engine/kernel/live5h/plants.mjs in a copy of the page, its two sheets and the kernel's files behind them: 29 in the two waters' numbers, words, scenes, modules, engine and in the reach of the own water's table, 3 in the scenes as they play to their ends, 14 in the module that plays the picture, the drawer and their wiring, 13 in what the scenes' buttons do and the push of a fresh pool, 11 in the white water, and 14 in the own water's molecules and the air's law; a fault is caught when the line of the check that it names is red",
-      "planted": 85,
-      "caught": 85,
+      "what": "the faults planted by engine/kernel/live5h/plants.mjs in a copy of the page, its two sheets and the kernel's files behind them: 31 in the two waters' numbers, words, scenes, modules, engine and in the reach of the own water's table, 5 in the scenes as they play to their ends, 15 in the module that plays the picture, the drawer and their wiring, 13 in what the scenes' buttons do and the push of a fresh pool, 11 in the white water, and 26 in the own water's molecules and the air's law; a fault is caught when the line of the check that it names is red",
+      "planted": 101,
+      "caught": 101,
       "evidence": [
         {
           "path": "engine/kernel/PAGE_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "114a863355499097b7d9ccacd29b301955ce05bfcc370f465bcaa8dd81c4bf4f"
+            "value": "69e2e5c17e3eff5edb238e87d7b791c8f334705ed0a3b1989df8ae036a5e1bd7"
           },
-          "quote": "| `node engine/kernel/live5h/plants.mjs` | 85 planted faults, all caught |"
+          "quote": "| `node engine/kernel/live5h/plants.mjs` | 101 planted faults, all caught |"
         }
       ]
     }
@@ -474,16 +474,18 @@
   },
   "not_claimed": [
     "Any certificate beyond the three this statement carries. The faces' readout, the picture's text, the zoom on the clock's module, the molecules' start and the logs of the 55 runs behind the molecules' ranges are read by the page's check (docs/water-cube/smoke.mjs) and carry none.",
-    "That the flow is the model's, or that anything on the page is a result of the model's own walk. The flow is a declared model on published methods (`kernel.water_flow`), over a table of measured water and a table that the kernel's walks of molecules gave (`kernel.kept_sheet`); the model's own constants are a later brief's.",
+    "That the flow is the model's, or that anything on the page is a result of the model's own walk. The flow is a declared model on published methods (`kernel.water_flow`), over a table of measured water and a table that the kernel's walks of molecules gave (`kernel.pressed_sheet`); the model's own constants are a later brief's.",
     "That the zoom is the kernel's scene. A second kernel module runs on the page, the clock's, in the middle of the zoom. What it is told there comes from the cube's cells by the page's own rule, and after each hand-down the page deals a partly frozen cell's energy again among its new cells, so nothing the zoom shows is the clock's certified scene.",
-    "That the page loads the engine on single ticks (kernel_s5f.wasm), on which the three certificates are read. It stands beside the page. The page runs kernel_s6a.wasm, the same flow by the cells' own beats, where what slips from layer to layer takes its motion along.",
-    "That real water's table is the kernel's. It is published values, read through two packages. The own water's table is the kernel's walks under its final law.",
-    "That the own water is real water. Under 1 atm its ice melts 4.6 K under real water's and its liquid boils 1.1 K over it, and near 300 K its liquid swells by 62% too much as it warms. Its weight at 300 K is good to about 4 kg/m³. The page prints each miss beside the real number.",
+    "That the page loads the engine on single ticks (kernel_s5f.wasm), on which the three certificates are read. It stands beside the page. The page runs kernel_s6c.wasm, the same flow by the cells' own beats, where what slips from layer to layer takes its motion along and a cell open to the air stands at the air's push.",
+    "That real water's table is the kernel's. It is published values, read through two packages. The own water's table is the kernel's walks under its final law, and past their reach the functions fitted to them, carried on.",
+    "That the own water is real water. Under 1 atm its ice melts 4.6 K under real water's and its liquid boils 1.1 K over it, and near 300 K its liquid swells by 62% too much as it warms. Under 50,000 atm its ice VII melts colder than the 510 K that measurements give. Its weight at 300 K is good to about 4 kg/m³. The page prints each miss beside the real number.",
+    "That real water's ice VII on the page is measured. It is a published computer model, 4.4% lighter at 300 K and 50,000 atm than X-rays read, and the page says so.",
+    "That every read of real water's table is answered. Thrown about between faces at 209 K, its slider's cold end, under 50,000 atm and three gravities, at 15 cells a side, its spray makes 96,705 reads that leave the table in 200 s with the page's Push at each turn, and 148,016 without it. The page counts them, and nothing is refused in those 200 s. A cell whose read is lost can pack: none does there, and between faces at 208 K, with the Push, up to 3 of the 3,375 cells do, the heaviest 42,901 kg/m³, and the cube stops at 217.5 s.",
     "That the own water's molecules in the zoom are the sheet's walk. The sheet's walks spread each molecule about its place for the quantum motion of its atoms; the page's box is walked at classical places, 0.7 to 4.5% heavier in the liquid beside its steam, and is a few nanometres wide.",
     "That the molecules are the cell's. They are 120 to 512 rigid molecules, of the own water's law or of published models, started at the temperature of the clock's finest cell at the focus, in that cell's phase (the dive's own part where the cell holds the ice's edge), and at the density of that part in the cube's cell. The air's box is sized by the cell's pressure, and its shares of nitrogen, oxygen and argon are the page's own rule: the kernel keeps the air only as a pressure. The kernel sets no molecule from a composite (`kernel.water_clock`).",
-    "That the air's law is a tier of the kernel. Its pairs are solved by the kernel's method in an outside program, pyscf, and are on trial. What water vapour does to air is not in it: water among the air goes by a published model.",
+    "That the air's law is a tier of the kernel. Its six pairs are solved by the kernel's method in an outside program, pyscf, and are on trial. The kernel's own law of two nitrogen molecules (`kernel.nitrogen`) does not move the page's air. What water vapour does to air is not in it: water among the air goes by a published model.",
     "That the molecule model is real water. In the runs its steam presses 9% to 16% less than real steam of the same weight from 450 K to 640 K, and its ice VII keeps every oxygen on its site at 440 K, where the page's Ice VII scene stands, while 750 of its 864 hydrogens turn to another neighbour.",
-    "The zoom past 58 m, or molecules, outside what the runs checked (ordinary ice from 208 K to 274 K, ice VI from 208 K to 355 K, ice VII from 208 K to 450 K and no lighter than 1,590 kg/m³, water from 250 K to 620 K, steam and air from 208 K to 640 K, each within its checked weights or pressures), or for ices II, III and V, for which the molecule engine builds no crystal: the page stops there and gives its reason.",
+    "The zoom past 58 m, or molecules, outside what the runs checked (in the published model ordinary ice from 208 K to 274 K, ice VI from 208 K to 355 K, ice VII from 208 K to 450 K and no lighter than 1,590 kg/m³, water from 250 K to 620 K, steam and air from 208 K to 640 K, each within its checked weights or pressures; in the own water the states that engine/kernel/water_runs/page/own_runs.txt holds), or for ices II, III and V, for which the molecule engine builds no crystal: the page stops there and gives its reason.",
     "A view across the ice's edge where the edge lies on a line of the mesh: every finer view lies on one side of it, and the zoom runs down in the ice beside it.",
     "That 27 cells a side keeps up with the water, or that a chain of scenes holds there. At 27 a side six of the seven scenes run over the water's time, up to 2.56 times in a window of 10 s, and on single ticks the chain boil, then triple point breaks the kernel at 21 and at 27 a side. On the page only Water, Freeze and Boil go on from the cube as it stands, and every other scene lays fresh pools.",
     "That the page's own script is under the gate. The gate has no browser: the page in Chromium, each scene by its button and the zoom into each part, is run by hand with no planted fault.",

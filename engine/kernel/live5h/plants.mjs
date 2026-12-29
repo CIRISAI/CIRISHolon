@@ -16,38 +16,53 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), args = process.argv.slice(2), at = args.indexOf('--page'), PAGE = at >= 0 ? path.resolve(args.splice(at, 2)[1]) : null, sh = args.indexOf('--share'), [mine, parts] = sh >= 0 ? args.splice(sh, 2)[1].split('/').map(Number) : [0, 1], pick = args[0];
 const K = 'engine/kernel', D = 'docs/water-cube', tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'two-waters-'));
-// the run's own sheet, which ends at 100 MPa, and the kernel's module before this one, which refuses amounts where
-// the own water stands at its triple point at 15 cells a side
-const SHORT = `${K}/water_runs/sheet/final/out/sheet5v.bin`, BEFORE = `${K}/kernel_s5h.wasm`, CRATE = 'engine/crates/holon-draw-fluid';
+// two older sheets of the own water: the run's own, which ends at 100 MPa, and the one before this one, which begins at
+// 200 K and ends at 1 GPa. Two older modules: kernel_s5h.wasm refuses amounts where the own water stands at its triple
+// point at 15 cells a side, and kernel_s6a.wasm, the one before this one, where real water is pressed between hot faces
+const SHORT = `${K}/water_runs/sheet/final/out/sheet5v.bin`, LAST = `${K}/live5h/own/sheet5v.bin`, S5H = `${K}/kernel_s5h.wasm`, S6A = `${K}/kernel_s6a.wasm`, CRATE = 'engine/crates/holon-draw-fluid';
 const FILES = [...fs.readdirSync(path.join(ROOT, D)).map((f) => `${D}/${f}`), ...fs.readdirSync(path.join(ROOT, K)).filter((f) => f.endsWith('.mjs')).map((f) => `${K}/${f}`),
-  `${K}/kernel_s6a.wasm`, `${K}/pins6a.sha256`, `${K}/sheet5.bin`, `${K}/live5h/waters.mjs`, `${K}/live5h/own/sheet5v.json`, `${K}/live5h/own/readings.json`,
-  `${CRATE}/tests/pictures.txt`, `${CRATE}/src/picture.rs`, SHORT, BEFORE,
+  `${K}/kernel_s6c.wasm`, `${K}/pins6c.sha256`, `${K}/sheet5.bin`, `${K}/live5h/waters.mjs`, ...['sheet6b.json', 'readings.json', 'pressed.json'].map((f) => `${K}/live5h/own/${f}`),
+  `${CRATE}/tests/pictures.txt`, `${CRATE}/src/picture.rs`, SHORT, LAST, S5H, S6A,
   `${K}/kernel_s5g.wasm`, `${K}/water_runs/page/own_runs.mjs`, `${K}/water_runs/page/own_runs.txt`, `${K}/water_runs/page/air.mjs`];
 const WIDE = `${K}/live5h/own/widen.json`; if (fs.existsSync(path.join(ROOT, WIDE))) FILES.push(WIDE);
 const fresh = () => { fs.rmSync(path.join(tmp, WIDE), { force: true }); for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } if (PAGE) fs.copyFileSync(PAGE, path.join(tmp, D, 'index.html')); };
 // of: the check's lines to run, by their names
-const run = (of) => { const r = spawnSync(process.execPath, [path.join(tmp, D, 'smoke-waters.mjs'), '--only', of.join(',')], { encoding: 'utf8', timeout: 240000 }); if (r.status === null) throw new Error('the check did not end: a fault under which it gives no verdict'); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).map((l) => l.slice(6).split(' ')[0]), err: r.stderr.trim().split('\n').pop() }; };
+const run = (of) => { const r = spawnSync(process.execPath, [path.join(tmp, D, 'smoke-waters.mjs'), '--only', of.join(',')], { encoding: 'utf8', timeout: 600000 }); if (r.status === null) throw new Error('the check did not end: a fault under which it gives no verdict'); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')).map((l) => l.slice(6).split(' ')[0]), err: r.stderr.trim().split('\n').pop() }; };
 const edit = (f, from, to) => { const p = path.join(tmp, f), s = fs.readFileSync(p, 'utf8'), n = s.split(from).length - 1; if (n !== 1) throw new Error(`the fault's text stands ${n} times in ${f}: ${from}`); fs.writeFileSync(p, s.replace(from, () => to)); };
 const digest = (b) => createHash('sha256').update(b).digest('hex');
 const flip = (f) => { const p = path.join(tmp, f), b = fs.readFileSync(p); b[b.length >> 1] ^= 1; fs.writeFileSync(p, b); };
+// an older module laid in the page and in the kernel's folder, with its size and its digest where the page's stand
+const kernelOf = (f) => { const b = fs.readFileSync(path.join(tmp, f)), a = fs.readFileSync(path.join(tmp, K, 'kernel_s6c.wasm')); for (const d of [K, D]) fs.writeFileSync(path.join(tmp, d, 'kernel_s6c.wasm'), b); edit(`${D}/beat-side.js`, `size: ${a.length}`, `size: ${b.length}`); edit(`${D}/beat-side.js`, digest(a), digest(b)); edit(`${K}/pins6c.sha256`, digest(a), digest(b)); };
+// the entry of one water in waters.js, changed: what is asked for has to stand in it
+const entry = (name, change) => { const f = path.join(tmp, D, 'waters.js'), s = fs.readFileSync(f, 'utf8'), at = s.indexOf('"own"'), [a, b] = [s.slice(0, at), s.slice(at)], to = change(name === 'own' ? b : a); if (to === (name === 'own' ? b : a)) throw new Error(`the fault changes nothing in ${name}'s entry`); fs.writeFileSync(f, name === 'own' ? a + to : to + b); };
+// an older sheet laid in the page as the own water's, with its size, its digest and its end, Pa
+const sheetOf = (f, end) => { const from = path.join(tmp, f), b = fs.readFileSync(from); fs.copyFileSync(from, path.join(tmp, D, 'sheet6b.bin')); entry('own', (s) => s.replace(/"bytes": \d+/, `"bytes": ${b.length}`).replace(/"sha256": "[0-9a-f]+"/, `"sha256": "${digest(b)}"`).replace(/"end": \d+/, `"end": ${end}`)); };
 
 // each fault: its name, how it is laid, and the line of the check that has to catch it
 const PLANTS = [
-  ["the page shows the one fluid's molecules for the own water", () => edit(`${D}/index.html`, 'if (waterOn === "own" && p && isFluid(part, p.T)) return', 'if (false) return'), 'W4'],
+  ["the model's molecules stand in for the own water's one fluid", () => edit(`${D}/index.html`, 'if (waterOn === "own" && p && isFluid(part, p.T)) return', 'if (false) return'), 'W4'],
   ["the zoom's start asks the model's verdict past the own water's rule", () => edit(`${D}/index.html`, 'v = molSays(part, { [part]: src });', 'v = molVerdict(part, { [part]: src });'), 'W4'],
   ['the page no longer imports waters.js', () => edit(`${D}/index.html`, 'import WATERS from "./waters.js";', 'const WATERS = { real: {}, own: {} };'), 'W1'],
-  ["one byte of the page's kernel is changed", () => flip(`${D}/kernel_s6a.wasm`), 'W2'],
-  ['beat-side.js names another digest for the kernel', () => edit(`${D}/beat-side.js`, 'sha256: "c', 'sha256: "d'), 'W2'],
+  ["one byte of the page's kernel is changed", () => flip(`${D}/kernel_s6c.wasm`), 'W2'],
+  ['beat-side.js names another digest for the kernel', () => edit(`${D}/beat-side.js`, 'sha256: "', 'sha256: "0'), 'W2'],
   ['the engine calls the kernel by a name it does not have', () => edit(`${D}/beat-engine.js`, "this.call('f_guard',", "this.call('f_guards',"), 'W2'],
   ["the own water's melting is typed 2 K higher in waters.js", () => { const p = path.join(tmp, D, 'waters.js'), s = fs.readFileSync(p, 'utf8'), m = s.match(/"melt": ([\d.]+)/); fs.writeFileSync(p, s.replace(m[0], `"melt": ${Number(m[1]) + 2}`)); }, 'W3'],
   ["real water's conductivity is typed anew in waters.js", () => edit(`${D}/waters.js`, '"six": [\n   2.2,\n   0.6,', '"six": [\n   2.2,\n   0.7,'), 'W3'],
-  ["one byte of the own water's sheet is changed", () => flip(`${D}/sheet5v.bin`), 'W3'],
-  ["the builder's critical temperature is changed after waters.js was written", () => { const p = path.join(tmp, K, 'live5h/own/sheet5v.json'), s = fs.readFileSync(p, 'utf8'), m = s.match(/"critical temperature": \{"value": ([\d.]+)/); fs.writeFileSync(p, s.replace(m[0], `"critical temperature": {"value": ${Number(m[1]) + 5}`)); }, 'W3'],
+  ["one byte of the own water's sheet is changed", () => flip(`${D}/sheet6b.bin`), 'W3'],
+  ["the builder's critical temperature is changed after waters.js was written", () => { const p = path.join(tmp, K, 'live5h/own/sheet6b.json'), s = fs.readFileSync(p, 'utf8'), m = s.match(/"critical temperature": \{"value": ([\d.]+)/); fs.writeFileSync(p, s.replace(m[0], `"critical temperature": {"value": ${Number(m[1]) + 5}`)); }, 'W3'],
+  ["a reading of the pressed walks is changed after waters.js was written", () => { const p = path.join(tmp, K, 'live5h/own/pressed.json'), j = JSON.parse(fs.readFileSync(p, 'utf8')); for (const r of [...j.liquid, ...j.vi, ...j.vii]) r.p *= 0.95; fs.writeFileSync(p, JSON.stringify(j)); }, 'W3'],
   ['words on the own water are typed into the page', () => edit(`${D}/index.html`, '<span id="whose-own"></span>', '<span id="whose-own">It boils at about 400 K.</span>'), 'W4'],
   ["the model's molecules are no longer named as a model where they stand in for the own water", () => edit(`${D}/index.html`, 'else if (waterOn === "own" && kind !== "air") $("m-what").textContent += ', 'else if (false) $("m-what").textContent += '), 'W4'],
   ["the page does not say that the kernel moves the own water's molecules", () => edit(`${D}/index.html`, 'if (own) $("m-what").textContent += ', 'if (false) $("m-what").textContent += '), 'W4'],
   ["the switch's button for real water is taken out", () => edit(`${D}/index.html`, '<button data-water="real">Real water</button>', ''), 'W4'],
-  ["the own water's ice VI scene asks for real water's pressure", () => edit(`${D}/own-scenes.js`, '{ faces: "all", T: T("ice6", 0), p: top,', '{ faces: "all", T: T("ice6", 0), p: P("ice6", 0),'), 'W5'],
+  ["the words on the room over real water's slider are typed into the page", () => edit(`${D}/index.html`, '<span id="room-real"></span>', '<span id="room-real">The air stops at 60,000 atm.</span>'), 'W4'],
+  ["the page says that the walks read as far as the sheet goes", () => edit(`${D}/own-scenes.js`, 'read up to ${atm(pressed[2])}', 'read up to ${atm(W.end)}'), 'W4'],
+  ["the page takes the whole sheet for the room over the slider", () => edit(`${D}/own-scenes.js`, 'goes on for ${atm(w.end - w.ptop)}', 'goes on for ${atm(w.end)}'), 'W4'],
+  ["the page has the two misses of ice VII the wrong way round", () => edit(`${D}/own-scenes.js`, 'it is ${pc(r.ice7)} and the kernel\'s own is ${pc(o.ice7)}', 'it is ${pc(o.ice7)} and the kernel\'s own is ${pc(r.ice7)}'), 'W4'],
+  ["the own water's ice VI scene asks for real water's pressure", () => edit(`${D}/own-scenes.js`, 'T: six.T, p: six.p, say:', 'T: six.T, p: P("ice6", 0), say:'), 'W5'],
+  ["the words name the own water's place for ice VI as real water's", () => edit(`${D}/own-scenes.js`, 'and real water at ${atm(real6[1])}`', 'and real water at ${atm(six.from)}`'), 'W5'],
+  ["the own water's ice VII is heated past its melting", () => edit(`${D}/own-scenes.js`, 'hot7 = Math.min(T("ice7", 1), melt7 !== undefined ? 10 * Math.floor((melt7 - 20) / 10)', 'hot7 = Math.min(W.thi, melt7 !== undefined ? 10 * Math.floor((melt7 + 20) / 10)'), 'W5'],
+  ["the words name the place where the own water's ice VII begins as its ice VI's", () => edit(`${D}/own-scenes.js`, 'and to ice VII at ${own7[1]}. Real', 'and to ice VII at ${own7[0]}. Real'), 'W5'],
   ["the boil scene's words read a number the water does not have", () => edit(`${D}/own-scenes.js`, 'boils at ${K(W.boil)}.', 'boils at ${K(W.boils)}.'), 'W5'],
   ['the own water has no ice VI scene', () => edit(`${D}/own-scenes.js`, '    ice6: { steps: [', '    ice6x: { steps: ['), 'W5'],
   ["a step that is not a scene's last has no end", () => edit(`${D}/own-scenes.js`, 'p: scP, until: "pressed", say:', 'p: scP, say:'), 'W5'],
@@ -57,13 +72,27 @@ const PLANTS = [
   ['the engine lays the own water with no guards', () => edit(`${D}/beat-engine.js`, "this.call('f_guard', GUARD_HOT, GUARD_COLD);", "this.call('f_guard', 1e4, 0);"), 'W6d'],
   ['the engine makes a beat for any time that is left, however short', () => edit(`${D}/beat-engine.js`, 'const SLIVER = 1 / 64;', 'const SLIVER = 1e-30;'), 'W6f'],
   ["the side by side has the difference the wrong way round", () => edit(`${D}/own-scenes.js`, 'O[key] / R[key] - 1', 'R[key] / O[key] - 1'), 'W4'],
+  // the own water's one fluid
+  ["the own water's slider ends under its critical point", () => edit(`${D}/own-scenes.js`, 'one = W.thi > tc + 5', 'one = W.thi > tc + 50'), 'W5'],
+  ["the one fluid's molecules are shown at weights that were not run", () => edit(`${D}/cube-own.js`, 'rhoLo: Math.floor(0.88 * F.rho)', 'rhoLo: Math.floor(0.5 * F.rho)'), 'W4'],
+  ["the one fluid's cells are taken for lighter than they are", () => edit(`${D}/cube-own.js`, 'rhoHi: Math.ceil(1.32 * F.rho)', 'rhoHi: Math.ceil(1.05 * F.rho)'), 'W6g'],
+  ["the scene of the one fluid stays under the critical pressure", () => edit(`${D}/own-scenes.js`, 'one ? 1.18 * pc / ATM', 'one ? 0.9 * pc / ATM'), 'W6g'],
   ["the swelling is shown for half a kelvin", () => edit(`${D}/own-scenes.js`, '"swell", "in 10,000", 1, 1, true', '"swell", "in 10,000", 1, 2, true'), 'W4'],
   ["the weight at 300 K is said to be good to 1", () => edit(`${D}/index.html`, 'good to about 4 kg/m³', 'good to about 1 kg/m³'), 'W4'],
   ["a real number of the side by side is typed", () => edit(`${D}/own-scenes.js`, 'R = S(real), O', 'R = { ...S(real), ice: 920 }, O'), 'W4'],
   ["a law of a digest alone is called law 0", () => edit(`${D}/own-scenes.js`, '(\\d+)\\b/.exec', '(\\d+)/.exec'), 'W4'],
   ["the errors are printed without their factor", () => { fs.writeFileSync(path.join(tmp, K, 'live5h/own/widen.json'), JSON.stringify({ widen: 1.5, of: ['the liquid boils at 1 atm'], why: 'a plant' })); }, 'W3'],
   // the own water's sheet as the run first built it, laid in the page with its size, digest and end
-  ["the own water's sheet ends at 100 MPa", () => { const from = path.join(tmp, SHORT), b = fs.readFileSync(from), f = path.join(tmp, D, 'waters.js'), s = fs.readFileSync(f, 'utf8'), at = s.indexOf('"own"'), own = s.slice(at).replace(/"bytes": \d+/, `"bytes": ${b.length}`).replace(/"sha256": "[0-9a-f]+"/, `"sha256": "${digest(b)}"`).replace(/1000000000\n/, '100000000\n'); fs.copyFileSync(from, path.join(tmp, D, 'sheet5v.bin')); fs.writeFileSync(f, s.slice(0, at) + own); }, 'W6e'],
+  ["the own water's sheet ends at 100 MPa", () => sheetOf(SHORT, 1e8), 'W6e'],
+  ["the own water's sheet is the one before, which ends at 1 GPa", () => sheetOf(LAST, 1e9), 'W6e'],
+  // the two scenes of pressed ice, played through (W6h)
+  ["ice VII's molecules are taken for run at colder heats alone", () => edit(`${D}/cube-own.js`, 'const tHi = S.tHi - under;', 'const tHi = 0.8 * S.tHi - under;'), 'W6h'],
+  ["the engine names an ice by the least of its cells", () => edit(`${D}/beat-engine.js`, 'if (ph[q] > tm) { tm = ph[q]; top = q; }', 'if (!top || ph[q] < tm) { tm = ph[q]; top = q; }'), 'W6h'],
+  // the controls worked hard (W12)
+  ["the kernel is the tier before, which refuses amounts in a hot press", () => kernelOf(S6A), 'W12a'],
+  ["the own water's cold guard stands 8 K over its sheet's cold end", () => entry('own', (s) => s.replace(/"guards": \[\n   730,\n   208\n/, '"guards": [\n   730,\n   190\n')), 'W12b'],
+  ["the engine ends each beat after a fifth of a tick", () => edit(`${D}/beat-engine.js`, 'm === pick ? 0 : m, end);', '1, Math.min(end, t0 + 0.2 * dt));'), 'W12b'],
+  ["real water's slider goes to 60,000 atm", () => entry('real', (s) => s.replace(/"ptop": \d+/, `"ptop": ${6e4 * 101325}`)), 'W12c'],
   // Holon-draw's smoother (W9)
   ["one byte of the smoother's module is changed", () => flip(`${D}/holon_draw_fluid.wasm`), 'W9a'],
   ['the drawer looks for the surface at another share than the smoother lays', () => edit(`${D}/cube-draw.js`, '(condensed > 0.22) != inWater', '(condensed > 0.30) != inWater'), 'W9a'],
@@ -75,7 +104,7 @@ const PLANTS = [
   ["the engine does not hear the page's clock", () => edit(`${D}/beat-engine.js`, "case 'play':", "case 'plays':"), 'W9d'],
   ['the engine sends its states by the clock alone', () => edit(`${D}/beat-engine.js`, '(play && cube.reached(sent + play.step))', 'false'), 'W9d'],
   // the scenes, played through (W6c)
-  ["the kernel is the tier before, which refuses amounts at the own water's triple point", () => { const b = fs.readFileSync(path.join(tmp, BEFORE)), a = fs.readFileSync(path.join(tmp, K, 'kernel_s6a.wasm')); for (const d of [K, D]) fs.writeFileSync(path.join(tmp, d, 'kernel_s6a.wasm'), b); edit(`${D}/beat-side.js`, `size: ${a.length}`, `size: ${b.length}`); edit(`${D}/beat-side.js`, digest(a), digest(b)); edit(`${K}/pins6a.sha256`, digest(a), digest(b)); }, 'W6c'],
+  ["the kernel is an older one, which refuses amounts at the own water's triple point", () => kernelOf(S5H), 'W6c'],
   ['a step waits for an end that never comes', () => edit(`${D}/cube-scenes.js`, 'return pressed && num.tMax < COOL_UNDER;', 'return pressed && num.tMax < COOL_UNDER - 20;'), 'W6c'],
   // the drawer's and the smoother's white (W9)
   ['the white changes sides at another share than the surface', () => edit(`${D}/cube-draw.js`, 'clamp((dense - 0.22) * 10.9', 'clamp((dense - 0.50) * 10.9'), 'W9a'],
@@ -110,6 +139,8 @@ const PLANTS = [
   ['thrown water is shown wherever the flow hands on a little', () => edit(`${D}/beat-engine.js`, 'thrown[c] = S.seen[c] * white(', 'thrown[c] = white('), 'W11e'],
   ['thrown water is shown four times as far as it flies', () => edit(`${D}/beat-engine.js`, 'Math.min(1, head[q] + goes)', 'Math.min(1, head[q] + 4 * goes)'), 'W11e'],
   ['a white is told by the way of the light and not by its share', () => edit(`${D}/beat-engine.js`, 'const w = deep * x; return w / (1 + w);', 'const w = deep * x; return w;'), 'W11f'],
+  ["the air's molecules take no room of their own", () => edit(`${D}/beat-engine.js`, '(AIR * T[c] + ROOM * S.p)', '(AIR * T[c])'), 'W11g'],
+  ['a drop at rest is torn as if it fell at 9 m/s through any air', () => edit(`${D}/beat-engine.js`, '(RAIN + S.p / (AIR * T[c] + ROOM * S.p) * (', '(S.p / (AIR * T[c] + ROOM * S.p) * (81 + '), 'W11g'],
   // the own water's molecules (W7)
   ["one byte of the molecules' kernel is changed", () => flip(`${D}/kernel_s5g.wasm`), 'W7a'],
   ["one byte of the molecules' law is changed", () => flip(`${D}/own-law.bin`), 'W7b'],
@@ -125,6 +156,21 @@ const PLANTS = [
   ["the box's energy takes the motion half a step late", () => edit(`${D}/cube-own.js`, 'return this.K.X.o_level();', 'return this.K.X.m_energy();'), 'W7b'],
   ["the page does not say whose the air is", () => edit(`${D}/index.html`, 'under it. ${airSays}`;', 'under it.`;'), 'W8'],
   ["the page shows states wider than the module's box", () => edit(`${D}/cube-own.js`, 'rhoLo: 13.1,', 'rhoLo: 8,'), 'W7c'],
+  ["the one fluid's walls stand where a hot liquid's would", () => edit(`${D}/cube-own.js`, 'isOne(T) ? Math.max(0.3, 9.2', 'false ? Math.max(0.3, 9.2'), 'W7b', 'weight'],
+  // the own water's ice VI and ice VII
+  ["the pressed ices' molecules are shown lighter than they were run", () => edit(`${D}/cube-own.js`, 'Math.floor(0.99 * r)]), rhoHi', 'Math.floor(0.95 * r)]), rhoHi'), 'W7a'],
+  ["the pressed liquid's molecules are shown heavier than they were run", () => edit(`${D}/cube-own.js`, 'heavy: push.map(([t, r]) => [t, Math.ceil(r + 10)])', 'heavy: push.map(([t, r]) => [t, Math.ceil(r + 100)])'), 'W7a'],
+  ["the walls do not close on a pressed liquid", () => edit(`${D}/cube-own.js`, 'if (past > 0) { this.closing = CLOSING;', 'if (false) { this.closing = CLOSING;'), 'W7b', 'weight'],
+  ["one hydrogen of each of a crystal's molecules is laid the wrong way round", () => edit(`${D}/cube-own.js`, '.map((q) => q.x.map((s) => [s[0], s[1], s[2] + up]))', '.map(({ x: [o, a, b] }) => [o, o.map((t, c) => 2 * t - a[c]), b].map((s) => [s[0], s[1], s[2] + up]))'), 'W7d'],
+  ["a crystal's walls stand as far apart as it is high", () => edit(`${D}/cube-own.js`, 'tall: high - squeezeOf(kind, T, rho)', 'tall: high'), 'W7d', 'weight'],
+  ["the crystals' walls stay for the box after them", () => edit(`${D}/cube-own.js`, 'K.d.setFloat64(K_WALL, WALL, true);', ''), 'W7d'],
+  ["the module still counts whole layers of 120 in a crystal's box", () => edit(`${D}/cube-own.js`, 'K.d.setInt32(K_COUNT, N, true);', ''), 'W7d'],
+  ["a crystal's molecules are handed over cell by cell and not by their heights", () => edit(`${D}/cube-own.js`, '.sort((a, b) => z[a] - z[b] || a - b)', ''), 'W7d'],
+  ["the watch passes over the molecules that left a crystal's inside", () => edit(`${D}/cube-own.js`, 'I.left++;', ';'), 'W7d'],
+  ['ice V is laid as ice VI', () => edit(`${D}/cube-own.js`, '[ICE_OF[kind]]];', '[ICE_OF[kind] || "VI"]];'), 'W7d'],
+  ["ice VII's box is narrower than the module takes", () => edit(`${D}/cube-own.js`, 'VII: { reps: [6, 6, 6],', 'VII: { reps: [5, 5, 6],'), 'W7d'],
+  ["a refusal of the own water's ice names the published model alone", () => edit(`${D}/index.html`, ': { ...v, why: `${r.why} The published model was not checked for it either.` };', ': v;'), 'W7d'],
+  ["the page names other numbers of molecules than its boxes of ice hold", () => edit(`${D}/index.html`, 'too, 480 and 432 molecules', 'too, 360 and 432 molecules'), 'W7d'],
 ];
 let bad = 0;
 const line = (ok, text) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${text}`); if (!ok) bad++; };

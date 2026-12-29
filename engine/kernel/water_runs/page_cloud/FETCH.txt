@@ -1,0 +1,58 @@
+WHAT RUNS WHERE, WHAT COMES BACK, AND HOW IT IS TAKEN
+
+1. Here, once the sheet is final:   ./second.sh DIR SHA256 BYTES
+   It lays the sheet in the tree, writes the texts, and names the molecules' states that are still to walk.
+   Commit the tree to the run branch, with cloud.sh and play.mjs in a folder of their own. Leave standard/HOLONS.md
+   and standard/rows/claims.json as the branch has them. The branch's name does not begin with regen/, and no pull
+   request is open from it: then no workflow of the repository starts.
+
+2. On the machines, from the root of the checkout. None of the three waits for another, so they can go at once, each
+   shared over machines of its own, or one after another on the same machines:
+       bash FOLDER/cloud.sh first I N
+       bash FOLDER/cloud.sh page I N
+       ONLY=plants_rest bash FOLDER/cloud.sh then I N
+   I goes from 0 to N - 1. A machine runs as many side by side as it has cores (CORES), and half as many in Chromium.
+   Two parts side by side on one machine need a PORT each (8765 where it is not set).
+   For eight machines of four cores: first on four of them and page on the other four, plants_rest behind first, and
+   what comes after the join (5.) on two.
+   "bash FOLDER/cloud.sh first list N" names the runs with their minutes and shares and starts none.
+   It needs node 22, and for page and the four dives of first Playwright with Chromium; it looks for them at
+   /usr/local/lib/node_modules_global and /opt/pw-browsers, and NODE_PATH and PLAYWRIGHT_BROWSERS_PATH name others.
+   It ends with 1 where one of its runs is red; the others are made all the same, and all their logs come back.
+
+3. Fetch the folder cloud_out/ of every machine, each into a folder of its own, for each has its own sheet.txt and
+   times.txt:
+       sheet.txt                                        the sheet's sha256 and the commit that ran
+       times.txt                                        a line a run: its exit code, its seconds by the clock and of
+                                                        processor, its log
+     first
+       runs/*.txt                                       one state of the molecules each, a line "ok" or "MISS"
+       check.txt  falls_own.txt
+       scenes/own_{15,18,27}_{water,freeze,boil,triple,ice6,ice7,sc}.txt
+       dives/ice{6,7}_own_{phone,wide}.txt              and the .jpg beside them, to be looked at
+     page
+       shots/{browser_served,browser_file,dive,dive_sc,dive_ice,dive_steam,dive_air,whole}.txt
+       shots/*.jpg                                      the tree keeps eleven of them (water_runs/page/shots/.gitignore)
+     then
+       smoke.txt  plants_w7_{0,1,2}.txt  plants_rest_{0,1,2}.txt
+   Not needed: shots/water-cube.html, shots/file/, *.part. All the logs together are some 200 KB and the pictures 8 MB.
+
+4. Here:   ./take.sh OWN FOLDER...
+   OWN is the folder that second.sh made (own_ and the first 12 signs of the sha256). It refuses a folder that ran
+   another sheet and a log that says something else than one that is there, puts runs/ into OWN/runs and the rest into
+   logs2/, names what ended red, and lists what is still missing. Then:
+       ./runall.sh OWN join                             the states into the tree's own_runs.txt
+       ./second.sh DIR SHA256 BYTES                     the texts again, with the new logs
+
+5. The smoke test and the faults of W7 read own_runs.txt, so they come after the join. Commit own_runs.txt to the run
+   branch and run
+       ONLY='^(smoke|plants_w7)' bash FOLDER/cloud.sh then I N
+   or, on a machine that has the others' runs/, without a commit: first   bash FOLDER/cloud.sh join RUNS/*.txt   and
+   then the same line.
+
+6. Fetch and take as in 3 and 4, then:
+       ./second.sh DIR SHA256 BYTES                     the texts and the statement, with the count of the faults
+       ./second_runs.sh OWN shots                       the logs and the kept pictures into water_runs/page/shots/
+       ./root.sh STATES                                 the patch for the root documents (STATES: how many are held)
+
+second.sh, take.sh, runall.sh, second_runs.sh and root.sh stand in the scratch folder of the page's line, go2.

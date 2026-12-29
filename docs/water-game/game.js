@@ -75,7 +75,7 @@ function fling(r, power) { tell({ do: 'throw', ...r, id: hand, size, heat: hot_o
 // ---- the loop: the page keeps the time and asks for the steps that are due
 function ask() { if (!ready || !draw || waiting || !spare.length || document.hidden || owed < 0.75) return; const steps = owed > 1.7 && state && state.news.ms < 6 ? 2 : 1; owed -= steps; waiting = true; const f = one; if (f && f.moved && (f.mode === 'grab' || f.mode === 'tool')) { f.moved = false; tell({ do: 'move', ...ray(f.x, f.y) }); } const b = spare.pop(); tell({ do: 'go', steps, slow, of: world.id, buffer: b }, [b]); }
 worker.onmessage = ({ data: m }) => {
-  if (m.wrong) return broken(why(), m.wrong);
+  if (m.wrong) return broken(/memory/i.test(m.wrong) ? 'This phone has no memory left for the water. Close other pages and load this one again.' : why(), m.wrong);
   if (m.world) { if (m.world !== world.id) return; parts = m.parcels; world.now = m.parcels; draw?.world(world); wipe(); ready = true; owed = 1; fresh_count(); if (gravity !== 1) tell({ do: 'weigh', g: gravity }); if (air) tell({ do: 'air', t: world.air + air }); ask(); return; }
   if (m.state) { waiting = false; if (m.state.of !== world.id || !ready) { spare.push(m.buffer); return; } wipe(); state = { ...m.state, drops: new Uint16Array(m.buffer), buffer: m.buffer, fresh: true }; stepped += m.state.news.steps; heard(m.state.news); ask(); return; }
   if (m.probe) { if (one && one.key === m.probe) { one.on = m.what; if (one.mode === 'wait' && one.far) decide(one); } return; }
@@ -183,5 +183,5 @@ canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); gone
 brush();
 // the kernel counts four numbers at a time, and a browser from before 2023 on an iPhone cannot. This small module asks
 const fours = (() => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch { return false; } })();
-if (!fours) broken('This browser is too old for the water. Update it, or open the page in a newer one.');
+if (!fours) broken('This browser is too old for the water. An iPhone needs iOS 16.4 or newer. On another phone, update the browser.');
 else if (draw) { TOOLS.forEach(t => tile(t, 'tools')); TRAY.forEach(t => tile(t, 'tiles')); fit(); go(world); tell({ do: 'start', kernel: KERNEL, world: world.id, water: saved.water || 'real', fine: 1 }); requestAnimationFrame(t => { last = t; tick(t); }); }

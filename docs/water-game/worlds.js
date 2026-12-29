@@ -68,9 +68,9 @@ const breaker = {
   lay(b) { b.water(296, box(50, 11, 2 + DEEP / 2, 60, 30, DEEP / 2, 0)); b.thing('duck', [18, 11, 15.6], { size: 0.8 }); b.thing('ring', [60, 7, 15.4], { size: 0.8 }); b.ice(262, false, box(86, 15.8, 19.35, 1.9, 2.1, 4.2, 0.3), box(86, 15.8, 24.15, 2.5, 2.7, 0.9, 0.2)); },
   wave: { stroke: [11, 18], time: [1.1, 1.32] }, refill: [4.5, 11, 5],
   dares: [
-    { id: 'curl', name: 'Make a wave curl over', how: 'Hold Wave for a big one when the water is calm. It goes over where the deep water ends.', why: 'Shallow water slows the foot of the wave, and the top runs on over it.', test: s => s.age - s.surge < 5 ? s.curls() / 25 : 0 },
+    { id: 'curl', name: 'Make a wave curl over', how: 'Hold Wave for a big one when the water is calm. It goes over where the deep water ends. A raft in the way breaks it.', why: 'Shallow water slows the foot of the wave, and the top runs on over it.', test: s => s.age - s.surge < 5 ? s.curls() / 25 : 0 },
     { id: 'surf', name: 'Surf the duck up the beach', how: 'Put it in the water in front of a wave. The wave has to leave it lying on the sand.', why: 'A wave carries what keeps up with it.', test: s => s.best(t => t.kind.id === 'duck' && t.rode && t.p[0] > BEACH && t.wet < 0.1 && !t.grabbed && t.speed < 3 ? s.held(t, 'surf') : 0) },
-    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. The water has to do it. If a thing you throw knocks it over, start over.', why: 'A cubic metre of water weighs a thousand kilograms.', test: s => s.struck(0) || s.burnt(0) || s.age - s.surge > 8 ? 0 : clamp((24.6 - s.top(0)) / 3) },
+    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. The water has to do it. If a thing you throw or the torch brings it down, start over.', why: 'A cubic metre of water weighs a thousand kilograms.', test: s => s.struck(0) || s.burnt(0) || s.age - s.surge > 8 ? 0 : clamp((24.6 - s.top(0)) / 3) },
   ],
 };
 

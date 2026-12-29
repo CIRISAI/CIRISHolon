@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face { font-family: Rubik; src: url(rubik.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
-:root { --tile: #fbfcf8; --edge: #eef1ea; --grout: #c3d0cc; --ink: #14363d; --soft: #4d686c; --float: #d8412a; --lane: #0f7f8c; --safe: env(safe-area-inset-bottom, 0px); color-scheme: light; }
+:root { --tile: #fbfcf8; --edge: #eef1ea; --grout: #c3d0cc; --ink: #14363d; --soft: #4d686c; --float: #d8412a; --lane: #0f7f8c; --safe: env(safe-area-inset-bottom, 0px); color-scheme: only light; }
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; }
+html, body { height: 100%; overscroll-behavior: none; }
 body { overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; background: #1b2230; color: var(--ink); font: 500 16px/1.4 Rubik, ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 [hidden] { display: none !important; }
 button, input { font: inherit; color: inherit; touch-action: manipulation; }
@@ -39,9 +39,10 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 .glaze { background: var(--tile); border-radius: 10px; box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 0 #d9e2dd, 0 1px 3px #0b1e2440; }
 #top { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); display: flex; gap: 8px; pointer-events: none; }
 #top > * { pointer-events: auto; }
-#where { height: 44px; padding: 0 12px 0 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
-#where svg { width: 12px; }
-.key { width: 44px; height: 44px; display: grid; place-items: center; }
+#where { min-width: 0; height: 44px; padding: 0 12px 0 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+#where svg { flex: none; width: 12px; }
+#name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.key { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
 .key svg { width: 22px; }
 .gap { flex: 1; pointer-events: none !important; }
 #dare { position: fixed; top: calc(62px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); max-width: calc(100vw - 32px); min-height: 44px; padding: 6px 14px 6px 10px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; line-height: 1.25; }
@@ -118,6 +119,9 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 @media (prefers-reduced-motion: no-preference) { #load:not(.bad) .bob { animation: bob 1.6s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(6px); } } }
 @media (prefers-reduced-motion: reduce) { #toast.on { animation-timing-function: step-end; } }
 
+/* a small screen: the tools in one row, so that they stay off the name and the dare */
+@media (max-height: 540px) and (max-width: 559px) { #tools { grid-auto-flow: column; gap: 4px; } #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } #acts { gap: 6px; } .float { width: 52px; height: 52px; font-size: 14px; } #hint { bottom: calc(var(--tray, 178px) + 68px); } }
+
 /* a phone on its side: everything in one row at the bottom */
 @media (max-height: 520px) and (min-width: 560px) {
   #worlds { width: min(720px, calc(100vw - 32px)); } #worldList { grid-template-columns: repeat(4, 1fr); }
@@ -125,6 +129,7 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
   #acts { grid-auto-flow: column; } #hint { left: calc(50% - 40px); max-width: calc(100vw - 420px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
   #dare { left: auto; right: calc(120px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); max-width: 300px; } #tools { grid-template-columns: 1fr 1fr; } #toast { top: calc(62px + env(safe-area-inset-top, 0px)); }
 }
+@media (max-height: 300px) and (min-width: 560px) { #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } }
 </style>
 </head>
 <body>
@@ -174,9 +179,11 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 </dialog>
 <div id="load"><svg viewBox="0 0 84 72" aria-hidden="true"><g class="bob"><circle cx="42" cy="28" r="17" fill="#d8412a"/><path d="M25 28a17 17 0 0 1 34 0c-9 5-25 5-34 0Z" fill="#fbfcf8"/></g><path d="M4 46c8-7 15-7 22 0s15 7 22 0 15-7 22 0 8 5 10 4v18H4Z" fill="#0f7f8c"/></svg><h1>Throw it in</h1><p id="loadSays" role="alert">Filling it with water</p><button type="button" id="retry" class="glaze" hidden>Try again</button></div>
 <script>
-// a part of the game that never arrives says so here, since game.js can then say nothing
-{ const get = id => document.getElementById(id), again = () => { get("retry").hidden = false; }; get("retry").onclick = () => location.reload(); setTimeout(again, 15000);
-  addEventListener("error", e => { if (e.target?.tagName !== "SCRIPT" || get("load").hidden) return; get("load").classList.add("bad"); get("loadSays").textContent = "The game did not load. Look at the connection and try again."; again(); }, true); }
+// a part of the game that never arrives says so here, since game.js can then say nothing. So does a browser that is too old
+// to read it: this part keeps to words that an old one knows
+(function () { var old = false, get = function (id) { return document.getElementById(id); }, again = function () { get("retry").hidden = false; }, say = function (words) { if (old || get("load").hidden) return; get("load").className = "bad"; get("loadSays").textContent = words; again(); }; get("retry").onclick = function () { location.reload(); }; setTimeout(again, 15000);
+  addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT") say("The game did not load. Look at the connection and try again."); }, true);
+  try { new Function("a", "a ??= a?.b"); } catch (e) { if (e instanceof SyntaxError) { say("This browser is too old for the water. An iPhone needs iOS 16.4 or newer. On another phone, update the browser."); old = true; } } })();
 </script>
 <script type="module" src="game.js"></script>
 </body>

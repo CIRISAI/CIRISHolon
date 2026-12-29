@@ -1034,6 +1034,61 @@ assert_standard_axioms CIRISHolon.CornerRead.toMat_tconj
 assert_no_sorry CIRISHolon.CornerRead.carried_is_heisenberg
 assert_standard_axioms CIRISHolon.CornerRead.carried_is_heisenberg
 
+-- The engine's reader read against one frame's own phase: the three frames' one phase, the same at a momentum, at its
+-- opposite and with the directions turned, where the beat's cosine at a momentum and at its opposite differ by
+-- 2 sin k0 sin k1 sin k2 (1 - cos k0 cos k1 cos k2)^2; beside every corner the frame's parity is the beat's sign, so the
+-- sixteen are a family below their corners and its mirror image above; at the neutrino rule's five rows the kept term
+-- is 15 sin(3 pi/8), -15 sin(3 pi/8), -3, -3/4 and (9 - 6 sqrt 2)/4 and the read takes exactly fastAgainst, rest and
+-- thirdWith; the kept term is the beat started after each of its fifteen hops, and the read is the same with the
+-- directions turned (CIRISHolon.RowRead). Its twenty-three theorems, registered before their proofs; the sweep above
+-- holds every name.
+assert_no_sorry CIRISHolon.RowRead.frame_phase_one
+assert_standard_axioms CIRISHolon.RowRead.frame_phase_one
+assert_no_sorry CIRISHolon.RowRead.frameEven_corner
+assert_standard_axioms CIRISHolon.RowRead.frameEven_corner
+assert_no_sorry CIRISHolon.RowRead.frame_backward
+assert_standard_axioms CIRISHolon.RowRead.frame_backward
+assert_no_sorry CIRISHolon.RowRead.beat_backward
+assert_standard_axioms CIRISHolon.RowRead.beat_backward
+assert_no_sorry CIRISHolon.RowRead.frameEven_opposite
+assert_standard_axioms CIRISHolon.RowRead.frameEven_opposite
+assert_no_sorry CIRISHolon.RowRead.frameEven_turned
+assert_standard_axioms CIRISHolon.RowRead.frameEven_turned
+assert_no_sorry CIRISHolon.RowRead.beat_hand
+assert_standard_axioms CIRISHolon.RowRead.beat_hand
+assert_no_sorry CIRISHolon.RowRead.beat_sign_opposite
+assert_standard_axioms CIRISHolon.RowRead.beat_sign_opposite
+assert_no_sorry CIRISHolon.RowRead.frameEven_beside
+assert_standard_axioms CIRISHolon.RowRead.frameEven_beside
+assert_no_sorry CIRISHolon.RowRead.weakFrame_beside
+assert_standard_axioms CIRISHolon.RowRead.weakFrame_beside
+assert_no_sorry CIRISHolon.RowRead.weakFrame_at
+assert_standard_axioms CIRISHolon.RowRead.weakFrame_at
+assert_no_sorry CIRISHolon.RowRead.frameL_beside
+assert_standard_axioms CIRISHolon.RowRead.frameL_beside
+assert_no_sorry CIRISHolon.RowRead.frame_sixteen_below
+assert_standard_axioms CIRISHolon.RowRead.frame_sixteen_below
+assert_no_sorry CIRISHolon.RowRead.frame_sixteen_above
+assert_standard_axioms CIRISHolon.RowRead.frame_sixteen_above
+assert_no_sorry CIRISHolon.RowRead.keptTerm_rows
+assert_standard_axioms CIRISHolon.RowRead.keptTerm_rows
+assert_no_sorry CIRISHolon.RowRead.frameEven_rows
+assert_standard_axioms CIRISHolon.RowRead.frameEven_rows
+assert_no_sorry CIRISHolon.RowRead.weakFrame_table
+assert_standard_axioms CIRISHolon.RowRead.weakFrame_table
+assert_no_sorry CIRISHolon.RowRead.beat_sign_other_member
+assert_standard_axioms CIRISHolon.RowRead.beat_sign_other_member
+assert_no_sorry CIRISHolon.RowRead.keptTerm_rotations
+assert_standard_axioms CIRISHolon.RowRead.keptTerm_rotations
+assert_no_sorry CIRISHolon.RowRead.beat_re_turned
+assert_standard_axioms CIRISHolon.RowRead.beat_re_turned
+assert_no_sorry CIRISHolon.RowRead.keptTerm_turned
+assert_standard_axioms CIRISHolon.RowRead.keptTerm_turned
+assert_no_sorry CIRISHolon.RowRead.weakFrame_turned
+assert_standard_axioms CIRISHolon.RowRead.weakFrame_turned
+assert_no_sorry CIRISHolon.RowRead.weakRead_names_an_axis
+assert_standard_axioms CIRISHolon.RowRead.weakRead_names_an_axis
+
 /-! ### The gate, demonstrated FIRING
 
 A gate that has never failed has never gated — the same standard `tower.rs`'s

@@ -1546,10 +1546,26 @@ about any sample of material.
   The rows under the reader that reads the hand (2026-12-29, `lean/CIRISHolon/CornerRead.lean`, `keptTerm`;
   `study/forward/words.read/recount.mjs`, floating point, one program): the term the reader turns by, with the read
   about colour's axis after every hop, is `+13.858` and `-13.858` on the fast pair, `-0.75` and `+0.129` on the third
-  pair and `-3` on the rest row. On the fast pair and the rest row it gives the weak read that one frame's part gives
-  (`NuWeakRead.weakRead_table`); on the third pair the member with the kept read is the one at `k1 = -pi/4`, the
-  member HOP-READ-1 found the walk takes, where one frame's part has the one at `+pi/4`. Owed: the rule's table with
-  that reader in the place of one frame's part, staked before it is read.
+  pair and `-3` on the rest row.
+  The rows read against the frame's phase (2026-12-29, `lean/CIRISHolon/RowRead.lean`, 23 theorems, zero errors, the
+  goal on record before its proof in `study/forward/rows.read/`, branch `claude/corner-read`): the corners' parity is
+  the frame's phase (`Forced.corner_phase`). The three frames of the beat have one phase, the same at a momentum, at its
+  opposite and with the directions turned, where the beat's cosine at a momentum and at its opposite differ by
+  `2 sin k0 sin k1 sin k2 (1 - cos k0 cos k1 cos k2)^2` (`beat_hand`). Beside every corner the frame's parity is the
+  beat's sign, so the sixteen read against it are `CornerRead`'s: the family below their corners, its mirror image
+  above. At the rule's rows the kept term is `15 sin(3 pi/8)`, `-15 sin(3 pi/8)`, `-3`, `-3/4` and `(9 - 6 sqrt 2)/4`,
+  the frame's phase is even at all five, and the engine's reader read against it takes exactly `fastAgainst`, `rest`
+  and `thirdWith` (`weakFrame_table`, the form of `Owed.weak_light`): the rows at `1`, `4` and `12 + 6 sqrt 3`. On the
+  four moving rows the kept term has the sign of the beat's odd part along the middle axis, the quantity of
+  `NuWeakRead.beat_turn_form`: the weak force reads a row whose beat turns against the reader. With the beat's sign in
+  the parity's place the same reader takes `thirdAgainst` (`beat_sign_other_member`), the member at `k1 = -pi/4` from
+  which HOP-READ-1 found the walk to take more about `(1, 0, 1)/sqrt 2`. The kept term is the beat started after each
+  of its fifteen hops, each one's three parts added (`keptTerm_rotations`), so the read is the same with the directions
+  turned (`weakFrame_turned`), where one frame's part names an axis (`weakRead_names_an_axis`). First order in the
+  reader's angle. Owed: the reader's record at its own angle `pi/60`, on the rows and at every momentum of a row's
+  speed, and the take about colour's axis, where every take on record is about `(1, 0, 1)/sqrt 2` (NU-ROWS-KEPT-1, a
+  draft stake on branch `claude/nu-rows-kept-stake`); the rest row's edge, where the frame's cosine is `0` as the beat's
+  is.
   **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** a
   three-frame Floquet clock lift alone cannot recover the `33.361` ratio from beat-carried speeds (`clock_cube`,
   `lift_velocity`). One-body beat-velocity searches are retired. **Owed (relational only):** interacting neutrino

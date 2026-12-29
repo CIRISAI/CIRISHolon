@@ -292,12 +292,13 @@ node docs/workbench/smoke.mjs
   `engine/kernel/S5E_RESULTS.md`). The page prints the two side by side. Under 1 atm the own
   water's ice melts at 269 K against 273 and its liquid boils at 374 K against 373. Near 300 K
   it swells by 62% too much as it warms. One kernel module moves both waters
-  (`engine/kernel/kernel_s5h.wasm`, byte for byte; `BUILD_MODE.md` §10): mass, momentum and heat
+  (`engine/kernel/kernel_s6a.wasm`, byte for byte; `BUILD_MODE.md` §10): mass, momentum and heat
   move between cells as whole numbers, with five ledgers that read 0. The page's engine is read
   against the engine on single ticks beside it, which gives the referee's pinned states by bits
   through the page's own controls (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only
   through the cube's six faces, each held at a set temperature or closed. The picture draws what
-  the engine holds and adds no effect of its own. The zoom runs from the whole cube to the
+  the engine holds. It is white where drops, bubbles and froth throw light back. The page works
+  out the froth alone, from the engine's speeds. The zoom runs from the whole cube to the
   molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock
   module (`engine/kernel/kernel_s5t.wasm`), begun from the cube's cells by the page's own rule
   and placed one level finer up to 19 times, each level showing 9 times less time a second; then

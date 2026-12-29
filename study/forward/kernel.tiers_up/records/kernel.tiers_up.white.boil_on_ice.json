@@ -1,0 +1,129 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.white.boil_on_ice",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:52:20+00:00",
+ "says": "On the water cube page Boil heats the cube as it stands. After 60 s of Freeze 48.7% of the kernel's own water is ice and Boil keeps it; over the hot floor the ice is gone after 75 s, and over 0.5% of the water is steam after 120 s. The steam lies flat under the water until 115 s, then it breaks through.",
+ "about": {
+  "what": "instrument",
+  "name": "Boil pressed on a frozen cube, on the water cube page"
+ },
+ "when": "9 cells a side, by the page's own functions on its engine. Pressed in Chromium at a desktop's size, 15 cells a side, the two buttons take real water from 92.7% ice at 496 s to 0.43% steam at 631 s, and the kernel's own from 89.7% at 519 s to 0.26% at 614 s. Boil and Freeze go on where both cubes stand near 1 atm and hold over half of their water. Every other scene but Water lays two fresh pools. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8aa37a4aec2ad9f5e649d52a8ce02625bfe9a879497c4fbb700193db57da1a86"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "638eccbd89a02404cfbdbc3288bcc4b2ad7f40b352bf8262621005b7ec7b6fc8"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67e7265655637d9207880a08f748ac0543407a3a8fe72c62655de5e9068ab14d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a8bea8632e02cb413a25b7008ccea3f9f70cf7d25817054d66a999bedcf8a58f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/own-scenes.js"
+   },
+   "how": "the scenes, and which of them go on from the cube as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01838cb978e3963c7585d9bacc46720a434b67748c19942df26f4891a7a5eba4"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/index.html"
+   },
+   "how": "the page"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e96afd86fc035469d024cd3d66feb7879b6a3e4646fbc6f0e9f7af8c22c0266d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/live5h/browser.cjs"
+   },
+   "how": "the program that presses the buttons"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "2fa3cf51363b93f8c9a20e42105ac5ba8bddd5787e2bc268dc2e0f1dda0e15c2"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/water_runs/page/shots/browser_served.txt"
+   },
+   "how": "its log"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  }
+ ],
+ "wrong_if": "docs/water-cube/smoke-waters.mjs, run again, reads its line W10d red, or live5h/browser.cjs finds a fresh pool after Boil is pressed on a frozen cube.",
+ "numbers": [
+  {
+   "name": "ice as Boil begins",
+   "value": "48.8",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "the ice is gone after",
+   "value": "75",
+   "unit": "s"
+  },
+  {
+   "name": "over 0.5% is steam after",
+   "value": "120",
+   "unit": "s"
+  },
+  {
+   "name": "the steam breaks through after",
+   "value": "115",
+   "unit": "s"
+  }
+ ],
+ "native": {
+  "id": "own-scenes.js, goesOn"
+ }
+}

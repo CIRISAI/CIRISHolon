@@ -11,8 +11,6 @@
 //
 // The page (index.html) and its check (smoke.mjs) both read this file.
 export const ATM = 101325;
-// at a side over this many cells a scene's button lays a fresh pool before its first step
-export const FRESH_ABOVE = 18;
 // the triple scene's ice step ends when this share of the water's mass is ice; `cool` asks for every cell under this
 // many kelvin
 export const ICE_SHARE = 0.15, COOL_UNDER = 305;
@@ -25,7 +23,7 @@ export const SCENES = {
     { faces: "top", T: 213, say: "The top face is held at 213 K (−60 °C), like a very cold sky. Ice forms on the surface and grows down. Ice is lighter than water, so it floats." },
   ] },
   boil: { steps: [
-    { faces: "floor", T: 640, p: 1, say: "The floor is a hot plate at 640 K (367 °C). The deep water is under about 100 atm, where it boils only above about 585 K. Steam forms at the floor and rises." },
+    { faces: "floor", T: 640, p: 1, say: "The floor is a hot plate at 640 K (367 °C). The deep water is under about 100 atm, where it boils only above about 585 K. Ice, where there is any, melts first. Steam forms at the floor. In a calm pool it lies flat under the water for two to three minutes of the cube, then it breaks through and rises." },
   ] },
   triple: { steps: [
     { faces: "all", T: 300, p: 1, until: "cool", say: "Step 1 of 3. The water is brought to 300 K (27 °C) under 1 atm, so that the scene starts from plain water." },

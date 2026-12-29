@@ -55,7 +55,7 @@ function spanOf(b) {
   return [lo, hi, p];
 }
 // the page's side by side, read from a sheet's bytes by the kernel
-const reader = new WebAssembly.Module(readFileSync(join(SITE, 'kernel_s5h.wasm')));
+const reader = new WebAssembly.Module(readFileSync(join(SITE, 'kernel_s6a.wasm')));
 function sideOf(b) {
   const X = new WebAssembly.Instance(reader, {}).exports, p = 101325, out = {}; new Uint8Array(X.memory.buffer).set(b, X.p_base()); if (X.p_boot(b.length) <= 0) throw new Error('the kernel refuses the sheet');
   const h = (k) => X.p_out(11 + k) + p * X.p_out(8 + k);

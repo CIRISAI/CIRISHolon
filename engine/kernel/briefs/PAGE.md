@@ -231,8 +231,9 @@ step only from numbers of the pool it last asked for. `seed` is gone.
 305 K. *ice*: 15% of the water's mass is ice. The page moves to the next step when a picture's numbers meet the
 condition, and only numbers taken with the step's own controls in place are asked (`stepArrived`): a picture that
 was on its way when the button was pressed carries the controls before. A hand on the faces, on their
-temperature or on the pressure ends the scene; gravity and tilt are no scene's, and a scene goes on under them. `FRESH_ABOVE` is 18: at a side over it a scene's button
-sends `reset` before its first step.
+temperature or on the pressure ends the scene; gravity and tilt are no scene's, and a scene goes on under them. On
+the page of two waters `goesOn` (`docs/water-cube/own-scenes.js`) says which scenes go on from the cube as it stands.
+Every other one sends `reset` before its first step.
 
 **B10. The page.** `index.html`: the module fetched beside the sheet; the scenes from `cube-scenes.js`; the
 "Chill a spot" button and its rule gone; the side's choices 9, 15, 18 and 27; the count of reads off the sheet

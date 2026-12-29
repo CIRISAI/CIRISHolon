@@ -6,7 +6,7 @@
 //! The edge between ice and liquid is drawn by the same rule from the liquid's part of the wet share, one half at the
 //! edge. Everything else runs on straight lines.
 use crate::shape::{far, pieces, splat, Field, Film, Piece, FOURS, NN, WIDE};
-use crate::{ATLAS, CLOUD, FLOOR, FROST, HAZE, ICE, LIQUID, NF, SIDE, STEAM, WARMTH};
+use crate::{ATLAS, BUBBLES, FLOOR, FROTH, ICE, LIQUID, MIST, NF, SIDE, THROWN, WARMTH};
 
 /// The wet share at which the drawer sees the surface (`cube-draw.js`).
 pub const LEVEL: f32 = 0.22;
@@ -23,8 +23,20 @@ const PLACES: f32 = 1.5;
 const SEEN: f32 = 0.5;
 /// The distance rules where its weights pass this sum: up to a cell from the surface.
 const RULE: f32 = 0.5;
-/// The haze of vapour under which the drawer shows nothing, where there is no cloud and no steam.
-const UNSEEN: f32 = 0.15;
+/// How many cells the white of the air goes down, and the white of the water up, past the last cell that tells it: the
+/// band of cells with the surface in it is up to three deep, and the picture reads one cell on.
+const BAND: usize = 4;
+/// Less white than this in every cell is no white.
+const UNSEEN: f32 = 1e-3;
+/// The engine's numbers of froth (`beat-engine.js`): the part of the light a bubble turns back, a bubble's size in m,
+/// and the air's share of froth.
+pub const TURNED: f32 = 0.15;
+pub const BUBBLE: f32 = 2e-3;
+pub const HOLDS: f32 = 0.05;
+/// How many places up and down from the froth's lower edge the picture tells apart.
+const DEEP: f32 = 8.0;
+/// How white a metre of air is in bubbles: 3/4 of 3 TURNED / BUBBLE.
+const FOAM: f32 = 2.25 * TURNED / BUBBLE;
 
 type Row = [f32; NF];
 
@@ -47,11 +59,17 @@ pub struct Work {
     part: Vec<f32>,
     inner: Vec<f32>,
     warm: Vec<f32>,
+    /// How white the air is and how white the water is, a cell.
+    in_air: Vec<f32>,
+    in_water: Vec<f32>,
+    /// How much of the surface froth covers, and how deep it lies in places of the picture: a row for each y.
+    cover: Vec<Row>,
+    under: Vec<Row>,
     index: Vec<i32>,
     pub water: Vec<Piece>,
     pub ice: Vec<Piece>,
     field: Field,
-    wide: [Wide; 8],
+    wide: [Wide; 6],
     edge: [Edge; 2],
     /// The two cells beside each place, and how far it stands from the first toward the second.
     lo: [usize; NF],
@@ -64,6 +82,8 @@ const SHARE: usize = 0;
 const PART: usize = 1;
 const INNER: usize = 2;
 const WARM: usize = 3;
+const AIR: usize = 4;
+const WATER: usize = 5;
 
 impl Work {
     pub fn new(n: usize) -> Work {
@@ -80,6 +100,10 @@ impl Work {
             part: Vec::new(),
             inner: Vec::new(),
             warm: Vec::new(),
+            in_air: Vec::new(),
+            in_water: Vec::new(),
+            cover: Vec::new(),
+            under: Vec::new(),
             index: Vec::new(),
             water: Vec::new(),
             ice: Vec::new(),
@@ -92,7 +116,7 @@ impl Work {
         }
     }
 
-    /// Draws the cells, each `deep` metres deep. Gives whether the picture of the air holds anything; where it does
+    /// Draws the cells, each `deep` metres deep. Gives whether the picture of the white holds anything; where it does
     /// not and `had` is false, it is left as it stands.
     pub fn draw(&mut self, cells: &[f32], deep: f32, one: bool, had: bool, phase: &mut [u32], over: &mut [u32]) -> bool {
         let n = self.n;
@@ -113,6 +137,36 @@ impl Work {
         if wet {
             splat(&self.water, apart, &mut self.field);
             self.edge[0].take(&self.field, apart);
+        }
+
+        // the white of the air: mist and thrown water together. A cell that is more than half water tells nothing of its
+        // air, and a cell with the water's surface in it tells nothing of either side: there the air is as white as
+        // beside it. The white of the water, in the same way, is told by the cells that are more than half water and
+        // have no surface in them. So each goes up to the surface between them. What the picture draws as a surface is
+        // no spray.
+        let (mist, thrown, bubbles) = (lane(MIST), lane(THROWN), lane(BUBBLES));
+        let any = |f: &[f32]| f.iter().any(|x| *x > UNSEEN);
+        let airs = any(mist) || any(thrown);
+        if airs {
+            self.in_air.clear();
+            self.in_air.extend((0..nc).map(|c| {
+                if self.share[c] >= 0.5 || floor[c] > 0.5 {
+                    return -1.0;
+                }
+                let sure = match self.index.get(c) {
+                    Some(&i) if wet && i >= 0 => self.water[i as usize].sure,
+                    _ => 0.0,
+                };
+                1.0 - (1.0 - mist[c]) * (1.0 - thrown[c] * (1.0 - sure))
+            }));
+            spread(&mut self.in_air, n, 0.0, BAND);
+        }
+        let foams = any(bubbles);
+        if foams {
+            self.in_water.clear();
+            let within = |c: usize| self.share[c] >= 0.5 && floor[c] < 0.5;
+            self.in_water.extend((0..nc).map(|c| if within(c) { bubbles[c] } else { -1.0 }));
+            spread(&mut self.in_water, n, 0.0, BAND);
         }
 
         // the share inside, past the surface: a boiling pool is full of steam up to its surface
@@ -150,10 +204,16 @@ impl Work {
         self.warm.extend(warm.iter().map(|t| if *t > 0.0 { *t } else { -1.0 }));
         spread(&mut self.warm, n, 0.0, 2);
 
-        // the picture of the air
-        let most = |k: usize| lane(k).iter().fold(0.0f32, |m, x| if *x > m { *x } else { m });
-        let has = [HAZE, CLOUD, FROST, STEAM].map(most);
-        let air = has[0] > UNSEEN || has[1] > 0.0 || has[2] > 0.0 || has[3] > 0.0;
+        // the froth of each column
+        let froth = &lane(FROTH)[..n * n];
+        let frothy = froth.iter().any(|h| FOAM * h > UNSEEN);
+        let air = airs || foams || frothy;
+        // a metre of depth in places of the picture, up and down
+        let metre = (NF as f32 - 1.0) / (n as f32 * deep);
+        if frothy {
+            round(froth, n, |h| FOAM * h / (1.0 + FOAM * h), &mut self.cover);
+            round(froth, n, |h| h / HOLDS * metre, &mut self.under);
+        }
 
         // the fields the rows are mixed from, at the picture's places along x
         let mut give = |k: usize, f: &[f32]| widen(f, n, &self.lo, &self.hi, &self.to, &mut self.wide[k].0);
@@ -165,14 +225,15 @@ impl Work {
         if mixed {
             give(PART, &self.part);
         }
-        if air {
-            for (k, f) in [HAZE, CLOUD, FROST, STEAM].into_iter().enumerate() {
-                if has[k] > 0.0 {
-                    give(4 + k, lane(f));
-                }
-            }
+        if airs {
+            give(AIR, &self.in_air);
+        }
+        if foams {
+            give(WATER, &self.in_water);
         }
 
+        // a place of the picture against a cell
+        let place = n as f32 / (NF as f32 - 1.0);
         let zero = [0.0f32; NF];
         let even = [if all && some { 0.0f32 } else { 1.0 }; NF];
         for z in 0..NF {
@@ -190,8 +251,15 @@ impl Work {
 
                 // the wet share
                 let mut wetness = mix(SHARE);
+                // the froth: 1/2 at its lower edge, and 1 / (2 DEEP) more for each place up from there
+                let mut foam = [0.0f32; NF];
                 if wet {
                     if let Some((far, rule)) = self.edge[0].row(z, y) {
+                        if frothy {
+                            for x in 0..NF {
+                                foam[x] = rule[x] * unit(0.5 + (self.under[y][x] + far[x]) * (0.5 / DEEP));
+                            }
+                        }
                         let inside = if airy { mix(INNER) } else { [1.0; NF] };
                         for x in 0..NF {
                             let near = LEVEL - LEVEL / EVEN * far[x];
@@ -235,17 +303,14 @@ impl Work {
                         to.fill(0);
                         continue;
                     }
-                    let get = |k: usize| if has[k] > 0.0 { mix(4 + k) } else { zero };
-                    let (mut h, mut c, mut f, mut s) = (get(0), get(1), get(2), get(3));
+                    let mut a = if airs { mix(AIR) } else { zero };
+                    let mut b = if foams { mix(WATER) } else { zero };
+                    let cover = if frothy { &self.cover[y] } else { &zero };
                     for x in 0..NF {
-                        let dry = 1.0 - wetness[x];
-                        let v = h[x] * dry;
-                        h[x] = 0.30 * unit(8.0 * v) + 0.35 * v;
-                        c[x] *= 0.35 * dry;
-                        f[x] *= 0.35 * dry;
-                        s[x] *= wetness[x];
+                        a[x] = thick(a[x], place);
+                        b[x] = thick(b[x], place);
                     }
-                    pack(to, &h, &c, &f, &s);
+                    pack(to, &a, &b, cover, &foam);
                 }
             }
         }
@@ -301,6 +366,12 @@ fn unit(x: f32) -> f32 {
     if x < 1.0 { x } else { 1.0 }
 }
 
+/// How white a layer is that is `by` times as deep as one of whiteness `q`.
+#[inline]
+fn thick(q: f32, by: f32) -> f32 {
+    q * by / (1.0 - q + q * by)
+}
+
 #[inline]
 fn four(v: [&Row; 4], by: [f32; 4]) -> Row {
     let mut o = [0.0; NF];
@@ -330,6 +401,31 @@ fn halves(v: &[f32], o: &mut Row) {
     for i in 0..NN - 1 {
         o[2 * i] = v[i];
         o[2 * i + 1] = 0.5 * (v[i] + v[i + 1]);
+    }
+}
+
+/// A field on the columns of the cube, `of` it, at the picture's places: the mean of nine columns on a round bell
+/// (the quadratic spline), which keeps the field's sum and shows no edge of a column.
+fn round(f: &[f32], n: usize, of: impl Fn(f32) -> f32, out: &mut Vec<Row>) {
+    let near = |q: usize| {
+        let u = q as f32 / (NF as f32 - 1.0) * n as f32 - 0.5;
+        let i = (u + 0.5).max(0.0) as usize;
+        let i = i.min(n - 1);
+        let t = u - i as f32;
+        ([i.saturating_sub(1), i, (i + 1).min(n - 1)], [0.5 * (0.5 - t) * (0.5 - t), 0.75 - t * t, 0.5 * (0.5 + t) * (0.5 + t)])
+    };
+    out.clear();
+    out.resize(NF, [0.0; NF]);
+    for (y, row) in out.iter_mut().enumerate() {
+        let (js, bj) = near(y);
+        for (x, o) in row.iter_mut().enumerate() {
+            let (is, bi) = near(x);
+            for a in 0..3 {
+                for b in 0..3 {
+                    *o += bj[a] * bi[b] * of(f[js[a] * n + is[b]]);
+                }
+            }
+        }
     }
 }
 

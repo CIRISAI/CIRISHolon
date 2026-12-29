@@ -1,6 +1,6 @@
 // docs/water-cube/smoke.mjs: the water cube page's check.
-//   node docs/water-cube/smoke.mjs
-// It stops with exit code 1 when a line fails.
+//   node docs/water-cube/smoke.mjs [--no-waters]
+// It stops with exit code 1 when a line fails. --no-waters leaves item 10 out.
 //   1. The page's files are here, and every element its script asks for by id is in the page.
 //   2. sheet5.bin is engine/kernel/sheet5.bin, byte for byte.
 //   3. The kernel under the page (the page's brief, engine/kernel/briefs/PAGE.md; its tests K1 to K3):
@@ -84,8 +84,8 @@
 //      e. the stop: when the kernel counts an amount it refused, the engine says so and the cube's time stands
 //         until a fresh pool; a read that left the sheet stops nothing and is shown (K9);
 //      f. the boiling and the melting temperature the engine reports are the kernel's reader's, to the bit (K10).
-//  10. The two waters of the page (smoke-waters.mjs, run from here; its lines W1 to W6 are described there): the page
-//      runs both waters on the kernel's beats (beat-engine.js, kernel_s5h.wasm) with the numbers of waters.js.
+//  10. The two waters of the page (smoke-waters.mjs, run from here; its lines W1 to W11 are described there): the
+//      page runs both waters on the kernel's beats (beat-engine.js, kernel_s6a.wasm) with the numbers of waters.js.
 // Items 3, 4, 6 and 9 read the engine on single ticks (walk-engine.js, cube-engine.js, kernel_s5f.wasm). The page
 // does not load it. It stays here byte for byte as what the engine on beats is read against (W6a).
 // 4a is the plant of 4b: an engine that held a face the page did not ask for would freeze in 4a too.
@@ -572,8 +572,8 @@ const liquidBytes = read('water300.bin');
   }
 }
 
-// 10
-{
+// 10, which --no-waters leaves out
+if (!process.argv.includes('--no-waters')) {
   const { spawnSync } = await import('node:child_process');
   const r = spawnSync(process.execPath, [new URL('smoke-waters.mjs', HERE).pathname], { encoding: 'utf8', timeout: 600000 });
   process.stdout.write(r.stdout || '');

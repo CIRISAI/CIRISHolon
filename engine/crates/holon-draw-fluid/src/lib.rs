@@ -20,7 +20,13 @@
 //! (z mod 8, z div 8), x along a row. The water page's drawer (`docs/water-cube/cube-draw.js`) reads them.
 //!
 //! * phase: the liquid's share, the ice's share, the liquid's part of the two, the temperature in K;
-//! * air: the vapour's haze (0.30 and up is seen), a cloud of drops, a cloud of ice, the vapour inside the liquid.
+//! * white: how white the air and the steam at the place are, how white the water at the place is, how much of the
+//!   surface there froth covers, and the froth's body: 1/2 at its lower edge and 1/16 more for each place up from it.
+//!
+//! Water, steam and ice are clear; drops, bubbles and crystals among them are white. The engine tells how white a cell
+//! is by its shares and its speed (`docs/water-cube/beat-engine.js`), from 0 to 1: what a layer as deep as the cell is
+//! wide throws back. The picture holds the same number for a layer one place deep, so that the drawer can follow
+//! light through it. Thrown water that the picture draws as a surface is water there and no spray.
 //!
 //! The boundary is `abi.rs`: plain `extern "C"` numbers and buffers, as `holon-draw`'s own.
 pub mod abi;
@@ -36,16 +42,17 @@ use std::collections::VecDeque;
 pub const NF: usize = 64;
 pub const ATLAS: usize = 512;
 /// The numbers of a cell in a state, one after another, each for all cells: the liquid's and the ice's share of the
-/// cell, the temperature in K (0 for a cell that holds no water), the haze of its vapour, a cloud of drops, a cloud
-/// of ice, the vapour inside its liquid, and how its parts lie ([`lies`]).
+/// cell, the temperature in K (0 for a cell that holds no water), how white the drops and crystals in its steam make
+/// it, how white the water thrown into its air makes it, the metres of air in the froth on its column's water, how
+/// white the bubbles in its water make it, and how its parts lie ([`lies`]).
 pub const LANES: usize = 8;
 pub const LIQUID: usize = 0;
 pub const ICE: usize = 1;
 pub const WARMTH: usize = 2;
-pub const HAZE: usize = 3;
-pub const CLOUD: usize = 4;
-pub const FROST: usize = 5;
-pub const STEAM: usize = 6;
+pub const MIST: usize = 3;
+pub const THROWN: usize = 4;
+pub const FROTH: usize = 5;
+pub const BUBBLES: usize = 6;
 pub const LIES: usize = 7;
 
 /// The cells at the time shown hold what [`lies`] says as four numbers instead: the floor's, and the ice's side along
@@ -182,9 +189,28 @@ impl Fluid {
             let (p, q) = (x[c], y[c]);
             *o = if p <= 0.0 { q } else if q <= 0.0 { p } else { p + u * (q - p) };
         }
-        let r = HAZE * nc..LIES * nc;
+        let r = MIST * nc..LIES * nc;
         for ((o, p), q) in self.now[r.clone()].iter_mut().zip(&a.cells[r.clone()]).zip(&b.cells[r]) {
             *o = p + u * (q - p);
+        }
+        // a cell with the surface in it tells no white. One that is more than half water tells none of its air, and
+        // one that is less tells none of its water. Where a cell tells in one of the two states alone, that holds
+        for c in 0..nc {
+            let tells = |s: &State| {
+                let clear = s.cells[LIES * nc + c] as u32 % 2 == 1;
+                (!clear).then_some(s.cells[LIQUID * nc + c] + s.cells[ICE * nc + c] >= 0.5)
+            };
+            let (p, q) = (tells(a), tells(b));
+            if p == q {
+                continue;
+            }
+            for (lane, water) in [(MIST, false), (THROWN, false), (BUBBLES, true)] {
+                if p == Some(water) {
+                    self.now[lane * nc + c] = a.cells[lane * nc + c];
+                } else if q == Some(water) {
+                    self.now[lane * nc + c] = b.cells[lane * nc + c];
+                }
+            }
         }
         for (c, (&p, &q)) in a.cells[LIES * nc..].iter().zip(&b.cells[LIES * nc..]).enumerate() {
             let (p, q) = (parts(p), parts(q));

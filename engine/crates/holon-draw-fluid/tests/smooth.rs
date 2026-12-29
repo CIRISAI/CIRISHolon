@@ -1,7 +1,7 @@
 //! What the smooth picture holds to, each against a closed form or the engine's own trace.
-use holon_draw_fluid::picture::LEVEL;
+use holon_draw_fluid::picture::{BUBBLE, HOLDS, LEVEL, TURNED};
 use holon_draw_fluid::shape::{plane, under};
-use holon_draw_fluid::{lies, Fluid, ATLAS, CLOUD, HAZE, ICE, LIES, LIQUID, NF, STEAM, WARMTH};
+use holon_draw_fluid::{lies, Fluid, ATLAS, BUBBLES, FROTH, ICE, LANES, LIES, LIQUID, MIST, NF, THROWN, WARMTH};
 
 fn number(h: u16) -> f32 {
     let (e, m) = ((h >> 10) & 31, (h & 1023) as f32 / 1024.0);
@@ -167,22 +167,22 @@ fn a_rising_pool_rises_evenly() {
     }
 }
 
+/// The share of cell c in a ball of radius `r` about `mid`, by 20 x 20 x 20 places in the cell.
+fn ball(n: usize, r: f32, mid: [f32; 3], c: usize) -> f32 {
+    let p = [(c % n) as f32, ((c / n) % n) as f32, (c / (n * n)) as f32];
+    let mut s = 0;
+    for q in 0..8000 {
+        let u = [(q % 20) as f32, ((q / 20) % 20) as f32, (q / 400) as f32];
+        let e: f32 = (0..3).map(|a| (p[a] + (u[a] + 0.5) / 20.0 - mid[a]).powi(2)).sum();
+        s += (e < r * r) as u32;
+    }
+    s as f32 / 8000.0
+}
+
 #[test]
 fn a_ball_keeps_its_volume_and_its_radius() {
     let (n, r) = (15usize, 4.3f32);
-    let mid = [7.4f32, 7.7, 7.2];
-    // each cell's share by 20 x 20 x 20 places in it
-    let fill = |c: usize| {
-        let p = [(c % n) as f32, ((c / n) % n) as f32, (c / (n * n)) as f32];
-        let mut s = 0;
-        for q in 0..8000 {
-            let u = [(q % 20) as f32, ((q / 20) % 20) as f32, (q / 400) as f32];
-            let e: f32 = (0..3).map(|a| (p[a] + (u[a] + 0.5) / 20.0 - mid[a]).powi(2)).sum();
-            s += (e < r * r) as u32;
-        }
-        s as f32 / 8000.0
-    };
-    let f = drawn(n, 100.0, fill, |_| false);
+    let f = drawn(n, 100.0, |c| ball(n, r, [7.4, 7.7, 7.2], c), |_| false);
     let cell = (n as f32 / 63.0).powi(3);
     // the volume inside the seen surface: along each line of places up, from where it is entered to where it is left
     let mut v = 0.0;
@@ -250,7 +250,7 @@ fn between_two_states_a_cell_never_leaves_them() {
     for t in times {
         for c in 0..nc {
             f.next[LIQUID * nc + c] = v(t, c);
-            f.next[HAZE * nc + c] = 0.0;
+            f.next[MIST * nc + c] = 0.0;
         }
         f.put(t, t);
     }
@@ -355,8 +355,10 @@ fn a_stop_comes_to_rest_at_the_engines_state() {
     panic!("it never reaches the engine's state: {} of 7.8", f.play.at);
 }
 
-/// A state made of whole sixteenths and sixty-fourths, so that every machine lays the same numbers: a leaning pool with
-/// ice in its upper cells, steam in it and haze and cloud over it. `docs/water-cube/smoke-waters.mjs` lays the same.
+/// A state made of whole sixteenths and sixty-fourths and of powers of 4, so that every machine lays the same
+/// numbers: a leaning pool with ice in its upper cells, bubbles in it, froth on it that holds up to 4 m of air, and
+/// mist and thrown water over it. A third of the cells at its surface tell their white, and the rest say that their
+/// water lies on their floor. `docs/water-cube/smoke-waters.mjs` lays the same.
 fn laid(n: usize, k: usize) -> Vec<f32> {
     let nc = n * n * n;
     let mut o = vec![0.0f32; 8 * nc];
@@ -368,15 +370,424 @@ fn laid(n: usize, k: usize) -> Vec<f32> {
         o[ICE * nc + c] = (s * cold) as f32 / 64.0;
         o[LIQUID * nc + c] = (s * (4 - cold)) as f32 / 64.0;
         o[WARMTH * nc + c] = if s > 0 { (260 + (7 * x + 3 * y + 11 * z + k) % 64) as f32 } else { 0.0 };
-        if s == 0 {
-            o[HAZE * nc + c] = ((x + z + k) % 9) as f32 / 8.0;
-            o[CLOUD * nc + c] = ((y * z + k) % 5) as f32 / 16.0;
+        if s < 8 {
+            o[MIST * nc + c] = ((x + z + k) % 9) as f32 / 8.0;
+            o[THROWN * nc + c] = ((y * z + k) % 5) as f32 / 16.0;
         } else {
-            o[STEAM * nc + c] = ((x * y + z) % 4) as f32 / 8.0;
+            o[BUBBLES * nc + c] = ((x * y + z) % 4) as f32 / 8.0;
         }
-        o[LIES * nc + c] = lies(s > 0 && s < 16, if cold > 0 { ((x + y) % 7) as u32 } else { 0 });
+        let m = (x + 2 * y + k) % 8;
+        o[FROTH * nc + c] = if m > 0 { (1u32 << (2 * m)) as f32 / 4096.0 } else { 0.0 };
+        let floor = s > 0 && s < 16 && (x + y + z) % 3 > 0;
+        o[LIES * nc + c] = lies(floor, if cold > 0 { ((x + y) % 7) as u32 } else { 0 });
     }
     o
+}
+
+/// The four parts of the white sheet: how white the air and the steam are, how white the water is, how much of the
+/// surface froth covers, and the froth's body.
+const AIR: usize = 0;
+const WATER: usize = 1;
+const COVER: usize = 2;
+const BODY: usize = 3;
+
+/// How white a layer is that is `by` times as deep as one that throws back the part `q` of the light: layers add as
+/// q / (1 - q) does.
+fn deeper(q: f32, by: f32) -> f32 {
+    let w = by * q / (1.0 - q);
+    w / (1.0 + w)
+}
+
+/// How white the steam and the water of [`boiling`] are, a cell of each.
+const MISTED: f32 = 0.8;
+const BUBBLED: f32 = 0.6;
+/// A boiling pool whose surface is the plane `o . x = d`, drawn. Its water is a tenth steam, and the steam over it
+/// holds a 500th of water. The cells beside the surface say that their water lies on their floor and tell no white,
+/// by the engine's own rule. The `fault` planted: they tell that they are clear.
+fn boiling(n: usize, o: [f32; 3], d: f32, fault: bool) -> Fluid {
+    let mut f = Fluid::new(n, 1580.0 / n as f32);
+    boil(&mut f, 0.0, o, d, fault);
+    f.draw_now(false);
+    f
+}
+/// Hands that pool over as the water's state at the time `t`.
+fn boil(f: &mut Fluid, t: f64, o: [f32; 3], d: f32, fault: bool) {
+    let n = f.n;
+    let (nc, up) = (n * n * n, n * n);
+    let dense: Vec<f32> = (0..nc).map(|c| 0.002 + 0.898 * share(n, c, o, d)).collect();
+    f.next.fill(0.0);
+    for c in 0..nc {
+        let (s, z) = (dense[c], c / up);
+        let beside = (z == n - 1 || dense[c + up] < 0.5) && (z == 0 || dense[c - up] >= 0.5);
+        f.next[LIQUID * nc + c] = s;
+        f.next[WARMTH * nc + c] = 373.0;
+        f.next[LIES * nc + c] = lies(beside && !fault, 0);
+        if !beside {
+            let (lane, white) = if s < 0.5 { (MIST, MISTED) } else { (BUBBLES, BUBBLED) };
+            f.next[lane * nc + c] = white;
+        }
+    }
+    f.put(t, t);
+}
+/// The least white within two places of the drawn surface, against what the steam (`air`) and the water (`water`) are
+/// away from it: the whiter of the two at a place, and each on its own side of the surface, off the floor and the
+/// lid. The drawer reads each on its own side.
+fn beside(f: &Fluid, air: f32, water: f32) -> (f32, f32) {
+    let place = |p: usize| (p % NF, p / NF % NF, p / (NF * NF));
+    let seen: Vec<bool> = (0..NF * NF * NF).map(place).map(|(x, y, z)| wet(f, x, y, z) >= LEVEL).collect();
+    let ways = (0..125).map(|i| [i % 5 - 2, i / 5 % 5 - 2, i / 25 - 2]);
+    let near: Vec<[i32; 3]> = ways.filter(|d| d.iter().map(|k| k * k).sum::<i32>() <= 4).collect();
+    let (mut both, mut own) = (f32::MAX, f32::MAX);
+    for p in 0..seen.len() {
+        let (x, y, z) = place(p);
+        let across = near.iter().any(|d| {
+            let q = [x as i32 + d[0], y as i32 + d[1], z as i32 + d[2]];
+            q.iter().all(|k| (0..NF as i32).contains(k)) && seen[((q[2] * 64 + q[1]) * 64 + q[0]) as usize] != seen[p]
+        });
+        if across {
+            let (a, w) = (at(&f.over, x, y, z, AIR) / air, at(&f.over, x, y, z, WATER) / water);
+            both = both.min(a.max(w));
+            if z > 0 && z < NF - 1 {
+                own = own.min(if seen[p] { w } else { a });
+            }
+        }
+    }
+    (both, own)
+}
+
+#[test]
+fn no_dark_slit_parts_white_steam_from_white_water() {
+    const BAR: f32 = 1.0 / 3.0;
+    for n in [9usize, 15, 27] {
+        let (air, water) = (deeper(MISTED, n as f32 / 63.0), deeper(BUBBLED, n as f32 / 63.0));
+        let (mut both, mut own) = (f32::MAX, f32::MAX);
+        for (i, lean) in [0.0f32, 0.0, 0.0, 12.0, 25.0, 45.0, 70.0].into_iter().enumerate() {
+            let t = lean.to_radians();
+            let o = [0.8 * t.sin(), 0.6 * t.sin(), t.cos()];
+            let f = boiling(n, o, 0.5 * n as f32 * (o[0] + o[1] + o[2]) + 0.37 * i as f32 - 1.0, false);
+            // away from the surface: on the lid at one corner, on the floor at the other
+            let (a, w) = (at(&f.over, 63, 63, 63, AIR), at(&f.over, 0, 0, 0, WATER));
+            let part = (a / air - 1.0).abs().max((w / water - 1.0).abs());
+            assert!(part < 1e-3, "{n}, {lean}: {a} and {w}, not {air} and {water}");
+            let (b, s) = beside(&f, air, water);
+            both = both.min(b);
+            own = own.min(s);
+        }
+        println!("{n} cells a side: beside the surface the whiter of steam and water reads {both:.3} of its white");
+        println!("  each on its own side of the surface reads {own:.3} at least");
+        assert!(both >= BAR && own >= BAR, "{n}: a dark slit: {both}, {own}");
+        let (b, _) = beside(&boiling(n, [0.0, 0.0, 1.0], 0.5 * n as f32 + 0.3, true), air, water);
+        assert!(b < BAR, "{n}: the planted slit reads {b}, and the check does not see it");
+    }
+}
+
+#[test]
+fn the_white_beside_a_surface_that_moves_stands() {
+    const BAR: f32 = 1.0 / 3.0;
+    let n = 15;
+    let (air, water) = (deeper(MISTED, n as f32 / 63.0), deeper(BUBBLED, n as f32 / 63.0));
+    // the least white beside the surface, each on its own side, at tenths of the way between two states: the surface
+    // rises past the middle of a layer of cells
+    let least = |lean: f32, by: f32, fault: bool| {
+        let t = lean.to_radians();
+        let o = [0.8 * t.sin(), 0.6 * t.sin(), t.cos()];
+        let d = 0.5 * n as f32 * (o[0] + o[1] + o[2]) - 0.5 * by;
+        let mut f = Fluid::new(n, 1580.0 / n as f32);
+        for i in 0..4 {
+            boil(&mut f, i as f64, o, d + if i > 1 { by } else { 0.0 }, fault && i > 1);
+        }
+        (0..=10).fold(f32::MAX, |m, i| {
+            assert!(f.cells_at(1.0 + 0.1 * i as f64));
+            f.draw(false);
+            m.min(beside(&f, air, water).1)
+        })
+    };
+    for (lean, by) in [(0.0, 1.0 / 7.0), (0.0, 1.0), (25.0, 0.5)] {
+        let stands = least(lean, by, false);
+        println!("leaning {lean} degrees, a rise of {by:.2} cells: the white beside the surface reads {stands:.3}");
+        assert!(stands >= BAR, "a surface that moves is dark: {stands}");
+        // the fault planted: in the state that comes, the cells beside the surface tell that they are clear
+        let seen = least(lean, by, true);
+        assert!(seen < BAR, "the planted fault reads {seen}, and the check does not see it");
+    }
+}
+
+#[test]
+fn where_nothing_is_white_the_white_sheet_is_empty() {
+    let n = 15;
+    let nc = n * n * n;
+    let mut f = Fluid::new(n, 1580.0 / n as f32);
+    // the picture at time k of a golden state with nothing white in it but what `spot` puts there: what the smoother
+    // says it drew, and the words of the white sheet that are not 0
+    let mut drawn = |k: usize, spot: Option<(usize, usize)>| {
+        f.next.copy_from_slice(&laid(n, k % 4));
+        f.next[MIST * nc..LIES * nc].fill(0.0);
+        if let Some((lane, c)) = spot {
+            f.next[lane * nc + c] = 1.0 / 512.0;
+        }
+        f.put(k as f64, k as f64);
+        assert!(f.cells_at(k as f64));
+        (f.draw(false), f.over.iter().filter(|w| **w != 0).count())
+    };
+    // the empty sheet is given once
+    assert_eq!(drawn(0, None), (3, 0));
+    assert_eq!(drawn(1, None), (1, 0));
+    // the fault planted, in each of the four numbers in turn: one cell is a little white. The next picture is empty
+    for (i, (lane, c)) in [(MIST, nc - 8), (THROWN, nc - 8), (FROTH, 7), (BUBBLES, 7)].into_iter().enumerate() {
+        let (kind, some) = drawn(2 + 3 * i, Some((lane, c)));
+        assert!(kind == 3 && some > 0, "one white cell of number {lane} is not seen: {kind}, {some}");
+        assert_eq!(drawn(3 + 3 * i, None), (3, 0));
+        assert_eq!(drawn(4 + 3 * i, None), (1, 0));
+    }
+}
+
+/// The part of the surface that froth with `a` metres of air covers, and how deep it is, in places of the picture.
+fn covers(a: f32) -> f32 {
+    let w = 2.25 * TURNED / BUBBLE * a;
+    w / (1.0 + w)
+}
+fn depth(a: f32) -> f32 {
+    a / HOLDS * 63.0 / 1580.0
+}
+/// A flat pool `h` cells deep, drawn. The froth on its column (i, j) holds `air(i, j)` metres of air.
+fn frothing(n: usize, h: f32, air: impl Fn(usize, usize) -> f32) -> Fluid {
+    let nc = n * n * n;
+    let mut f = Fluid::new(n, 1580.0 / n as f32);
+    for c in 0..nc {
+        let up = h - (c / (n * n)) as f32;
+        f.next[LIQUID * nc + c] = up.clamp(0.0, 1.0);
+        f.next[WARMTH * nc + c] = if up > 0.0 { 300.0 } else { 0.0 };
+        f.next[FROTH * nc + c] = air(c % n, c / n % n);
+        f.next[LIES * nc + c] = lies(up > 0.0 && up <= 1.0, 0);
+    }
+    f.put(0.0, 0.0);
+    f.draw_now(false);
+    f
+}
+/// How many of the cube's upright walls stand within a cell of a column of places.
+fn walls(n: usize, x: usize, y: usize) -> usize {
+    [x, y].iter().filter(|q| **q * n < 63 || (63 - **q) * n < 63).count()
+}
+/// How far the froth drawn stands from what `air` asks for, at the most: the part of the surface that it covers, and
+/// its body, 1/2 at its depth under the drawn surface and 1/16 more a place up, from 0 to 1. Each place is held
+/// between what the least and the most air of the nine columns about it ask for. The body is read to half a cell from
+/// the surface, and not within a cell of the cube's four upright edges: few planes are near there, and the distance
+/// is felt less far. Past two cells and two places from the surface no distance is known, and the body is 0.
+fn froth_off(f: &Fluid, air: impl Fn(usize, usize) -> f32) -> (f32, f32) {
+    let (n, half) = (f.n, 31.5 / f.n as f32);
+    let (mut cover, mut body) = (0.0f32, 0.0f32);
+    for (x, y) in (0..NF * NF).map(|p| (p % NF, p / NF)) {
+        let near = |q: usize| { let i = (q * n / 63).min(n - 1); i.saturating_sub(1)..=(i + 1).min(n - 1) };
+        let nine = || near(y).flat_map(|j| near(x).map(move |i| (i, j))).map(|(i, j)| air(i, j));
+        let (lo, hi) = (nine().fold(f32::MAX, f32::min), nine().fold(0.0, f32::max));
+        let top = cross(f, 2, x, y).unwrap() * 63.0 / n as f32;
+        let out = |v: f32, a: f32, b: f32| (a - v).max(v - b).max(0.0);
+        for z in 0..NF {
+            cover = cover.max(out(at(&f.over, x, y, z, COVER), covers(lo), covers(hi)));
+            if walls(n, x, y) < 2 && (z as f32 - top).abs() < half {
+                let asks = |a: f32| (0.5 + (z as f32 - top + depth(a)) / 16.0).clamp(0.0, 1.0);
+                body = body.max(out(at(&f.over, x, y, z, BODY), asks(lo), asks(hi)));
+            }
+            if (z as f32 - top).abs() > 4.0 * half + 2.0 {
+                body = body.max(at(&f.over, x, y, z, BODY));
+            }
+        }
+    }
+    (cover, body)
+}
+
+#[test]
+fn froth_covers_its_columns_and_lies_as_deep_as_its_air() {
+    for n in [9usize, 15] {
+        let (mut cover, mut body) = (0.0f32, 0.0f32);
+        for (k, a) in [1e-4f32, 0.004, 0.06, 1.0, 5.0, 12.0].into_iter().enumerate() {
+            let h = 0.45 * n as f32 + 0.3 * k as f32;
+            // four columns by four at one wall: x for y lays them at another
+            let patch = |i: usize, j: usize| if (n / 3..n / 3 + 4).contains(&i) && j + 4 >= n { a } else { 0.0 };
+            let f = frothing(n, h, patch);
+            let (c, b) = froth_off(&f, patch);
+            cover = cover.max(c);
+            body = body.max(b);
+            // the faults planted: the patch laid x for y, and a twentieth of its air
+            let turned = froth_off(&frothing(n, h, |i, j| patch(j, i)), patch);
+            let thin = froth_off(&frothing(n, h, |i, j| 0.05 * patch(i, j)), patch);
+            for (c, b) in [turned, thin] {
+                assert!(c.max(b) > 0.01, "{n}: the check does not see a planted fault, {a} m: {turned:?}, {thin:?}");
+            }
+        }
+        println!("{n} cells a side: froth covers {cover:.4} more or less than its air asks for at most");
+        println!("  its body is off by {:.3} places at most", 16.0 * body);
+        assert!(cover < 1e-3 && body < 0.05 / 16.0, "{n}: {cover}, {body}");
+        // the deepest froth that the engine gives is a cell deep. Its lower edge lies where the distance to the
+        // surface is felt less, and is drawn higher
+        let (a, mut part) = (HOLDS * 1580.0 / n as f32, [f32::MAX; 3]);
+        for k in 0..8 {
+            let f = frothing(n, 0.5 * n as f32 + k as f32 / 8.0, |_, _| a);
+            for (x, y) in (0..NF * NF).map(|p| (p % NF, p / NF)) {
+                let body = |z: usize| at(&f.over, x, y, z, BODY);
+                let top = cross(&f, 2, x, y).unwrap() * 63.0 / n as f32;
+                let z = (0..top as usize).rev().find(|&z| body(z) < 0.5).unwrap();
+                let edge = z as f32 + (0.5 - body(z)) / (body(z + 1) - body(z));
+                let least = &mut part[walls(n, x, y)];
+                *least = least.min((top - edge) / depth(a));
+            }
+        }
+        let [middle, wall, corner] = part;
+        println!("  froth a cell deep is drawn {middle:.2} of its depth at least");
+        println!("  within a cell of a wall it is drawn {wall:.2} of it, and in a corner {corner:.2}");
+    }
+}
+
+/// The word of the four numbers of a place as whole numbers: a half float of 0 and up counts its own steps.
+fn steps(sheet: &[u32], x: usize, y: usize, z: usize) -> [i32; 4] {
+    let p = 2 * (((z / 8) * NF + y) * ATLAS + (z % 8) * NF + x);
+    [sheet[p] & 0xffff, sheet[p] >> 16, sheet[p + 1] & 0xffff, sheet[p + 1] >> 16].map(|k| k as i32)
+}
+
+#[test]
+fn a_state_is_drawn_to_the_same_bits_again() {
+    let n = 15;
+    let nc = n * n * n;
+    // the golden states, and after each the same with nothing white in it
+    let states: Vec<Vec<f32>> = (0..8).map(|k| {
+        let mut s = laid(n, k / 2);
+        s[MIST * nc..LIES * nc].iter_mut().for_each(|v| *v *= (1 - k % 2) as f32);
+        s
+    }).collect();
+    let draw = |f: &mut Fluid, t: f64, s: &[f32]| {
+        f.next.copy_from_slice(s);
+        f.put(t, t);
+        assert!(f.cells_at(t));
+        f.draw(false);
+        f.over.clone()
+    };
+    let mut used = Fluid::new(n, 1580.0 / n as f32);
+    for i in 0..16 {
+        let (t, s) = (i as f64, &states[i % 8]);
+        let white = draw(&mut Fluid::new(n, 1580.0 / n as f32), 0.0, s);
+        assert!(draw(&mut used, t, s) == white, "state {} is drawn otherwise after the others", i % 8);
+        // the fault planted: one number of one cell is off by a 256th
+        let mut off = s.clone();
+        off[MIST * nc + nc - 8] += 1.0 / 256.0;
+        assert!(draw(&mut used, t + 0.5, &off) != white, "the bits do not tell a cell that is off");
+    }
+}
+
+#[test]
+fn x_for_y_turns_the_white() {
+    let bits = |f: &Fluid, g: &Fluid, turn: bool| {
+        // the places where one of the four numbers parts, and by how many steps of a half float at most. The body is
+        // read where one of the two is 1/2 and up: froth has no body under that
+        let (mut apart, mut most) = (0, 0);
+        for p in 0..NF * NF * NF {
+            let (x, y, z) = (p % NF, p / NF % NF, p / (NF * NF));
+            let (i, j) = if turn { (y, x) } else { (x, y) };
+            let (a, b) = (steps(&f.over, x, y, z), steps(&g.over, i, j, z));
+            for k in 0..4 {
+                if k < BODY || a[k].max(b[k]) >= 0x3800 {
+                    apart += (a[k] != b[k]) as u32;
+                    most = most.max((a[k] - b[k]).abs());
+                }
+            }
+        }
+        (apart, most)
+    };
+    for n in [9usize, 15, 27] {
+        let mut told = (0, 0);
+        for k in 0..4 {
+            let (nc, state) = (n * n * n, laid(n, k));
+            let mut other = vec![0.0f32; LANES * nc];
+            for (c, v) in state.iter().enumerate() {
+                let (x, y, rest) = (c % n, c / n % n, c / (n * n));
+                // the ice's low and high side along x are 1 and 2, along y 3 and 4
+                let side = |v: f32| {
+                    let s = v as u32 / 2;
+                    lies(v as u32 % 2 == 1, match s { 1 | 2 => s + 2, 3 | 4 => s - 2, s => s })
+                };
+                other[(rest * n + x) * n + y] = if c < LIES * nc { *v } else { side(*v) };
+            }
+            let [f, g] = [state, other].map(|s| {
+                let mut f = Fluid::new(n, 1580.0 / n as f32);
+                f.next.copy_from_slice(&s);
+                f.put(0.0, 0.0);
+                f.draw_now(false);
+                f
+            });
+            let (apart, most) = bits(&f, &g, true);
+            told = (told.0.max(apart), told.1.max(most));
+            // the fault planted: a picture that takes x for y
+            let (apart, most) = bits(&f, &g, false);
+            assert!(apart > 10_000 && most > 100, "{n}, {k}: the check does not see x taken for y: {apart}, {most}");
+        }
+        let (apart, most) = told;
+        println!("{n} cells a side, x for y: {apart} of the white sheet's 1,048,576 numbers part");
+        println!("  they part by {most} step of a half float at most");
+        assert!(most <= 1, "{n}: x for y parts by {most} steps");
+    }
+}
+
+#[test]
+fn a_state_that_stands_gives_one_white_at_every_time() {
+    // in how many of 60 pictures the white sheet is not the first one's, where the state that comes at 1.2 s is off
+    // by `by` in one cell
+    let moves = |n: usize, by: f32| {
+        let nc = n * n * n;
+        let mut f = Fluid::new(n, 1580.0 / n as f32);
+        for t in [0.0, 0.3, 0.5, 1.2, 1.6, 2.4] {
+            f.next.copy_from_slice(&laid(n, 2));
+            f.next[MIST * nc + nc - 8] += if t == 1.2 { by } else { 0.0 };
+            f.put(t, t);
+        }
+        let mut first = Vec::new();
+        (0..60).filter(|i| {
+            assert!(f.cells_at(*i as f64 * 0.041));
+            f.draw(false);
+            if *i == 0 {
+                first = f.over.clone();
+            }
+            f.over != first
+        }).count()
+    };
+    for n in [9usize, 15] {
+        assert_eq!(moves(n, 0.0), 0, "{n}: the white moves by itself");
+        // the fault planted: the pictures from 0.5 to 1.6 s are 26 of the 60
+        let seen = moves(n, 1.0 / 64.0);
+        assert!(seen > 20 && seen < 28, "{n}: the check sees {seen} of the 26 pictures that move");
+    }
+}
+
+#[test]
+fn water_drawn_as_a_surface_is_no_spray() {
+    // a cell of thrown water is `SPRAY` white. Where it is the rim of a ball of water, the picture draws the ball's
+    // surface there. Where it lies in even spray, the picture draws no surface
+    const SPRAY: f32 = 0.8;
+    let n = 15usize;
+    let nc = n * n * n;
+    let white = |s: &dyn Fn(usize) -> f32| {
+        let mut f = Fluid::new(n, 1580.0 / n as f32);
+        for c in 0..nc {
+            let s = s(c);
+            f.next[LIQUID * nc + c] = s;
+            f.next[WARMTH * nc + c] = if s > 0.0 { 300.0 } else { 0.0 };
+            f.next[THROWN * nc + c] = if s > 0.0 && s < 0.5 { SPRAY } else { 0.0 };
+        }
+        f.put(0.0, 0.0);
+        f.draw_now(false);
+        // the mean of the air's white over the places that hold water and lie outside the drawn surface
+        let (mut sum, mut count) = (0.0f64, 0.0f64);
+        for (x, y, z) in (0..NF * NF * NF).map(|p| (p % NF, p / NF % NF, p / (NF * NF))) {
+            let w = wet(&f, x, y, z);
+            if w > 0.0 && w < LEVEL {
+                sum += (at(&f.over, x, y, z, AIR) / deeper(SPRAY, n as f32 / 63.0)) as f64;
+                count += 1.0;
+            }
+        }
+        sum / count
+    };
+    let (ball, spray) = (white(&|c| ball(n, 4.3, [7.4, 7.7, 7.2], c)), white(&|_| 0.02));
+    println!("the air's white beside a ball of water reads {ball:.3} of the spray's, and in even spray {spray:.3}");
+    assert!(ball < 0.1, "a ball's rim is drawn as spray: {ball}");
+    assert!((spray - 1.0).abs() < 1e-3, "even spray is not drawn: {spray}");
 }
 
 #[test]

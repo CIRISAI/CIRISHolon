@@ -17,7 +17,7 @@ const own = (await import(new URL('../../../docs/water-cube/waters.js', import.m
 const AT = "F.lastOff = this.words.getInt32(W_OFFC, true);", text = readFileSync(join(SITE, 'beat-engine.js'), 'utf8');
 if (text.split(AT).length !== 2) throw new Error('the engine has no such line to lay the probe after');
 const probed = text.replace(AT, `${AT} if (F.off > (this.offWas || 0)) { const c = F.lastOff, k = this.n * this.n; self.off({ time: F.time, reads: F.off - (this.offWas || 0), kg: F.M[c] / this.V, mpa: F.PT[c] / 1e6, lies: [c % this.n, ((c / this.n) | 0) % this.n, (c / k) | 0] }); this.offWas = F.off; }`);
-const kernel = readFileSync(join(SITE, 'kernel_s5h.wasm')), TABLES = [["the page's table", readFileSync(join(SITE, own.sheet.file))], ["the run's sheet", readFileSync(SHORT)]];
+const kernel = readFileSync(join(SITE, 'kernel_s6a.wasm')), TABLES = [["the page's table", readFileSync(join(SITE, own.sheet.file))], ["the run's sheet", readFileSync(SHORT)]];
 // a sheet's end: the greatest pressure of its nodes, Pa
 const endOf = (b) => { let p = 0; for (let i = 0, n = b.readUInt32LE(8); i < n; i++) p = Math.max(p, b.readDoubleLE(40 + 32 * i)); return p; };
 

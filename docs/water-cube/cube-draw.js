@@ -4,11 +4,15 @@
 // (slice z is tile (z mod 8, z div 8)):
 //   phase   r the liquid's share of the place's volume, g the ice's, b the liquid's part of the dense share,
 //           a the temperature in kelvin
-//   air     r vapour haze, g drops, b ice crystals, a the vapour inside the liquid (its bubbles)
+//   white   r how white the air and the steam at the place are, g how white the water at the place is, b how much of
+//           the water's surface froth covers, a the froth's body, 1/2 at its lower edge and 1/16 more for each place up
+//           from it: r and g as the share of the light that a layer one place deep throws back
 // This file draws them: one pass of a raymarcher over the cube. It steps nothing and it has no clock: the same two
 // fields and the same view give the same picture, and nothing in the picture moves unless the engine's fields change.
-// It adds no pattern of its own to the water, the ice or the steam. Steam inside the liquid whitens the liquid by the
-// share the engine gives; the fluid above the critical point is a plain haze; ice has one colour for its kind.
+// It adds no pattern of its own to the water, the ice or the steam. Water, steam and ice are clear. What is white is
+// drops, bubbles, ice crystals and froth, as much of each as the engine's shares and speeds say, lit by the light that
+// comes to it through the cells: from each white place the sun is looked for through the white between, and the water
+// over it takes its colours out. The fluid above the critical point is a plain haze; ice has one colour for its kind.
 // What is drawn that is not the water: the cube's glass and edges, the ground's still grid, the floor's still tiles
 // (a ruler: ten tiles across the cube, 158 m each), a held face's plate, and the light of a studio (a key light, a rim
 // light and a soft box, by which the surface is seen). Colours are labels: a plate's is its temperature, the ices
@@ -128,9 +132,10 @@ vec3 blackbodyGlow(float T) {
 const vec3 BOX_MIN = vec3(-5.0, -5.0, 0.0);
 const vec3 BOX_MAX = vec3( 5.0,  5.0, 10.0);
 const vec3 SUN_DIR = normalize(vec3(0.52, 0.36, 0.77));
-// how fast liquid that holds steam turns white along the line of sight: with a tenth of the place's volume vapour,
-// half of the light is scattered in 1.2 units of the picture (190 m)
-const float STEAM_WHITE = 6.0;
+const vec3 SUN = vec3(1.20, 1.12, 1.00);    // the key light, and the light of the sky around
+const vec3 SKY = vec3(0.30, 0.42, 0.58);
+// what the liquid takes out of light along its way, a unit of the picture: red first
+const vec3 WATER = vec3(0.40, 0.125, 0.058) * 1.42;
 const vec3 RIM_DIR = normalize(vec3(-0.68, -0.42, 0.60));
 
 vec2 intersectBox(vec3 ro, vec3 rd) {
@@ -201,22 +206,62 @@ vec3 skyColor(vec3 rd) {
   return col;
 }
 
-// Henyey-Greenstein phase function for realistic volumetric cloud silver linings
-float hgPhase(float cosTheta, float g) {
-  float g2 = g * g;
-  return (1.0 - g2) / (4.0 * 3.1415926 * pow(max(0.05, 1.0 + g2 - 2.0 * g * cosTheta), 1.5));
+// The white of a place, a place of the field along the way: the field holds w as w / (1 + w), the share of the light
+// that one place throws back. x of the air and the steam in it, y of the water in it, froth and all. Past MOST a place
+// is as good as opaque (it lets one part in 200 through), and more is not told apart.
+// The dense share falls by 0.092 a place at the water's surface, which lies at 0.22: a place is in the water or in the
+// air by that, over the width of one place.
+const float MOST = 4.0;
+vec2 whiteIn(vec4 a, float dense) {
+  float wet = clamp((dense - 0.22) * 10.9 + 0.5, 0.0, 1.0);
+  vec2 w = min(a.xy / max(1.0 - a.xy, vec2(0.01)), vec2(MOST));
+  return vec2(w.x * (1.0 - wet), min(w.y + MOST * a.z * clamp(16.0 * a.w - 8.0, 0.0, 1.0), MOST) * wet);
+}
+float whiteAt(vec3 pVox) {
+  if (any(lessThan(pVox, vec3(-0.5))) || any(greaterThan(pVox, vec3(N_F - 0.5)))) return 0.0;
+  vec4 ph = phaseAt(pVox);
+  vec2 w = whiteIn(sample3D(uAir, pVox), ph.x + ph.y);
+  return w.x + w.y;
 }
 
-// Fast 4-step directional sun self-shadow inside 3D clouds
-float cloudSunTrans(vec3 pVox) {
-  float od = 0.0;
-  for (int i = 1; i <= 4; ++i) {
-    vec3 sp = pVox + SUN_DIR * (float(i) * 2.4) * (uVoxSize / (N_F - 1.0));
-    if (any(lessThan(sp, vec3(0.0))) || any(greaterThan(sp, vec3(N_F - 1.0)))) break;
-    vec4 a = sample3D(uAir, sp);
-    od += (a.y + 0.65 * a.z) * 0.55;
+// How much of the sun's light stands at a place in the white. A layer that takes nothing up lets 1 / (1 + w) of the
+// light through and throws the rest back, so between w0 toward the sun and w1 behind it stands
+// (1 + w1) / (1 + w0 + w1) of it (the two-stream solution): full on the lit side of a thick cloud, little in its shade.
+float sunIn(vec3 pVox) {
+  float ends[7] = float[7](0.0, 1.5, 4.0, 8.0, 14.0, 23.0, 36.0);
+  float w0 = 0.0, w1 = 0.0;
+  for (int i = 0; i < 6; ++i) {
+    float mid = 0.5 * (ends[i] + ends[i + 1]), len = ends[i + 1] - ends[i];
+    w0 += whiteAt(pVox + SUN_DIR * mid) * len;
+    w1 += whiteAt(pVox - SUN_DIR * mid) * len;
   }
-  return exp(-od * 1.45);
+  return (1.0 + w1) / (1.0 + w0 + w1);
+}
+
+// The side on which the white ends, and how sharply: the slope of it over two places each way. A thick white body gives
+// back the light by the cosine at which it falls on that side, a thin veil has no side.
+vec4 whiteSide(vec3 pVox) {
+  const float e = 1.8;
+  vec3 g;
+  for (int a = 0; a < 3; ++a) {
+    vec3 o = vec3(0.0); o[a] = e;
+    float hi = whiteAt(pVox + o), lo = whiteAt(pVox - o);
+    g[a] = lo / (1.0 + lo) - hi / (1.0 + hi);
+  }
+  float l = length(g);
+  return vec4(g / max(l, 1.0e-5), smoothstep(0.03, 0.30, l));
+}
+
+// how much water stands over a place, in units of the picture
+float waterOver(vec3 pVox) {
+  float ends[6] = float[6](0.0, 2.0, 6.0, 13.0, 25.0, 45.0);
+  float deep = 0.0;
+  for (int i = 0; i < 5; ++i) {
+    float z = pVox.z + 0.5 * (ends[i] + ends[i + 1]);
+    if (z > N_F - 1.0) break;
+    deep += phaseAt(vec3(pVox.xy, z)).x * (ends[i + 1] - ends[i]);
+  }
+  return deep * 10.0 / (N_F - 1.0);
 }
 
 // The surface's direction at a place: down the slope of the dense share (liquid and ice), read a little to each side:
@@ -229,6 +274,21 @@ vec3 fluidNormal(vec3 pVox) {
   vec3 g = -vec3(gx, gy, gz);
   float l = length(g);
   return normalize(mix(vec3(0.0, 0.0, 1.0), g / max(l, 1.0e-6), smoothstep(0.004, 0.04, l)));
+}
+
+// where a line of sight that is out of the water at o and in it at s crosses the surface
+vec3 crossing(vec3 o, vec3 s) {
+  for (int j = 0; j < 5; ++j) {
+    vec3 mid = 0.5 * (o + s);
+    if (denseAt(worldToVoxel(mid)) > 0.22) s = mid; else o = mid;
+  }
+  return s;
+}
+
+// The light of froth on the surface: a matte coat. N: the surface's direction.
+vec3 frothLight(vec3 at, vec3 N) {
+  vec3 pVox = worldToVoxel(at + N * 0.25);
+  return SUN * max(dot(N, SUN_DIR), 0.0) * sunIn(pVox) + SKY * (0.55 + 0.45 * at.z / 10.0) * (0.75 + 0.25 * N.z);
 }
 
 // A still grid of tiles on the cube's floor, ten tiles across. Nothing in it moves by itself.
@@ -320,12 +380,12 @@ void main() {
     trans *= (1.0 - gFres * 0.18);
   }
 
-  bool hitSurface = false;
+  bool hitSurface = false, wasWet = false, sunRead = false;
+  float unread = 0.0, over = 0.0, wetWay = 0.0;
+  vec3 light = vec3(0.0);
   bool wetIn = hit.x > 0.0 && denseAt(worldToVoxel(entryP)) > 0.22;
   vec3 marchPos = ro + rd * (tStart + jitter * dt);
   vec3 marchDir = rd;
-  float cosSun = dot(rd, SUN_DIR);
-  float hg = 0.65 * hgPhase(cosSun, 0.62) + 0.35 * hgPhase(cosSun, -0.25);
   // 0 for the ices up to ice VI (1.37 times water's density at most), 1 for ice VII (1.6 times and more)
   float densityShift = smoothstep(1.45, 1.55, uRhoIce);
   bool isMetal = (uSubId > 3.5) || (uSubId > 0.5 && uSubId < 1.5);
@@ -343,22 +403,27 @@ void main() {
     float phiI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : ph.y;
     float dmg  = ph.z;
     float T    = ph.w;
-    float cld  = (uDropSector > 1.5) ? 0.0 : air.y;
-    float cir  = (uDropSector > 1.5) ? 0.0 : air.z;
-    float vap  = (uDropSector > 1.5) ? 0.0 : air.x;
-
-    // 1) VOLUMETRIC 3D CLOUDS, STEAM & CIRRUS (Henyey-Greenstein + Beer-Lambert self-shadowing!)
-    float cloudDens = cld * 1.4 + cir * 0.9 + max(0.0, vap - 0.30) * 0.28;
-    if (cloudDens > 0.015) {
-      float sigma = cloudDens * 1.75;
-      float sunT = cloudSunTrans(pVox);
-      vec3 cTint = mix(vec3(0.98, 0.99, 1.0), vec3(0.76, 0.90, 1.0), clamp(cir / max(cloudDens, 1e-4), 0.0, 1.0));
-      vec3 direct = vec3(1.20, 1.12, 1.00) * sunT * (0.45 + 1.85 * hg);
-      vec3 ambient = vec3(0.30, 0.42, 0.58) * (0.55 + 0.45 * (wPos.z / 10.0));
-      vec3 cLight = cTint * (direct + ambient);
-      float alpha = 1.0 - exp(-sigma * dt);
-      accum += trans * alpha * cLight;
-      trans *= (1.0 - alpha);
+    // 1) The white: drops, crystals and bubbles, each place as white as the field says. Light is turned back by 3/4 of
+    //    what a place turns, so along the line of sight 1 / 0.75 of it is met.
+    vec2 w = whiteIn(air, phiW + phiI) * uVoxSize.x * 0.1;
+    float white = w.x + w.y;
+    if (white > 1.0e-3) {
+      float alpha = 1.0 - exp(-white / 0.75 * dt);
+      unread += trans * alpha;
+      // the light at a place is read again after each 1/33 to 1/20 of what is seen, by where the pixel is
+      if (!sunRead || unread > 0.03 + 0.02 * jitter) {
+        sunRead = true; unread = 0.0;
+        vec4 side = whiteSide(pVox);
+        light = SUN * sunIn(pVox) * mix(0.75, max(dot(side.xyz, SUN_DIR), 0.0), side.w)
+              + SKY * (0.55 + 0.45 * wPos.z / 10.0) * mix(1.0, 0.75 + 0.25 * side.z, side.w);
+        over = w.y > 0.0 ? waterOver(pVox) : 0.0;
+      }
+      vec3 lit = light;
+      // in water the light has come down through what stands over the place, and goes back along the line of sight
+      vec3 way = exp(-WATER * wetWay);
+      vec3 deep = lit * exp(-WATER * over * 1.15) * way / max(dot(way, vec3(0.3333)), 1.0e-3);
+      accum += trans * alpha * mix(lit, deep, w.y / white);
+      trans *= 1.0 - alpha;
     }
 
     // 2) Above the critical point water and steam are one fluid with no surface. It is drawn as a plain haze, as
@@ -380,20 +445,19 @@ void main() {
       // First entry through the liquid/ice interface: Fresnel/Metallic Specular + TRUE SNELL REFRACTION!
       if (!hitSurface) {
         hitSurface = true;
-        vec3 sPos = wPos;
-        if (!wetIn) {
-          vec3 oPos = i > 0 ? wPos - marchDir * dt : ro + rd * tStart;
-          for (int j = 0; j < 5; ++j) {
-            vec3 mid = 0.5 * (oPos + sPos);
-            if (denseAt(worldToVoxel(mid)) > 0.22) sPos = mid; else oPos = mid;
-          }
-        }
+        vec3 sPos = wetIn ? wPos : crossing(i > 0 ? wPos - marchDir * dt : ro + rd * tStart, wPos);
         // a line of sight that is in the water where it enters the cube came in through a wall, and the surface it
         // crossed is that wall
         vec3 N = wetIn ? boxFaceNormal(entryP) : fluidNormal(worldToVoxel(sPos));
         if (dot(N, marchDir) > 0.0) N = -N;
         float ndv = clamp(dot(N, -marchDir), 0.0, 1.0);
         float iceFrac = clamp(phiI / max(condensed, 1e-4), 0.0, 1.0);
+        // froth covers the part of the surface that the field says, and the rest is water
+        float froth = (uAirOn > 0.5 && !wetIn) ? sample3D(uAir, worldToVoxel(sPos)).z : 0.0;
+        if (froth > 0.004) {
+          accum += trans * froth * frothLight(sPos, N);
+          trans *= 1.0 - froth;
+        }
 
         // Substance-accurate Schlick Fresnel F0 (dielectric water vs liquid Au/Fe/Si!)
         vec3 F0 = (uSubId > 4.5) ? vec3(0.95, 0.76, 0.32)   // Molten Gold
@@ -417,8 +481,18 @@ void main() {
           float bend = 0.75 * (1.0 - smoothstep(0.10, 0.60, iceFrac));
           if (length(refr) > 0.01) marchDir = normalize(mix(marchDir, refr, bend));
         }
-        marchPos = sPos + marchDir * dt;
+        marchPos = sPos + marchDir * dt * (uAirOn > 0.5 ? 0.5 + jitter : 1.0);
+      } else if (!wasWet && uAirOn > 0.5) {
+        // the line of sight meets the water again behind a trough: its froth is seen there too
+        float froth = air.z;
+        if (froth > 0.004) {
+          vec3 sPos = crossing(wPos - marchDir * dt, wPos);
+          vec3 N = fluidNormal(worldToVoxel(sPos));
+          accum += trans * froth * frothLight(sPos, dot(N, marchDir) > 0.0 ? -N : N);
+          trans *= 1.0 - froth;
+        }
       }
+      wetWay += phiW * dt;
 
       // Ice. Its colour is a label for its kind, by the ice's density the engine gives (uRhoIce): ordinary ice pale
       // blue (whiter where less liquid is mixed in), the ices heavier than water blue, and ice VII, the heaviest,
@@ -454,17 +528,21 @@ void main() {
         vec3 stepTrans = exp(-absorb * phiW * dt * 1.42);
         vec3 glow = blackbodyGlow(T) * (1.0 - stepTrans);
 
-        // Steam inside the liquid. The engine gives the share of the place's volume that is vapour (air.a), and the
-        // liquid is drawn whiter and less clear by that share. No bubble's shape is drawn and nothing rises by itself:
-        // the white moves only as the engine's field moves.
-        float steamIn = clamp(air.a, 0.0, 1.0) * phiW;
-        float alphaB = isMetal ? 0.0 : 1.0 - exp(-steamIn * STEAM_WHITE * dt);
-
         vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow;
-        accum += trans * (inScatter + alphaB * vec3(0.85, 0.94, 1.0) * (0.40 + 0.60 * sunDepth));
-        trans *= dot(stepTrans, vec3(0.3333)) * (1.0 - alphaB);
+        accum += trans * inScatter;
+        trans *= dot(stepTrans, vec3(0.3333));
       }
     }
+    else if (wasWet && uAirOn > 0.5) {
+      // the line of sight leaves the water: froth there is seen from below, in the light that the cube's walls let in
+      vec3 sPos = crossing(wPos, wPos - marchDir * dt);
+      float froth = sample3D(uAir, worldToVoxel(sPos)).z;
+      if (froth > 0.004) {
+        accum += trans * froth * SKY * 0.5 * (0.55 + 0.45 * sPos.z / 10.0) * exp(-WATER * wetWay);
+        trans *= 1.0 - froth;
+      }
+    }
+    wasWet = condensed > 0.22;
   }
 
   // The cube's floor, where the line of sight leaves through it. A line that met the water was bent there, and the

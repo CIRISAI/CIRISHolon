@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.tow.tow.film.led_to.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.tow.film"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.page.two_waters"
+ },
+ "because": "The page runs both of its waters on this module."
+}

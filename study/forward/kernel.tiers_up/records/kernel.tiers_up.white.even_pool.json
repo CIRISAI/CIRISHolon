@@ -1,0 +1,118 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.white.even_pool",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:52:20+00:00",
+ "says": "A pool that is even to the last bit stays even over a hot floor in the water cube page's engine, and its steam stacks under the water in flat layers. After one small push at the start its boil is uneven within 90 s, and at 200 s a layer holds more water than a layer under it by at most 2% of its volume.",
+ "about": {
+  "what": "model",
+  "name": "a pool of the kernel's own water that is even to the last bit, over a hot floor"
+ },
+ "when": "9 cells a side, 640 K under 1 atm, 200 s. Unpushed, one layer ends with more water than a layer under it by 76% of its volume. The push is 2.4 and 1.5 m/s² along two sides and dies away over 1.5 s. The flow has no noise of its own, so nothing in it breaks an even pool; real water is never that even. The page gives the push to every fresh pool. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8aa37a4aec2ad9f5e649d52a8ce02625bfe9a879497c4fbb700193db57da1a86"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "638eccbd89a02404cfbdbc3288bcc4b2ad7f40b352bf8262621005b7ec7b6fc8"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67e7265655637d9207880a08f748ac0543407a3a8fe72c62655de5e9068ab14d"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a8bea8632e02cb413a25b7008ccea3f9f70cf7d25817054d66a999bedcf8a58f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/own-scenes.js"
+   },
+   "how": "the scenes, and which of them go on from the cube as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01838cb978e3963c7585d9bacc46720a434b67748c19942df26f4891a7a5eba4"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/index.html"
+   },
+   "how": "the page"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bf2638b80d106daf63af1c5d1ee9e83e727a2df425f75ce9d17e8a2e6a95f7ba"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 docs/water-cube/beat-engine.js"
+   },
+   "how": "the engine"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  }
+ ],
+ "wrong_if": "docs/water-cube/smoke-waters.mjs, run again, reads its line W10c red.",
+ "numbers": [
+  {
+   "name": "water in one layer over a layer under it, pushed",
+   "value": "0.02",
+   "unit": "of the volume"
+  },
+  {
+   "name": "water in one layer over a layer under it, not pushed",
+   "value": "0.76",
+   "unit": "of the volume"
+  },
+  {
+   "name": "shares in one layer apart by 90 s, pushed",
+   "value": "0.47",
+   "unit": "of the volume"
+  },
+  {
+   "name": "shares apart in the lowest three layers by 200 s, pushed",
+   "value": "0.90",
+   "unit": "of the volume"
+  }
+ ],
+ "native": {
+  "id": "own-scenes.js, PUSH"
+ }
+}

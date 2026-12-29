@@ -27,8 +27,8 @@ pub struct Piece {
     pub out: [f32; 3],
     pub weight: f32,
     cell: u32,
-    /// The part of the weight that does not change with the direction.
-    sure: f32,
+    /// The part of the weight that does not change with the direction: 1 where a coherent body of water ends here.
+    pub sure: f32,
 }
 
 /// How a film on the floor is drawn: at least `least` cells deep once it holds `from` cells.

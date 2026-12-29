@@ -1,1 +1,6 @@
 v20_300: front6, 960 waters, 300 K, 2 GPa, a 6.1032 c 5.6229, 4 x 4 x 3 x 2, seed 106, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.919 sides NaN GPa  middle 1.3152 layers NaN g/cm3  height 34.670 A  -43.989 kJ/mol  302.7 K  order 0.35 0.61 0.60 0.47 0.35 0.10 0.11 0.14 0.05 0.11  179 s
+   2.0 ps  walls 1.733 sides NaN GPa  middle 1.3371 layers NaN g/cm3  height 34.340 A  -44.634 kJ/mol  300.9 K  order 0.32 0.59 0.59 0.56 0.37 0.15 0.12 0.05 0.11 0.08  210 s
+   3.0 ps  walls 1.793 sides NaN GPa  middle 1.3489 layers NaN g/cm3  height 33.998 A  -44.687 kJ/mol  299.7 K  order 0.22 0.55 0.56 0.61 0.36 0.10 0.11 0.06 0.12 0.04  243 s
+   4.0 ps  walls 1.885 sides NaN GPa  middle 1.3510 layers NaN g/cm3  height 33.808 A  -44.904 kJ/mol  300.7 K  order 0.19 0.59 0.63 0.62 0.42 0.13 0.14 0.08 0.05 0.08  271 s
+   5.0 ps  walls 1.869 sides NaN GPa  middle 1.3528 layers NaN g/cm3  height 33.653 A  -45.050 kJ/mol  297.3 K  order 0.26 0.56 0.58 0.64 0.41 0.14 0.18 0.07 0.13 0.04  301 s

@@ -1,0 +1,1 @@
+c5_490_12: front, 1176 waters, 490 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 12, 5 fs, classical, settled 1 ps

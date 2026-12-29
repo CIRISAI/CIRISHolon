@@ -1,0 +1,4 @@
+ring r4_480_31 front 480 5.07 16 3.305 7 12 31 --copies 4 --settle 1 --still 2 --gamma 5
+ring r4_500_31 front 500 5.07 16 3.305 7 12 31 --copies 4 --settle 1 --still 2 --gamma 5
+ring r4_520_31 front 520 5.07 16 3.305 7 12 31 --copies 4 --settle 1 --still 2 --gamma 5
+ring r4_490_32 front 490 5.07 16 3.305 7 12 32 --copies 4 --settle 1 --still 2 --gamma 5

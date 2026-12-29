@@ -1,0 +1,1 @@
+f3_410: front, 1176 waters, 410 K, 3.5 GPa, a 3.32, 7 x 7 x 12, seed 5, 5 fs, spread, settled 1 ps

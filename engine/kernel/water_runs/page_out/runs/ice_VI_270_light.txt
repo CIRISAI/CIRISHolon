@@ -1,0 +1,1 @@
+ok    ice VI 270 light: 480 molecules, 25.0 by 25.0 by 16.5 angstrom, 12 ps; heat 269.6 K of 270; weight 1343.2 kg/m3 of 1329 (1.1%); energy with the bath off drifts -0.1 J/mol a molecule in 1.5 ps and swings 58, of 6735; 6 of 480 oxygens off their sites, 54 hydrogens turned; of the 224 inner ones 0 off, 1 hydrogens turned; 8.0 s of processor a picosecond

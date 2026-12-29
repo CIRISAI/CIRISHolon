@@ -1,0 +1,1 @@
+ok  own 15 sc: 72.0 s, ends at 12; ice 0.0%, T 587.4 to 676.8 K, most 0.042 GPa; refused 0, under none 0, off 0, guard undefined, ledgers 0 0 0 0 0; 3670 beats, 8 s of the clock

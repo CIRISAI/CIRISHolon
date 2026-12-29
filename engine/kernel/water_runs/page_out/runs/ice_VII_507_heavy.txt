@@ -1,0 +1,1 @@
+ok    ice VII 507 heavy: 432 molecules, 19.4 by 19.4 by 17.5 angstrom, 4 ps; heat 507.6 K of 507; weight 1773.5 kg/m3 of 1778 (-0.3%); energy with the bath off drifts -8.3 J/mol a molecule in 1.5 ps and swings 168, of 12646; 0 of 432 oxygens off their sites, 105 hydrogens turned; of the 216 inner ones 0 off, 0 hydrogens turned; 9.2 s of processor a picosecond

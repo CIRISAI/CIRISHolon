@@ -1,0 +1,12 @@
+K(1/sqrt 2), by the mean                       1.8540746773013717
+K(1/sqrt 2), by Gamma(1/4)^2 / (4 sqrt pi)     1.8540746773013719
+V, closed form                                 0.1579474209528262
+V, by the integral of E(sin t)                 0.1579474209528274
+V, by the mean over two angles                 0.1579474209528265
+V, the pin                                     0.1579474209528083
+pin - closed form                              -1.79e-14
+integral of E - (K^2/2 + pi^2/(8 K^2))         -3.11e-15
+one integral - closed form                     1.19e-15
+two angles - closed form                       3.05e-16
+steps 1 and 2, worst of five values of a       7.66e-15
+GREEN: the closed form, the two integrals and the pin agree

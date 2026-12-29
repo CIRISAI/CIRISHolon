@@ -8,7 +8,12 @@ clean module: every test green
   twist 6 0: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
   twist 6 2: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
   twist 6 1: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 0: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 1: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 2: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 3: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
   twist side 6, k = 1: sites whose density differs from k = 0, frames 1 to 7: 0 8 18 18 18 18 18
+  round side 6, k = 0 1 2 3: both fields after three sub-steps of two along axis 0, as a multiple of the start: 8 -8 8 -8
   refuse: 176 calls, codes unlike the table: none
   RES after each laying call of beat: 1 2 0 1 0 0
   beat taken back 25 sub-steps: every division exact true start by bits true
@@ -17,20 +22,20 @@ clean module: every test green
   plant bsign     G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, twist 6 1, refuse
   plant kbm       G1 G4   records: beat, gauge, plus, minus, sixteen, odd, refuse
   plant kfx       G1 G4   records: beat, gauge, plus, minus, sixteen, odd, refuse
-  plant kf1       G1 G4   records: beat, gauge, plus, minus, sixteen, odd, refuse
-  plant sixths    G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, twist 6 1, refuse
+  plant kf1       G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, round 1, round 2, round 3, refuse
+  plant sixths    G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, twist 6 1, round 1, round 3, refuse
   plant nodep2    G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
   plant no4       G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
-  plant x4field   G1 G2 G3 G3:links G6 G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, refuse
+  plant x4field   G1 G2 G3 G3:links G6 G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, round 0, round 1, round 2, round 3, refuse
   plant late      G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
   plant dep1      G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
   plant strsign   G1 G2 G3 G3:links G7   records: beat, gauge, odd, refuse
   plant strwrap   G1 G2 G3 G3:links G7   records: beat, gauge, odd, refuse
   plant sig2      G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, refuse
-  plant mask      G1 G2 G3 G3:links G6 G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, refuse
+  plant mask      G1 G2 G3 G3:links G6 G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, round 0, round 1, round 2, round 3, refuse
   plant first     G1 G2   records: beat, gauge, odd, refuse
-  plant loop      G1 G3:links   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, refuse
-  plant seam      G1 G6   records: twist 6 2, twist 6 1
+  plant loop      G1 G3:links   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, round 0, round 1, round 2, round 3, refuse
+  plant seam      G1 G6   records: twist 6 2, twist 6 1, round 1, round 2, round 3
   plant linkaxis  G1   records: odd
   plant strstride G1 G2 G3 G3:links   records: odd
   plant strabs    G1 G2 G3 G3:links   records: odd

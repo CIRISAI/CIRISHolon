@@ -3,13 +3,13 @@
 Build mode, proposed. No code is written and the research lead has not ruled on this brief. It names the carrier the
 plasma tiers of the kernel are built on: the walk in a field on the links, with a ledger of charge kept in whole
 numbers. No response of many charges is held or read here. The theorems it stands on are in
-`lean/CIRISHolon/LinkField.lean`, `LinkGauss.lean`, `WordCurrent.lean`, `LinkTurn.lean` and `LinkLedger.lean`;
-`conformance/unify/LINK_FIELD_PAID.md` says what was checked and where. `LinkTwist.lean`, on the twist's average, and
-`LinkKernel.lean`, on this module's own rule and its torus, were being written when this text was, and nothing below
-rests on them alone. A model of part 4 in whole numbers, `study/forward/kernel.plasma/model/charge_model.mjs`, ran
-every script and all but three of the planted faults of part 5; it is no referee and made no pin. The tiers after this
-one, and what each is held to, are in `study/forward/kernel.plasma/CERTIFY.md`. This file is edited in place as the
-build learns.
+`lean/CIRISHolon/LinkField.lean`, `LinkGauss.lean`, `WordCurrent.lean`, `LinkTurn.lean`, `LinkLedger.lean`,
+`LinkTwist.lean`, `LinkKernel.lean` and `LinkJoin.lean`, all eight in the root's list of imports;
+`conformance/unify/LINK_FIELD_PAID.md` says what was checked and where. `LinkKernel.lean` holds this module's own
+spin rule, its whole numbers, its torus and its twist in quarter turns. A model of part 4 in whole numbers,
+`study/forward/kernel.plasma/model/charge_model.mjs`, ran every script and all but three of the planted faults of
+part 5; it is no referee and made no pin. The tiers after this one, and what each is held to, are in
+`study/forward/kernel.plasma/CERTIFY.md`. This file is edited in place as the build learns.
 
 ## 1. What it does
 
@@ -40,49 +40,51 @@ build learns.
 
 | misfit | what holds here |
 |---|---|
-| M-LONE-READ-FOR-A-JOINT | the set is the fields, the links and the ledger together. One field with a charge and no partner cannot stand on the torus: the divergence of any field sums to 0 over a torus, so the residual is not 0 somewhere and refusal 1 stops it. FQ2 therefore divides by a neutral pair and never by one field. |
-| M-READER-LEFT-OUT | no reader is in this tier. The kept reader of the beat, turned at every hop, is left out, and what is dropped with it is the read's mass and the third pattern. `LinkTurn.covariant_twiceTurn` says what a read's hops must carry when it enters: the link. |
+| M-LONE-READ-FOR-A-JOINT | the set is the fields, the links and the ledger together. One field with a charge and no partner cannot stand on the torus: the divergence of any field sums to 0 over a torus (`LinkLedger.torus_neutral`), so the residual is not 0 somewhere and refusal 1 stops it. FQ2 therefore divides by a neutral pair and never by one field. |
+| M-READER-LEFT-OUT | no reader is in this tier. The kept reader of the beat, turned at every hop, is left out, and what is dropped with it is the read's mass and the third pattern. `LinkTurn.covariant_twiceTurn` says what a read's hops must carry when it enters: the link, on hops twice the travel's on this grid of half-cells (`LinkTurn.lean`, "THE READ'S HOP"). |
 | M-JOINT-NOT-MEASURED | the joint held is the residual, one number a site over all sixteen fields and all three axes of the ledger, and it is formed after every call. G4 holds the fields and the ledger together under one transformation. With the links still, each field walks alone and the ledger is the sum of the fields' own ledgers (0 links differ over a beat in the model): the set is needed for the neutral start and for nothing after it. The joint of three reads with their order changed is measured by nobody. |
 
 ## 2. Basis and justification
 
 **It is a build** by `BUILD_MODE.md` section 1. The tier's law is a set of identities with proofs, and its walk is S1's,
-met by bits. Every open question above is left out of it. Two things are said of the basis: the theorems of the five
-Lean files were checked on one machine and CI's Lean job has not run on them, and each row says which; the numbers
-nobody has read are part 6's.
+met by bits. Every open question above is left out of it. Two things are said of the basis: the theorems of the eight
+Lean files were built on one machine with the library and CI's Lean job has not run on them, and each row says which;
+the numbers nobody has read are part 6's.
 
-"Library" is a file built here with the library root. "Alone" is a file checked here by itself with no error; it is
-not in the root's list of imports at the commit that carries this text, so CI's build does not reach it until
-task 1 adds the import.
+"Library" is a file the root imports, built here with the whole library and its audit; "not CI" says CI's Lean job
+has not run at the commit that carries it.
 
 | what the build stands on | number | where | standing |
 |---|---|---|---|
 | the sub-step, the frame, and that every amplitude is a whole number over `2^(4t)` in frame 0's order | exact in f64 to frame 13 | `SPEC_S1.md` 9 to 46 | run, met by bits |
 | the three frames of the beat | halvings `4, 3, 3`, 10 a beat | `SPEC_S1P.md` 12 to 23; `StraightLine.frame` 156 | proved, on main |
 | S1's whole-number walk on `32³`, four i32 a site | 7 frames; the norm reads `2^(8t)` | `SPEC_S1.md` 120 to 126, `S1_RESULTS.md` Y1; `pins3.json`, `exact3` | run, met by bits |
-| the step in a link field is a bijection, and with the sites and the links transformed together it is the transformed step | exact, every link field | `LinkField.linkHopPerm` 192, `linkHop_gauge` 261, `linkRun_gauge` 276 | library, not CI |
-| the sites transformed without the links pass a step only where the two ends' angles act alike on the part that moves up; the part that moves down is `links_needed_whole` in `study/forward/kernel.plasma/lean_holes/Joins.lean` | exact | `LinkField.links_needed` 307 | library, not CI |
-| the charge that crosses a link is the same sum in every link field, and it is what turning that one link turns | exact | `LinkField.coupled_local_law` 720, `link_turns_what_current_counts` 903; that the second gives the first's current is `current_is_response`, in `lean_holes/Joins.lean` | library, not CI; the join scratch, checked |
-| a step that takes its current off the links it crossed keeps the residual at every site; one that leaves it on moves the residual by the current's divergence | exact | `LinkField.gauss_kept` 1007, `gauss_without_deposit` 1025 | library, not CI |
-| a quarter turn takes whole numbers to whole numbers and keeps the density | four values: `1, i, −1, −i` | `LinkLedger.quarter_values` 68, `invariant_quarter` 107 | alone, not CI |
-| values doubled on the site, the ledger times 4 after its deposit: the residual is 4 times the residual before | `k = 4` | `LinkLedger.gauss_kept_scaled` 138 | alone, not CI |
-| several words in one link field: the law and the ledger for `Σ q_w ρ_w` | exact | `WordCurrent.word_local_law` 164, `word_gauss_kept` 172 | library, not CI |
-| the sixteen's charges are whole thirds | `−3 … 3` thirds | `WordCurrent.q6_table` 207, `charge_in_thirds` 217 | library, not CI |
-| each hand's set is neutral by itself, the `+` hand's four states and the `−` hand's twelve | sums `0`, `0`; squares `72` and `120` in sixths squared | `WordCurrent.each_hand_neutral` 225, `each_hand_squares` 236 | library, not CI |
-| a pair of opposite charges joined by its string of field solves Gauss's law; a bare charge does not | exact | `LinkGauss.dressed_pair` 288, `bare_charge_sector` 277 | library, not CI |
-| a uniform link of `k` quarter turns is a transformation of the torus of side `L`, for charge `n` thirds, exactly when 4 divides `L n k` | exact | `ramp_dress_period` and `quarter_dress_period`, in `study/forward/kernel.plasma/lean_holes/`. `LinkField.ramp_period` 559 and `twist_period` 650 ask that `L` times the angle be 0 in the group of angles, which for whole numbers of quarter turns leaves the angle 0 alone, so they do not carry this row | scratch, checked, in no library file |
-| the charge in any block is the links' field through its faces, and the faces between two blocks cancel | exact | `LinkLedger.charge_of_region` 212, `flux_of_union` 219 | alone, not CI |
+| the step in a link field is a bijection, and with the sites and the links transformed together it is the transformed step | exact, every link field | `LinkField.linkHopPerm` 277, `linkHop_gauge` 346, `linkRun_gauge` 361 | library, not CI |
+| the sites transformed without the links pass a step only where the site angles at its two ends act alike on every value | exact | `LinkField.links_needed` 392, `LinkJoin.links_needed_both` 2033 | library, not CI |
+| the charge that crosses a link is the same sum in every link field, links of whole numbers included: the sum, over the parts that link's angle turns, of the turn times the part's density. With real angles, the phase for the charge and a spin rule whose two parts are orthogonal, turning that one link by `θ` changes the step's overlap with itself by `sin θ` times it, and the derivative at zero is the current | exact | `LinkField.coupled_local_law` 951, `link_turns_what_current_counts` 1134; `LinkJoin.current_counts_turns` 2044, `current_is_response` 2161, `current_is_derivative` 2220 | library, not CI |
+| a step that takes its current off the links it crossed keeps the residual at every site; one that leaves it on moves the residual by the current's divergence | exact | `LinkField.gauss_kept` 1238, `gauss_without_deposit` 1256 | library, not CI |
+| S1's rule `(1 ± σ_a)/2` is a spin rule, its two parts orthogonal on every axis, and its doubled parts are the sums the sub-step writes | the lines of Q2 and Q3 | `LinkKernel.pauli` 152, `orth_pauli` 172, `two_half_x` 193, `two_half_y` 199, `half_z` 206, `deposit_x` 218, `deposit_y` 234, `deposit_z` 252 | library, not CI |
+| a quarter turn takes whole numbers to whole numbers and keeps the density; whole numbers stay whole through every sub-step of S1's rule in quarter-turn links | four values: `1, i, −1, −i` | `LinkLedger.quarter_values` 82, `invariant_quarter` 121; `LinkKernel.whole_step_xy` 343, `whole_step_z` 353 | library, not CI |
+| values doubled on the site, the ledger times 4 after its deposit: the residual is 4 times the residual before, for several fields in one ledger, and a ledger of whole numbers stays one | `k = 4`; a doubled part carries a half, so its density times 4 is whole | `LinkLedger.gauss_kept_scaled` 152; `LinkKernel.kernel_gauss_doubled` 398, `kernel_gauss_plain` 410, `deposit_half` 498, `whole_ledger_xy` 530, `whole_ledger_z` 552 | library, not CI |
+| several words in one link field: the law and the ledger for `Σ q_w ρ_w` | exact | `WordCurrent.word_local_law` 169, `word_gauss_kept` 177 | library, not CI |
+| the sixteen's charges are whole thirds | `−3 … 3` thirds | `WordCurrent.q6_table` 212, `charge_in_thirds` 222 | library, not CI |
+| each hand's set is neutral by itself, the `+` hand's four states and the `−` hand's twelve | sums `0`, `0`; squares `72` and `120` in sixths squared | `WordCurrent.each_hand_neutral` 230, `each_hand_squares` 241 | library, not CI |
+| a pair of opposite charges joined by its string of field solves Gauss's law; a bare charge does not, and the bare pair does not | exact | `LinkGauss.dressed_pair` 302, `bare_charge_sector` 291, `LinkJoin.bare_pair_sector` 2083 | library, not CI |
+| a field, links and a ledger of period `L` keep that period through the sub-step with its deposit, so each identity holds at the torus's own sites; a torus holds a neutral total, and the walk's sub-step keeps each field's total density over the torus | exact | `LinkKernel.onTorus_linkHop_links` 584, `ledger_onTorus` 607, `kernel_torus_neutral` 619, `torus_total_linkHop` 626, `torus_total_linkRun` 662; `LinkLedger.torus_neutral` 337 | library, not CI |
+| a uniform link of `k` quarter turns is a transformation of the torus of side `L`, for fields of charges `n` thirds, exactly when 4 divides `n L k`; on side 6 with charge 3, `k = 2` is one and `k = 1` is not, and the walk of one hop of the side returns exactly when 4 divides `6 k`: at `k = 0` and `k = 2` and not at `k = 1`, where it is minus the walk with no link and no read even in the value tells the two apart | exact | `LinkField.ramp_dress_period` 707, `uniform_removed_only` 759, `uniform_removed_only_act` 813; `LinkKernel.words_turn_nothing_iff` 832, `quarter_ramp_onTorus` 712, `quarter_ramp_only` 721, `twist_gate_side_six` 862, `twist_gate_differs_side_six` 1101, `side_six_returns_iff` 1467, `side_six_neg` 1010, `side_six_even_read` 1022 | library, not CI |
+| three sub-steps of two half-cells along one axis are one step of six, on side 6 once round: the two fields of charges 3 and −3, with `k` quarter turns on every link along axis 0, come back at `k = 0` and `k = 2` and come back as minus themselves at `k = 1` and `k = 3`, at every site and from every start | exact; 8 and −8 times in the module's numbers | `LinkField.linkHop_linkHop` 223; `LinkKernel.torusRun_three_twos` 926, `gate_round_none` 1144, `gate_round_one` 1156, `gate_round_two` 1192, `gate_round_three` 1207, `gate_round_differs` 1229 | library, not CI |
+| the links' quarter turns read a charge in thirds modulo four: a hand-over between two parts at one site passes every transformation exactly when it moves their total by a multiple of four thirds, and one that moves four thirds changes the residual at that site, so the ledger and not the transformation holds a contact to the whole number | exact | `LinkJoin.gaussTurn_period` 1450, `relabel_passes_quarter_iff` 1734, `fourSwap_passes_quarter` 1646, `fourSwap_not_keepsTotal` 1626, `fourSwap_sector_ne` 1663 | library, not CI |
+| the charge in any block is the links' field through its faces, and the faces between two blocks cancel | exact | `LinkLedger.charge_of_region` 226, `flux_of_union` 233 | library, not CI |
 | link phases in a kernel already: two walkers at `L = 3`, independent site phases at a beat's start and end | `4.86e-17`; links dropped, `0.03968` | the amended kernel `26966504`: `conformance/unify/reader_tier/AMEND1_REPORT.md` 231 and 233. (`RCA_CONTACT_TIER_RESULTS.md` 26, 31 and 32 read `4.74e-17` and `0.03932` on `a426bb25`, the binary before it) | run |
 | a ledger in whole numbers that closes to the unit | five ledgers at 0 after 12,352,826 calls | `S5F_RESULTS.md` 23 and 24 | run, met |
 | a tier that refuses a state its closure rule does not admit | 8 of 8 refused | `SPEC_S2.md` 44 to 58, `S2_RESULTS.md` 18 | run, met |
 
-**Two holes, with their fixes.** The general theorems hold for every spin rule whose two projections are orthogonal.
-The one rule on `C²` with an instance in the committed files, `twoComp` (`WalkCurrent.lean` 429), takes the same
-projection on all three axes, and S1's rule takes `(1 ± σ_a)/2`. The instance for S1's rule (`half`, `pauli`,
-`orth_pauli`) was checked in a scratch file on the standard axioms and is going into `LinkKernel.lean`. The theorems
-are on `Z³` and the module is on a torus: periodic links and a periodic field give a periodic step
-(`onTorus_linkHop_periodic` in `lean_holes/Joins.lean`, checked), so each holds at the torus's own sites. The build
-waits on neither: G2 and G3 form the same identities in whole numbers on the torus itself.
+**The module's own rule and its torus are in the Lean.** The general theorems hold for every spin rule whose two
+projections are orthogonal. `LinkKernel.pauli` 152 is S1's rule `(1 ± σ_a)/2` as such a rule, so every theorem of
+the table is a statement about the walk this module steps. The theorems are on `Z³` and the module is on a torus:
+periodic links, a periodic field and a periodic ledger give a periodic sub-step with its deposit
+(`LinkKernel.onTorus_linkHop_links`, `ledger_onTorus`), so each holds at the torus's own sites. The Lean says nothing
+of the module's bytes: G2 and G3 form the same identities in whole numbers on the torus itself.
 
 **The arithmetic of the stores,** recomputed in whole numbers on 2026-12-29.
 
@@ -116,7 +118,10 @@ waits on neither: G2 and G3 form the same identities in whole numbers on the tor
 - **A twist is seen only by a walk that goes round.** In seven frames the walk reaches 14 half-cells either way. On
   side 30 it does not close on itself, and a uniform link that is no period of the torus gives the free walk's density
   at every site. On side 6 it wraps: with charge 3 the density for `k = 1` differs from the density for `k = 0` at
-  0, 8, 18, 18, 18, 18, 18 sites in frames 1 to 7, and for `k = 2`, a period, nowhere.
+  0, 8, 18, 18, 18, 18, 18 sites in frames 1 to 7, and for `k = 2`, a period, nowhere. Three sub-steps of two
+  half-cells along one axis are one step of six (`LinkField.linkHop_linkHop`), which on side 6 is once round: the
+  two fields come back as 8, −8, 8 and −8 times the start for `k` = 0, 1, 2 and 3 in the model, as
+  `LinkKernel.gate_round_one` and its three neighbours prove.
 
 ## 3. Choices made here
 
@@ -210,7 +215,7 @@ coordinate `c_a` and wraps it modulo `L`: add or take `n`, then take or add `L` 
 3. `EMAX ←` the largest `abs(E[b](y))` over the three `b` and all sites; `SUBS ← SUBS + 1`.
 
 These are `SPEC_S1.md`'s lines without the factor 0.5, on the parts after the links have turned them. The signs are
-`LinkField.linkHop` 170: the forward part takes the links it crossed with `+`, the back part with `−`.
+`LinkField.linkHop` 216: the forward part takes the links it crossed with `+`, the back part with `−`.
 
 **Q3. The deposit** of field `s`, from `X[s]` as it stood before the sub-step. For each site `y` in index order,
 
@@ -244,7 +249,7 @@ laying call ends by forming `EMAX` and then `RES`.
 | `q_even(a, k)` | `K[a](x) ← k` at every site |
 | `q_rand(seed)` | `K[b](x) ← sm64_at(seed, b · N + x) & 3` for `b` = 0, 1, 2; `seed` i64, `$sm64_at` of `01_splitmix.wat` |
 | `q_flux(a, b, phi)` | at every site with `c_b` even, `K[b](x) ← (K[b](x) + phi · ⌊c_a / 2⌋) & 3` |
-| `q_gauge(seed)` | with `g(x) = sm64_at(seed, x) & 3`: first every `K[b](x) ← (K[b](x) + g(x + e_b) − g(x)) & 3`; then for each laid field `X[s](x) ← i^((N3[s] · g(x)) & 3) · X[s](x)`. `E` is not touched (`gaugeLinks` 228, `gaugeField` 231) |
+| `q_gauge(seed)` | with `g(x) = sm64_at(seed, x) & 3`: first every `K[b](x) ← (K[b](x) + g(x + e_b) − g(x)) & 3`; then for each laid field `X[s](x) ← i^((N3[s] · g(x)) & 3) · X[s](x)`. `E` is not touched (`gaugeLinks` 313, `gaugeField` 316) |
 | `q_sub(a, n)` | one `$q_step(a, n)` |
 | `q_frame(r)` | `r = 0`: steps `(0,1) (1,1) (2,2) (1,1) (0,1)`; `r = 1`: `(1,1) (2,1) (0,2) (2,1) (1,1)`; `r = 2`: `(2,1) (0,1) (1,2) (0,1) (2,1)` |
 | `q_beat()` | the frames 0, 1, 2 |
@@ -293,6 +298,7 @@ are laid in rising order.
 | `gauge` | 6 | as `beat`, then `q_gauge(9)` | as `beat` |
 | `odd` | 7 | 4: charge −2 at (3,5,6), `c = 1`; 9: charge 2 at (3,1,6), `c = 3`; `q_string(1, (3,5,6), 3, −2)`; 5: charge −1 at (0,0,5), `c = 3`; 12: charge 1 at (0,0,1), `c = 1`; `q_string(2, (0,0,5), 3, −1)`; `q_rand(7)`; `q_link(0, (2,5,6), 3)`; `q_link(1, (3,5,6), 1)`; `q_link(2, (0,0,5), 2)` | the 15 sub-steps of frames 0, 1, 2 by `q_sub` |
 | `twist` | 6, 6, 6, 30, 30, 32, 32 | charges 3 and −3 in fields 0 and 1 at `(L−1, 0, 0)`, `c = 0`; `q_even(0, k)` with `k` = 0, 2, 1, 0, 2, 0, 1 | 7 × `q_frame(0)` each |
+| `round` | 6, 6, 6, 6 | as `twist`, with `k` = 0, 1, 2, 3 | 3 × `q_sub(0, 2)` each: once round the side |
 | `plus`, `sixteen` | 6 | the states 0, 7, 8, 15; all sixteen; at (0,0,0), `c = 0`, charge `q6/2`; `q_rand(41)` | 2 × `q_beat` |
 | `minus` | 6 | the other twelve, the same way | the 15 sub-steps of frames 0, 1, 2 by `q_sub`, then `q_beat` |
 | `flux` | 32 | as `free`, then `q_flux(0, 1, 1)` | 7 × `q_frame(0)` |
@@ -327,11 +333,11 @@ index; `;` separates calls. In the model every one of the 176 returned the code 
 | test | green iff |
 |---|---|
 | G1 bits | the module equals its pins at every record of every script, and the files are the bytes `pinsq1.sha256` lists |
-| G2 the residual | the gate forms `G` from memory in its own whole numbers after every call of every script but `refuse`. After a laying call its count of open sites is `RES`; after the last laying call and after every stepping call it is 0 at every site, and `q_gauss()` returns 0; each norm is `4^W`; its own largest `abs(E)` is `q_emax`. It prints the count of links with `E ≠ 0` at the end: over 0 for `beat`, `gauge`, `odd`, `plus`, `minus` and `demo` (648, 648, 1029, 486, 486 and 66,734 in the model), and exactly 0 for `sixteen`, `free`, `twist` and `flux`, whose sets keep the ledger at 0 by symmetry and test no deposit |
+| G2 the residual | the gate forms `G` from memory in its own whole numbers after every call of every script but `refuse`. After a laying call its count of open sites is `RES`; after the last laying call and after every stepping call it is 0 at every site, and `q_gauss()` returns 0; each norm is `4^W`; its own largest `abs(E)` is `q_emax`. It prints the count of links with `E ≠ 0` at the end: over 0 for `beat`, `gauge`, `odd`, `plus`, `minus` and `demo` (648, 648, 1029, 486, 486 and 66,734 in the model), and exactly 0 for `sixteen`, `free`, `twist`, `round` and `flux`, whose sets keep the ledger at 0 by symmetry and test no deposit |
 | G3 the law and the deposit | on `beat`, `odd` and the first beat of `minus`, from memory before and after each `q_sub(a, n)`, `h` 1 on axes 0 and 1 and 0 on axis 2, with `J_s` formed by the gate from the fields before the call. For each field, at every site: `|X'(y)|² − 4^h |X(y)|² + J(y) − J(y − e_a) = 0`. At every link: `E'[a](y) = 4^h E[a](y) − Σ_s N3[s] J_s(y)`, and `E'[b](y) = 4^h E[b](y)` on the other two axes. It prints the count of sites where a density moved, over 0. The second line is the only one that sees a deposit wrong by a closed loop: the residual does not |
 | G4 the transformation | after every call `gauge`'s fields, with `g` taken off by the gate, are `beat`'s by bits, and its ledger is `beat`'s by bits; before `g` is taken off, some value differs |
 | G5 no field | `free`'s two fields have the seven digests of `pins3.json`'s `exact3` and of `x3_step` in the same module; S1's pins, written again, keep their bytes |
-| G6 the twist | on side 6, where the walk goes round: after every frame `k = 2` is the `k = 0` run times `i^(N3 k (c_0 − (L−1)))` by bits, and `k = 1` has a density unlike `k = 0`'s at one site or more by frame 2, which no site phase can make. On sides 30 (`k = 2`) and 32 (`k = 1`), where it does not go round, the same equality by bits: a pure-gauge check and no test of the period |
+| G6 the twist | on side 6, where the walk goes round: after every frame `k = 2` is the `k = 0` run times `i^(N3 k (c_0 − (L−1)))` by bits, and `k = 1` has a density unlike `k = 0`'s at one site or more by frame 2, which no site phase can make. On sides 30 (`k = 2`) and 32 (`k = 1`), where it does not go round, the same equality by bits: a pure-gauge check and no test of the period. On `round`, where every part goes once round: each stored number of both fields is 8 times its value before the three sub-steps at `k = 0` and `k = 2`, and −8 times at `k = 1` and `k = 3`, by bits (`LinkKernel.gate_round_none`, `gate_round_one`, `gate_round_two`, `gate_round_three`; 8 is the three doublings). The sign is the whole return's and no density shows it |
 | G7 the refusals | every call of `refuse` returns the code written for it; at a refused call no byte of `X`, `K`, `E` moves and no word but `REF` and `LAST`; `q_norm` and `q_dig_x` return 0 at `s` = −1, 16 and at a field not laid |
 | G8 the hands' charge lists | `plus` and `minus` have `RES = 0` with no string laid and are run; the frame's hand's list, calls 70 to 79 of `refuse`, is refused with code 1 |
 | G9 the regime and the cost | no import, no float instruction, memory `635 635` before and after; the costs under part 6's bars. `--no-cost` leaves the cost out and the last line says so |
@@ -347,7 +353,7 @@ the three marked `*`, which are of the module's text and have no form in a model
 | the back part turned with the forward part's sign | G4 |
 | `kb` summed from `m` | G4 |
 | `kf` summed from `x` | G4 |
-| the second link left out of `kf` when `n = 2` | G4 |
+| the second link left out of `kf` when `n = 2` | G4; G6, on `round` |
 | the hop's phase taken with the charge in sixths | G4 |
 | the deposit left off axis 2 (`gauss_without_deposit`) | G2 |
 | the factor 4 left off the ledger | G2 |
@@ -359,7 +365,7 @@ the three marked `*`, which are of the module's text and have no form in a model
 | axis 1's block of the sub-step written for `−σ_2`, the deposit left as it is | G2, G3 |
 | the wrap by the mask `L − 1` in place of the modulus | G2, G3, G6 |
 | the deposit takes 1 more off every link of its axis, a closed loop the residual does not see | G3, and not G2 |
-| `q_even` leaves the links at `c_a = L − 1` as they are | G6 |
+| `q_even` leaves the links at `c_a = L − 1` as they are | G6, on `twist` and on `round` |
 | `q_link` writes the next axis | G1, on `odd` |
 | the string's stride along axis 2 taken as axis 1's | G2, on `odd` |
 | a string laid with `abs(k)` | G2, on `odd` |
@@ -384,7 +390,7 @@ the three marked `*`, which are of the module's text and have no form in a model
 |---|---|
 | M-BARE-CHARGE | refusal 1; the bare charge in `refuse` |
 | M-NONBIJECTIVE-STEP | `linkHopPerm`; each norm `4^W` after every call, G2 |
-| M-VACUOUS-SUCCESS, M-CONTROL-CANNOT-FAIL | the counts G2 and G3 print. `sixteen`, `free`, `twist` and `flux` read 0 on every link by symmetry, so they are a control for that 0 and never the deposit's test. G6's control is on side 6 and on the density |
+| M-VACUOUS-SUCCESS, M-CONTROL-CANNOT-FAIL | the counts G2 and G3 print. `sixteen`, `free`, `twist`, `round` and `flux` read 0 on every link by symmetry, so they are a control for that 0 and never the deposit's test. G6's control is on side 6: on the density for `twist`, and on the sign of the stored numbers for `round` |
 | M-FIRST-VIOLATION-ONLY | `RES` counts every site; its plant |
 | M-GAUGE-LAUNDER | `flux` is a field no site phase takes off: a cell's plaquette holds a quarter turn. A flux laid a half-cell is laundered by the walk itself, and its plant is caught |
 | M-ELECTRIC-BASIS | no term of the links' own is in the step |
@@ -394,7 +400,7 @@ the three marked `*`, which are of the module's text and have no form in a model
 | M-VALIDATED-NOT-WIRED | the CI block runs `gateq1.mjs` on the module the page loads, by digest |
 | M-LEGS-SHARE-A-FOOT | the referee's test file forms the step from its entries and runs it back; G2 and G3 form their own sums, G3 link by link |
 | M-REGIME | every number carries its side, its order of frames and its `W` |
-| M-INSTRUMENT-NOT-THE-STATEMENT | the Lean is on `Z³` with S1's rule as a general spin rule; the module is on a torus. G2 and G3 read the torus itself |
+| M-INSTRUMENT-NOT-THE-STATEMENT | the Lean holds S1's rule (`LinkKernel.pauli`) and the torus as the grid's fields of period `L` (`LinkKernel.onTorus_linkHop_links`); it says nothing of the module's bytes. G2 and G3 read the torus itself |
 | M-SPINE-UNREAD | part 2; `frame` is the spine's step 2 |
 | M-REDISCOVERY-UNCREDITED | the credit in `LINK_FIELD_PAID.md` goes into the results |
 
@@ -433,8 +439,7 @@ number of a plasma: its frequency, its screening length and its damping are firs
 
 ## 7. Tasks
 
-Task 1: `LinkTurn`, `LinkLedger` and `LinkTwist` in the root's list of imports with the fixes of
-`study/forward/kernel.plasma/lean_holes/` in their files, `LinkKernel` with S1's spin rule and the torus, and CI's Lean
-job on them all. 2: the referee, its scripts and its test file. 3: the pins, their shape file and their digests. 4: the
+Task 1: CI's Lean job on the eight files, which the root imports (`LinkField`, `LinkGauss`, `WordCurrent`,
+`LinkTurn`, `LinkLedger`, `LinkTwist`, `LinkKernel`, `LinkJoin`). 2: the referee, its scripts and its test file. 3: the pins, their shape file and their digests. 4: the
 memory fragment, the charge fragment and the build script. 5: the gate and the planted faults. 6: FQ1 to FQ3. 7: the
 demo. 8: the results, the register's statement `kernel.charge`, `CAMPAIGNS.md` and the CI block.

@@ -119,9 +119,10 @@ const BEATLAY = [['reset', 6], ['lay', 0, 3, at(6, 5, 5, 5), 0], ['lay', 1, -3, 
 const set = (ix) => [['reset', 6], ...ix.map((i) => ['lay', i, N3[i], 0, 0]), ['rand', 41]];
 const PLUS = [0, 7, 8, 15], ALL = [...Array(16).keys()], MINUS = ALL.filter((i) => !PLUS.includes(i));
 const twist = (L, k) => [['reset', L], ['lay', 0, 3, L - 1, 0], ['lay', 1, -3, L - 1, 0], ['even', 0, k], ...rep(7, ['frame', 0])];
+const round = (k) => [['reset', 6], ['lay', 0, 3, 5, 0], ['lay', 1, -3, 5, 0], ['even', 0, k], ...rep(3, ['sub', 0, 2])]; // once round side 6
 const ODD = [['reset', 7], ['lay', 4, -2, at(7, 3, 5, 6), 1], ['lay', 9, 2, at(7, 3, 1, 6), 3], ['string', 1, at(7, 3, 5, 6), 3, -2], ['lay', 5, -1, at(7, 0, 0, 5), 3], ['lay', 12, 1, at(7, 0, 0, 1), 1], ['string', 2, at(7, 0, 0, 5), 3, -1],
   ['rand', 7], ['link', 0, at(7, 2, 5, 6), 3], ['link', 1, at(7, 3, 5, 6), 1], ['link', 2, at(7, 0, 0, 5), 2], ...subs(0, 1, 2)];
-const SMALL = { beat: [...BEATLAY, ...subs(0, 1, 2, 0, 1)], gauge: [...BEATLAY, ['gauge', 9], ...subs(0, 1, 2, 0, 1)], plus: [...set(PLUS), ['beat'], ['beat']], minus: [...set(MINUS), ...subs(0, 1, 2), ['beat']], sixteen: [...set(ALL), ['beat'], ['beat']], odd: ODD, 'twist 6 0': twist(6, 0), 'twist 6 2': twist(6, 2), 'twist 6 1': twist(6, 1) };
+const SMALL = { beat: [...BEATLAY, ...subs(0, 1, 2, 0, 1)], gauge: [...BEATLAY, ['gauge', 9], ...subs(0, 1, 2, 0, 1)], plus: [...set(PLUS), ['beat'], ['beat']], minus: [...set(MINUS), ...subs(0, 1, 2), ['beat']], sixteen: [...set(ALL), ['beat'], ['beat']], odd: ODD, 'twist 6 0': twist(6, 0), 'twist 6 2': twist(6, 2), 'twist 6 1': twist(6, 1), 'round 0': round(0), 'round 1': round(1), 'round 2': round(2), 'round 3': round(3) };
 const loops = (j) => [['reset', 6], ['lay', 0, 3, 0, 0], ['lay', 1, -3, at(6, 2, 0, 0), 2], ['string', 0, 0, 2, 3], ...rep(j, ['string', 0, at(6, 0, 3, 3), 6, 24])];
 // `refuse`: [call, code]
 const z = (l) => l.map((c) => [c, 0]);
@@ -168,6 +169,9 @@ function tests(p, note = {}) {
     A.forEach((a, i) => { const g = new Q(); g.zero(6); g.X = B[i].X.map((x) => x && x.slice()); g.n3 = R.beat.q.n3; for (const s of g.fields()) if (!same(g.X[s], a.X[s])) differs = true; g.dress((x) => sm(9, x), -1); for (const s of g.fields()) if (!same(g.X[s], a.X[s])) red.add('G4'); a.E.forEach((e, j) => { if (!same(e, B[i].E[j])) red.add('G4'); }); }); if (!differs) red.add('G4');
   }
   { const o = twistTest(R['twist 6 0'], R['twist 6 2'], R['twist 6 1'], 6, 2); note.twist = o.dens; if (!o.ok) red.add('G6'); }
+  note.round = [0, 1, 2, 3].map((k) => { // G6, the round: every stored number is 8 times its start, or -8 times (LinkKernel.gate_round_one)
+    const r = R['round ' + k], a = r.st[3].X, b = r.st[6].X, m = [8, -8].find((v) => r.q.fields().every((s) => b[s].every((w, j) => w === v * a[s][j])));
+    if (m !== (k % 2 ? -8 : 8)) red.add('G6'); return m ?? 'neither'; });
   const rf = run(p, REFUSE.map((r) => r[0]), null); R.refuse = rf; const got = rf.rec.map((r) => Number(r.split(' ')[0])); note.codes = got.map((g, i) => [i + 1, REFUSE[i][0].join(','), g, REFUSE[i][1]]).filter((v) => v[2] !== v[3]); if (note.codes.length) red.add('G7');
   for (const nm of Object.keys(R)) { if (!p) clean[nm] = R[nm].rec; else if (!same(R[nm].rec, clean[nm])) { red.add('G1'); (note.g1 ??= []).push(nm); } }
   return { red: [...red].sort(), R };
@@ -183,6 +187,7 @@ function twistTest(R0, R2, R1, L, k) {
 const note = {}; const c = tests('', note); console.log('clean module:', c.red.join(' ') || 'every test green');
 for (const [k, v] of Object.entries(note)) if (v.links !== undefined) console.log(`  ${k}: links with field at the end ${v.links}, sites moved ${v.moved}, EMAX ${v.units.toFixed(2)} units of 4^W`);
 console.log('  twist side 6, k = 1: sites whose density differs from k = 0, frames 1 to 7:', note.twist.join(' '));
+console.log('  round side 6, k = 0 1 2 3: both fields after three sub-steps of two along axis 0, as a multiple of the start:', note.round.join(' '));
 console.log(`  refuse: ${REFUSE.length} calls, codes unlike the table: ${note.codes.length ? JSON.stringify(note.codes) : 'none'}`);
 console.log('  RES after each laying call of beat:', clean.beat.slice(1, BEATLAY.length).map((r) => r.split(' ')[2]).join(' '));
 { const q = new Q(); for (const k of BEATLAY) q[k[0]](...k.slice(1)); const s0 = q.fields().map((s) => fnv(q.X[s])).join(); const l = subs(0, 1, 2, 0, 1); for (const k of l) q.sub(...k.slice(1)); let ex = true; for (const k of l.reverse()) ex = q.back(...k.slice(1)) && ex; console.log('  beat taken back 25 sub-steps: every division exact', ex, 'start by bits', q.fields().map((s) => fnv(q.X[s])).join() === s0); }

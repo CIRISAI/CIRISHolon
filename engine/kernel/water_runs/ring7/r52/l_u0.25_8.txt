@@ -2,3 +2,6 @@ l_u0.25_8: liquid, 588 waters, 480 K, 5.07 GPa, a 3.32, 7 x 7 x 6, seed 8, a rin
 one copy settled: -37.045 kJ/mol, middle 1.5091 g/cm3, 230 s
   1 ps  K middle 12.473 all 12.452 (3 kT 11.973)  U -36.070 kJ/mol  middle 1.5247 g/cm3  walls 4.613 5.597 GPa  480.0 K  H's spread 0.0566 A  height 18.969 A  order 0.065  601 s
   2 ps  K middle 12.487 all 12.461 (3 kT 11.973)  U -36.259 kJ/mol  middle 1.5314 g/cm3  walls 5.470 4.744 GPa  479.6 K  H's spread 0.0570 A  height 19.086 A  order 0.059  684 s
+  3 ps  K middle 12.476 all 12.456 (3 kT 11.973)  U -36.241 kJ/mol  middle 1.5356 g/cm3  walls 5.457 4.687 GPa  479.4 K  H's spread 0.0574 A  height 19.143 A  order 0.059  766 s
+  4 ps  K middle 12.466 all 12.451 (3 kT 11.973)  U -35.980 kJ/mol  middle 1.5360 g/cm3  walls 5.337 4.865 GPa  475.9 K  H's spread 0.0574 A  height 19.194 A  order 0.052  851 s
+  5 ps  K middle 12.455 all 12.450 (3 kT 11.973)  U -36.371 kJ/mol  middle 1.5225 g/cm3  walls 5.035 5.178 GPa  479.7 K  H's spread 0.0569 A  height 19.283 A  order 0.065  950 s

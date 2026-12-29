@@ -1,3 +1,5 @@
 l_u1_4: liquid, 588 waters, 480 K, 5.07 GPa, a 3.32, 7 x 7 x 6, seed 4, a ring of 8 copies, masses over 1, settled 5 ps as one copy and 3 ps as a ring
 one copy settled: -36.994 kJ/mol, middle 1.5527 g/cm3, 397 s
   1 ps  K middle 13.744 all 13.696 (3 kT 11.973)  U -34.582 kJ/mol  middle 1.5337 g/cm3  walls 5.097 5.080 GPa  478.4 K  H's spread 0.1120 A  height 19.237 A  order 0.083  1105 s
+  2 ps  K middle 13.762 all 13.715 (3 kT 11.973)  U -34.636 kJ/mol  middle 1.5346 g/cm3  walls 5.274 4.878 GPa  477.2 K  H's spread 0.1118 A  height 19.220 A  order 0.106  1302 s
+  3 ps  K middle 13.822 all 13.719 (3 kT 11.973)  U -34.665 kJ/mol  middle 1.5250 g/cm3  walls 4.997 5.092 GPa  476.2 K  H's spread 0.1124 A  height 19.225 A  order 0.109  1486 s

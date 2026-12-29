@@ -1,1 +1,6 @@
 f5_450c: front, 1176 waters, 450 K, 5.07 GPa, a 3.27, 7 x 7 x 12, seed 5, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 5.073 sides NaN GPa  middle 1.5377 layers 1.5383 g/cm3  height 41.714 A  -37.690 kJ/mol  454.4 K  order 0.80 0.91 0.90 0.89 0.75 0.21 0.12 0.08 0.12 0.08  338 s
+   2.0 ps  walls 4.898 sides NaN GPa  middle 1.5115 layers 1.5297 g/cm3  height 41.342 A  -38.257 kJ/mol  452.6 K  order 0.84 0.91 0.91 0.90 0.82 0.26 0.09 0.15 0.09 0.10  393 s
+   3.0 ps  walls 4.916 sides NaN GPa  middle 1.5453 layers 1.5367 g/cm3  height 40.884 A  -38.093 kJ/mol  448.4 K  order 0.79 0.92 0.91 0.92 0.85 0.42 0.11 0.15 0.08 0.12  446 s
+   4.0 ps  walls 4.907 sides NaN GPa  middle 1.5655 layers 1.5427 g/cm3  height 40.750 A  -38.023 kJ/mol  450.8 K  order 0.84 0.91 0.90 0.90 0.84 0.36 0.06 0.19 0.10 0.13  500 s
+   5.0 ps  walls 5.158 sides NaN GPa  middle 1.5794 layers 1.5439 g/cm3  height 40.550 A  -37.738 kJ/mol  451.2 K  order 0.79 0.91 0.90 0.91 0.84 0.47 0.09 0.10 0.12 0.04  553 s

@@ -306,3 +306,5 @@ l5-p34 step: 404.28 s, 3.16 GB; 304 done, 14 left, 119 min
 vi-t19 deep: 308.27 s, 1.27 GB; 305 done, 13 left, 119 min
 l2-p36 step: 431.81 s, 3.15 GB; 306 done, 12 left, 119 min
 l5-p36 step: 443.86 s, 3.16 GB; 307 done, 11 left, 122 min
+l5-t19 deep: 302.08 s, 1.27 GB; 308 done, 10 left, 124 min
+l2-t21 deep: 354.42 s, 1.27 GB; 309 done, 9 left, 125 min

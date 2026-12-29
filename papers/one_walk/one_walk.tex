@@ -46,7 +46,7 @@
 \noindent\emph{The version of 19 December 2026 is archived: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. This is the revision of 29 December 2026. It adds Theorems 4.16 to 4.20, on the hands of the corners, the reader beside a corner and the reader at the neutrino rule's rows, the passages that cite them and a line of keywords; Identification 3.4 names Theorems 4.17 and 4.19 in its object and its test; Computation C.5, the remark on the sign of $1/\sqrt 3$ after Proposition 2.17 and the summary of Identification 3.7 name the third pair's members by momentum and give the reader's axis; Prediction 5.15 quotes the measured ratio as NuFIT 6.1's, by the record's erratum of 20 December 2026; and no other numbered result is changed. The appendices name the commit they were generated at; the Lean, code and records are those of that commit.}
 
 \begin{abstract}
-We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame, three directions alike on the beat, sixteen allowed words with no anomaly, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. Four further theorems, added in revision and checked in Lean 4, take the hand of each of the zone's eight corners from the beat: with those hands exactly one setting in 65,536 of the sixteen's last bit gives a family of the Standard Model, and the engine's reader, turned at every step, reads the hand beside a corner, where the sixteen it reads are a family on one side and the family's mirror image on the other. A fifth reads the neutrino rule's five rows with that reader against the frame's parity: at first order in the reader's angle the read is on at exactly the rule's three rows, and the same with the three directions turned. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, registered before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
+We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame (a convergent finding with Cedzich, Joye, Werner and Werner, 2025), three directions alike on the beat, sixteen allowed words with every anomaly sum zero when all sixteen have one hand, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. Four further theorems, added in revision and checked in Lean 4, take the hand of each of the zone's eight corners from the beat: with those hands exactly one setting in 65,536 of the sixteen's last bit gives a family of the Standard Model, and the engine's reader, turned at every step, reads the hand beside a corner, where the sixteen it reads are a family on one side and the family's mirror image on the other. A fifth reads the neutrino rule's five rows with that reader against the frame's parity: at first order in the reader's angle the read is on at exactly the rule's three rows, and the same with the three directions turned. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, by a rule found after the gaps then measured and registered on 6 December 2026 before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
 \end{abstract}
 
 \noindent\textbf{Keywords, in standard terms:} discrete-time quantum walk; split-step quantum walk; quantum cellular automaton; Floquet period; fermion doubling; Weyl nodes at the corners of the Brillouin zone; chirality of lattice doublers; Nielsen--Ninomiya theorem; threefold rotation about the body diagonal; chiral lattice gauge theory; mirror fermions; symmetric mass generation; Standard Model generation; SO(10) spinor; hypercharge assignment; anomaly cancellation; ancilla qubit; neutrino mass-squared difference ratio; Lean 4; machine-checked proof.
@@ -777,8 +777,9 @@ The problem, a lattice with interactions slowing a particle against light by an 
 The price of Computation C.3 is
 \[\frac{16\ln 3 - 3}{72\pi^2} = 0.0205144,\]
 the coefficient $32/9$ of Lemma 2.15 with $\ln 3$. The computed \mbox{$0.0205139$} lies within the sixth resolution's error of
-it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its
-error from $32/9$.
+it. A registered computation, PRICE-FORM-2, decides it at $10^{-6}$ and is unread: its ladder's law is a step ratio of
+$1/8$, the record it starts from approaches at $0.758$, and the amendment that takes that setting of the point rule to
+its limit comes before its read. It fails if the coefficient read there lies more than twice its error from $32/9$.
 \end{conjecture}
 
 \begin{remark}[2.34 (Registered checks of the instrument)]
@@ -1672,11 +1673,11 @@ the ladder under the doubling history the walk can carry.
 \end{prediction}
 
 \begin{prediction}[5.17 (Dark matter over baryons)] \mkcomputed{}
-% {#pred:5.17} run: conformance/unify/WORD_COST_RESULTS.md; source: STEELMAN.md; uses: thm:2.12
+% {#pred:5.17} run: conformance/unify/WORD_COST_RESULTS.md; source: STEELMAN.md, conformance/unify/WORD_COST4_RESULTS.md; uses: thm:2.12
 \emph{Number:} $16/3 = 5.333$ \\
 \emph{Freedom:} none \\
 \emph{Measured:} $5.364 \pm 0.065$ \\
-\emph{As registered or reported:} pull $-0.47$ (computed on the walk, $5.3333$)
+\emph{As registered or reported:} three readings were registered together (WORD-COST-1 to 3): the upkeep, $4.619$ (pull $-11.46$); the squared charge by each word's own share, $5.520$ ($+2.40$); and the squared charge with each closed set read as one group, $5.333$ ($-0.47$), which is Theorem 2.12's. Held over each corner's part of the zone (WORD-COST-4): $5.261$ ($-1.58$)
 \end{prediction}
 
 \begin{prediction}[5.18 (The background universe from eta alone)] \mkcomputed{}
@@ -1690,9 +1691,9 @@ the ladder under the doubling history the walk can carry.
 \begin{prediction}[5.19 (The frame's cosmology as one point)] \mkcomputed{}
 % {#pred:5.19} run: conformance/unify/COSMO_POINT1_RESULTS.md
 \emph{Number:} 13 survey distances \\
-\emph{Freedom:} none \\
+\emph{Freedom:} nothing fitted to the distances; the point takes two measured numbers, the baryon count and the horizon \\
 \emph{Measured:} the survey's distances \\
-\emph{As registered or reported:} $p = 0.153$
+\emph{As registered or reported:} outcome FITS: $p = 0.153$ with the errors of those two numbers carried, as staked; $p = 2.35 \times 10^{-4}$ with the survey's covariance alone
 \end{prediction}
 
 \begin{prediction}[5.20 (One coupling)] \mkcomputed{}
@@ -1705,26 +1706,26 @@ the ladder under the doubling history the walk can carry.
 
 \begin{prediction}[5.21 (The Higgs)] \mkcomputed{}
 % {#pred:5.21} run: conformance/unify/HIGGS2_RESULTS.md
-\emph{Number:} $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error \\
+\emph{Number:} $111.6$ to $128.5$ GeV over 3,851 spectra, 772 within error; $110.0 \pm 2.1$ GeV on the finite boundary's own spectrum \\
 \emph{Freedom:} given the partner spectrum \\
 \emph{Measured:} $125.25$ GeV \\
-\emph{As registered or reported:} inside the range
+\emph{As registered or reported:} inside the range over the 3,851 (N-SOME); the finite boundary's root is $15$ GeV under (H-BELOW)
 \end{prediction}
 
 \begin{prediction}[5.22 (The ripples' tilt)] \mkproved{}
-% {#pred:5.22} lean: RipplesTilt.window_ns; source: papers/VI.md
+% {#pred:5.22} lean: RipplesTilt.window_ns; source: papers/VI.md, conformance/omega/FIRST_RIPPLES_NOTE.md
 \emph{Number:} $n_s = 0.9688$ ($0.9680$ bare) \\
-\emph{Freedom:} none \\
+\emph{Freedom:} given today's temperature, which with the pivot sets the count of scales $\ln K_1 = 62.411$ \\
 \emph{Measured:} $0.9649 \pm 0.0042$ \\
 \emph{As registered or reported:} inside the measured range
 \end{prediction}
 
 \begin{prediction}[5.23 (The cell)] \mkproved{}
-% {#pred:5.23} lean: ClosedGroup.cell_of_sixteen; source: conformance/unify/CLOSED_GROUP.md; uses: lemma:2.18
+% {#pred:5.23} lean: ClosedGroup.cell_of_sixteen; source: conformance/unify/CLOSED_GROUP.md, conformance/unify/CELL1_RESULTS.md; uses: lemma:2.18
 \emph{Number:} $4\sqrt{\ln 2}/3 = 1.110$ Planck lengths \\
 \emph{Freedom:} none \\
-\emph{Measured:} $1.08$ to $1.24$ \\
-\emph{As registered or reported:} inside the measured range (proved)
+\emph{Measured:} none; computed on the engine, $1.08$ to $1.24$ (CELL-1: the entropy per boundary cell under its staked species rule) \\
+\emph{As registered or reported:} inside the computed range (proved)
 \end{prediction}
 
 \begin{prediction}[5.24 (Dark energy's share today)] \mkcomputed{}

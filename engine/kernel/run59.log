@@ -270,3 +270,6 @@ l5-p15 step: 372.91 s, 3.16 GB; 268 done, 45 left, 74 min
 l5-t09 deep: 279.59 s, 1.27 GB; 269 done, 44 left, 74 min
 l2-p16 step: 361.73 s, 3.16 GB; 270 done, 43 left, 75 min
 vi-t09 deep: 272.85 s, 1.27 GB; 271 done, 42 left, 78 min
+vii-p16 step: 352.41 s, 3.16 GB; 272 done, 41 left, 79 min
+vii-t27 deep: 273.93 s, 1.27 GB; 273 done, 40 left, 79 min
+l5-p17 step: 357.15 s, 3.16 GB; 274 done, 39 left, 80 min

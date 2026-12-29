@@ -248,3 +248,6 @@ l2-t12- wide: 57.7 s, 0.56 GB; 246 done, 68 left, 39 min
 l5-t12+ wide: 57.78 s, 0.55 GB; 247 done, 67 left, 39 min
 vi-t12- wide: 53.23 s, 0.55 GB; 248 done, 66 left, 39 min
 vii-t36+ wide: 52.13 s, 0.55 GB; 249 done, 65 left, 39 min
+vii-t01 deep: 261.8 s, 1.27 GB; 250 done, 64 left, 43 min
+vii-t04 deep: 260.27 s, 1.27 GB; 251 done, 63 left, 43 min
+l5-p01 step: 355.38 s, 3.16 GB; 252 done, 62 left, 45 min

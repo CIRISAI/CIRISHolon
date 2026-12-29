@@ -23,7 +23,7 @@ const FILES = ['docs/water-cube/index.html', 'docs/water-cube/cube-draw.js', 'do
 for (const f of [...fs.readdirSync(path.join(ROOT, 'docs/water-cube')).map((x) => `docs/water-cube/${x}`),
   'engine/kernel/kernel_s5g.wasm', 'engine/kernel/water_runs/page/own_runs.mjs', 'engine/kernel/water_runs/page/own_runs.txt', 'engine/kernel/water_runs/page/air.mjs',
   ...fs.readdirSync(path.join(ROOT, 'engine/kernel')).filter((x) => x.endsWith('.mjs')).map((x) => `engine/kernel/${x}`),
-  'engine/kernel/kernel_s5h.wasm', 'engine/kernel/pins5h.sha256', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json', 'engine/kernel/live5h/own/widen.json']) if (!FILES.includes(f) && (!f.endsWith('widen.json') || fs.existsSync(path.join(ROOT, f)))) FILES.push(f);
+  'engine/kernel/kernel_s5h.wasm', 'engine/kernel/pins5h.sha256', 'engine/kernel/live5h/waters.mjs', 'engine/kernel/live5h/own/sheet5v.json', 'engine/kernel/live5h/own/readings.json', 'engine/kernel/live5h/own/widen.json', 'engine/crates/holon-draw-fluid/tests/pictures.txt']) if (!FILES.includes(f) && (!f.endsWith('widen.json') || fs.existsSync(path.join(ROOT, f)))) FILES.push(f);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cube-smoke-'));
 const fresh = () => { for (const f of FILES) { const to = path.join(tmp, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), to); } };
 const run = () => { const r = spawnSync(process.execPath, [path.join(tmp, 'docs/water-cube/smoke.mjs')], { encoding: 'utf8' }); return { code: r.status, fails: r.stdout.split('\n').filter((l) => l.startsWith('FAIL')) }; };

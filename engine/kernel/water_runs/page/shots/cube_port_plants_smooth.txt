@@ -1,0 +1,26 @@
+t_smoke_plants.mjs on the page as it stands, the own water's table to 1,000 MPa and the smooth picture: the 6 of the 85
+faults that touch a file changed for them, four side by side, each from a clean copy.
+== 1/6
+ok    clean copy: the check passes
+ok    an element the script asks for is taken out of the page: the check fails on its line (1 line(s) failed: every element the page's script asks for is in the page (73 )
+every planted fault is caught on its own line
+== 2/6
+ok    clean copy: the check passes
+ok    a clock is put back into the picture: the check fails on its line (1 line(s) failed: the picture has no clock and no pattern of its own (cube-dra)
+every planted fault is caught on its own line
+== 3/6
+ok    clean copy: the check passes
+ok    the page hands its drawer a time: the check fails on its line (1 line(s) failed: the picture has no clock and no pattern of its own (the page)
+every planted fault is caught on its own line
+== 4/6
+ok    clean copy: the check passes
+ok    the page takes a name cube-molecules.js does not have: the check fails on its line (1 line(s) failed: every name the page takes from cube-molecules.js is there; t)
+every planted fault is caught on its own line
+== 5/6
+ok    clean copy: the check passes
+ok    the runs: the page gives another count for ice VII's hydrogens at 330 K: the check fails on its line (1 line(s) failed: the runs behind the molecules: the page's words on the hydro)
+every planted fault is caught on its own line
+== 6/6
+ok    clean copy: the check passes
+ok    the page picks the molecules a dive ends in by a rule of its own: the check fails on its line (1 line(s) failed: the molecules a dive ends in are read from the clock's fines)
+every planted fault is caught on its own line

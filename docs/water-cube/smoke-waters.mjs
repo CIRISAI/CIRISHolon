@@ -23,7 +23,20 @@
 //          mass under 0, the five ledgers 0, at most 1,000 reads off the sheet; under its cold top it grows ice
 //          where the scene says it freezes, and none where it says it stays liquid.
 //       d. with the own water's top face at its slider's cold end, under its cold guard, the guard acts, no cell is
-//          more than 0.5 K colder than the guard holds, and no read leaves the sheet.
+//          more than 0.5 K colder than the guard holds, and no read leaves the sheet;
+//       e. the own water's ice, cold and under the slider's most air, falls on a wall as the cube is tilted, under one
+//          gravity and under three: it stays ice, no read leaves the sheet, and no cell packs to more than 5% over
+//          the sheet's heaviest ice under that air. On a sheet that ended at 100 MPa a cell packed to six times it.
+//   W9. Holon-draw's smoother (smooth.js, engine/crates/holon-draw-fluid), which draws the engine's states:
+//       a. holon_draw_fluid.wasm has the size and the digest that smooth.js names and asks for nothing from outside;
+//          every call smooth.js makes of it is one of its exports; the share at which it lays the surface is the
+//          one at which the drawer's shader looks for it; and the page hands it every state, moves it by the page's
+//          clock, tells the engine how far to run, and draws what it gives;
+//       b. it draws the eight pictures of the crate's own tests to the digests on their file (tests/pictures.txt): so
+//          what those tests hold of the surface and of the clock holds for the module on the page;
+//       c. a state that stands gives the same picture at every time: the smoother moves nothing by itself;
+//       d. an engine that hears the page's clock runs to the page's goal and stops there, with a state at every step
+//          on the way, as fast as it makes them.
 //   W7. The own water's molecules under the kernel's own law (cube-own.js):
 //       a. kernel_s5g.wasm is engine/kernel/kernel_s5g.wasm, byte for byte, with the size and digest that cube-own.js
 //          names; own-law.bin holds the digest that it names, and goes with the sheet that waters.js was read from;
@@ -52,13 +65,13 @@ process.exit(bad ? 1 : 0);
 
 async function waters() {
 // W1
-const files = ['beat-engine.js', 'beat-side.js', 'own-scenes.js', 'waters.js', 'kernel_s5h.wasm', 'sheet5v.bin', 'sheet5.bin', 'cube-scenes.js', 'walk-engine.js', 'kernel_s5f.wasm'];
+const files = ['beat-engine.js', 'beat-side.js', 'own-scenes.js', 'waters.js', 'kernel_s5h.wasm', 'sheet5v.bin', 'smooth.js', 'holon_draw_fluid.wasm', 'cube-draw.js', 'sheet5.bin', 'cube-scenes.js', 'walk-engine.js', 'kernel_s5f.wasm'];
 const missing = files.filter((f) => !fs.existsSync(new URL(f, HERE)));
-line(missing.length === 0, `W1 the two waters' files are here` + (missing.length ? ` (missing: ${missing.join(', ')})` : ` (${files.slice(0, 6).join(', ')})`));
+line(missing.length === 0, `W1 the two waters' files are here` + (missing.length ? ` (missing: ${missing.join(', ')})` : ` (${files.slice(0, 8).join(', ')})`));
 if (missing.length) process.exit(1);
 const page = at > 0 ? fs.readFileSync(process.argv[at + 1], 'utf8') : read('index.html').toString('utf8');
-const imports = ['./beat-side.js', './own-scenes.js', './waters.js'].filter((f) => !page.includes(`from "${f}"`));
-line(imports.length === 0, `W1 the page imports beat-side.js, own-scenes.js and waters.js` + (imports.length ? ` (not ${imports.join(', ')})` : ''));
+const imports = ['./beat-side.js', './own-scenes.js', './waters.js', './smooth.js'].filter((f) => !page.includes(`from "${f}"`));
+line(imports.length === 0, `W1 the page imports beat-side.js, own-scenes.js, waters.js and smooth.js` + (imports.length ? ` (not ${imports.join(', ')})` : ''));
 
 // W2
 const SIDE = await import(new URL('beat-side.js', HERE)), engineText = read('beat-engine.js').toString('utf8');
@@ -76,7 +89,8 @@ line(fs.existsSync(kernelRepo) && Buffer.compare(kernel, fs.readFileSync(kernelR
 const WATERS = (await import(new URL('waters.js', HERE))).default, M = await import(new URL('engine/kernel/live5h/waters.mjs', ROOT));
 const sheets = { real: read(WATERS.real.sheet.file), own: read(WATERS.own.sheet.file) };
 {
-  const json = fs.readFileSync(new URL('engine/kernel/live5h/own/sheet5v.json', ROOT), 'utf8'), widen = new URL('engine/kernel/live5h/own/widen.json', ROOT), wide = fs.existsSync(widen) ? fs.readFileSync(widen, 'utf8') : null, again = M.watersOf(fileURLToPath(HERE), json, sheets.own, wide);
+  const json = fs.readFileSync(new URL('engine/kernel/live5h/own/sheet5v.json', ROOT), 'utf8'), widen = new URL('engine/kernel/live5h/own/widen.json', ROOT), wide = fs.existsSync(widen) ? fs.readFileSync(widen, 'utf8') : null, readings = fs.readFileSync(new URL('engine/kernel/live5h/own/readings.json', ROOT), 'utf8');
+  let again = { real: {}, own: {} }; try { again = M.watersOf(fileURLToPath(HERE), json, sheets.own, wide, readings); } catch (e) { line(false, `W3 waters.mjs does not take the own water's sheet: ${e.message}`); }
   { const N = JSON.parse(json).numbers, w = wide ? JSON.parse(wide) : { widen: 1, of: [] }, E = WATERS.own.errors, f = (k) => N[k].error * (w.of.includes(k) ? w.widen : 1), rows = [['the liquid boils at 1 atm', E.boil, 1], ['ice melts at 1 atm', E.melt, 1], ['critical temperature', E.crit[0], 1], ['critical pressure', E.crit[1], 1e6]], off = rows.filter(([k, e, u]) => Math.abs(e / (u * f(k)) - 1) > 1e-12);
     line(off.length === 0, `W3 each error the page prints is the sheet's times the factor laid beside it (${w.widen}, for ${w.of.length} numbers): ${rows.map(([k, e, u]) => `${k} ${(e / u).toPrecision(2)}`).join(', ')}` + (off.length ? `; not so: ${off.map(([k]) => k).join(', ')}` : '')); }
   const differ = ['real', 'own'].flatMap((k) => Object.keys({ ...again[k], ...WATERS[k] }).filter((f) => !same(again[k][f], WATERS[k][f])).map((f) => `${k}.${f}`));
@@ -133,7 +147,7 @@ class Engine {
   constructor(text, kernelBytes, water, more = {}) {
     const root = {}, asks = new Map(); this.id = 0; this.asks = asks; this.error = null; this.scope = {};
     new Function('self', text)(root);
-    root.walkEngine((m) => { if (m.t === 'frame') this.tell({ t: 'buf', a: m.a, b: m.b }); else if (m.t === 'error') this.error = m.msg; else if (asks.has(m.id)) { asks.get(m.id)(m); asks.delete(m.id); } }, this.scope);
+    root.walkEngine((m) => { if (m.t === 'frame') { if (this.onstate) this.onstate(m); this.tell(m.cells ? { t: 'buf', cells: m.cells } : { t: 'buf', a: m.a, b: m.b }); } else if (m.t === 'error') this.error = m.msg; else if (asks.has(m.id)) { asks.get(m.id)(m); asks.delete(m.id); } }, this.scope);
     this.tell({ t: 'init', kernel: kernelBytes, sheet: sheets[water], water: WATERS[water], n: 9, T: 300, slice: 200, ...more });
   }
   tell(m) { this.scope.onmessage({ data: m }); }
@@ -175,7 +189,51 @@ try {
     const g = new Engine(engineText, kernel, 'own'), { s } = await g.run({ faces: 'top', tempK: W.tlo, pressAtm: 20 }, 400); g.end();
     line(s.counts.guards > 0 && s.s.tMin >= W.guards[1] - 0.5 && s.counts.off === 0 && s.ledgers.every((q) => q === 0), `W6d the own water's top at ${W.tlo} K for 400 s, under the cold guard's ${W.guards[1]} K: the guard acts ${s.counts.guards} times, the coldest cell is at ${s.s.tMin.toFixed(2)} K, ${s.counts.off} reads leave the sheet`);
   }
+  // e
+  const falls = [];
+  for (const gravG of [1, 3]) {
+    const f = new Engine(engineText, kernel, 'own', { T: W.tlo }), set = { faces: 'all', tempK: W.tlo, pressAtm: W.ptop / SC.ATM, gravG, tiltXDeg: 60, tiltYDeg: -17 }; let s, most = 0, top = 0; f.onstate = (m) => { top = Math.max(top, m.s.pMax); };
+    for (let k = 0; k < 8; k++) { const r = await f.run(set, 3); s = r.s; const c = r.c; for (let i = 0; i < c.T.length; i++) if (c.ST[i] && c.D[i] > 0.5) most = Math.max(most, c.D[i] * ((1 - c.IV[i]) * c.RL[i] + c.IV[i] * c.RI[i])); }
+    f.end(); falls.push([s.s.ice > 0.999 && s.counts.off === 0 && s.counts.bad === 0 && most < 1.05 * W.states.heavy && s.ledgers.every((q) => q === 0), `under ${gravG} g ${(100 * s.s.ice).toFixed(1)}% ice after ${s.time.toFixed(0)} s, ${s.counts.off} reads off the sheet, the heaviest cell ${most.toFixed(0)} kg/m3, ${(top / 1e6).toFixed(0)} MPa at most`]);
+  }
+  line(falls.every((x) => x[0]), `W6e the own water's ice at ${W.tlo} K under ${(W.ptop / SC.ATM).toFixed(0)} atm falls on a wall: ${falls.map((x) => x[1]).join('; ')} (its heaviest ice at rest ${W.states.heavy})`);
 } catch (e) { line(false, `W6 the engine stopped: ${String(e.message).split('\n')[0]}`); }
+
+// W9
+try {
+  // a
+  const SM = await import(new URL('smooth.js', HERE)), text = read('smooth.js').toString('utf8'), bytes = read(SM.SMOOTHER.file);
+  line(bytes.length === SM.SMOOTHER.size && sha(bytes) === SM.SMOOTHER.sha256, `W9a ${SM.SMOOTHER.file} has the size and the digest that smooth.js names (${bytes.length} bytes, sha256 ${sha(bytes)})`);
+  const mod = new WebAssembly.Module(bytes), has = new Set(WebAssembly.Module.exports(mod).map((x) => x.name));
+  const calls = [...new Set([...text.matchAll(/\bX\.(fd_[a-z_]+)\b/g)].map((m) => m[1]))], lacks = calls.filter((k) => !has.has(k)), needs = WebAssembly.Module.imports(mod);
+  line(calls.length >= 12 && lacks.length === 0 && needs.length === 0, `W9a every call smooth.js makes of the module is one of its exports (${calls.length}), and the module asks for ${needs.length} things from outside` + (lacks.length ? `; not in the module: ${lacks.join(', ')}` : ''));
+  const looks = [...read('cube-draw.js').toString('utf8').matchAll(/(?:condensed|denseAt\(worldToVoxel\(\w+\)\)) > ([\d.]+)/g)].map((m) => Number(m[1])), M = await SM.createSmoother(bytes);
+  line(looks.length === 3 && looks.every((x) => Math.fround(x) === M.level()), `W9a the module lays the surface at a wet share of ${M.level().toFixed(2)}, and the drawer's shader looks for it at ${looks.join(', ')}`);
+  const wires = ['onState: (m) => { if (k === waterOn) player.put(k, m);', 'player.tick(state.paused ? 0 : dt, state.pace === "max" ? Infinity : state.pace);', 'walk.play(player.goal(), player.step());', 'const got = player.draw(cubeNow().supercrit);', 'if (got) { drawer.upload(got.phase, got.air);'], cut = wires.filter((x) => !page.includes(x));
+  line(cut.length === 0, `W9a the page hands the smoother the engine's states, moves it by its own clock, tells the engine how far to run and draws what it gives` + (cut.length ? ` (not in the page: ${cut.join(' ; ')})` : ''));
+  // b: the states of the crate's test, in whole sixteenths and sixty-fourths
+  const laid = (n, k) => { const nc = n ** 3, o = new Float32Array(8 * nc); for (let c = 0; c < nc; c++) {
+    const x = c % n, y = ((c / n) | 0) % n, z = (c / n / n) | 0, h = 5 * n + 3 * x + 2 * y + 4 * k, s = Math.min(16, Math.max(0, h - 16 * z)), cold = z + 2 >= ((h / 16) | 0) ? (x + y + k) % 5 : 0;
+    o[nc + c] = s * cold / 64; o[c] = s * (4 - cold) / 64; o[2 * nc + c] = s > 0 ? 260 + (7 * x + 3 * y + 11 * z + k) % 64 : 0;
+    if (s === 0) { o[3 * nc + c] = ((x + z + k) % 9) / 8; o[4 * nc + c] = ((y * z + k) % 5) / 16; } else o[6 * nc + c] = ((x * y + z) % 4) / 8;
+    o[7 * nc + c] = (s > 0 && s < 16 ? 1 : 0) + 2 * (cold > 0 ? (x + y) % 7 : 0); } return o; };
+  const words = (a) => new Uint32Array(a.buffer, a.byteOffset, a.length / 2); let got = '';
+  for (const n of [9, 15]) {
+    for (let k = 0; k < 4; k++) M.put('test', { cells: laid(n, k), time: 0.25 * k, work: k / 16, s: { pools: 1, n, dz: 1580 / n } });
+    for (let i = 1; i <= 48; i++) { const t = M.tick(1 / 64, 5); if (i % 12) continue; const p = M.draw(i === 48); let h = 0x811c9dc5; if (p) for (const a of [p.phase, p.air]) if (a) for (const w of words(a)) h = Math.imul(h ^ w, 0x01000193); got += `${n} ${i} ${t} ${p ? (p.air ? 3 : 1) : 0} ${(h >>> 0).toString(16).padStart(8, '0')}\n`; }
+  }
+  const file = fs.readFileSync(new URL('engine/crates/holon-draw-fluid/tests/pictures.txt', ROOT), 'utf8'), one = file.split('\n').filter(Boolean);
+  line(got === file && one.length === 8, `W9b the page's module draws the ${one.length} pictures of the crate's tests to their digests` + (got === file ? ` (${one.map((l) => l.split(' ')[4]).join(', ')})` : `; drawn: ${got.split('\n').join(' | ')}`));
+  // c
+  const still = laid(9, 2), copy = []; for (const t of [1, 2, 5]) { M.put('still', { cells: still, time: t, work: t / 100, s: { pools: 1, n: 9, dz: 170 } }); for (let i = 0; i < 40; i++) M.tick(1 / 60, 5); const p = M.draw(false); if (p) copy.push(Buffer.from(new Uint8Array(p.phase.buffer, p.phase.byteOffset, p.phase.byteLength)).toString('latin1') + (p.air ? sha(Buffer.from(new Uint8Array(p.air.buffer, p.air.byteOffset, p.air.byteLength))) : '')); }
+  const rest = M.draw(false); line(copy.length === 3 && copy.every((x) => x === copy[0]) && rest === null, `W9c a state that stands gives one picture at ${copy.length} times of the water, by bits, and none anew while nothing changes`);
+  // d
+  const e = new Engine(engineText, kernel, 'own', { pace: 5 }), seen = [], G = 3, STEP = 0.1; e.onstate = (m) => seen.push([m.time, m.work]);
+  e.tell({ t: 'set', faces: 'none', tempK: 300, pressAtm: 1 }); e.tell({ t: 'shove', ax: 8, ay: 5, az: 0 }); e.tell({ t: 'play', goal: G, step: STEP }); const t0 = Date.now(); let last = null;
+  while (Date.now() - t0 < 30000) { await new Promise((d) => setTimeout(d, 10)); if (e.error) throw new Error(e.error); last = await e.ask('state'); if (last.time >= G) break; }
+  const took = Date.now() - t0; await new Promise((d) => setTimeout(d, 60)); const end = await e.ask('state'); e.end(); const T = seen.map((x) => x[0]), gap = Math.max(...T.slice(1).map((t, i) => t - T[i])), beat = 8 * end.s.dt;
+  line(end.time >= G && end.time < G + beat && T.length >= 0.7 * G / STEP && gap < STEP + beat && took < 0.66 * 33 * T.length && T.every((t, i) => !i || t > T[i - 1]) && seen.every((x, i) => !i || x[1] >= seen[i - 1][1]), `W9d told to run to ${G} s of the water with a state every ${STEP} s, the engine sends ${T.length} states, ${gap.toFixed(3)} s apart at most, in ${took} ms of the clock (one every 33 ms would take ${33 * T.length}), and stands at ${end.time.toFixed(3)} s`);
+} catch (e) { line(false, `W9 the smoother stopped: ${String(e.message).split('\n')[0]}`); }
 }
 
 async function air() {

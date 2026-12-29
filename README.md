@@ -41,7 +41,7 @@ counterexample, an earlier proof we missed, or a replay on another machine.
 | **[For scientists](https://cirisai.github.io/CIRISHolon/ladder/scientists.html)** | Three layers, firmest first: what is exact or reproduced, what is new and quick to check, the proposal and its open questions; every record and its code. |
 | **[The predictions](https://cirisai.github.io/CIRISHolon/ladder/predictions.html)** | Sixteen predictions, who can check each, and its number. |
 | **[For the spiritual](https://cirisai.github.io/CIRISHolon/ladder/spiritual.html)** | What the frame says and leaves alone, the old words it shares, and the lead's own belief. |
-| **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
+| **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the water game, the unified stage. |
 
 AI-assisted research directed by Eric Moore, a non-physicist. Claude Fable 5.2 and other models
 helped draft and check the work. M. Drake Stapleton [rebuilt an earlier version](https://github.com/CIRISAI/CIRISHolon/issues/138)
@@ -317,6 +317,15 @@ node docs/workbench/smoke.mjs
   methods, not a result of a walk, and the zoom's hand-downs are the page's own rule: the page
   is an engineering artifact, not a certified tier. The 64³ GPU fluid the page ran on before is
   in `docs/holon-draw/`. Details are in `STANCE.md`, "Engineering artifacts".
+- **The water game** (`docs/water-game/`): "Throw it in", a phone game on water at the size of a
+  pool. There are four worlds: a planet of water, an ice garden, a pool and a breaking wave. You
+  throw things from cork to gold, as cold as liquid nitrogen or as hot as their stuff can bear,
+  and you draw with a freezing wand, a torch, a tap and a sponge. Things float as deep as their
+  weight says, ice breaks and melts, red-hot metal boils the water, and waves curl over. The
+  kernel moves it (`engine/kernel/kernel_s8a.wasm`, byte for byte;
+  `engine/kernel/S8A_RESULTS.md`). A switch changes real water for the kernel's own, with its
+  own freezing and boiling points. Heat runs faster than in a real pool. The flow is a model the
+  project declares, not a result of a walk.
 
 ## License and ethical use
 

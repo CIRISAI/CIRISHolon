@@ -48,6 +48,7 @@
 | `kernel.water_joined` | the kernel's law of water on the pairs and the thirds of its wider solves | measured | rung | computed | kernel.water_third (context), kernel.water_looks (context), kernel.wide_solve (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); back/law_four: law_four (exact); far/solved_pairs: solved_pairs (0.01 absolute); unseen/own_walk: own_walk (0.4 absolute); all: referee (exact), law_four (exact), solved_pairs (0.01 absolute), own_walk (0.4 absolute) | bound, realised, 0 bits for referee; bound, realised, 0 bits for law_four; bound, realised, 0.0049 absolute for solved_pairs; bound, realised, 0.237 absolute for own_walk | holds | `3af0356cddb56743…` |
 | `kernel.water_law` | the kernel's own law of water beside TIP3P, in six of its seven columns | measured | rung | computed | kernel.nucleus_count (context), kernel.electron_solve (context), tiers.chemistry (context), kernel.water_bench (context) | state/referee: referee (exact); tables/boot: boot (exact); columns/record: record (1 relative); all: referee (exact), boot (exact), record (1 relative) | bound, realised, 0 bits for referee; bound, realised, 0 bits for boot; bound, realised, 0.811 relative for record | holds | `5a33a76de920be92…` |
 | `kernel.water_looks` | the clock that the kernel reads for each part of its water's force | measured | rung | computed | kernel.water_third (context), kernel.water_grown (context), kernel.water_clock (context), tiers.chemistry (context) | state/referee: referee (exact); looks/gate: gate (1e-09 relative); back/turned: turned (1e-06 absolute); level/free_walk: free_walk (1 relative); all: referee (exact), gate (1e-09 relative), turned (1e-06 absolute), free_walk (1 relative) | bound, realised, 0 bits for referee; bound, realised, 4e-16 relative for gate; bound, realised, 3.1e-09 absolute for turned; bound, realised, 0.19 relative for free_walk | holds | `43cd51dde27326d0…` |
+| `kernel.water_parcels` | water at the size of a pool, in parcels that carry things, break, freeze and boil | measured | rung | computed | kernel.water_flow (context), kernel.water_phases (context) | state/referee: referee (exact); sums/gate: gate (exact); depth/archimedes: archimedes (0.4 cells); time/clock: clock (0.006 seconds); all: referee (exact), gate (exact), archimedes (0.4 cells), clock (0.006 seconds) | bound, realised, 0 bits for referee; bound, realised, 0 bits for gate; bound, realised, 0.27 cells for archimedes; bound, realised, 0.00267 seconds for clock | holds | `5009480331215dc0…` |
 | `kernel.water_phases` | the kernel's reader of water's phases: a composite's state from its volume and its energy | measured | rung | computed | kernel.water_clock (context) | state/referee: referee (exact); round_trip/gives_back: gives_back (4e-09 absolute); sheet_distance/iapws95: iapws95 (0.1 absolute); melting/plateau: plateau (0.1 absolute); read_time/budget: budget (4.8e-08 seconds); all: referee (exact), gives_back (4e-09 absolute), iapws95 (0.1 absolute), plateau (0.1 absolute), budget (4.8e-08 seconds) | bound, realised, 0 bits for referee; bound, realised, 8.293e-10 absolute for gives_back; bound, realised, 0.0949 absolute for iapws95; bound, realised, 0.0001369 absolute for plateau; bound, realised, 3.274e-08 seconds for budget | holds | `329aacf88041d4a2…` |
 | `kernel.water_row` | the six constants of the cube's clock, read from the kernel's own ice and liquid | measured | rung | computed | kernel.water_grown (context), kernel.water_bench (context), kernel.water_clock (context) | known/known_row: known_row (exact); cold/six_motions: six_motions (0.04 relative); front/neumann: neumann (0.5 absolute); all: known_row (exact), six_motions (0.04 relative), neumann (0.5 absolute) | bound, realised, 0 bits for known_row; bound, realised, 0.034 relative for six_motions; bound, realised, 0.068 absolute for neumann | holds | `8576619c2d70f154…` |
 | `kernel.water_rule` | the law between coarse elements in the kernel's water | measured | rung | computed | kernel.water (shared_edge) | state/referee: referee (exact); frame_ledger/frame_returns: frame_returns (2.02e-06 absolute); all: referee (exact), frame_returns (2.02e-06 absolute) | bound, realised, 0 bits for referee; bound, realised, 1.319e-11 absolute for frame_returns | holds | `87ab54f74fdaf9dc…` |
@@ -82,6 +83,7 @@
 | `ladder.when_two_patterns_meet` | when two patterns meet | illustration | rung | generated | ladder.one_read_shared (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `a748df1588dca428…` |
 | `ladder.why_light_keeps_one_speed` | why light keeps one speed | simulated | rung | computed | ladder.one_cell (context) | picture/holon_draw: holon_draw (1 px) | none | holds | `cc328e7180f211f8…` |
 | `page.water_cube` | the water cube page: two cubes of water moved by the kernel's modules as you watch, real water and the kernel's own, with a zoom that runs through the kernel's clock module to molecules with every atom in them | measured | rung | computed | kernel.water_flow (function), kernel.water_clock (context), kernel.open_to_air (function), kernel.water_cells (context), kernel.pressed_sheet (function), kernel.spread_walk (context) | state/referee: referee (exact); ledger/ledger: ledger (0 absolute); host_time/real_time: real_time (1 seconds); all: referee (exact), ledger (0 absolute), real_time (1 seconds) | bound, realised, 0 bits for referee; bound, realised, 0 absolute for ledger; bound, realised, 0.274 seconds for real_time | holds | `f24dbcf2f9bffd0c…` |
+| `page.water_game` | the water game page: a phone game on the kernel's water at the size of a pool | measured | rung | computed | kernel.water_parcels (function), kernel.water_sheet (context), kernel.kept_sheet (context) | module/pin: pin (exact) | bound, realised, 0 bits for pin | holds | `f746f5e9c8af3c35…` |
 | `qvm.bit_planes` | classical bit-planes | declared | recorded | declared | nothing | none | none | holds | `92258e8e06cdd742…` |
 | `qvm.dense` | the dense statevector | declared | recorded | declared | nothing | none | none | holds | `31fdae7105001fa0…` |
 | `qvm.dispatch` | the dispatch | measured | recorded | measured | qvm.bit_planes (context), qvm.tableau (context), qvm.rank_sum (context), qvm.mps (context), qvm.dense (context) | none | none | holds | `d33011602512f1de…` |
@@ -128,7 +130,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-123 declarations: 6 catalogue, 4 declared, 2 illustration, 67 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+125 declarations: 6 catalogue, 4 declared, 2 illustration, 69 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -385,6 +387,11 @@
 | `kernel.water_looks` | back/turned | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | turned | none | single |
 | `kernel.water_looks` | level/free_walk | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | free_walk | none | single |
 | `kernel.water_looks` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, gate, turned, free_walk | not_stated | not_measured |
+| `kernel.water_parcels` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
+| `kernel.water_parcels` | sums/gate | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | gate | none | single |
+| `kernel.water_parcels` | depth/archimedes | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | archimedes | none | single |
+| `kernel.water_parcels` | time/clock | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | clock | none | single |
+| `kernel.water_parcels` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, gate, archimedes, clock | not_stated | not_measured |
 | `kernel.water_phases` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
 | `kernel.water_phases` | round_trip/gives_back | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | gives_back | none | single |
 | `kernel.water_phases` | sheet_distance/iapws95 | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | iapws95 | none | single |
@@ -459,6 +466,7 @@
 | `page.water_cube` | ledger/ledger | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | ledger | none | single |
 | `page.water_cube` | host_time/real_time | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | real_time | none | single |
 | `page.water_cube` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, ledger, real_time | not_stated | not_measured |
+| `page.water_game` | module/pin | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | pin | none | single |
 | `sectors.hbond_network` | bond_counts/momentum_law_50fs | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | momentum_law_50fs | none | single |
 | `sectors.hbond_network` | bond_counts/own_block | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | own_block | none | single |
 | `sectors.hbond_network` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | momentum_law_50fs, own_block | not_stated | not_measured |
@@ -587,6 +595,8 @@
 - `kernel.water_looks`: The liquid's energy at the pick less at clocks of one, settled: three pairs of walks read -0.31 +- 0.17 kJ/mol a molecule, and twelve forks of one walk -0.03 +- 0.02.
 - `kernel.water_looks`: The clocks of the joined law, read on its own walk (Brief 18).
 - `kernel.water_looks`: The clock and the size of a coarse cell of the cube (briefs/CELLS.md).
+- `kernel.water_parcels`: A step's time on a phone.
+- `kernel.water_parcels`: Any checked relation between this flow and the flow of the water cube (kernel.water_flow).
 - `kernel.water_phases`: The capabilities after the phases, each built from its brief (engine/kernel/briefs/): the totals and the draw, the allocator's price, the model's own constants. The flow is built (`kernel.water_flow`).
 - `kernel.water_row`: More columns for the liquid's spreading of heat, until its error is under a tenth.
 - `kernel.water_row`: The research lead's choice of the row that the page shows.
@@ -613,3 +623,4 @@
 - `ladder.water`: The rung below simulates H2, not water: 'the hydrogen rung is the exception it has to be' (micro/mod.rs). The water here is TIP3P molecular dynamics and the atom below is H2 on the engine's full-CI curve; nothing ties a water molecule drawn here to the hydrogen molecule simulated there.
 - `page.water_cube`: Which side is first on the page, whether 27 stays while a chain of the sliders can break the kernel there, and whether the scenes' steps, the clock of heat, the guards and the medium's rate are the page's defaults, are the research lead's (PAGE_RESULTS.md, "The research lead's").
 - `page.water_cube`: The capabilities after the page, each built from its brief (engine/kernel/briefs/): the totals and the draw, with the kernel's own hand-down to the molecules; the allocator's price; the model's own constants.
+- `page.water_game`: A step's time and the picture's on a phone.

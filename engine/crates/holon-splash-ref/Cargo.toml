@@ -1,0 +1,13 @@
+[package]
+name = "holon-splash-ref"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "The Rust referee of kernel tier S8a (kernel/briefs/SPLASH.md): water as parcels, with things that float, ice that breaks and heat in whole numbers"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+# ZERO dependencies, std only (the isolation profile of q-seam): the hand-written kernel gives the same bits.
+[dependencies]

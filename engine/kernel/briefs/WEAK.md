@@ -1,4 +1,4 @@
-# Brief 47: the nucleus's weak side, one word turned
+# Brief 50: the nucleus's weak side, one word turned
 
 Build mode. The research lead's words of 2026-12-29 open it: "lets us fill out that tier". The tier is the one under
 the atom. `NUCLEUS.md` builds a nucleus from closed sets of words and leaves its weak side out. This brief adds it:

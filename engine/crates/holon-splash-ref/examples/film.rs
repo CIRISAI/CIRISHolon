@@ -1,0 +1,39 @@
+//! Runs a script and draws it: `film <script> <out.png> [width height across]`. `cam ex ey ez tx ty tz f` sets the eye, `go <steps>`
+//! runs, `shot` draws, `say` prints the state. For looking at the referee's water; the page has the real drawing.
+use holon_splash_ref::{script, *};
+struct Cam { e: [f32; 3], t: [f32; 3], f: f32 }
+fn nrm(a: [f32; 3]) -> [f32; 3] { mul(a, 1. / len(a)) }
+fn draw(s: &Splash, cam: &Cam, w: usize, h: usize) -> Vec<u8> {
+    let fw = nrm(sub(cam.t, cam.e)); let rt = nrm(cross(fw, [0., 0., 1.])); let up = cross(rt, fw); let sc = h as f32 * cam.f; let sun = nrm([0.4, -0.5, 0.8]); let mut zb = vec![1e9f32; w * h]; let mut col = vec![[18f32, 22., 30.]; w * h];
+    let mut ball = |p: [f32; 3], r: f32, c: [f32; 3], sd: Option<&dyn Fn([f32; 3]) -> f32>| { let d = sub(p, cam.e); let z = dot(d, fw); if z < 1. { return; } let (sx, sy) = (w as f32 / 2. + dot(d, rt) / z * sc, h as f32 / 2. - dot(d, up) / z * sc); let pr = r / z * sc; let lim = |a: f32, m: usize| a.max(0.).min(m as f32 - 1.) as usize; let (x0, x1, y0, y1) = (lim((sx - pr).floor(), w), lim((sx + pr).ceil(), w), lim((sy - pr).floor(), h), lim((sy + pr).ceil(), h));
+        for y in y0..=y1 { for x in x0..=x1 { let (a, b) = ((x as f32 + 0.5 - sx) / pr, (sy - y as f32 - 0.5) / pr); let q = a * a + b * b; if q > 1. { continue; } let o = y * w + x;
+            if let Some(f) = sd { let rd = nrm(add(add(fw, mul(rt, (x as f32 + 0.5 - w as f32 / 2.) / sc)), mul(up, (h as f32 / 2. - y as f32 - 0.5) / sc))); let mut t = (z - r * 1.2).max(0.1); for _ in 0..60 { let q = add(cam.e, mul(rd, t)); let e = f(q); if e < 0.02 { let zz = dot(sub(q, cam.e), fw); if zz < zb[o] { zb[o] = zz; let h = 0.05; let n = nrm([f([q[0] + h, q[1], q[2]]) - e, f([q[0], q[1] + h, q[2]]) - e, f([q[0], q[1], q[2] + h]) - e]); col[o] = mul(c, 0.35 + 0.65 * dot(n, sun).max(0.)); } break; } t += e; if t > z + r * 1.5 { break; } } continue; }
+            let c3 = (1. - q).sqrt(); let zz = z - c3 * r; if zz < zb[o] { zb[o] = zz; let n = sub(add(mul(rt, a), mul(up, b)), mul(fw, c3)); col[o] = mul(c, 0.45 + 0.55 * dot(n, sun).max(0.)); } } } };
+    for i in 0..s.n { let p = v3(s.px[i]); let a = s.px[i][3]; let sp = len(v3(s.pv[i])); let f = (a * 0.8 + if s.pv[i][3] < 0.35 { 0.5 } else { 0. } + sp * 0.002).min(1.); if s.pk[i] == STEAM && a <= 0. { ball(p, 0.5, [150., 155., 165.], None); continue; }
+        let base = if s.pk[i] == ICE { if s.pl[i] == 0 { [235., 240., 245.] } else { let q = (s.pl[i] as f32 * 0.37) % 1.; [190. + 30. * q, 225. - 20. * q, 245.] } } else if s.pk[i] == STEAM { [240., 240., 250.] } else { let t = ((s.pt[i] - 300.) / 70.).clamp(0., 1.); [25. + 160. * t, 105. - 40. * t, 190. - 80. * t] }; ball(p, 0.42, add(base, mul(sub([245., 250., 255.], base), if s.pk[i] == ICE { 0. } else { f })), None); }
+    for b in 1..ICE0 { let m = s.mv[b]; if m.on == 0 { continue; } let tb = if m.cap > 0. { Splash::thing_temp(&m) } else { 293. }; let d = m.w[3]; let c = if tb > 700. { [255., (tb - 600.) * 0.3, 40.] } else if m.s[0] < 0. { [150., 150., 160.] } else { let q = (d * 0.618) % 1.; [225. - 60. * q, 170. - 50. * q, 70. + 90. * q] }; ball(v3(m.p), m.p[3], c, Some(&|x| s.gap(b, x).0)); }
+    for p in &s.world { if p.kind == 0 { ball(p.a, p.r, [120., 105., 95.], None); } else if p.kind == 1 { ball(p.a, len(p.b), [120., 105., 95.], Some(&|x| part_gap(p, x))); } }
+    col.iter().flat_map(|c| c.map(|v| v.clamp(0., 255.) as u8)).collect()
+}
+fn png(path: &str, w: usize, h: usize, rgb: &[u8]) {
+    let mut raw = Vec::new(); for y in 0..h { raw.push(0); raw.extend_from_slice(&rgb[y * w * 3..(y + 1) * w * 3]); } let mut z = vec![0x78, 1]; let n = raw.chunks(65535).count(); for (i, c) in raw.chunks(65535).enumerate() { z.push((i + 1 == n) as u8); z.extend_from_slice(&(c.len() as u16).to_le_bytes()); z.extend_from_slice(&(!(c.len() as u16)).to_le_bytes()); z.extend_from_slice(c); }
+    let (mut a, mut b) = (1u32, 0u32); for &x in &raw { a = (a + x as u32) % 65521; b = (b + a) % 65521; } z.extend_from_slice(&(b << 16 | a).to_be_bytes()); let mut t = [0u32; 256]; for i in 0..256 { let mut c = i as u32; for _ in 0..8 { c = if c & 1 != 0 { 0xEDB88320 ^ (c >> 1) } else { c >> 1 }; } t[i] = c; }
+    let mut o = vec![0x89, b'P', b'N', b'G', 13, 10, 26, 10]; let mut put = |k: &[u8], d: &[u8]| { o.extend_from_slice(&(d.len() as u32).to_be_bytes()); let s = o.len(); o.extend_from_slice(k); o.extend_from_slice(d); let mut c = !0u32; for &x in &o[s..] { c = t[((c ^ x as u32) & 255) as usize] ^ (c >> 8); } o.extend_from_slice(&(!c).to_be_bytes()); };
+    let mut h2 = Vec::new(); h2.extend_from_slice(&(w as u32).to_be_bytes()); h2.extend_from_slice(&(h as u32).to_be_bytes()); h2.extend_from_slice(&[8, 2, 0, 0, 0]); put(b"IHDR", &h2); put(b"IDAT", &z); put(b"IEND", &[]); std::fs::write(path, o).unwrap();
+}
+fn main() {
+    let a: Vec<String> = std::env::args().collect(); let text = std::fs::read_to_string(&a[1]).unwrap(); let g = |i: usize, d: usize| a.get(i).and_then(|s| s.parse().ok()).unwrap_or(d); let (w, h, ac) = (g(3, 360), g(4, 260), g(5, 4)); let mut s: Option<Splash> = None; let mut cam = Cam { e: [20., -40., 30.], t: [20., 14., 10.], f: 1.2 }; let mut shots: Vec<Vec<u8>> = vec![]; let (mut ms, mut steps) = ([0f64; STEPS], 0); let dt = 1. / 60.;
+    for line in text.lines() {
+        let line = line.split('#').next().unwrap().trim(); if line.is_empty() { continue; } let f: Vec<f32> = line.split_whitespace().skip(1).filter_map(|x| x.parse().ok()).collect();
+        match line.split_whitespace().next().unwrap() {
+            "cam" => cam = Cam { e: [f[0], f[1], f[2]], t: [f[3], f[4], f[5]], f: f[6] },
+            "go" => { let s = s.as_mut().unwrap(); for _ in 0..f[0] as usize { for k in 0..STEPS { let c = std::time::Instant::now(); s.call(k, dt); ms[k] += c.elapsed().as_secs_f64() * 1e3; } steps += 1; } }
+            "shot" => shots.push(draw(s.as_ref().unwrap(), &cam, w, h)),
+            "say" => { let s = s.as_ref().unwrap(); let top = (0..s.n).filter(|&i| s.pk[i] != STEAM).map(|i| s.px[i][2]).fold(0f32, f32::max); let ke: f64 = (0..s.n).map(|i| { let v = v3(s.pv[i]); dot(v, v) as f64 }).sum::<f64>() / s.n.max(1) as f64; println!("t={:.2} n={} cells={} faces={} it={}/{} top={top:.2} rms={:.2} vmax={:.1} ice {} steam {} lost {} sky {} cracks {} owed {} hits {}", s.t, s.n, s.cells, s.jv.len(), s.it, s.itv, ke.sqrt(), s.vmax, s.nice, s.nsteam, s.books.n_lost, s.books.n_sky, s.books.n_crack, s.owed(), s.hits.len());
+                println!("   {}", (1..NMOV).filter(|&b| s.mv[b].on != 0).take(14).map(|b| { let m = &s.mv[b]; format!("{b}:({:.1} {:.1} {:.1}) v{:.1} {}", m.p[0], m.p[1], m.p[2], len(v3(m.v)), if b < ICE0 { format!("{}wet {:.2} ice {}/{:.0}{}", if m.cap > 0. { format!("{:.0}K ", Splash::thing_temp(m)) } else { String::new() }, m.wet, m.u[0], m.s[0], if m.root as usize != b { format!(" in {}", m.root) } else { String::new() }) } else { format!("n{}{}", m.np, if m.fixed != 0 { " fast" } else { "" }) }) }).collect::<Vec<_>>().join(" | ")); }
+            _ => match script::run(&mut s, line) { Some(r) => if r < 0. { println!("{line} -> {r}"); }, None => panic!("no such call: {line}") },
+        }
+    }
+    if !shots.is_empty() { let r = shots.len().div_ceil(ac); let mut sheet = vec![0u8; w * ac * h * r * 3]; for (k, d) in shots.iter().enumerate() { let (ox, oy) = (k % ac * w, k / ac * h); for y in 0..h { let q = ((oy + y) * w * ac + ox) * 3; sheet[q..q + w * 3].copy_from_slice(&d[y * w * 3..(y + 1) * w * 3]); } } png(&a[2], w * ac, h * r, &sheet); }
+    if steps > 0 { let n = ["pieces", "meet", "settle", "splat", "solids", "mark", "press", "volume", "reach", "settle", "carry", "go", "crack", "puffs", "warm", "change", "part", "tidy"]; println!("{:.2} ms a step | {}", ms.iter().sum::<f64>() / steps as f64, (0..STEPS).map(|k| format!("{} {:.2}", n[k], ms[k] / steps as f64)).collect::<Vec<_>>().join(" ")); }
+}

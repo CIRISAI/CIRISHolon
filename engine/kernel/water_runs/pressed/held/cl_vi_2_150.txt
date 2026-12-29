@@ -1,0 +1,1 @@
+cl_vi_2_150: vi, 960 waters, 150 K, 2.3 GPa, a 6.0335 c 5.5587, 4 x 4 x 3 x 2, seed 530, 2.5 fs, classical, settled 1 ps, walls held

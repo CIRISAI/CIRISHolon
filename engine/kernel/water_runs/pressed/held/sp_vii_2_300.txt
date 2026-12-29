@@ -1,0 +1,1 @@
+sp_vii_2_300: vii, 980 waters, 300 K, 2.3 GPa, a 3.3697 c 3.3697, 7 x 7 x 5 x 2, seed 529, 5 fs, spread, settled 1.5 ps, walls held

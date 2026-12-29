@@ -1,1 +1,7 @@
 cl_vii_2_150: vii, 980 waters, 150 K, 2.3 GPa, a 3.3697 c 3.3697, 7 x 7 x 5 x 2, seed 529, 2.5 fs, classical, settled 1 ps, walls held
+   1.0 ps  walls 1.560 sides 1.286 GPa  1.5865 g/cm3  gap 32.996 A  V -52.359 wall 0.069 K 0.000 E -48.548 kJ/mol  151.0 K  far 0.0909 A2 turn 0.992  Vs-V NaN phi 0.000  83 s
+   2.0 ps  walls 1.439 sides 1.235 GPa  1.5813 g/cm3  gap 32.996 A  V -52.659 wall 0.060 K 0.000 E -48.857 kJ/mol  150.3 K  far 0.0703 A2 turn 0.991  Vs-V NaN phi 0.000  121 s
+   3.0 ps  walls 1.433 sides 1.156 GPa  1.5756 g/cm3  gap 32.996 A  V -52.738 wall 0.056 K 0.000 E -48.940 kJ/mol  149.9 K  far 0.0630 A2 turn 0.990  Vs-V NaN phi 0.000  164 s
+   4.0 ps  walls 1.418 sides 1.158 GPa  1.5747 g/cm3  gap 32.996 A  V -52.767 wall 0.051 K 0.000 E -48.974 kJ/mol  150.2 K  far 0.0612 A2 turn 0.990  Vs-V NaN phi 0.000  197 s
+   5.0 ps  walls 1.380 sides 1.145 GPa  1.5743 g/cm3  gap 32.996 A  V -52.732 wall 0.049 K 0.000 E -48.942 kJ/mol  149.9 K  far 0.0589 A2 turn 0.990  Vs-V NaN phi 0.000  232 s
+ended

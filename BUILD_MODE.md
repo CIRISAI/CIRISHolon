@@ -259,6 +259,8 @@ its scenes are the four; its waves swing and do not overturn. Under the weight o
    (`engine/kernel/S5V_RESULTS.md`, `engine/kernel/COUNTED_RESULTS.md`). What is left beside real water, and the wire
    that closes it, stands in `engine/kernel/DELTAS.md`. The bench of item 6 under record 3 is `ROW.md`, and its six
    constants are read (`engine/kernel/ROW_RESULTS.md`), five with every bar held.
+8. Water at the size of a pool, with things, ice, heat at one spot and breaking waves. Its brief is
+   `engine/kernel/briefs/SPLASH.md`. Built: `engine/kernel/S8A_RESULTS.md`.
 
 **The page runs the kernel.** `docs/water-cube/` was published on the research lead's word of 2026-12-23 on a
 JavaScript prototype of items 1 and 2, ahead of the queue. Since item 3 the page's water is moved by the kernel. It
@@ -285,6 +287,17 @@ the electrons in an outside program, on trial (`docs/water-cube/air-law.js`). Wa
 model. What the clock is told, and the hand-down to the molecules, are the page's own, in JavaScript; item 4's is the
 kernel's. The flow is a declared model and no result of a walk. The register carries the page as `page.water_cube`,
 measured: the pinned states by bits and the ledgers at 0, each read by the page's check on the engine on single ticks.
+
+**A pool takes what is thrown into it.** S8a carries water at the size of a pool, where a cell is 10 cm and not 105
+m (`engine/kernel/S8A_RESULTS.md`; `engine/kernel/briefs/SPLASH.md`). What the cube's water leaves out, this water
+does: things float and stand in the way, heat goes into one spot, water is poured in and let out, waves curl over,
+the water feels its froth, and a die lays each parcel a little off its place. The kernel equals its referee by bits at
+432 records of 46 scripts and after every call of 420 steps, on two runs with every line equal; all heat and every
+parcel are counted, and 150 of 150 planted faults are caught. A pool of 45,000 parcels takes 2.67 ms a step on one
+core at rest, the median of five processes, against a bar of 6 ms, and 4.32 ms with fifteen red-hot balls in it. Its
+page is a phone game, `docs/water-game/`, with four worlds and fifteen dares that scripted fingers meet in the
+page's test. The flow is a declared model and no result of a walk. The register carries the two as
+`kernel.water_parcels` and `page.water_game`.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
 declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived

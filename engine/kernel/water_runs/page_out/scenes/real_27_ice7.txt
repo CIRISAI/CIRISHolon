@@ -1,0 +1,1 @@
+ok  real 27 ice7: 64.0 s, ends at 24; ice 100.0%, T 440.0 to 440.0 K, most 5.355 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 19588 beats, 131 s of the clock

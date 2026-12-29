@@ -1,0 +1,1 @@
+ok  real 27 freeze: 40.0 s, ends at -; ice 54.5%, T 214.8 to 292.7 K, most 0.016 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 10117 beats, 90 s of the clock

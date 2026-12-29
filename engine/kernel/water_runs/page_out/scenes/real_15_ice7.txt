@@ -1,0 +1,1 @@
+ok  real 15 ice7: 84.0 s, ends at 24; ice 100.0%, T 439.5 to 440.0 K, most 5.231 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 15184 beats, 18 s of the clock

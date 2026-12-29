@@ -1,0 +1,1 @@
+ok  own 15 ice6: 60.0 s, ends at -; ice 83.3%, T 305.1 to 318.6 K, most 1.584 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 8157 beats, 12 s of the clock

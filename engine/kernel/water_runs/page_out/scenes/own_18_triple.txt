@@ -1,0 +1,1 @@
+ok  own 18 triple: 74.0 s, ends at 1, 14; ice 29.2%, T 266.3 to 268.6 K, most 0.060 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 10394 beats, 31 s of the clock

@@ -1,0 +1,1 @@
+ok  real 27 triple: 46.0 s, ends at 1, 6; ice 12.1%, T 272.9 to 277.7 K, most 0.027 GPa; refused 0, under none 0, off 0, guards 0, ledgers 0 0 0 0 0; 9671 beats, 95 s of the clock

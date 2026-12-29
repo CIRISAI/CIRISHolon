@@ -14,3 +14,22 @@ exit 0 after 102 s, 101 s of processor: falls_cold/218_bare.txt
 exit 0 after 99 s, 99 s of processor: falls_cold/220_bare.txt
 exit 0 after 65 s, 65 s of processor: scenes/own_27_ice6.txt
 exit 0 after 35 s, 35 s of processor: scenes/own_27_water.txt
+exit 0 after 62 s, 61 s of processor: scenes/own_27_sc.txt
+exit 0 after 90 s, 89 s of processor: scenes/real_27_freeze.txt
+exit 0 after 63 s, 58 s of processor: check.txt
+exit 0 after 33 s, 32 s of processor: scenes/own_18_ice7.txt
+exit 0 after 95 s, 94 s of processor: scenes/real_27_triple.txt
+exit 0 after 30 s, 30 s of processor: scenes/own_18_triple.txt
+exit 0 after 16 s, 15 s of processor: scenes/real_18_boil.txt
+exit 0 after 130 s, 130 s of processor: scenes/real_27_ice7.txt
+exit 0 after 13 s, 12 s of processor: scenes/real_18_water.txt
+exit 0 after 23 s, 23 s of processor: scenes/real_18_ice6.txt
+exit 0 after 19 s, 19 s of processor: scenes/real_18_sc.txt
+exit 0 after 3 s, 3 s of processor: scenes/own_15_water.txt
+exit 0 after 8 s, 7 s of processor: scenes/own_15_sc.txt
+exit 0 after 11 s, 11 s of processor: scenes/own_15_ice6.txt
+exit 0 after 11 s, 11 s of processor: scenes/real_15_freeze.txt
+exit 0 after 11 s, 10 s of processor: scenes/real_15_triple.txt
+exit 0 after 18 s, 17 s of processor: scenes/real_15_ice7.txt
+exit 0 after 81 s: dives/ice6_real_phone.txt
+exit 0 after 93 s: dives/ice6_own_phone.txt

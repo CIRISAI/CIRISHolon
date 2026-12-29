@@ -1,0 +1,1 @@
+v20_370b: front6, 960 waters, 370 K, 2 GPa, a 6.1287 c 5.6464, 4 x 4 x 3 x 2, seed 307, 5 fs, spread, settled 1 ps

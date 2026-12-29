@@ -1,0 +1,2 @@
+v15_290b: front6, 960 waters, 290 K, 1.5 GPa, a 6.1448 c 5.6612, 4 x 4 x 3 x 2, seed 304, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.567 sides NaN GPa  middle 1.2802 layers NaN g/cm3  height 35.133 A  -44.505 kJ/mol  292.3 K  order 0.31 0.61 0.58 0.48 0.40 0.09 0.10 0.13 0.07 0.06  152 s

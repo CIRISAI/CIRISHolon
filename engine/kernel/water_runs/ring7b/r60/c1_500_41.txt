@@ -1,3 +1,4 @@
 c1_500_41: front, 1176 waters, 500 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 41, 1.25 fs, classical, settled 1 ps
    1.0 ps  walls 4.659 sides NaN GPa  middle 1.5389 layers 1.5243 g/cm3  height 40.876 A  -39.316 kJ/mol  502.9 K  order 0.77 0.95 0.95 0.93 0.82 0.20 0.21 0.01 0.13 0.09  heats 224/177 261/176 285/225 356/306 456/421 605/559 696/706 802/782 894/849 900/873  shifts   887 s
    2.0 ps  walls 5.260 sides NaN GPa  middle 1.5506 layers 1.5478 g/cm3  height 40.002 A  -38.919 kJ/mol  499.2 K  order 0.83 0.93 0.93 0.92 0.78 0.27 0.10 0.06 0.19 0.08  heats 264/234 284/241 312/293 378/356 458/441 567/549 673/612 715/740 792/779 832/834  shifts   1126 s
+   3.0 ps  walls 4.770 sides NaN GPa  middle 1.5324 layers 1.5345 g/cm3  height 40.151 A  -39.110 kJ/mol  502.6 K  order 0.82 0.93 0.93 0.93 0.82 0.44 0.12 0.20 0.10 0.09  heats 307/283 307/283 347/324 380/390 439/454 537/527 610/622 705/694 745/750 789/795  shifts   1352 s

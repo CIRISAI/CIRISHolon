@@ -7,3 +7,5 @@ w5_490_23: front, 1176 waters, 490 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 23, 5 
    6.0 ps  walls 4.965 sides NaN GPa  middle 1.5593 layers 1.4980 g/cm3  height 40.336 A  -36.391 kJ/mol  493.6 K  order 0.69 0.85 0.87 0.87 0.76 0.42 0.15 0.07 0.13 0.08  1040 s
    7.0 ps  walls 5.057 sides NaN GPa  middle 1.5755 layers 1.5043 g/cm3  height 40.125 A  -36.422 kJ/mol  494.8 K  order 0.60 0.84 0.88 0.88 0.72 0.36 0.12 0.08 0.08 0.05  1115 s
    8.0 ps  walls 5.108 sides NaN GPa  middle 1.5774 layers 1.4987 g/cm3  height 40.096 A  -36.647 kJ/mol  488.1 K  order 0.61 0.87 0.88 0.87 0.77 0.39 0.21 0.10 0.09 0.09  1219 s
+   9.0 ps  walls 5.225 sides NaN GPa  middle 1.5680 layers 1.4951 g/cm3  height 40.210 A  -36.452 kJ/mol  490.1 K  order 0.64 0.83 0.88 0.89 0.75 0.37 0.07 0.08 0.13 0.12  1327 s
+  10.0 ps  walls 5.238 sides NaN GPa  middle 1.5619 layers 1.4933 g/cm3  height 40.270 A  -36.612 kJ/mol  488.4 K  order 0.61 0.86 0.89 0.87 0.69 0.28 0.21 0.08 0.10 0.09  1443 s

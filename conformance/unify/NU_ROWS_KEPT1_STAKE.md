@@ -1,4 +1,4 @@
-# NU-ROWS-KEPT-1 stake (DRAFT, not frozen): the neutrino rule's five rows under the engine's reader
+# NU-ROWS-KEPT-1 stake (FROZEN 2026-12-29): the neutrino rule's five rows under the engine's reader
 
 **DRAFT of 2026-12-29. Not frozen. Reviewed twice, each time by one fresh agent. The first review (one blocker, four majors,
 twelve minors; its record is not in this tree) was mended in one pass. Sections 5, 6, 10 and 11 were mended again on
@@ -23,8 +23,8 @@ numbers are `Locks.lean`'s, and its rows and one frame's weak read `NuWeakRead.l
 ```
 task: campaign 118, the rule's rows under the reader that reads the hand
 experiment: unify.nu_rows_kept1
-status: draft, reviewed twice, mended four times, the fourth mend unreviewed, not frozen
-frozen_at: at freeze
+status: FROZEN 2026-12-29 on the research lead's word ("Freeze the stake"); the text is the draft as mended four times after two reviews, the fourth mend unreviewed, the second review's three additions kept
+frozen_at: the commit that carries this line (the freeze commit, committed alone)
 rule.S.quantity: the signs of R(thirdWith), R(thirdAgainst), R(rest), the kept reader's record after one beat at pi/60 a hop
 rule.S.answers: NOT-READ | S-RULE | S-AGAINST | S-OTHER
 rule.T.quantity: D3 and D1, the difference of the take between the two members of the third pair and of the first pair, the reader turned about colour's axis

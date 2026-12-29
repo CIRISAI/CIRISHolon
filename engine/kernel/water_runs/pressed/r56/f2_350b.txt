@@ -10,3 +10,7 @@ f2_350b: front, 1176 waters, 350 K, 2.5 GPa, a 3.37, 7 x 7 x 12, seed 4, 5 fs, s
    9.0 ps  walls 2.541 sides NaN GPa  middle 1.4826 layers 1.4117 g/cm3  height 42.005 A  -42.377 kJ/mol  353.5 K  order 0.39 0.83 0.89 0.91 0.85 0.44 0.09 0.14 0.12 0.09  515 s
   10.0 ps  walls 2.513 sides NaN GPa  middle 1.4766 layers 1.4070 g/cm3  height 41.985 A  -42.326 kJ/mol  351.1 K  order 0.42 0.85 0.90 0.88 0.80 0.29 0.10 0.07 0.08 0.07  549 s
   11.0 ps  walls 2.500 sides NaN GPa  middle 1.4702 layers 1.4056 g/cm3  height 41.997 A  -42.420 kJ/mol  349.7 K  order 0.44 0.78 0.89 0.89 0.77 0.26 0.10 0.15 0.10 0.08  583 s
+  12.0 ps  walls 2.482 sides NaN GPa  middle 1.4765 layers 1.4031 g/cm3  height 42.046 A  -42.390 kJ/mol  351.5 K  order 0.41 0.81 0.90 0.88 0.80 0.39 0.12 0.14 0.12 0.06  617 s
+  13.0 ps  walls 2.621 sides NaN GPa  middle 1.4711 layers 1.4019 g/cm3  height 42.086 A  -42.383 kJ/mol  353.0 K  order 0.42 0.79 0.90 0.89 0.78 0.36 0.09 0.06 0.12 0.12  652 s
+  14.0 ps  walls 2.432 sides NaN GPa  middle 1.4864 layers 1.4029 g/cm3  height 42.042 A  -42.499 kJ/mol  347.9 K  order 0.40 0.79 0.90 0.91 0.76 0.37 0.09 0.12 0.09 0.12  687 s
+ended

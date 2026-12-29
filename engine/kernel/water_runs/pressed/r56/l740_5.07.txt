@@ -1,0 +1,1 @@
+l740_5.07: liquid, 588 waters, 740 K, 5.07 GPa, a 3.35, 7 x 7 x 6, seed 1247, 5 fs, spread, settled 3 ps

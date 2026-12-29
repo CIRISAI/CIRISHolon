@@ -10,3 +10,9 @@ m10_320: vi molten whole, 640 waters, 320 K, 1 GPa, a 6.2055 c 5.717, 4 x 4 x 4,
    9.0 ps  walls 0.966 GPa  middle 1.2473 g/cm3  height 23.216 A  -42.269 kJ/mol  320.4 K  order 1.03  way2 3.326 A2  459 s
   10.0 ps  walls 1.054 GPa  middle 1.2352 g/cm3  height 23.167 A  -42.466 kJ/mol  319.2 K  order 1.12  way2 3.828 A2  493 s
   11.0 ps  walls 0.989 GPa  middle 1.2384 g/cm3  height 23.162 A  -42.214 kJ/mol  320.7 K  order 1.14  way2 4.233 A2  519 s
+  12.0 ps  walls 0.995 GPa  middle 1.2388 g/cm3  height 23.152 A  -42.358 kJ/mol  317.8 K  order 1.12  way2 4.347 A2  541 s
+  13.0 ps  walls 0.998 GPa  middle 1.2378 g/cm3  height 23.072 A  -42.228 kJ/mol  320.2 K  order 1.15  way2 4.843 A2  564 s
+  14.0 ps  walls 1.029 GPa  middle 1.2176 g/cm3  height 23.138 A  -42.154 kJ/mol  319.2 K  order 1.03  way2 5.330 A2  586 s
+way2 by ps apart: 0.603 0.973 1.319 1.662 1.978 2.325 2.691
+spreading 0.0847 A2 a ps
+ended

@@ -1,0 +1,2 @@
+m3v_400: vii molten whole, 588 waters, 400 K, 3.5 GPa, a 3.355 c 0, 7 x 7 x 6, seed 72, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 3.574 GPa  middle 1.4374 g/cm3  height 19.980 A  -38.397 kJ/mol  402.9 K  order 1.48  way2 0.538 A2  198 s

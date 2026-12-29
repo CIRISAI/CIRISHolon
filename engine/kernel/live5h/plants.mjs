@@ -66,7 +66,7 @@ const PLANTS = [
   ["the own water's sheet ends at 100 MPa", () => { const from = path.join(tmp, SHORT), b = fs.readFileSync(from), f = path.join(tmp, D, 'waters.js'), s = fs.readFileSync(f, 'utf8'), at = s.indexOf('"own"'), own = s.slice(at).replace(/"bytes": \d+/, `"bytes": ${b.length}`).replace(/"sha256": "[0-9a-f]+"/, `"sha256": "${digest(b)}"`).replace(/1000000000\n/, '100000000\n'); fs.copyFileSync(from, path.join(tmp, D, 'sheet5v.bin')); fs.writeFileSync(f, s.slice(0, at) + own); }, 'W6e'],
   // Holon-draw's smoother (W9)
   ["one byte of the smoother's module is changed", () => flip(`${D}/holon_draw_fluid.wasm`), 'W9a'],
-  ['the drawer looks for the surface at another share than the smoother lays', () => edit(`${D}/cube-draw.js`, 'if (condensed > 0.22) {', 'if (condensed > 0.30) {'), 'W9a'],
+  ['the drawer looks for the surface at another share than the smoother lays', () => edit(`${D}/cube-draw.js`, '(condensed > 0.22) != inWater', '(condensed > 0.30) != inWater'), 'W9a'],
   ['the page does not tell the engine how far to run', () => edit(`${D}/index.html`, 'walk.play(player.goal(), player.step());', ''), 'W9a'],
   ['the page draws at the engine\'s time and not at the clock\'s', () => edit(`${D}/index.html`, 'player.tick(state.paused ? 0 : dt, state.pace === "max" ? Infinity : state.pace);', 'player.tick(1, Infinity);'), 'W9a'],
   ["the smoother is told the engine's work for the water's time", () => edit(`${D}/smooth.js`, 'X.fd_put(m.time, m.work)', 'X.fd_put(m.work, m.time)'), 'W9b'],
@@ -80,6 +80,7 @@ const PLANTS = [
   // the drawer's and the smoother's white (W9)
   ['the white changes sides at another share than the surface', () => edit(`${D}/cube-draw.js`, 'clamp((dense - 0.22) * 10.9', 'clamp((dense - 0.50) * 10.9'), 'W9a'],
   ['the halving that finds the surface looks for another share', () => edit(`${D}/cube-draw.js`, 'if (denseAt(worldToVoxel(mid)) > 0.22)', 'if (denseAt(worldToVoxel(mid)) > 0.30)'), 'W9a'],
+  ['the white in front of the surface is counted by the share of the place', () => edit(`${D}/cube-draw.js`, 'phiW + phiI : inWater ? 1.0 : 0.0', 'phiW + phiI : phiW + phiI'), 'W9a'],
   ['the white changes sides over half a place', () => edit(`${D}/cube-draw.js`, '- 0.22) * 10.9', '- 0.22) * 21.8'), 'W9a'],
   ["the picture's froth holds another share of air than the engine's", () => edit(`${CRATE}/src/picture.rs`, 'pub const HOLDS: f32 = 0.05;', 'pub const HOLDS: f32 = 0.06;'), 'W9a'],
   ['the smoother is not given the froth and the bubbles', () => edit(`${D}/smooth.js`, '.set(m.cells);', '.set(m.cells.subarray(0, 5 * m.cells.length / 8));'), 'W9b'],

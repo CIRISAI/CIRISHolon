@@ -20,13 +20,14 @@
 //
 // It began as the raymarcher of docs/holon-draw/fluid3d.js. The changes made for this page: the floor's moving light
 // lines are gone (they read nothing from the water) and the floor is a still grid seen along the bent line of sight;
-// the surface is found by halving between two steps; a weak slope of the surface fades to "up"; ice and liquid are
-// drawn from 0.2 percent; a held face of the cube is drawn as a plate. On the research lead's word of 2026-12-23
-// ("Remove all drawn extras, only real effects") the patterns that file drew by itself are gone: the bubbles' shapes
-// and their rise, the shimmer above the critical point, the glint and the seams in ice, the glow and the shadow on
-// the ground around the cube, and the clock they ran on. docs/water-cube/smoke.mjs holds this file to having no
-// clock and no wave pattern. Branches for other substances and for the renderer's own probes are still in the shader
-// text and are never taken here (uSubId and uDropSector are 0).
+// the surface is found by halving between two steps, and the line of sight goes on from it, so that what is white in
+// front of the surface and behind it is counted over the length that it has there; a weak slope of the surface fades
+// to "up"; ice and liquid are drawn from 0.2 percent; a held face of the cube is drawn as a plate. On the research
+// lead's word of 2026-12-23 ("Remove all drawn extras, only real effects") the patterns that file drew by itself are
+// gone: the bubbles' shapes and their rise, the shimmer above the critical point, the glint and the seams in ice, the
+// glow and the shadow on the ground around the cube, and the clock they ran on. docs/water-cube/smoke.mjs holds this
+// file to having no clock and no wave pattern. Branches for other substances and for the renderer's own probes are
+// still in the shader text and are never taken here (uSubId and uDropSector are 0).
 //
 // At the far end of the page's zoom the picture is of molecules, and createMoleculeDrawer (at the end of this file)
 // draws it: a ball for each molecule, a line between two near ones and the edges of their box. It moves nothing too.
@@ -212,6 +213,9 @@ vec3 skyColor(vec3 rd) {
 // The dense share falls by 0.092 a place at the water's surface, which lies at 0.22: a place is in the water or in the
 // air by that, over the width of one place.
 const float MOST = 4.0;
+// The largest share of the light that dense foam gives back in the visible: 0.55 (Whitlock and others 1982, as told in
+// doi 10.1029/2000GL012657).
+const float FOAM = 0.55;
 vec2 whiteIn(vec4 a, float dense) {
   float wet = clamp((dense - 0.22) * 10.9 + 0.5, 0.0, 1.0);
   vec2 w = min(a.xy / max(1.0 - a.xy, vec2(0.01)), vec2(MOST));
@@ -285,10 +289,12 @@ vec3 crossing(vec3 o, vec3 s) {
   return s;
 }
 
-// The light of froth on the surface: a matte coat. N: the surface's direction.
+// The light of froth on the surface: a matte coat that gives back FOAM of what comes to it. N: the surface's
+// direction.
 vec3 frothLight(vec3 at, vec3 N) {
   vec3 pVox = worldToVoxel(at + N * 0.25);
-  return SUN * max(dot(N, SUN_DIR), 0.0) * sunIn(pVox) + SKY * (0.55 + 0.45 * at.z / 10.0) * (0.75 + 0.25 * N.z);
+  return FOAM * (SUN * max(dot(N, SUN_DIR), 0.0) * sunIn(pVox)
+                 + SKY * (0.55 + 0.45 * at.z / 10.0) * (0.75 + 0.25 * N.z));
 }
 
 // A still grid of tiles on the cube's floor, ten tiles across. Nothing in it moves by itself.
@@ -365,7 +371,7 @@ void main() {
   // Each pixel starts its march a fixed part of a step in, by where the pixel is on the screen (the same every
   // picture), so that the steps do not show as bands.
   float jitter = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-  const int STEPS = 96;
+  const int STEPS = 96, MOST_STEPS = 144;
   float dt = span / float(STEPS);
 
   vec3 accum = vec3(0.0);
@@ -380,39 +386,57 @@ void main() {
     trans *= (1.0 - gFres * 0.18);
   }
 
-  bool hitSurface = false, wasWet = false, sunRead = false;
+  // The line of sight is followed a stretch at a time. A stretch ends a step on, or on the water's surface where it
+  // meets it, so that what it meets lies on one side of the surface and is counted over the length it has there.
+  bool hitSurface = false, inWater = false, sunRead = false;
   float unread = 0.0, over = 0.0, wetWay = 0.0;
-  vec3 light = vec3(0.0);
+  vec3 light = vec3(0.0), readAt = vec3(0.0);
   bool wetIn = hit.x > 0.0 && denseAt(worldToVoxel(entryP)) > 0.22;
-  vec3 marchPos = ro + rd * (tStart + jitter * dt);
-  vec3 marchDir = rd;
+  vec3 from = entryP, marchDir = rd;
+  float next = jitter * dt, left = span;    // the next stretch, and the way that is left to the cube's far side
+  vec2 whiteFrom = vec2(-1.0);              // how white it is where the stretch begins; under 0: not read
   // 0 for the ices up to ice VI (1.37 times water's density at most), 1 for ice VII (1.6 times and more)
   float densityShift = smoothstep(1.45, 1.55, uRhoIce);
   bool isMetal = (uSubId > 3.5) || (uSubId > 0.5 && uSubId < 1.5);
 
-  for (int i = 0; i < STEPS; ++i) {
-    if (trans < 0.012) break;
-    vec3 wPos = marchPos;
-    marchPos += marchDir * dt;
-    if (any(lessThan(wPos, BOX_MIN - vec3(0.05))) || any(greaterThan(wPos, BOX_MAX + vec3(0.05)))) break;
+  for (int i = 0; i < MOST_STEPS && left > 1.0e-4 && trans > 0.012; ++i) {
+    float len = min(next, left), rest = dt;
+    vec3 wPos = from + marchDir * len;
     vec3 pVox = worldToVoxel(wPos);
-
     vec4 ph  = phaseAt(pVox);
+    bool noIce = uDropSector > 0.5 && uDropSector < 1.5;
+    float condensed = ph.x + (noIce ? 0.0 : ph.y);
+    // a line of sight that is in the water where it enters the cube comes in through a wall: that is its surface
+    bool atWall = wetIn && i == 0;
+    bool through = uSupercrit < 0.5 && (atWall || (condensed > 0.22) != inWater);
+    if (through) {
+      wPos = atWall ? entryP : inWater ? crossing(wPos, from) : crossing(from, wPos);
+      rest = len;
+      len = distance(from, wPos);
+      rest -= len;
+      pVox = worldToVoxel(wPos);
+      ph = phaseAt(pVox);
+    }
     vec4 air = (uAirOn > 0.5) ? sample3D(uAir, pVox) : vec4(0.0);
     float phiW = ph.x;
-    float phiI = (uDropSector > 0.5 && uDropSector < 1.5) ? 0.0 : ph.y;
+    float phiI = noIce ? 0.0 : ph.y;
     float dmg  = ph.z;
     float T    = ph.w;
-    // 1) The white: drops, crystals and bubbles, each place as white as the field says. Light is turned back by 3/4 of
-    //    what a place turns, so along the line of sight 1 / 0.75 of it is met.
-    vec2 w = whiteIn(air, phiW + phiI) * uVoxSize.x * 0.1;
-    float white = w.x + w.y;
-    if (white > 1.0e-3) {
-      float alpha = 1.0 - exp(-white / 0.75 * dt);
+    // 1) The white: drops, crystals and bubbles, each place as white as the field says: the air's white where the
+    //    stretch lies in the air and the water's where it lies in the water, by the mean of its two ends. Light is
+    //    turned back by 3/4 of what a place turns, so along the line of sight 1 / 0.75 of it is met.
+    float perUnit = uVoxSize.x * 0.1;
+    vec2 here = whiteIn(air, uSupercrit > 0.5 ? phiW + phiI : inWater ? 1.0 : 0.0) * perUnit;
+    vec2 w = whiteFrom.x < 0.0 ? here : 0.5 * (whiteFrom + here);
+    whiteFrom = through ? whiteIn(air, inWater ? 0.0 : 1.0) * perUnit : here;
+    float white = w.x + w.y, met = white / 0.75 * len;
+    if (met > 1.0e-4) {
+      float alpha = 1.0 - exp(-met);
       unread += trans * alpha;
-      // the light at a place is read again after each 1/33 to 1/20 of what is seen, by where the pixel is
-      if (!sunRead || unread > 0.03 + 0.02 * jitter) {
-        sunRead = true; unread = 0.0;
+      // the light at a place is read again after each 1/33 to 1/20 of what is seen, by where the pixel is, and sooner
+      // the farther the place lies from the one where it was read
+      if (!sunRead || unread * (1.0 + 5.0 * distance(wPos, readAt)) > 0.03 + 0.02 * jitter) {
+        sunRead = true; unread = 0.0; readAt = wPos;
         vec4 side = whiteSide(pVox);
         light = SUN * sunIn(pVox) * mix(0.75, max(dot(side.xyz, SUN_DIR), 0.0), side.w)
               + SKY * (0.55 + 0.45 * wPos.z / 10.0) * mix(1.0, 0.75 + 0.25 * side.z, side.w);
@@ -432,67 +456,15 @@ void main() {
       float op = clamp(phiW + phiI, 0.0, 1.0);
       if (op > 0.04) {
         vec3 scCol = vec3(0.41, 0.70, 0.87);
-        float alphaS = 1.0 - exp(-op * 0.57 * dt);
+        float alphaS = 1.0 - exp(-op * 0.57 * len);
         accum += trans * alphaS * scCol;
         trans *= (1.0 - alphaS);
       }
-      continue;
     }
 
     // 3) The dense part: liquid and ice (and, for the other substances' branches, molten metal).
-    float condensed = phiW + phiI;
-    if (condensed > 0.22) {
-      // First entry through the liquid/ice interface: Fresnel/Metallic Specular + TRUE SNELL REFRACTION!
-      if (!hitSurface) {
-        hitSurface = true;
-        vec3 sPos = wetIn ? wPos : crossing(i > 0 ? wPos - marchDir * dt : ro + rd * tStart, wPos);
-        // a line of sight that is in the water where it enters the cube came in through a wall, and the surface it
-        // crossed is that wall
-        vec3 N = wetIn ? boxFaceNormal(entryP) : fluidNormal(worldToVoxel(sPos));
-        if (dot(N, marchDir) > 0.0) N = -N;
-        float ndv = clamp(dot(N, -marchDir), 0.0, 1.0);
-        float iceFrac = clamp(phiI / max(condensed, 1e-4), 0.0, 1.0);
-        // froth covers the part of the surface that the field says, and the rest is water
-        float froth = (uAirOn > 0.5 && !wetIn) ? sample3D(uAir, worldToVoxel(sPos)).z : 0.0;
-        if (froth > 0.004) {
-          accum += trans * froth * frothLight(sPos, N);
-          trans *= 1.0 - froth;
-        }
-
-        // Substance-accurate Schlick Fresnel F0 (dielectric water vs liquid Au/Fe/Si!)
-        vec3 F0 = (uSubId > 4.5) ? vec3(0.95, 0.76, 0.32)   // Molten Gold
-                : (uSubId > 3.5) ? vec3(0.62, 0.56, 0.52)   // Molten Iron
-                : (uSubId > 0.5 && uSubId < 1.5) ? vec3(0.45, 0.50, 0.58) // Molten Silicon
-                : vec3(0.024);                               // Dielectric H2O / Ar / CO2
-        vec3 fresnel = F0 + (vec3(1.0) - F0) * pow(1.0 - ndv, 5.0);
-        vec3 reflDir = reflect(marchDir, N);
-        vec3 reflCol = skyColor(reflDir);
-        vec3 H = normalize(SUN_DIR - marchDir);
-        vec3 Hrim = normalize(RIM_DIR - marchDir);
-        float spec = pow(max(dot(N, H), 0.0), 180.0) * (1.0 - 0.65 * iceFrac);
-        float rimSpec = pow(max(dot(N, Hrim), 0.0), 48.0) * 0.45;
-        vec3 reflW = fresnel * mix(0.95, 0.38, iceFrac);
-        accum += trans * (reflCol * reflW + vec3(1.0, 0.96, 0.90) * spec * 1.65 + vec3(0.55, 0.85, 1.0) * rimSpec);
-        trans *= (1.0 - dot(reflW, vec3(0.3333)) * 0.62);
-
-        // Apply true Snell's Law refraction (n_air/n_water = 1/1.333) for clear dielectric liquids!
-        if (!isMetal) {
-          vec3 refr = refract(marchDir, N, 1.0 / 1.333);
-          float bend = 0.75 * (1.0 - smoothstep(0.10, 0.60, iceFrac));
-          if (length(refr) > 0.01) marchDir = normalize(mix(marchDir, refr, bend));
-        }
-        marchPos = sPos + marchDir * dt * (uAirOn > 0.5 ? 0.5 + jitter : 1.0);
-      } else if (!wasWet && uAirOn > 0.5) {
-        // the line of sight meets the water again behind a trough: its froth is seen there too
-        float froth = air.z;
-        if (froth > 0.004) {
-          vec3 sPos = crossing(wPos - marchDir * dt, wPos);
-          vec3 N = fluidNormal(worldToVoxel(sPos));
-          accum += trans * froth * frothLight(sPos, dot(N, marchDir) > 0.0 ? -N : N);
-          trans *= 1.0 - froth;
-        }
-      }
-      wetWay += phiW * dt;
+    if (inWater) {
+      wetWay += phiW * len;
 
       // Ice. Its colour is a label for its kind, by the ice's density the engine gives (uRhoIce): ordinary ice pale
       // blue (whiter where less liquid is mixed in), the ices heavier than water blue, and ice VII, the heaviest,
@@ -507,7 +479,7 @@ void main() {
         vec3 N = fluidNormal(pVox);
         float ndl = clamp(dot(N, SUN_DIR) * 0.55 + 0.45, 0.25, 1.0);
         float sigmaI = phiI * mix(1.5, 3.8, intact);
-        float alphaI = 1.0 - exp(-sigmaI * dt);
+        float alphaI = 1.0 - exp(-sigmaI * len);
         accum += trans * alphaI * (iceBase * (0.45 + 0.78 * ndl) + sss * (1.0 - ndl) * 0.55);
         trans *= (1.0 - alphaI);
       }
@@ -525,7 +497,7 @@ void main() {
           : (uSubId > 0.5) ? vec3(0.54, 0.52, 0.62)            // molten Silicon
           : vec3(0.03, 0.30, 0.56);                            // pure H2O
         float sunDepth = exp(-(10.0 - wPos.z) * 0.11);
-        vec3 stepTrans = exp(-absorb * phiW * dt * 1.42);
+        vec3 stepTrans = exp(-absorb * phiW * len * 1.42);
         vec3 glow = blackbodyGlow(T) * (1.0 - stepTrans);
 
         vec3 inScatter = scatter * sunDepth * (1.0 - stepTrans) + glow;
@@ -533,16 +505,65 @@ void main() {
         trans *= dot(stepTrans, vec3(0.3333));
       }
     }
-    else if (wasWet && uAirOn > 0.5) {
-      // the line of sight leaves the water: froth there is seen from below, in the light that the cube's walls let in
-      vec3 sPos = crossing(wPos, wPos - marchDir * dt);
-      float froth = sample3D(uAir, worldToVoxel(sPos)).z;
-      if (froth > 0.004) {
-        accum += trans * froth * SKY * 0.5 * (0.55 + 0.45 * sPos.z / 10.0) * exp(-WATER * wetWay);
+
+    // 4) The water's surface, where a stretch ends on it. Froth covers the part of it that the field says, and the
+    //    rest is water.
+    left -= len;
+    if (through) {
+      // how many dots of the screen in from the wall the line meets the surface. The froth's coat, seen from its
+      // side, ends there over the width of a few dots, and nearer than that the wall counts as the surface.
+      float dots = hit.x > 0.0 ? distance(entryP, wPos) / (tStart * uPix) : 1.0e3;
+      bool wall = !hitSurface && dots < 3.0;
+      float froth = air.z * smoothstep(2.0, 9.0, dots);
+      if (!inWater) {
+        vec3 N = wall ? boxFaceNormal(entryP) : fluidNormal(pVox);
+        if (dot(N, marchDir) > 0.0) N = -N;
+        if (froth > 0.004) {
+          accum += trans * froth * frothLight(wPos, N);
+          trans *= 1.0 - froth;
+        }
+        // First entry through the liquid/ice interface: Fresnel/Metallic Specular + TRUE SNELL REFRACTION!
+        if (!hitSurface) {
+          hitSurface = true;
+          float ndv = clamp(dot(N, -marchDir), 0.0, 1.0);
+          float iceFrac = clamp(phiI / max(phiW + phiI, 1e-4), 0.0, 1.0);
+          // Substance-accurate Schlick Fresnel F0 (dielectric water vs liquid Au/Fe/Si!)
+          vec3 F0 = (uSubId > 4.5) ? vec3(0.95, 0.76, 0.32)   // Molten Gold
+                  : (uSubId > 3.5) ? vec3(0.62, 0.56, 0.52)   // Molten Iron
+                  : (uSubId > 0.5 && uSubId < 1.5) ? vec3(0.45, 0.50, 0.58) // Molten Silicon
+                  : vec3(0.024);                               // Dielectric H2O / Ar / CO2
+          vec3 fresnel = F0 + (vec3(1.0) - F0) * pow(1.0 - ndv, 5.0);
+          vec3 reflDir = reflect(marchDir, N);
+          vec3 reflCol = skyColor(reflDir);
+          vec3 H = normalize(SUN_DIR - marchDir);
+          vec3 Hrim = normalize(RIM_DIR - marchDir);
+          float spec = pow(max(dot(N, H), 0.0), 180.0) * (1.0 - 0.65 * iceFrac);
+          float rimSpec = pow(max(dot(N, Hrim), 0.0), 48.0) * 0.45;
+          vec3 reflW = fresnel * mix(0.95, 0.38, iceFrac);
+          accum += trans * (reflCol * reflW + vec3(1.0, 0.96, 0.90) * spec * 1.65 + vec3(0.55, 0.85, 1.0) * rimSpec);
+          trans *= (1.0 - dot(reflW, vec3(0.3333)) * 0.62);
+
+          // Apply true Snell's Law refraction (n_air/n_water = 1/1.333) for clear dielectric liquids!
+          if (!isMetal) {
+            vec3 refr = refract(marchDir, N, 1.0 / 1.333);
+            float bend = 0.75 * (1.0 - smoothstep(0.10, 0.60, iceFrac));
+            if (length(refr) > 0.01) marchDir = normalize(mix(marchDir, refr, bend));
+          }
+          // the bent line is followed to the cube's far side with the steps that are left, longer ones if need be
+          left = max(intersectBox(wPos, marchDir).y, 0.0);
+          dt = max(dt, left / float(MOST_STEPS - 8 - i));
+          rest = dt * (uAirOn > 0.5 ? 0.5 + jitter : 1.0);
+        }
+      } else if (froth > 0.004) {
+        // the line of sight leaves the water: froth there is seen from below, in the light that the cube's walls let
+        // in
+        accum += trans * froth * FOAM * SKY * 0.5 * (0.55 + 0.45 * wPos.z / 10.0) * exp(-WATER * wetWay);
         trans *= 1.0 - froth;
       }
+      inWater = !inWater;
     }
-    wasWet = condensed > 0.22;
+    next = rest;
+    from = wPos;
   }
 
   // The cube's floor, where the line of sight leaves through it. A line that met the water was bent there, and the
@@ -553,7 +574,7 @@ void main() {
   if (hitSurface) {
     floorP = vec3(0.0, 0.0, 9.0);
     if (marchDir.z < -1.0e-3) {
-      vec3 fp = marchPos + marchDir * ((0.0 - marchPos.z) / marchDir.z);
+      vec3 fp = from + marchDir * ((0.0 - from.z) / marchDir.z);
       if (abs(fp.x) < 4.98 && abs(fp.y) < 4.98) floorP = vec3(fp.xy, 0.0);
     }
   }

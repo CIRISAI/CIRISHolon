@@ -9,8 +9,8 @@ real water and the kernel's own, and draws the one the switch names.
   `waters.js`, the sheets, the kernel, the picture, the zoom and the molecules. The same page runs unpacked from a
   server that serves `docs/water-cube`.
 - **Check the page:** `node browser.cjs OUT.html DIR` or `node browser.cjs URL DIR`, in Chromium at a phone's and a
-  desktop's size, on a phone whose frames grow slow after three hard drags, and, for a file, in a frame that refuses
-  workers. It writes pictures into `DIR`, as JPEG, or as PNG with
+  desktop's size, on a phone whose frames grow slow after three hard drags, over a slope of froth with the clock stopped, and,
+  for a file, in a frame that refuses workers. It writes pictures into `DIR`, as JPEG, or as PNG with
   `PICTURES=png`.
 - **The kernel's own water, in the page.** Its sliders' ends, its scenes' steps and every word on it are made from
   `docs/water-cube/waters.js`, which `waters.mjs` writes from the sheet's own folder. On the final law's sheet its
@@ -35,7 +35,7 @@ names, six numbers, guards, slider ends, critical points and the sheets' SHA-256
   the readings it was built from (`readings.json`). It writes `docs/water-cube/waters.js` and
   `docs/water-cube/sheet5v.bin`, and keeps `own/sheet5v.json` and `own/readings.json`.
 - **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
-  is the page's smoke test, and `node plants.mjs` lays its 84 planted faults (`--share 0/4` to `3/4` side by side).
+  is the page's smoke test, and `node plants.mjs` lays its 85 planted faults (`--share 0/4` to `3/4` side by side).
 - **Three measures:** `node falls.mjs` throws the own water's ice against the walls and lists the reads that find no
   state. `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh. `node slivers.mjs` tells what
   one very short beat does to the water, by its length.

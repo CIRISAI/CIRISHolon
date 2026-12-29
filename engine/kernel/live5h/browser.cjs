@@ -1,4 +1,4 @@
-// The page in Chromium: node browser.cjs FILE.html|URL DIR [--only phone,desk,slow,frame]
+// The page in Chromium: node browser.cjs FILE.html|URL DIR [--only phone,desk,slow,foam,frame]
 // A URL is the page on a server (serve.mjs beside the report), and the frame is then passed over, for it is the one
 // file's. It opens the file with no server at a phone's size (390 x 844) and a desktop's (1280 x 900), and in a sandboxed
 // frame that refuses workers. It presses the page's own buttons and reads what the page says. DIR gets phone_own.jpg,
@@ -6,10 +6,11 @@
 // is held while the water runs and let go for a picture. The driver's own word that a screenshot reads the picture
 // back is passed over. `slow` is a phone whose frames grow slow after a hard pull, as they do where the froth is drawn:
 // the page's clock then moves by whole tenths of a second, and its goals fall right beside the ends of the engine's beats.
+// `foam` stops the clock over a slope of froth and counts the dots of it that stand out from the four beside them.
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright');
 const PNG = process.env.PICTURES === 'png', EXT = PNG ? '.png' : '.jpg', KIND = PNG ? { type: 'png' } : { type: 'jpeg', quality: 80 };   // PICTURES=png asks for whole ones
-const [, , file, dir] = process.argv, at = process.argv.indexOf('--only'), only = at > 0 ? process.argv[at + 1].split(',') : ['phone', 'desk', 'slow', 'frame'];
-if (!file || !dir) { console.log('usage: node browser.cjs FILE.html DIR [--only phone,desk,slow,frame]'); process.exit(2); }
+const [, , file, dir] = process.argv, at = process.argv.indexOf('--only'), only = at > 0 ? process.argv[at + 1].split(',') : ['phone', 'desk', 'slow', 'foam', 'frame'];
+if (!file || !dir) { console.log('usage: node browser.cjs FILE.html DIR [--only phone,desk,slow,foam,frame]'); process.exit(2); }
 // a boil loses a read of the sheet now and then: the kernel leaves that cell as it was for the tick, and the page
 // counts it. The bar is 1,000 of the 10 million and more that a scene here asks
 const OFF = 1000;
@@ -88,6 +89,27 @@ const SIZES = { phone: { width: 390, height: 844 }, desk: { width: 1280, height:
       say(!n.failed && n.time > at0 + 9 && n.off === 0 && n.ledgers === '0 0 0 0 0', `slow: three hard drags at ${at0.toFixed(1)} s, ${k === 'own' ? "the kernel's own" : 'real'} water: at ${n.time.toFixed(1)} s ${n.failed ? 'the engine has stopped' : 'it runs on'}, ${n.off} reads off its sheet, ledgers ${n.ledgers}`);
     }
     say(!bad.length, `slow: ${bad.length} errors or warnings`, bad.join(' ; ')); await p.close();
+  }
+
+  if (only.includes('foam')) {
+    const [p, bad] = await open('foam', SIZES.phone);
+    await p.goto(url); await both(p); await p.click('[data-pace="1"]'); await p.click('#b-mode');
+    const at0 = (await until(p, (q) => q.own.time > 1, 30000)).own.time;
+    for (let stroke = 0; stroke < 3; stroke++) { await p.mouse.move(65, 230); await p.mouse.down(); for (let i = 1; i <= 12; i++) { await p.mouse.move(65 + 22 * i, 230 + 3 * i); await p.waitForTimeout(30); } await p.mouse.up(); await p.waitForTimeout(120); }
+    await until(p, (q) => q.own.failed || q.own.time > at0 + 6, 30000); await p.click('#b-pause');
+    await p.evaluate(() => { window.__draw = true; }); await p.waitForTimeout(6000); const png = await p.screenshot({ type: 'png', timeout: 110000 }); await p.evaluate(() => { window.__draw = false; });
+    if (PNG) fs.writeFileSync(path.join(dir, 'foam_own.png'), png); else await p.screenshot({ ...KIND, path: path.join(dir, 'foam_own' + EXT), timeout: 110000 });
+    // a dot is white where it is bright and has no colour. One that stands out differs by over 4 of the 255 from the
+    // mean of the four beside it, all of them white. The panel under the picture is left out.
+    const got = await p.evaluate(async (b64) => {
+      const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob()), c = new OffscreenCanvas(im.width, im.height).getContext('2d'); c.drawImage(im, 0, 0);
+      const w = im.width, h = Math.floor(document.querySelector('canvas').getBoundingClientRect().height), d = c.getImageData(0, 0, w, Math.min(h, im.height)).data, H = d.length / 4 / w, L = new Float32Array(w * H), W = new Uint8Array(w * H);
+      for (let i = 0; i < w * H; i++) { const r = d[4 * i], g = d[4 * i + 1], b = d[4 * i + 2]; L[i] = 0.2126 * r + 0.7152 * g + 0.0722 * b; W[i] = L[i] > 150 && Math.max(r, g, b) - Math.min(r, g, b) < 40 ? 1 : 0; }
+      let white = 0, out = 0; for (let y = 1; y < H - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (!(W[i] && W[i - 1] && W[i + 1] && W[i - w] && W[i + w])) continue; white++; if (Math.abs(L[i] - (L[i - 1] + L[i + 1] + L[i - w] + L[i + w]) / 4) > 4) out++; }
+      return { white, out };
+    }, png.toString('base64'));
+    say(got.white > 3000 && got.out < 0.1 * got.white, `foam: three hard drags at ${at0.toFixed(1)} s, the clock stopped after 6 s more: ${got.white} white dots, ${(100 * got.out / Math.max(1, got.white)).toFixed(1)}% of them stand out from the four beside them (under 10%)`);
+    say(!bad.length, `foam: ${bad.length} errors or warnings`, bad.join(' ; ')); await p.close();
   }
 
   if (only.includes('frame') && !served) {

@@ -489,6 +489,34 @@ and 1e-9 s real water. `live5h/slivers.mjs` lays one short beat of a given lengt
    quarter second after three hard drags, in each water. On the engine before, that part is red.
 4. `whole.cjs`: green. `check.mjs`, `falls.mjs`, `even.cjs`, the dives and the 85 older faults were not run again.
 
+## 16. The fine lines in the froth
+
+After three hard drags the white slope was full of fine lines, on the page of section 15 and the one before it. The
+cause and the repair stand in `PAGE_RESULTS.md` ("What the line of sight meets is counted on its own side of the
+surface"). The drawer alone changed: `cube-draw.js`.
+
+| three drags of 264 points, a phone's size, pace 1, the clock stopped 6 s later | white dots | stand out by over 4 of 255 from the four beside them |
+|---|---|---|
+| before | 16,311 | 30.3% |
+| now | 16,051 | 5.1% |
+
+Two errors stood in the first try of the repair, and both showed in its pictures as a dotted band. A line of sight that
+is in the water at the cube's wall began in the air, and thin white was left out by its strength and not by how much of
+it the line met. The light at a place was not read again far from the place where it was read.
+
+**The runs**, on this section's files.
+
+1. `smoke.mjs`, 143 lines (`shots/smoke.txt`). The new one, in W9a, reads in the drawer's shader that a stretch of the
+   line of sight ends on the surface, and that its white is the field's white of the side it lies on.
+2. `plants.mjs`, 85 of 85: 71 in `shots/plants.txt`, and the 14 of the molecules in `shots/plants_w7.txt`. The new one
+   counts the white in front of the surface by the share of the place, as the drawer before did.
+3. `browser.cjs`, from a server and as one file: green (`shots/browser_served.txt`, `shots/browser_file.txt`). It has a
+   part more, `foam`: three hard drags at a phone's size, the clock stopped 6 s later, and the slope's white dots read
+   from the picture (`shots/foam_own.jpg`). Under 10% may stand out from the four beside them. On the drawer before,
+   that part is red.
+4. `whole.cjs`: green. Of the 85 older faults, the one that edits the drawer was run again: caught on its line.
+   `check.mjs`, `falls.mjs`, `even.cjs` and the dives were not run again.
+
 ## Shown before anything goes on the site
 
 - The page opens on the kernel's own water.

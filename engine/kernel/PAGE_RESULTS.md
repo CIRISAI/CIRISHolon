@@ -26,6 +26,8 @@ That machine does not reach 20 times real time in a slosh. The page then plays w
 
 **White is light thrown back, worked out from what each cell holds.** A cell gives the share of the light that a layer as deep as the cell is wide throws back. That is `w/(1 + w)` with `w = 0.75·0.15·3·φ(1 − φ)·L/d`, the two-stream rule for drops or bubbles of size `d` that fill the part `φ` of a depth `L`; 0.15 is the part of the light that a drop turns round. Fog is steam that holds water or ice, in drops of 20 µm. Bubbles are steam in water, 2 mm wide. Spray is water in the air, in the largest drops that the air's push lets stand at the water's own speed: `12·0.072/(ρ(81 + u²))` m. A cell 105 m wide is half white with 6 parts of fog in ten million, so the steam over a boil, which holds 7 to 50% water, is drawn as thick fog. The smoother carries each side's white up to the surface, and the drawer sums the light along the way to the lamp and back.
 
+**What the line of sight meets is counted on its own side of the surface.** The drawer followed the line in 96 even steps, and the white changed sides over one place, which begins half a place in front of the water. On a steep slope of froth one dot's step met that half place and the next dot's missed it, and the slope was full of fine lines. Now a step that crosses the surface ends on it, and each piece holds the white of its own side over its own length. The line that the water bends goes on to the cube's far side; the 96 steps ended short of it. In Chromium, at a phone's size and after three hard drags, 30.3% of the slope's white dots stood out from the four beside them, and now 5.1% do. The froth's coat gives back 0.55 of the light, the most that dense foam does in the visible (Whitlock and others 1982, as told in doi 10.1029/2000GL012657). Before, it gave back all of it.
+
 **Froth is the one thing that the page works out beside the kernel.** Every 0.25 s of the water it reads, from the kernel's speeds and masses, the energy that the flow loses where water runs into water. Where that stirring can lift the surface against its weight and its pull at one and the same size, over `(g⁵·0.072/1000)^(1/4)` = 1.6 W/kg, a tenth of what is over carries air down. Froth is 5% air and its bubbles rise at 0.25 m/s, so 0.03 m of air is gone in 2.6 s and 1 m in 80 s. The top water carries it along. There is none under ice and none in a folded box. The water does not feel it: the kernel's digest after a hard pull is the same by bits with the froth and without. The start push makes none in 60 s. The page's Push whitens 6 to 26 of the 225 columns, at the crests. A pull of 12, 9 and 3 m/s² for 3 s whitens 32 of them at 2 s, 167 at 4 s and over 210 at 8 s.
 
 **Spray is shown no further than its own speed has carried it.** In each beat the flow hands on a part of all the water of a cell, so a little of it runs ahead by one cell a beat, whatever its speed, and a thousandth of water is white already. The engine keeps, for each cell with thrown water, how far its front and its tail have come. In the hard pull, read on the module before the tow, the white of thrown water at 4 s falls from 29.5, 21.2 and 14.7% of the cube at 9, 15 and 27 cells a side to 4.8, 3.7 and 3.7%.
@@ -62,10 +64,10 @@ Surface tension is not in the engine: neither sheet holds it. The page's rules f
 
 | check | reading |
 |---|---|
-| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 142 lines, all hold |
-| `node engine/kernel/live5h/plants.mjs` | 84 planted faults, all caught |
+| `node docs/water-cube/smoke.mjs`, with `smoke-waters.mjs` in it | 143 lines, all hold |
+| `node engine/kernel/live5h/plants.mjs` | 85 planted faults, all caught |
 | `t_smoke_plants.mjs`, the older faults on the page, the picture, the model and the zoom | 85 planted faults, all caught on the page with law 7's sheet (`water_runs/page/shots/cube_port_plants.txt`); 12 of them run on the page with the final law's sheet, all 12 caught (`water_runs/page/shots/cube_port_plants_second_sheet.txt`); the 6 that touch what was changed since run on the page as it stands, all 6 caught (`water_runs/page/shots/cube_port_plants_tow.txt`) |
-| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | every step green, in the runs that `water_runs/page/REPORT.md` lists, sections 12 to 15 |
+| `bash engine/kernel/water_runs/page/lay.sh`, the page in Chromium in it | every step green, in the runs that `water_runs/page/REPORT.md` lists, sections 12 to 16 |
 
 ## The finding
 

@@ -40,9 +40,9 @@
 //       a. holon_draw_fluid.wasm has the size and the digest that smooth.js names and asks for nothing from outside;
 //          every call smooth.js makes of it is one of its exports; the share at which it lays the surface is the
 //          one that the drawer's shader asks for at each place where it asks whether a place is water: where the
-//          line of sight comes in, at each step of it, for the step before, in the halving that finds the surface
-//          and for the white, which changes sides over the width of one place; the crate's numbers of the froth are
-//          the engine's; and the page hands it every state, moves it by the page's clock, tells the engine how far
+//          line of sight comes in, at each step of it, in the halving that finds the surface and for the white,
+//          which changes sides over the width of one place; a stretch of the line of sight ends on the surface
+//          and its white is that of the side it lies on; the crate's numbers of the froth are the engine's; and the page hands it every state, moves it by the page's clock, tells the engine how far
 //          to run, and draws what it gives;
 //       b. it draws the eight pictures of the crate's own tests to the digests on their file (tests/pictures.txt): so
 //          what those tests hold of the surface and of the clock holds for the module on the page;
@@ -321,12 +321,15 @@ await test('W9', async () => {
   const mod = new WebAssembly.Module(bytes), has = new Set(WebAssembly.Module.exports(mod).map((x) => x.name));
   const calls = [...new Set([...text.matchAll(/\bX\.(fd_[a-z_]+)\b/g)].map((m) => m[1]))], lacks = calls.filter((k) => !has.has(k)), needs = WebAssembly.Module.imports(mod);
   line(calls.length >= 12 && lacks.length === 0 && needs.length === 0, `W9a every call smooth.js makes of the module is one of its exports (${calls.length}), and the module asks for ${needs.length} things from outside` + (lacks.length ? `; not in the module: ${lacks.join(', ')}` : ''));
-  // every number that the shader asks a dense share about, and the five places where it asks whether a place is water
+  // every number that the shader asks a dense share about, and the four places where it asks whether a place is water
   const M = await SM.createSmoother(bytes), shader = read('cube-draw.js').toString('utf8'), level = (x) => Math.fround(Number(x)) === M.level(), PLACES = {
-    'where the line of sight comes in': /wetIn = [^;]*denseAt\(worldToVoxel\(entryP\)\) > ([\d.]+);/g, 'each step of it': /if \(condensed > ([\d.]+)\) \{/g, 'the step before': /wasWet = condensed > ([\d.]+);/g,
+    'where the line of sight comes in': /wetIn = [^;]*denseAt\(worldToVoxel\(entryP\)\) > ([\d.]+);/g, 'each step of it': /\(condensed > ([\d.]+)\) != inWater\)/g,
     'the halving': /if \(denseAt\(worldToVoxel\(mid\)\) > ([\d.]+)\)/g, "the white's two sides": /wet = clamp\(\(dense - ([\d.]+)\) \* [\d.]+ \+ 0\.5,/g };
   const looks = [...shader.matchAll(/\b(?:dense|condensed|denseAt\(worldToVoxel\(\w+\)\)) *(?:[<>]=?|-) *([\d.]+)/g)].map((m) => m[1]), not = Object.entries(PLACES).filter(([, re]) => { const m = [...shader.matchAll(re)]; return m.length !== 1 || !level(m[0][1]); }).map(([k]) => k);
   line(not.length === 0 && looks.every(level), `W9a the module lays the surface at a wet share of ${M.level().toFixed(2)}, and the drawer's shader asks for that share at each place (${Object.keys(PLACES).join(', ')}: ${looks.join(', ')})` + (not.length ? `; NOT at ${not.join(', ')}` : ''));
+  // a stretch of the line of sight lies on one side of the surface, and the white on it is that side's
+  line(/vec2 here = whiteIn\(air, uSupercrit > 0\.5 \? phiW \+ phiI : inWater \? 1\.0 : 0\.0\)/.test(shader) && /whiteFrom = through \? whiteIn\(air, inWater \? 0\.0 : 1\.0\)/.test(shader) && /rest = len;\s+len = distance\(from, wPos\);\s+rest -= len;/.test(shader),
+    'W9a a stretch of the line of sight ends on the surface where it meets it, and what is white on it is what the field gives for the side it lies on');
   // the white changes sides over the width of one place: at the surface of a still half pool the share falls by one
   // over the shader's factor from a place to the next one up
   { const o = new Float32Array(8 * 729), half = (h) => (h >> 10 ? 2 ** ((h >> 10) - 15) * (1 + (h & 1023) / 1024) : (h & 1023) / 2 ** 24), turns = Number(shader.match(/\(dense - [\d.]+\) \* ([\d.]+) \+ 0\.5,/)?.[1]);

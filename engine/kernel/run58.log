@@ -283,3 +283,6 @@ l2-t17 deep: 262.21 s, 1.27 GB; 281 done, 18 left, 105 min
 vi-t18 deep: 267.56 s, 1.27 GB; 282 done, 17 left, 107 min
 vii-t52 deep: 287.47 s, 1.27 GB; 283 done, 16 left, 108 min
 vii-t53 deep: 264.44 s, 1.27 GB; 284 done, 15 left, 108 min
+l2-t19 deep: 263.64 s, 1.27 GB; 285 done, 14 left, 110 min
+vii-t58 deep: 263.55 s, 1.27 GB; 286 done, 13 left, 113 min
+vii-p37 step: 343.95 s, 3.16 GB; 287 done, 12 left, 113 min

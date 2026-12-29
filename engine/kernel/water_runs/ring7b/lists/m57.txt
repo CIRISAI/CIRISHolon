@@ -1,0 +1,8 @@
+press c2_470_41 front 470 5.07 16 3.305 7 12 41 --settle 1 --mode classical --tau 2.5
+press c2_480_42 front 480 5.07 16 3.305 7 12 42 --settle 1 --mode classical --tau 2.5
+press c2_490_41 front 490 5.07 16 3.305 7 12 41 --settle 1 --mode classical --tau 2.5
+press c2_500_42 front 500 5.07 16 3.305 7 12 42 --settle 1 --mode classical --tau 2.5
+press c2_460_43 front 460 5.07 16 3.305 7 12 43 --settle 1 --mode classical --tau 2.5
+press c2_480_44 front 480 5.07 16 3.305 7 12 44 --settle 1 --mode classical --tau 2.5
+press c2_510_43 front 510 5.07 16 3.305 7 12 43 --settle 1 --mode classical --tau 2.5
+press c2_500_44 front 500 5.07 16 3.305 7 12 44 --settle 1 --mode classical --tau 2.5

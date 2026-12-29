@@ -269,3 +269,6 @@ l52-t079- wide: 64.54 s, 0.55 GB; 267 done, 0 left, 52 min
 vii2-p016+ limit: 73.55 s, 0.98 GB; 268 done, 0 left, 53 min
 ended: 268 solved, 0 not, 3.47 hours of a processor
 24 of 24 solves are left, 4 at a time in 12.7 GB
+vii2-p007 step: 360.75 s, 3.16 GB; 1 done, 21 left, 6 min
+l52-p002 step: 371.9 s, 3.16 GB; 2 done, 20 left, 6 min
+vii2-p003 step: 373.05 s, 3.16 GB; 3 done, 19 left, 6 min

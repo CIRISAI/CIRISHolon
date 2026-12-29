@@ -1,0 +1,2 @@
+exit 0 after 103 s: shots/dive_ice.txt
+exit 0 after 193 s: shots/dive.txt

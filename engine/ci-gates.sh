@@ -1058,13 +1058,13 @@ cargo test -q --release -p holon-splash-ref 2>/dev/null >/dev/null \
 # cells 10 cm wide, with things that float, ice that breaks and melts, heat at one spot, a spout and a drain, and waves
 # that curl over. A build, with no stake (kernel/S8A_RESULTS.md; standard/registry/kernel.water_parcels.json). pin8a
 # writes pins8a.json again; pins8a.sha256 holds it, the scripts, the fragments and the module, kernel_s8a.wasm, which
-# kernel/build_s8a.sh builds from src_s8a/ alone: 107,933 bytes, 922 pages. gate8a.mjs reads eight tests: the regime, the
+# kernel/build_s8a.sh builds from src_s8a/ alone: 107,911 bytes, 922 pages. gate8a.mjs reads eight tests: the regime, the
 # memory's map, the records by bits, each call by bits, the books from memory, that every number is one, a world begun
 # again, and the refusals. The cost is a quiet-machine run (--no-cost).
 cargo run -q --release -p holon-splash-ref --example pin8a 2>/dev/null >/dev/null \
   && (cd kernel && sha256sum -c --quiet pins8a.sha256 >/dev/null 2>&1) \
   && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
-       || (cd kernel && node gate8a.mjs --no-cost 2>/dev/null | grep -q '^S8a kernel gates: 8/8 (308 records)'); } \
+       || (cd kernel && node gate8a.mjs --no-cost 2>/dev/null | grep -q '^S8a kernel gates: 8/8 (432 records)'); } \
   && ok "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)" \
   || no "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-splash-ref --example pin8a; cd kernel; sha256sum -c pins8a.sha256; node gate8a.mjs --no-cost)"
 
@@ -1892,12 +1892,13 @@ fi
 
 # THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8a.wasm, byte for
 # byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all fifteen
-# dares by rays and messages as a finger does, and then plays at random. It needs node alone.
+# dares by rays and messages as a finger does, and then plays at random. It needs node alone. Where Playwright has a
+# browser it opens each world there too, and says so where there is none.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-game/smoke.mjs >/dev/null 2>&1 \
-    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by hand" \
+    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by scripted fingers" \
     || { node ../docs/water-game/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by hand"; }
+         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by scripted fingers"; }
 else
   no "water game page gate needs node, which is not on PATH (NOT skipped)"
 fi

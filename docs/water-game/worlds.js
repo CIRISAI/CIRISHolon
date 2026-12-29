@@ -1,6 +1,8 @@
 // The worlds: how big, what pulls, what stands still, what is in them at the start, and the dares of each.
-// `soft` is the share of its spin a thing keeps in a step while it lies on the ground: sand, snow and grass give way.
+// `soft` is the share of its spin that a thing keeps in a step for each spot where it touches the ground: sand, snow and
+// grass give way.
 // `shut` says which sides are closed: 1 -x, 2 +x, 4 -y, 8 +y, 16 the floor. Water that leaves by an open side is gone.
+// `refill` is where the sea gets back what it lost: so far ahead of the wall, in the middle of the tank, near its floor.
 // A still solid is a ball, a box, or a slope: a point of its skin and the `way` out of it. The kernel holds sixteen.
 // Lengths in cells of 10 cm. `lay(b)` builds a world with the builder of side.js. A dare's `test(s)` is asked on every sixth step how
 // much of it is done, 0 to 1, and `why` says what the player has just seen.
@@ -19,7 +21,7 @@ const planet = {
   lay(b) { b.water(290, ball(...MID, SEA)); b.thing('tug', [37.6, 20.4, 30.4], { size: 0.85, up: [0.76, -0.61, 0.2] }); b.thing('duck', [18.8, 20.6, 31.4], { size: 0.8, up: [-0.76, -0.6, 0.26] }); },
   dares: [
     { id: 'orbit', name: 'Throw a ball into orbit', how: 'Tap beside the planet, not on it. One full turn without touching the water counts.', why: 'It is falling all the time, and it keeps missing the planet.', test: s => s.best(t => t.turned / 6.2832) },
-    { id: 'spill', name: 'Splash 1,000 drops into space', how: 'Heavy and fast does it. Hold your finger down longer for a harder throw.', why: 'The faster a drop flies off, the farther it gets before the planet pulls it back.', test: s => s.lost / 1000 },
+    { id: 'spill', name: 'Splash 1,000 drops into space', how: 'Big and fast does it. Pick the large size, and hold your finger down longer for a harder throw.', why: 'The faster a drop flies off, the farther it gets before the planet pulls it back.', test: s => s.lost / 1000 },
     { id: 'cap', name: 'Freeze an ice cap', how: 'Hold the freezing wand on the sea and draw circles.', why: 'Ice is lighter than water, so the cap stays on top.', test: s => s.largest() / (312 * s.parcels) },
     { id: 'isle', name: 'Land the duck on the island', how: 'Drag the duck up out of the sea and let go of it over the grass.', why: 'On a planet, down points to the middle from every side.', test: s => s.best(t => t.kind.id === 'duck' && t.wet < 0.02 && !t.grabbed && far(t.p, [28, 28, TOP + 1.5]) < 4.5 && t.speed < 3 ? s.held(t, 'isle') / 2 : 0) },
   ],
@@ -37,7 +39,7 @@ const garden = {
   },
   dares: [
     { id: 'shatter', name: 'Break the ice into 30 pieces', how: 'Pick the iron anvil or a gold ball, then hold for a hard throw at the snowman.', why: 'Twice the speed hits four times as hard.', test: s => (s.pieces() - 3) / 27 },
-    { id: 'arch', name: 'Melt the arch until it falls', how: 'Move the torch across both legs until they are through. A thing thrown at it spoils it, and then you start over.', why: 'Melting ice takes as much heat as warming the same water from 0 to 80 degrees.', test: s => s.struck(1) ? 0 : clamp((21 - s.top(1)) / 9) },
+    { id: 'arch', name: 'Melt the arch until it falls', how: 'Move the torch across both legs until they are through. A thing thrown at it spoils it, and then you start over.', why: 'Melting ice takes as much heat as warming the same water from 0 to 80 degrees.', test: s => s.struck(1) ? 0 : clamp((21 - s.top(1, 6)) / 9) },
     { id: 'pond', name: 'Melt a pond', how: 'Red-hot nickel, lots of it. Water from the tap does not count.', why: 'One kilogram of nickel at 1,400 degrees melts two kilograms of ice.', test: s => (s.liquid - s.poured) / (875 * s.parcels) },
     { id: 'quench', name: 'Cool three red-hot balls', how: 'Drop them on the ice and hear them hiss, then chill them with the freezing wand to under 100 degrees.', why: 'A red-hot ball hides in a skin of steam. Once the steam lets go, it cools fast.', test: s => s.quenched / 3 },
   ],
@@ -64,11 +66,11 @@ const breaker = {
   // the ground as it is drawn, by the distance along the tank
   profile: [[0, 0], [X0, 0], [X0 + RAMP, DEEP - SHELF], [BEACH, DEEP - SHELF], [BEACH + 22, DEEP - SHELF + 22 * RISE], [108, DEEP - SHELF + 22 * RISE]],
   lay(b) { b.water(296, box(50, 11, 2 + DEEP / 2, 60, 30, DEEP / 2, 0)); b.thing('duck', [18, 11, 15.6], { size: 0.8 }); b.thing('ring', [60, 7, 15.4], { size: 0.8 }); b.ice(262, false, box(86, 15.8, 19.35, 1.9, 2.1, 4.2, 0.3), box(86, 15.8, 24.15, 2.5, 2.7, 0.9, 0.2)); },
-  wave: { stroke: [11, 18], time: [1.1, 1.32] }, refill: [8, 11, 5],
+  wave: { stroke: [11, 18], time: [1.1, 1.32] }, refill: [4.5, 11, 5],
   dares: [
     { id: 'curl', name: 'Make a wave curl over', how: 'Hold Wave for a big one when the water is calm. It goes over where the deep water ends.', why: 'Shallow water slows the foot of the wave, and the top runs on over it.', test: s => s.age - s.surge < 5 ? s.curls() / 25 : 0 },
     { id: 'surf', name: 'Surf the duck up the beach', how: 'Put it in the water in front of a wave. The wave has to leave it lying on the sand.', why: 'A wave carries what keeps up with it.', test: s => s.best(t => t.kind.id === 'duck' && t.rode && t.p[0] > BEACH && t.wet < 0.1 && !t.grabbed && t.speed < 3 ? s.held(t, 'surf') : 0) },
-    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. The water has to do it. If a thing you throw knocks it over, start over.', why: 'A cubic metre of water weighs a thousand kilograms.', test: s => s.struck(0) || s.age - s.surge > 8 ? 0 : clamp((24.6 - s.top(0)) / 3) },
+    { id: 'tower', name: 'Knock over the ice tower with a wave', how: 'Hold Wave for a big one. The water has to do it. If a thing you throw knocks it over, start over.', why: 'A cubic metre of water weighs a thousand kilograms.', test: s => s.struck(0) || s.burnt(0) || s.age - s.surge > 8 ? 0 : clamp((24.6 - s.top(0)) / 3) },
   ],
 };
 

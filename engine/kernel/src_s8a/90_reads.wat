@@ -1,4 +1,51 @@
-;; What the host reads: the picture's eight bytes a parcel, the heat that is owed, the numbers, and where each array lies.
+;; =====================================================================================================
+;; 90_reads.wat -- tier S8a, what the host reads.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Five readings for the page and the gate. For the picture each parcel is put into eight bytes: where it is, what
+;;   it is, how warm it is, how much air it has and how full its place is. The others are the heat that the books
+;;   cannot explain, which is 0, a free name for new ice, any number of the state, and the place of any array.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): the page draws and judges by these readings, and the gate finds its
+;;   way by them. The gate P2 holds w_at and w_num to the map, P3 holds the picture's bytes and the numbers of every
+;;   record, and P5 holds w_owed to a sum of its own.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly. w_owed
+;;   adds up what every holder has, takes off what the books say came, and finds 0.
+;;
+;; SPEC.    briefs/SPLASH.md, B7; the records and the books of B4.
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::look`; state.rs, `Splash::owed`; ice.rs, `Splash::free_label`;
+;;   wasm.rs, `w_num`. Bit for bit. w_at keeps the order of `w_at` there, and its places are those of map8a.mjs.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: look (0x604780), 8 bytes a parcel: x, y and z in 1/512 of a cell, two bytes each, and then two bytes,
+;;   from the low bit up: 2 bits the kind, 0 water, 1 ice of a piece, 2 steam, 3 loose ice; 5 bits the warmth; 5 bits
+;;   the air; 4 bits how full its place is.
+;;   Reads: px, pv, ph, pt, pk, pl, hq, mv, books, and the numbers of the state from 0x400 to 0x4a0.
+;;   Working room, 0x1d000 to 0x1d160: w_at lays the places of the 86 arrays there, four bytes each, and two times 0.
+;;
+;; CALLS.     $mover (10_sums.wat); $free_label (62_crack.wat).
+;; CALLED BY. none: the host calls them.
+;; EXPORTS.   w_look, w_owed, w_free, w_num, w_at.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (r_for_z, warmth, owed_no_steam, owed_all_things, look_fullness).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   A reading changes nothing of the state. It writes the picture's bytes or the working room and no more.
+;;   w_num and w_at keep the referee's order. v0 is number 22 and sz 23, though v0 stands after ppc in the memory.
+;;   w_num knows 39 numbers and w_at 86 arrays, and any other number gives 0. Numbers 14, 15, 22, 27 to 30 and 34 to
+;;   38 are f32, 16 is the f64 clock, and 18, the die, has no sign.
+;;   The picture's warmth, air and fullness are held to their ends first and then cut to whole numbers.
+;;   Four parcels go at once, and the last four can reach past the last parcel. look has room for them, since 98,304
+;;   is a multiple of four, and nobody reads them.
+;;   w_owed counts a thing only while it is there, with the heat it has gathered for steam.
+;;
+;; CONSTANTS. 512 parts of a cell: a place is under 126 cells and fits 16 bits. 200 K and 31/220 for a kelvin: the
+;;   warmth runs from 200 to 420 K in 31 steps. 31: the most of 5 bits. 12: a full place, and 15 the most of 4 bits.
+;; =====================================================================================================
 
 ;; what the picture and the game read of a parcel, at 0x604780: its place in 1/512 cell, and its kind, warmth, air and fullness in one
 ;; number. Four parcels at a time; the last four can reach past the last parcel, where nobody looks. How many
@@ -57,11 +104,11 @@
   ;; the parcels: px pv ph pt pk pl. The cells: fu fv fw cc, wu wv ww wc, gu gv gw wn, su sv sw iu iv iw
   (v128.store (i32.const 0x1d000) (v128.const i32x4 0x214000 0x394140 0x514280 0x5743c0)) (v128.store (i32.const 0x1d010) (v128.const i32x4 0x5d4500 0x5ec640 0xed57c0 0x1055900)) (v128.store (i32.const 0x1d020) (v128.const i32x4 0x11d5a40 0xbd5680 0x2e58600 0x2f18740))
   (v128.store (i32.const 0x1d030) (v128.const i32x4 0x2fd8880 0x30989c0 0x3158b00 0x3218c40)) (v128.store (i32.const 0x1d040) (v128.const i32x4 0x32d8d80 0xab5040 0x1655e00 0x1715f40)) (v128.store (i32.const 0x1d050) (v128.const i32x4 0x17d6080 0x3398ec0 0x3459000 0x3519140))
-  ;; ty lc ln nm, kx ky kz ax ay az dg di, p e, ma mb mc du vu
+  ;; ty lc ln nm, kx ky kz ax ay az dg di, p e, ma mb mc du vu, hq hs cn, ts ex up un
   (v128.store (i32.const 0x1d060) (v128.const i32x4 0xae5180 0xb152c0 0xb45400 0xb75540)) (v128.store (i32.const 0x1d070) (v128.const i32x4 0x18961c0 0x1956300 0x1a16440 0x1ad6580)) (v128.store (i32.const 0x1d080) (v128.const i32x4 0x1b966c0 0x1c56800 0x1d16940 0x1dd6a80))
   (v128.store (i32.const 0x1d090) (v128.const i32x4 0x1e96bc0 0x1f56d00 0x2317340 0x23d7480)) (v128.store (i32.const 0x1d0a0) (v128.const i32x4 0x24975c0 0x2557700 0x2617840 0x26d7980)) (v128.store (i32.const 0x1d0b0) (v128.const i32x4 0x2797ac0 0x2857c00 0x2917d40 0x29d7e80))
   (v128.store (i32.const 0x1d0c0) (v128.const i32x4 0x2a97fc0 0x2b58100 0x2c18240 0x2cd8380)) (v128.store (i32.const 0x1d0d0) (v128.const i32x4 0x2d984c0 0x1355b80 0x36993c0 0x3759500)) (v128.store (i32.const 0x1d0e0) (v128.const i32x4 0x35d9280 0x14d5cc0 0x3819640 0x38d9780))
-  ;; vu's last, hq hs cn, ts ex up un, rl rr al ar, rows blocks jv ji, hits pairs blows mv, world tools law books, look shapes r z, s q ul ur, hl hr
+  ;; rl rr al ar, rows blocks jv ji, hits pairs blows mv, world tools law books, look shapes r z, s q ul ur, hl hr
   (v128.store (i32.const 0x1d0f0) (v128.const i32x4 0x24000 0x28000 0x2c000 0x30000)) (v128.store (i32.const 0x1d100) (v128.const i32x4 0x44000 0x64000 0x114000 0x94000)) (v128.store (i32.const 0x1d110) (v128.const i32x4 0x10000 0x1a000 0xc00 0x8000))
   (v128.store (i32.const 0x1d120) (v128.const i32x4 0x900 0x600 0x4c0 0x580)) (v128.store (i32.const 0x1d130) (v128.const i32x4 0x604780 0xe000 0x2016e40 0x20d6f80)) (v128.store (i32.const 0x1d140) (v128.const i32x4 0x21970c0 0x2257200 0x34000 0x38000)) (v128.store (i32.const 0x1d150) (v128.const i32x4 0x3c000 0x40000 0 0))
   (i32.load offset=0x1d000 (i32.shl (local.get $k) (i32.const 2))))

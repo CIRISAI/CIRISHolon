@@ -1,9 +1,64 @@
-;; Call 14, on every second step and for two. Heat goes between cells, to the air, between the parcels of a cell, and
-;; through the skins of things. A cell's place is counted in bytes here, four a cell. What one takes another gives, in
-;; whole numbers, so sums of heat may come in any order; what a thing gives goes by the order of its parcels.
-;; Working room: 0x1d000 four numbers at a time; 0x1d000 + 1024 b the parcels that wait at thing b (1 to 24);
-;; 0x1d3e0 the first row that a parcel lies in, and the last; 0x1d3f0 one, if a parcel near a thing held more than water can;
-;; 0x23400 + 64 b of thing b: 0 the end of its list, 4 its temperature, 8 and 12 what it gives ice and water, 16 its film.
+;; =====================================================================================================
+;; 64_warm.wat -- tier S8a, call 14, heat goes round.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Heat goes from what is warm to what is cold: between cells, among the parcels of a cell, between a cell and the
+;;   air at its open sides, between a thing and the water, the ice and the air round it, and from steam to what it is
+;;   in. A tool warms or cools the parcels in reach. Heat is counted in whole numbers, so what one gives another gets.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): water and things have temperatures, and spots heat or cool. The gate
+;;   P3 holds its bits and P4 what it changed; P5 adds all the heat up again and finds none owed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly.
+;;   $warm_tools, $warm_cells, $warm_share, $warm_parcels, $warm_skin and $warm_air hand heat on in whole numbers.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 14, and the boil's curve after its table; a parcel's temperature of B4; of B3
+;;   the laws 5, 6, 13 to 18, 27, 28 and 33, and 7 to 11 through the numbers made of them.
+;; REFEREE. holon-splash-ref/src/heat.rs, `Splash::warm`, `boil`, `film`; and, written out, body.rs, `Splash::gap`,
+;;   state.rs, `temp` and `thing_temp`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: ph; pt, the place of a parcel's cell until $warm_parcels comes by, then its temperature after the tools;
+;;   cn and ts, how many parcels of water and ice a cell has and their mean temperature; hl and hr, the stretch of
+;;   each row that holds heat; hq, the heat that waits in a cell; hs, what each of its parcels gets; hot (0x428); the
+;;   books' air and tool (0x590, 0x598); of a thing its heat (208), what it has gathered for steam (216), its fizz
+;;   (252), set to 0, and the votes of its skin (288). Reads: px, pk, pl, ty, nm, tools, shapes, mv, law, the boil's
+;;   table (0x700); n, nx, ny, nz, sz, frame, lm, lv, hb, ici, icw, ics.
+;;   Working room, 0x1d000 to 0x23a40. A cell's place is counted in bytes here, four a cell.
+;;     0x1d000 four temperatures, later four cells' places; 0x1d010 what the four parcels get from the mean of their
+;;     cell; 0x1d020 their heat with that and the cell's share
+;;     0x1d3e0 the first row with parcels, 0x1d3e4 the last; 0x1d3f0 1, if one near a thing held more than water can
+;;     0x1d000 + 1024 b the parcels that wait at thing b (1 to 24), 256 numbers at most
+;;     0x23400 + 64 b of thing b: 0 the end of its list, 4 its temperature, 8 and 12 what it gives ice and water for a
+;;     kelvin, 16 its film, the share of its heat that goes to steam
+;;
+;; CALLS.     $clamp, $mover (10_sums.wat).
+;; CALLED BY. 99_calls.wat: $c_warm.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (lost_thing, row_end, left_pays, old_heat, air_sign,
+;;            last_tool_warms, last_thing_air, last_thing_skin, slanting_skin, boil_beside, dry_rows, still_hot,
+;;            cold_share, heat_of_none, first_alone).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   It works where the count of steps is even, and for two steps. The order: tools, cells and air, shares, parcels
+;;   with the skins of things, things to the air. A tool sees what the tool before it left.
+;;   A temperature is law 5 and three slopes, added in their order; a cell's are added in the order of its parcels.
+;;   Each amount is cut to a whole number once, taken here and given there, so sums of heat come in any order.
+;;   The lower of two cells works out their trade, so all that a cell gets is there when its turn ends, and is shared
+;;   out in the same sweep. In a cell without parcels hs keeps its old number. Lanes past the last parcel lay nothing
+;;   in a cell and keep their heat. hot is 1 where water or ice ends with more heat than water can hold, else 0.
+;;   A thing trades with its parcels in their order, at its temperature of that moment, heat over capacity in f64. A
+;;   full list is worked off at once and keeps that order. What it gives the air goes by its temperature before that.
+;;
+;; CONSTANTS. 256 counts to a J/kg. 0.6: a tool gives that share less at the rim of its reach; and the most of a
+;;   skin's heat that goes to steam, from none at 60 K over the boil up to that 140 K higher. 0.8 cells: how far from
+;;   its skin a thing trades. 250,000,000 counts: the most that a cell gives a parcel at once, or takes. 1e9 cells: a
+;;   gap wider than any. 2^21: added to a cell's number it leaves the place in bytes in an f32's last bits.
+;; =====================================================================================================
 
 ;; how much faster than still water a skin gives heat, $s over the boil: straight lines between the points of the table
 (func $warm_boil (param $s f32) (result f32) (local $k i32)
@@ -369,6 +424,8 @@
     (br_if $next (i32.lt_u (local.tee $b (i32.add (local.get $b) (i32.const 1))) (i32.const 25))))
   (i64.store (i32.const 0x590) (i64.add (i64.load (i32.const 0x590)) (local.get $sum))))
 
+;; call 14, on every second step and for two steps of $dt seconds: the tools; the cells and the air; the parcels, with
+;; the things that have some at their skin; and last what the things give the air
 (func $c_warm (param $dt f32) (local $hdt f32) (local $some i32)
   (if (i32.and (i32.load (i32.const 0x448)) (i32.const 1)) (then (return)))
   (local.set $dt (f32.add (local.get $dt) (local.get $dt))) (local.set $hdt (f32.mul (local.get $dt) (f32.const 256)))

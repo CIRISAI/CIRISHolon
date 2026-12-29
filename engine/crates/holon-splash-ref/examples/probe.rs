@@ -1,4 +1,4 @@
-//! Numbers about the water that the referee gives: `probe still|arch|curl ...`.
+//! Numbers about the water that the referee gives: `probe still|curl ...`.
 use holon_splash_ref::{script, *};
 fn load(path: &str, mut each: impl FnMut(&mut Splash, &str)) { let t = std::fs::read_to_string(path).unwrap(); let mut s = None; for l in t.lines() { let l = l.split('#').next().unwrap().trim(); if l.is_empty() || l.starts_with("cam") { continue; } if l == "shot" || l == "say" { each(s.as_mut().unwrap(), l); continue; } if let Some(k) = l.strip_prefix("go ") { for _ in 0..k.trim().parse::<f32>().unwrap() as usize { let w: &mut Splash = s.as_mut().unwrap(); w.step(1. / 60.); each(w, "step"); } } else { script::run(&mut s, l).expect(l); } } }
 fn main() {

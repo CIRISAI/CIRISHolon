@@ -1,5 +1,63 @@
-;; Call 13. Steam: a bubble in water rises with it, a cloud climbs and thins, and leaves through the top. Four parcels at once,
-;; a number a lane; whether one is in water or in air is a mask and no branch, for the two lie mixed.
+;; =====================================================================================================
+;; 63_puffs.wat -- tier S8a, call 13, the steam climbs and leaves.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   A parcel of steam in water is a bubble: the water carries it along and it climbs. A parcel of steam in air is a
+;;   piece of cloud, and it climbs on its own. The die tosses each of them a little, so a cloud thins as it climbs. A
+;;   closed side turns steam back. At an open side, and always at the top, it leaves the world and is counted.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): hot things boil the water at their skin, and what has boiled climbs
+;;   and goes. The gate P3 holds its bits, P4 what it changed, and P5 the count of the parcels that left.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly. $c_puffs
+;;   hands each parcel that leaves to the count of the sky, and $take hands its heat to the account of what went out.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 13; the die of B1, laws 24 to 26 of B3, the pull to a middle of B5.
+;; REFEREE. holon-splash-ref/src/heat.rs, `Splash::puffs`; `pull_at` and `rnd` of state.rs, written out. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: px and pv of the parcels of steam (the fourth number of px is a bubble's room in water and 0 in air, that
+;;   of pv is 0); rng; n_sky of the books (0x5b8). Through $take also n, the books' out and all six arrays of parcels.
+;;   Reads: pk, ty, the first number of fu, fv and fw; n, nsteam, nx, ny, nz, sz, closed, gs, the pull; laws 24 to 26.
+;;   Working room, 0x1d000 to 0x1d310, sixteen bytes a place. $puffs_fixed lays one number four times over at each:
+;;     0x1d000 the step, 0x1d010 nx, 0x1d020 sz, 0x1d030 2^23, 0x1d040 the 23 bits under it
+;;     0x1d050 the share of its way that steam in air goes, 0x1d060 the bits in which the share in water differs
+;;     0x1d070 how hard steam in air is tossed, 0x1d080 the bits in which that differs in water
+;;     0x1d090 2^-24, 0x1d0a0 a half, 0x1d0b0 a bubble's room
+;;     0x1d0c0 the low sides, 0x1d0d0, 0x1d0e0 and 0x1d0f0 the high sides of x, y and z
+;;     0x1d100 to 0x1d140 a mask for each of -x +x -y +y -z, all ones where it is open; 0x1d150 is free
+;;     0x1d160 the planet's size, 0x1d170 its pull with the sign turned, 0x1d180 that times the size twice
+;;     0x1d190 a thousandth, 0x1d1a0 the slope of a cloud's climb, 0x1d1b0 -1, 0x1d1c0 1, 0x1d1d0 4, 0x1d1e0 -0.3
+;;     0x1d1f0 how fast a bubble climbs, 0x1d200 how fast a cloud does
+;;     0x1d210 to 0x1d230 a bubble's climb along x, y and z in an even pull, 0x1d240 to 0x1d260 a cloud's
+;;     0x1d270 the kind of a cell of water; 0x1d280 to 0x1d2f0 are free
+;;   0x1d300 where the four parcels at work stand, four bytes each: sixteen times their number.
+;;
+;; CALLS.     $xyz, $mx, $len3 (10_sums.wat); $take (20_setup.wat).
+;; CALLED BY. 99_calls.wat: $c_puffs.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (passed_over, rates_swapped, die_place, side_steam, no_planet).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   Steam goes in the order of its parcels, four at once, a lane each. Water or air is a mask and no branch: they lie
+;;   mixed. The die throws three numbers for each, x first, and also for one that leaves. What it threw for lanes
+;;   after that one, or without a parcel, does not count: the die is set back to where the last one done left it.
+;;   Of the four only those before the first that leaves are stored. The last parcel of all takes the place of the one
+;;   that left and is looked at next. A lane without a parcel holds the first of the four again and is never stored.
+;;   A new speed is the old one and its way to the wanted one, then the toss. The place goes on by the new speed.
+;;   The top lets steam out even where it is closed. Kinds are read sixteen at a time: past the last parcel old ones
+;;   stand, and the search ends there. Where call 0 counted no steam nothing is done.
+;;
+;; CONSTANTS. 2.5 and 12 a second: how fast steam comes to the speed it wants, in air and in water, the whole way at
+;;   most. 54 and 84 cells a second squared: the toss, times the die less a half. 13, 17 and 5: the die's shifts. 2.01
+;;   cells: where a side stands, from the grid's end. 0.3: a closed side turns the speed across it back with that
+;;   share of its size. 4 cells, 1/6 and -0.3: over a planet a cloud's climb is whole up to 4 cells, 0 at 10, and
+;;   turned round to 0.3 of itself at most. 0.001: the least length that is divided by.
+;; =====================================================================================================
 
 ;; what is the same for all of them, four times over, laid down from 0x1d000 on so that the loop works nothing out again
 (func $puffs_fixed (param $dt f32) (local $k v128) (local $g v128) (local $big f32) (local $gs f32) (local $s i32)
@@ -28,6 +86,8 @@
   (local.set $k (f32x4.mul (local.get $g) (v128.load (i32.const 0x1d1f0)))) (v128.store (i32.const 0x1d210) (f32x4.splat (f32x4.extract_lane 0 (local.get $k)))) (v128.store (i32.const 0x1d220) (f32x4.splat (f32x4.extract_lane 1 (local.get $k)))) (v128.store (i32.const 0x1d230) (f32x4.splat (f32x4.extract_lane 2 (local.get $k))))
   (local.set $k (f32x4.mul (local.get $g) (v128.load (i32.const 0x1d200)))) (v128.store (i32.const 0x1d240) (f32x4.splat (f32x4.extract_lane 0 (local.get $k)))) (v128.store (i32.const 0x1d250) (f32x4.splat (f32x4.extract_lane 1 (local.get $k)))) (v128.store (i32.const 0x1d260) (f32x4.splat (f32x4.extract_lane 2 (local.get $k)))))
 
+;; call 13, for a step of $dt seconds: each parcel of steam gets its new speed and place, four at a time in their
+;; order. One that passes an open side or the top is taken out, and the parcel put in its place is next
 (func $c_puffs (param $dt f32)
   (local $n i32) (local $i i32) (local $a i32) (local $k i32) (local $to i32) (local $planet i32) (local $p0 i32) (local $p1 i32) (local $p2 i32) (local $p3 i32) (local $c0 i32) (local $c1 i32) (local $c2 i32) (local $c3 i32) (local $r i32) (local $r0 i32) (local $r1 i32) (local $r2 i32)
   (local $x v128) (local $y v128) (local $z v128) (local $u v128) (local $v v128) (local $w v128) (local $jx v128) (local $jy v128) (local $jz v128) (local $a0 v128) (local $a1 v128) (local $a2 v128) (local $a3 v128) (local $l v128) (local $d v128) (local $wet v128) (local $rate v128) (local $stir v128)

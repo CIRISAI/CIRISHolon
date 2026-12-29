@@ -23,7 +23,7 @@ const BOUNDS: [(&str, i64); 8] = [
     ("parcels", NPMAX as i64),
     ("covered faces", JMAX as i64),
     ("meetings", HMAX as i64),
-    ("corners of ice that meet", QMAX as i64),
+    ("meetings of pieces of ice", QMAX as i64),
     ("blows", BMAX as i64),
     ("solids of the world", WMAX as i64),
     ("things", ICE0 as i64 - 1),

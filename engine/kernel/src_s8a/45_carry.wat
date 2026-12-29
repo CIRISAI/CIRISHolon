@@ -1,21 +1,67 @@
-;; Call 10. Every free parcel is carried: water, and ice of no piece. It takes the change that the step made to the water's speed
-;; where it is, and a little of that speed itself; then it goes, half a step with the water, and with the speed found there the
-;; whole step from where it stood. Things, ice, the still world and the sides push out what came into them.
+;; =====================================================================================================
+;; 45_carry.wat -- tier S8a, call 10, the parcels go.
+;; =====================================================================================================
 ;;
-;; The referee takes one parcel after the other. None reads what another wrote, so four go side by side here, lane by lane, and
-;; sixty-four go through six short passes one after the other. What the passes hand on stands in a record of 448 bytes for four
-;; parcels, sixteen bytes a number, the first record at 0x1de00:
-;;   0 x, y, z and air as they came   64 how far into the cell and into the cell of middles, along x, y, z
-;;   160 the first cell of the middles (times 16), of the faces across x, y, z (times 8)
-;;   224, 288, 352 for the faces across x, y, z: speed and change at the lower and the upper face, a row a parcel
-;;   416 how full it is there   432 the speed squared
-;; and later in the same room
-;;   64 the new place before the sides, 112 its cell
-;;   224, 288, 352 for x, y, z: the seat half a step on (two numbers), the new speed, the first cell of its faces (times 4)
-;; Before the records: numbers for four lanes at 0x1d000, where parcels brought together came from at 0x1d180, the list of those
-;; taken one by one at 0x1d2c0, the parcels brought together at 0x1d600. After them: how far each thing reaches at 0x1fa00, and at 0x1fc00
-;; the stretches of records that go through the water.
+;; WHAT IT IS (in plain words).
+;;   Every free parcel is carried: water, and ice of no piece. It takes the change that the step made to the water's
+;;   speed where it is, and a little of that speed itself. Then it goes half a step with the water, and with the speed
+;;   found there the whole step from where it stood. One that is alone in the air falls freely. Things, ice, the still
+;;   world and closed sides push out what came into them, and what reaches an open side is gone.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): parcels carry the water, and this call moves them. The gate P3 holds
+;;   its bits and the speed of the fastest, P4 what it changed, and P5 the count of the parcels that left.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly.
+;;   $carry_gone hands each parcel that leaves to the books' count, and $take hands its heat to what went out.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 10; laws 0, 20 to 22 and 29 of B3, the pull of B5, the books of B7.
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::carry`, `Splash::off_ice`, `seat`, `get2`, `get1`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: px, pv, vmax, the books' n_lost; by $take: n, the books' out, all six parcel arrays. Reads: cc, fu to fw,
+;;   vu0 to vu2, nm, wn, lc, pk, pl, mv, shapes, world, nworld, law, pull, gs, nx to sz, closed, the global $near.
+;;   Working room, 0x1d000 to 0x1fc44, sixteen bytes a number up to 0x1d180:
+;;     0x1d000 as f32 nx and sz times 8, both times 4, both alone; 0x1d060 as i32 both times 8, both times 4
+;;     0x1d0a0 the step, half of it, law 0, one less that, laws 21, 20 and 22; 0x1d110 is free
+;;     0x1d120 the lower ends, 0x1d130 the upper, 0x1d140 and 0x1d150 those of the shut sides, an open one at infinity
+;;     0x1d160 two sums put down and never read; 0x1d2c0 the list of those taken one by one, 192 of four bytes at most
+;;     0x1d180 as i32 the numbers of parcels brought together, times 16; 0x1d600 their places, 0x1da00 speeds, 64 each
+;;     0x1de00 sixteen records of 448 bytes for four parcels each, sixteen bytes a number:
+;;       0 x, y, z and air as they came; 64 how far into the cell and into the cell of middles, along x, y, z
+;;       160 the first cell of the middles (times 16), of the faces across x, y, z (times 8)
+;;       224, 288, 352 for the faces across x, y, z: speed and change at the lower and the upper face, a row a parcel
+;;       416 how full it is; 432 the speed squared. Later: 48 the new air; 64 the new place before the sides; 112 its
+;;       cell; 224, 288, 352 for x, y, z the seat half a step on (two), the new speed, its faces' first cell (times 4)
+;;     0x1fa00 by its number a thing's middle and its reach squared; 0x1fc00 the stretches through water, two i32 each
+;;
+;; CALLS.     $mover, $dot3, $len3, $mx, $cell, $gap, $way, $scale3, $speed_at, $mn, $part_gap, $part_way
+;;            (10_sums.wat); $take (20_setup.wat).
+;; CALLED BY. 99_calls.wat: $c_carry.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (carry_faces_y, carry_last_parcel, froth_order, spray_falls_up,
+;;            second_thing, gone_passes_over, no_clean_turn).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   No parcel reads what another wrote, so four go at once. Sums keep the referee's order: middles by rows, lower end
+;;   first; faces, in pass two, from a zero, whose sign counts in a speed. A place stays 2.01 from the ends, so its
+;;   cells are there. The tests for the list let too many through, never too few. $carry_near weighs each again from
+;;   its record, so one listed twice comes out the same: the cell's two things, ice, still world, sides, the drag
+;;   where still world or a shut side held it, the top speed. The cell is that of the place before any push, held
+;;   between the sides. At an open side all but steam go, and who fills the place of one that left is looked at too.
+;;
+;; CONSTANTS. In cells: 0.5 from face to middle; 2.01 the ends of a place, 0.01 before them (2.02) an open one takes;
+;;   0.1 and 0.05 the skins of thing and still world, 0.12 and 0.07 for the list; 0.3 the most ice pushes; 1e9 no end;
+;;   300 a second the top speed. Shares: 0.05 the least room, ice or slope; from 0.95 full 0.25 of the froth; ice over
+;;   0.55 pushes to 0.5, by a slope of 0.4 at least; a film keeps 0.92 of its speed, ice 0.75. 1e-3: the least way to
+;;   a middle that pulls, the most a clean turn is off. 1.003 lengthens a reach. 2^23: its last bits count cells.
+;; =====================================================================================================
 
+;; call 10, a step of $dt seconds. Up to sixty-four parcels at a time go through six passes: the seats, what the cells
+;; around them hold, the change, the whole step, the sides, who touches something. Who does, who is too fast, and a
+;; film or loose ice past a shut side are then taken one by one. Last come vmax and, for open sides, $carry_gone
 (func $c_carry (param $dt f32)
   (local $nn i32) (local $nx i32) (local $sz i32) (local $b i32) (local $many i32) (local $odd i32) (local $mask i32) (local $near i32) (local $px i32) (local $pv i32) (local $at i32) (local $av i32) (local $g i32) (local $end i32) (local $c i32) (local $j i32) (local $r i32) (local $i0 i32) (local $i1 i32) (local $i2 i32) (local $i3 i32) (local $x4 i32) (local $z4 i32) (local $zx4 i32) (local $x8 i32) (local $z8 i32) (local $x16 i32) (local $z16 i32) (local $zx16 i32) (local $way i32) (local $from i32) (local $to i32) (local $spray i32) (local $reach i32)
   (local $one v128) (local $half v128) (local $step v128) (local $fast v128) (local $thin v128) (local $vmax v128) (local $r0 v128) (local $r1 v128) (local $r2 v128) (local $r3 v128) (local $t v128) (local $s v128) (local $e v128) (local $f v128) (local $p v128) (local $q v128) (local $x v128) (local $y v128) (local $z v128) (local $a v128) (local $m v128) (local $n v128) (local $dd v128) (local $ix v128) (local $iy v128) (local $iz v128) (local $mx v128) (local $my v128) (local $mz v128) (local $vx v128) (local $vy v128) (local $vz v128) (local $ey v128) (local $ez v128) (local $dy v128) (local $dz v128) (local $fx v128) (local $fy v128) (local $fz v128) (local $gx v128) (local $gy v128) (local $gz v128) (local $w0 v128) (local $w1 v128) (local $w2 v128) (local $w3 v128) (local $l1 v128) (local $h1 v128)
@@ -42,7 +88,7 @@
     (block $full (loop $sixteen
       (br_if $full (i32.gt_s (i32.add (local.get $b) (i32.const 16)) (local.get $nn))) (br_if $full (i32.eqz (i8x16.all_true (i8x16.eq (v128.load offset=0x5d4500 (local.get $b)) (v128.const i8x16 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1)))))
       (local.set $b (i32.add (local.get $b) (i32.const 16))) (br_if $sixteen (i32.lt_u (local.tee $many (i32.add (local.get $many) (i32.const 16))) (i32.const 64)))))
-    ;; where steam or pieces lie between, and at the end, those that go by themselves are brought together first
+    ;; where anything but water lies between, and at the end, those that go by themselves are brought together first
     (if (i32.eqz (local.get $many)) (then
       (local.set $odd (i32.const 1)) (local.set $px (i32.const 0x1d600)) (local.set $pv (i32.const 0x1da00))
       (loop $sixteen
@@ -80,7 +126,7 @@
       (local.set $t (i32x4.sub (local.get $t) (v128.and (local.get $mx) (v128.const i32x4 8 8 8 8)))) (v128.store offset=0x1dec0 (local.get $g) (i32x4.add (local.get $t) (local.get $my))) (v128.store offset=0x1ded0 (local.get $g) (i32x4.add (local.get $t) (local.get $mz))) (v128.store offset=0x1dea0 (local.get $g) (i32x4.add (local.get $t) (local.get $t)))
       (local.set $at (i32.add (local.get $at) (i32.const 64))) (br_if $seat (i32.lt_u (local.tee $g (i32.add (local.get $g) (i32.const 448))) (local.get $end))))
     ;; the way through the water, the next three passes, is taken in stretches of records. Most often there is one, all of them; but
-    ;; behind sixty-four with spray in them, the spray is looked for and cut out
+    ;; in the first sixty-four, and behind sixty-four with four of spray side by side, the spray is looked for and cut out
     (i32.store (i32.const 0x1fc00) (i32.const 0)) (i32.store (i32.const 0x1fc04) (local.get $end)) (i32.store (i32.const 0x1fc08) (local.get $end)) (local.set $way (i32.const 0x1fc00)) (local.set $thin (v128.load32_splat (i32.const 0x534)))
     (if (local.get $spray) (then (call $carry_spray (local.get $end) (local.get $pv))))
     (block $air (loop $stretch (local.set $from (i32.load (local.get $way))) (local.set $to (i32.load offset=4 (local.get $way))) (local.set $way (i32.add (local.get $way) (i32.const 8))) (br_if $air (i32.ge_u (local.get $from) (local.get $end)))
@@ -350,7 +396,7 @@
     (br_if $next (i32.lt_u (local.tee $g (i32.add (local.get $g) (i32.const 448))) (local.get $end))))
   (local.get $spray))
 ;; The list of those taken one by one, a lane's address in the records each. The first on it: who came past a shut side and is
-;; alone, or loose ice. $odd says that there may be ice.
+;; alone, or loose ice. $odd: there can be ice among them.
 (func $carry_held (param $end i32) (param $odd i32) (result i32) (local $g i32) (local $i i32) (local $k i32) (local $p i32) (local $near i32)
   (loop $next
     (local.set $k (i32x4.bitmask (v128.or (v128.or (v128.or (f32x4.lt (v128.load offset=0x1de40 (local.get $g)) (v128.load32_splat (i32.const 0x1d140))) (f32x4.gt (v128.load offset=0x1de40 (local.get $g)) (v128.load32_splat (i32.const 0x1d150)))) (v128.or (f32x4.lt (v128.load offset=0x1de50 (local.get $g)) (v128.load32_splat (i32.const 0x1d144))) (f32x4.gt (v128.load offset=0x1de50 (local.get $g)) (v128.load32_splat (i32.const 0x1d154))))) (v128.or (f32x4.lt (v128.load offset=0x1de60 (local.get $g)) (v128.load32_splat (i32.const 0x1d148))) (f32x4.gt (v128.load offset=0x1de60 (local.get $g)) (v128.load32_splat (i32.const 0x1d158)))))))
@@ -391,7 +437,7 @@
         (local.set $r (f32.add (f32.mul (f32.mul (local.get $r) (f32.load offset=172 (local.get $m))) (f32.const 1.003)) (f32.const 0.12)))))))
     (v128.store offset=0x1fa00 (i32.shl (local.get $b) (i32.const 4)) (f32x4.replace_lane 3 (v128.load (local.get $m)) (f32.mul (local.get $r) (local.get $r))))
     (br_if $thing (i32.lt_u (local.tee $b (i32.add (local.get $b) (i32.const 1))) (i32.const 25)))))
-;; lanes that may be nearer than $far to one of the parts from $p up to $e. No part is taken smaller than it is
+;; the lanes that can be nearer than $far to one of the parts from $p up to $e. No part is taken smaller than it is
 (func $carry_in (param $p i32) (param $e i32) (param $x v128) (param $y v128) (param $z v128) (param $far v128) (result v128)
   (local $k i32) (local $u v128) (local $v v128) (local $w v128) (local $r v128) (local $in v128)
   (block $out (loop $part (br_if $out (i32.ge_u (local.get $p) (local.get $e)))
@@ -516,7 +562,7 @@
     (local.set $x (f32x4.lt (local.get $q) (v128.load (i32.const 0x1d140)))) (local.set $y (f32x4.gt (local.get $q) (v128.load (i32.const 0x1d150)))) (local.set $hold (i32.or (local.get $hold) (v128.any_true (v128.or (local.get $x) (local.get $y)))))
     (local.set $v (f32x4.pmin (f32x4.pmax (local.get $v) (v128.andnot (v128.const f32x4 -inf -inf -inf -inf) (local.get $x))) (v128.andnot (v128.const f32x4 inf inf inf inf) (local.get $y))))
     (local.set $q (f32x4.pmin (f32x4.pmax (local.get $q) (v128.load (i32.const 0x1d120))) (v128.load (i32.const 0x1d130))))
-    ;; a thin film drags on what it lies on, and loose ice more; nothing is faster than the grid can follow
+    ;; a thin film drags on the still world and on a shut side, and loose ice more; nothing is faster than the grid can follow
     (if (i32.and (local.get $hold) (i32.or (f32.lt (local.get $nd) (f32.load (i32.const 0x534))) (local.get $ice))) (then (local.set $v (call $scale3 (local.get $v) (select (f32.const 0.75) (f32.const 0.92) (local.get $ice))))))
     (local.set $r (call $dot3 (local.get $v) (local.get $v)))
     (if (f32.gt (local.get $r) (f32.const 90000)) (then (local.set $v (call $scale3 (local.get $v) (f32.div (f32.const 300) (f32.sqrt (local.get $r))))) (local.set $r (call $dot3 (local.get $v) (local.get $v)))))

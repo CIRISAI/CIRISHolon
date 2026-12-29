@@ -1,6 +1,63 @@
-;; The pressure's solve, for calls 6 and 7. The water's cells lie in blocks of four side by side whose first is a multiple of
-;; four, so one v128 holds a block. An index $i is a cell's number times four, the same for every array of f32. The list of
-;; blocks starts at 0x64000 and ends at $end; the helpers are called only where it is not empty.
+;; =====================================================================================================
+;; 40_solve.wat -- tier S8a, the solve for the pressure, of calls 6 and 7.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Water keeps its volume when as much flows into each of its cells as out of it, and a pressure in every cell sees
+;;   to that. This fragment finds all these pressures together. It starts from a guess, sees what is still wrong in
+;;   each cell, changes all the pressures at once to mend that, and goes round again until little is wrong, its rounds
+;;   are used up, or a further change would hardly move any water. In call 6 the things and the ice in the water give
+;;   way too when they are pressed, and every round counts that. Call 7 leaves them out.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): one equation for the pressure holds the water, the things and the ice
+;;   together, and a second one of its kind keeps the volume of the water. Both are solved here. The gate P3 holds the
+;;   bits and the rounds that each took, and P4 what the two calls changed. The scripts shut.1 and shut.2 hold the
+;;   world in which one step of the second solve once had no end.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, calls 6 and 7 and "When a solve stops"; B1, a sum over the cells of water.
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::solve`, `Splash::times`, `Splash::dot4`, `through`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: r, what is left of the right side; s, the way that the answer goes; q, the table times s; the answer at
+;;   $x, which is p for call 6 and e for call 7; res, the sum of the squares in r when it last looked; of a mover with
+;;   a covered face its push and its turning, and then the speed and the spin that they give it (bytes 256 and 272).
+;;   Reads: blocks, nblocks, cells, nx, sz; dg, ax, ay, az, the table of call 5, and di, one over its diagonal with
+;;   the give of the movers counted in; ji, jv, njv, the covered faces; of a mover one over its mass (28), one over
+;;   its inertia (112), and the speed and the spin that stand at $at.
+;;   Working room: none of 0x1d000 to 0x24000. No pin holds r, s and q. z has its place in the map and is the
+;;   referee's: here r times di is made where it is needed and never stored. The water's cells lie in blocks of four
+;;   side by side whose first is a multiple of four, so one v128 holds a block. An index $i is a cell's number times
+;;   four, the same for every array of f32. The list of blocks starts at 0x64000 and ends at $end.
+;;
+;; CALLS.     $mover, $scale3, $xyz, $tab (10_sums.wat).
+;; CALLED BY. 41_press.wat: $solve_give, $solve, $solve_gather, $solve_who; 42_volume.wat: $solve.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (four_sums, give_sign, no_guard, old_rest).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   A sum over the water is four sums, one a lane, over the blocks in the order of their list. Then lanes 0 and 1 are
+;;   added, lanes 2 and 3, and the two. The table times s begins with the cell itself and takes off the six beside it
+;;   one by one: x under, x over, y under, y over, z under, z over. The covered faces go in the order of their list,
+;;   and what the movers give comes into q when the whole table is done.
+;;   s is 0 in every cell before a solve and after it, for the table reads it beside the water too. Without $warm the
+;;   answer at $x is 0 before the solve begins: it is not cleared here.
+;;   A covered face names cell 0 on a side without water. s and the answer are read there and stay 0. What r and q
+;;   gather there nobody reads.
+;;   The answer's move waits for the next round or for the end. The pass that makes it then puts the next s in place.
+;;   A way that is turned down moves nothing. The solve goes on only where r z is over 0 and s q over its bar. A NaN
+;;   is over nothing, so it ends the solve too. res is stored before either is asked.
+;;   Where no cell holds water $solve leaves at once. Its helpers go round once before they look, so they are called
+;;   only where their list holds something: $solve_who and $solve_gather alone bear an empty one.
+;;
+;; CONSTANTS. 0.1, a share: over the square of the most rounds it is the least give of a way against what the diagonal
+;;   alone would give. -1: the sign with which q takes the movers' give, so that it gains below a covered face and
+;;   loses above.
+;; =====================================================================================================
 
 ;; the four lanes of a sum of products, in the referee's order
 (func $solve_add (param $v v128) (result f32)
@@ -144,7 +201,8 @@
 ;; same pass.
 ;; It stops too where the table gives s less than a tenth over the square of $max of what the diagonal alone would give: so many
 ;; rounds cannot settle so soft a direction, and in water shut in on all sides the step along it has no end. sd is the
-;; diagonal's share of s by its own rule: that of z, and g squared of the last one's.
+;; diagonal's share of s by its own rule: that of z, and g squared of the last one's. And it stops where the sum of r times z is
+;; not over 0, as a number that is none is not.
 (func $solve (param $x i32) (param $max i32) (param $tol f32) (param $movers i32) (param $warm i32) (result i32)
   (local $end i32) (local $it i32) (local $owed i32) (local $who i64) (local $v v128) (local $lim f32) (local $rz f32) (local $rr f32) (local $sq f32) (local $a f32) (local $g f32) (local $sd f32) (local $least f32)
   ;; no water: nothing is left before it begins

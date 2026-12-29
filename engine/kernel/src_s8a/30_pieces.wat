@@ -1,7 +1,63 @@
-;; Call 0. The motion of each piece of ice is what its parcels and the things frozen into it hold; then the pull on all.
-;; What piece b holds, f64 two by two, 128 bytes at 0x1d000 + 128 b: 0 x y, 16 z w, 32 u v, 48 xx yy, 64 xy yz, 80 xz zz,
-;; 96 xv - yu and yw - zv, 112 zu - xw, and at 120 how many, an i32 (x y z is a parcel's place, u v w its speed). What the things
-;; in it hold of their own, 80 bytes at 0x1f000 + 80 b: their table (xx yy zz xy xz yz), then their spin.
+;; =====================================================================================================
+;; 30_pieces.wat -- tier S8a, call 0, how the pieces of ice move, and the pull.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   A piece of ice is a crowd of frozen parcels that move as one body. At the start of every step this call asks the
+;;   parcels of each piece how many they are, where they are and how they go, and from that it finds what the piece
+;;   weighs, where its middle is, how fast it goes and how fast it spins. A thing that is frozen into a piece is
+;;   weighed with it and goes along with it. Then each thing and each piece that goes by itself is pulled for one
+;;   step, down or to the middle of a planet.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): ice grows, melts, breaks and joins, so a piece has other parcels from
+;;   step to step, and its motion is read from them anew each time. The gate P3 holds its bits and P4 what it changed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly. $c_pieces
+;;   counts the parcels of each piece, the ice of all pieces together and the steam in whole numbers.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 0; B1 (the order of a sum), B4 (the record of a mover), B5 (the pull).
+;; REFEREE. holon-splash-ref/src/ice.rs, `Splash::pieces` and `turn_back`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: nice (the parcels of all pieces, without loose ice) and nsteam; in pk a 0 at the sixteen places after
+;;   the last parcel; in mv, of a piece, its place, speed, spin, mass, one over its mass and its inertia, that it is
+;;   there, its root, its parcels and the seconds till it can break again, of a thing its speed, spin and root, and
+;;   the whole record of a name of ice that has no parcel.
+;;   Reads: n, v0, rp, px, pv, pk, pl, mv; and through $pull_at gs and pull0 to pull3.
+;;   Working room, 0x1d000 to 0x20400, set to 0 first. The sums of piece b are 128 bytes at 0x1d000 + 128 b, f64 two
+;;   by two, where x y z is a parcel's place and u v w its speed: 0 x y, 16 z w, 32 u v, 48 xx yy, 64 xy yz, 80 xz zz,
+;;   96 xv less yu and yw less zv, 112 zu less xw, and at 120 how many parcels, an i32. The things in it go into all
+;;   of these but the count. What they hold of their own is 80 bytes at 0x1f000 + 80 b, f64: 0 their tables added,
+;;   xx yy zz xy xz yz, 48 the table of each by its spin, added, x y z. The last 8 stay 0.
+;;   Byte 268 of a piece, the last lane of the push on it, holds from the second pass to the third what the things in
+;;   it weigh, counted in parcels. It is 0 before and after.
+;;
+;; CALLS.     $mx, $tab, $dot3, $scale3, $mover, $xyz, $pull_at, $speed_at (10_sums.wat); $crack_blank (62_crack.wat).
+;; CALLED BY. 99_calls.wat: $c_pieces.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (spin_sums, frozen_in_speed, forgotten).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   Five passes in this order: the parcels, the things frozen in, the pieces, the pull, and last what is frozen in
+;;   takes the speed of its spot and the spin of its piece, which has had its pull by then.
+;;   A sum over a piece is of f64 from 0, over its parcels in the order of their numbers, then over the things in it
+;;   in the order of theirs. The sums at hand are one piece's and are put back before another's are taken up.
+;;   What a thing weighs goes into these sums as an f64, and into byte 268 as an f32.
+;;   Place, speed and table are worked out in f64 and cut to f32 as they are stored. The new spin needs the old one
+;;   and the new table: the old one is read, the table is stored, the new spin last.
+;;   Of a piece that stands fast x, y, z and the count alone are good, and nothing else of its sums is read.
+;;   The 0 after the last parcel is written before the scan, which takes sixteen parcels at once.
+;;   A name that has parcels is a piece, whatever its record held before. One that has none is made blank.
+;;   A thing whose piece has no parcel left is its own root again before the pieces are worked out.
+;;   The pull and the last pass keep the last lanes of a speed and a spin, which are one over the mass and the mass.
+;;
+;; CONSTANTS. 300 cells a second and 60 radians a second: after the pull nothing that goes by itself moves or spins
+;;   faster. 0.3 a second: the share of its spin that it loses. 4 and 6: a parcel's own inertia is its mass times four
+;;   squares of its radius over six, that of a cube two radii wide.
+;; =====================================================================================================
 
 ;; one entry of a thing's table in the world: the turn's rows at $a and $b, the inertia of its own axes at $k
 (func $pieces_entry (param $a i32) (param $b i32) (param $k i32) (result f64) (local $q v128)
@@ -47,7 +103,7 @@
     (v128.store offset=16 (local.get $m) (v128.const i64x2 0 0)) (v128.store offset=32 (local.get $m) (f32x4.replace_lane 3 (v128.const i64x2 0 0) (local.get $t)))
     (v128.store offset=112 (local.get $m) (v128.const i64x2 0 0)) (v128.store offset=128 (local.get $m) (v128.const i64x2 0 0)) (v128.store offset=144 (local.get $m) (v128.const i64x2 0 0)) (return)))
   (local.set $u (f64.div (f64.load offset=32 (local.get $s)) (local.get $k))) (local.set $v (f64.div (f64.load offset=40 (local.get $s)) (local.get $k))) (local.set $w (f64.div (f64.load offset=24 (local.get $s)) (local.get $k)))
-  ;; the table about its middle; each parcel adds what a small ball of its size has
+  ;; the table about its middle; each parcel adds what a cube as wide as it has
   (local.set $kx (f64.mul (local.get $k) (local.get $x))) (local.set $ky (f64.mul (local.get $k) (local.get $y))) (local.set $kz (f64.mul (local.get $k) (local.get $z)))
   (local.set $p (f64.sub (f64.load offset=48 (local.get $s)) (f64.mul (local.get $kx) (local.get $x)))) (local.set $q (f64.sub (f64.load offset=56 (local.get $s)) (f64.mul (local.get $ky) (local.get $y)))) (local.set $r (f64.sub (f64.load offset=88 (local.get $s)) (f64.mul (local.get $kz) (local.get $z))))
   (local.set $o (f64.promote_f32 (f32.load (i32.const 0x470)))) (local.set $o (f64.mul (f64.div (f64.mul (local.get $v0) (f64.mul (f64.mul (f64.const 4) (local.get $o)) (local.get $o))) (f64.const 6)) (local.get $n)))
@@ -83,6 +139,8 @@
   (if (f32.gt (local.get $e) (f32.mul (local.get $most) (local.get $most))) (then (local.set $v (call $scale3 (local.get $v) (f32.div (local.get $most) (f32.sqrt (local.get $e)))))))
   (v128.store (local.get $a) (f32x4.replace_lane 3 (local.get $v) (f32.load offset=12 (local.get $a)))))
 
+;; call 0, a step of $dt seconds: the parcels of each piece, sixteen looked at together; then the things frozen in,
+;; the pieces, the pull, and last the things in ice, which take their motion from their piece
 (func $c_pieces (param $dt f32)
   (local $i i32) (local $n i32) (local $j i32) (local $a i32) (local $b i32) (local $l i32) (local $m i32) (local $s i32) (local $bits i32) (local $ice i32) (local $own i32) (local $many i32) (local $fast i32) (local $nice i32) (local $nsteam i32) (local $end i32)
   (local $kind v128) (local $xy v128) (local $yz v128) (local $uv v128) (local $vw v128) (local $z v128) (local $s0 v128) (local $s1 v128) (local $s2 v128) (local $s3 v128) (local $s4 v128) (local $s5 v128) (local $s6 v128) (local $s7 f64) (local $k i32) (local $heavy f64)
@@ -129,11 +187,11 @@
   (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (f64.store offset=112 (local.get $s) (local.get $s7)) (i32.store offset=120 (local.get $s) (local.get $many))
   (v128.store (local.get $s) (local.get $s0)) (v128.store offset=16 (local.get $s) (local.get $s1)) (v128.store offset=32 (local.get $s) (local.get $s2)) (v128.store offset=48 (local.get $s) (local.get $s3)) (v128.store offset=64 (local.get $s) (local.get $s4)) (v128.store offset=80 (local.get $s) (local.get $s5)) (v128.store offset=96 (local.get $s) (local.get $s6))
   (i32.store (i32.const 0x420) (local.get $nice)) (i32.store (i32.const 0x424) (local.get $nsteam))
-  ;; the things frozen in; one whose piece is gone, or that is held, is by itself again
+  ;; the things frozen in; one whose piece is gone is by itself again
   (local.set $b (i32.const 1)) (local.set $m (i32.const 0x8180))
   (loop $thing
     (if (i32.load offset=224 (local.get $m)) (then (local.set $l (i32.load offset=236 (local.get $m))) (if (i32.ne (local.get $l) (local.get $b)) (then (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $l) (i32.const 7))))
-      (if (i32.or (i32.eqz (i32.load offset=120 (local.get $s))) (i32.ne (i32.load offset=228 (local.get $m)) (i32.const 0))) (then (i32.store offset=236 (local.get $m) (local.get $b))) (else
+      (if (i32.eqz (i32.load offset=120 (local.get $s))) (then (i32.store offset=236 (local.get $m) (local.get $b))) (else
         (local.set $heavy (f64.div (f64.promote_f32 (f32.load offset=44 (local.get $m))) (f64.promote_f32 (f32.load (i32.const 0x46c)))))
         (call $pieces_thing (local.get $m) (local.get $heavy) (local.get $s) (i32.add (i32.const 0x1f000) (i32.mul (local.get $l) (i32.const 80))))
         (local.set $l (call $mover (local.get $l))) (f32.store offset=268 (local.get $l) (f32.add (f32.load offset=268 (local.get $l)) (f32.demote_f64 (local.get $heavy))))))))))

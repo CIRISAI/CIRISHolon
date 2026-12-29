@@ -14,7 +14,8 @@ pub const MOST: i64 = 250_000_000;
 pub const SKIN: f32 = 0.8;
 
 impl Splash {
-    /// Call 13. Steam: a bubble in water rises with it, a cloud climbs and thins, and leaves through the top.
+    /// Call 13. Steam: a bubble in water rises with it, a cloud climbs, and the die tosses its parcels apart. It leaves through
+    /// the top, and through every other side that is open.
     pub fn puffs(&mut self, dt: f32) {
         if self.nsteam == 0 { return; } let hi = [self.nx as f32 - 2.01, self.ny as f32 - 2.01, self.nz as f32 - 2.01]; let (rise, cloud, big) = (self.law[law::RISE], self.law[law::CLOUD], self.law[law::STEAMV]); let mut i = 0;
         while i < self.n {

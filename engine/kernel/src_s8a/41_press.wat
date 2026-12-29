@@ -1,5 +1,61 @@
-;; Call 6. The pull, then the pressure: the water keeps its volume, and pushes the things and the ice as it is pushed. The
-;; arrays of the three axes lie 0xc0140 bytes apart, those of two numbers a face 0x180140: axis $n adds that to the index.
+;; =====================================================================================================
+;; 41_press.wat -- tier S8a, call 6, the pull and then the pressure.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   First the pull acts on the water for one step. Then the pressure is found that keeps the volume of the water, and
+;;   it pushes the water, the things and the ice at once. So a light thing is lifted, a heavy one falls slower than in
+;;   air, and the water gives way to both. Where a thing or a piece of ice covers a side of a cell whole, the water
+;;   there goes with it.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): one equation for the pressure holds the water, the things and the ice
+;;   together, so a thing floats as deep as its weight says, and a splash pushes back. The gate P3 holds its bits and
+;;   the rounds it took, and P4 what it changed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 6 and "When a solve stops"; laws 1 and 2 of B3.
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::press`, `through`, `face_mid`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: fu, fv, fw: a face comes with the sum of speed times weight and the weight that call 3 laid, and is left
+;;   with its speed and what this step changed of it; ma0 to ma2, 1 where a face has a weight and is open; mb0 to mb2,
+;;   1 where water is beside it; r, the right side; it, the rounds; of all 64 movers the push (byte 256) and the
+;;   turning (272), and of those that are there and do not move as they are told the speed (16) and the spin (32). The
+;;   solve writes p, s, q and res.
+;;   Reads: rows, nrows, blocks, nblocks; gu, gv, gw, the pull at each face; su, sv, sw, how far it is open; kx, ky,
+;;   kz, its give; ty; p; ji and njv, the covered faces; laws 1 and 2; nx, ny, sz; of a mover its place, one over its
+;;   mass (28) and over its inertia (112), whether it is there (224) and whether it moves as it is told (228).
+;;   Working room: none of 0x1d000 to 0x24000.
+;;   The arrays of the three axes lie 0xc0140 bytes apart, those of two numbers a face 0x180140. Axis $n adds $n times
+;;   that to the index.
+;;
+;; CALLS.     $mover, $cross3, $xyz, $tab, $scale3 (10_sums.wat); $solve_give, $solve, $solve_gather, $solve_who
+;;            (40_solve.wat).
+;; CALLED BY. 99_calls.wat: $c_press.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (beside_water).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   The order of the parts: the pull; the right side, with the speeds that the movers have then; the solve, from the
+;;   pressure of the last step; the push on the movers; the push on the faces; and last the faces that are covered
+;;   whole, for they take the movers' new speeds.
+;;   The right side of a cell goes x under, x over, y under, y over, z under, z over: what flows in is added and what
+;;   flows out taken away. Then come the covered faces, in the order of their list.
+;;   The pressure stands for the whole step: its difference over a face times the give is a speed, and no length of
+;;   step is in it. p is 0 in every cell without water, which call 5 sees to, and in cell 0, which lies in the margin.
+;;   A face's speed less its change is what it had before the step, and every part keeps that. A push goes into both.
+;;   A shut face stands still, one that is covered whole goes with its mover, and both get their change from what they
+;;   had. A face with no water beside it keeps what the pull gave it.
+;;   A row begins and ends at a multiple of four, so no lane stands past its end.
+;;
+;; CONSTANTS. 1e-5: the weight over which a face has a speed; a parcel in the middle of a face lays 1. 0.5: from a
+;;   cell's number to its middle, in cells. 1: the mark in ma and mb, the kind of water in ty, and the sign with which
+;;   the flow through the covered faces goes into the right side.
+;; =====================================================================================================
 
 ;; one axis: the speed out of what the parcels laid, and the pull of a step in it. A face without weight has neither
 (func $press_pull (param $n i32) (param $dt f32)
@@ -70,7 +126,7 @@
       (br_if $four (i32.lt_u (local.tee $c (i32.add (local.get $c) (i32.const 4))) (local.get $end))))
     (local.set $q (i32.add (local.get $q) (i32.const 8))) (br $row))))
 
-;; a face that a thing covers whole goes with it
+;; a face that a mover covers whole, a thing or a piece of ice, goes with it
 (func $press_whole
   (local $f i32) (local $end i32) (local $w i32) (local $a i32) (local $c i32) (local $m i32) (local $j i32) (local $nx i32) (local $ny i32) (local $at i32) (local $x v128) (local $u f32) (local $o f32)
   (local.set $f (i32.const 0x94000)) (local.set $end (i32.add (local.get $f) (i32.shl (i32.load (i32.const 0x40c)) (i32.const 4)))) (local.set $nx (i32.load (i32.const 0x450))) (local.set $ny (i32.load (i32.const 0x454)))
@@ -91,6 +147,9 @@
       (f32.store offset=0x0ed57c0 (local.get $at) (local.get $u)) (f32.store offset=0x0ed57c4 (local.get $at) (f32.sub (local.get $u) (local.get $o)))))
     (local.set $f (i32.add (local.get $f) (i32.const 16))) (br $face))))
 
+;; call 6, a step of $dt seconds: the pull on the faces of each axis; the right side; the solve; what the pressure
+;; gives the things and the ice, gathered anew and added to each that is there and moves freely; what it gives the
+;; faces of each axis; and last the faces that are covered whole
 (func $c_press (param $dt f32) (local $m i32)
   (call $press_pull (i32.const 0) (local.get $dt)) (call $press_pull (i32.const 1) (local.get $dt)) (call $press_pull (i32.const 2) (local.get $dt))
   (call $press_side) (if (i32.load (i32.const 0x40c)) (then (call $solve_give (i32.const 0x2016e40) (i32.const 16) (f32.const 1))))

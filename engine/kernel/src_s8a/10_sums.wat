@@ -1,8 +1,69 @@
-;; Small sums that many calls share. An arrow is a v128 of f32 (x, y, z, 0). Every sum has the referee's order.
+;; =====================================================================================================
+;; 10_sums.wat -- tier S8a, the small sums that many calls share.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   The small sums that the other fragments ask for: how long an arrow is, how far a spot is from the skin of a ball,
+;;   a box or a flat wall, which way leads out there, which way things fall and how hard, what the die throws next.
+;;   Each has one fixed order, the referee's, so the same question always gets the same answer, to the last bit.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): things meet, ice breaks, a parcel is turned back at a skin, and each
+;;   of these asks how far, which way and how fast at a spot. The gate P3 holds the bits of all that is built on these
+;;   sums, P4 what each call of a step changed with them, and P1 sees that no lane is relaxed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B1 (the sums and the die), B2 (the cell of a place), B4 (the records), B5 (the pull).
+;; REFEREE. holon-splash-ref/src/state.rs, `mx`, `mn`, `cl`, `v3`, `mul`, `dot`, `len`, `cross`, `tab`, `out`, `tent`,
+;;          `part_gap`, `part_way`, `rows_of`, `Mover::at`, `Mover::turn`, `Splash::world_gap`, `Splash::pull_at`,
+;;          `Splash::rnd`; src/body.rs, `Splash::gap`, `Splash::way`; src/flow.rs, `Splash::cell`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: rng, by $rnd; of a mover in mv, by $turn, the bytes 28 to 31 (one over its mass), 64 to 111 (its turn as
+;;   rows) and 112 to 159 (one over its inertia; a free mover's rows keep their last lane, 0). $rows_of writes 48
+;;   bytes from the address that it is given. Reads: nx, sz, gs, pull0 to pull3, nworld, world, shapes, mv.
+;;   Working room: none. Which part the last $gap found nearest is kept in the global $near and not in the memory.
+;;
+;; CALLS.     none.
+;; CALLED BY. 20_setup.wat: $clamp, $xyz, $mover, $mx, $tent, $cell, $len3, $dot3, $rnd3, $world_gap, $turn, $cross3,
+;;            $scale3, $tab; 30_pieces.wat: $mx, $tab, $dot3, $scale3, $mover, $xyz, $pull_at, $speed_at; 31_meet.wat:
+;;            $gap, $part_way, $mx, $mover, $mn, $len3, $xyz, $scale3; 32_settle.wat: $cross3, $dot3, $tab, $xyz,
+;;            $scale3, $mover, $speed_at, $mx, $mn, $len3; 35_solids.wat: $xyz, $mover, $mx, $len3; 40_solve.wat:
+;;            $mover, $scale3, $xyz, $tab; 41_press.wat: $mover, $cross3, $xyz, $tab, $scale3; 45_carry.wat: $mover,
+;;            $dot3, $len3, $mx, $cell, $gap, $way, $scale3, $speed_at, $mn, $part_gap, $part_way; 50_go.wat: $dot3,
+;;            $rows_of, $xyz, $mover, $out3, $cross3, $turn; 62_crack.wat: $mover, $xyz, $mn, $rnd3, $scale3, $mx,
+;;            $len3, $rnd; 63_puffs.wat: $xyz, $mx, $len3; 64_warm.wat: $clamp, $mover; 65_change.wat: $xyz, $cell,
+;;            $dot3, $mover, $gap; 66_part.wat: $mover, $dot3; 90_reads.wat: $mover.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (relaxed, no_middle, no_mass).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   In a sum of three the terms of x and y are added first, then that of z. An arrow is a v128 of f32: x, y, z and a
+;;   last lane that no sum reads. $xyz, $out3, $part_way, $way, $speed_at, $pull_at and $rnd3 give that lane back as
+;;   0. $mx and $mn give their first number where neither is past the other, as the four-lane forms do, so zeros keep
+;;   their signs. For a box $part_gap takes off the half side, adds the rounding, and takes it off again last. Deeper
+;;   in a box than its rounding, the way out goes by the nearest side, x before y before z where two are as near. $gap
+;;   takes the first of two parts that are as near, and $near holds till the next $gap. $pull_at multiplies the
+;;   strength out before it divides, and multiplies the arrow last. Other fragments do a part's gap for four spots at
+;;   once (20_setup.wat, 31_meet.wat, 35_solids.wat, 64_warm.wat) and the pull too (20_setup.wat, 45_carry.wat,
+;;   63_puffs.wat), in the same order. $rnd keeps all 32 bits of the die and gives the upper 24. $rnd3 throws for x,
+;;   then y, then z. $turn is called when the turn, the mass, the inertia and the hold are stored. A mover that is
+;;   held, or whose mass is 0 or less, gets zeros for one over its mass and its inertia: no push moves it.
+;;
+;; CONSTANTS. 1e9: the gap where no part is; 1e-6: nearer than this to a ball's middle the way out goes up z. Both in
+;;   cells, for a thing in its shape's own lengths. 1e-3 cell: the least distance to a planet's middle. 13, 17 and 5:
+;;   the die's shifts; a throw drops 8 bits and counts in steps of one over 2^24. 0.5: what $rnd3 takes off a throw,
+;;   and the half in the area under $tent, which reaches one cell to each side. 384 and 272 bytes: a mover, a shape.
+;; =====================================================================================================
 
 ;; the larger, the smaller, in the referee's reading of signed zeros
 (func $mx (param $a f32) (param $b f32) (result f32) (select (local.get $b) (local.get $a) (f32.lt (local.get $a) (local.get $b))))
+;; the smaller of the two, and the first where neither is under the other, so that a zero keeps its sign
 (func $mn (param $a f32) (param $b f32) (result f32) (select (local.get $b) (local.get $a) (f32.lt (local.get $b) (local.get $a))))
+;; $x held between $a and $b: raised to $a first, then lowered to $b
 (func $clamp (param $x f32) (param $a f32) (param $b f32) (result f32)
   (local.set $x (select (local.get $a) (local.get $x) (f32.lt (local.get $x) (local.get $a))))
   (select (local.get $b) (local.get $x) (f32.lt (local.get $b) (local.get $x))))
@@ -10,6 +71,7 @@
 (func $dot3 (param $a v128) (param $b v128) (result f32)
   (local.set $a (f32x4.mul (local.get $a) (local.get $b)))
   (f32.add (f32.add (f32x4.extract_lane 0 (local.get $a)) (f32x4.extract_lane 1 (local.get $a))) (f32x4.extract_lane 2 (local.get $a))))
+;; the length of an arrow
 (func $len3 (param $a v128) (result f32) (f32.sqrt (call $dot3 (local.get $a) (local.get $a))))
 ;; a times b crosswise: a.yzx b.zxy - a.zxy b.yzx
 (func $cross3 (param $a v128) (param $b v128) (result v128)
@@ -28,13 +90,14 @@
       (call $dot3 (v128.load (local.get $m)) (local.get $v))) (call $dot3 (v128.load offset=16 (local.get $m)) (local.get $v))) (call $dot3 (v128.load offset=32 (local.get $m)) (local.get $v))))
 ;; the first three lanes, the last zero
 (func $xyz (param $v v128) (result v128) (v128.and (local.get $v) (v128.const i32x4 -1 -1 -1 0)))
+;; an arrow times $s, its last lane too
 (func $scale3 (param $v v128) (param $s f32) (result v128) (f32x4.mul (local.get $v) (f32x4.splat (local.get $s))))
 ;; the address of mover b
 (func $mover (param $b i32) (result i32) (i32.add (i32.const 0x8000) (i32.mul (local.get $b) (i32.const 384))))
 ;; the speed of the point $x of the mover at $m
 (func $speed_at (param $m i32) (param $x v128) (result v128)
   (f32x4.add (call $xyz (v128.load offset=16 (local.get $m))) (call $cross3 (call $xyz (v128.load offset=32 (local.get $m))) (f32x4.sub (local.get $x) (call $xyz (v128.load (local.get $m)))))))
-;; the share of a cell-wide tent that a flat solid covers, its skin $d from the tent's middle
+;; the share that a flat solid covers of a tent that reaches one cell to each side, its skin $d from the tent's middle
 (func $tent (param $d f32) (result f32) (local $q f32)
   (if (f32.ge (local.get $d) (f32.const 1)) (then (return (f32.const 0))))
   (if (f32.ge (local.get $d) (f32.const 0)) (then (local.set $q (f32.sub (f32.const 1) (local.get $d))) (return (f32.mul (f32.const 0.5) (f32.mul (local.get $q) (local.get $q))))))

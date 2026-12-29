@@ -119,12 +119,12 @@ pub struct Tool { pub p: [f32; 3], pub r: f32, pub q: f32, pub lo: i32, pub hi: 
 /// A meeting of two movers (0 is the world). 80 bytes.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, Default)]
-pub struct Hit { pub c: [f32; 4], pub n: [f32; 4], pub jt: [f32; 4], pub jn: f32, pub vn0: f32, pub e: f32, pub mu: f32, pub a: i32, pub b: i32, pub give: f32, pub pad: i32 } // c[3] the gap
+pub struct Hit { pub c: [f32; 4], pub n: [f32; 4], pub jt: [f32; 4], pub jn: f32, pub vn0: f32, pub e: f32, pub mu: f32, pub a: i32, pub b: i32, pub pad: [i32; 2] } // c[3] the gap
 
 /// Up to four corners of one meeting of a piece of ice. 96 bytes.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Pair { pub n: [f32; 4], pub x: [[f32; 4]; 4], pub a: i32, pub b: i32, pub k: i32, pub c: i32 } // n[3] the gap; x[..][3] how far out the corner is
+pub struct Pair { pub n: [f32; 4], pub x: [[f32; 4]; 4], pub a: i32, pub b: i32, pub k: i32, pub pad: i32 } // n[3] the gap; x[..][3] how far out the corner is
 
 /// A blow that broke ice. 32 bytes.
 #[repr(C)]
@@ -151,7 +151,7 @@ pub struct Splash {
     pub pv: Vec<[f32; 4]>, // speed, and how full its place is
     pub ph: Vec<i32>, pub pt: Vec<f32>, pub pk: Vec<u8>, pub pl: Vec<u8>,
     // the grid: a face belongs to the cell above it
-    pub fu: Vec<[f32; 2]>, pub fv: Vec<[f32; 2]>, pub fw: Vec<[f32; 2]>, // weight and speed, then speed and change
+    pub fu: Vec<[f32; 2]>, pub fv: Vec<[f32; 2]>, pub fw: Vec<[f32; 2]>, // speed times weight and the weight; from call 6 on the speed and its change
     pub cc: Vec<[f32; 4]>,                                              // volume, mass, open share, ice
     pub wu: Vec<f32>, pub wv: Vec<f32>, pub ww: Vec<f32>, pub wc: Vec<f32>, pub gu: Vec<f32>, pub gv: Vec<f32>, pub gw: Vec<f32>, pub wn: Vec<u8>, // the still world
     pub su: Vec<f32>, pub sv: Vec<f32>, pub sw: Vec<f32>, // solid shares of faces; after `mark`, open shares
@@ -186,7 +186,7 @@ pub struct Splash {
 #[inline(always)] pub fn tab(m: &[[f32; 4]; 3], v: [f32; 3]) -> [f32; 3] { let f = |l: usize| (m[0][l] * v[0] + m[1][l] * v[1]) + m[2][l] * v[2]; [f(0), f(1), f(2)] }
 /// A thing's own arrow in the world.
 #[inline(always)] pub fn out(m: &[[f32; 4]; 3], v: [f32; 3]) -> [f32; 3] { let f = |a: usize| (m[a][0] * v[0] + m[a][1] * v[1]) + m[a][2] * v[2]; [f(0), f(1), f(2)] }
-/// The share of a cell-wide tent that a flat solid covers, its skin `d` from the tent's middle.
+/// The share that a flat solid covers of a tent that reaches one cell to each side, its skin `d` from the tent's middle.
 #[inline(always)] pub fn tent(d: f32) -> f32 { if d >= 1. { 0. } else if d >= 0. { let q = 1. - d; 0.5 * (q * q) } else if d >= -1. { let q = 1. + d; 1. - 0.5 * (q * q) } else { 1. } }
 
 /// How far `x` is from the skin of a part (under zero inside).
@@ -271,18 +271,20 @@ impl Splash {
     pub fn enth(&self, t: f32) -> i32 { use law::*; let l = &self.law; let t = cl(t, 20., 2000.); if t < l[TM] { -self.lm + (((t - l[TM]) * l[CI]) * HU) as i32 } else if t <= l[TB] { (((t - l[TM]) * l[CW]) * HU) as i32 } else { (self.hb + self.lv) + (((t - l[TB]) * l[CS]) * HU) as i32 } }
     /// The temperature of a parcel: three slopes and two flats, added.
     #[inline(always)] pub fn temp(&self, h: i32) -> f32 { let a = (h + self.lm).min(0) as f32 * self.ici; let b = h.max(0).min(self.hb) as f32 * self.icw; let c = (h - self.hb - self.lv).max(0) as f32 * self.ics; ((self.law[law::TM] + a) + b) + c }
+    /// A kind is water, ice or steam. Ice of a piece has its name, 25 to 63, and all else the name 0. What is neither stops the call before it writes.
+    fn known(kind: u8, label: usize) { assert!(if label == 0 { (WATER..=STEAM).contains(&kind) } else { kind == ICE && (ICE0..NMOV).contains(&label) }, "kind {kind}, name {label}"); }
     /// One more parcel. Under zero: there is no room, or the place is outside.
     pub fn put(&mut self, kind: u8, label: u8, x: [f32; 3], v: [f32; 3], t: f32) -> i32 {
-        let n = [self.nx, self.ny, self.nz]; if self.n >= NPMAX { return -1; } for a in 0..3 { if !(x[a] >= 2.01 && x[a] <= n[a] as f32 - 2.01) { return -2; } }
+        Splash::known(kind, label as usize); let n = [self.nx, self.ny, self.nz]; if self.n >= NPMAX { return -1; } for a in 0..3 { if !(x[a] >= 2.01 && x[a] <= n[a] as f32 - 2.01) { return -2; } }
         let h = self.enth(t); let t = self.temp(h); self.px.push([x[0], x[1], x[2], 0.]); self.pv.push([v[0], v[1], v[2], 1.]); self.ph.push(h); self.pt.push(t); self.pk.push(kind); self.pl.push(label); self.n += 1; self.books.put += h as i64; self.books.n_put += 1;
-        if kind == ICE && label != 0 { let m = &mut self.mv[label as usize]; if m.on == 0 { *m = MOVER0; m.on = 1; m.root = label as i32; m.e = self.law[law::EI]; m.mu = self.law[law::MUI]; } m.np += 1; }
+        if label != 0 { let m = &mut self.mv[label as usize]; if m.on == 0 { *m = MOVER0; m.on = 1; m.root = label as i32; m.e = self.law[law::EI]; m.mu = self.law[law::MUI]; } m.np += 1; }
         self.n as i32 - 1
     }
     /// Parcels on an even lattice wherever the brush (the last shape, its parts laid out in the world) reaches: clear of the
-    /// still world and of things, and water only where no ice is. How many.
+    /// still world and of things, water and steam only where no ice is. How many.
     pub fn fill(&mut self, kind: u8, label: u8, t: f32, jit: f32) -> i32 {
         const L8: [[f32; 3]; 8] = [[0.25, 0.25, 0.25], [0.75, 0.25, 0.25], [0.25, 0.75, 0.25], [0.75, 0.75, 0.25], [0.25, 0.25, 0.75], [0.75, 0.25, 0.75], [0.25, 0.75, 0.75], [0.75, 0.75, 0.75]]; const L4: [[f32; 3]; 4] = [[0.25, 0.25, 0.25], [0.75, 0.75, 0.25], [0.75, 0.25, 0.75], [0.25, 0.75, 0.75]];
-        let Shape { n: np, p: ps, .. } = self.shapes[SMAX - 1]; let mut count = 0; self.un.fill(0); for i in 0..self.n { if self.pk[i] == ICE { let c = self.cell(self.px[i]); self.un[c] += 1; } }
+        Splash::known(kind, label as usize); let Shape { n: np, p: ps, .. } = self.shapes[SMAX - 1]; let mut count = 0; self.un.fill(0); for i in 0..self.n { if self.pk[i] == ICE { let c = self.cell(self.px[i]); self.un[c] += 1; } }
         for k in 2..self.nz - 2 { for j in 2..self.ny - 2 { for i in 2..self.nx - 2 { let c = i + self.nx * j + self.sz * k; for m in 0..self.ppc as usize {
             let o = if self.ppc == 8 { L8[m] } else { L4[m] }; let x = [i as f32 + o[0], j as f32 + o[1], k as f32 + o[2]]; if !ps[..np as usize].iter().any(|p| part_gap(p, x) <= 0.) { continue; }
             let q = if jit > 0. { [x[0] + (self.rnd() - 0.5) * jit, x[1] + (self.rnd() - 0.5) * jit, x[2] + (self.rnd() - 0.5) * jit] } else { x }; if self.world_gap(q) < 0.1 || (kind != ICE && self.un[c] > 0) || (1..ICE0).any(|b| self.mv[b].on != 0 && self.gap(b, q).0 < 0.15) { continue; }
@@ -292,7 +294,8 @@ impl Splash {
     }
     /// A piece of ice stands fast on the floor, or is let go.
     pub fn anchor(&mut self, b: usize, on: i32) { let m = &mut self.mv[b]; if b >= ICE0 && m.on != 0 { m.anchor = on; m.fixed = on; } }
-    pub fn tool(&mut self, k: usize, p: [f32; 3], r: f32, q: f32, tlo: f32, thi: f32, label: i32) { let (lo, hi) = (self.enth(tlo), self.enth(thi)); self.tools[k] = Tool { p, r, q: cl(q, -4e7, 4e7), lo, hi, label }; }
+    /// What is held at a spot: it gives `q` to the parcels inside `r`, between two temperatures. Ice that grows there has the name `label`.
+    pub fn tool(&mut self, k: usize, p: [f32; 3], r: f32, q: f32, tlo: f32, thi: f32, label: i32) { Splash::known(ICE, label as usize); let (lo, hi) = (self.enth(tlo), self.enth(thi)); self.tools[k] = Tool { p, r, q: cl(q, -4e7, 4e7), lo, hi, label }; }
     /// A parcel goes: the last one takes its place.
     pub fn take(&mut self, i: usize) { self.books.out += self.ph[i] as i64; self.px.swap_remove(i); self.pv.swap_remove(i); self.ph.swap_remove(i); self.pt.swap_remove(i); self.pk.swap_remove(i); self.pl.swap_remove(i); self.n -= 1; }
     /// A part of a shape. The host gives the parts about the shape's own middle of mass.
@@ -308,18 +311,23 @@ impl Splash {
         }
         -1
     }
+    /// Whether number `b` is a thing that is there. The world is 0 and ice 25 and up: what is asked of a thing they do not do.
+    fn there(&self, b: usize) -> bool { self.mv[b].on != 0 && (1..ICE0).contains(&b) }
     /// A thing is held (it moves as it is told, whatever pushes it) or let go.
-    pub fn drive(&mut self, b: usize, held: i32, v: [f32; 3], w: [f32; 3]) { let m = &mut self.mv[b]; if m.on == 0 || b >= ICE0 { return; } m.fixed = held; m.root = b as i32; for a in 0..3 { m.v[a] = v[a]; m.w[a] = w[a]; } m.turn(); }
+    pub fn drive(&mut self, b: usize, held: i32, v: [f32; 3], w: [f32; 3]) { if !self.there(b) { return; } let m = &mut self.mv[b]; m.fixed = held; m.root = b as i32; for a in 0..3 { m.v[a] = v[a]; m.w[a] = w[a]; } m.turn(); }
     /// A thing's heat: heat for a kelvin, its temperature, and what still air takes for a kelvin and second.
-    pub fn warm_thing(&mut self, b: usize, cap: f32, t: f32, air: f32) { let m = &mut self.mv[b]; self.books.given -= m.heat + m.bank; m.cap = cap; m.air = air; m.heat = (cap as f64 * t as f64) as i64; m.bank = 0; self.books.given += m.heat; }
-    pub fn drop_thing(&mut self, b: usize) { let m = &mut self.mv[b]; if m.on == 0 { return; } self.books.given -= m.heat + m.bank; *m = MOVER0; }
+    pub fn warm_thing(&mut self, b: usize, cap: f32, t: f32, air: f32) { if !self.there(b) { return; } let m = &mut self.mv[b]; self.books.given -= m.heat + m.bank; m.cap = cap; m.air = air; m.heat = (cap as f64 * t as f64) as i64; m.bank = 0; self.books.given += m.heat; }
+    /// A thing is turned: four numbers of length one.
+    pub fn turn_thing(&mut self, b: usize, q: [f32; 4]) { if self.there(b) { self.mv[b].q = q; self.mv[b].turn(); } }
+    /// A thing goes, and its heat with it; or a piece of ice loses its place, till its parcels are named again.
+    pub fn drop_thing(&mut self, b: usize) { let m = &mut self.mv[b]; if m.on == 0 || b == 0 { return; } self.books.given -= m.heat + m.bank; *m = MOVER0; }
     #[inline(always)] pub fn thing_temp(m: &Mover) -> f32 { (m.heat as f64 / m.cap as f64) as f32 }
     /// All the heat there is, less all that came: zero.
     pub fn owed(&self) -> i64 { let mut s = 0i64; for i in 0..self.n { s += self.ph[i] as i64; } for c in 0..self.nc { s += self.hq[c]; } for m in &self.mv[1..ICE0] { if m.on != 0 { s += m.heat + m.bank; } } let b = &self.books; s - ((((b.put + b.given) + b.tool) - b.air) - b.out) }
-    /// One step of `dt` seconds, in its order.
+    /// One step of `dt` seconds, in its order. A step that is not longer than nothing does nothing.
     pub fn step(&mut self, dt: f32) { for k in 0..STEPS { self.call(k, dt); } }
     /// The step's calls, one by one: the gate compares the memory after each.
-    pub fn call(&mut self, k: usize, dt: f32) { match k { 0 => self.pieces(dt), 1 => self.meet(), 2 => self.settle(dt), 3 => self.splat(), 4 => self.solids(), 5 => self.mark(), 6 => self.press(dt), 7 => self.volume(), 8 => self.reach(dt), 9 => self.settle(dt), 10 => self.carry(dt), 11 => self.go(dt), 12 => self.crack(), 13 => self.puffs(dt), 14 => self.warm(dt), 15 => self.change(), 16 => self.part(), _ => self.tidy(dt) } }
+    pub fn call(&mut self, k: usize, dt: f32) { if dt.is_nan() || dt <= 0. { return; } match k { 0 => self.pieces(dt), 1 => self.meet(), 2 => self.settle(dt), 3 => self.splat(), 4 => self.solids(), 5 => self.mark(), 6 => self.press(dt), 7 => self.volume(), 8 => self.reach(dt), 9 => self.settle(dt), 10 => self.carry(dt), 11 => self.go(dt), 12 => self.crack(), 13 => self.puffs(dt), 14 => self.warm(dt), 15 => self.change(), 16 => self.part(), 17 => self.tidy(dt), _ => {} } }
 }
 impl Splash {
     /// What a pin holds: the parcels, the movers, the heat in the cells and the books.

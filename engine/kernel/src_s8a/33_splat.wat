@@ -1,17 +1,63 @@
-;; Call 3. Every parcel lays its shares on the grid: its speed on the faces around it, its volume and its mass on the middles.
-;; The ice of a piece lays shares of its own and votes for its piece. Then each row is given its stretch: from two cells before the
-;; first parcel near it to two cells after the last.
+;; =====================================================================================================
+;; 33_splat.wat -- tier S8a, call 3, every parcel is laid on the grid.
+;; =====================================================================================================
 ;;
-;; The parcels go by fours. What four of them need stands in the working room, one number for each of the four:
-;;   0x1d000 the four rows' shares, first and next row and both a plane on, for the faces of x and the middles; 0x1d040 the same for
-;;   the faces of y, 0x1d080 for those of z
-;;   0x1d0c0 the place of the first middle, 0x1d0d0 of the first face of x, 0x1d0e0 of y, 0x1d0f0 of z
-;;   0x1d100 what two cells along x get, by pairs, 0x1d120 the same for the faces of x, 0x1d140 volume and mass, by pairs
-;;   0x1d160 its stretch, 0x1d170 its row's place among the stretches, 0x1d180 the cell it votes in
-;;   0x1d190 and 0x1d1b0 what two cells along x get of a piece's ice; 0x1d1d0 how far on the four rows are, in cells
-;; While parcels are laid, the stretches stand as two bytes a row from 0x1e000 on, over what will be rl: the lowest cell h that a
-;; parcel begins in, and 256 less the highest, so that the smaller is right for both. 255 and 255 is an empty row; so are the rows
-;; before the first, which the rows after them look back at.
+;; WHAT IT IS (in plain words).
+;;   Small parcels carry the water, and its pressure is found on a grid of cells. Here every parcel hands what it
+;;   carries to the grid: its speed to the faces of the cells around it, its room and its weight to the cells. What is
+;;   nearer gets more, and steam gives no speed. The parcels of a piece of ice lay their shares apart, and each votes
+;;   in its cell for its piece. At the end each row gets its stretch: the cells near a parcel, the work of this step.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): one equation on the grid holds the water, the things and the ice, and
+;;   this call brings the parcels to that grid. The gate P3 holds its bits and P4 what it changed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 3; B1 (arithmetic), B2 (cells and faces), B3 (laws 12 and 23), B4 (a parcel).
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::splat`, with `seat`, `four`, `lay1` and `lay2`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: fu, fv, fw (speed times weight, weight), cc (volume, mass, 0, ice), iu, iv, iw (ice's share of a face),
+;;   lc and ln (a cell's piece and its votes), nm (0, for call 4), rl and rr (from the first to past the last cell
+;;   whose middle is next to a parcel), al and ar (the row's stretch), ul and ur (joined with the last step's), rows
+;;   and nrows (the list of these). Reads: n, px, pv, ph, pk, pl, nx, ny, nz, sz, v0, icw, hb, laws 12 and 23.
+;;   Working room while parcels are laid, four at a time, sixteen bytes a number, four of them for each parcel:
+;;     0x1d000 the shares of four rows, 64 bytes (its own, the next, both a plane on; 0x1d1d0 holds how many cells on,
+;;     a number a row), for the middles and the faces across x; 0x1d040 and 0x1d080 for the faces across y and z
+;;     0x1d0c0 the place of its first middle in cc; 0x1d0d0, 0x1d0e0, 0x1d0f0 of its first faces in fu, fv, fw (in iu,
+;;     iv, iw for four of ice with a name); 0x1d160 its stretch, 0x1d170 where that goes, 0x1d180 the cell it votes in
+;;     by pairs, 32 bytes each: 0x1d100 what two cells along x get, 0x1d120 for the faces across x; 0x1d140 volume and
+;;     mass (four of water); 0x1d190 and 0x1d1b0 those of 0x1d120 and 0x1d100 times v0 (four of ice with a name)
+;;   From 0x1e000 two bytes a row, to 0x26020 at most, over the start of rl: the lowest first cell h of its parcels,
+;;   and 256 less the highest, so that the smaller is right for both. 255 and 255 is an empty row, as are 256 rows
+;;   before, from 0x1de00 on, and 16 behind: looks go there. When all are laid, a byte a row for one plane, 16 empty
+;;   at each end: 0x1e010 the least rl up to 2 planes off, 0x1e110 the most rr; 0x1e200 255 where a stretch can be.
+;;
+;; CALLS.     none.
+;; CALLED BY. 99_calls.wat: $c_splat.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (row_below, swell_order, ice_share, votes_wrap, no_ends).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   The cells on the old list are wiped before a parcel is laid. Sums and votes go in the order of the parcels'
+;;   numbers. Two of four can share a cell, so each is laid whole before the next. A face's share: along x times the
+;;   speed, then times the row's. A middle's: along x times the row's, then times volume or mass. Water's volume: one
+;;   and its air, then its swelling. v0 is an eighth or a quarter: it alone can change its place in a product, for no
+;;   bit changes. A puff without air lays its stretch alone, and no puff lays a speed. A parcel's stretch counts for
+;;   all four of its rows. The new list goes up by y, then by z, and later sums go along it. A stretch stays on it one
+;;   step after its last parcel, so that the later calls clean there once more. The two bytes a row are taken apart
+;;   from the last sixteen rows down, since rl lies over them. A place is read from the bits of a float: a cell's
+;;   number plus 2^20 or a row's plus 2^22, exact in the largest world too. A parcel is 2.01 or more from each end of
+;;   the grid, so h is 1 to 125 and both bytes hold. Lanes past the last parcel hold old numbers and are never laid.
+;;
+;; CONSTANTS. 0.02 a puff's mass in parcels. 4 K over melting water is densest. 255 a cell's most votes. 0.5 cell from
+;;   face to middle. A stretch: 2 rows, planes and cells more a side, then whole fours. 0x252b480, for 0x1d180: fu +
+;;   fv + fw less cc. Less the bits of 2^20: 0xb76d57c0 fu, 0xb7855900 fv, 0xb79d5a40 fw; less twice them: 0x6dbd5680
+;;   cc; less those of 2^22: 0xb581e000 0x1e000. Less half of fu, fv, fw: 0x2c2e2e0 iu, 0x2c2e380 iv, 0x2c2e420 iw.
+;; =====================================================================================================
 
 ;; the stretches of the step before are wiped, four cells at a time, and every row is empty
 (func $splat_clear (local $q i32) (local $end i32) (local $c i32) (local $e i32) (local $b i32) (local $z v128)
@@ -36,7 +82,7 @@
   (local.set $q (i32.const 0x1de00)) (local.set $end (i32.add (i32.const 0x1e020) (i32.shl (i32.mul (i32.load (i32.const 0x454)) (i32.load (i32.const 0x458))) (i32.const 1))))
   (loop $empty (v128.store (local.get $q) (v128.const i64x2 -1 -1)) (br_if $empty (i32.lt_u (local.tee $q (i32.add (local.get $q) (i32.const 16))) (local.get $end)))))
 
-;; one parcel of four that are not alike: number $i, and $j is four times its place among the four
+;; one parcel of four that have no way of their own: number $i, and $j is four times its place among the four
 (func $splat_one (param $i i32) (param $j i32)
   (local $kind i32) (local $hard i32) (local $r i32) (local $d i32) (local $m i32) (local $c i32) (local $cu i32) (local $cv i32) (local $cw i32) (local $l i32) (local $k f32) (local $a f32) (local $v0 f32)
   (local $f v128) (local $au v128) (local $av v128) (local $aw v128) (local $w v128) (local $q v128) (local $t v128)
@@ -84,7 +130,7 @@
         (local.set $t (f32x4.add (v128.load64_lane offset=16 1 (local.get $l) (v128.load64_zero (local.get $l))) (f32x4.mul (f32x4.mul (local.get $f) (local.get $w)) (local.get $q)))) (v128.store64_lane 0 (local.get $l) (local.get $t)) (v128.store64_lane offset=16 1 (local.get $l) (local.get $t))
         (br_if $row (i32.lt_u (local.tee $r (i32.add (local.get $r) (i32.const 4))) (i32.const 16)))))))
 
-;; a parcel of a piece votes in its cell: the name with most votes stays, one of another name takes a vote away
+;; a parcel of a piece votes in its cell: one of another name takes a vote away, so a name that more than half of them have stays
 (func $splat_vote (param $l i32) (param $c i32) (local $m i32)
   (if (local.tee $m (i32.load8_u offset=0xb45400 (local.get $c)))
     (then (if (i32.eq (i32.load8_u offset=0xb152c0 (local.get $c)) (local.get $l))
@@ -134,7 +180,7 @@
       ;; and two rows either way
       (local.set $l (i8x16.min_u (i8x16.min_u (i8x16.min_u (v128.load offset=0x1e00e (local.get $j)) (v128.load offset=0x1e00f (local.get $j))) (i8x16.min_u (v128.load offset=0x1e010 (local.get $j)) (v128.load offset=0x1e011 (local.get $j)))) (v128.load offset=0x1e012 (local.get $j))))
       (local.set $r (i8x16.max_u (i8x16.max_u (i8x16.max_u (v128.load offset=0x1e10e (local.get $j)) (v128.load offset=0x1e10f (local.get $j))) (i8x16.max_u (v128.load offset=0x1e110 (local.get $j)) (v128.load offset=0x1e111 (local.get $j)))) (v128.load offset=0x1e112 (local.get $j))))
-      ;; two cells more at each end, and out to whole fours; no stretch where nothing is near, and none in the margin
+      ;; two cells more at each end, and out to whole fours; no stretch where nothing is near, and none in the first and the last row and plane
       (local.set $m (v128.andnot (v128.load offset=0x1e200 (local.get $j)) (i8x16.eq (local.get $r) (local.get $zero))))
       (local.set $l (v128.or (v128.and (i8x16.sub_sat_u (local.get $l) (i8x16.splat (i32.const 2))) (i8x16.splat (i32.const 0xfc))) (v128.not (local.get $m))))
       (local.set $r (v128.and (i8x16.min_u (v128.and (i8x16.add (local.get $r) (i8x16.splat (i32.const 5))) (i8x16.splat (i32.const 0xfc))) (local.get $wide)) (local.get $m)))
@@ -152,6 +198,9 @@
     (br_if $plane (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (i32.sub (local.get $nz) (i32.const 1)))))
   (i32.store (i32.const 0x404) (i32.shr_u (i32.sub (local.get $out) (i32.const 0x44000)) (i32.const 3))))
 
+;; call 3: the cells of the last list are wiped, every parcel is laid in the order of its number, and each row gets
+;; its stretch. Four of water, and four of ice with a name, have a way of their own, written out parcel by parcel. All
+;; others, and the last one to three, go to $splat_one
 (func $c_splat
   (local $i i32) (local $n i32) (local $p i32) (local $j i32) (local $kinds i32) (local $c i32) (local $c1 i32) (local $c2 i32) (local $c3 i32) (local $l i32) (local $m i32)
   (local $nx4 i32) (local $nx8 i32) (local $nx16 i32) (local $sz4 i32) (local $sz8 i32) (local $sz16 i32)
@@ -365,7 +414,7 @@
         (if (local.get $m) (then (if (i32.eq (i32.load8_u offset=0xb152c0 (local.get $c)) (local.get $l)) (then (i32.store8 offset=0xb45400 (local.get $c) (i32.add (local.get $m) (i32.lt_u (local.get $m) (i32.const 255))))) (else (i32.store8 offset=0xb45400 (local.get $c) (i32.sub (local.get $m) (i32.const 1))))))
           (else (i32.store8 offset=0xb152c0 (local.get $c) (local.get $l)) (i32.store8 offset=0xb45400 (local.get $c) (i32.const 1))))
         (br $laid))
-      ;; four of several kinds, or fewer than four
+      ;; four of steam, of loose ice or of several kinds, or fewer than four
       (v128.store (i32.const 0x1d180) (i32x4.shr_u (i32x4.sub (i32x4.add (i32x4.add (v128.load (i32.const 0x1d0d0)) (v128.load (i32.const 0x1d0e0))) (v128.load (i32.const 0x1d0f0))) (i32x4.add (v128.load (i32.const 0x1d0c0)) (v128.const i32x4 0x252b480 0x252b480 0x252b480 0x252b480))) (i32.const 3)))
       (local.set $j (i32.const 0))
       (loop $each

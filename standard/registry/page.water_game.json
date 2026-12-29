@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "page.water_game",
   "name": "the water game page: a phone game on the kernel's water at the size of a pool",
-  "plain": "A game for a phone. A planet of water, an ice garden, a pool and a breaking wave, moved by the kernel's module as you play (docs/water-game/kernel_s8a.wasm, which is engine/kernel/kernel_s8a.wasm byte for byte). You throw things of fourteen kinds, from cork to gold, as cold as liquid nitrogen or as hot as their stuff stands. You draw with a freezing wand, a torch, a tap and a sponge, carry things, and send waves from a wall. Fifteen dares are read from the water. A switch changes real water for the kernel's own, whose freezing and boiling points and heats come from the water cube's sheet. The picture draws the parcels; the light on them is the page's own. The flow is a model the project declares, not a result of the walk.",
+  "plain": "A game for a phone. A planet of water, an ice garden, a pool and a breaking wave, moved by the kernel's module as you play (docs/water-game/kernel_s8a.wasm, which is engine/kernel/kernel_s8a.wasm byte for byte). You throw things of fourteen kinds, from cork to gold, as cold as liquid nitrogen or as hot as their stuff can bear. You draw with a freezing wand, a torch, a tap and a sponge, carry things, and send waves from a wall. Fifteen dares are read from the water. A switch changes real water for the kernel's own, whose freezing and boiling points and heats come from the water cube's sheet. The picture draws the parcels; the light on them is the page's own. The flow is a model the project declares, not a result of the walk.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -38,7 +38,7 @@
     },
     {
       "path": "engine/kernel/S8A_RESULTS.md",
-      "quote": "`node docs/water-game/smoke.mjs --plants`: 48 of 48 on the page."
+      "quote": "`node docs/water-game/smoke.mjs --plants`: 135 of 135 on the page."
     }
   ],
   "views": [
@@ -73,7 +73,7 @@
       }
     }
   ],
-  "regime": "Four worlds of at most 46,000 parcels when they are laid, with real water's numbers and with the kernel's own; the page's test in Node and the page in Chromium on x86-64 Linux, 2026-12-29.",
+  "regime": "Four worlds of at most 46,000 parcels when they are laid, with real water's numbers and with the kernel's own; the page's test in Node, and the page opened in Chromium by docs/water-game/chromium.cjs, on x86-64 Linux, 2026-12-29.",
   "certificates": [
     {
       "kind": "bound",
@@ -92,12 +92,12 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
           "quote": "The page's copy of the module is the pinned one, byte for byte"
         },
         {
-          "gate": "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by hand"
+          "gate": "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all fifteen dares met by scripted fingers"
         }
       ]
     }
@@ -105,16 +105,16 @@
   "plants": [
     {
       "what": "the faults planted by smoke.mjs --plants, one edit each, in the page's files",
-      "planted": 48,
-      "caught": 48,
+      "planted": 135,
+      "caught": 135,
       "evidence": [
         {
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
-          "quote": "`node docs/water-game/smoke.mjs --plants`: 48 of 48 on the page."
+          "quote": "`node docs/water-game/smoke.mjs --plants`: 135 of 135 on the page."
         }
       ]
     }

@@ -30,7 +30,7 @@ export const MEASURED = {
   anvil: { volume: 0.5953, middle: [-0.023, 0, -0.0785], turning: [0.1383, 0.2395, 0.1651], skin: 5.7045, hold: 1.1218 },
 };
 
-// top: the hottest it is thrown, in Celsius, and why. rho: mass over water's. c: J/kg/K, the mean from room heat to red heat. shine: how well a hot one glows (its emissivity).
+// top: the hottest it is thrown, in Celsius, and why. rho: mass over water's. c: J/kg/K, for the three metals the mean from room heat to red heat, for the rest the value at room heat. shine: how well a hot one glows (its emissivity).
 // bounce, drag: off a hard floor. look: how it is drawn (colour, metal 0..1, rough 0..1, grain: which pattern).
 export const MATERIALS = {
   nickel: { name: 'Nickel', top: 1400, why: 'melts at 1,455', rho: 8.9, c: 541, shine: 0.7, bounce: 0.5, drag: 0.4, look: { colour: [0.78, 0.74, 0.68], metal: 1, rough: 0.28, grain: 0 } },

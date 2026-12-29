@@ -42,7 +42,7 @@ fn e_the_flow_through_every_cell_is_zero() {
 fn f_heat_and_parcels_are_counted() {
     let mut s = pool([32, 28, 40], 12.); let lay = |s: &mut Splash, z: f32| { s.set_part(SMAX - 1, 0, Part { a: [22., 14., z], kind: 1, b: [4., 4., 3.], r: 0.5 }); s.fill(ICE, 40, 250., 0.) }; lay(&mut s, 13.); s.set_part(SMAX - 1, 0, Part { a: [64., 64., 8.], kind: 1, b: [64., 64., 6.], r: 0. }); s.fill(WATER, 0, 300., 0.3);
     let b = ball(&mut s, 2.5, 8.9, [10., 14., 20.]); s.mv[b].s[0] = 500.; s.warm_thing(b, s.mv[b].w[3] * 8. * 500. * HU, 1400., 1e5); s.tool(0, [24., 8., 13.], 2.5, -4e6, 240., 240., 41);
-    for f in 0..240 { if f % 3 == 0 { s.pour(20, [6., 6., 30.], 1.5, [0., 0., -20.], 340.); s.drain(10, [28., 24., 3.], 3.); } for k in 0..STEPS { s.call(k, DT); assert_eq!(s.owed(), 0, "after call {k} of step {f}"); } let b = &s.books; assert_eq!(s.n as i64, b.n_put - b.n_lost - b.n_sky - b.n_drain); }
+    for f in 0..240 { if f % 3 == 0 { s.pour(20, [6., 6., 30.], 1.5, [0., 0., -20.], 340.); s.drain(10, [28., 24., 3.], 3.); } for k in 0..STEPS { s.call(k, DT); let b = &s.books; assert_eq!((s.owed(), s.n as i64), (0, b.n_put - b.n_lost - b.n_sky - b.n_drain), "after call {k} of step {f}"); } }
     println!("ice {}, steam {}, poured {}, drained {}, gone to the sky {}, all heat counted", s.nice, s.nsteam, s.books.n_put, s.books.n_drain, s.books.n_sky); assert!(s.nsteam > 0 && s.books.n_drain > 100 && s.nice > 1000);
 }
 #[test]
@@ -66,11 +66,24 @@ fn i_the_same_calls_give_the_same_bits() { let run = |seed: u32| { let mut s = p
 #[test]
 fn j_a_push_is_kept() {
     // on a thing, and on a piece of ice with a thing frozen in: the whole gets the push and its turning, no more and no less
-    let sums = |s: &Splash, l: usize| { let (mut p, mut t) = ([0f64; 3], [0f64; 3]); let add = |p: &mut [f64; 3], t: &mut [f64; 3], m: f64, x: [f32; 4], v: [f32; 4]| { let (x, v) = ([x[0] as f64, x[1] as f64, x[2] as f64], [v[0] as f64, v[1] as f64, v[2] as f64]); for a in 0..3 { p[a] += m * v[a]; t[a] += m * (x[(a + 1) % 3] * v[(a + 2) % 3] - x[(a + 2) % 3] * v[(a + 1) % 3]); } }; if l >= ICE0 { for i in 0..s.n { if s.pl[i] as usize == l { add(&mut p, &mut t, s.v0 as f64, s.px[i], s.pv[i]); } } } for b in 1..ICE0 { let m = &s.mv[b]; if m.on != 0 && m.root as usize == l { add(&mut p, &mut t, m.w[3] as f64, m.p, m.v); for a in 0..3 { t[a] += m.ib[a] as f64 * m.w[a] as f64; } } } (p, t) };
+    // the push and the turning about the world's corner that a thing or a piece holds, and what of each an f32 can round off:
+    // 16 times 2^-24 of the sum of the sizes. A parcel of ice turns as a cube half a cell wide, a sixth of its mass times 1/4
+    let sums = |s: &Splash, l: usize| {
+        let (mut p, mut t, mut off) = ([0f64; 3], [0f64; 3], [0f64; 2]); let f = |v: [f32; 4]| [v[0] as f64, v[1] as f64, v[2] as f64];
+        let mut add = |m: f64, x: [f64; 3], v: [f64; 3], spin: [f64; 3]| {
+            for a in 0..3 { p[a] += m * v[a]; t[a] += m * (x[(a + 1) % 3] * v[(a + 2) % 3] - x[(a + 2) % 3] * v[(a + 1) % 3]) + spin[a]; }
+            let long = |a: [f64; 3]| (a[0] * a[0] + a[1] * a[1] + a[2] * a[2]).sqrt(); let k = 16. / 16_777_216. * m * long(v); off[0] += k; off[1] += k * long(x);
+        };
+        if l >= ICE0 { let w = f(s.mv[l].w); for i in 0..s.n { if s.pl[i] as usize == l { add(0.125, f(s.px[i]), f(s.pv[i]), w.map(|w| 0.125 / 4. / 6. * w)); } } }
+        for m in &s.mv[1..ICE0] { if m.on != 0 && m.root as usize == l { let w = f(m.w); add(m.w[3] as f64, f(m.p), f(m.v), [m.ib[0] as f64 * w[0], m.ib[1] as f64 * w[1], m.ib[2] as f64 * w[2]]); } }
+        (p, t, off)
+    };
     for ice in [false, true] {
-        let mut s = Splash::new(32, 32, 32, 63, 8).unwrap(); s.set_pull([0.; 4], 0.); s.lay(); let b = ball(&mut s, 1.5, 8.9, [16.5, 16., 16.]); if ice { s.set_part(SMAX - 1, 0, Part { a: [16., 16., 16.], kind: 1, b: [6., 4., 3.], r: 0. }); s.fill(ICE, 40, 250., 0.); s.mv[b].root = 40; } let l = if ice { 40 } else { b }; s.call(0, DT); let (p, t) = sums(&s, l); let (x, j) = ([20f32, 15., 17.], [900f32, -500., 700.]); s.shove(b, x, j); let (q, u) = sums(&s, l);
-        let want = [x[1] as f64 * j[2] as f64 - x[2] as f64 * j[1] as f64, x[2] as f64 * j[0] as f64 - x[0] as f64 * j[2] as f64, x[0] as f64 * j[1] as f64 - x[1] as f64 * j[0] as f64]; println!("ice {ice}: pushed {:?}, asked {j:?}; turned {:?}, asked {want:?}", [q[0] - p[0], q[1] - p[1], q[2] - p[2]], [u[0] - t[0], u[1] - t[1], u[2] - t[2]]);
-        for a in 0..3 { assert!((q[a] - p[a] - j[a] as f64).abs() < 1., "push"); assert!((u[a] - t[a] - want[a]).abs() < if ice { 700. } else { 3. }, "turning"); } // ice: its parcels' own small turning is in its table and not in this sum
+        let mut s = Splash::new(32, 32, 32, 63, 8).unwrap(); s.set_pull([0.; 4], 0.); s.lay(); let b = ball(&mut s, 1.5, 8.9, [16.5, 16., 16.]); if ice { s.set_part(SMAX - 1, 0, Part { a: [16., 16., 16.], kind: 1, b: [6., 4., 3.], r: 0. }); s.fill(ICE, 40, 250., 0.); s.mv[b].root = 40; }
+        let l = if ice { 40 } else { b }; s.call(0, DT); let (p, t, _) = sums(&s, l); let (x, j) = ([20f64, 15., 17.], [900f64, -500., 700.]); s.shove(b, [20., 15., 17.], [900., -500., 700.]); let (q, u, off) = sums(&s, l);
+        let turn = [x[1] * j[2] - x[2] * j[1], x[2] * j[0] - x[0] * j[2], x[0] * j[1] - x[1] * j[0]]; let far = |a: [f64; 3], b: [f64; 3], want: [f64; 3]| (0..3).map(|k| (b[k] - a[k] - want[k]).abs()).fold(0., f64::max);
+        let (push, turning) = (far(p, q, j), far(t, u, turn)); println!("{}: the push {j:?} is kept to {push:.5} of {:.5}, its turning {turn:?} to {turning:.4} of {:.4}", if ice { "a ball frozen into ice" } else { "a ball" }, off[0], off[1]);
+        assert!(push < off[0], "push"); assert!(turning < off[1], "turning");
     }
 }
 #[test]
@@ -92,6 +105,6 @@ fn k_a_globe_of_water_swings_and_a_wave_runs_round_it() {
     let high = |s: &Splash| { let mut n = [0f64; 9]; for p in &s.px[..s.n] { let x = [p[0] as f64 - 28., p[1] as f64 - 28., p[2] as f64 - 28.]; let r = (x[0] * x[0] + x[1] * x[1] + x[2] * x[2]).sqrt(); n[(((x[2] / r).acos() / std::f64::consts::PI * 9.) as usize).min(8)] += 1.; } let edge = |b: usize| (b as f64 / 9. * std::f64::consts::PI).cos(); let mut h = [0f64; 9]; for b in 0..9 { h[b] = (3. * n[b] / 8. / (std::f64::consts::TAU * (edge(b) - edge(b + 1))) + 729.).cbrt(); } h };
     let rest = high(&s); s.set_part(SMAX - 1, 0, Part { a: [28., 28., 43.], kind: 0, b: [0.; 3], r: 5.5 }); s.fill(WATER, 0, 293., 0.3); let mut top = [(0f64, 0f64); 9]; for f in 0..150 { let h = high(&s); for b in 0..9 { if h[b] - rest[b] > top[b].0 { top[b] = (h[b] - rest[b], f as f64 / 60.); } } s.step(DT); }
     println!("the crest by the angle from the cap: {}", top[2..].iter().enumerate().map(|(b, t)| format!("{} deg {:.2} cells at {:.2} s", 20 * b + 50, t.0, t.1)).collect::<Vec<_>>().join(", "));
-    for b in 3..8 { assert!(top[b].1 > top[b - 1].1, "the crest runs away from the cap"); } assert!(top[8].0 > 1.4 * top[4].0, "it meets itself at the far side"); assert_eq!(s.owed(), 0);
+    for b in 3..8 { assert!(top[b].1 > top[b - 1].1, "the crest runs away from the cap"); } assert!(top[8].0 > 1.4 * top[4].0 && (2..8).all(|b| top[8].0 > top[b].0), "it meets itself at the far side"); assert_eq!(s.owed(), 0);
     let (got, want) = swing.join().unwrap(); println!("the globe's swing takes {got:.2} s, potential flow {want:.2}"); assert!((got / want - 1.).abs() < 0.05);
 }

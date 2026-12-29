@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Throw it in</title>
-<meta name="claude:search" content="A phone game about water. Throw balls of nickel, gold, oak or cork at a planet made of water, melt and smash ice sculptures with red-hot balls, freeze a pool with a wand, and send waves that curl over a reef. Things float or sink by their weight, and heat boils, melts and freezes the water.">
 <meta name="description" content="Throw red-hot balls at ice, freeze a pool with a wand, float a duck round a planet of water.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef1ea">
@@ -17,7 +16,7 @@
 :root { --tile: #fbfcf8; --edge: #eef1ea; --grout: #c3d0cc; --ink: #14363d; --soft: #4d686c; --float: #d8412a; --lane: #0f7f8c; --safe: env(safe-area-inset-bottom, 0px); color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
-body { overflow: hidden; overscroll-behavior: none; background: #1b2230; color: var(--ink); font: 500 16px/1.4 Rubik, ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body { overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; background: #1b2230; color: var(--ink); font: 500 16px/1.4 Rubik, ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 [hidden] { display: none !important; }
 button, input { font: inherit; color: inherit; touch-action: manipulation; }
 button { border: 0; background: none; padding: 0; cursor: pointer; }
@@ -67,17 +66,18 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 #sizes button:nth-child(2) i { width: 16px; height: 16px; } #sizes button:nth-child(3) i { width: 24px; height: 24px; }
 #sizes button[aria-checked=true] i { background: var(--ink); }
 #heat { --top: 100%; grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; touch-action: pan-x; }
-#heat::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; border: 1px solid #0b1e2433; background: linear-gradient(90deg, #0000 var(--top), #eef1eacc 0), linear-gradient(90deg, #5aa6e6, #bfe3f5 16%, #f4f1e4 30%, #f3d3a0 44%, #b8351b 62%, #f2701c 80%, #fff3c4); }
-#heat::-moz-range-track { height: 14px; border-radius: 7px; border: 1px solid #0b1e2433; background: linear-gradient(90deg, #0000 var(--top), #eef1eacc 0), linear-gradient(90deg, #5aa6e6, #bfe3f5 16%, #f4f1e4 30%, #f3d3a0 44%, #b8351b 62%, #f2701c 80%, #fff3c4); }
+#heat::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; border: 1px solid #0b1e2433; background: linear-gradient(90deg, #0000 var(--top), #eef1eacc 0), linear-gradient(90deg, #5aa6e6, #bfe3f5 16%, #f4f1e4 30%, #f3d3a0 44%, #b8351b 62%, #f2701c 80%, #fff3c4); background-origin: border-box; }
+#heat::-moz-range-track { height: 14px; border-radius: 7px; border: 1px solid #0b1e2433; background: linear-gradient(90deg, #0000 var(--top), #eef1eacc 0), linear-gradient(90deg, #5aa6e6, #bfe3f5 16%, #f4f1e4 30%, #f3d3a0 44%, #b8351b 62%, #f2701c 80%, #fff3c4); background-origin: border-box; }
 #heat::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -9px; border-radius: 50%; background: var(--tile); border: 3px solid var(--ink); }
 #heat::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--tile); border: 3px solid var(--ink); }
 #tiles { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 4px calc(16px + env(safe-area-inset-right, 0px)) 4px calc(16px + env(safe-area-inset-left, 0px)); touch-action: pan-x; }
 #tiles::-webkit-scrollbar { display: none; }
 
-#hint { position: fixed; left: 50%; bottom: calc(var(--tray, 178px) + 14px); transform: translateX(-50%); width: max-content; max-width: min(calc(100vw - 184px), 340px); text-align: center; font-size: 15px; line-height: 1.3; color: #fff; text-shadow: 0 1px 2px #06141a, 0 0 10px #06141acc; pointer-events: none; }
+#hint { position: fixed; left: 50%; bottom: calc(var(--tray, 178px) + 14px); transform: translateX(-50%); width: max-content; max-width: min(calc(100vw - 184px), 340px); text-align: center; font-size: 15px; line-height: 1.3; color: #fff; background: #06141aa6; padding: 5px 11px; border-radius: 10px; pointer-events: none; }
+#hint:empty { display: none; }
 #ring { --p: 0; position: fixed; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; background: conic-gradient(var(--float) calc(var(--p) * 1turn), #ffffff66 0); -webkit-mask: radial-gradient(closest-side, #0000 78%, #000 80%); mask: radial-gradient(closest-side, #0000 78%, #000 80%); pointer-events: none; }
 #toast { position: fixed; left: 50%; top: calc(114px + env(safe-area-inset-top, 0px)); transform: translate(-50%, 0); width: max-content; max-width: min(calc(100vw - 48px), 360px); padding: 12px 18px; background: var(--lane); color: #fff; border-radius: 12px; box-shadow: 0 3px 14px #06141a66; font-size: 17px; text-align: center; opacity: 0; pointer-events: none; }
-#toast b, #toast span { display: block; } #toast b { font-size: 20px; line-height: 1.25; } #toast span { margin-top: 4px; font-size: 16px; line-height: 1.35; }
+#toast i, #toast b, #toast span { display: block; } #toast i { font-style: normal; font-size: 15px; } #toast b { font-size: 20px; line-height: 1.25; } #toast span { margin-top: 4px; font-size: 16px; line-height: 1.35; }
 #toast.on { animation: rise 5.4s ease-out both; }
 @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 14px); } 6%, 90% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
 
@@ -93,7 +93,7 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 .card b, .card span { display: block; padding: 0 4px; } .card b { font-weight: 700; margin-top: 8px; } .card span { font-size: 14px; color: var(--soft); }
 #dareList { list-style: none; padding: 0; display: grid; gap: 8px; }
 #dareList li { --p: 0; padding: 12px 14px; background: var(--tile); border-radius: 12px; }
-#dareList b, #dareList span { display: block; } #dareList b { font-weight: 700; } #dareList span { font-size: 15px; color: var(--soft); }
+#dareList b, #dareList span { display: block; } #dareList em { float: right; margin-left: 12px; font-style: normal; font-weight: 700; font-size: 15px; color: var(--lane); } #dareList b { font-weight: 700; } #dareList span { font-size: 15px; color: var(--soft); }
 #dareList i { display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--lane) calc(var(--p) * 100%), var(--grout) 0); }
 .row { display: grid; gap: 6px; margin-bottom: 14px; } .row h3 { font-size: 15px; font-weight: 700; }
 .pick { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--grout); } .pick button { flex: 1; min-height: 44px; padding: 4px 6px; border-radius: 9px; font-size: 15px; line-height: 1.2; } .pick button[aria-checked=true] { background: var(--tile); font-weight: 700; box-shadow: 0 1px 2px #0b1e2430; }
@@ -150,14 +150,14 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
   <div class="row"><h3 id="s1">Sound</h3><div class="pick" id="soundIs" role="radiogroup" aria-labelledby="s1"></div></div>
   <div class="row"><h3 id="s2">Gravity</h3><div class="pick" id="gravityIs" role="radiogroup" aria-labelledby="s2"></div></div>
   <div class="row"><h3 id="s3">Air</h3><div class="pick" id="airIs" role="radiogroup" aria-labelledby="s3"></div></div>
-  <div class="row" id="tilt" hidden><h3 id="s5">Tilt the phone and the water runs</h3><div class="pick" id="tiltIs" role="radiogroup" aria-labelledby="s5"></div></div>
+  <div class="row" id="tilt" hidden><h3 id="s5">Tilt the phone and the water runs</h3><div class="pick" id="tiltIs" role="radiogroup" aria-labelledby="s5"></div><p id="tiltSays" role="status" hidden>Your phone did not allow it, so it stays off.</p></div>
   <div class="row"><h3 id="s4">Water (starts the world over)</h3><div class="pick" id="waterIs" role="radiogroup" aria-labelledby="s4"></div></div>
   <section>
     <h3>How it works</h3>
-    <p>The water is tens of thousands of small drops on a grid of cells 10 cm wide. Sixty times a second a small program, the kernel, works out how the water pushes on itself and on everything you throw in. A thing floats or sinks by its weight.</p>
+    <p>The water is tens of thousands of small drops on a grid of cells 10 cm wide. Sixty times a second a small program, the kernel, works out how the water pushes on itself and on everything you throw in. A thing floats when it is lighter than the water that would fit in its place.</p>
     <p>Ice is frozen drops that hold on to each other. It breaks when it is hit hard enough. A red-hot ball hisses as it boils the water next to it. A skin of steam forms round it and keeps much of its heat in, so it goes dark slowly. When the steam lets go, the water cools it fast.</p>
     <p>Where water freezes and boils is read from a table of real water. Above you can pick the kernel's own water instead. It is worked out from first steps and not measured, and it freezes at −5 °C and boils at 101 °C.</p>
-    <p>A red-hot ball cools about a hundred times faster here than in a real pool, so nobody has to wait. How the water flows is a model we chose. It is not a result of the walk, the steps that the kernel's own water comes from.</p>
+    <p>A red-hot ball cools about thirty times faster here than in a real pool, so nobody has to wait. How the water flows is a model we chose. It is not a result of the walk, the steps that the kernel's own water comes from.</p>
     <p id="pace"></p>
   </section>
 </dialog>

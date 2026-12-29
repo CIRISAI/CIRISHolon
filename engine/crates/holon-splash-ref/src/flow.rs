@@ -76,9 +76,10 @@ impl Splash {
         if self.jv.len() >= JMAX { return; } let v = match a { 0 => [1., 0., 0., s, 0., q[2], -q[1], 0.], 1 => [0., 1., 0., s, -q[2], 0., q[0], 0.], _ => [0., 0., 1., s, q[1], -q[0], 0., 0.] };
         self.jv.push(v); self.ji.push([c as u32, d as u32, b as u32, a as u32 | (own as u32) << 8]);
     }
-    /// Call 5. Which cells hold water (1), which are solid (2), and the table of the pressure. A cell that holds more than half
-    /// again its room is under water however little of it is open: a nook that only cut cells touch would else draw water in for
-    /// good and never push it back.
+    /// Call 5. Which cells hold water (1), which are solid (2), and the table of the pressure. A cell a tenth open or more
+    /// that holds more than half again its room is under water: a nook that only cut cells touch would else draw water in for
+    /// good and never push it back. Where a side across x is open, a row's first and last cell have the ends of the rows beside
+    /// them as neighbours.
     pub fn mark(&mut self) {
         let (nx, sz) = (self.nx, self.sz); let st = [1, nx, sz]; let n = self.rows.len();
         for q in 0..n { for c in self.span(q) { let [v, _, o, _] = self.cc[c]; self.ty[c] = if self.wn[c] & 2 != 0 || o < 0.1 { 2 } else if (o >= 0.5 && v >= 0.5 * o) || v > 1.5 * o { 1 } else { 0 }; } }
@@ -147,7 +148,7 @@ impl Splash {
         for m in self.mv.iter_mut() { if m.on == 0 || m.fixed != 0 { continue; } let t = tab(&m.i, v3(m.t)); let k = m.v[3]; for l in 0..3 { m.v[l] += m.f[l] * k; m.w[l] += t[l]; } }
         for q in 0..n { for c in self.span(q) { for a in 0..3 { let d = c - st[a]; let near = self.ty[c] == 1 || self.ty[d] == 1; self.mb[a][c] = if near { 1. } else { 0. }; if !near { continue; } let (g, k) = match a { 0 => (&mut self.fu[c], self.kx[c]), 1 => (&mut self.fv[c], self.ky[c]), _ => (&mut self.fw[c], self.kz[c]) };
             if k > 0. { let e = k * (self.p[d] - self.p[c]); g[0] += e; g[1] += e; } else { g[1] -= g[0]; g[0] = 0.; } } } }
-        // a face that a thing covers whole goes with it
+        // a face that a mover covers whole goes with it
         for j in 0..self.jv.len() { let [c, d, b, w] = self.ji[j]; if w & 4 == 0 { continue; } let a = (w & 3) as usize; let c = if c != 0 { c as usize } else { d as usize + st[a] }; let m = &self.mv[b as usize]; let q = sub(face_mid(c, a, nx, self.ny, sz), v3(m.p)); let u = m.v[a] + cross(v3(m.w), q)[a]; let g = match a { 0 => &mut self.fu[c], 1 => &mut self.fv[c], _ => &mut self.fw[c] }; let o = g[0] - g[1]; *g = [u, u - o]; }
     }
     /// Call 7. Parcels too close are moved apart and gaps closed, by a pressure of their own that gives no speed.

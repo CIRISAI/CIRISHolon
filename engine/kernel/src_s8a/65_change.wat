@@ -1,5 +1,63 @@
-;; Call 15, with call 14. What changed enough to be something else: steam, ice, water. Most parcels stay what they are: sixteen
-;; are looked at together, and only those that have something to do are taken one by one, in their order.
+;; =====================================================================================================
+;; 65_change.wat -- tier S8a, call 15, water, ice and steam turn into one another.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Water that has lost enough heat turns to ice, and ice that has gained enough turns to water. Water that holds the
+;;   heat of boiling turns to steam, and steam that has lost most of it turns to water. Parcels of one cell that
+;;   cannot boil alone pay together for one of them, once they hold enough. New ice joins the ice beside it or the
+;;   piece of a cold spot. On a cold thing it makes a piece that holds the thing, and else it is loose.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): a cold spot freezes the pool, ice melts, and a hot thing boils the
+;;   water at its skin. The gate P3 holds its bits and P4 what it changed; P5 finds no heat owed after it.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly.
+;;   $change_boil hands heat from a cell's parcels to the one that boils, $change_bubble from a thing to a parcel.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 15; of B3 laws 5, 24, 31, 32, and 6, 8, 10, 11 in the numbers made of them.
+;; REFEREE. holon-splash-ref/src/heat.rs, `Splash::change`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: pk, pl, ph; the fourth number of px, which is a bubble's room for steam and 0 for new ice and new water;
+;;   ex, what the parcels of a cell hold over the boil, and then, under 0, what the others have to pay; of a thing
+;;   what it has gathered (216), its fizz (252) and the piece that holds it (236); of a piece its parcels (240), and
+;;   of a new one the whole record.
+;;   Reads: px, lc, nm, hl, hr, tools, shapes, mv, law; n, nx, ny, nz, sz, lm, lv, hb, hot, frame.
+;;   Working room, 0x1d000 to 0x20020, used where hot is 1:
+;;     0x1d000 to 0x20000 a bit for each parcel that waits for the rest of its cell, two bytes for sixteen parcels
+;;     0x20000 how far apart two cells are along x, y, z in bytes of ex, and a 0, as f32; 0x20010 2^23, four f32
+;;
+;; CALLS.     $xyz, $cell, $dot3, $mover, $gap (10_sums.wat); $name, $crack_blank (62_crack.wat).
+;; CALLED BY. 99_calls.wat: $c_change.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (two_left, pays_all, tool_reach, bank_grows, last_thing_bank,
+;;            last_tool_names, last_thing_piece, near_lane, near_last_four, two_pay, held_wall_freezes, two_cold,
+;;            no_name_left, cold_of_none, past_the_last).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   It works with call 14, where the count of steps is even. If hot is 1 the boil goes over all parcels. Then one
+;;   pass goes over all. Most stay what they are: sixteen are looked at together, and those with something to do are
+;;   taken one by one, in their order. The sixteen can reach past the last parcel, and the bits there are cut off.
+;;   In a cell that boils together the first of those that wait goes, and those after it pay in their order until the
+;;   debt is paid. ex stays as that leaves it, and the gate holds it.
+;;   A name is looked for in the cell, then at -x +x -y +y -z +z, at the tools and at the two things of the cell, and
+;;   the first found is taken. lc is not written: new ice names no cell in this call. A thing takes ice when it is
+;;   there, free to move and colder than law 5, and has a heat for a kelvin (200) over 0. The first on it makes the
+;;   piece, by the lowest free name. Where no name is free the next thing is asked; with none left the ice is loose.
+;;   What a thing has gathered goes to the parcels at its skin in their order: each gets all that it lacks for steam,
+;;   or nothing. Which parcels are taken goes by the most that any thing has gathered, so each is tested again in its
+;;   turn. One gone as steam is not paid for by a second thing.
+;;   A tenth of lm is cut to a whole number before it is taken nine times.
+;;
+;; CONSTANTS. 10 and 9: ice that lacks under a tenth of the heat of melting is water, water that lacks over nine
+;;   tenths is ice. 3: steam with under a third of the heat of boiling past the boil is water. 1.5: a tool names ice
+;;   where the distance squared is under 1.5 times its reach squared. 0.8 cells: how far from its skin a thing freezes
+;;   and boils. 0x7fffffff: the most that 32 bits hold; a thing that has gathered more counts as that. 2^22 plus a
+;;   cell's number, 2^23 plus eight times that: the place in bytes, in an f32's last bits.
+;; =====================================================================================================
 
 ;; parcel $i goes as steam, with the volume of a bubble
 (func $change_steam (param $i i32)
@@ -125,6 +183,8 @@
         (i32.store offset=0x514280 (i32.shl (local.get $i) (i32.const 2)) (i32.add (i32.load (i32.const 0x488)) (i32.load (i32.const 0x484)))) (call $change_steam (local.get $i)) (return)))))
     (br_if $things (local.tee $two (i32.shr_u (local.get $two) (i32.const 8))))))
 
+;; call 15, on the steps of call 14: first the cells that boil, then every parcel. Sixteen are looked at together, and
+;; the ones with something to do are taken one by one: water that freezes or boils, steam that drops, ice that melts
 (func $c_change
   (local $n i32) (local $i i32) (local $j i32) (local $o i32) (local $k i32) (local $two i32) (local $froze i32)
   (local $a v128) (local $b v128) (local $c v128) (local $d v128) (local $kind v128) (local $cold v128) (local $thaw v128) (local $drop v128) (local $full v128) (local $gathered v128) (local $water v128) (local $steam v128)

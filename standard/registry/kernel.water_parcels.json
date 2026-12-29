@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "kernel.water_parcels",
   "name": "water at the size of a pool, in parcels that carry things, break, freeze and boil",
-  "plain": "Water in cells 10 cm wide, a sixtieth of a second a step: a pool, a tank, or a globe held by its own pull. It is parcels that move over a grid, and the grid's pressure keeps the water's volume. Things of any weight float, sink, stand in the way and push the water as it pushes them. Ice is pieces of frozen parcels: it floats, breaks under a hard blow, melts, and freezes on where a cold wand touches. A red-hot ball boils the water round it, behind a film of steam when it is hot enough. Water is poured in and let out, waves curl over and break, and froth makes the water lighter. The module is written by hand and gives the Rust referee's bits. A pool of 45,000 parcels takes 2.57 ms a step on one core. The flow is a model the project declares, not a result of the walk.",
+  "plain": "Water in cells 10 cm wide, a sixtieth of a second a step: a pool, a tank, or a globe held by its own pull. It is parcels that move over a grid, and the grid's pressure keeps the water's volume. Things of any weight float, sink, stand in the way and push the water as it pushes them. Ice is pieces of frozen parcels: it floats, breaks under a hard blow, melts, and freezes on where a cold wand touches. A red-hot ball boils the water round it, behind a film of steam when it is hot enough. Water is poured in and let out, waves curl over and break, and froth makes the water lighter. The module is written by hand and gives the Rust referee's bits. A pool of 45,000 parcels takes 2.67 ms a step on one core at rest, and 4.32 ms with fifteen red-hot balls in it. The flow is a model the project declares, not a result of the walk.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -26,7 +26,7 @@
   "source": [
     {
       "path": "engine/kernel/S8A_RESULTS.md",
-      "quote": "The 40 scripts of the pins, 308 records and 288 steps made call by call agree to the bit"
+      "quote": "The 46 scripts of the pins, 432 records and 420 steps made call by call agree to the bit"
     },
     {
       "path": "engine/kernel/S8A_RESULTS.md",
@@ -60,12 +60,12 @@
           "kind": "verifier",
           "stated": {
             "path": "engine/kernel/briefs/SPLASH.md",
-            "quote": "in 40 scripts every number that a call gives, every record and every digest is the referee's"
+            "quote": "in 46 scripts every number that a call gives, every record and every digest is the referee's"
           },
           "budget": {
             "quantity": "a call's number, the counts, the parcels, the movers, the books, the die and what the picture reads, against the referee's for the same call",
             "agrees_with": "the pins the Rust referee writes (engine/kernel/pins8a.json, by holon-splash-ref's examples/pin8a.rs)",
-            "over": "every record of 40 scripts: 308 records, and 288 steps made call by call"
+            "over": "every record of 46 scripts: 432 records, and 420 steps made call by call"
           },
           "reads": [
             "state"
@@ -89,7 +89,7 @@
           "budget": {
             "quantity": "the heat and the parcels that are there, summed from memory, less what the books say came and went",
             "agrees_with": "0, what books with nothing lost read",
-            "over": "every record of 40 scripts"
+            "over": "every record of 46 scripts"
           },
           "reads": [
             "sums"
@@ -156,12 +156,12 @@
           "kind": "verifier",
           "stated": {
             "path": "engine/kernel/briefs/SPLASH.md",
-            "quote": "in 40 scripts every number that a call gives, every record and every digest is the referee's"
+            "quote": "in 46 scripts every number that a call gives, every record and every digest is the referee's"
           },
           "budget": {
             "quantity": "a call's number, the counts, the parcels, the movers, the books, the die and what the picture reads, against the referee's for the same call",
             "agrees_with": "the pins the Rust referee writes (engine/kernel/pins8a.json, by holon-splash-ref's examples/pin8a.rs)",
-            "over": "every record of 40 scripts: 308 records, and 288 steps made call by call"
+            "over": "every record of 46 scripts: 432 records, and 420 steps made call by call"
           },
           "reads": [
             "state"
@@ -177,7 +177,7 @@
           "budget": {
             "quantity": "the heat and the parcels that are there, summed from memory, less what the books say came and went",
             "agrees_with": "0, what books with nothing lost read",
-            "over": "every record of 40 scripts"
+            "over": "every record of 46 scripts"
           },
           "reads": [
             "sums"
@@ -243,9 +243,9 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
-          "quote": "The 40 scripts of the pins, 308 records and 288 steps made call by call agree to the bit"
+          "quote": "The 46 scripts of the pins, 432 records and 420 steps made call by call agree to the bit"
         },
         {
           "gate": "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)"
@@ -269,9 +269,9 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
-          "quote": "`node gate8a.mjs --no-cost` reads 8 of 8: 308 records of 40 scripts."
+          "quote": "`node gate8a.mjs --no-cost` reads 8 of 8: 432 records of 46 scripts."
         },
         {
           "gate": "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)"
@@ -295,7 +295,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
           "quote": "balls and crates of 0.24 to 0.917 of water's weight lie within 0.27 cell of Archimedes' depth"
         },
@@ -312,7 +312,7 @@
         "reader": "clock"
       },
       "bound": {
-        "value": 0.00257,
+        "value": 0.00267,
         "unit": "seconds"
       },
       "basis": "realised",
@@ -321,9 +321,9 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
-          "quote": "A pool of 45,000 parcels with a boat, a raft, a ring and a duck takes 2.57 ms a step on one core"
+          "quote": "A pool of 45,000 parcels with a boat, a raft, a ring and a duck takes 2.67 ms a step on one core"
         }
       ]
     }
@@ -331,16 +331,16 @@
   "plants": [
     {
       "what": "the faults planted by plants8a.mjs, one edit each, in the module's text: its regime, its map, its calls, its books, its refusals; a fault is caught when a test that is green with no fault is red",
-      "planted": 104,
-      "caught": 104,
+      "planted": 150,
+      "caught": 150,
       "evidence": [
         {
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e9d615083bf4c0eb9f5e0bdb1c7dd075264e615ccea3ba4c385d9709132d9b2f"
+            "value": "d2185c7658dcf1512a96d352f8885c0ec2b687a4f21fe55719e30554cb75f875"
           },
-          "quote": "`node plants8a.mjs --jobs 2`: 104 of 104 planted faults, and the module with no fault is green."
+          "quote": "`node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green."
         }
       ]
     }

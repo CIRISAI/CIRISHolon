@@ -1,5 +1,54 @@
-;; Call 8. Speeds reach two cells out of the water, into the air and the walls, for the parcels at its edge. A face without a
-;; weight takes the mean of the six beside it that have one: once from the faces at the water, once more from those.
+;; =====================================================================================================
+;; 43_reach.wat -- tier S8a, call 8, speeds for two cells out of the water.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   A parcel at the edge of the water reads the speed on all sides of it, and some of those sides lie in the air or
+;;   in a wall. This call gives those places a speed: the mean of the neighbours that have one, first next to the
+;;   water and then one cell farther out. At the end it adds the small move that call 7 found, and that is the speed
+;;   which carries the parcels.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): parcels carry the water, and those at its edge have to go with it. The
+;;   gate P3 holds its bits and P4 what it changed, down to the sign of a zero.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 8.
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::reach`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: fu, fv, fw (speed and change) and du0 to du2 (the move of call 7) of the faces that take a mean; mc0 to
+;;   mc2, the weights that the first round leaves for the second; vu0 to vu2, the speed that carries the parcels: the
+;;   speed of a face, and added to it its move over the length of the step.
+;;   Reads: mb0 to mb2, the weights of the first round, 1 where water is beside a face; ma0 to ma2, 1 where parcels
+;;   laid a speed on an open face; rows, nrows, nx, sz.
+;;   Working room: none of 0x1d000 to 0x24000.
+;;   Axis $n adds $n times 0xc0140 to the index of an array of one number a face, and $n times 0x180140 to that of a
+;;   pair. mc lies 0x2403c0 bytes behind mb, and so the second round finds its weights.
+;;
+;; CALLS.     none.
+;; CALLED BY. 99_calls.wat: $c_reach.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (reach_row_end, minus_nothing, minus_lost).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   A weight is 0 or 1. A face of weight 1 keeps what it has. One of weight 0 takes the mean of the six beside it, if
+;;   any of them has a weight. Each sum goes x under, x over, y under, y over, z under, z over, and is taken times one
+;;   over the sum of the weights.
+;;   So in the first round a face away from the water loses what parcels laid on it to the mean. One that no mean
+;;   reaches keeps its own, and its weight for the second round is that of ma.
+;;   No weight changes in the round that reads it. The first round is over on every row before the second begins.
+;;   The referee goes face after face, row after row in the order of the list, and writes in place. Four at once give
+;;   the same but for the sign of a zero. Where that can show, the lowest of the four goes alone and the others are
+;;   made again.
+;;   vu of a face is made in the second round, when its own mean stands. A row begins and ends at a multiple of four,
+;;   so no lane stands past its end.
+;;
+;; CONSTANTS. 1: a weight, and what is divided by the length of the step. 1, 2, 4 and 8: a bit for each lane.
+;; =====================================================================================================
 
 ;; one round on one axis $n. In the second the weights are those that the first has left, and what carries the parcels is made
 (func $reach_round (param $n i32) (param $round i32) (param $idt f32)
@@ -61,7 +110,8 @@
             (local.set $v (f32x4.add (local.get $v) (local.tee $pv (f32x4.mul (local.get $m) (i8x16.shuffle 4 5 6 7 12 13 14 15 20 21 22 23 28 29 30 31 (local.get $a) (local.get $b))))))
             (local.set $d (f32x4.add (local.get $d) (local.tee $pd (f32x4.mul (local.get $m) (v128.load offset=0x29d7e80 (i32.add (local.get $i) (local.get $sz)))))))
             ;; The four go together, but the referee has face after face: the one to the left was given its mean before. It has no
-            ;; weight, so all that is left of it is the sign of a nothing, and that is seen only where all six are minus nothing.
+            ;; weight, so for finite numbers all that is left of it is the sign of a nothing, and that is seen only where all six are
+            ;; minus nothing.
             ;; Where the sum is nothing and the last has a minus that can be: there the lowest goes alone and the others are made
             ;; again.
             (local.set $now (local.get $go)) (local.set $again (i32.const 0))
@@ -86,6 +136,8 @@
       (local.set $j (i32.add (local.get $j) (i32.const 16))) (local.set $h (i32.add (local.get $h) (i32.const 32))) (br_if $four (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 16))) (local.get $end))))
     (local.set $q (i32.add (local.get $q) (i32.const 8))) (br $row))))
 
+;; call 8, a step of $dt seconds: both rounds on one axis and then on the next. One over $dt makes a speed of the move
+;; that call 7 found
 (func $c_reach (param $dt f32) (local $n i32) (local $idt f32)
   (local.set $idt (f32.div (f32.const 1) (local.get $dt)))
   (loop $axis

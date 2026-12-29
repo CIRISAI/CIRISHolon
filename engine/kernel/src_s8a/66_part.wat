@@ -1,15 +1,66 @@
-;; Call 16, on every sixth step. A piece that melted through comes apart, a cold spot joins the pieces it holds, cold slush at
-;; rest becomes a piece, bits too small are slush, and things freeze in or come free.
-;; Cells of one name that touch make a part. `up` leads from a cell to a lower one of its part, and the lowest is its head.
-;; Parcels of ice that follow one another in one cell under one name are a stretch, and are taken together: 16 bytes each in
-;; the room of the places' copy, from 0x6c48d0 on: 0 the first parcel, 4 how many, 8 their cell, 12 their name.
-;; The cells that began a part stand in the room of the temperatures' copy, 0xa24c80. In the working room: 0x1d000 the name
-;; each piece goes by now (64 bytes), 0x1d040 its largest part (head and parcels, 8 bytes a name), 0x1d240 how many of its
-;; parcels stand on the floor (4 bytes a name), 0x1d340 how far off the nine lower neighbours of a cell are, 0x1d370 how far
-;; apart two neighbours are along each side, 0x1d380 which of the first eight lower neighbours have a cell's name (a byte each
-;; for sixteen cells).
+;; =====================================================================================================
+;; 66_part.wat -- tier S8a, call 16, pieces of ice come apart and join.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   A piece of ice is a crowd of frozen parcels under one name. This call finds which of them still hang together.
+;;   Where a piece has melted through, its largest part keeps the name and the others get names of their own. Bits too
+;;   small for a piece turn to slush, and enough cold slush at rest turns to a piece. A cold spot that has the name of
+;;   a piece takes in the pieces that it touches, a cold thing freezes in, and a warm one comes free.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): ice melts through, comes apart, freezes together and lifts a cold
+;;   ball. The gate P3 holds its bits and P4 what it changed, `up` among it.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly. $c_part
+;;   counts the parcels of each part in whole numbers, a stretch at a time.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 16; part 3, items 11 and 12; B5 (w_anchor, w_tool); B3 (law 5, and 10 in lm).
+;; REFEREE. holon-splash-ref/src/ice.rs, `Splash::part`, `join_things`, `head`, `vote`; flow.rs, `live`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: pl, and a 0 in the sixteen places of pk after the last parcel; lc and ln, the name of a cell and the
+;;   votes behind it; `up`, which leads from a cell with a name to a lower one of its part, and from the lowest, the
+;;   head, to itself; un, the cold slush at rest in a cell, then at a head the parcels of that name in its part, and
+;;   last the name that part goes by; of a thing the piece that holds it (236); of a piece whether it stands fast
+;;   (244, 228), and the whole record of one that is new or taken. Reads: px, pv, pk, ph, ul, ur, tools, mv, law; n,
+;;   nc, nx, ny, nz, sz, ppc, lm, nice, frame. In the room of the copies: from 0x6c48d0 on (px2) the stretches, 16
+;;   bytes each, a stretch being parcels of ice that follow one another in one cell under one name: 0 the first, 4 how
+;;   many, 8 their cell, 12 their name. From 0xa24c80 on (pt2) the cells that began a part, 4 bytes each.
+;;   Working room, 0x1d000 to 0x1d390:
+;;     0x1d000 the name each piece goes by now, 64 bytes; 0x1d040 its largest part, 8 bytes a name: 0 head, 4 parcels
+;;     0x1d240 how many parcels of each name stand on the floor, 4 bytes a name
+;;     0x1d340 how far off the nine lower neighbours of a cell are, 4 bytes each
+;;     0x1d370 1, nx, sz and 0 as f32, how far apart two cells are along x, y and z
+;;     0x1d380 which of the first eight lower neighbours have a cell's name, a byte a cell for sixteen cells
+;;
+;; CALLS.     $mover, $dot3 (10_sums.wat); $crack_blank, $name (62_crack.wat).
+;; CALLED BY. 99_calls.wat: $c_part.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (ninth_neighbour, equal_parts, foot_count, foot_height,
+;;            slush_spin, lets_go, slush_cold, held_by_thing, outside, one_asking, asks_on, before_the_stretch,
+;;            behind_the_stretch, half_a_row, floor_for_all).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   It works where the count of steps leaves 5 when divided by 6. The order: the things, by the votes of call 14 a
+;;   step before; the cold spots; the stretches and their votes; the parts and their names; the feet; the votes again.
+;;   A thing that is not free to move is passed over, and one without a heat for a kelvin counts as cold. Each cell
+;;   with a name, from the lowest up, is joined with its lower neighbours of that name, in the order of 0x1d340: over
+;;   sides and edges, so cells that meet only at a corner stay apart. The lower of two heads stays head. The gate
+;;   holds `up`, so a way is made shorter where the referee does it, once for each parcel that asks.
+;;   Of equal parts the first keeps the name. New names go out in the order of the heads; a part that gets none is
+;;   slush. A stretch votes at once and leaves what its parcels would one by one. The feet count under the new names.
+;;   A cell outside ul to ur of its row ends without a name. The sixteen at a row's end leave the next row as it is.
+;;
+;; CONSTANTS. 12 parcels: the least piece and the least foot. 36: the least piece out of slush. 3/4 of ppc: the cold
+;;   slush that fills a cell. 255: the name of such a cell, and the most votes. 9/10 of lm: cold slush has lost more.
+;;   100: 10 cells a second, squared, under which slush rests. 0.35 of its skin in ice: a cold thing freezes in; under
+;;   0.05, or 3 K over law 5, it comes free. 2.8 cells: the top of a foot. 2^23: a cell's number in an f32's bits.
+;; =====================================================================================================
 
-;; a cold thing with a third of its skin in ice is held by it. With hardly any, or warm, it comes free
+;; a cold thing with 0.35 of its skin in ice is held by it. With under 0.05, or warm, it comes free
 (func $part_join (local $b i32) (local $m i32) (local $l i32) (local $to i32) (local $held i32) (local $cap f32)
   (local.set $b (i32.const 1)) (local.set $m (i32.const 0x8180))
   (loop $thing
@@ -88,6 +139,8 @@
   (local.set $i (i32.const 0))
   (loop $parcel (if (i32.eq (i32.load8_u offset=0x5d4500 (local.get $i)) (i32.const 2)) (then (i32.store8 offset=0x5ec640 (local.get $i) (i32.load8_u offset=0x1d000 (i32.load8_u offset=0x5ec640 (local.get $i)))))) (br_if $parcel (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 1))) (local.get $n)))))
 
+;; call 16, on every sixth step: the things and the cold spots; the stretches of ice and the names of their cells; the
+;; parts, how large they are and what they are called; the feet; and the names of the cells once more
 (func $c_part
   (local $n i32) (local $nc i32) (local $nx i32) (local $sz i32) (local $i i32) (local $j i32) (local $bits i32) (local $c i32) (local $l i32) (local $a i32) (local $b i32) (local $k i32) (local $s i32) (local $last i32) (local $next i32) (local $first i32) (local $oc i32) (local $ol i32)
   (local $still i32) (local $loose i32) (local $head i32) (local $mine i32) (local $to i32) (local $births i32) (local $m i32) (local $near i32) (local $far i32) (local $same v128) (local $x v128) (local $ice v128)

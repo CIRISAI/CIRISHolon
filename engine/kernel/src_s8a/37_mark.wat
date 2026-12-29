@@ -1,14 +1,68 @@
-;; Call 5. Which cells hold water (1) and which are solid (2); the open share of each face, how easily the water at it gives, and
-;; the table of the pressure's sums.
+;; =====================================================================================================
+;; 37_mark.wat -- tier S8a, call 5, which cells are water, and the pressure's table.
+;; =====================================================================================================
 ;;
-;; A cell that holds more than half again its room is under water however little of it is open: a nook that only cut cells touch
-;; would else draw water in for good and never push it back.
+;; WHAT IT IS (in plain words).
+;;   Each cell at work is water, solid or air, and here it is told which. Then each face between two cells is told how
+;;   much of it is open and how easily the water there gives way: light water gives more than heavy water, and the
+;;   nearer the surface the more. That makes the table that the next call solves for the pressure. Last, the faces
+;;   that things and ice cover are sorted: those beside water stay, and each thing learns how much of its skin is wet.
 ;;
-;; Four cells go at once. Until the faces are done a cell's kind stands in bits: 1 water, 2 solid, 4 air (more than half open and
-;; not full), 8 too open to be under water, 16 found to be under water; 32 is for the whole four, that some water is in it. What
-;; the water of a cell weighs and how full it is wait in dg and di, which are written last. Both hold 0 outside the stretches,
-;; where 0 must stand for a weight of 1 and for -0.5, half empty: so they are kept with the bits of that number turned over.
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): one equation for the pressure holds the water, the things and the ice
+;;   together, and this call makes its table. The gate P3 holds its bits and P4 what it changed. Law l of P0 holds a
+;;   tank with a slot in its wall, which reads the rule for a nook.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 5 and "A nook beside a wall"; B2 (cells and faces), B3 (law 12), B4 (a mover).
+;; REFEREE. holon-splash-ref/src/flow.rs, `Splash::mark`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: ty (0 air, 1 water, 2 solid), p (0 where no water is), su, sv, sw (solid shares become open ones, 0
+;;   beside a solid cell), kx, ky, kz (how easily the water at a face gives), ax, ay, az (that times the open share,
+;;   between two cells of water), dg (the sum over a cell's six faces), di (one over that sum with the movers' give in
+;;   it), blocks and nblocks (the fours with water), cells (how many cells of it), ji, jv and njv (the covered faces
+;;   beside water), byte 248 of a thing (the wet share of its skin). Reads: rows, nrows, cc, wn, nx, sz, law 12 (ice's
+;;   room), and of a mover one over its mass, one over its inertia and whether it is there.
+;;   Working room, 0x1d000 to 0x1d070: each thing's wet skin, in faces, four bytes a thing, by number. The room of
+;;   blocks holds two more lists for a time: from 0x64000 up the fours with a cell that its neighbours can make water;
+;;   from 0x93ffc down, their numbers times four, those that hold some volume and no cell of water.
+;;   Till its faces are made a cell's ty holds bits: 1 water, 2 solid, 4 air (more than half open, no water), 8 too
+;;   open to be made water by its neighbours, 16 made water by them, 32 in the first cell of a four with some volume.
+;;   dg holds what a cell's water weighs, di how full the cell is less a half. Both are 0 outside the stretches, where
+;;   0 stands for a weight of 1 and for -0.5, an empty cell: each is kept with that number's bits turned over.
+;;
+;; CALLS.     none.
+;; CALLED BY. 99_calls.wat: $c_mark.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (cut_cell_above, whole_face, damp_end, no_nook).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   Four cells go at once, the first a multiple of four. A cell that its neighbours make water counts for the others
+;;   as what it was, and as air where it is more than half open: bit 16 is not bit 1 till all are asked. Rows go up by
+;;   y, then by z, so the kinds of the cells before a face are final when it asks for them. Between two cells of water
+;;   a face gives 2 over the sum of their weights, beside one alone 1 over its weight times the way to the surface. dg
+;;   and di are written last, for each face asks for the weight and the fullness on both sides. Both end as 0 wherever
+;;   no water is, the fours of the second list included. A sum goes over the faces x, x above, y, y above, z, z above.
+;;   The movers' give is added to di alone, by the list of faces. A thing's wet skin adds the share as call 4 laid it.
+;;   Then a solid on either side makes the share 1, then the mark of a whole face is set, and only then comes ice's
+;;   room. The records are packed in place: each is read whole before one is written at or before it. Cell 0 takes the
+;;   give of a side without water and is set to 0 when the list is done. Where a side across x is open, the first and
+;;   the last cell of a row have the ends of the rows beside them as neighbours, as in the referee. Lanes that divide
+;;   by 0 are masked off.
+;;
+;; CONSTANTS. 0.1 a cell less open is solid, as is a closed side's margin; also the least divisor of a fullness. 0.5
+;;   how open and how full a cell has to be to be water. With more than 1.5 times its room any cell that is not solid
+;;   is water: a nook that only cut cells touch would else draw water in for good and never push it back. 0.8 a cell
+;;   more open is not made water by its neighbours. 1e-4 the least volume weighed; else the weight is 1. 0.15 the
+;;   least way to the surface, in cells. 1e-6 the least divisor. 0.999 the share from which a face is covered whole.
+;; =====================================================================================================
 
+;; call 5: the kind of each cell at work; then which cut cells are under water; the faces and the table's entries; the
+;; sums; the covered faces beside water; the wet share of each thing; and one over each sum
 (func $c_mark
   (local $q i32) (local $qe i32) (local $c i32) (local $e i32) (local $b i32) (local $y i32) (local $z i32) (local $nx i32) (local $sz i32) (local $nx4 i32) (local $sz4 i32) (local $out i32) (local $top i32) (local $sum i32)
   (local $h i32) (local $w i32) (local $x i32) (local $tx i32) (local $ty i32) (local $tz i32) (local $last i32) (local $j i32) (local $m i32) (local $end i32) (local $own i32)
@@ -41,7 +95,7 @@
             (local.set $k (v128.or (v128.or (v128.andnot (local.get $k) (local.get $h1)) (v128.and (local.get $h1) (v128.const i32x4 1 1 1 1))) (v128.const i32x4 32 0 0 0))))
           (else (v128.store offset=0x1d16940 (local.get $b) (local.get $zero)) (v128.store offset=0x1dd6a80 (local.get $b) (local.get $zero))))
         (local.set $k (i16x8.narrow_i32x4_u (local.get $k) (local.get $k)))
-        ;; the margin of a closed side is solid, whatever it holds; it is less than an eighth open, so no other bit but 1 can stand in it
+        ;; the margin of a closed side is solid, whatever it holds; it is an eighth open at most, so 4 and 8 cannot stand in it and 1 alone has to go
         (local.set $x (i32.and (i32.load offset=0xab5040 (local.get $c)) (i32.const 0x02020202)))
         (local.set $h (i32.or (local.get $x) (i32.and (i32x4.extract_lane 0 (i8x16.narrow_i16x8_u (local.get $k) (local.get $k))) (i32.xor (i32.shr_u (local.get $x) (i32.const 1)) (i32.const -1)))))
         (i32.store offset=0xae5180 (local.get $c) (local.get $h))

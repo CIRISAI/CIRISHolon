@@ -1,4 +1,4 @@
-// The scripts of kernel S8a, the splash (briefs/SPLASH.md): small worlds that together reach every branch of every
+// The scripts of kernel S8a, the splash (briefs/SPLASH.md): small worlds that together reach every line of every
 // call, and how a module plays them. This file is their one home. The pin writer reads them as text from
 // scripts8a.txt, which this file prints, and the gate holds the print to this file.
 //
@@ -44,8 +44,11 @@ export const SHAPES = {
   wall: { id: 5, parts: [box([0, 0, 0], [1.5, 12, 24], 0.1)], hold: 26.9, volume: 3456, inertia: [240, 193, 48.8],
     skin: 2600 },
   comb: { id: 6, parts: comb, hold: 2.15, volume: 4.05, inertia: [0.36, 1.36, 1.6], skin: 30 },
-  // one flat side that faces along no axis, and no end behind it, but for the radius that holds it
+  // one flat side that faces along no axis, and no end behind it, but for the radius that holds it; the same one with a
+  // way out three times as long; and a shape that has no part
   flat: { id: 7, parts: [[2, 0, 0, 0, -0.8, 0.36, -0.48, 0]], hold: 3, volume: 30, inertia: [2, 2, 2], skin: 30 },
+  steep: { id: 8, parts: [[2, 0, 0, 0, -2.4, 1.08, -1.44, 0]], hold: 7, volume: 30, inertia: [2, 2, 2], skin: 30 },
+  none: { id: 9, parts: [], hold: 1, volume: 1, inertia: [1, 1, 1], skin: 1 },
 };
 const BRUSH = 15, THINGS = 24;
 
@@ -217,6 +220,23 @@ const WORLDS = {
     s.call('drive', 3, 1, 0, 0, 0, 0, 0, 0).thing('ball', 8.9, 1, [17, 15, 6], { t: 262 }).run(90, 30);
     s.call('heat', 1, 1e8, 360, 0).call('heat', 2, 1e8, 340, 0);
     return s.run(90, 30);
+  }],
+
+  share: ['hot and cold things that share their cells, and a cold one that is held', (s) => {
+    // five red-hot balls in a narrow tank: where two of them meet a cell, a parcel that has just gone as steam is paid
+    // for once
+    s.begin(20, 20, 30).call('lay');
+    for (const at of [[6.5, 6.5, 6], [13.2, 6.5, 6], [6.5, 13.2, 6], [13.2, 13.2, 6], [10, 10, 11]]) {
+      s.thing('ball', 8.9, 3, at, { t: 1673 });
+    }
+    s.pool(9, 371).run(150, 50);
+    // two cold balls side by side: what one has taken is ice, and not the other one's
+    s.begin(20, 16, 18, { ppc: 4 }).call('lay');
+    for (const x of [8.4, 11.5]) s.thing('ball', 8.9, 1.5, [x, 8, 4], { t: 77 });
+    s.pool(7, 274).run(90, 30);
+    // a cold ball that is held grows no ice, however cold it is
+    s.begin(20, 16, 18, { ppc: 4 }).call('lay').thing('ball', 8.9, 1.5, [10, 8, 6], { t: 40, c: 2000 });
+    return s.call('drive', 1, 1, 0, 0, 0, 0, 0, 0).pool(7, 274).run(90, 30);
   }],
 
   planet: ['water that a pull to the middle holds, open on every side', (s) => {
@@ -398,13 +418,10 @@ const WORLDS = {
     for (const x of [6, 2.5, 6.5]) s.call('put', WATER, 0, x, 4, 4, 0, 0, 0, 293);
     s.call('drain', 9, 6, 4, 4, 2).run(2, 1);
     // a thing with a flat side, a turn that is none, a slope that faces along no axis, behind it a flat rock whose way
-    // out is so long that a cell far from it has a face near it, ice with the numbers of things, and drains at the
-    // last parcels that were laid
+    // out is so long that a cell far from it has a face near it, and drains at the last parcels that were laid
     s.begin(20, 16, 16, s4); rock(s, 2, [17.5, 3, 3.5], [-0.48, 0.6, 0.64], 0); rock(s, 2, [10, 8, 2.95], [0, 0, 6], 0);
     s.call('lay').thing('flat', 1, 1, [15, 8, 8], { t: 500 }).call('drive', 1, 1, -2, 0, 0, 0, 0, 0);
     s.thing('plank', 0.6, 3, [7, 8, 9]).call('turn', 2, 1.3, 0, 0, 0.4).pool(8);
-    s.fill(ICE, s.who(9), 250, [box([5, 5, 12], [1, 1, 1], 0)]);
-    s.fill(ICE, s.who(2), 250, [box([12, 12, 12], [1, 1, 1], 0)]);
     s.call('drain', 100, 17, 13, 7.5, 2.5).call('drain', 100, 5, 13, 7.5, 2.5).run(6, 2);
     // a piece at a cold ball melts whole after the heat and before the parting
     s.begin(16, 16, 16).call('lay').thing('ball', 7.8, 1.2, [8, 8, 6], { t: 200 });
@@ -500,10 +517,6 @@ const WORLDS = {
     s.begin(12, 8, 8).call('pull', 0, 0, 0, 0, 0).call('lay').brush(box([5.5, 4.5, 4.5], [0.5, 0.5, 0.5], 0));
     for (let k = 0; k < 34; k++) s.call('fill', ICE, 40, 250, 0);
     s.run(2, 1);
-    // ice with the number of a thing holds no other thing
-    s.begin(16, 12, 12, s4).call('lay');
-    for (const x of [5.5, 10.5]) s.thing('ball', 2, 1, [x, 6, 5], { t: 250 });
-    s.fill(ICE, s.who(1), 250, [box([8, 6, 5], [4.5, 2, 2], 0)]).run(6, 6);
     // a pull of minus nothing along x and y, and a few parcels that fall past two slabs: the speeds beside them are
     // nothing, some with a minus, and a mean of them has its minus only where all of them have it
     s.begin(16, 12, 12).call('pull', -0, -0, -98, 0, 0);
@@ -514,6 +527,112 @@ const WORLDS = {
       s.call('put', WATER, 0, ...at, 0, 0, 0, 293);
     }
     return s.run(3, 1);
+  }],
+
+  rare: ['what hardly ever happens, each in a world of its own', (s) => {
+    const none = { t: null };
+    // thirteen things on one spot, and one parcel of water: what a call leaves in the working room
+    s.begin(16, 12, 12); for (let k = 0; k < 13; k++) s.thing('ball', 0.24, 1, [8, 6, 9], none);
+    s.call('put', WATER, 0, 8, 6, 3, 0, 0, 0, 293).run(1, 1);
+    // a ball that is wet flies out by an open side
+    s.begin(16, 12, 12, { closed: 0 }).pool(12).thing('ball', 24, 1, [2, 6, 6], { ...none, v: [-290, 0, 0] }).run(2, 1);
+    // a loose piece that turns takes over one that stands fast, by the name of a cold spot, and comes apart
+    s.begin(20, 12, 12).call('pull', 0, 0, 0, 0, 0).fill(ICE, 26, 260, [box([5, 6, 6], [1, 1, 1], 0)]);
+    s.fill(ICE, 25, 260, [box([14, 6, 4], [2, 2, 2], 0)]).call('anchor', 25, 1).go(1);
+    s.call('shove', 26, 5, 7, 6, 40, 0, 0).call('tool', 0, 14, 6, 4, 2, -1, 200, 300, 26).run(5, 1);
+    // water leaves by an open side in the step in which a blow breaks the ice
+    s.begin(28, 12, 12, { closed: 61 }).call('put', WATER, 0, 20, 3, 8, 120, 0, 0, 293);
+    s.call('put', WATER, 0, 12, 3, 8, 0, 0, 0, 293).fill(ICE, 25, 260, [box([8, 6, 4], [2, 2, 2], 0)]);
+    s.thing('ball', 1200, 1, [8, 6, 7.5], { ...none, v: [0, 0, -30], e: 0, mu: 1 }).run(3, 1);
+    // a dry world, and a thing in it
+    s.begin(36, 12, 12).thing('ball', 3, 2, [30, 6, 6], none).run(1, 1);
+    // water that boils is let out to the last parcel
+    s.begin(12, 12, 12).call('put', WATER, 0, 6, 6, 3, 0, 0, 0, 372).call('tool', 0, 6, 6, 3, 6, 9e6, 20, 1200, 0);
+    s.run(1, 1).call('drain', 9, 6, 6, 3, 6).run(2, 1);
+    // water where water is, and ice that finds no room: it has no parcel, and its piece is not there
+    s.begin(16, 12, 12).fill(WATER, 0, 293, [box([8, 6, 4], [4, 2, 2], 0)]);
+    s.fill(WATER, 0, 293, [box([8, 6, 4], [4, 2, 2], 0)]).fill(ICE, 30, 260, [box([1, 6, 6], [0.5, 1, 1], 0)]).say();
+    // a planet whose middle is on no line of the grid
+    s.begin(16, 16, 16, { closed: 0 }).call('pull', 8.2, 7.6, 8.1, 3, 98).call('lay');
+    s.fill(WATER, 0, 293, [ball([8.2, 7.6, 8.1], 2.5)]).run(2, 1);
+    // a thing whose way out is three times too long, and one that has no part
+    s.begin(28, 12, 12).pool(8).thing('steep', 1, 1, [16, 6, 6], none).thing('none', 1, 1, [6, 6, 8], none).run(2, 1);
+    // one hot parcel among six cold ones that take its heat faster than a cell can give it
+    s.begin(12, 12, 12).call('pull', 0, 0, 0, 0, 0).call('law', 13, 1e9);
+    for (const [x, y, z] of [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+      s.call('put', WATER, 0, 6.5 + x, 6.5 + y, 6.5 + z, 0, 0, 0, x || y || z ? 280 : 360);
+    }
+    return s.run(2, 1);
+  }],
+
+  seldom: ['what is rarer still, each in a world of its own', (s) => {
+    const none = { t: null }, still = () => s.call('pull', 0, 0, 0, 0, 0);
+    // ice in two corners of the room, beside shapes that are full of numbers: a side of the room is no thing
+    s.begin(16, 14, 14); still();
+    for (let k = 2; k < 15; k++) for (let j = 0; j < 8; j++) s.call('part', k, j, 1, 1, 2, 3, 4, 5, 6, 7);
+    s.fill(ICE, 25, 260, [box([4, 4, 4], [1.5, 1.5, 1.5], 0)]);
+    s.fill(ICE, 26, 260, [box([12, 10, 10], [1.5, 1.5, 1.5], 0)]).go(1);
+    s.call('shove', 25, 4, 4, 4, -900, -800, -700).call('shove', 26, 12, 10, 10, 900, 800, 700).run(4, 1);
+    // no round is allowed and there is no water: what the last solve left over stands
+    s.begin(12, 12, 12).pool(5).go(2).call('law', 2, 0).call('drain', 9999, 6, 6, 4, 20).run(2, 1);
+    // the hardest blow there is, on a wide plate: ten starts, and ice that lies nearest to the last of them
+    s.begin(52, 52, 18, { ppc: 4 }); still(); s.fill(ICE, 25, 260, [box([26, 26, 5], [22, 22, 1], 0)]);
+    s.thing('ball', 19, 2.5, [26, 26, 9], { ...none, v: [0, 0, -120] }).run(3, 3);
+    // one parcel beside a hot thing is over the boil, and it is not the first
+    s.begin(16, 12, 12); still(); s.call('put', WATER, 0, 3, 3, 3, 0, 0, 0, 290);
+    s.thing('ball', 8.9, 1, [8, 6, 6], { t: 2500 }).call('put', WATER, 0, 9.3, 6, 6, 0, 0, 0, 373.1).run(3, 1);
+    // no name is free, and a parcel freezes at the skins of two cold things: one of them is held by a piece
+    s.begin(28, 14, 14, { ppc: 4 }); still();
+    for (let k = 0; k < 38; k++) {
+      s.fill(ICE, 26 + k, 260, [box([3.5 + 2 * (k % 10), 3.5 + 2 * Math.floor(k / 10), 9.5], [0.5, 0.5, 1.5], 0)]);
+    }
+    s.thing('ball', 2, 1, [8, 6, 4.5], { t: 200 }).call('put', WATER, 0, 6.6, 6, 4.5, 0, 0, 0, 250).go(1);
+    s.thing('ball', 2, 1, [10.6, 6, 4.5], { t: 200 }).go(1).call('put', WATER, 0, 9.3, 6, 4.5, 0, 0, 0, 250);
+    s.run(1, 1);
+    // steam leaves in the step in which a cold parcel freezes: what stands past the last one freezes on to nothing
+    s.begin(12, 12, 12); still(); s.fill(ICE, 25, 260, [box([6, 6, 6], [1.5, 1.5, 1.5], 0)]).call('anchor', 25, 1);
+    s.call('put', STEAM, 0, 3, 3, 9.95, 0, 0, 60, 400).call('put', WATER, 0, 8, 6.5, 6.5, 0, 0, 0, 250).run(1, 1);
+    // a comb of 18 teeth, each joined to the next, the last pair lowest, and laid from the last one on: a long way from
+    // a cell to the head of its part. One parcel lies in a cell, and two in those of the last tooth but one
+    s.begin(44, 8, 23, { ppc: 4 }); still();
+    for (let k = 17; k >= 0; k--) {
+      const high = k === 17 ? 0.5 : (18 - k) / 2, two = k === 16 ? 0.25 : 0;
+      s.fill(ICE, 25, 260, [box([3.25 + 2 * k + two, 4.25, 2 + high], [0.1 + two, 0.1, high], 0)]);
+    }
+    for (let k = 16; k >= 0; k--) s.fill(ICE, 25, 260, [box([4.25 + 2 * k, 4.25, 19.5 - k], [0.1, 0.1, 0.5], 0)]);
+    s.run(6, 6);
+    // two pieces that fly farther in a step than their rows are at work, just when the pieces are named
+    s.begin(48, 12, 14); still(); s.fill(ICE, 25, 260, [box([7, 6, 4], [2, 1, 1], 0)]);
+    s.fill(ICE, 26, 260, [box([38, 6, 9], [2, 1, 1], 0)]).go(5);
+    s.call('shove', 25, 7, 6, 4, 4600, 0, 0).call('shove', 26, 38, 6, 9, -4600, 0, 0).run(1, 1);
+    // a loose piece that lies on the floor goes over to a cold spot's own: both are as loose as before
+    s.begin(16, 12, 12).fill(ICE, 25, 260, [box([6, 6, 3], [2, 2, 1], 0)]);
+    s.fill(ICE, 26, 260, [box([11, 6, 3], [1, 2, 1], 0)]).call('tool', 0, 6, 6, 3, 3, -1, 200, 300, 26).run(6, 6);
+    // steam where the pull goes to a middle whose size is under nothing
+    s.begin(12, 12, 12, { closed: 0 }).call('pull', 6.2, 5.9, 6.1, -3, 98).call('lay');
+    s.call('put', STEAM, 0, 8, 6, 6, 0, 0, 0, 400).call('put', STEAM, 0, 3, 3, 9, 0, 0, 0, 400).run(2, 1);
+    // a thing whose heat for a kelvin is under nothing: it trades none, and nothing freezes on to it
+    s.begin(12, 12, 12); still(); s.thing('ball', 2, 1, [6, 6, 6], none).call('heat', 1, -1e6, 200, 10);
+    s.call('put', WATER, 0, 7.3, 6, 6, 0, 0, 0, 250).run(2, 1);
+    // a thing turned by four numbers whose length is not one
+    s.begin(16, 12, 12).pool(8).thing('crate', 0.6, 1.2, [7, 6, 7], none).call('turn', 1, 0, 0.5, 0.5, 0.5);
+    s.run(2, 1);
+    // a crate that is held in water with the speed of a nothing with a minus, and in it eight parcels that go every way
+    s.begin(16, 12, 12); still(); s.fill(WATER, 0, 293, [box([8, 6, 4.5], [6, 4, 2.5], 0)], 0);
+    s.thing('crate', 1, 2, [7, 6, 5], none).call('drive', 1, 1, -0, -0, -0, 0, 0, 0);
+    for (let k = 0; k < 8; k++) {
+      const at = [7 + (k % 2), 6 + (Math.floor(k / 2) % 2), 5 + Math.floor(k / 4)];
+      s.call('put', WATER, 0, ...at, ...[0, 5, 10].map((a) => ((2 * k + a) % 7) - 4), 293);
+    }
+    s.run(2, 1);
+    // a ball with no mass and one with a mass under nothing: nothing pushes them, the water and a shove neither
+    s.begin(16, 12, 12).pool(8).thing('ball', 0, 1.2, [5.5, 6, 6], none);
+    s.thing('ball', -1, 1.2, [10.5, 6, 6], { ...none, v: [-3, 0, 1] }).call('shove', 1, 5, 6, 6, 900, 0, 0);
+    s.run(3, 1);
+    // a ball leaves an open world by its corner, where the places of the things that are not there lie
+    s.begin(12, 12, 12, { closed: 0 }); still();
+    s.thing('ball', 1, 1, [2.5, 2.5, 2.5], { ...none, v: [-60, -50, -40] });
+    return s.run(6, 1);
   }],
 
   full: ['as many parcels and covered faces as there is room for, and the largest grids', (s) => {

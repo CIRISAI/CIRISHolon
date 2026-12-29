@@ -1,6 +1,7 @@
-//! Rough play: worlds and calls by a die, far harder than a player can be. Nothing may leave the world, lose heat, stop
-//! being a number or trap. The fastest there is: a parcel at the rim of a
-//! piece that flies at FASTEST and turns at SPIN. `cargo test --release -p holon-splash-ref --test rough`
+//! Rough play: worlds and calls by a die, far harder than a player can be. Nothing leaves the world, loses heat, stops
+//! being a number or traps. A thing that is free flies at 300 cells a second at most and turns at 60 a second, and so does
+//! a piece of ice, once the pull is on them; loose water flies at 300 at most where it has been carried. The fastest there
+//! is: a parcel at the rim of a piece that does both. `cargo test --release -p holon-splash-ref --test rough`
 use holon_splash_ref::*;
 const DT: f32 = 1. / 60.;
 struct Die(u64);
@@ -29,8 +30,14 @@ fn play(seed: u64, steps: usize) -> (usize, f64, i32) {
             8 if d.n(6) == 0 => { let g = s.pull; if g[3] == 0. { s.set_pull([d.r(-120., 120.), d.r(-120., 120.), d.r(-120., 120.), 0.], 0.); } }
             _ => {}
         }
-        for k in 0..STEPS { let was = if k == 14 && std::env::var("TRACE").is_ok() { Some(s.ph.clone()) } else { None }; s.call(k, DT); if s.owed() != 0 { if let Some(w) = was { let mut c = 0; for i in 0..s.n { if (s.ph[i] as i64 - w[i] as i64).abs() > 1 << 30 { c += 1; if c < 6 { let q = s.cell(s.px[i]); println!("parcel {i} kind {} label {}: {} to {}, cell {q} holds {} parcels at {} K and gives {}, near {:?}, tools {:?}", s.pk[i], s.pl[i], w[i], s.ph[i], s.cn[q], s.ts[q], s.hs[q], s.nm[q], s.tools); } } } for b in 1..ICE0 { let m = &s.mv[b]; if m.on != 0 { println!("thing {b} cap {} heat {} skin {} temp {}", m.cap, m.heat, m.s[0], Splash::thing_temp(m)); } } } panic!("seed {seed}, step {t}, call {k}: heat is off by {}; hot {} steam {}", s.owed(), s.hot, s.nsteam); } } for b in 1..ICE0 { let p = s.mv[b].p; if s.mv[b].on != 0 && (0..3).any(|a| p[a] < -20. || p[a] > f[a] + 20.) { s.drop_thing(b); } }
-        assert_eq!(s.owed(), 0, "seed {seed}, step {t}: heat is off by {}", s.owed()); let k = &s.books; assert_eq!(s.n as i64, k.n_put - k.n_lost - k.n_sky - k.n_drain); slow = slow.max(s.it);
+        for k in 0..STEPS { let was = if k == 14 && std::env::var("TRACE").is_ok() { Some(s.ph.clone()) } else { None }; s.call(k, DT); if s.owed() != 0 { if let Some(w) = was { let mut c = 0; for i in 0..s.n { if (s.ph[i] as i64 - w[i] as i64).abs() > 1 << 30 { c += 1; if c < 6 { let q = s.cell(s.px[i]); println!("parcel {i} kind {} label {}: {} to {}, cell {q} holds {} parcels at {} K and gives {}, near {:?}, tools {:?}", s.pk[i], s.pl[i], w[i], s.ph[i], s.cn[q], s.ts[q], s.hs[q], s.nm[q], s.tools); } } } for b in 1..ICE0 { let m = &s.mv[b]; if m.on != 0 { println!("thing {b} cap {} heat {} skin {} temp {}", m.cap, m.heat, m.s[0], Splash::thing_temp(m)); } } } panic!("seed {seed}, step {t}, call {k}: heat is off by {}; hot {} steam {}", s.owed(), s.hot, s.nsteam); }
+            { let k = &s.books; assert_eq!(s.n as i64, k.n_put - k.n_lost - k.n_sky - k.n_drain, "seed {seed}, step {t}: a parcel is not in the books"); }
+            // the bounds, where the referee sets them, to the three roundings of an f32 that set them
+            let most = |v: [f32; 3], top: f32| len(v) <= top * (1. + 3. / 8_388_608.);
+            if k == 0 { for (b, m) in s.mv.iter().enumerate().skip(1) { if m.on != 0 && m.fixed == 0 && m.root as usize == b { assert!(most(v3(m.v), 300.) && most(v3(m.w), 60.), "seed {seed}, step {t}: mover {b} flies at {:?} and turns at {:?}", m.v, m.w); } } }
+            if k == 10 { for i in 0..s.n { if s.pk[i] == WATER || (s.pk[i] == ICE && s.pl[i] == 0) { assert!(most(v3(s.pv[i]), 300.), "seed {seed}, step {t}: parcel {i} flies at {:?}", s.pv[i]); } } }
+        } for b in 1..ICE0 { let p = s.mv[b].p; if s.mv[b].on != 0 && (0..3).any(|a| p[a] < -20. || p[a] > f[a] + 20.) { s.drop_thing(b); } }
+        slow = slow.max(s.it);
         for i in 0..s.n { let (x, v) = (s.px[i], s.pv[i]); assert!((0..3).all(|a| x[a] >= 2.009 && x[a] <= f[a] - 2.009) && (0. ..=3.).contains(&x[3]) && (0..3).all(|a| v[a].abs() <= 300. + 60. * 128.), "seed {seed}, step {t}: parcel {i} of kind {} at {x:?} with {v:?}", s.pk[i]); }
         for b in 1..NMOV { let m = &s.mv[b]; if m.on != 0 { assert!(m.p.iter().chain(&m.v).chain(&m.w).chain(&m.q).all(|q| q.is_finite()) && (0..3).all(|a| m.v[a].abs() < 2000. && m.w[a].abs() < 4000.), "seed {seed}, step {t}: mover {b} {m:?}"); } }
         for c in 0..s.nc { assert!(s.p[c].is_finite() && s.fu[c][0].is_finite() && s.fv[c][0].is_finite() && s.fw[c][0].is_finite(), "seed {seed}, step {t}: cell {c}"); }

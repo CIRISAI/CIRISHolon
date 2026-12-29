@@ -1,10 +1,11 @@
 # Brief 47: a pool takes what is thrown into it
 
 Build mode (the research lead's word of 2026-12-23). On 2026-12-29 the research lead asked for a phone game on the
-water cube, with everything the cube's own list says is missing, and with things of other materials and temperatures.
-This file is the capability's basis, its exact build and its tests, and it is edited in place as the build learns. The
-referee was written in the same session before this text stood, and the text was then checked against it. A number "read
-on the referee" was read outside the tree, before the hand-written module stood.
+water cube, with everything that the message of that day lists under "What the water cannot do yet", and with things of
+other materials and temperatures. This file is the capability's basis, its exact build and its tests, and it is edited in
+place as the build learns. The referee, the first four fragments of the kernel (the memory, the sums, the contact rounds,
+the calls) and a first form of the game were written in the same session before this text stood, and the text was then
+checked against them. A number "read on the referee" was read outside the tree, before the hand-written module stood.
 
 ## 1. What it does
 
@@ -14,8 +15,8 @@ whole numbers, a phase and a share of air. Up to 24 things made of balls and rou
 ice move among them. One equation for the pressure holds the water, the things and the ice together, so a thing floats
 as deep as its weight says, a ball that falls in throws a splash, and the splash pushes back.
 
-**The list it answers.** The water cube's handoff names what its water cannot do. Each line has its answer here, read on
-the referee:
+**The list it answers.** The research lead's message of 2026-12-29, "Building a game on the water cube", names what the
+cube's water cannot do. Each line has its answer here, read on the referee:
 
 | the list | what is here | read |
 |---|---|---|
@@ -24,7 +25,7 @@ the referee:
 | heat goes through whole faces | four spots that heat or cool, and things with a temperature of their own | a cold spot freezes 6,517 parcels round a nickel ball on the floor, and the ice lifts it 3.2 cells |
 | a cell is 105 m wide, so no wave curls over | a cell is 10 cm, and a wall that pushes makes the wave | over a reef 30 columns hold water over air over water at one moment |
 | the water does not feel the froth | a parcel's air lightens its cell in the pressure's equation | a ball of half the water's weight lies 1.21 cells deeper in water that holds half its volume of air |
-| a fresh pool is even to the last bit | each parcel is laid a little off its place by a die | two starts of the die give two pools, and one start gives the same bits twice |
+| a fresh pool is even to the last bit | a die lays each parcel a little off its place, so each pool is laid a little differently | two starts of the die give two pools, and one start gives the same bits twice |
 
 Beyond the list: ice that breaks where it is struck, melts through, comes apart and freezes together; hot things that
 boil the water at their skin along the boiling curve, with a film of steam when they are red; a pull to a middle, so the
@@ -37,7 +38,8 @@ water closes round a core and is a planet.
   `w_heat`, `w_turn`, `w_drive`, `w_shove`, `w_lose`, `w_tool`, `w_pour`, `w_drain`, `w_step`, `w_call`; the readings
   `w_free`, `w_owed`, `w_look`, `w_at`, `w_num`.
 - **The module.** `kernel_s8a.wasm`, tier S8a: hand-written fragments of its own in `src_s8a/`, a memory of its own of 922
-  pages, no import. No older fragment is in it, and no older module changes.
+  pages, no import. No older fragment is in it, and no older module changes. The name is this tier's alone: the last tier
+  before it is S6a, and in `engine/SCAFFOLD.md` step S7 is the one zoom and step S8 the pages, which this is not.
 - **What it hands up.** The parcels in 8 bytes each for a picture, the movers' records, the meetings and the blows for
   sound, and a book of every parcel and all heat.
 
@@ -54,7 +56,7 @@ kernel's own water lends it the temperatures and the heats of melting and boilin
 | Integer sums have no order and compose exactly: heat moves as whole numbers from one holder to another or to a named account | bound 0 | `ScenePopulation.lean`, `pop_comp`; `FLOW.md` §3, items 1 and 2 |
 | Real water at 1 atm, read off its sheet by the kernel's reader | melts at 273.152 K with 333,426 J/kg, boils at 373.125 K with 2,256,470 J/kg; 1,902, 4,191 and 1,994 J/kg/K for ice, liquid and steam; ice at 0.91687 of the liquid's density | `kernel_s6a.wasm` on `docs/water-cube/sheet5.bin` |
 | The kernel's own water, the same way | melts at 268.563 K with 314,048 J/kg, boils at 374.304 K with 2,241,358 J/kg; 2,191, 3,910 and 1,910 J/kg/K; ice at 0.89503 | the same module on `sheet5v.bin` |
-| The boiling curve: bubbles, a peak, a fall, a film | the peak carries 1.11 MW/m² (Zuber) to 1.26 (a wide plate) at about 25 K over the boil; the film carries 0.24 MW/m² at a wall of 1,200 K | the sources of `PRIOR_ART.md` C126 |
+| The boiling curve: bubbles, a peak, a fall, a film | the peak carries 1.11 MW/m² (Zuber) to 1.26 (a wide plate) at about 25 K over the boil; the film carries 0.23 MW/m² at a wall of 1,200 K | the sources of `PRIOR_ART.md` C126 |
 | What things are made of: weight, heat, glow, bounce | §4, B11 | handbooks named there |
 | `TIERS.md` fences the cube's dynamics until the rungs beneath certify | none | `TIERS.md`; `BUILD_MODE.md` §10 |
 
@@ -81,13 +83,14 @@ Taking a phone's core at two fifths of this machine's speed gives 6.7 ms here, a
 
 **How fast heat runs.** Water's heats and temperatures are real, and heat's clock is not. A thing's skin gives still water
 600 J/kg/K/s over a layer of 0.8 cell, which is 48,000 W/m²/K. A real ball 20 cm across at rest gives 226 to 1,130 W/m²/K
-when it is 1 to 50 K warmer than the water. At the peak of the boil the skin gives 11.5 MW/m², ten times the real peak.
-Under the film at a wall of 1,200 K it gives 19 MW/m², 80 times the real film in boiling water. Neighbouring cells trade
-heat 1,700 times faster than still water conducts it at 8 parcels a cell and 3,300 times at 4, which stands for stirring
-finer than a cell. So a ball of red-hot
-nickel cools in seconds and not in minutes. The page says so in one line.
+when it is 1 to 50 K warmer than the water. At the peak of the boil the skin gives 11.5 MW/m², ten times the real peak. Under
+the film at a wall of 1,200 K it gives 19 MW/m², 80 times the real film in boiling water. Neighbouring cells trade heat 1,700
+times faster than still water conducts it at 8 parcels a cell and 3,300 times at 4, which stands for stirring finer than a
+cell. So a ball of red-hot nickel cools in seconds and not in minutes: one of radius 1.8 cells at 1,000 °C comes to 127 °C in
+18 s in the game's pool. A ball that conducts inside, with the handbooks' curve at its skin, takes 631 s in water at 25 °C,
+34 times as long. The page says so in one line.
 
-**What was read before this brief**, on the referee (`tests/laws.rs`; a cell is 10 cm):
+**What is read on the referee** (`tests/laws.rs`; a cell is 10 cm):
 
 | what | read | theory |
 |---|---|---|
@@ -101,8 +104,8 @@ nickel cools in seconds and not in minutes. The page says so in one line.
 | a globe of water 5 cells deep round a core of 9, laid off its middle: the time of a swing | 3.06 s | potential flow: 2.95 s |
 | a cap of water let go on that globe: when its crest passes 50, 90 and 150 degrees, and how high it stands at the far side | 0.67, 1.20 and 2.05 s; 1.88 cells, against 0.97 halfway | a ring of waves gathers again at the far side |
 | a hard ball of iron at 15 m/s on a pillar of ice | 13 pieces in 4 blows | |
-| a wave from a wall that moves 1.8 m in 1.32 s, on the breaker's reef | 63 to 68 columns that overhang, by the moment the wave is let go in the first 1.5 s; 3,877 to 3,921 of 37,143 parcels have left by the open beach 5.5 s after it | |
-| milliseconds a step on one core, the referee compiled to WebAssembly | 23.5 for 98,304 parcels; 15.5 for a planet of 61,696; 4.9 for ice of 22,052 | |
+| a wave from a wall that moves 1.8 m in 1.32 s, on the breaker's reef; read on the module by `players.mjs --waves` | let go at 31 moments of the first 1.5 s: 61 to 80 columns that overhang, 70 in the middle; 3,887 to 3,947 of 37,143 parcels have left by the open beach 5.5 s after it, 3,919 in the middle | |
+| milliseconds a step on one core, the referee compiled to WebAssembly, read before the module was written | 23.5 for 98,304 parcels; 15.5 for a planet of 61,696; 4.9 for ice of 22,052 | |
 
 ## 3. Choices made here
 
@@ -128,14 +131,20 @@ nickel cools in seconds and not in minutes. The page says so in one line.
     chips at up to 18. The books count parcels and heat, and no book counts momentum there.
 11. **Ice is 39 pieces at most**, and less than 12 parcels of it is slush, which goes with the water.
 12. **A cold thing freezes in** when ice touches 35% of its skin, and comes free at 5% or when it is 3 K over melting.
-13. **A thing thinner than 5 cells can be passed by the fastest ball**, since places are looked at once a step.
-14. **Numbers with no source** are chosen and named: the bounce of nickel, gold and foam; the glow of cork; the hollow
-    plastic of the duck, the tug and the boat, 0.35 of water's weight; foam at 0.05, where real foam weighs 0.02; gold's
-    glow at 0.2, between the 0.03 of polished gold and the 0.47 of gold that is not.
+13. **A thing thinner than 5 cells can be passed by the fastest ball**, since places are looked at once a step. So the page
+    makes two half steps while anything flies farther than 1.6 cells in one.
+14. **Numbers with no source** are chosen and named: the bounce of nickel, gold and foam; the glow of cork; the hollow plastic
+    of the duck, the tug and the boat, its weight, 0.35 of water's, its heat, its glow and its bounce; foam at 0.05, where
+    real foam weighs 0.02; gold's glow at 0.2, between the 0.03 of polished gold and the 0.47 of gold that is not.
 15. **The referee is a crate of its own**, `engine/crates/holon-splash-ref`, with no dependency. The older referees share
     one crate, and nothing of theirs is used here.
 16. **The page is a game that cites the record.** It ships its own copy of the module and is held to the module's digest,
     as the water cube is.
+17. **The tier forks no older kernel.** None of them carries parcels, so there is no text to fork and no page to share. It
+    joins the others by digest: `pins8a.sha256` names its bytes, the page's copy is held to them, and the page's test reads
+    the numbers of water that it uses off the two sheets with `kernel_s6a.wasm`.
+18. **An address stands as a number in the load or the store that uses it**, in its offset or as its constant. `map8a.mjs`
+    and the comments of `00_memory.wat` hold the one list of them, and test P2 holds the two to each other and to the module.
 
 What is the research lead's: the name "Throw it in" and the folder; which water the page starts with, real water here with
 the kernel's own as a choice; whether and when the page is published; every word in a root document.
@@ -205,18 +214,19 @@ another out of the cache. 0x1d000 to 0x24000 is working room that no call reads 
 | 31, 32 | 0.12, 0.1 | ice's friction and bounce |
 | 33 | 8·10⁻⁹ /K³ | a hot thing's glow over what still air takes |
 
-Real water's numbers and the kernel's own (§2) are set by the host before anything is laid.
+Real water's numbers and the kernel's own (§2) are set by the host before anything is laid. Heat is held in 32 bits, so
+law 8 times the way from melting to the boil and law 11, each times 256, stay under 2³¹ together.
 
 ### B4. The records
 
 `00_memory.wat` gives each field's byte. A **mover** (384 bytes) is a thing, a piece of ice or the world (number 0): place and
 the radius that holds it; speed and one over its mass; spin and mass; its turn as four numbers and as rows; one over its
 inertia in the world; bounce, friction; heat for a kelvin, to still air, held, and gathered for steam; whether it is there,
-whether it moves as it is told, its shape, the piece it is frozen into, its parcels, whether it stands fast; the wet share
-of its skin. Things are 1 to 24 and pieces of ice 25 to 63. A **part** (32 bytes) is a ball, a box with round edges, or a half
+whether it moves as it is told, its shape, the piece it is frozen into, its parcels, whether it stands fast; the wet share of
+its skin. Things are 1 to 24 and pieces of ice 25 to 63. A **part** (32 bytes) is a ball, a box with round edges, or a half
 space given by a point of its skin and the way out. A **shape** (272) is up to eight parts about its own middle of mass; the
-last shape is the brush that `w_fill` lays with. A **meeting** (80), a **meeting of a piece of ice** with its four corners (96),
-a **blow** (32), a **tool** (32) and the **books** (ten i64) are the rest.
+last shape is the brush that `w_fill` lays with. A **meeting** (80), a **meeting of a piece of ice** with its four corners
+(96), a **blow** (32), a **tool** (32) and the **books** (ten i64) are the rest.
 
 A parcel is a place and its air (16 bytes), a speed and how full its place is (16), a heat (i32, in 1/256 J/kg, 0 for the
 liquid at its melting point), a temperature, a kind (water 1, ice 2, steam 3) and the name of its piece (0 for loose).
@@ -226,19 +236,29 @@ frozen flat over ice's capacity, `b` the heat of the liquid held to its own stre
 
 ### B5. Setting a world up
 
-- `w_begin(nx, ny, nz, closed, ppc)` gives an empty world, or 0 for a size that does not fit. `ppc` is 8 or 4 parcels a cell.
+Every number that a call takes is finite. A length, an inertia and a law that something is divided by are over 0, and the four
+numbers of a turn have length one. A thing whose mass is not over 0 stays where it is, and one whose heat for a kelvin is not
+over 0 trades none. What a call cannot take is refused before it writes: a number past its list stops the call, and so do a
+kind that is no kind and a name that the kind cannot have. Ice has the name of a piece, 25 to 63, or 0 for loose, and water
+and steam have 0.
+
+- `w_begin(nx, ny, nz, closed, ppc)` gives an empty world. For a size that does not fit it gives 0 and leaves the world that
+  is there as it was. `ppc` is 8 or 4 parcels a cell. Before the first world every other call gives an answer, and no step is
+  made.
 - `w_world(kind, a, b, r)` adds a still solid and gives how many there are, or −1 when sixteen stand. `w_lay()` then finds the
-  solid share of each face, `cl(0.5 − gap, 0, 1)`, and of each cell's middle, by a tent one cell wide; closed sides count in
-  the middles by the same tent; a cell of the margin on a closed side is solid whole.
-- `w_pull(x, y, z, R, g)`: with `R = 0` the pull is `(x, y, z)` everywhere. With `R` over 0 it points to the middle `(x, y, z)`,
-  grows with the distance up to `g` at `R`, and falls with its square outside.
+  solid share of each face, `cl(0.5 − gap, 0, 1)`, and of each cell's middle, by a tent that reaches one cell to each side;
+  closed sides count in the middles by the same tent; a cell of the margin on a closed side is solid whole.
+- `w_pull(x, y, z, R, g)`: with `R = 0` the pull is `(x, y, z)` everywhere. With `R` over 0 it points to the middle `(x, y,
+  z)`, grows with the distance up to `g` at `R`, and falls with its square outside.
 - `w_part` lays a part of a shape. `w_fill(kind, name, T, jitter)` lays parcels on an even lattice wherever the brush reaches,
-  clear of still solids by 0.1 cell and of things by 0.15, and water only where no ice is. It gives how many.
-- `w_put` lays one parcel: −1 when there is no room, −2 when its place is outside.
+  clear of still solids by 0.1 cell and of things by 0.15, water and steam only where no ice is. It gives how many.
+- `w_put` lays one parcel: −1 when there is no room, −2 when its place is outside. A kind is 1, 2 or 3 (B4) here and in
+  `w_fill`.
 - `w_thing(shape, scale, hold, mass, inertia, skin, bounce, friction, place, speed)` gives the thing's number, or −1 when 24
   are there. A ball is given a soft skin whose tent holds the ball's own volume, `q³ + q/4 = s³`, by four steps of Newton's.
-- `w_heat` sets a thing's heat for a kelvin, its temperature and its trade with still air. `w_turn`, `w_drive` (it moves as it is
-  told), `w_shove` (a push at a spot, which a piece passes to its parcels and to all that is frozen into it), `w_lose`.
+- `w_heat` sets a thing's heat for a kelvin, its temperature and its trade with still air. `w_turn`, `w_drive` (it moves as it
+  is told), `w_shove` (a push at a spot, which a piece passes to its parcels and to all that is frozen into it), `w_lose`. On
+  ice, on the world and on a number where nothing is, `w_heat`, `w_turn` and `w_drive` do nothing.
 - `w_tool(slot, place, reach, q, low, high, name)` gives heat to the parcels in its reach, falling as `1 − 0.6 (d/reach)²`,
   takes it when `q` is under 0, and stops at `low` or `high`. `q` is held to ±4·10⁷ J/kg/s.
   With a name it freezes water onto the piece of that name.
@@ -246,41 +266,43 @@ frozen flat over ice's capacity, `b` the heat of the liquid held to its own stre
 
 ### B6. The step
 
-`w_step(dt)` makes the eighteen calls of `w_call(k, dt)` in order, and the gate compares the memory after each.
+`w_step(dt)` makes the eighteen calls of `w_call(k, dt)` in order, and the gate compares the memory after each. `w_call` is
+for these calls in this order; another `k` does nothing. Where `dt` is not over 0 nothing is done.
 
 | k | call | what it does |
 |---|---|---|
-| 0 | pieces | sixteen sums of f64 over a piece's parcels give its mass, middle, table and spin; a thing frozen in adds its own; a parcel adds its own small turning. Then the pull on all, speeds held to 300 and spins to 60; a spin loses 0.3 of itself a second |
-| 1 | meet | every ball of a thing and every round corner of its boxes against the closed sides, the still solids and the other things, a meeting at a gap under 0.05; two balls meet once, by the lower number; ice's parcels as balls of 0.25 cell (0.315 for four a cell) at a gap under 0.04, with the four corners farthest out kept for each pair; ice on ice where a cell holds two names |
-| 2 | settle | six rounds over the meetings in their order: the push that ends the approach, never under 0; a bounce when they came at more than 8 cells/s; a gap still open is let close in the step; an overlap past 0.02 closed at a fifth a step, at 20 cells/s at most; friction inside its cone. A round starts from no push of the last step |
-| 3 | splat | each loose parcel lays its speed on the faces round it and its room and mass on the middles, by a tent; steam lays its room and a fiftieth of its mass; ice lays its share apart and its name by the majority vote of Boyer and Moore. The stretches of each row within two cells of a parcel are the work of this step |
-| 4 | solids | each thing's share of each face near it, `cl(0.5 − gap, 0, 1)`, and of each middle; then ice's. A covered face is one record: how a mover's speed and spin push through it |
-| 5 | mark | a cell is solid when it is open by less than a tenth, and water when it is at least half open and half its open room is full; a cell that holds more than 1.5 times its room is water however little of it is open. A cell open by 0.8 or less, with water beside it and no neighbour that is neither water nor solid and is open by more than half, is water too. Then the pressure's table: a face's open share times one over the water's density there, and at the surface over the distance to it as well, held to 0.15 of a cell at least |
+| 0 | pieces | the count of a piece's parcels and fifteen sums of f64 over them give its mass, middle, table and spin; a thing frozen in adds its own; a parcel adds its own small turning. Then the pull on each that is loose, with its speed held to 300 and its spin to 60; a spin loses 0.3 of itself a second |
+| 1 | meet | every ball of a thing and every round corner of its boxes against the closed sides, the still solids and the other things, a meeting at a gap under 0.05; two loose balls meet once, by the lower number; ice's parcels as balls of 0.25 cell (0.315 for four a cell) at a gap under 0.04, with the four corners farthest out kept for each pair; ice on ice where a parcel lies in a cell that has the name of a lower piece than its own |
+| 2 | settle | six rounds over the meetings in their order: the push that ends the approach, never under 0; a bounce when they came at more than 8 cells/s; an overlap past 0.02 closed at a fifth a step, at 20 cells/s at most; friction inside its cone. The first round starts from no push |
+| 3 | splat | each loose parcel lays its speed on the faces round it and its room and mass on the middles, by a tent; steam lays its room and a fiftieth of its mass; ice lays its share apart and its name by the majority vote of Boyer and Moore. The work of this step is the stretch of each row within two cells of a parcel, out to whole fours, with that of the step before, which is cleaned once more. The first and the last row and plane have none |
+| 4 | solids | each thing's share of each face near it, `cl(0.5 − gap, 0, 1)`, and no more than the still world and the things before it leave; then ice's. A middle's open share is the product of what each leaves. A covered face is one record: how a mover's speed and spin push through it |
+| 5 | mark | a cell is solid when it is open by less than a tenth, and water when it is at least half open and half its open room is full; a cell that is open by a tenth or more and holds more than 1.5 times its room is water. A cell open by 0.8 or less, with water beside it and no neighbour that is neither water nor solid and is open by more than half, is water too. Then the pressure's table: a face's open share times one over the water's density there, and at the surface over the distance to it as well, held to 0.15 of a cell at least |
 | 6 | press | the pull, then conjugate gradients from the last step's pressure, with the diagonal taken out, over water, things and ice at once; the pressure's push on each; a face that a mover covers whole goes with it |
 | 7 | volume | a second solve of the same kind without the movers, from a pressure of 0, to a spread of 0.002 or 12 rounds, fed by what a cell's water is over or under its open room, held to half a cell and then halved; at the edge of the water only by what is over. It moves a face's water by a quarter of a cell at most and gives no speed |
 | 8 | reach | speeds go two cells out of the water by averages, for the parcels at its edge |
 | 9 | settle | call 2 again, after the pressure |
-| 10 | carry | a parcel takes the grid's change of speed and 0.03 of its value, and goes with the water's speed at the middle of its path; froth is beaten in where its speed differs from the grid's by more than 6 cells/s, a quarter of it where the place is 0.95 full; a parcel with little water round it flies on its own. Things, ice, still solids and closed sides turn it back; a film on what it lies on keeps 0.92 of its speed a step, and loose ice 0.75. At an open side it is gone |
+| 10 | carry | a parcel takes the grid's change of speed and 0.03 of its value, and goes with the water's speed at the middle of its path; froth is beaten in where its speed differs from the grid's by more than 6 cells/s, a quarter of it where the place is 0.95 full; a parcel with little water round it flies on its own. Things, ice, still solids and closed sides turn it back; a film on the still world or a shut side keeps 0.92 of its speed a step, and loose ice there 0.75. At an open side it is gone |
 | 11 | go | movers go on and turn; ice's parcels and frozen things go with their piece |
-| 12 | crack | a meeting that comes with the speed and the work of §3 item 9 breaks a piece of 64 parcels or more that has not broken for 0.4 s, one blow a piece and eight a step; ice does not break ice. 5 to 10 points are thrown round the blow, each parcel within reach to its nearest, loose chips at the spot, a kick that falls with the distance |
+| 12 | crack | a meeting that comes with the speed and the work of §3 item 9 breaks a piece of 64 parcels or more that has not broken for 0.4 s, one blow a piece and eight a step; ice does not break ice. 5 to 10 points are thrown round the blow, as many as there are names free, each parcel within reach to its nearest, loose chips at the spot, a kick that falls with the distance |
 | 13 | puffs | a bubble is carried with the water and climbs; a cloud climbs in air, and on a planet its climb is whole to 4 cells over `R`, 0 at 10 and turned back past that; the die stirs both. Steam leaves by any open side and always by the top |
-| 14 | warm | on every second step, for two: the tools; heat between cells and to the air; among the parcels of a cell; between a thing's skin and the parcels within 0.8 cell of it, times the boil's curve. A cell's heat is shared by its parcels, 250,000,000 each at most, and the rest waits. A thing gives the air `air·(1 + k33·T³)·(1 − wet)·(T − k16)` a second |
+| 14 | warm | on every second step, for two: the tools; heat between cells and to the air; among the parcels of a cell; between a thing's skin and the parcels within 0.8 cell of it, times the boil's curve. A cell's heat is shared by its parcels, 250,000,000 each at most, and the rest waits. A thing gives the air `(T − k16)·w/(1 + w/cap)` with `w = air·(1 + k33·T³)·(1 − wet)·dt`, `T` its temperature before the parcels came |
 | 15 | change | with it: a parcel that holds the whole heat of boiling past the boil is steam; else a cell whose parcels hold that much together sends one up and the others pay. Water under −0.9 of the heat of melting is ice. It takes the name of its cell's piece, else of the first of the six neighbours that has one, else of a named tool near it, else of the piece that holds the cold thing at whose skin it lies, a new one when none does, else none. Ice over −0.1 of it is water. Water at a thing's skin is steam when what the thing has gathered pays for all it lacks. Steam under a third of the heat of boiling past the boil is water |
 | 16 | part | on every sixth step, in this order: things freeze in or come free; a cold tool joins the pieces it touches; a piece that melted through comes apart, by naming the cells that hang together; twelve parcels make a piece, and 36 of cold slush at rest (loose ice under −0.9 of the heat of melting, slower than 10 cells/s, in cells three quarters full of it); a piece stays fast while twelve of its parcels stand on the floor |
 | 17 | tidy | the clock; on every 32nd step the parcels are put in the order of their cells |
 
-**When a solve stops.** Calls 6 and 7 stop at their spread, after their rounds, or where the table gives the way they go less than
-a tenth over the rounds squared of what its diagonal alone would give: 1.6·10⁻⁵ for the pressure, 6.9·10⁻⁴ for the volume. So
-many rounds cannot settle so soft a way. In water that rock and ice shut in on every side the second solve met a way with no
-give at all. Its step along that way had no end, and the world ended in numbers that are none: one world of 800 of rough play,
-found by the die on 2026-12-29 and mended with this rule. The scripts `shut.1` and `shut.2` hold that world.
+**When a solve stops.** Calls 6 and 7 stop at their spread, after their rounds, or where the table gives the way they go less
+than a tenth over the rounds squared of what its diagonal alone would give: 1.6·10⁻⁵ for the pressure, 6.9·10⁻⁴ for the
+volume. So many rounds cannot settle so soft a way. They stop too where the sum of what is left times itself over the diagonal
+is not over 0. In water that rock and ice shut in on every side the second solve met a way with no give at all. Its step along
+that way had no end, and the world ended in numbers that are none: one world of 800 of rough play, found by the die on
+2026-12-29 and mended with this rule. The scripts `shut.1` and `shut.2` hold that world.
 
 **A nook beside a wall.** A cell that a solid cuts is under water when water stands beside it. By that rule alone a nook that
 only such cells touch was marked as air. Air has no pressure, so the nook drew water in and never pushed it back: two corners
 of the pool, a tenth of a cell off the wall that makes its waves, held 1,546 parcels each after 14 s where 4 belong, and the
-pool sank by two to three cells in a minute. So call 5 marks a cell that holds more than half again its room as water,
-whatever is beside it. A reviewer who left the worlds alone found it on 2026-12-29. Law `l` holds a tank with such a slot. Its
-fullest cell has 13 parcels after 15 s with the rule and 2,444 without it, and 8 is full.
+pool sank by two to three cells in a minute. So call 5 marks a cell that is open by a tenth or more and holds more than half
+again its room as water, whatever is beside it. A reviewer who left the worlds alone found it on 2026-12-29. Law `l` holds a
+tank with such a slot. Its fullest cell has 13 parcels after 15 s with the rule and 2,444 without it, and 8 is full.
 
 **The boil's curve.** A skin gives `UT·boil(s)` J/kg/K/s to a parcel, `s` the skin's temperature over the boiling point, with
 straight lines between these points. Of the heat that goes over at `s` past 60, a share `cl((s − 60)/140, 0, 1)·0.6` is
@@ -305,41 +327,47 @@ own heat stands in the rate, `w/(1 + w/cap)`, so that a light thing cannot pass 
 
 ### B8. The scripts, the pins and the referee
 
-`scripts8a.mjs` makes 40 scripts of text, one call a line: 19 small worlds, each with two starts of the die, and two of rough
-play. `scripts8a.txt` is their print, which the referee reads. `examples/pin8a.rs` plays them and writes `pins8a.json`
-(`PINS8A_SHAPE.md`): what each call that gives a number gave, 14 numbers at every `say`, a digest of the state and of the
-picture's table, and for the steps marked `say calls` a digest of what each of the 18 calls changed.
+`scripts8a.mjs` makes 46 scripts of text, one call a line: 22 names, each with two starts of the die, and two of rough play.
+They begin 150 small worlds between them. `scripts8a.txt` is their print, which the referee reads. `examples/pin8a.rs` plays
+them and writes `pins8a.json` (`PINS8A_SHAPE.md`): what each call that gives a number gave, 14 numbers at every `say`, a
+digest of the state and of the picture's table, and for the steps marked `say calls` a digest of what each of the 18 calls
+changed.
 
-`tests/laws.rs` holds twelve laws that the water, the things, the ice and the heat keep (§2's readings), `tests/rough.rs` plays worlds
-and calls thrown by a die, far harder than a player can, and `tests/kernel8a_ref.rs` holds the pins to the referee.
+`tests/laws.rs` holds twelve laws that the water, the things, the ice and the heat keep (§2's readings), `tests/rough.rs`
+plays worlds and calls thrown by a die, far harder than a player can, and `tests/kernel8a_ref.rs` holds the pins to the
+referee.
 
 ### B9. The page
 
-`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the four worlds and the fifteen dares), `stuff.js` (shapes,
-materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what fingers
-ask, steps, and judges the dares), `side-worker.js` (runs it beside the page), `draw.js` (WebGL2), `game.js` (fingers, menus,
-clock), `sound.js` (every sound made from numbers), a font with its licence, four pictures of the worlds made by the page's
-own drawing, `kernel_s8a.wasm`, and the tests: `smoke.mjs` with `players.mjs` (a hand for each dare) and `browser.mjs` (a
-stand-in for a browser, in which `game.js` itself is played). It loads nothing from elsewhere.
+`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the four worlds and the fifteen dares), `stuff.js`
+(shapes, materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what
+fingers ask, steps, and judges the dares), `side-worker.js` (runs it beside the page), `draw.js` (WebGL2), `game.js` (fingers,
+menus, clock), `sound.js` (every sound made from numbers), a font with its licence, four pictures of the worlds made by the
+page's own drawing, a manifest with two icons, `kernel_s8a.wasm`, and the tests: `smoke.mjs` with `players.mjs` (a hand for
+each dare, and a die that plays for ten minutes) and `browser.mjs` (a stand-in for a browser, in which `game.js` itself is
+played), and `chromium.cjs`, which opens the page in a real Chromium. It loads nothing from elsewhere.
 
 - **The clock.** The worker makes a step for each 1/60 s of the page's clock. On a phone that takes longer than a frame for a
   step the water runs slower. When the first 45 answers of a world with 8 parcels a cell show over 15 ms a step, the page lays
   that world and the later ones with 4, or only the later ones if the player has begun.
-- **The hand.** A press goes along the finger's ray to the nearest of a thing, ice, a still solid and the ground. Water in front
-  of them hides all but things, and a drop in the air hides nothing. A thing or a loose piece of ice follows the finger as if on
-  a spring. Its place is looked up when the finger has moved by about four points, so a hand that trembles holds still; over the
-  boat it is the boat's hold; and what is frozen into something that stands fast comes out of it. A throw flies from the edge
-  of the world to the spot, and one from beside the pool comes in from that side. Past the planet it is let go where the ray is
-  nearest, at the speeds of an orbit there: 1.01 of a round one's for a tap, 1.45 for the longest hold, and 1.41 never comes back.
+- **The hand.** A press goes along the finger's ray to the nearest of a thing, ice, a still solid and the ground. Water in
+  front of them hides all but things, and a drop in the air hides nothing. A thing or a loose piece of ice follows the finger
+  as if on a spring. Its place is looked up when the finger has moved by about four points, so a hand that trembles holds
+  still; over the boat it is the boat's hold; and what is frozen into something that stands fast comes out of it. A throw
+  flies from the edge of the world to the spot, and one from beside the pool comes in from that side. Past the planet it is
+  let go where the ray is nearest, at the speeds of an orbit there: 1.01 of a round one's for a tap, 1.45 for the longest
+  hold, and 1.41 never comes back.
 - **The tools.** The wand stays with a ball that it freezes in. A torch that is held still burns on into what lies behind, and
   warms a thing as far as its stuff bears (B11). The tap and the sponge move the same water in a second at any speed of play.
-- **The waves.** The wall makes one stroke and goes home. One more wave can wait for it.
+- **The waves.** The wall makes one stroke and goes home. One more wave can wait for it. What runs off the beach comes back
+  by a spout 4.5 cells ahead of the wall, about 24 parcels a step, so the next big wave finds the sea full. The spout rests
+  while the sponge is at work.
 - **The tilt.** A phone that says how it is held has a switch for it in the settings: down leans with the phone, by a tenth
   of the pull at most. A page in a frame is not told, and shows no switch.
-- **The ground.** Sand, snow and grass give way, so a thing that lies on them keeps 0.8 to 0.9 of its spin a step and comes to
-  rest. That rule is the page's and not the kernel's.
-- **The dares** are read from the state on every sixth step: a turn round the planet without touching water, a piece of ice that
-  spans the pool, a wave with water over air over water. What the water has to do counts only after a wave.
+- **The ground.** Sand, snow and grass give way, so a thing that lies on them keeps 0.8 to 0.9 of its spin a step at each spot
+  where it touches, and comes to rest. That rule is the page's and not the kernel's.
+- **The dares** are read from the state on every sixth step: a turn round the planet without touching water, a piece of ice
+  that spans the pool, a wave with water over air over water. What the water has to do counts only after a wave.
 
 ### B10. The picture
 
@@ -382,30 +410,31 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 | P0 the referee | the twelve laws hold: things lie within 0.4 cell of Archimedes' depth, and within 0.5 in froth, half a cell being what the grid tells apart; the first fall of a sunk ball within 5% of the one that carries half its water; a resting pool's fastest parcel under 1.5 cells/s, less than one step of the pull gives; no cell beside a slot in a wall holds more than three cells' water; the flow through a cell under twice the solve's bar; all heat and every parcel counted after every call; ten columns or more that overhang over a reef, more than one row across the tank; ice that floats, breaks into four or more pieces and lifts a nickel ball by 1.9 cells or more; the same calls, the same bits; a push kept whole; a globe of water that swings within 5% of potential flow's period, and a wave that runs round it and stands highest where it meets itself. Worlds and calls thrown by a die, 24 seeds a run: no trap, no number that is not one, nothing outside, no heat owed. And `pins8a.json` is what this referee computes |
 | P1 the regime | no import, 922 pages that never grow, no relaxed lane, bulk memory or thread, and §1's exports |
 | P2 the map | `map8a.mjs` and `00_memory.wat` hold the same addresses, no two arrays share a byte, `w_at` and `w_num` give what the map says |
-| P3 bits | in 40 scripts every number that a call gives, every record and every digest is the referee's |
+| P3 bits | in 46 scripts every number that a call gives, every record and every digest is the referee's |
 | P4 call by call | in three steps of every world each of the 18 calls changed what the referee's changed, to the bit |
 | P5 the books | at every record the gate's own sums of heat and parcels, in its own whole numbers from memory, close to 0 against the books, and `w_owed` reads the same; a thing that was taken away is touched no more |
 | P6 finite | at every record no array of f32 holds a number that is not one |
 | P7 begun again | the scripts one after another on one instance, last first, after every call was made once with no world: the same records |
-| P8 refusals | what B5 refuses gives its number and leaves the state as it was; a number past its list stops the call, and that changes nothing |
+| P8 refusals | what B5 refuses gives its number or stops the call, and leaves the state as it was; what B5 and B6 say does nothing, does nothing |
 | P9 the cost | a pool of 45,000 parcels with a boat, a raft, a ring and a duck in it takes 6 ms a step or less, on one core of this machine with nothing beside it |
-| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, and no dare is met by the wrong thing. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it |
+| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone and a desk, and in a frame that is shut off from its own address |
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
-test). They stand in `plants8a.json` with the test that convicts each. The page has 48 of its own, `smoke.mjs --plants`.
+test). They stand in `plants8a.json` with the test that convicts each. `plants8a_ref.mjs` puts twenty into the referee, and
+the page has 135 of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 
 | number | before any run | its bar | read | if it is missed |
 |---|---|---|---|---|
-| a step of the pool, 45,000 parcels, on one core of this machine | 15 to 18 ms on the referee compiled to WebAssembly with the other work running; 8 to 9 ms for the module, an estimate at half | 6 ms | 2.57 ms, for 45,632 parcels | in this order, each keeping every bit: the calls over parcels take the lanes four at a time; passes that walk the same cells are one loop; the deep parcels of a pool share one read of the grid. If it still stands unmet the pool is laid smaller, and the results say so |
+| a step of the pool, 45,000 parcels, on one core of this machine | 15 to 18 ms on the referee compiled to WebAssembly with the other work running; 8 to 9 ms for the module, an estimate at half | 6 ms | 2.67 ms at rest, for 45,632 parcels, and 4.32 ms half a second after fifteen red-hot balls fell in; each the median of five processes with nothing beside them | in this order, each keeping every bit: the calls over parcels take the lanes four at a time; passes that walk the same cells are one loop; the deep parcels of a pool share one read of the grid. If it still stands unmet the pool is laid smaller, and the results say so |
 | the module against the referee over all scripts and eighty worlds of rough play | equal | equal to the bit | equal | the fragment is mended |
-| the module's size | 60 to 90 kB | none | 107,933 bytes | reported |
+| the module's size | 60 to 90 kB | none | 107,911 bytes | reported |
 | a step on a phone | nobody has read it. The research lead's own phone is the first | 16.7 ms | nobody has read it | the page runs slower than the clock and says at what share; the worlds with 8 parcels a cell are laid with 4 |
 | the dares | each met by the script on the referee | each met on the module | fifteen of fifteen | the dare's bar or its words are changed |
 
-**What is not claimed.** That the pool's motion is real water's to a number not named in §2; that heat runs at its real pace; that the
-flow follows from the walk.
+**What is not claimed.** That the pool's motion is real water's to a number not named in §2; that heat runs at its real pace;
+that the flow follows from the walk.
 
 ## 7. Tasks
 
@@ -418,5 +447,5 @@ flow follows from the walk.
 7. The page: four worlds, tray, tools, dares, picture, sound. Done, on the module.
 8. The page's smoke test with its own planted faults. Done.
 9. The page on a phone, in the research lead's hand.
-10. The results, the register's two statements, `CAMPAIGNS.md`, `BUILD_MODE.md` §10, `PRIOR_ART.md` C117 to C128, the CI blocks, in one
-    batch; then a pull request on the research lead's word.
+10. The results, the register's two statements, `CAMPAIGNS.md`, `BUILD_MODE.md` §10, `PRIOR_ART.md` C117 to C128, the CI
+    blocks, in one batch; then a pull request on the research lead's word.

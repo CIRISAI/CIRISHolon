@@ -1,5 +1,64 @@
-;; Call 12, and the names of the pieces of ice. A hard blow breaks ice: chips fly from the spot, and the ice round it goes to the
-;; nearest of a few points, each the start of a new piece.
+;; =====================================================================================================
+;; 62_crack.wat -- tier S8a, call 12, ice breaks, and the names of its pieces.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Ice breaks where it is struck hard, so this call looks at the spots where ice met something in this step. Where a
+;;   blow was fast and strong enough, a die throws a few points round the spot, and the ice near the blow goes to the
+;;   nearest of them: each point is the start of a new piece. The ice at the spot itself is loose chips. Chips and
+;;   pieces are kicked away from the blow. The names of the pieces, 25 to 63, are given out here too, for all calls
+;;   that make one.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47), part 3, items 9 to 11: a small ball leaves a mark in the ice and a
+;;   heavy one shatters it. The gate P3 holds its bits and P4 what it changed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly.
+;;   $crack_break hands whole parcels from the old piece to the new ones and counts them there, and $c_crack counts
+;;   the blows in the books.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 12; part 3, items 9 to 11; B1 (the die), B3 (laws 19, 30, 31, 32), B7 (w_free).
+;; REFEREE. holon-splash-ref/src/ice.rs, `Splash::crack`, `name`, `free_label`; state.rs, `MOVER0`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: nblows and blows; pl and pv of the ice near a blow; in pk a 0 at the sixteen places after the last
+;;   parcel; in mv the records of new pieces, and of the broken one the seconds till it can break again (252); the
+;;   last of the books, how many blows; and rng, by the die.
+;;   Reads: n, nice, nhits, hits, v0, px, pv, pk, pl, mv; laws 19, 30, 31 and 32.
+;;   Working room, 0x1d000 to 0x1d0c0, twelve places for starts, four bytes each: 0x1d000 x, 0x1d030 y, 0x1d060 z, all
+;;   f32, and 0x1d090 the name, an i32. A place without a start holds 1e30, 0, 0 and the broken piece's own name.
+;;
+;; CALLS.     $mover, $xyz, $mn, $rnd3, $scale3, $mx, $len3, $rnd (10_sums.wat).
+;; CALLED BY. 30_pieces.wat: $crack_blank; 65_change.wat: $name, $crack_blank; 66_part.wat: $crack_blank, $name;
+;;   90_reads.wat: $free_label; 99_calls.wat: $c_crack.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (chip_kick, tough, heir_stands, half_fast, gone_is_ice,
+;;            last_starts).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   All blows are noted before the first one breaks anything. Each meeting is looked at both ways, its first mover as
+;;   the ice before its second. One blow a piece, eight a step, and ice does not break ice.
+;;   The die is thrown for each start that has got a name, x, y and z, and then once for each chip in the order of the
+;;   parcels. Where no name is free there is no start and no throw.
+;;   Three times a chip's throw is worked out first, and the kick is multiplied by that.
+;;   Of two starts that are as near the first one wins. A start that no parcel went to is made blank at the end.
+;;   A new piece counts its parcels here. The old one's count is not lowered: the next call 0 counts anew.
+;;   A name is free where the record says that nothing is there and counts no parcel.
+;;   A new piece out of one that stands fast stands fast too and has no spin ($name). A blow sets its new pieces free.
+;;   A blow's work is half its speed times its speed, over the sum of one over each of the two masses.
+;;   The record of a piece that stands fast has 0 for one over its mass, so its mass is made from its parcels.
+;;   The 0 after the last parcel is written before the scan, which takes sixteen parcels at once.
+;;
+;; CONSTANTS. 64 parcels: a piece of fewer never breaks. 1.6 cells and 3: a blow reaches 1.6 cells times the fourth
+;;   root of its work over law 19, the root held to 3. 3 and 1.5: three starts, and 1.5 more for each cell of reach,
+;;   cut to a whole number, five to ten. 0.4 and 0.35: how far out the first lies, in reaches, and how much farther
+;;   each next. 0.05: the least length that a throw is divided by. 0.8 and 0.4: how far the blow is felt, in reaches,
+;;   and how much farther for each start. 0.5: nearer than half a reach is a chip. 6 cells a second: the kick near the
+;;   spot, which falls with the distance. A chip's is up to 3 times that. 0.3 cell: the least distance that a kick is
+;;   divided by. 0.4 s: till a piece can break again. 1e30: farther than all.
+;; =====================================================================================================
 
 ;; the mover at $m as it is when nothing is there: at rest, not turned
 (func $crack_blank (param $m i32) (local $a i32)
@@ -13,7 +72,7 @@
     (if (i32.eqz (i32.or (i32.load offset=224 (local.get $m)) (i32.load offset=240 (local.get $m)))) (then (return (local.get $b))))
     (local.set $m (i32.add (local.get $m) (i32.const 384))) (br_if $next (i32.lt_u (local.tee $b (i32.add (local.get $b) (i32.const 1))) (i32.const 64))))
   (i32.const 0))
-;; a new piece of $np parcels, with the spin of the mover $from; out of a piece that stands fast it stands fast too. Its name, or 0
+;; a new piece of $np parcels, with the spin of the mover $from; out of a piece that stands fast it stands fast too, with no spin. Its name, or 0
 (func $name (param $from i32) (param $np i32) (result i32) (local $b i32) (local $m i32) (local $w v128)
   (local.set $b (call $free_label)) (if (i32.eqz (local.get $b)) (then (return (i32.const 0))))
   (local.set $m (call $mover (local.get $b))) (call $crack_blank (local.get $m)) (local.set $w (call $xyz (v128.load offset=32 (call $mover (local.get $from)))))
@@ -23,7 +82,7 @@
   (if (i32.eqz (i32.load offset=228 (local.get $m))) (then (v128.store offset=32 (local.get $m) (local.get $w))))
   (local.get $b))
 
-;; the meeting at $h came with the speed $v: if that is enough to break the piece $l on the thing $o, the blow is noted
+;; the meeting at $h came with the speed $v: if that is enough to break the piece $l on $o, a thing or the world, the blow is noted
 (func $crack_blow (param $h i32) (param $l i32) (param $o i32) (param $v f32) (local $m i32) (local $n i32) (local $w i32) (local $end i32) (local $give f32) (local $e f32)
   (local.set $n (i32.load (i32.const 0x418)))
   (if (i32.or (i32.or (i32.lt_u (local.get $l) (i32.const 25)) (i32.ge_u (local.get $o) (i32.const 25))) (i32.ge_s (local.get $n) (i32.const 8))) (then (return)))
@@ -82,6 +141,7 @@
   (block $end (loop $start (br_if $end (i32.eqz (local.get $k))) (local.set $k (i32.sub (local.get $k) (i32.const 1)))
     (local.set $m (call $mover (i32.load offset=0x1d090 (i32.shl (local.get $k) (i32.const 2))))) (if (i32.eqz (i32.load offset=240 (local.get $m))) (then (call $crack_blank (local.get $m)))) (br $start))))
 
+;; call 12: the blows are noted first, each meeting looked at both ways; then each breaks its piece, in their order
 (func $c_crack (local $h i32) (local $end i32) (local $w i32) (local $n i32) (local $v f32)
   (i32.store (i32.const 0x418) (i32.const 0)) (if (i32.eqz (i32.load (i32.const 0x420))) (then (return)))
   (local.set $h (i32.const 0x10000)) (local.set $end (i32.add (local.get $h) (i32.mul (i32.load (i32.const 0x410)) (i32.const 80))))

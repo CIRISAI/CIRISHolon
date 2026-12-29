@@ -3,20 +3,21 @@ use crate::state::*;
 static mut W: Option<Splash> = None;
 static mut LOOK: Vec<[u16; 4]> = Vec::new();
 #[allow(static_mut_refs)] fn w() -> &'static mut Splash { unsafe { W.as_mut().unwrap() } }
+fn byte(k: i32) -> u8 { u8::try_from(k).unwrap() }
 macro_rules! f { ($($n:ident ($($a:ident : $t:ty),*) $(-> $r:ty)? $b:block)*) => { $(#[no_mangle] pub extern "C" fn $n($($a: $t),*) $(-> $r)? $b)* } }
 f! {
-    w_begin(nx: i32, ny: i32, nz: i32, closed: i32, ppc: i32) -> i32 { unsafe { W = Splash::new(nx as usize, ny as usize, nz as usize, closed, ppc); #[allow(static_mut_refs)] if let Some(s) = W.as_mut() { s.px.reserve_exact(NPMAX); s.pv.reserve_exact(NPMAX); s.ph.reserve_exact(NPMAX); s.pt.reserve_exact(NPMAX); s.pk.reserve_exact(NPMAX); s.pl.reserve_exact(NPMAX); s.rows.reserve_exact(NCMAX / 8); s.blocks.reserve_exact(NCMAX / 4); s.jv.reserve_exact(JMAX); s.ji.reserve_exact(JMAX); s.hits.reserve_exact(HMAX); s.pairs.reserve_exact(QMAX); s.blows.reserve_exact(BMAX); s.world.reserve_exact(WMAX); LOOK.reserve_exact(NPMAX); 1 } else { 0 } } }
+    w_begin(nx: i32, ny: i32, nz: i32, closed: i32, ppc: i32) -> i32 { unsafe { let Some(new) = Splash::new(nx as usize, ny as usize, nz as usize, closed, ppc) else { return 0 }; W = Some(new); let s = w(); s.px.reserve_exact(NPMAX); s.pv.reserve_exact(NPMAX); s.ph.reserve_exact(NPMAX); s.pt.reserve_exact(NPMAX); s.pk.reserve_exact(NPMAX); s.pl.reserve_exact(NPMAX); s.rows.reserve_exact(NCMAX / 8); s.blocks.reserve_exact(NCMAX / 4); s.jv.reserve_exact(JMAX); s.ji.reserve_exact(JMAX); s.hits.reserve_exact(HMAX); s.pairs.reserve_exact(QMAX); s.blows.reserve_exact(BMAX); s.world.reserve_exact(WMAX); (*std::ptr::addr_of_mut!(LOOK)).reserve_exact(NPMAX); 1 } }
     w_law(k: i32, v: f32) { w().set_law(k as usize, v); }
     w_pull(x: f32, y: f32, z: f32, r: f32, gs: f32) { w().set_pull([x, y, z, r], gs); }
     w_world(kind: i32, ax: f32, ay: f32, az: f32, bx: f32, by: f32, bz: f32, r: f32) -> i32 { if w().world.len() >= WMAX { return -1; } w().world.push(Part { kind, a: [ax, ay, az], b: [bx, by, bz], r }); w().world.len() as i32 }
     w_lay() { w().lay(); }
     w_part(s: i32, k: i32, kind: i32, ax: f32, ay: f32, az: f32, bx: f32, by: f32, bz: f32, r: f32) { w().set_part(s as usize, k as usize, Part { kind, a: [ax, ay, az], b: [bx, by, bz], r }); }
-    w_fill(kind: i32, label: i32, t: f32, jit: f32) -> i32 { w().fill(kind as u8, label as u8, t, jit) }
-    w_put(kind: i32, label: i32, x: f32, y: f32, z: f32, u: f32, v: f32, ww: f32, t: f32) -> i32 { w().put(kind as u8, label as u8, [x, y, z], [u, v, ww], t) }
+    w_fill(kind: i32, label: i32, t: f32, jit: f32) -> i32 { w().fill(byte(kind), byte(label), t, jit) }
+    w_put(kind: i32, label: i32, x: f32, y: f32, z: f32, u: f32, v: f32, ww: f32, t: f32) -> i32 { w().put(byte(kind), byte(label), [x, y, z], [u, v, ww], t) }
     w_anchor(b: i32, on: i32) { w().anchor(b as usize, on); }
     w_thing(shape: i32, scale: f32, hold: f32, mass: f32, i1: f32, i2: f32, i3: f32, skin: f32, e: f32, mu: f32, x: f32, y: f32, z: f32, u: f32, v: f32, ww: f32) -> i32 { w().thing(shape, scale, hold, mass, [i1, i2, i3], skin, e, mu, [x, y, z], [u, v, ww]) }
     w_heat(b: i32, cap: f32, t: f32, air: f32) { w().warm_thing(b as usize, cap, t, air); }
-    w_turn(b: i32, q0: f32, q1: f32, q2: f32, q3: f32) { let m = &mut w().mv[b as usize]; m.q = [q0, q1, q2, q3]; m.turn(); }
+    w_turn(b: i32, q0: f32, q1: f32, q2: f32, q3: f32) { w().turn_thing(b as usize, [q0, q1, q2, q3]); }
     w_drive(b: i32, held: i32, u: f32, v: f32, ww: f32, x: f32, y: f32, z: f32) { w().drive(b as usize, held, [u, v, ww], [x, y, z]); }
     w_lose(b: i32) { w().drop_thing(b as usize); }
     w_shove(b: i32, x: f32, y: f32, z: f32, jx: f32, jy: f32, jz: f32) { w().shove(b as usize, [x, y, z], [jx, jy, jz]); }

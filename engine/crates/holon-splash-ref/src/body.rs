@@ -17,7 +17,7 @@ impl Splash {
     }
     /// The way out of part `k` of a thing at `x`.
     pub fn way(&self, b: usize, x: [f32; 3], k: usize) -> [f32; 3] { let m = &self.mv[b]; let l = mul(tab(&m.r, sub(x, v3(m.p))), m.s[3]); out(&m.r, part_way(&self.shapes[m.shape as usize].p[k], l)) }
-    pub fn hit(&mut self, a: usize, b: usize, c: [f32; 3], n: [f32; 3], d: f32, e: f32, mu: f32) { if self.hits.len() >= HMAX { return; } let (a, b) = (self.mv[a].root as usize, self.mv[b].root as usize); if a == b { return; } let vn0 = dot(sub(self.mv[a].at(c), self.mv[b].at(c)), n); self.hits.push(Hit { c: [c[0], c[1], c[2], d], n: [n[0], n[1], n[2], 0.], jt: [0.; 4], jn: 0., vn0, e, mu, a: a as i32, b: b as i32, give: 0., pad: 0 }); }
+    pub fn hit(&mut self, a: usize, b: usize, c: [f32; 3], n: [f32; 3], d: f32, e: f32, mu: f32) { if self.hits.len() >= HMAX { return; } let (a, b) = (self.mv[a].root as usize, self.mv[b].root as usize); if a == b { return; } let vn0 = dot(sub(self.mv[a].at(c), self.mv[b].at(c)), n); self.hits.push(Hit { c: [c[0], c[1], c[2], d], n: [n[0], n[1], n[2], 0.], jt: [0.; 4], jn: 0., vn0, e, mu, a: a as i32, b: b as i32, pad: [0; 2] }); }
     /// A push `j` (mass times speed) at the spot `x` of a thing or a piece of ice. A thing in ice passes it to its piece, and
     /// a piece to its parcels and to all that is frozen into it. What is held or stands fast takes none.
     pub fn shove(&mut self, b: usize, x: [f32; 3], j: [f32; 3]) {
@@ -52,7 +52,7 @@ impl Splash {
     pub fn settle(&mut self, dt: f32) {
         for _ in 0..ROUNDS { for i in 0..self.hits.len() {
             let mut h = self.hits[i]; let (a, b) = (h.a as usize, h.b as usize); let (ma, mb) = (self.mv[a], self.mv[b]); let (c, n) = (v3(h.c), v3(h.n)); let (ra, rb) = (sub(c, v3(ma.p)), sub(c, v3(mb.p))); let d = h.c[3];
-            let rel = sub(ma.at(c), mb.at(c)); let vn = dot(rel, n); let back = if h.vn0 < -8. { -h.e * h.vn0 } else { 0. }; let mend = if d > 0. { -d / dt } else { (mx(-d - 0.02, 0.) * 0.2) / dt }; let want = mx(back, mn(mend, 20.));
+            let rel = sub(ma.at(c), mb.at(c)); let vn = dot(rel, n); let back = if h.vn0 < -8. { -h.e * h.vn0 } else { 0. }; let mend = (mx(-d - 0.02, 0.) * 0.2) / dt; let want = mx(back, mn(mend, 20.));
             let j0 = h.jn; h.jn = mx(j0 + (want - vn) / mx(give(&ma, ra, n) + give(&mb, rb, n), 1e-9), 0.); let mut im = mul(n, h.jn - j0);
             let tv = sub(rel, mul(n, vn)); let tl = len(tv); if tl > 1e-5 { let t = mul(tv, 1. / tl); let q = -tl / mx(give(&ma, ra, t) + give(&mb, rb, t), 1e-9); let j = v3(h.jt); let mut nt = add(j, mul(t, q)); let l = len(nt); let most = h.mu * h.jn; if l > most { nt = mul(nt, most / mx(l, 1e-9)); } im = add(im, sub(nt, j)); h.jt = [nt[0], nt[1], nt[2], 0.]; }
             self.hits[i] = h; push(&mut self.mv[a], ra, im, 1.); push(&mut self.mv[b], rb, im, -1.);

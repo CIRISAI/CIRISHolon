@@ -4,7 +4,7 @@ import { SHAPES, MEASURED, MATERIALS, KINDS, SIZES, WATERS, figures } from './st
 import { WORLDS } from './worlds.js';
 
 export const STEP = 1 / 60, ICE0 = 25, LAST = 64;
-const FLOATS = 24; // numbers a thing takes in the picture's list
+const LEAP = 1.6, FLOATS = 24; // numbers a thing takes in the picture's list
 const WATER = 1, ICE = 2, STEAM = 3, NAMES = Object.keys(SHAPES);
 const len = v => Math.hypot(v[0], v[1], v[2]), sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = v => { const l = len(v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
@@ -53,7 +53,7 @@ export class Side {
     const k = this.k, kind = KINDS.find(t => t.id === id) || KINDS[0], s = kind.size * size, f = figures(kind.shape, kind.of, s, this.parcels);
     let b = k.w_thing(NAMES.indexOf(kind.shape), s, f.hold, f.mass, ...f.turning, f.skin, f.bounce, f.drag, ...x, ...v);
     if (b < 0) { const old = this.order.find(b => !this.things.get(b).own && this.grab?.b !== b) ?? this.order.find(b => this.grab?.b !== b); if (old === undefined) return -1; this.lose(old); b = k.w_thing(NAMES.indexOf(kind.shape), s, f.hold, f.mass, ...f.turning, f.skin, f.bounce, f.drag, ...x, ...v); }
-    k.w_heat(b, f.perKelvin, heat, f.toAir); if (up) k.w_turn(b, ...from_up(unit(up))); this.things.set(b, { b, kind, scale: s, mass: f.mass, f, own, p: x, v, wet: 0, T: heat, peak: heat, turned: 0, speed: 0, root: b, grabbed: false, born: this.frame }); this.order.push(b); return b;
+    k.w_heat(b, f.perKelvin, heat, f.toAir); if (up) k.w_turn(b, ...from_up(unit(up))); this.things.set(b, { b, kind, scale: s, mass: f.mass, f, own, p: x, v, wet: 0, T: heat, peak: heat, turned: 0, speed: len(v), root: b, grabbed: false, born: this.frame }); this.order.push(b); return b;
   }
   lose(b) { this.k.w_lose(b); this.things.delete(b); this.order = this.order.filter(o => o !== b); if (this.grab?.b === b) this.grab = null; for (const [q] of this.marks) if (q.startsWith(b + ' ')) this.marks.delete(q); }
 
@@ -121,10 +121,20 @@ export class Side {
 
   // ---- one step: a sixtieth of a second, or less for slow motion
   step(dt = STEP) {
-    this.dt = dt;
-    const k = this.k; this.noises.length = 0; this.see();
+    this.dt = dt; this.noises.length = 0; this.see();
     this.flying = this.flying.filter(f => { if (f.wait-- > 0) return true; const b = this.thing(f.id, f.x, f.v, f.o); if (b > 0) this.latest = b; return false; });
-    this.pull_hand(); this.use_tool(); this.push_wall(); if (this.world.refill && k.w_num(0) < this.begun - 40) k.w_pour(Math.round(8 * this.dt / STEP), ...this.world.refill, 3, 0, 0, 0, Math.max(this.outside, 280)); k.w_step(dt); this.frame++; this.age += dt; this.see(); this.read();
+    // what flies this many cells between two looks could be inside the ice before it has met it: then the step is made in two halves
+    if (this.best(t => t.speed) * dt > LEAP) { this.part(dt / 2); this.part(dt / 2); } else this.part(dt);
+  }
+  // What runs off the beach comes back by a spout just ahead of the wall, wherever that is, so that it flows to the beach and
+  // not away from it, and fast enough that the next big wave finds the sea full. Of the points that the kernel throws at a
+  // spout about half lie in its ball and become water. While the sponge is at work the spout rests.
+  refill() {
+    const at = this.world.refill, k = this.k; if (!at || this.tool?.name === 'sponge' || !(k.w_num(0) < this.begun - 40)) return;
+    k.w_pour(Math.round(46 * this.dt / STEP), this.F[96 * this.wall] + at[0], at[1], at[2], 3, 0, 0, 0, Math.max(this.outside, 280));
+  }
+  part(dt) {
+    const k = this.k; this.dt = dt; this.pull_hand(); this.use_tool(); this.push_wall(); this.refill(); k.w_step(dt); this.frame++; this.age += dt; this.see(); this.read();
   }
   // A hand holds a spot of a thing as a spring would, with the strength of a giant and no more. What it carries hangs over
   // the place the finger points at, and falls there when it is let go; over water it hangs low enough to swim. The place is
@@ -145,8 +155,8 @@ export class Side {
     const k = this.k, t = this.tool; if (!t) { k.w_tool(0, 0, 0, 0, 0, 0, 20, 20, 0); return; } t.x = add(t.x, sub(t.to, t.x), 0.45); t.age++;
     if (t.name === 'wand') { const x = add(t.x, t.d, 1.1); k.w_tool(0, ...x, 2.9, -6e6, 235, 235, this.name_ice(t)); this.warm_things(x, 3.6, -900); }
     else if (t.name === 'torch') { if (t.age % 3 === 0) this.move(this.ray.o, this.ray.d); // what melts away is no longer in the flame, so it goes on to what lies behind
-      k.w_tool(0, ...add(t.x, t.d, 0.6), 2.6, 9e6, 20, 1200, 0); this.warm_things(t.x, 3.4, 1100); this.noises.push({ what: 'torch', loud: 0.3, x: t.x }); }
-    else { k.w_tool(0, 0, 0, 0, 0, 0, 20, 20, 0); if (t.name === 'tap') { const g = this.pull_at(t.x), up = unit(g).map(v => -v), high = this.world.open ? 9 : Math.min(12, Math.max(3, this.grid[2] - 5 - t.x[2])), x = add(t.x, up, high); t.spout = x; if (k.w_num(0) < this.room()) { this.poured += k.w_pour(Math.round(this.parcels * 9 * this.dt / STEP), ...x, 1.35, ...unit(g).map(v => v * 30), this.outside < 273 ? 280 : 293); this.noises.push({ what: 'tap', loud: 0.25, x: t.x }); } } else if (t.name === 'sponge') k.w_drain(Math.round(this.parcels * 10 * this.dt / STEP), ...add(t.x, t.d, 0.8), 2.6); }
+      k.w_tool(0, ...add(t.x, t.d, 0.6), 2.6, 9e6, 20, 1200, 0); this.warm_things(t.x, 3.4, 1100); this.tops.forEach(s => { if (this.near_top(s, t.x[0], t.x[1])) s.burnt = true; }); this.noises.push({ what: 'torch', loud: 0.3, x: t.x }); }
+    else { k.w_tool(0, 0, 0, 0, 0, 0, 20, 20, 0); if (t.name === 'tap') { const g = this.pull_at(t.x), up = unit(g).map(v => -v), high = this.world.open ? 9 : Math.min(12, Math.max(3, this.grid[2] - 5 - t.x[2])), x = add(t.x, up, high); t.spout = x; t.full = k.w_num(0) >= this.room(); if (!t.full) { this.poured += k.w_pour(Math.round(this.parcels * 9 * this.dt / STEP), ...x, 1.35, ...unit(g).map(v => v * 30), this.outside < 273 ? 280 : 293); this.noises.push({ what: 'tap', loud: 0.25, x: t.x }); } } else if (t.name === 'sponge') k.w_drain(Math.round(this.parcels * 10 * this.dt / STEP), ...add(t.x, t.d, 0.8), 2.6); }
   }
   room() { return this.parcels === 8 ? 62000 : 56000; }
   // the wand goes on with the piece it touches, or starts one
@@ -163,7 +173,7 @@ export class Side {
       if (mid) { const a = sub(was, mid), b = sub(p, mid), la = len(a), lb = len(b); if (wet > 0.05 || t.grabbed || lb < SEA_UNDER(this.world) || t.root !== t.b) t.turned = 0; else if (la > 1 && lb > 1) t.turned += Math.acos(Math.min(1, dot(a, b) / la / lb)); }
       if (wet > t.wet + 0.04 && t.speed > 9) { const big = t.speed * t.scale * t.scale * (wet - t.wet) * 0.02; if (big > 0.05) this.noises.push({ what: 'splash', loud: Math.min(1, big), size: t.scale, x: p }); if (t.kind.id === 'duck') this.noises.push({ what: 'quack', loud: Math.min(1, 0.4 + t.speed / 120), size: t.scale, x: p }); }
       if (t.peak > 973 && T < 373 && !t.cooled) { t.cooled = true; this.quenched++; } t.peak = Math.max(t.peak, T); t.p = p; t.v = v; t.wet = wet; t.T = T;
-      const lim = this.world.open ? 60 : 12; if (p.some((c, a) => !(c > -lim && c < this.grid[a] + lim))) this.lose(t.b);
+      const lim = this.world.open ? 60 : 12; if (p.some((c, a) => !(c > -lim && c < this.grid[a] + (a === 2 ? 60 : lim)))) this.lose(t.b);
     }
     // sand, snow and grass give way, so what rolls on them comes to rest
     const nh = k.w_num(4), soft = this.world.soft ? this.world.soft ** (this.dt / STEP) : 1; for (let i = 0; i < nh && soft < 1; i++) { const a = this.hitsI[20 * i + 16]; if (this.hitsI[20 * i + 17] === 0 && this.things.has(a) && !this.I[96 * a + 57]) for (let l = 8; l < 11; l++) F[96 * a + l] *= soft; }
@@ -176,7 +186,7 @@ export class Side {
   }
   // ---- the dares
   judge() {
-    let wet = 0; const n = this.k.w_num(0); for (let i = 0; i < n; i++) if (this.pk[i] === WATER) wet++; this.liquid = wet; for (const d of this.world.dares) { if (this.done.has(d.id)) { this.now[d.id] = 1; continue; } let v = d.test(this); v = Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0; this.now[d.id] = v; if (v >= 1) this.done.add(d.id); }
+    let wet = 0; const n = this.k.w_num(0); for (let i = 0; i < n; i++) if (this.pk[i] === WATER) wet++; this.liquid = wet; this.poured = Math.min(this.poured, wet); for (const d of this.world.dares) { if (this.done.has(d.id)) { this.now[d.id] = 1; continue; } let v = d.test(this); v = Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0; this.now[d.id] = v; if (v >= 1) this.done.add(d.id); }
   }
   best(f) { let m = 0; for (const t of this.things.values()) m = Math.max(m, f(t)); return m; }
   /// Seconds that `f` has asked for this thing without a break.
@@ -186,15 +196,16 @@ export class Side {
   largest() { let n = 0; for (let b = ICE0; b < LAST; b++) if (this.I[96 * b + 56]) n = Math.max(n, this.I[96 * b + 60]); return n; }
   near_top(s, x, y) { s.box ??= [0, 1].flatMap(a => [Math.min(...s.at.map(p => p[a])) - 3, Math.max(...s.at.map(p => p[a])) + 3]); return x > s.box[0] && x < s.box[1] && y > s.box[2] && y < s.box[3]; }
   /// How high the ice stands now where the world's `i`-th sculpture stood.
-  top(i) { const s = this.tops[i]; if (!s) return 0; let z = 0; const n = this.k.w_num(0); for (let j = 0; j < n; j++) if (this.pk[j] === ICE && this.pl[j] && this.near_top(s, this.px[4 * j], this.px[4 * j + 1])) z = Math.max(z, this.px[4 * j + 2]); return z; }
+  top(i, less = 0) { const s = this.tops[i]; if (!s) return 0; let z = 0; const n = this.k.w_num(0); for (let j = 0; j < n; j++) if (this.pk[j] === ICE && this.pl[j] && this.near_top(s, this.px[4 * j], this.px[4 * j + 1]) && this.px[4 * j] > s.box[0] + less && this.px[4 * j] < s.box[1] - less) z = Math.max(z, this.px[4 * j + 2]); return z; }
   /// Whether something thrown has met it.
   struck(i) { return !!this.tops[i]?.struck; }
+  burnt(i) { return !!this.tops[i]?.burnt; }
   /// The share of the way from wall to wall, along x (0) or y (1), that one piece of ice reaches. The paddle stands on x.
   span(a) { const lo = new Float32Array(LAST).fill(999), hi = new Float32Array(LAST), n = this.k.w_num(0); for (let i = 0; i < n; i++) if (this.pk[i] === ICE && this.pl[i]) { const l = this.pl[i], v = this.px[4 * i + a]; if (v < lo[l]) lo[l] = v; if (v > hi[l]) hi[l] = v; } let m = 0; const from = a === 0 && this.wall ? this.F[96 * this.wall] + this.world.wall.thick : this.world.inside[a], to = this.world.inside[2 + a]; for (let l = ICE0; l < LAST; l++) if (hi[l] > 0) m = Math.max(m, (Math.min(hi[l], to - 0.6) - Math.max(lo[l], from + 0.6)) / (to - from - 1.2)); return m > 0.985 ? 1 : m * 0.98; }
   /// How many things lie in the boat while it floats. One that stands on the floor does not.
-  aboard(shape) { for (const t of this.things.values()) { if (t.kind.shape !== shape || t.wet > 0.85 || t.wet < 0.02 || t.p[2] < 2 + 0.8 * t.scale) continue; const m = 96 * t.b, F = this.F; if (F[m + 26] < 0.8) return 0; let n = 0; for (const o of this.things.values()) { if (o === t || o.grabbed || o.speed > 6) continue; const d = sub(o.p, t.p), l = [0, 1, 2].map(l => F[m + 16 + l] * d[0] + F[m + 20 + l] * d[1] + F[m + 24 + l] * d[2]); if (Math.abs(l[0]) < t.scale && Math.abs(l[1]) < t.scale * 0.55 && l[2] > 0 && l[2] < 9) n++; } return n; } return 0; }
+  aboard(shape) { for (const t of this.things.values()) { if (t.kind.shape !== shape || t.wet > 0.85 || t.wet < 0.02 || t.p[2] < 2 + 0.8 * t.scale) continue; const m = 96 * t.b, F = this.F; if (F[m + 26] < 0.8) return 0; let n = 0; for (const o of this.things.values()) { if (o === t || o.grabbed || o.speed > 6 || o.kind.shape !== 'ball') continue; const d = sub(o.p, t.p), l = [0, 1, 2].map(l => F[m + 16 + l] * d[0] + F[m + 20 + l] * d[1] + F[m + 24 + l] * d[2]); if (Math.abs(l[0]) < t.scale && Math.abs(l[1]) < t.scale * 0.55 && l[2] > 0 && l[2] < 9) n++; } return n; } return 0; }
   /// Columns that hold water over air over water: a lip that has gone over.
-  curls() { const [nx, ny, nz] = this.grid, sz = nx * ny, cc = this.cc; let n = 0; for (let j = 3; j < ny - 3; j += 1) for (let i = 30; i < nx - 8; i++) { let st = 0; for (let k = 2; k < nz - 2; k++) { const q = 4 * (i + nx * j + sz * k), v = cc[q], o = cc[q + 2]; if ((st === 0 || st === 2) && v > 0.6 * o && o > 0.5) st++; else if (st === 1 && v < 0.1) st = 2; } if (st === 3) n++; } return n; }
+  curls() { const [nx, ny, nz] = this.grid, sz = nx * ny, cc = this.cc, by = [...this.things.values()].filter(t => !t.own).map(t => [t.p[0], t.p[1], t.scale + 4]); let n = 0; for (let j = 3; j < ny - 3; j += 1) for (let i = 30; i < nx - 8; i++) { let st = 0; for (let k = 2; k < nz - 2; k++) { const q = 4 * (i + nx * j + sz * k), v = cc[q], o = cc[q + 2]; if ((st === 0 || st === 2) && v > 0.6 * o && o > 0.5) st++; else if (st === 1 && v < 0.1) st = 2; } if (st === 3 && !by.some(([x, y, r]) => Math.hypot(i + 0.5 - x, j + 0.5 - y) < r)) n++; } return n; }
 
   // ---- the picture
   look() { this.k.w_look(); const n = this.k.w_num(0); let water = 0, white = 0; const e = this.eyes; for (let i = 3; i < 4 * n; i += 4) { const b = e[i]; if ((b & 3) === 0) { water++; white += (b >> 7) & 31; } } this.white = white / 31 / Math.max(water, 1); return n; }
@@ -218,7 +229,7 @@ export class Side {
     for (const f of this.flying) { if (!f.lead) continue; const u = 1 - Math.max(0, f.wait) / f.lead, x = f.from.map((v, a) => v + (f.x[a] - v) * u), i = KINDS.findIndex(t => t.id === f.id); out[q] = 0; out[q + 1] = i; out[q + 2] = f.scale; out.set(x, q + 3); out[q + 6] = 1; out[q + 10] = f.o.heat; q += FLOATS; }
     return out.subarray(0, q);
   }
-  news() { return { frame: this.frame, n: this.k.w_num(0), ice: this.k.w_num(8), steam: this.steam, pieces: this.pieces(), white: this.white, water: this.liquid, thrown: this.thrown, fastest: this.k.w_num(15), rounds: this.k.w_num(12), things: this.things.size, dares: { ...this.now }, done: [...this.done], wall: this.wall ? this.F[96 * this.wall] : 0, tool: this.tool ? { name: this.tool.name, x: this.tool.x, spout: this.tool.spout } : null, grab: this.grab ? this.grab.x : null, noises: this.noises.slice(0, 24) }; }
+  news() { return { frame: this.frame, n: this.k.w_num(0), ice: this.k.w_num(8), steam: this.steam, pieces: this.pieces(), white: this.white, water: this.liquid, thrown: this.thrown, fastest: this.k.w_num(15), rounds: this.k.w_num(12), things: this.things.size, dares: { ...this.now }, done: [...this.done], wall: this.wall ? this.F[96 * this.wall] : 0, tool: this.tool ? { name: this.tool.name, x: this.tool.x, spout: this.tool.spout, full: this.tool.full } : null, grab: this.grab ? this.grab.x : null, noises: this.noises.slice(0, 24) }; }
 }
 export const PER_THING = FLOATS;
 const SEA_UNDER = w => w.pull.radius + 0.8;

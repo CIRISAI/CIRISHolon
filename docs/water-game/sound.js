@@ -32,7 +32,7 @@ export class Sound {
   }
   whoosh(power) { if (!this.c || !this.on) return; const t = this.c.currentTime; this.puff(this.spot(), t, 0.12 + 0.14 * power, 0.06 + 0.12 * power, 500, 1500 + 1200 * power); }
   tick() { if (!this.c || !this.on) return; this.tone(this.spot(), this.c.currentTime, 0.03, 0.06, 900, 1300); }
-  /// Three wooden bars, for a dare that is met.
+  /// Four wooden bars, for a dare that is met.
   cheer() { if (!this.c || !this.on) return; const t = this.c.currentTime + 0.05, to = this.spot(); [392, 523.25, 659.25, 783.99].forEach((f, i) => { this.tone(to, t + i * 0.09, 0.42, 0.24, f); this.tone(to, t + i * 0.09, 0.1, 0.07, f * 4); }); }
-  quiet() { if (!this.c) return; const t = this.c.currentTime; for (const g of [this.hiss, this.roar, this.flame, this.tap]) g.setTargetAtTime(0, t, 0.05); }
+  quiet() { if (!this.c) return; const t = this.c.currentTime; for (const g of [this.hiss, this.roar, this.flame, this.tap]) g.setTargetAtTime(0, t, 0.05); if (document.hidden) setTimeout(() => { if (document.hidden) this.c.suspend().catch(() => {}); }, 300); }
 }

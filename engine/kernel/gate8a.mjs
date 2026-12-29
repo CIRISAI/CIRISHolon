@@ -5,7 +5,8 @@
 //   --no-regime  leaves out P1, which needs wasm-tools on the PATH.
 //   --only       runs some of the tests, and never the cost.
 //   --referee    the module is the referee's own WebAssembly build. That one has its own addresses and no regime: P1
-//                is left out, P2 holds the two lists of the map to each other, and P3 asks for no file of the kernel.
+//                is left out, P2 holds the two lists of the map to each other, P3 asks for no file of the kernel, and
+//                P7 makes no call before there is a world, since the referee is that world.
 // The referee's own test is cargo test --release -p holon-splash-ref --test kernel8a_ref.
 //   P1 the regime     no imports, one memory that never grows, no relaxed SIMD, bulk memory or threads, the exports
 //   P2 the map        map8a.mjs against the comments of src_s8a/00_memory.wat, against itself, and w_at and w_num
@@ -308,19 +309,25 @@ test('P6', () => read('P6', `at each of ${seen} records ${FLOATS.length} arrays 
 test('P7', () => {
   if (!pins) return;
   const X = S.open(mod); let before = 'calls with no world', worlds = 0;
-  // while there is no world the referee stops at every call. The kernel goes on, and w_lay and w_pull leave something
-  // in the cells. The first world after that is the first one of a new instance, in every cell of the largest grid
+  // while there is no world the referee stops at every call. The kernel gives an answer to each and no call stops, and
+  // w_lay and w_pull leave something in the cells. The first world after that is the first one of a new instance, in
+  // every cell of the largest grid. The referee's own module is not asked
   const early = [['w_law', 2, 0.5], ['w_law', 39, 1], ['w_pull', 1, 5, 5, 5, -98],
-    ['w_world', 0, 1, 5, 5, 5, 1, 0.5, 0],
-    ['w_part', 0, 0, 0, 0, 0, 0, 1, 1, 1, 0.1], ['w_lay'], ['w_fill', 1, 33, 300, 0],
-    ['w_put', 1, 5, 5, 5, 0, 0, 0, 300, 0], ['w_pour', 5, 5, 5, 1, 0, 0, 0, 300, 4], ['w_drain', 100, 5, 5, 5, 3],
-    ['w_thing', 0, 1, 5, 5, 5, 1, 0, 0, 0, 0.5, 0, 0, 0, 300, 0, 0], ['w_anchor', 33, 1], ['w_heat', 1, 5, 5, 5],
+    ['w_world', 0, 1, 5, 5, 5, 1, 0.5, 0], ['w_part', 0, 0, 0, 0, 0, 0, 1, 1, 1, 0.1], ['w_lay'],
+    ['w_part', 15, 0, 2, 0, 0, 0, 0, 0, -1, 0], ['w_fill', 1, 0, 300, 0.3], ['w_fill', 2, 33, 250, 0],
+    ['w_put', 1, 0, 5, 5, 5, 0, 0, 0, 300], ['w_pour', 5, 5, 5, 5, 1, 0, 0, 4, 300], ['w_drain', 100, 5, 5, 5, 3],
+    ['w_thing', 0, 1, 1, 5, 5, 5, 5, 1, 0.5, 0.5, 5, 5, 5, 0, 0, 3], ['w_anchor', 33, 1], ['w_heat', 1, 5, 300, 5],
     ['w_turn', 1, 0, 0, 1, 0], ['w_drive', 1, 1, 0, 0, 0, 0, 0, 0], ['w_shove', 1, 5, 5, 5, 1, 0, 0],
-    ['w_tool', 0, 1, 5, 5, 5, 3, 1000, 200, 300], ['w_look'], ['w_owed'], ['w_free'], ['w_num', 0], ['w_at', 0],
+    ['w_tool', 0, 5, 5, 5, 3, 1000, 200, 300, 33], ['w_look'], ['w_owed'], ['w_free'], ['w_num', 0], ['w_at', 0],
     ['w_step', S.DT], ...Array.from({ length: 18 }, (_, k) => ['w_call', k, S.DT]), ['w_lose', 1]];
   const unmade = Object.keys(EXPORTS).filter((n) => n !== 'w_begin' && !early.some((c) => c[0] === n));
   want('P7', !unmade.length, `${unmade.join(', ')} is not made before the first world`);
-  for (const [name, ...a] of early) { try { X[name](...a); } catch { /* it stops here */ } }
+  if (standIn) early.length = 0;
+  for (const [name, ...a] of early) {
+    const said = `${name}(${a}) with no world`; let got = null;
+    try { got = X[name](...a); } catch (e) { want('P7', false, `${said} stops: ${e.message}`); }
+    if (['w_fill', 'w_pour', 'w_drain'].includes(name)) want('P7', got === 0, `${said} gives ${got}, not 0`);
+  }
   const largest = () => {
     const Y = S.open(mod); for (const Z of [X, Y]) Z.w_begin(128, 48, 32, 63, 8);
     const other = [...NUMBERS.filter((n) => X.w_num(n[3]) !== Y.w_num(n[3])).map((n) => n[0]),
@@ -345,7 +352,7 @@ test('P8', () => {
   if (!pins) return;
   const X = S.open(mod); let asked = 0;
   const gives = (what, got, due) => { asked++; want('P8', got === due, `${what} gives ${got}, not ${due}`); };
-  // worlds that cannot be. After one of them nothing is asked but another world
+  // worlds that cannot be
   const begin = (due, ...worlds) => worlds.forEach((a) => gives(`w_begin(${a})`, X.w_begin(...a), due));
   begin(0, [10, 8, 8, 63, 8], [4, 8, 8, 63, 8], [8, 7, 8, 63, 8], [8, 8, 7, 63, 8], [132, 8, 8, 63, 8],
     [8, 129, 8, 63, 8], [8, 8, 129, 63, 8], [128, 64, 28, 63, 8], [0, 8, 8, 63, 8], [-8, 8, 8, 63, 8],
@@ -361,6 +368,7 @@ test('P8', () => {
   };
   S.play(X, ['begin 16 14 12 63 8', 'lay', 'part 15 0 1 8 7 4 6 5 2 0', 'fill 1 0 300 0.3',
     'part 15 0 1 5 5 8 2 2 1 0', 'fill 2 25 250 0'].join('\n'));
+  for (const a of [[10, 8, 8, 63, 8], [128, 64, 28, 63, 8]]) kept(`w_begin(${a}) in a world`, () => X.w_begin(...a), 0);
   const rock = () => X.w_world(0, 8, 7, 100, 0, 0, 0, 1), at = [8, 7, 6], top = [16, 14, 12], n = X.w_num(N.n);
   for (let k = 1; k <= 16; k++) gives(`w_world, the ${k}th`, rock(), k);
   kept('w_world past the 16th', rock, -1); gives('the solids of the world', X.w_num(N.nworld), 16);
@@ -376,7 +384,7 @@ test('P8', () => {
   kept('w_thing past the 24th', thing, -1);
   X.w_lose(7); gives('w_thing with the 7th free', thing(), 7);
   // what does nothing: a push on the world, on nobody or on what is held, a call for ice on a thing, one for things
-  // on ice
+  // on ice, on nobody or on the world, a step that is not longer than nothing, a number that is no call
   X.w_lose(20); X.w_drive(3, 1, 1, 2, 3, 0, 0, 0);
   const nothing = (what, call) => kept(what, call, undefined), push = [8, 7, 8, 9, 9, 9], way = [1, 1, 1, 1, 1, 1, 1];
   nothing('w_shove on the world', () => X.w_shove(0, ...push));
@@ -385,9 +393,16 @@ test('P8', () => {
   nothing('w_shove on a piece that is not there', () => X.w_shove(50, ...push));
   nothing('w_anchor on a thing', () => X.w_anchor(24, 1));
   nothing('w_anchor on a piece that is not there', () => X.w_anchor(50, 1));
-  nothing('w_drive on nobody', () => X.w_drive(20, ...way));
-  nothing('w_drive on ice', () => X.w_drive(25, ...way));
-  nothing('w_lose on nobody', () => X.w_lose(20));
+  for (const [who, b] of [['nobody', 20], ['ice', 25], ['the world', 0]]) {
+    nothing(`w_drive on ${who}`, () => X.w_drive(b, ...way));
+    nothing(`w_heat on ${who}`, () => X.w_heat(b, 1e5, 300, 9));
+    nothing(`w_turn on ${who}`, () => X.w_turn(b, 0, 1, 0, 0));
+    if (who !== 'ice') nothing(`w_lose on ${who}`, () => X.w_lose(b));
+  }
+  for (const dt of [0, -S.DT, NaN]) {
+    nothing(`w_step(${dt})`, () => X.w_step(dt)); nothing(`w_call(17, ${dt})`, () => X.w_call(17, dt));
+  }
+  for (const k of [18, -1]) nothing(`w_call(${k})`, () => X.w_call(k, S.DT));
   kept('w_drain where nothing is', () => X.w_drain(9, 8, 7, 11.9, 0.2), 0);
   // a number past its list stops the call before it writes, and the last one of the list does not
   gives('w_law with number 39', X.w_law(39, 1), undefined);
@@ -398,6 +413,10 @@ test('P8', () => {
     ['w_part with a 9th part', () => X.w_part(0, 8, ...part)],
     ['w_thing of a 17th shape', () => X.w_thing(16, 1, 1, 1, 1, 1, 1, 1, 0, 0, 8, 7, 8, 0, 0, 0)],
     ['w_tool with a 5th spot', () => X.w_tool(4, 8, 7, 6, 1, 1, 200, 300, 0)],
+    ...[64, 24, 1, -1].map((l) => [`w_tool with the name ${l}`, () => X.w_tool(0, 8, 7, 6, 1, 1, 200, 300, l)]),
+    ...[[2, 64], [2, 24], [2, 1], [2, -1], [2, 281], [1, 25], [3, 63], [0, 0], [4, 0], [257, 0]].flatMap(([q, l]) => [
+      [`w_put of kind ${q} with the name ${l}`, () => X.w_put(q, l, ...at, 0, 0, 0, 250)],
+      [`w_fill of kind ${q} with the name ${l}`, () => X.w_fill(q, l, 250, 0)]]),
     ...Object.entries(mover).map(([name, a]) => [`${name} on number 64`, () => X[name](64, ...a)])]) {
     const was = whole(); let stopped = false; asked++;
     try { call(); } catch (e) { stopped = e instanceof WebAssembly.RuntimeError; }

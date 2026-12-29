@@ -1,14 +1,63 @@
-;; Call 4. The solid shares of the faces and the open shares of the middles: the still world, the things, the ice.
+;; =====================================================================================================
+;; 35_solids.wat -- tier S8a, call 4, how much of each face and each cell is solid.
+;; =====================================================================================================
 ;;
-;; Four cells of a row go at once: a thing's box is walked in blocks of four, the first a multiple of four, as the stretches at
-;; work are. Working room: 0x1d000 the blocks of a row, 128 bytes each: how far the four middles are along the thing's own
-;; axes (0, 16, 32), the same for the faces across x (48, 64, 80), what shuts out the cells beside the box (96), the arms from
-;; the middle that turns with it (112). 0x1e000 the same three for the middles of a row (0) and its faces across y (48), of a
-;; layer (96) and its faces across z (144). 0x1e100 the shares of twelve faces, x y z four each; 0x1e130 which of them count,
-;; 16 or 0; 0x1e160 the four arms and the same under zero; 0x1e180 who covers them. 0x1e1b0 what a face adds to the four
-;; numbers of a covered face. 0x1e200 a thing's parts made fat by half a row, 0x1e300 the parts near the row at work,
-;; 0x1e400 the rows of four that each part is near. 0x20000 a byte a row, a bit for each eighth of it: whether ice lies there;
-;; 0x1e1e0 how many cells an eighth has, as a power of two.
+;; WHAT IT IS (in plain words).
+;;   Water cannot go where something solid is. Here each face between two cells is told how much of it is covered, and
+;;   each cell how much of it stays open. The still solids and the closed sides come first, then the things that move,
+;;   then the ice, and each takes only what is left. For every face that a thing or a piece of ice covers, a record
+;;   says who covers it and how that one's motion pushes through it. So the water and the thing can push each other.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): a thing floats as deep as its weight says, for these records put it
+;;   into the pressure's own equation. The gate P3 holds its bits, P4 what it changed and P0 how deep things float.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 4; B4 (a mover, a part, a shape), B5 (the tent, a ball's soft skin).
+;; REFEREE. holon-splash-ref/src/flow.rs `solids`, `cover`; body.rs `gap`; state.rs `tent`, `part_gap`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: su, sv, sw (the solid share of a face), the third number of cc (a middle's open share), nm (the things
+;;   near a cell, two at most), ji, jv and njv (the covered faces), byte 248 of a thing (the shares of all its faces,
+;;   added). Reads: rows, nrows, ul, ur, wn, wu, wv, ww, wc, cc's ice, iu, iv, iw, lc, ln, world, nworld, nice, nx,
+;;   ny, nz, sz, shapes, and a mover's place, hold, turn, scale, soft skin, shape, root and whether it is there.
+;;   Working room, four cells side by side, sixteen bytes a number. Ways, not arms, are on the thing's own axes:
+;;     0x1d000 a row's fours, 128 bytes each: the way along x to the middles (0, 16, 32) and to the faces across x
+;;     (48, 64, 80), what shuts out cells beside its box (96), the arms along x from the middle it turns about (112)
+;;     0x1e000 the same along y, to the middles, 0x1e030 to the faces across y; 0x1e060 and 0x1e090 the same along z
+;;     0x1e100 the shares of twelve faces, four each across x, y and z; 0x1e130 which of them count, 16 or 0; 0x1e180
+;;     who covers them (48 bytes each); 0x1e160 the four arms along x, 0x1e170 the same with the sign turned
+;;     0x1e1b0 what a face across x adds to the four whole numbers of its record, 0x1e1c0 across y, 0x1e1d0 across z
+;;     0x1e200 a thing's parts made fat by half a row, 0x1e300 the parts near the row at work (32 bytes a part, eight
+;;     at most), 0x1e400 four bytes a part: which of four rows it is near
+;;     0x20000 a byte a row, each bit for 4, 8 or 16 cells: whether ice lies there; 0x1e1e0 which, as a power of two
+;;
+;; CALLS.     $xyz, $mover, $mx, $len3 (10_sums.wat).
+;; CALLED BY. 99_calls.wat: $c_solids.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (long_list, long_list_of_ice, ice_name_tie, wet_order,
+;;            last_long_way, still_wet, steep_side, leap_too_far, no_parts).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   First the still world, then the things by number, then the ice: a middle's open share is a product in that order.
+;;   The records go by thing, plane, row and cell, across x before y before z, and then the ice's by the list of rows.
+;;   Calls 5 and 6 add along the list. It ends at 32,768. $solids_cover writes all twelve faces of four cells and
+;;   moves on past those that count, so it is called only where twelve more have room. Else, and where two pieces of
+;;   ice share the twelve, $solids_each writes them one by one. A face past the end keeps its share and has no record.
+;;   Byte 248 of a thing is 0 before anything else. It adds every share in the same order, before the cut to what is
+;;   left, in cells not at work too. A thing's box is walked in fours from a multiple of four, as the stretches are,
+;;   so all four are at work or none. A row, a part or a stretch of cells is passed over only where the thing is
+;;   farther than 2 cells and the slack. With both places for a name taken, the second is written over. Of two cells
+;;   with as many votes the upper one, to which the face belongs, names the ice; without a name the face gets none.
+;;
+;; CONSTANTS. In cells: 1.6 how far past its hold a thing is looked for and how deep a middle asks for its faces, 1.1
+;;   how far out; 2 how near a thing leaves its name; 1e9 the distance to nothing. 0.5 a face's share with its middle
+;;   at the skin. 0.05 and 1e-5 the slack for rounding. 1.0001 the most the distance can change a cell; past it all is
+;;   walked. Over 0.02 of a face ice counts. With a half space's way out 3 or longer no cell skips the still world.
+;; =====================================================================================================
 
 ;; twelve faces of four cells from $c on, all covered by mover $l: the arms $x $y $z from its middle to the cells'. $own: the
 ;; thing itself, eight places up. Every face is written; one that does not count is written over by the next
@@ -179,7 +228,7 @@
                 (br_if $block (i32.lt_u (local.get $i) (local.get $i1))) (br $done)))
               (local.set $live (i32.and (i32.ge_u (local.get $i) (local.get $l)) (i32.lt_u (local.get $i) (local.get $r))))
               (if (local.get $live) (then
-                ;; its name goes to the first free place of two; the middle keeps what the tent leaves open
+                ;; its name goes to the first place of two if that is free, else to the second, whoever stands there; the middle keeps what the tent leaves open
                 (local.set $w (i32.shl (i32.add (local.get $c) (local.get $i)) (i32.const 1)))
                 (local.set $v (v128.load64_zero offset=0x0b75540 (local.get $w))) (local.set $s (v128.and (local.get $v) (local.get $firsts)))
                 (v128.store64_lane offset=0x0b75540 0 (local.get $w) (v128.bitselect (local.get $v)
@@ -223,7 +272,8 @@
     (br_if $layers (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (local.get $k1))))
   (f32.store offset=248 (local.get $m) (local.get $all)))
 
-;; the ice: it fills the middles by its share, and covers the faces for the piece that holds most of the cells beside them.
+;; the ice: it fills the middles by its share, and covers a face in the name of that of its two cells with more votes, the upper one
+;; where both have as many.
 ;; $perx, $pery: 2^32 over nx and over ny, rounded up: what they times a number under 2^18 leaves above 2^32 is the number over nx, over ny
 (func $solids_ice (param $perx i64) (param $pery i64)
   (local $q i32) (local $qe i32) (local $r i32) (local $c i32) (local $e i32) (local $t i32) (local $u i32) (local $l i32) (local $name i32) (local $nx i32) (local $ny i32) (local $sz i32) (local $m i32) (local $parts i32) (local $part i32) (local $from i32) (local $to i32) (local $row i32) (local $y f32) (local $z f32)
@@ -285,6 +335,8 @@
       (br_if $eighth (local.get $parts)))
     (br $row))))
 
+;; call 4: the still world is laid on every row at work, then each thing that is there, by its number, then the ice.
+;; With the still world goes a look for ice, so that the last pass asks only where ice lies
 (func $c_solids
   (local $q i32) (local $qe i32) (local $c i32) (local $e i32) (local $t i32) (local $u i32) (local $r i32) (local $k i32) (local $ice i32) (local $nx i32) (local $ny i32) (local $nz i32) (local $b i32) (local $m i32) (local $from i32) (local $span i32) (local $flat i32) (local $part i32) (local $bits i32) (local $row i32)
   (local $perx i64) (local $pery i64) (local $open f32) (local $one v128) (local $none v128) (local $v v128)
@@ -292,7 +344,7 @@
   (local.set $perx (i64.add (i64.div_u (i64.const 0xffffffff) (i64.extend_i32_u (local.get $nx))) (i64.const 1))) (local.set $pery (i64.add (i64.div_u (i64.const 0xffffffff) (i64.extend_i32_u (local.get $ny))) (i64.const 1)))
   (local.set $v (v128.const i32x4 0 -1 0 0)) (v128.store (i32.const 0x1e1b0) (local.get $v))
   (v128.store (i32.const 0x1e1c0) (i32x4.replace_lane 3 (i32x4.replace_lane 1 (local.get $v) (i32.sub (i32.const 0) (local.get $nx))) (i32.const 1))) (v128.store (i32.const 0x1e1d0) (i32x4.replace_lane 3 (i32x4.replace_lane 1 (local.get $v) (i32.sub (i32.const 0) (i32.load (i32.const 0x45c)))) (i32.const 2)))
-  ;; a row has eight parts: of four cells, of eight or of sixteen
+  ;; a row has eight parts at most: of four cells, of eight or of sixteen
   (local.set $part (i32.add (i32.const 2) (i32.add (i32.gt_u (local.get $nx) (i32.const 32)) (i32.gt_u (local.get $nx) (i32.const 64))))) (i32.store (i32.const 0x1e1e0) (local.get $part)) (local.set $e (i32.mul (local.get $ny) (local.get $nz)))
   (if (local.get $ice) (then (loop $clear (v128.store offset=0x20000 (local.get $c) (local.get $none)) (br_if $clear (i32.lt_u (local.tee $c (i32.add (local.get $c) (i32.const 16))) (local.get $e))))))
   ;; the still world. A cell away from the walls, its middle 2.5 or more from every still solid, has open faces and an open

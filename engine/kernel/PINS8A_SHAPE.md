@@ -9,7 +9,7 @@ digest is a SHA-256 in lowercase hex, and every other number is a whole one and 
 ```
 { "tier": "S8a", "brief": "engine/kernel/briefs/SPLASH.md",
   "text": { "file": "scripts8a.txt", "bytes": n, "sha256": "..." },
-  "record_fields": [ 14 names ], "arrays": [ 80 names ], "scripts": [ SCRIPT x 40 ] }
+  "record_fields": [ 14 names ], "arrays": [ 80 names ], "scripts": [ SCRIPT x 46 ] }
 ```
 
 `text` is the file that `pin8a` read. `node scripts8a.mjs --write` prints it, and `scripts8a.mjs` is where the scripts
@@ -21,7 +21,7 @@ are made. A script there stands behind the line `script <name>`, one call a line
 { "name": "still.1", "sha256": "...", "gives": [ n, ... ], "records": [ RECORD, ... ], "called": [ STEP, ... ] }
 ```
 
-- `name` is a world and a seed: 19 worlds, each as `.1` and `.2`, and two scripts of rough play. `sha256` is the digest
+- `name` is a name and a seed: 22 names, each as `.1` and `.2`, and two scripts of rough play. `sha256` is the digest
   of the script's own lines, each with its line end.
 - `gives` holds what the calls gave, in their order, for the eight that give a number: `begin world fill put thing pour
   drain free`.
@@ -56,10 +56,14 @@ table (`look`) are not held here.
 
 ## What the scripts reach
 
-Together they reach every branch of every call of the referee, but for a world that is refused, which P8 asks for. They
-reach every bound of the memory: 98,304 parcels, 32,768 covered faces, 512 meetings, 128 corners of ice that meet, 8
-blows, 16 solids of the world, 24 things, 39 pieces of ice and the largest grid, 196,608 cells.
+Together they reach every line of every call of the referee, and take 460 of its 482 conditions both ways. Of the other
+22, 16 refuse what cannot be, a world, a step or a call on a thing that is not there, and P8 asks for each. Six hold
+always: a thing in the table of the near ones is there, twice; a free name has no parcel; ice has a cell under it; and a
+cell of loose ice has no other ice, twice.
+
+They reach every bound of the memory: 98,304 parcels, 32,768 covered faces, 512 meetings, 128 meetings of pieces of ice,
+8 blows, 16 solids of the world, 24 things, 39 pieces of ice and the largest grid, 196,608 cells.
 `crates/holon-splash-ref/tests/kernel8a_ref.rs` reads the bounds again.
 
-A kernel has branches of its own besides, for four lanes at once and for what is empty. `edge` and `full` hold small
-worlds for these, and P7 makes every call before the first world.
+A kernel has conditions of its own besides, for four lanes at once and for what is empty. `edge`, `rare` and `seldom`
+hold small worlds for these and `full` the largest, and P7 makes every call before the first world.

@@ -103,16 +103,16 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy), top=textureSize(t,0)-1; float z=tex
 const SKIN_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 tan_, px; uniform mat4 iV; uniform vec3 eye, boxA, boxB; uniform float walls; out vec4 o;
 vec3 at(ivec2 p, ivec2 top){ p=clamp(p,ivec2(0),top); float z=texelFetch(t,p,0).r; vec2 u=(vec2(p)+.5)*px*2.-1.; return vec3(u*tan_*z,-z); }
 void main(){ ivec2 p=ivec2(gl_FragCoord.xy), top=textureSize(t,0)-1; vec3 c=at(p,top); float z=-c.z; if(z>900.){ o=vec4(0); return; }
-  vec3 a=at(p+ivec2(1,0),top)-c,b=c-at(p-ivec2(1,0),top),e=at(p+ivec2(0,1),top)-c,f=c-at(p-ivec2(0,1),top); vec3 dx=p.x==0||(p.x<top.x&&abs(a.z)<abs(b.z))?a:b, dy=p.y==0||(p.y<top.y&&abs(e.z)<abs(f.z))?e:f; if(abs(a.z-b.z)<1.6&&p.x>0&&p.x<top.x) dx=(a+b)*.5; if(abs(e.z-f.z)<1.6&&p.y>0&&p.y<top.y) dy=(e+f)*.5; vec3 n=normalize(cross(dx,dy)+vec3(0,0,1e-9));
-  if(walls>.5){ vec3 d=mat3(iV)*vec3(c.xy/z,-1.); vec3 i=1./d, h=(boxA-eye)*i, k=(boxB-eye)*i, l=min(h,k), m=max(h,k); float t0=max(l.x,max(l.y,l.z)), t1=min(m.x,min(m.y,m.z)); if(t1>t0&&t0>0.&&z<t0+.95&&l.z<t0){ vec3 w=l.x>=t0?vec3(-sign(d.x),0,0):vec3(0,-sign(d.y),0); float g=fall(.55,.95,z-t0); n=normalize(mix(n,transpose(mat3(iV))*w,g)); z=mix(z,t0,g); } }
-  o=vec4(n.xy,z,1.); }`;
+  vec3 a=at(p+ivec2(1,0),top)-c,b=c-at(p-ivec2(1,0),top),e=at(p+ivec2(0,1),top)-c,f=c-at(p-ivec2(0,1),top); vec3 dx=p.x==0||(p.x<top.x&&abs(a.z)<abs(b.z))?a:b, dy=p.y==0||(p.y<top.y&&abs(e.z)<abs(f.z))?e:f; if(abs(a.z-b.z)<1.6&&p.x>0&&p.x<top.x) dx=(a+b)*.5; if(abs(e.z-f.z)<1.6&&p.y>0&&p.y<top.y) dy=(e+f)*.5; vec3 n=normalize(cross(dx,dy)+vec3(0,0,1e-9)); float edge=1.;
+  if(walls>.5){ vec3 d=mat3(iV)*vec3(c.xy/z,-1.); vec3 i=1./d, h=(boxA-eye)*i, k=(boxB-eye)*i, l=min(h,k), m=max(h,k); float t0=max(l.x,max(l.y,l.z)), t1=min(m.x,min(m.y,m.z)); if(t1>t0&&t0>0.&&z<t0+.95&&l.z<t0){ vec3 w=l.x>=t0?vec3(-sign(d.x),0,0):vec3(0,-sign(d.y),0); float g=fall(.55,.95,z-t0); n=normalize(mix(n,transpose(mat3(iV))*w,g)); z=mix(z,t0,g); edge+=4.*g*(1.-g); } }
+  o=vec4(n.xy,z,1.)*edge; }`;  // the edge from the top to an open side weighs up to twice as much, which tells it from the rest
 
 // ---- all of it together
 const JOIN_F = HEAD + LIGHT + `
 in vec2 uv; uniform sampler2D tScene, tDepth, tIce, tWater, tSum; uniform vec2 tan_, clip; uniform mat4 iV; uniform vec3 eye; out vec4 o;
 float far_(vec2 u){ float d=texture(tDepth,u).r; return clip.x*clip.y/(clip.y-d*(clip.y-clip.x)); }
-struct Skin { vec3 n; float z; float on; };
-Skin skin(sampler2D t, vec2 u){ vec4 w=texture(t,u); Skin s; s.on=smoothstep(.35,.8,w.a); if(w.a<.02){ s.n=vec3(0,0,1); s.z=1e4; s.on=0.; return s; } s.n.xy=w.xy/w.a; s.n.z=sqrt(max(.02,1.-dot(s.n.xy,s.n.xy))); s.n=normalize(s.n); s.z=w.z/w.a; return s; }
+struct Skin { vec3 n; float z; float on, edge; };
+Skin skin(sampler2D t, vec2 u){ vec4 w=texture(t,u); Skin s; s.on=smoothstep(.35,.8,w.a); s.edge=max(0.,w.a-1.); if(w.a<.02){ s.n=vec3(0,0,1); s.z=1e4; s.on=0.; return s; } s.n.xy=w.xy/w.a; s.n.z=sqrt(max(.02,1.-dot(s.n.xy,s.n.xy))); s.n=normalize(s.n); s.z=w.z/w.a; return s; }
 vec3 place(vec2 u, float z){ return (iV*vec4((u*2.-1.)*tan_*z,-z,1.)).xyz; }
 // ice: clear enough to see through where it is thin, milky and blue where it is thick, with frost on what looks up and a bright rim
 vec3 iceOver(vec3 back, vec2 u, Skin s, float thick, bool wet){ vec3 X=place(u,s.z), n=mat3(iV)*s.n, v=normalize(eye-X); vec3 q=X*1.3; n=normalize(n+.16*(vec3(noise(q),noise(q+7.),noise(q+13.))-.5)); float nv=clamp(dot(n,v),0.,1.); vec3 su=sunAt(X,n), em=embers(X,n); float wrap=max(0.,dot(n,sun)*.65+.35), behind=max(dot(-v,sun),0.);
@@ -125,13 +125,14 @@ void main(){ vec2 at=uv; if(hots>0&&stars<.5) at+=haze(uv); vec4 w0=texture(tSum
   if(wa.z>zs+.05) wa.on=0.; if(ic.z>zs+.05) ic.on=0.; bool iceFirst=ic.on>0.&&ic.z<wa.z+.12;
   vec2 u=at; float tw=w0.r, ti=w0.g;
   if(iceFirst&&ic.on>0.){ float k=min(ti,5.)*.22/ic.z; vec2 b=at-ic.n.xy*k/tan_*.5; if(far_(b)>ic.z&&ti>.05) u=mix(at,b,ic.on); }
-  Skin wb=skin(tWater,u); if(wb.z>far_(u)+.05) wb.on=0.; vec4 w1=texture(tSum,u); vec2 u2=u; float zb=far_(u);
+  // the rounded edge between the water's top and an open side is no place for the sun's glint: it would be a dotted line
+  Skin wb=skin(tWater,u); float even=fall(.02,.3,wb.edge)*fall(.12,.4,length(fwidth(wb.n))); if(wb.z>far_(u)+.05) wb.on=0.; vec4 w1=texture(tSum,u); vec2 u2=u; float zb=far_(u);
   if(wb.on>0.){ float th=min(w1.r,max(0.,zb-wb.z)+.4); float k=min(th,7.)*.25/wb.z; vec2 b=u-wb.n.xy*k/tan_*.5; if(far_(b)>wb.z-.1) u2=mix(u,b,wb.on); }
   c=texture(tScene,u2).rgb; float zf=far_(u2); Skin ib=skin(tIce,u2); vec4 w2=texture(tSum,u2);
   if(!iceFirst&&ib.on>0.&&ib.z<zf+.05){ vec2 b=u2-ib.n.xy*min(w2.g,4.)*.12/ib.z/tan_*.5; vec3 back=far_(b)>ib.z?texture(tScene,b).rgb:c; c=mix(c,iceOver(back,u2,ib,w2.g,wb.on>.5),ib.on); zf=mix(zf,min(zf,ib.z),ib.on); }
   if(wb.on>0.){ vec3 X=place(u,wb.z), n=mat3(iV)*wb.n, v=normalize(eye-X), U=stars>.5?normalize(X-globe.xyz):vec3(0,0,1); n=normalize(mix(n,U,.9*smoothstep(.9,.985,dot(n,U)))); float rip=1.; vec3 q=vec3(X.xy*1.9,X.z*1.9+clock*.7); vec3 q2=X*.62+vec3(0,0,clock*.35); n+=.05*(vec3(noise(q),noise(q+9.),noise(q+17.))-.5); if(stars>.5) n+=.13*(vec3(noise(q2),noise(q2+9.),noise(q2+17.))-.5); n=normalize(n); float nv=clamp(dot(n,v),0.,1.); float th=max(min(w1.r*1.05,max(0.,zf-wb.z)+.3),.02); vec3 su=light*mix(1.,shade(X,n),stars>.5?.55:1.);
     th=max(th,.9*pow(1.-nv,1.5)); vec3 pass=exp(-dim*th); vec3 em=embers(X,n); float through=pow(max(dot(-v,sun),0.),2.)*exp(-th*.16); vec3 lit=milk*(around(vec3(0,0,1))*.75+su*(.16+1.1*through)+em*.8)*1.5; vec3 b=c*pass+lit*(1.-exp(-dim.x*th*.85)); float fr=w1.b/max(w1.r,.6); float froth=smoothstep(.02,.34,fr)*.82; vec3 white=vec3(.9,.95,.97)*(around(n)*.8+su*max(0.,dot(n,sun)*.7+.3)*.42+em*.8); b=mix(b,white,froth*(1.-exp(-w1.r*1.3)));
-    float F=.02+.98*pow(1.-nv,5.); vec3 r=reflect(-v,n), h=normalize(v+sun); if(r.z<-.1&&stars<.5) F*=.45; b=mix(b,stars>.5?sky(r)+vec3(.16,.42,.9)*(.15+max(0.,dot(n,sun)+.35)):skySun(r),F*(1.-froth*.7)); b+=su*pow(max(dot(n,h),0.),420.)*(stars>.5?2.4:7.)*(1.-froth*.8); c=mix(c,b,wb.on); }
+    float F=.02+.98*pow(1.-nv,5.); vec3 r=reflect(-v,n), h=normalize(v+sun); if(r.z<-.1&&stars<.5) F*=.45; b=mix(b,stars>.5?sky(r)+vec3(.16,.42,.9)*(.15+max(0.,dot(n,sun)+.35)):mix(sky(r),skySun(r),even),F*(1.-froth*.7)); b+=su*pow(max(dot(n,h),0.),420.)*(stars>.5?2.4:7.)*(1.-froth*.8)*even; c=mix(c,b,wb.on); }
   if(iceFirst&&ic.on>0.) c=mix(texture(tScene,at).rgb*(1.-wa.on)+c*wa.on,iceOver(c,at,ic,ti,false),ic.on);
   o=vec4(c,1.); }`;
 
@@ -227,7 +228,7 @@ export class Draw {
 
   // ---- one picture. view: { eye, V, P, tan, near, far }; state: { drops: Uint16Array, n, things: Float32Array, news }
   frame(view, state, dt) {
-    const gl = this.gl; this.time += dt; const W = this.canvas.width, H = this.canvas.height, w = this.w, half = (v, k) => Math.max(8, Math.round(v / k)); if (state.fresh) { gl.bindBuffer(gl.ARRAY_BUFFER, this.drops); gl.bufferSubData(gl.ARRAY_BUFFER, 0, state.drops, 0, 4 * state.n); this.n = state.n; }
+    const gl = this.gl; this.time += dt; const W = this.canvas.width, H = this.canvas.height, w = this.w, half = (v, k) => Math.max(8, Math.round(v / k)); if (state.fresh) { gl.bindBuffer(gl.ARRAY_BUFFER, this.drops); gl.bufferSubData(gl.ARRAY_BUFFER, 0, state.drops, 0, 4 * state.n); this.n = state.n; this.slush = 0; for (let i = 3; i < 4 * state.n && !this.slush; i += 4) if ((state.drops[i] & 3) === 3) this.slush = 1; }
     const n = this.n, tan = view.tan, tan2 = [tan * W / H, tan], iV = view.iV, clip = [view.near, view.far]; const ice = state.news.ice + (this.slush || 0) > 0;
     // things of this moment
     const list = this.stillList.slice(); this.wallNow ??= this.walls.map(([d, part]) => dot(d, sub(view.eye, part.a)) > 0 ? 0 : 1); this.walls.forEach(([d, part, look], i) => { const near = dot(d, sub(view.eye, part.a)) > 0; this.wallNow[i] += ((near ? 0 : 1) - this.wallNow[i]) * Math.min(1, dt * 9); const u = this.wallNow[i]; if (u < 0.02) return; const low = part.a[2] - part.b[2], tall = part.b[2] * u; Draw.parts(list, [part.lip ? { ...part, a: [part.a[0], part.a[1], -0.2 + (part.a[2] + 0.2) * u] } : { ...part, a: [part.a[0], part.a[1], low + tall], b: [part.b[0], part.b[1], Math.max(tall, part.r)] }], [0, 0, 0], 1, [0, 0, 0], [1, 0, 0, 0], null, look); });

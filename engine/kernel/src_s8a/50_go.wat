@@ -1,7 +1,55 @@
-;; Call 11. All that moves goes on and turns; ice parcels and frozen-in things go with their piece.
-;; Working room from 0x1d000, 128 bytes a mover: this step's turn as columns (0, 16, 32), the place (48) and the speed (64),
-;; the spin with its lanes moved on by one and by two (80, 96), the new place (112).
+;; =====================================================================================================
+;; 50_go.wat -- tier S8a, call 11, things and ice go on and turn.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Things and pieces of ice go on for one step with the speed that they have, and turn with their spin. The parcels
+;;   of a piece go with it, each on its own arm from the middle, so the piece keeps its shape. A thing that is frozen
+;;   into a piece goes and turns with it.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): the calls before this one give things and ice their speed and their
+;;   spin, and here these become new places. The gate P3 holds its bits and P4 what it changed.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 11; B1 (the order of a sum, `cl`), B4 (the record of a mover).
+;; REFEREE. holon-splash-ref/src/body.rs, `Splash::go` and `turned`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: in mv, of every thing and piece that is there, the place (0), this step's turn as rows (304), the new
+;;   place (352) and this step's turn (368), of a thing also its turn (48) and through $turn its rows (64), one over
+;;   its mass (28) and one over its inertia (112), and, if it is frozen in, its speed (16) and spin (32); px and pv of
+;;   the parcels of pieces, whose last lanes stay.
+;;   Reads: n, nice, nx, ny, nz, px, pv, pk, pl, mv.
+;;   Working room, 0x1d000 to 0x1f000, 128 bytes a mover, laid out only where there is a piece of ice: 0, 16, 32 this
+;;   step's turn as columns, 48 the place, 64 the speed, 80 the spin with its lanes moved on by one, 96 by two, 112
+;;   the new place.
+;;
+;; CALLS.     $dot3, $rows_of, $xyz, $mover, $out3, $cross3, $turn (10_sums.wat).
+;; CALLED BY. 99_calls.wat: $c_go.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (turn_lanes, go_last_parcel).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   The order: this step's turn and the new place of all, then the parcels, then the things, and last the places of
+;;   the pieces. Every arm is measured from the piece's old place, so that place is written over last.
+;;   An arm is turned by columns, the first two added before the third, which is how the referee sums a row.
+;;   A parcel's speed is its piece's and the spin crosswise with its arm after the turn.
+;;   The last lanes stay: a parcel's air and how full its place is, a mover's radius and its mass.
+;;   The new turn is this step's turn times the old one, each of its four numbers summed in the referee's order, then
+;;   brought back to length one. A thing in ice takes its piece's turn of this step and none of its own.
+;;   Behind the last parcel pk and pl hold what lay there before, so the last look is cut off at n.
+;;   A parcel is held 2.01 cells inside every side, an open one too: call 10 of the next step takes it out there.
+;;
+;; CONSTANTS. 0.5: a turn is made from half its angle. 2.01 cells: the margin of two cells and a hundredth more. 1:
+;;   the length of a turn.
+;; =====================================================================================================
 
+;; call 11, a step of $dt seconds: where each thing and each piece comes to and how it turns; then the parcels of the
+;; ice, then the things, and last the places of the pieces, since every arm is measured from the old ones
 (func $c_go (param $dt f32)
   (local $m i32) (local $o i32) (local $t i32) (local $i i32) (local $n i32) (local $k i32) (local $q i32) (local $l f32)
   (local $w v128) (local $e v128) (local $x v128) (local $v v128) (local $a v128) (local $b v128) (local $lo v128) (local $hi v128) (local $two v128) (local $none v128)
@@ -41,7 +89,7 @@
       (if (local.get $k) (then (loop $parcel
         (local.set $q (i32.add (local.get $i) (i32.ctz (local.get $k))))
         (local.set $t (i32.shl (i32.load8_u offset=0x5ec640 (local.get $q)) (i32.const 7))) (local.set $q (i32.shl (local.get $q) (i32.const 4)))
-        ;; its arm after the turn; its new place, held inside the walls
+        ;; its arm after the turn; its new place, held 2.01 cells inside every side, an open one too
         (local.set $x (v128.load offset=0x214000 (local.get $q))) (local.set $a (f32x4.sub (local.get $x) (v128.load offset=0x1d030 (local.get $t))))
         (local.set $e (f32x4.add (f32x4.add
             (f32x4.mul (v128.load offset=0x1d000 (local.get $t)) (i8x16.shuffle 0 1 2 3 0 1 2 3 0 1 2 3 0 1 2 3 (local.get $a) (local.get $a)))

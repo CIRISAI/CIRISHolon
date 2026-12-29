@@ -1,14 +1,63 @@
-;; Call 1. Where things and pieces of ice meet the walls, the still world and one another.
+;; =====================================================================================================
+;; 31_meet.wat -- tier S8a, call 1, where things and ice meet the world and one another.
+;; =====================================================================================================
 ;;
-;; Eight corners of a thing, or four parcels of ice, go at once, their x, y and z in lanes. What touches is then taken one by
-;; one in the referee's order: the walls, the still solids, the things, for ice the other pieces. Working room, for things:
-;; 0x1d000 the corners at work (eight x, eight y, eight z), 0x1d080 the middles of things 1 to 24 (x, y, z) and the balls that
-;; hold them, 0x1d200 what this part of a thing touches, 48 bytes each: what it is (0 to 5 a wall, from 16 a still solid, from
-;; 64 a mover), which corners, and the eight gaps from byte 16 on. For the ice: 0x1d000 a byte for every piece and what it can
-;; touch (96 a piece: a mover by its number, 64 on the walls, 72 on the still solids), one more than the number of their pair,
-;; or 0; 0x1e800 how far out the four corners of each pair are; 0x1f000 the cells of the four parcels at work, 0x1f010 which
-;; still solids each of them touches, 0x1f020 the last place inside the walls, 0x1f030 the six gaps to the walls; 0x1f100 how
-;; far the four are from each still solid, 0x1f200 from each thing, with the number of the first of the four, 32 bytes each.
+;; WHAT IT IS (in plain words).
+;;   A thing is not to go through a wall, a rock or another thing, and neither is a piece of ice. This call finds the
+;;   spots where two of them touch or are about to: which way leads out there, how wide the gap is and how fast the
+;;   two come together. A thing is looked at by its balls and by the round corners of its boxes, a piece of ice by its
+;;   parcels. The spots go into a list, and later calls push and break there.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): things and ice pile up, knock together and break. Calls 2 and 9 settle
+;;   these meetings, call 12 breaks ice there. The gate P3 holds its bits and P4 what it changed, all but pairs.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B6, call 1; B1 (the order of a sum), B2 (the most of each), B4 (a part, a meeting).
+;; REFEREE. holon-splash-ref/src/body.rs, `Splash::meet`, `touch`, `hit`; ice.rs, `meet_ice`, `see`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: nhits and hits, npairs and pairs. Reads: n, nx, ny, nz, sz, closed, rp, nice, nworld, world, shapes, mv,
+;;   px, pk, pl, wn; lc and nm as the last step left them; the global $near of 10_sums.wat, which $gap sets.
+;;   Working room for the things, 0x1d000 to 0x1da70: 0x1d000 the corners at work, eight x, eight y, eight z. 0x1d080
+;;   x, 0x1d0e0 y, 0x1d140 z of the middles of things 1 to 24, 0x1d1a0 the radius of the ball that holds each. 0x1d200
+;;   what this part of a thing touches, 48 bytes each, 45 at most: 0 what it is (0 to 5 a wall, from 16 a still solid,
+;;   from 64 a mover), 4 which corners, a bit each, 16 the eight gaps.
+;;   Working room for the ice, 0x1d000 to 0x1f520: 0x1d000 a byte for every piece and what it can touch, set to 0
+;;   first, 96 a piece (a mover by its number, 64 on the walls, 72 on the still solids): one more than the number of
+;;   their pair, or 0. 0x1e800 how far out the four corners of each pair are, 16 bytes a pair. 0x1f000 the cells of
+;;   the four parcels at work, 0x1f010 which still solids each touches, a bit each, 0x1f020 the last place inside the
+;;   walls, 0x1f030 the six gaps to the walls. 0x1f100 the gaps of the four to each still solid, 16 bytes each.
+;;   0x1f200 + 32 b their gaps to thing b, and at 16 the number of the first of the four, -1 before any.
+;;
+;; CALLS.     $gap, $part_way, $mx, $mover, $mn, $len3, $xyz, $scale3 (10_sums.wat).
+;; CALLED BY. 99_calls.wat: $c_meet.
+;; EXPORTS.   none.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (ice_way_out, ball_size, tooth_rock, tooth_thing, tooth_ice).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   Eight corners of a thing or four parcels of ice go at once, their x, y and z in lanes. What touches is then taken
+;;   one by one in the referee's order, which is that of the list. First the loose things (there, not held) by number,
+;;   their parts, a part's corners (x turns first, z last), and at each the walls (low before high, x y z), the still
+;;   solids, the things. Then the ice, parcel by parcel: walls, still solids, things, the other piece. Its pairs stand
+;;   in the order of their first touch, each with up to four corners. All past 512 meetings or 128 pairs is dropped.
+;;   A meeting is between two roots that differ: what is frozen in stands for its piece. It starts without a push.
+;;   Of two loose balls the lower number alone looks. A piece that stands fast meets no wall and no still solid, and a
+;;   parcel meets another piece only where the cell has the name of a lower one than its own.
+;;   A look from afar takes in more than the test itself does, so nothing that touches is passed over.
+;;   Of a pair the ways out are added parcel by parcel, the smallest gap stays, a corner gives way to one farther out.
+;;   Behind the last parcel the lanes hold old bytes. No bit asks for them, and no cell of theirs is looked up.
+;;
+;; CONSTANTS. In cells. 2: the margin. 0.05 and 0.04: under this gap a thing meets, and ice. 0.15, and 4e-6 of its
+;;   place for the rounding: how much wider the ball round a part is. 0.1: a corner's ball farther than this from the
+;;   ball that holds a thing is left alone. 0.05 more than rp: how near a wall a parcel is looked at. -0.15: the gap
+;;   of two pieces in one cell. 0.5: a corner nearer than this to one before it is left out; also the half that finds
+;;   a part's middle. 1e-3: the least way out that counts, and the least distance of two middles. 9: a pair's gap
+;;   before any. 1e9 and -1e9: beyond all. 2^23 and 0x3ffff: a cell's number is the low 18 bits of its sum with 2^23.
+;; =====================================================================================================
 
 ;; one meeting more: at $c, $n the way out of $b, $d the gap, $e the bounce, $mu the friction. What is frozen in is its piece
 (func $meet_hit (param $a i32) (param $b i32) (param $c v128) (param $n v128) (param $d f32) (param $e f32) (param $mu f32) (local $h i32) (local $u v128) (local $w v128) (local $s v128)
@@ -50,8 +99,9 @@
         (else (local.set $a (f32x4.add (f32x4.add (f32x4.mul (local.get $a) (v128.load32_splat offset=16 (local.get $p))) (f32x4.mul (local.get $b) (v128.load32_splat offset=20 (local.get $p)))) (f32x4.mul (local.get $c) (v128.load32_splat offset=24 (local.get $p)))))))))
     (local.set $g (f32x4.pmin (local.get $g) (local.get $a))) (local.set $p (i32.add (local.get $p) (i32.const 32))) (br $part)))
   (local.get $g))
-;; the first part of the shape of the thing at $m, and the end of its last
+;; the first part of the shape of the thing at $m
 (func $meet_first (param $m i32) (result i32) (i32.add (i32.const 0xe010) (i32.mul (i32.load offset=232 (local.get $m)) (i32.const 272))))
+;; the end of the last part of a shape whose first part is at $p: how many it has stands 16 bytes before that
 (func $meet_last (param $p i32) (result i32) (i32.add (local.get $p) (i32.shl (i32.load (i32.sub (local.get $p) (i32.const 16))) (i32.const 5))))
 ;; how far four places of the world are from its skin: along its own axes, in the shape's own size
 (func $meet_from (param $m i32) (param $x v128) (param $y v128) (param $z v128) (result v128) (local $p i32) (local $s v128)
@@ -151,7 +201,7 @@
       (local.set $near (i32.and (local.get $on) (i32.xor (i32.shl (local.get $near) (i32.const 1)) (i32.const -1))))))
     (if (local.get $near) (then (loop $other (block $next
       (local.set $o (i32.ctz (local.get $near))) (local.set $near (i32.and (local.get $near) (i32.sub (local.get $near) (i32.const 1)))) (local.set $k (call $mover (local.get $o)))
-      ;; a corner outside the ball that holds the other thing is left alone
+      ;; a corner whose ball is more than 0.1 from the ball that holds the other thing is left alone
       (local.set $lim (f32x4.splat (f32.add (f32.add (f32.load offset=12 (local.get $k)) (local.get $e)) (f32.const 0.1))))
       (local.set $u (f32x4.sub (local.get $x0) (v128.load32_splat (local.get $k)))) (local.set $v (f32x4.sub (local.get $y0) (v128.load32_splat offset=4 (local.get $k)))) (local.set $n (f32x4.sub (local.get $z0) (v128.load32_splat offset=8 (local.get $k))))
       (local.set $bits (i32x4.bitmask (f32x4.gt (f32x4.sqrt (f32x4.add (f32x4.add (f32x4.mul (local.get $u) (local.get $u)) (f32x4.mul (local.get $v) (local.get $v))) (f32x4.mul (local.get $n) (local.get $n)))) (local.get $lim))))
@@ -193,10 +243,10 @@
     (v128.store offset=0x1a000 (local.get $p) (v128.const f32x4 0 0 0 9)) (local.set $v (v128.const f32x4 0 0 0 -1e9))
     (v128.store offset=0x1a010 (local.get $p) (local.get $v)) (v128.store offset=0x1a020 (local.get $p) (local.get $v)) (v128.store offset=0x1a030 (local.get $p) (local.get $v)) (v128.store offset=0x1a040 (local.get $p) (local.get $v))
     (i32.store offset=0x1a050 (local.get $p) (i32.div_u (local.get $q) (i32.const 96))) (local.set $q (i32.rem_u (local.get $q) (i32.const 96)))
-    (i32.store offset=0x1a054 (local.get $p) (select (local.get $q) (i32.const 0) (i32.lt_u (local.get $q) (i32.const 64)))) (i32.store offset=0x1a058 (local.get $p) (select (i32.const 0) (i32.sub (local.get $q) (i32.const 64)) (i32.lt_u (local.get $q) (i32.const 64)))) (i32.store offset=0x1a05c (local.get $p) (i32.const 0))
+    (i32.store offset=0x1a054 (local.get $p) (select (local.get $q) (i32.const 0) (i32.lt_u (local.get $q) (i32.const 64))))
     (v128.store offset=0x1e7f0 (i32.shl (local.get $j) (i32.const 4)) (v128.const f32x4 -1e9 -1e9 -1e9 -1e9))))
   (local.set $p (i32.mul (local.get $j) (i32.const 96))) (local.set $j (i32.shl (local.get $j) (i32.const 4)))
-  (local.set $v (v128.load offset=0x19fa0 (local.get $p))) (i32.store offset=0x19ffc (local.get $p) (i32.add (i32.load offset=0x19ffc (local.get $p)) (i32.const 1)))
+  (local.set $v (v128.load offset=0x19fa0 (local.get $p)))
   (v128.store offset=0x19fa0 (local.get $p) (i8x16.shuffle 0 1 2 3 4 5 6 7 8 9 10 11 28 29 30 31 (f32x4.add (local.get $v) (local.get $n)) (f32x4.pmin (local.get $v) (f32x4.splat (local.get $d)))))
   ;; the two ways along the touch: all but the greatest of the way out
   (local.set $n (f32x4.abs (local.get $n))) (local.set $s (i8x16.shuffle 4 5 6 7 4 5 6 7 4 5 6 7 4 5 6 7 (local.get $x) (local.get $x))) (local.set $t (i8x16.shuffle 8 9 10 11 8 9 10 11 8 9 10 11 8 9 10 11 (local.get $x) (local.get $x)))
@@ -334,6 +384,7 @@
       (br_if $corner (i32.lt_u (local.tee $q (i32.add (local.get $q) (i32.const 16))) (i32.const 80)))))
     (local.set $p (i32.add (local.get $p) (i32.const 96))) (br $pair))))
 
+;; call 1: both lists are emptied; then the loose things, one by one in the order of their numbers, then the ice
 (func $c_meet (local $b i32) (local $m i32) (local $p i32) (local $t i32) (local $on i32) (local $balls i32) (local $loose i32) (local $bit i32)
   (i32.store (i32.const 0x410) (i32.const 0)) (i32.store (i32.const 0x414) (i32.const 0)) (local.set $m (i32.const 0x8180)) (local.set $bit (i32.const 2))
   ;; the things that are there, the loose ones among them and the loose balls, a bit each; their middles and the balls that hold them

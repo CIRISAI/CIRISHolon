@@ -1,6 +1,65 @@
-;; The calls that set a world up and those that change it from outside, and four small ones that other calls share: the heat
-;; of a temperature, the temperature of a heat, a parcel comes, a parcel goes. A number for what there is not (a mover past
-;; the last, a law past the last) traps, as it does in the referee.
+;; =====================================================================================================
+;; 20_setup.wat -- tier S8a, the calls that lay a world and change it.
+;; =====================================================================================================
+;;
+;; WHAT IT IS (in plain words).
+;;   Before water can move, a world has to be laid: its size, its closed sides, what stands in it, the water and the
+;;   ice, and which way things fall. These calls do that. Later they reach in: a thing is put in, turned, held or
+;;   pushed, water is poured in or let out, a spot is named that heats or cools. No time passes in them. Other calls
+;;   share four small ones: the heat of a temperature, the temperature of a heat, a parcel comes, a parcel goes.
+;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): the host lays and changes a world by these calls. The gate P3 holds
+;;   the bits, P4 what $take did, P5 the books, P6 that each f32 is a number, P7 a world begun again, P8 the refusals.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. ScenePopulation.lean, `pop_comp`: whole numbers handed from one holder to another compose exactly. So
+;;   $put_books, $take, w_drain, w_heat and w_lose enter parcels and heat in the books.
+;;
+;; SPEC.    briefs/SPLASH.md, B5; B1 (sums, die), B2 (sizes, sides), B3 (law), B4 (records, temperature), B7 (books).
+;; REFEREE. holon-splash-ref/src/state.rs, `Splash::new` to `Splash::drop_thing`; src/heat.rs, `Splash::pour`,
+;;          `Splash::drain`; src/body.rs, `Splash::shove`; src/wasm.rs, `w_world`. Bit for bit.
+;;
+;; MEMORY IT OWNS (the addresses are those of 00_memory.wat).
+;;   Writes: w_begin all the numbers, law, books, tools, world, mv, shapes, rl to hr, wn to un; w_law law, ici to hb;
+;;   w_pull gs, pull0 to pull3, gu to gw (the pull); w_world world, nworld; w_part shapes; w_lay wu to wc (the solid
+;;   share of faces and middles), wn (1 near a still solid, 2 more behind a wall), gu to gw; w_tool tools; those for
+;;   parcels n, px to pl, books, mv, rng, un (ice in a cell); for things mv, books, pv. Reads: the places, 0x780 on.
+;;   Working room of w_lay, 0x1d000 to 0x1e5ff. Four bytes a cell along x: 0x1d000 whether it is behind a wall, as a
+;;   mask, 0x1d200 whether it or the one before is, 0x1d400 what the walls leave open of its middle. The same along y
+;;   from 0x1d600, along z from 0x1dc00. Still solids, 32 bytes each: 0x1e200 near the layer, 0x1e400 near the row.
+;;   Working room of w_fill, 0x1d000 to 0x1d9ff. 16 bytes each: 0x1d000 a cell's places, eight at most. 32 bytes each:
+;;   0x1d100 the brush's parts near the layer, 0x1d200 near the row; 0x1d300 and 0x1d500 the same of still solids. 16
+;;   bytes each: 0x1d700 the things (mover, x, square of the reach), 0x1d880 those near the row (what is left of it).
+;;
+;; CALLS.     $clamp, $xyz, $mover, $mx, $tent, $cell, $len3, $dot3, $rnd3, $world_gap, $turn, $cross3, $scale3, $tab
+;;            (10_sums.wat).
+;; CALLED BY. 45_carry.wat: $take; 63_puffs.wat: $take.
+;; EXPORTS.   w_begin, w_law, w_pull, w_world, w_part, w_lay, w_fill, w_put, w_pour, w_drain, w_thing, w_anchor,
+;;            w_heat, w_turn, w_drive, w_lose, w_shove, w_tool.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (nan_in_a_lane, kept_tools, anchored_thing, nan_is_inside,
+;;            first_world, gone_parcel, begin_last_array, lay_round_first, fill_row_end, pull_away, shove_spin,
+;;            drain_passes_over, lay_one_side, coldest, side_laid, old_brush, by_two, last_law, driven_ice,
+;;            name_of_a_spot, any_kind, any_name, named_water, fill_first, heat_on_ice, heat_nobody, world_goes,
+;;            water_in_the_way, born_of_nothing, wrong_twins, fills_no_world, refused_wipes).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   A mover, law, shape, part or tool past the last, an unknown kind of parcel or a name that its kind does not have
+;;   stops a call before it writes, as in the referee. A wrong size gives 0, no room -1, a place outside -2. w_fill
+;;   goes by layers, rows, cells and places, and with a jitter throws the die for x, y, z of each place in the brush,
+;;   parcel or none. w_pour throws for each one asked for. $lay_gaps and $haul_row keep the order of $part_gap and
+;;   $pull_at. Lists of what is near leave out only what changes no bit. $take fills the hole with the last parcel:
+;;   its caller looks there again.
+;;
+;; CONSTANTS. 20 and 2000 K: the coldest and hottest in $enth. 256: heat is in 1/256 J/kg. In cells: 0.25 and 0.315 a
+;;   parcel's radius, eight or four a cell; 0.25 and 0.75 its places along an axis; 0.5 less the gap: a face's share;
+;;   2.01 the least way from a new parcel to an end, 0.1 to a still solid (w_fill, w_pour), 0.15 to a thing (w_fill);
+;;   2.5 what wn calls near; 1.01, 4e-6 and 128 (rounding): from there on faces are bare or covered whole.
+;;   $fill_things: 1.7321 the root of three, 1.01 and 0.05 slack, 1e-6 the least scale, 2e-3 a turn's square off one.
+;;   4e7 J/kg/s: a tool's most. -98 cells/s^2: the first pull. 0x2545f491: the first die. 0x40000000: no row has a
+;;   twin. 3, 0.25: Newton's slope. 1, 0.12: size and rounding of shapes 0 and 1. 1e9, 1e-3, 2^-24: as in 10_sums.wat.
+;; =====================================================================================================
 
 ;; ---- heat
 ;; the heat of a parcel at $t kelvin, held between 20 and 2000
@@ -28,23 +87,27 @@
 ;; whether a place, its last lane zero, is inside: 2.01 from the ends
 (func $put_in (param $x v128) (result i32)
   (i32x4.all_true (v128.and (f32x4.ge (local.get $x) (v128.const f32x4 2.01 2.01 2.01 0)) (f32x4.le (local.get $x) (f32x4.sub (f32x4.convert_i32x4_s (v128.load (i32.const 0x450))) (v128.const f32x4 2.01 2.01 2.01 0))))))
-;; what $k new parcels bring to the books, $h each; and frozen ones with a label are of that piece, which starts with the first of them
-(func $put_books (param $k i32) (param $h i32) (param $kind i32) (param $label i32) (local $m i32)
+;; what $k new parcels bring to the books, $h each; and those with a label are of that piece, which starts with the first of them
+(func $put_books (param $k i32) (param $h i32) (param $label i32) (local $m i32)
   (i64.store (i32.const 0x580) (i64.add (i64.load (i32.const 0x580)) (i64.mul (i64.extend_i32_s (local.get $h)) (i64.extend_i32_s (local.get $k)))))
   (i64.store (i32.const 0x5a8) (i64.add (i64.load (i32.const 0x5a8)) (i64.extend_i32_s (local.get $k))))
-  (if (i32.or (i32.ne (local.get $kind) (i32.const 2)) (i32.eqz (local.get $label))) (then (return)))
-  (local.set $m (call $thing_at (local.get $label)))
+  (if (i32.eqz (local.get $label)) (then (return)))
+  (local.set $m (call $mover (local.get $label)))
   (if (i32.eqz (i32.load offset=224 (local.get $m))) (then
     (call $begin_empty (local.get $m)) (i32.store offset=224 (local.get $m) (i32.const 1)) (i32.store offset=236 (local.get $m) (local.get $label))
     (f32.store offset=192 (local.get $m) (f32.load (i32.const 0x540))) (f32.store offset=196 (local.get $m) (f32.load (i32.const 0x53c)))))
   (i32.store offset=240 (local.get $m) (i32.add (i32.load offset=240 (local.get $m)) (local.get $k))))
+;; a kind is water 1, ice 2 or steam 3. Ice of a piece has its name, 25 to 63, and all else the name 0. What is neither stops the call
+;; before it writes
+(func $known (param $kind i32) (param $label i32)
+  (if (i32.eqz (select (i32.and (i32.eq (local.get $kind) (i32.const 2)) (i32.lt_u (i32.sub (local.get $label) (i32.const 25)) (i32.const 39))) (i32.lt_u (i32.sub (local.get $kind) (i32.const 1)) (i32.const 3)) (local.get $label))) (then (unreachable))))
 ;; one more parcel, at $x with the speed $v and the temperature $t: its number. -1: there is no room. -2: the place is outside
 (func $put (param $kind i32) (param $label i32) (param $x v128) (param $v v128) (param $t f32) (result i32) (local $n i32) (local $h i32)
-  (local.set $n (i32.load (i32.const 0x400))) (if (i32.ge_s (local.get $n) (i32.const 98304)) (then (return (i32.const -1))))
+  (call $known (local.get $kind) (local.get $label)) (local.set $n (i32.load (i32.const 0x400))) (if (i32.ge_s (local.get $n) (i32.const 98304)) (then (return (i32.const -1))))
   (local.set $x (call $xyz (local.get $x))) (if (i32.eqz (call $put_in (local.get $x))) (then (return (i32.const -2))))
-  (local.set $h (call $enth (local.get $t))) (local.set $kind (i32.and (local.get $kind) (i32.const 255))) (local.set $label (i32.and (local.get $label) (i32.const 255)))
+  (local.set $h (call $enth (local.get $t)))
   (call $put_at (local.get $n) (local.get $x) (f32x4.replace_lane 3 (local.get $v) (f32.const 1)) (local.get $h) (call $temp (local.get $h)) (local.get $kind) (local.get $label))
-  (i32.store (i32.const 0x400) (i32.add (local.get $n) (i32.const 1))) (call $put_books (i32.const 1) (local.get $h) (local.get $kind) (local.get $label))
+  (i32.store (i32.const 0x400) (i32.add (local.get $n) (i32.const 1))) (call $put_books (i32.const 1) (local.get $h) (local.get $label))
   (local.get $n))
 ;; parcel $i goes: the last one takes its place
 (func $take (param $i i32) (local $l i32) (local $q i32) (local $d i32) (local $ql i32) (local $dl i32)
@@ -211,7 +274,7 @@
 (func $lay_side (param $at i32) (param $n i32) (param $low i32) (param $high i32) (local $i i32) (local $g i32) (local $b i32) (local $x f32) (local $f f32)
   (loop $next
     (local.set $g (i32.sub (i32.const 0) (i32.or (i32.and (i32.lt_s (local.get $i) (i32.const 2)) (local.get $low)) (i32.and (i32.ge_s (local.get $i) (i32.sub (local.get $n) (i32.const 2))) (local.get $high)))))
-    (if (i32.eqz (local.get $i)) (then (local.set $b (local.get $g)))) (i32.store (local.get $at) (local.get $g)) (i32.store offset=0x200 (local.get $at) (i32.or (local.get $g) (local.get $b))) (local.set $b (local.get $g))
+    (i32.store (local.get $at) (local.get $g)) (i32.store offset=0x200 (local.get $at) (i32.or (local.get $g) (local.get $b))) (local.set $b (local.get $g))
     (local.set $x (f32.add (f32.convert_i32_s (local.get $i)) (f32.const 0.5))) (local.set $f (f32.const 1))
     (if (local.get $low) (then (local.set $f (f32.sub (f32.const 1) (call $tent (f32.sub (local.get $x) (f32.const 2)))))))
     (if (local.get $high) (then (local.set $f (f32.mul (local.get $f) (f32.sub (f32.const 1) (call $tent (f32.sub (f32.sub (f32.convert_i32_s (local.get $n)) (f32.const 2)) (local.get $x))))))))
@@ -347,8 +410,8 @@
         (v128.load32_splat offset=172 (local.get $m))) (v128.const f32x4 0.15 0.15 0.15 0.15))))))
     (local.set $e (i32.add (local.get $e) (i32.const 16))) (br $next)))
   (i32x4.bitmask (local.get $bad)))
-;; the cells 2 to nx - 3 of row $j, $k. The brush's parts are at 0x1d200 up to $brush; $most: how many parcels there may be
-(func $fill_row (param $j i32) (param $k i32) (param $brush i32) (param $solids i32) (param $things i32) (param $kind i32) (param $label i32) (param $h i32) (param $t f32) (param $jit f32) (param $most i32)
+;; the cells 2 to nx - 3 of row $j, $k. The brush's parts are at 0x1d200 up to $brush
+(func $fill_row (param $j i32) (param $k i32) (param $brush i32) (param $solids i32) (param $things i32) (param $kind i32) (param $label i32) (param $h i32) (param $t f32) (param $jit f32)
   (local $c i32) (local $end i32) (local $n i32) (local $die i32) (local $eight i32) (local $lattice i32) (local $near i32) (local $in i32) (local $left i32) (local $m i32) (local $a i32) (local $b i32) (local $mid f32)
   (local $place v128) (local $x v128) (local $y v128) (local $z v128) (local $z2 v128) (local $q v128)
   (local.set $n (i32.load (i32.const 0x400))) (local.set $die (i32.load (i32.const 0x44c))) (local.set $eight (i32.eq (i32.load (i32.const 0x468)) (i32.const 8)))
@@ -375,7 +438,7 @@
             (v128.const f32x4 0x1p-24 0x1p-24 0x1p-24 0x1p-24)) (v128.const f32x4 0.5 0.5 0.5 0)) (f32x4.splat (local.get $jit)))))))
         (v128.store offset=0x1d000 (local.get $m) (local.get $q))
         (br_if $places (local.tee $left (i32.and (local.get $left) (i32.sub (local.get $left) (i32.const 1))))))
-      ;; water comes only where no ice is, and nothing into a solid or a thing
+      ;; water and steam come only where no ice is, and nothing into a solid or a thing
       (if (i32.and (i32.ne (local.get $kind) (i32.const 2)) (i32.ne (i32.load offset=0x38d9780 (i32.shl (local.get $c) (i32.const 2))) (i32.const 0))) (then (local.set $in (i32.const 0))))
       (if (i32.and (local.get $near) (i32.ne (local.get $in) (i32.const 0))) (then
         (local.set $left (call $fill_bad (i32.const 0x1d000) (local.get $mid) (local.get $solids) (local.get $things)))
@@ -383,21 +446,19 @@
         (local.set $in (i32.and (local.get $in) (i32.xor (local.get $left) (i32.const -1))))))
       (if (local.get $in) (then (loop $comes
         (local.set $q (v128.load offset=0x1d000 (i32.shl (i32.ctz (local.get $in)) (i32.const 4))))
-        (if (i32.and (i32.lt_s (local.get $n) (local.get $most)) (call $put_in (local.get $q))) (then
+        (if (i32.and (i32.lt_s (local.get $n) (i32.const 98304)) (call $put_in (local.get $q))) (then
           (call $put_at (local.get $n) (local.get $q) (v128.const f32x4 0 0 0 1) (local.get $h) (local.get $t) (local.get $kind) (local.get $label)) (local.set $n (i32.add (local.get $n) (i32.const 1)))))
         (br_if $comes (local.tee $in (i32.and (local.get $in) (i32.sub (local.get $in) (i32.const 1))))))))))
     (local.set $place (f32x4.add (local.get $place) (v128.const f32x4 1 0 0 0))) (local.set $x (f32x4.add (local.get $x) (v128.const f32x4 1 1 1 1))) (local.set $mid (f32.add (local.get $mid) (f32.const 1)))
     (br_if $cells (i32.lt_u (local.tee $c (i32.add (local.get $c) (i32.const 1))) (local.get $end))))
   (i32.store (i32.const 0x400) (local.get $n)) (i32.store (i32.const 0x44c) (local.get $die)))
 ;; Parcels on an even lattice wherever the brush reaches (the last shape, its parts laid out in the world), each thrown by up to half of
-;; $jit: clear of the still world and of things, and water only where no ice is. How many
+;; $jit: clear of the still world and of things, water and steam only where no ice is. How many
 (func (export "w_fill") (param $kind i32) (param $label i32) (param $t f32) (param $jit f32) (result i32)
-  (local $h i32) (local $n i32) (local $most i32) (local $j i32) (local $k i32) (local $all i32) (local $brush i32) (local $solids i32) (local $end i32) (local $row i32) (local $near i32) (local $half f32) (local $warm f32) (local $y f32) (local $z f32)
-  (local.set $kind (i32.and (local.get $kind) (i32.const 255))) (local.set $label (i32.and (local.get $label) (i32.const 255))) (call $fill_ice)
-  (local.set $h (call $enth (local.get $t))) (local.set $warm (call $temp (local.get $h))) (local.set $n (i32.load (i32.const 0x400))) (local.set $most (i32.const 98304))
-  ;; ice with a thing's number, and no such thing there: the first parcel makes it, with no size, and it is in the way of all that follow
-  (if (i32.and (i32.eq (local.get $kind) (i32.const 2)) (i32.lt_u (i32.sub (local.get $label) (i32.const 1)) (i32.const 24))) (then
-    (if (i32.eqz (i32.load offset=224 (call $mover (local.get $label)))) (then (local.set $most (select (i32.add (local.get $n) (i32.const 1)) (local.get $most) (i32.lt_s (local.get $n) (local.get $most))))))))
+  (local $h i32) (local $n i32) (local $j i32) (local $k i32) (local $all i32) (local $brush i32) (local $solids i32) (local $end i32) (local $row i32) (local $near i32) (local $half f32) (local $warm f32) (local $y f32) (local $z f32)
+  ;; before the first world there are no cells to fill
+  (call $known (local.get $kind) (local.get $label)) (if (i32.eqz (i32.load (i32.const 0x450))) (then (return (i32.const 0)))) (call $fill_ice)
+  (local.set $h (call $enth (local.get $t))) (local.set $warm (call $temp (local.get $h))) (local.set $n (i32.load (i32.const 0x400)))
   (local.set $half (if (result f32) (f32.gt (local.get $jit) (f32.const 0)) (then (f32.mul (local.get $jit) (f32.const 0.5))) (else (f32.const 0)))) (local.set $all (call $fill_things (local.get $half)))
   (local.set $k (i32.const 2))
   (loop $layers
@@ -412,10 +473,10 @@
         (if (i32.ne (local.get $end) (i32.const 0x1d200)) (then
           (local.set $row (call $lay_near (i32.const 0x1d300) (local.get $solids) (i32.const 0x1d500) (i32.const 1) (f32.sub (f32.add (local.get $y) (f32.const 0.25)) (local.get $half)) (f32.add (f32.add (local.get $y) (f32.const 0.75)) (local.get $half)) (f32.const 0.1)))
           (local.set $near (call $fill_near (local.get $all) (f32.add (local.get $y) (f32.const 0.5)) (f32.add (local.get $z) (f32.const 0.5))))
-          (call $fill_row (local.get $j) (local.get $k) (local.get $end) (local.get $row) (local.get $near) (local.get $kind) (local.get $label) (local.get $h) (local.get $warm) (local.get $jit) (local.get $most))))
+          (call $fill_row (local.get $j) (local.get $k) (local.get $end) (local.get $row) (local.get $near) (local.get $kind) (local.get $label) (local.get $h) (local.get $warm) (local.get $jit))))
         (br_if $rows (i32.lt_s (local.tee $j (i32.add (local.get $j) (i32.const 1))) (i32.sub (i32.load (i32.const 0x454)) (i32.const 2)))))))
     (br_if $layers (i32.lt_s (local.tee $k (i32.add (local.get $k) (i32.const 1))) (i32.sub (i32.load (i32.const 0x458)) (i32.const 2)))))
-  (local.set $n (i32.sub (i32.load (i32.const 0x400)) (local.get $n))) (if (local.get $n) (then (call $put_books (local.get $n) (local.get $h) (local.get $kind) (local.get $label)))) (local.get $n))
+  (local.set $n (i32.sub (i32.load (i32.const 0x400)) (local.get $n))) (if (local.get $n) (then (call $put_books (local.get $n) (local.get $h) (local.get $label)))) (local.get $n))
 ;; one parcel, from the host
 (func (export "w_put") (param $kind i32) (param $label i32) (param $x f32) (param $y f32) (param $z f32) (param $u f32) (param $v f32) (param $w f32) (param $t f32) (result i32)
   (call $put (local.get $kind) (local.get $label) (call $drive_arrow (local.get $x) (local.get $y) (local.get $z)) (call $drive_arrow (local.get $u) (local.get $v) (local.get $w)) (local.get $t)))
@@ -429,7 +490,7 @@
     (local.set $j (f32x4.add (local.get $at) (f32x4.mul (local.get $j) (f32x4.splat (local.get $r))))) (br_if $next (f32.lt (call $world_gap (local.get $j)) (f32.const 0.1)))
     (br_if $next (i32.or (i32.ge_s (local.get $n) (i32.const 98304)) (i32.eqz (call $put_in (local.get $j)))))
     (call $put_at (local.get $n) (local.get $j) (local.get $speed) (local.get $h) (local.get $warm) (i32.const 1) (i32.const 0)) (local.set $n (i32.add (local.get $n) (i32.const 1))) (local.set $k (i32.add (local.get $k) (i32.const 1))) (br $next)))
-  (i32.store (i32.const 0x400) (local.get $n)) (call $put_books (local.get $k) (local.get $h) (i32.const 1) (i32.const 0)) (local.get $k))
+  (i32.store (i32.const 0x400) (local.get $n)) (call $put_books (local.get $k) (local.get $h) (i32.const 0)) (local.get $k))
 ;; Water let out: up to $count parcels within $r of a drain. Four are looked at together, and the first of them that goes, goes
 (func (export "w_drain") (param $count i32) (param $x f32) (param $y f32) (param $z f32) (param $r f32) (result i32) (local $i i32) (local $k i32) (local $n i32) (local $q i32) (local $b i32) (local $at v128) (local $r2 v128) (local $c v128) (local $d v128) (local $e v128) (local $f v128) (local $u v128) (local $v v128)
   (local.set $at (call $drive_arrow (local.get $x) (local.get $y) (local.get $z))) (local.set $r2 (f32x4.splat (f32.mul (local.get $r) (local.get $r)))) (local.set $n (i32.load (i32.const 0x400)))
@@ -449,6 +510,10 @@
 ;; ---- things
 ;; the address of mover $b, of which there are 64
 (func $thing_at (param $b i32) (result i32) (if (i32.ge_u (local.get $b) (i32.const 64)) (then (unreachable))) (call $mover (local.get $b)))
+;; the address of thing $b, 1 to 24, or 0 where there is none: the world is number 0 and ice 25 and up, and they do not do what a thing does
+(func $thing_there (param $b i32) (result i32) (local $m i32)
+  (local.set $m (call $thing_at (local.get $b)))
+  (select (local.get $m) (i32.const 0) (i32.and (i32.lt_u (i32.sub (local.get $b) (i32.const 1)) (i32.const 24)) (i32.ne (i32.load offset=224 (local.get $m)) (i32.const 0)))))
 ;; a thing: its shape and scale, the radius that holds the shape, its mass and inertia, the parcels that would cover its skin, its bounce
 ;; and friction, its place and speed. Its number. -1: there is no room
 (func (export "w_thing") (param $shape i32) (param $scale f32) (param $hold f32) (param $mass f32) (param $i1 f32) (param $i2 f32) (param $i3 f32) (param $skin f32) (param $e f32) (param $mu f32) (param $x f32) (param $y f32) (param $z f32) (param $u f32) (param $v f32) (param $w f32) (result i32)
@@ -475,23 +540,23 @@
   (if (i32.and (i32.ge_u (local.get $b) (i32.const 25)) (i32.ne (i32.load offset=224 (local.get $m)) (i32.const 0))) (then (i32.store offset=244 (local.get $m) (local.get $on)) (i32.store offset=228 (local.get $m) (local.get $on)))))
 ;; a thing's heat: heat for a kelvin, its temperature, and what still air takes for a kelvin and second
 (func (export "w_heat") (param $b i32) (param $cap f32) (param $t f32) (param $air f32) (local $m i32) (local $h i64)
-  (local.set $m (call $thing_at (local.get $b))) (local.set $h (i64.trunc_sat_f64_s (f64.mul (f64.promote_f32 (local.get $cap)) (f64.promote_f32 (local.get $t)))))
+  (if (i32.eqz (local.tee $m (call $thing_there (local.get $b)))) (then (return))) (local.set $h (i64.trunc_sat_f64_s (f64.mul (f64.promote_f32 (local.get $cap)) (f64.promote_f32 (local.get $t)))))
   (i64.store (i32.const 0x5a0) (i64.add (i64.sub (i64.load (i32.const 0x5a0)) (i64.add (i64.load offset=208 (local.get $m)) (i64.load offset=216 (local.get $m)))) (local.get $h)))
   (f32.store offset=200 (local.get $m) (local.get $cap)) (f32.store offset=204 (local.get $m) (local.get $air)) (i64.store offset=208 (local.get $m) (local.get $h)) (i64.store offset=216 (local.get $m) (i64.const 0)))
-;; a thing is turned
+;; a thing is turned: four numbers of length one
 (func (export "w_turn") (param $b i32) (param $q0 f32) (param $q1 f32) (param $q2 f32) (param $q3 f32) (local $m i32)
-  (local.set $m (call $thing_at (local.get $b))) (v128.store offset=48 (local.get $m) (f32x4.replace_lane 3 (call $drive_arrow (local.get $q0) (local.get $q1) (local.get $q2)) (local.get $q3))) (call $turn (local.get $m)))
+  (if (i32.eqz (local.tee $m (call $thing_there (local.get $b)))) (then (return))) (v128.store offset=48 (local.get $m) (f32x4.replace_lane 3 (call $drive_arrow (local.get $q0) (local.get $q1) (local.get $q2)) (local.get $q3))) (call $turn (local.get $m)))
 ;; the arrow x, y, z, 0
 (func $drive_arrow (param $x f32) (param $y f32) (param $z f32) (result v128) (f32x4.replace_lane 2 (f32x4.replace_lane 1 (f32x4.replace_lane 0 (v128.const f32x4 0 0 0 0) (local.get $x)) (local.get $y)) (local.get $z)))
 ;; a thing is held (it moves as it is told, whatever pushes it) or let go, with a speed and a spin
 (func (export "w_drive") (param $b i32) (param $held i32) (param $u f32) (param $v f32) (param $w f32) (param $x f32) (param $y f32) (param $z f32) (local $m i32)
-  (local.set $m (call $thing_at (local.get $b))) (if (i32.or (i32.eqz (i32.load offset=224 (local.get $m))) (i32.ge_u (local.get $b) (i32.const 25))) (then (return)))
+  (if (i32.eqz (local.tee $m (call $thing_there (local.get $b)))) (then (return)))
   (i32.store offset=228 (local.get $m) (local.get $held)) (i32.store offset=236 (local.get $m) (local.get $b))
   (f32.store offset=16 (local.get $m) (local.get $u)) (f32.store offset=20 (local.get $m) (local.get $v)) (f32.store offset=24 (local.get $m) (local.get $w)) (f32.store offset=32 (local.get $m) (local.get $x)) (f32.store offset=36 (local.get $m) (local.get $y)) (f32.store offset=40 (local.get $m) (local.get $z))
   (call $turn (local.get $m)))
-;; a thing goes, and its heat with it
+;; a thing goes, and its heat with it; or a piece of ice loses its place, till its parcels are named again
 (func (export "w_lose") (param $b i32) (local $m i32)
-  (local.set $m (call $thing_at (local.get $b))) (if (i32.eqz (i32.load offset=224 (local.get $m))) (then (return)))
+  (local.set $m (call $thing_at (local.get $b))) (if (i32.or (i32.eqz (local.get $b)) (i32.eqz (i32.load offset=224 (local.get $m)))) (then (return)))
   (i64.store (i32.const 0x5a0) (i64.sub (i64.load (i32.const 0x5a0)) (i64.add (i64.load offset=208 (local.get $m)) (i64.load offset=216 (local.get $m))))) (call $begin_empty (local.get $m)))
 ;; $dv and the spin $dw about a middle at the arm $r, added to a speed; its last lane stays
 (func $shove_add (param $v v128) (param $dv v128) (param $dw v128) (param $r v128) (result v128)
@@ -520,8 +585,8 @@
       (v128.store offset=0x394140 (local.get $q) (call $shove_add (v128.load offset=0x394140 (local.get $q)) (local.get $dv) (local.get $dw) (f32x4.sub (v128.load offset=0x214000 (local.get $q)) (local.get $o))))
       (br_if $mine (local.tee $k (i32.and (local.get $k) (i32.sub (local.get $k) (i32.const 1))))))))
     (local.set $i (i32.add (local.get $i) (i32.const 16))) (br $next))))
-;; what is held at a spot: it gives $q to the parcels inside $r, down to $lo or up to $hi kelvin
+;; what is held at a spot: it gives $q to the parcels inside $r, down to $lo or up to $hi kelvin. Ice that grows there has the name $label
 (func (export "w_tool") (param $k i32) (param $x f32) (param $y f32) (param $z f32) (param $r f32) (param $q f32) (param $lo f32) (param $hi f32) (param $label i32)
-  (if (i32.ge_u (local.get $k) (i32.const 4)) (then (unreachable))) (local.set $k (i32.shl (local.get $k) (i32.const 5)))
+  (if (i32.ge_u (local.get $k) (i32.const 4)) (then (unreachable))) (call $known (i32.const 2) (local.get $label)) (local.set $k (i32.shl (local.get $k) (i32.const 5)))
   (v128.store offset=0x600 (local.get $k) (f32x4.replace_lane 3 (call $drive_arrow (local.get $x) (local.get $y) (local.get $z)) (local.get $r))) (f32.store offset=0x610 (local.get $k) (call $clamp (local.get $q) (f32.const -4e7) (f32.const 4e7)))
   (i32.store offset=0x614 (local.get $k) (call $enth (local.get $lo))) (i32.store offset=0x618 (local.get $k) (call $enth (local.get $hi))) (i32.store offset=0x61c (local.get $k) (local.get $label)))

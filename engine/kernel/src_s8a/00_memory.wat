@@ -1,10 +1,64 @@
-;; Kernel S8a, the splash (briefs/SPLASH.md): water carried by parcels, things that float, ice that breaks, heat in whole
-;; numbers. Hand-written; the referee is engine/crates/holon-splash-ref, and the two agree bit for bit after every call.
+;; =====================================================================================================
+;; 00_memory.wat -- tier S8a, the memory of the splash and its one map.
+;; =====================================================================================================
 ;;
-;; Every array has one place. WebAssembly text has no names for numbers, so the addresses stand in the code as they stand
-;; here; map8a.mjs holds the same list for the gate and the page, and the gate holds the two lists against each other.
-;; A cell's index is c = i + nx j + sz k. A face belongs to the cell above it. Cells 0 and 1 of every side are the margin.
+;; WHAT IT IS (in plain words).
+;;   Kernel S8a is water at the size of a pool: parcels carry it, things float and sink in it, ice breaks, and heat is
+;;   counted in whole numbers. This fragment holds the memory that all of it stands in, and the one list of where each
+;;   number and each array begins. It also lays down two small tables that never change: how fast a skin hands heat to
+;;   water, from a cold skin to a glowing one, and where the parcels of a fresh cell sit.
 ;;
+;; WHY IT EXISTS.
+;;   engine/kernel/briefs/SPLASH.md (brief 47): every call works on the same arrays and the host reads them, so each
+;;   has one place. map8a.mjs holds the same lists for the gate. The gate P1 holds the 922 pages, which never grow.
+;;   P2 holds the two lists to each other and to what w_at and w_num give, and sees that no two arrays
+;;   share a byte. P3 holds state and picture, P4 what a call changed; no pin holds r, z, s, q, pairs or px2 to pl2.
+;;
+;; LADDER AND STRAIGHT LINE. none: the flow is a declared model inside the fence of TIERS.md.
+;;
+;; LEAN. none.
+;;
+;; SPEC.    briefs/SPLASH.md, B2 to B4 (memory, law, records), B5 (lattice), B6 (boil), B7 (books); part 3, item 18.
+;; REFEREE. engine/crates/holon-splash-ref/src/state.rs: `Splash` holds the same arrays but px2 to pl2 and look
+;;          (`LOOK` of src/wasm.rs), and `Mover`, `Part`, `Shape`, `Tool`, `Hit`, `Pair`, `Blow` and `Books` are the
+;;          records below, byte for byte. The tables are `BOIL` of src/heat.rs and the places in `Splash::fill`. The
+;;          kernel is written by hand, and it agrees with the referee bit for bit after every call.
+;;
+;; MEMORY IT OWNS (the addresses are those of the lists below).
+;;   All of it: 922 pages of 65,536 bytes. The state's numbers stand from 0x400 on, the arrays where the lists say.
+;;   Two tables are written here and by no call. The boil's line is twelve pairs of f32 from 0x700 on: a skin's kelvin
+;;   over the boil, and the heat it gives there in multiples of its heat to still water. The places of parcels in a
+;;   cell, sixteen bytes each: eight from 0x780 on for a cell of eight, four from 0x800 on for one of four.
+;;   The books are ten i64, the first at 0x580: the heat put in with parcels, taken out with them, lost to the air,
+;;   given by the tools and brought by things; then the parcels put in, lost at open sides, gone to the sky and let
+;;   out, and the blows that broke ice.
+;;   Working room, from 0x1d000 up to 0x24000: each fragment says in its own head what it puts there. Nothing there
+;;   outlives a call. A cell's index is c = i + nx j + sz k. A face belongs to the cell above it. The margin is two
+;;   cells wide on every side: cells 0 and 1 of an axis and its last two.
+;;   WebAssembly text can give a number a name, with a global. This kernel does without for its addresses, by choice
+;;   (part 3, item 18): each stands in the code as a number, in the offset of a load or store or as a constant.
+;;
+;; CALLS.     none.
+;; CALLED BY. none. The other fragments use its addresses.
+;; EXPORTS.   no function. The memory itself goes out under the name memory.
+;; CERTIFIED. pins8a.json, gate8a.mjs, plants8a.mjs (none of its planted faults is in this fragment).
+;;
+;; THE CONTRACT A REVIEWER MUST NOT BREAK.
+;;   The gate's P2 reads the lists below, so each of their lines keeps its form. An address changes here, in map8a.mjs
+;;   and wherever it stands in the code, w_at and w_num (90_reads.wat) among them, all at once. nx, ny, nz and sz are
+;;   read four at once from 0x450, the pull from 0x490, and w_num counts along all the numbers, so their order stands.
+;;   Arrays of one kind lie at even distances, and the code steps by them: 0x4000 bytes from rl to hr, 0x30140 for one
+;;   byte a cell, 0xc0140 for four, 0x180140 for eight and from px to pv.
+;;   Behind each big array, px and all that follow, 0x140 bytes are free, so a load or store can run past the last
+;;   entry: w_drain looks at four parcels from any number on, up to 48 bytes behind px; calls 0, 12 and 16 put a 0 at
+;;   the sixteen places of pk behind the last parcel; call 16 goes by sixteen cells along the rows of lc and ln.
+;;
+;; CONSTANTS. 922 pages: the last array ends at 0x3999780, the pages at 0x39a0000. 0x140 bytes are five cache lines:
+;;   each big array starts that much later in its page of 4,096 bytes than the one before, so that they do not push
+;;   one another out of the cache. A billion kelvin: the outer points of the boil's line, so that it is level past its
+;;   last point on each side.
+;; =====================================================================================================
+
 ;; the numbers of the state
 ;;   0x400 i32 n
 ;;   0x404 i32 nrows
@@ -145,8 +199,8 @@
 ;;   rows and the new place, 368 this step's turn
 ;; a part or a still solid (32): 0 a, 12 kind, 16 b, 28 r. a shape (272): 0 how many parts, 16 the parts
 ;; a tool (32): 0 place, 12 reach, 16 heat, 20 lo, 24 hi, 28 name. a blow (32): 0 place, 12 energy, 16 piece, 20 by, 24 reach, 28 seeds
-;; a meeting (80): 0 spot and gap, 16 way, 32 friction's push, 48 push, 52 speed it came with, 56 bounce, 60 friction, 64 a, 68 b, 72 give
-;; a pair (96): 0 way and gap, 16 four corners and how far out each is, 80 a, 84 b, 88 which, 92 parcels
+;; a meeting (80): 0 spot and gap, 16 way, 32 friction's push, 48 push, 52 speed it came with, 56 bounce, 60 friction, 64 a, 68 b, 72 nothing
+;; a pair (96): 0 way and gap, 16 four corners and how far out each is, 80 a, 84 b, 88 nothing
 ;; the law's numbers from 0x4c0, four bytes each, in the order of the referee's `state::law`
 ;; 0x1d000 to 0x24000 is working room: nothing there outlives a call
 

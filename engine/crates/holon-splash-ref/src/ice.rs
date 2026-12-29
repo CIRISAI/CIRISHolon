@@ -1,7 +1,7 @@
 //! Ice: pieces are groups of frozen parcels that move as one. They meet, break, come apart and join.
 use crate::state::*;
 
-/// Nothing spins faster than this, in turns of one radian a second.
+/// After its pull, in call 0, nothing spins faster than this: radians a second.
 pub const SPIN: f32 = 60.;
 
 /// One over a symmetric table (xx yy zz xy xz yz), as rows.
@@ -11,7 +11,7 @@ fn turn_back(m: [f64; 6]) -> [[f32; 4]; 3] {
 }
 
 impl Splash {
-    /// Call 0. The motion of each piece of ice is what its parcels and the things frozen into it hold; then the pull on all.
+    /// Call 0. The motion of each piece of ice is what its parcels and the things frozen into it hold; then the pull on each that is loose.
     pub fn pieces(&mut self, dt: f32) {
         let mut s = [[0f64; 16]; NMOV]; self.nice = 0; self.nsteam = 0;
         for i in 0..self.n {
@@ -20,7 +20,7 @@ impl Splash {
         }
         let v0 = self.v0 as f64; let own = (v0 * (4. * self.rp as f64 * self.rp as f64)) / 6.; let mut far = [[0f64; 9]; NMOV]; // what frozen-in things add: their own table and spin
         for b in 1..ICE0 {
-            let m = self.mv[b]; let l = m.root as usize; if m.on == 0 || l == b { continue; } if s[l][0] == 0. || m.fixed != 0 { self.mv[b].root = b as i32; continue; }
+            let m = self.mv[b]; let l = m.root as usize; if m.on == 0 || l == b { continue; } if s[l][0] == 0. { self.mv[b].root = b as i32; continue; }
             let k = m.w[3] as f64 / v0; let (x, y, z, u, v, w) = (m.p[0] as f64, m.p[1] as f64, m.p[2] as f64, m.v[0] as f64, m.v[1] as f64, m.v[2] as f64); for (a, b) in s[l].iter_mut().zip([0., x, y, z, x * x, y * y, z * z, x * y, x * z, y * z, u, v, w, y * w - z * v, z * u - x * w, x * v - y * u]) { *a += k * b; }
             let r = m.r; let j = |a: usize, b: usize| (0..3).map(|c| (r[a][c] as f64 * r[b][c] as f64) * m.ib[c] as f64).fold(0., |s, x| s + x); let t = [j(0, 0), j(1, 1), j(2, 2), j(0, 1), j(0, 2), j(1, 2)]; let w = [m.w[0] as f64, m.w[1] as f64, m.w[2] as f64];
             let q = [t[0], t[1], t[2], t[3], t[4], t[5], (t[0] * w[0] + t[3] * w[1]) + t[4] * w[2], (t[3] * w[0] + t[1] * w[1]) + t[5] * w[2], (t[4] * w[0] + t[5] * w[1]) + t[2] * w[2]]; for l2 in 0..9 { far[l][l2] += q[l2]; } far[l][0] += 0.; self.mv[l].f[3] += k as f32;
@@ -58,8 +58,8 @@ impl Splash {
     }
     /// One parcel's touch goes to its meeting: the ways out are added, and the four corners farthest out are kept.
     fn see(&mut self, a: i32, b: i32, k: i32, x: [f32; 3], n: [f32; 3], d: f32) {
-        let mut j = 0; while j < self.pairs.len() { let p = &self.pairs[j]; if p.a == a && p.b == b && p.k == k { break; } j += 1; } if j == self.pairs.len() { if j >= QMAX { return; } self.pairs.push(Pair { n: [0., 0., 0., 9.], x: [[0., 0., 0., -1e9]; 4], a, b, k, c: 0 }); }
-        let p = &mut self.pairs[j]; for l in 0..3 { p.n[l] += n[l]; } p.n[3] = mn(p.n[3], d); p.c += 1; let m = [n[0].abs(), n[1].abs(), n[2].abs()]; let (s, t) = if m[0] >= m[1] && m[0] >= m[2] { (x[1], x[2]) } else if m[1] >= m[2] { (x[0], x[2]) } else { (x[0], x[1]) };
+        let mut j = 0; while j < self.pairs.len() { let p = &self.pairs[j]; if p.a == a && p.b == b && p.k == k { break; } j += 1; } if j == self.pairs.len() { if j >= QMAX { return; } self.pairs.push(Pair { n: [0., 0., 0., 9.], x: [[0., 0., 0., -1e9]; 4], a, b, k, pad: 0 }); }
+        let p = &mut self.pairs[j]; for l in 0..3 { p.n[l] += n[l]; } p.n[3] = mn(p.n[3], d); let m = [n[0].abs(), n[1].abs(), n[2].abs()]; let (s, t) = if m[0] >= m[1] && m[0] >= m[2] { (x[1], x[2]) } else if m[1] >= m[2] { (x[0], x[2]) } else { (x[0], x[1]) };
         for (q, v) in [s + t, s - t, t - s, -s - t].into_iter().enumerate() { if v > p.x[q][3] { p.x[q] = [x[0], x[1], x[2], v]; } }
     }
     /// A name no piece has, or 0.
@@ -111,7 +111,7 @@ impl Splash {
     /// The majority vote of Boyer and Moore: the piece that most of a cell's parcels belong to.
     #[inline(always)] pub fn vote(&mut self, b: usize, l: u8) { if self.ln[b] == 0 { self.lc[b] = l; self.ln[b] = 1; } else if self.lc[b] == l { if self.ln[b] < 255 { self.ln[b] += 1; } } else { self.ln[b] -= 1; } }
     fn head(&mut self, mut c: usize) -> usize { while self.up[c] as usize != c { self.up[c] = self.up[self.up[c] as usize]; c = self.up[c] as usize; } c }
-    /// A cold thing with a third of its skin in ice is held by it. With hardly any, or warm, it comes free.
+    /// A cold thing with 0.35 of its skin in ice is held by it. With under 0.05, or warm, it comes free.
     fn join_things(&mut self) {
         for b in 1..ICE0 { let m = self.mv[b]; if m.on == 0 || m.fixed != 0 { continue; } let ice = m.u[0] as f32; let l = m.u[2] as usize; let cold = m.cap <= 0. || Splash::thing_temp(&m) < self.law[law::TM] + if m.root as usize == b { 0. } else { 3. }; let held = m.root as usize != b;
             let to = if cold && l >= ICE0 && self.mv[l].on != 0 && ice >= m.s[0] * if held { 0.05 } else { 0.35 } { l } else { b }; self.mv[b].root = to as i32; }

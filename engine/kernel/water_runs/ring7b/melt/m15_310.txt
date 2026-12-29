@@ -1,1 +1,5 @@
 m15_310: vi molten whole, 640 waters, 310 K, 1.5 GPa, a 6.157 c 5.6725, 4 x 4 x 4, seed 72, 5 fs, spread, settled 2 ps
+   1.0 ps  walls 1.503 GPa  middle 1.2619 g/cm3  height 22.640 A  -42.518 kJ/mol  313.7 K  order 1.13  way2 0.558 A2  200 s
+   2.0 ps  walls 1.404 GPa  middle 1.2783 g/cm3  height 22.530 A  -42.660 kJ/mol  308.3 K  order 1.11  way2 0.798 A2  231 s
+   3.0 ps  walls 1.472 GPa  middle 1.2700 g/cm3  height 22.423 A  -42.701 kJ/mol  310.7 K  order 1.20  way2 1.176 A2  259 s
+   4.0 ps  walls 1.515 GPa  middle 1.3033 g/cm3  height 22.401 A  -42.472 kJ/mol  307.9 K  order 1.42  way2 1.503 A2  291 s

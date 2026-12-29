@@ -1,1 +1,3 @@
 f3_420b: front, 1176 waters, 420 K, 3.5 GPa, a 3.32, 7 x 7 x 12, seed 4, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 3.478 sides NaN GPa  middle 1.4767 layers 1.4692 g/cm3  height 42.846 A  -39.162 kJ/mol  422.1 K  order 0.59 0.89 0.90 0.87 0.72 0.29 0.13 0.06 0.08 0.06  310 s
+   2.0 ps  walls 3.356 sides NaN GPa  middle 1.4438 layers 1.4624 g/cm3  height 42.486 A  -39.717 kJ/mol  419.7 K  order 0.61 0.88 0.91 0.87 0.80 0.30 0.07 0.09 0.09 0.13  358 s

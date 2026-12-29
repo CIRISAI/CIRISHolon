@@ -15,3 +15,7 @@ mean one (`go_on.mjs` says how). `r0/` holds the last places of the thin liquids
 `front6.mjs` walks ice VI beside its own melt, 960 waters, and `bash go6.sh LIST OUT [N]` a list of them (`lists/vi57.txt`,
 `lists/vi60.txt`). The count of go_tie.sh sets ice VI beside ice VII to ± 1.2 kJ/mol only; the fronts set each beside the
 liquid.
+
+`bash on6.sh IN OUT PS [N]` takes every finished walk of ice VI beside its own melt in the folder IN further by PS
+picoseconds, from its last places (`front6.mjs PS --on FILE.json`), and lays it in the folder OUT. `lists/vi10.txt` and
+`lists/vi10b.txt` are eight more places at 1.0 GPa, walked 30 or 36 ps at once.

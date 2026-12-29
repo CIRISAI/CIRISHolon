@@ -44,10 +44,10 @@ Record: `conformance/omega/FRAME_JOIN1_RESULTS.md`.
 
 ## Deep underground
 
-**7. The proton decays.** Its lifetime is `2.31e35` years with partners at 3 TeV and
-`9.05e35` years with partners at 1 TeV, in the channel to a positron and a neutral pion.
-Hyper-Kamiokande searches this channel.
-Record: `conformance/unify/RUNNING1_RESULTS.md`.
+**7. The proton is stable at tree level.** One symmetry forbids its decay. A wall across one more
+direction, at the horizon, keeps that symmetry: 3,649 of 3,851 versions solve.
+Hyper-Kamiokande and DUNE search for the decay, and a sighting of it kills this.
+Record: `conformance/unify/TRIPLET_C1_RESULTS.md`; Lean, `ProtonWall.proton_tree_level`.
 
 **8. A right-handed neutrino exists.** The charges of matter fit the sixteen of SO(10):
 fifteen known pieces and one more with no charge under the three forces. Its mass is at
@@ -119,7 +119,7 @@ Record: `conformance/rank/STABFID6B_PREREG.md`.
 | 4 | Partner particle masses | `833` to `2,764` GeV | LHC |
 | 5 | Unified coupling | `1/26.025` | precision strong-coupling data |
 | 6 | Ratio of the Higgs fields | `45` to `55` | LHC, B-meson decays |
-| 7 | Proton lifetime | `2.31e35` to `9.05e35` years | Hyper-Kamiokande |
+| 7 | Proton decay | none at tree level | Hyper-Kamiokande, DUNE |
 | 8 | Right-handed neutrino mass | `1.25e16` to `1.85e16` GeV | the matter excess itself |
 | 9 | Step order with a constant read | difference exactly `0` | quantum processors |
 | 10 | Mixing phase the matter excess needs | none | DUNE, Hyper-Kamiokande |

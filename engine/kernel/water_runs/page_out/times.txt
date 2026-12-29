@@ -1,3 +1,4 @@
 exit 0 after 66 s: shots/browser_file.txt
 exit 0 after 57 s: shots/dive_air.txt
 exit 0 after 89 s: shots/dive_steam.txt
+exit 0 after 266 s: shots/browser_served.txt

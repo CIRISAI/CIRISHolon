@@ -1,0 +1,100 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.open.lost",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:09:12+00:00",
+ "says": "It is the old push of a lost cell that breaks the pressed cube. With the rule for lost cells alone none of the 272 presses breaks either. The rule for full cells takes away most of the lost reads: at 9 cells a side 4,564 are left of 326,658.",
+ "about": {
+  "what": "model",
+  "name": "a cell of the cube's water whose read is lost under rising air"
+ },
+ "when": "On the older module a lost cell keeps the push of its last read, and rising air leaves that push behind. In one press a film drained in one beat to 1.8e-5 kg/m³ and stood 3.1 atm under the air, and the next kick left its face 2.5 million m/s. The rule for full cells was built alone at first, with a bar of ten atmospheres. It broke 17 presses of 80 at 7 cells a side, which the older module plays, and with a fiftieth of the air's push more one of 80 at 9. With both rules a read is still lost in ten presses of 80 at 9. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/S6C_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "699d008fe55fc2117fe80df4f58c0adcf43a64a9e9c72e16d66824c981f67cae"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/presses6c.mjs"
+   },
+   "how": "the program that counts the presses"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6c.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6a.wasm"
+   },
+   "how": "the module before it"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.open.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.presses"
+   }
+  }
+ ],
+ "wrong_if": "presses6c.mjs on a build with the rule for lost cells alone counts a broken press, or as many lost reads with both rules as with that one alone.",
+ "numbers": [
+  {
+   "name": "presses broken with the rule for lost cells alone",
+   "value": "0",
+   "unit": "presses",
+   "out_of": "272"
+  },
+  {
+   "name": "reads lost at 9 cells a side with both rules",
+   "value": "4564",
+   "unit": "reads",
+   "out_of": "326658"
+  },
+  {
+   "name": "presses broken at 7 cells a side by the first build",
+   "value": "17",
+   "unit": "presses",
+   "out_of": "80"
+  }
+ ],
+ "native": {
+  "id": "S6C_RESULTS.md, the presses",
+  "label": "what each rule does"
+ }
+}

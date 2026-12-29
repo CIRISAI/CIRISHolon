@@ -1,0 +1,107 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.open.rule",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:09:12+00:00",
+ "says": "In the water cube's kernel a cell that shares its room with the air now takes the air's push where its read is lost. A full cell open to the air shares its room once its own push lies far under the air's. In air of ten atmospheres and under, all 39 scripts of the module before it keep their records by bits.",
+ "about": {
+  "what": "model",
+  "name": "the cells of the cube's water that are open to pressed air"
+ },
+ "when": "A read is lost where the water's table gives no state for a cell. Far under is more than ten atmospheres and a fiftieth of the air's push, and both numbers are a choice. One beat beside the older module, from one memory, turns 258 full cells, and the gate foretells each. The other 43,482 cells keep the older read's words by bits. In a pinned script 26 lost cells stand up to 2862.2 atm under the air on the older module and at its push on this one. The ledgers of mass, energy and motion, summed from memory, are 0 at each of 3,072 places. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/S6C_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "928df00363143b2c396581ee89a923bb91a6031de92a55cd1baa29dbad7261be"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/gate6c.mjs"
+   },
+   "how": "the gate"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6c.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6a.wasm"
+   },
+   "how": "the module before it"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.open.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.tow.film"
+   },
+   "how": "the module that takes two clauses more"
+  }
+ ],
+ "wrong_if": "engine/kernel/gate6c.mjs, run again on these bytes, finds a cell in another state than it foretells, a lost cell under another push, a record of those scripts that is not the older module's, or a ledger that is not 0.",
+ "numbers": [
+  {
+   "name": "full cells turned as the gate foretells",
+   "value": "258",
+   "unit": "cells",
+   "out_of": "258"
+  },
+  {
+   "name": "lost cells at the air's push",
+   "value": "26",
+   "unit": "cells",
+   "out_of": "26"
+  },
+  {
+   "name": "scripts in thin air with the older module's records",
+   "value": "39",
+   "unit": "scripts",
+   "out_of": "39"
+  },
+  {
+   "name": "places with every ledger at 0",
+   "value": "3072",
+   "unit": "places",
+   "out_of": "3072"
+  }
+ ],
+ "native": {
+  "id": "OPEN.md, O1",
+  "label": "the rules"
+ }
+}

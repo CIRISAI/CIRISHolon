@@ -12,11 +12,11 @@
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, what the final law leaves out
 // past three waters, the water cube page's two waters, that page's falls and its smooth picture, what slips from
-// layer to layer in the cube's water, that page's buttons and the white on its water, what one very short beat does
-// to that water, the lines that its drawer left in the froth, the nucleus's weak side with one word turned, two
-// nitrogen molecules with the law of their pull, and the row of the cube's clock read from the walk of its molecules.
-// Two groups more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit
-// of the law's numbers. Code only.
+// layer to layer in the cube's water, the air's push on the cells of it that are open to the air, that page's buttons
+// and the white on its water, what one very short beat does to that water, the lines that its drawer left in the
+// froth, the nucleus's weak side with one word turned, two nitrogen molecules with the law of their pull, and the row
+// of the cube's clock read from the walk of its molecules. Two groups more hold the trials a tier's brief stands on:
+// one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -26,7 +26,8 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, past, page,
-//                   shown, cells, tow, white, sliver, lines, weak, nitrogen, row, pair_trial and crossing_trial
+//                   shown, cells, tow, open, white, sliver, lines, weak, nitrogen, row, pair_trial and
+//                   crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -94,6 +95,7 @@ const TIER = {
   shown: { make: shown, trial: "live5h/falls.mjs", results: "PAGE_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
   tow: { make: tow, module: "kernel_s6a.wasm", tag: "6a", results: "S6A_RESULTS.md" },
+  open: { make: openToAir, module: "kernel_s6c.wasm", tag: "6c", results: "S6C_RESULTS.md" },
   white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   lines: { make: lines, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
@@ -6586,6 +6588,136 @@ function tow(mod) {
     native: { id: "TOW.md, T1", label: "the tow" }, use: { f12: ["premise", "The milestone's page plays its Triple point scene to the end on this rule."] } });
   link("tow.film", "qualifies", "cells.clock", "The cells' own beats now carry the motion of what slips from layer to layer. Mass, heat and the upright motion of a beat are the older module's by bits.", "tow");
   link("tow.film", "led_to", "page.two_waters", "The page runs both of its waters on this module.", "tow");
+}
+
+// ---- the cells of the cube's water that are open to pressed air and fall behind its push (S6c)
+function openToAir(mod) {
+  const whose = TIER.open.results, text = results("open"), found = since(kernel(whose), TODAY);
+  checks("open", found);
+  const read_ = (re) => pick(text, re, whose), count = (s) => Number(s.replace(/,/g, ""));
+  const res = file("run", kernel(whose), "the record of the runs"), ran = file("run", mod, "the module that ran");
+  const gate = file("run", kernel("gate6c.mjs"), "the gate"), control = own("control", "open.bits");
+  const before = file("run", kernel("kernel_s6a.wasm"), "the module before it");
+  const counter = file("run", kernel("presses6c.mjs"), "the program that counts the presses");
+
+  const [turned, kept] = read_(/(\d+) composites are turned, each foreseen by the gate, and ([\d,]+) keep/);
+  const [gone, stale] = read_(/(\d+) composites that were not full lose their read, up to ([\d.,]+) atm under/);
+  const [thin] = read_(/S6a's (\d+) scripts in air of ten atmospheres and under have S6a's records/);
+  const sums = read_(/0 after each of ([\d,]+) calls of the beat and at each of (\d+) records/).map(count);
+  const places = sums[0] + sums[1];
+  statement("open.rule", { found, about: "the cells of the cube's water that are open to pressed air",
+    says: "In the water cube's kernel a cell that shares its room with the air now takes the air's push where its " +
+      "read is lost. A full cell open to the air shares its room once its own push lies far under the air's. In " +
+      `air of ten atmospheres and under, all ${thin} scripts of the module before it keep their records by bits.`,
+    when: "A read is lost where the water's table gives no state for a cell. Far under is more than ten " +
+      "atmospheres and a fiftieth of the air's push, and both numbers are a choice. One beat beside the older " +
+      `module, from one memory, turns ${turned} full cells, and the gate foretells each. The other ${kept} cells ` +
+      `keep the older read's words by bits. In a pinned script ${gone} lost cells stand up to ${stale} atm under ` +
+      "the air on the older module and at its push on this one. The ledgers of mass, energy and motion, summed " +
+      `from memory, are 0 at each of ${big(places)} places.`,
+    grounds: [res, gate, ran, before, control, own("rests_on", "tow.film", "the module that takes two clauses more")],
+    wrong_if: "engine/kernel/gate6c.mjs, run again on these bytes, finds a cell in another state than it " +
+      "foretells, a lost cell under another push, a record of those scripts that is not the older module's, or a " +
+      "ledger that is not 0.",
+    numbers: [num("full cells turned as the gate foretells", turned, "cells", turned),
+      num("lost cells at the air's push", gone, "cells", gone),
+      num("scripts in thin air with the older module's records", thin, "scripts", thin),
+      num("places with every ledger at 0", places, "places", places)],
+    native: { id: "OPEN.md, O1", label: "the rules" },
+    use: { f12: ["premise", "The milestone's cube can be pressed harder on these rules."] } });
+
+  // a side's row of the counts: the presses, then how many break and how many lose a read on each of the five builds
+  const row = (side) => {
+    const [all, ...c] = read_(new RegExp(`\\| ${side} \\| \\d+ atm \\| (\\d+) ` + "\\| (\\d+); (\\d+) ".repeat(5)));
+    const [old, ten, first, second, both] = [0, 2, 4, 6, 8].map((i) => ({ broken: +c[i], lost: +c[i + 1] }));
+    return { all: +all, old, ten, first, second, both };
+  };
+  const [five, seven, nine, fifteen] = [5, 7, 9, 15].map(row), rows = [five, seven, nine, fifteen];
+  const sum = (who) => rows.reduce((n, r) => n + r[who].broken, 0), all = rows.reduce((n, r) => n + r.all, 0);
+  const none = (n) => (n ? word(n) : "none");
+  const [cold, hot] = read_(new RegExp("stops in the first at ([\\d.]+) s with \\d+ amounts refused, and in the " +
+    "second at ([\\d.]+) s"));
+  const [cuts, more] = read_(/S6a's module breaks in (\w+) of eight cuts and in the hot one in (\w+)/);
+  statement("open.presses", { found, about: "the water cube's kernel under air that is pressed towards 50,000 atm",
+    says: `Of ${all} presses towards 50,000 atm the water cube's kernel breaks ${none(sum("both"))}. The module ` +
+      `before it breaks ${sum("old")}: ${none(nine.old.broken)} of ${nine.all} at 9 cells a side and ` +
+      `${none(fifteen.old.broken)} of ${fifteen.all} at 15.`,
+    when: "Published water at 300 K between six faces of one temperature, 220 to 550 K, to 40 s: ten start pushes " +
+      "a hundredth apart at 5, 7 and 9 cells a side, and four at 15. A press breaks where the kernel refuses an " +
+      `amount or its time stands still. In the gate's two scenes, which stop on the older module at ${cold} s and ` +
+      `at ${hot} s, this one plays to 30 s. The older one breaks in ${cuts} of eight cuts of the first scene's ` +
+      `time and in ${more} of eight of the second's. The page's cubes have 9 to 27 cells a side.`,
+    grounds: [res, counter, gate, ran, before, control],
+    wrong_if: "engine/kernel/presses6c.mjs, run again at 5, 7, 9 and 15 cells a side on these bytes, counts " +
+      "otherwise, or gate6c.mjs finds a scene stopped on this module.",
+    numbers: [num("presses broken", sum("both"), "presses", all), num("by the module before", sum("old"), "presses",
+      all)],
+    native: { id: "presses6c.mjs", label: "the counts" },
+    use: { f12: ["limit", "How hard the milestone's cube can be pressed, counted at two of its sizes."] } });
+
+  const [many, few] = read_(new RegExp("At 9 a side the second rule alone loses ([\\d,]+) reads in \\d+ presses, " +
+    "and both rules lose ([\\d,]+) in"));
+  statement("open.lost", { found, about: "a cell of the cube's water whose read is lost under rising air",
+    says: "It is the old push of a lost cell that breaks the pressed cube. With the rule for lost cells alone " +
+      `${none(sum("second"))} of the ${all} presses breaks either. The rule for full cells takes away most of the ` +
+      `lost reads: at 9 cells a side ${few} are left of ${many}.`,
+    when: "On the older module a lost cell keeps the push of its last read, and rising air leaves that push " +
+      "behind. In one press a film drained in one beat to 1.8e-5 kg/m³ and stood 3.1 atm under the air, and the " +
+      "next kick left its face 2.5 million m/s. The rule for full cells was built alone at first, with a bar of " +
+      `ten atmospheres. It broke ${seven.ten.broken} presses of ${seven.all} at 7 cells a side, which the older ` +
+      `module plays, and with a fiftieth of the air's push more ${none(nine.first.broken)} of ${nine.all} at 9. ` +
+      `With both rules a read is still lost in ${none(nine.both.lost)} presses of ${nine.all} at 9.`,
+    grounds: [res, counter, ran, before, control, own("rests_on", "open.presses")],
+    wrong_if: "presses6c.mjs on a build with the rule for lost cells alone counts a broken press, or as many lost " +
+      "reads with both rules as with that one alone.",
+    numbers: [num("presses broken with the rule for lost cells alone", sum("second"), "presses", all),
+      num("reads lost at 9 cells a side with both rules", count(few), "reads", count(many)),
+      num("presses broken at 7 cells a side by the first build", seven.ten.broken, "presses", seven.all)],
+    native: { id: "S6C_RESULTS.md, the presses", label: "what each rule does" },
+    use: { f12: ["premise", "Which of the two rules keeps the milestone's cube whole."] } });
+
+  const [trials] = read_(new RegExp("All (\\d+) trials with published water to 50,000 atm and the kernel's own to " +
+    "60,000 atm run whole"));
+  const [stops, seen] = read_(/Published water breaks under 60,000 atm in (\w+) trial of (\w+)/);
+  const placeOf = (w) => WORDS.indexOf(w);
+  statement("open.rough", { found, about: "the water cube's kernel under rough handling in pressed air",
+    says: "Let go, tilted, shoved and heated under pressed air, the water cube's kernel stays whole in all " +
+      `${trials} trials with published water to 50,000 atm and with its own to 60,000. Published water under ` +
+      `60,000 atm still breaks in ${stops} trial of ${seen}. Its table ends at 6.5 GPa.`,
+    when: "9 and 15 cells a side, faces from 205 to 640 K, 60 to 185 s of the water, through the page's own " +
+      `engine. No amount is refused and no read is lost in the ${trials}, and their ledgers are 0. The kernel's ` +
+      "own water stood on the table of tier S6b, which comes into this repository after this tier. Until then its " +
+      "trials cannot be repeated from here. The page still runs on the older module, and its slider for published " +
+      "water goes to 60,000 atm.",
+    grounds: [res, ran, file("run", kernel("sheet5.bin"), "published water's table"), control,
+      own("rests_on", "open.rule")],
+    wrong_if: "One of the whole trials, played again on these bytes and tables in the same pieces of time, has an " +
+      "amount refused, or all of the trials of published water under 60,000 atm play to their end.",
+    numbers: [num("trials whole", trials, "trials", trials),
+      num("trials of published water under 60,000 atm that stop", placeOf(stops), "trials", placeOf(seen))],
+    native: { id: "S6C_RESULTS.md, FX2", label: "rough handling" },
+    use: { f12: ["limit", "Where the milestone's cube still breaks: at the end of published water's table."] } });
+
+  statement("open.root_owed", { found, kind: "question", about: "a cell's face that has lost its mass",
+    says: "Does a face that has lost its mass, and keeps only its mass times its speed, end the lost reads that " +
+      "are left in the pressed cube?",
+    when: "The beat takes a drained cell's momentum away at its mean speed, and the store holds the speed of its " +
+      "start. What is left stays on nearly no mass, and the water's table gives no state for it. The rest would go " +
+      "to the face that the water went to. Bits would change in calm scenes too.",
+    grounds: [own("rests_on", "open.lost", "the reads that are still lost"),
+      file("source", kernel("briefs/OPEN.md"), "what the brief leaves out")],
+    wrong_if: "A record holds the counts of presses6c.mjs on a module with such a face.",
+    decided_by: "presses6c.mjs at 7, 9 and 15 cells a side on a module with such a face, beside this one, with the " +
+      "ledgers of its gate at 0.",
+    native: { id: "OPEN.md, part 1", label: "the root" },
+    use: { f12: ["limit", "Until it is answered a drained cell of that cube can still lose its read."] } });
+
+  link("open.rule", "qualifies", "tow.film", "Two clauses more in the same beat's read. In air of ten atmospheres " +
+    "and under every bit is the older module's while no cell that shares its room loses its read.", "open");
+  link("open.presses", "qualifies", "page.two_waters", "The page runs on the module before this one, which breaks " +
+    "in some presses at the page's sizes.", "open");
+  link("open.lost", "led_to", "open.root_owed", "The rules keep the cube whole where a read is lost, and leave " +
+    "what gives a drained cell its speed.", "open");
 }
 
 // ---- the page's buttons and the white on its water: Boil heats the ice that stands, an even pool is given a push, and froth is worked out from the speeds

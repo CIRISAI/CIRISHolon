@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.open.open.lost.led_to.root_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.open.lost"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.open.root_owed"
+ },
+ "because": "The rules keep the cube whole where a read is lost, and leave what gives a drained cell its speed."
+}

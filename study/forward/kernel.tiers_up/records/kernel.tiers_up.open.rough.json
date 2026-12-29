@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.open.rough",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:09:12+00:00",
+ "says": "Let go, tilted, shoved and heated under pressed air, the water cube's kernel stays whole in all 23 trials with published water to 50,000 atm and with its own to 60,000. Published water under 60,000 atm still breaks in one trial of six. Its table ends at 6.5 GPa.",
+ "about": {
+  "what": "model",
+  "name": "the water cube's kernel under rough handling in pressed air"
+ },
+ "when": "9 and 15 cells a side, faces from 205 to 640 K, 60 to 185 s of the water, through the page's own engine. No amount is refused and no read is lost in the 23, and their ledgers are 0. The kernel's own water stood on the table of tier S6b, which comes into this repository after this tier. Until then its trials cannot be repeated from here. The page still runs on the older module, and its slider for published water goes to 60,000 atm. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/S6C_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6c.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/sheet5.bin"
+   },
+   "how": "published water's table"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.open.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.rule"
+   }
+  }
+ ],
+ "wrong_if": "One of the whole trials, played again on these bytes and tables in the same pieces of time, has an amount refused, or all of the trials of published water under 60,000 atm play to their end.",
+ "numbers": [
+  {
+   "name": "trials whole",
+   "value": "23",
+   "unit": "trials",
+   "out_of": "23"
+  },
+  {
+   "name": "trials of published water under 60,000 atm that stop",
+   "value": "1",
+   "unit": "trials",
+   "out_of": "6"
+  }
+ ],
+ "native": {
+  "id": "S6C_RESULTS.md, FX2",
+  "label": "rough handling"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.open.presses",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T12:09:12+00:00",
+ "says": "Of 272 presses towards 50,000 atm the water cube's kernel breaks none. The module before it breaks 12: ten of 80 at 9 cells a side and two of 32 at 15.",
+ "about": {
+  "what": "model",
+  "name": "the water cube's kernel under air that is pressed towards 50,000 atm"
+ },
+ "when": "Published water at 300 K between six faces of one temperature, 220 to 550 K, to 40 s: ten start pushes a hundredth apart at 5, 7 and 9 cells a side, and four at 15. A press breaks where the kernel refuses an amount or its time stands still. In the gate's two scenes, which stop on the older module at 20.0 s and at 18.5 s, this one plays to 30 s. The older one breaks in one of eight cuts of the first scene's time and in six of eight of the second's. The page's cubes have 9 to 27 cells a side. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7647045510518cac2d34aadd14fe98c82520a6437c9d4f5e2080b6bc4c026508"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/S6C_RESULTS.md"
+   },
+   "how": "the record of the runs"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "699d008fe55fc2117fe80df4f58c0adcf43a64a9e9c72e16d66824c981f67cae"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/presses6c.mjs"
+   },
+   "how": "the program that counts the presses"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "928df00363143b2c396581ee89a923bb91a6031de92a55cd1baa29dbad7261be"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/gate6c.mjs"
+   },
+   "how": "the gate"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6c.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/kernel_s6a.wasm"
+   },
+   "how": "the module before it"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.open.bits"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/presses6c.mjs, run again at 5, 7, 9 and 15 cells a side on these bytes, counts otherwise, or gate6c.mjs finds a scene stopped on this module.",
+ "numbers": [
+  {
+   "name": "presses broken",
+   "value": "0",
+   "unit": "presses",
+   "out_of": "272"
+  },
+  {
+   "name": "by the module before",
+   "value": "12",
+   "unit": "presses",
+   "out_of": "272"
+  }
+ ],
+ "native": {
+  "id": "presses6c.mjs",
+  "label": "the counts"
+ }
+}

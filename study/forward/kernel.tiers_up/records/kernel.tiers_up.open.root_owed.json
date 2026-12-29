@@ -1,0 +1,43 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.open.root_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T12:09:12+00:00",
+ "says": "Does a face that has lost its mass, and keeps only its mass times its speed, end the lost reads that are left in the pressed cube?",
+ "about": {
+  "what": "model",
+  "name": "a cell's face that has lost its mass"
+ },
+ "when": "The beat takes a drained cell's momentum away at its mean speed, and the store holds the speed of its start. What is left stays on nearly no mass, and the water's table gives no state for it. The rest would go to the face that the water went to. Bits would change in calm scenes too. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.lost"
+   },
+   "how": "the reads that are still lost"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e3ed013452100ad86f1279b914c0430e9055a548777fa29c4de36c0aca4855a1"
+    },
+    "at": "CIRISAI/CIRISHolon 6c4f759412385e7750db26fbd05d0495fb46d71f engine/kernel/briefs/OPEN.md"
+   },
+   "how": "what the brief leaves out"
+  }
+ ],
+ "wrong_if": "A record holds the counts of presses6c.mjs on a module with such a face.",
+ "decided_by": "presses6c.mjs at 7, 9 and 15 cells a side on a module with such a face, beside this one, with the ledgers of its gate at 0.",
+ "native": {
+  "id": "OPEN.md, part 1",
+  "label": "the root"
+ }
+}

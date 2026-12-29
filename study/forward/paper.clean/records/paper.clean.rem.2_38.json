@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Remark 2.38 (Thermal gravitons from the first frame)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at a12e2a4f, line 907, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 907, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "a12e2a4f56aad995875c0fdc9ce2a4d3033e6ad5",
+     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 907, {#rem:2.38}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "a12e2a4f56aad995875c0fdc9ce2a4d3033e6ad5",
+     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
      "path": "conformance/unify/END_TO_END_SHORT_2.md",
      "at": "the document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "a12e2a4f56aad995875c0fdc9ce2a4d3033e6ad5",
+     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
      "path": "conformance/omega/FIRST_HEAT2_RESULTS_PART2.md",
      "at": "the document"
     }

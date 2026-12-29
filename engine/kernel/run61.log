@@ -236,3 +236,15 @@ vii-p15- ccsd: 7.21 s, 0.29 GB; 234 done, 80 left, 36 min
 l5-t08- wide: 50.26 s, 0.55 GB; 235 done, 79 left, 36 min
 vii-p15- inner: 8.46 s, 0.16 GB; 236 done, 78 left, 36 min
 vi-t08+ wide: 52 s, 0.55 GB; 237 done, 77 left, 37 min
+vii-t23+ wide: 49.92 s, 0.55 GB; 238 done, 76 left, 37 min
+vii-t24- wide: 48.23 s, 0.55 GB; 239 done, 75 left, 37 min
+vii-p15- limit: 69.59 s, 0.98 GB; 240 done, 74 left, 37 min
+vii-t25+ wide: 50.71 s, 0.55 GB; 241 done, 73 left, 38 min
+vii-t27- wide: 50.4 s, 0.55 GB; 242 done, 72 left, 38 min
+vii-t30+ wide: 53.96 s, 0.55 GB; 243 done, 71 left, 38 min
+vi-t10- wide: 53.44 s, 0.55 GB; 244 done, 70 left, 38 min
+vii-t33+ wide: 53.69 s, 0.55 GB; 245 done, 69 left, 39 min
+l2-t12- wide: 57.7 s, 0.56 GB; 246 done, 68 left, 39 min
+l5-t12+ wide: 57.78 s, 0.55 GB; 247 done, 67 left, 39 min
+vi-t12- wide: 53.23 s, 0.55 GB; 248 done, 66 left, 39 min
+vii-t36+ wide: 52.13 s, 0.55 GB; 249 done, 65 left, 39 min

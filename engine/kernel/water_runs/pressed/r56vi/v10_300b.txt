@@ -1,1 +1,3 @@
 v10_300b: front6, 960 waters, 300 K, 1 GPa, a 6.1999 c 5.712, 4 x 4 x 3 x 2, seed 403, 5 fs, spread, settled 1 ps
+   1.0 ps  walls 1.191 sides NaN GPa  middle 1.2376 layers NaN g/cm3  height 35.798 A  -44.254 kJ/mol  303.2 K  order 0.33 0.58 0.62 0.46 0.38 0.13 0.15 0.15 0.11 0.09  206 s
+   2.0 ps  walls 0.892 sides NaN GPa  middle 1.2484 layers NaN g/cm3  height 35.798 A  -44.814 kJ/mol  300.5 K  order 0.28 0.59 0.62 0.49 0.37 0.12 0.16 0.11 0.06 0.08  233 s

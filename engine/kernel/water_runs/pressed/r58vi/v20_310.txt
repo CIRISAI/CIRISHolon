@@ -1,0 +1,1 @@
+v20_310: front6, 960 waters, 310 K, 2 GPa, a 6.1069 c 5.6263, 4 x 4 x 3 x 2, seed 206, 5 fs, spread, settled 1 ps

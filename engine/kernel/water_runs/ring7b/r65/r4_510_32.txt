@@ -2,3 +2,4 @@ r4_510_32: front, 1176 waters, 510 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 32, a 
 one copy settled: -38.286 kJ/mol, middle 1.5808 g/cm3, 427 s
    1.0 ps  walls 5.029 sides 0.000 GPa  middle 1.5000 layers 0.0000 g/cm3  height 41.037 A  -36.778 kJ/mol  505.0 K  order 0.78 0.90 0.88 0.89 0.80 0.35 0.09 0.11 0.06 0.07  K 14.310  882 s
    2.0 ps  walls 5.034 sides 0.000 GPa  middle 1.5020 layers 0.0000 g/cm3  height 40.720 A  -36.694 kJ/mol  507.1 K  order 0.78 0.88 0.89 0.88 0.75 0.45 0.19 0.09 0.18 0.11  K 14.308  1054 s
+   3.0 ps  walls 5.064 sides 0.000 GPa  middle 1.5099 layers 0.0000 g/cm3  height 40.520 A  -36.495 kJ/mol  505.4 K  order 0.79 0.87 0.87 0.85 0.76 0.37 0.19 0.11 0.08 0.05  K 14.317  1232 s

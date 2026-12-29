@@ -1769,6 +1769,9 @@ results. The melting temperature, the heat of melting and the clock's front on t
 7, the molecule's law from the atom's tier (`engine/kernel/briefs/LAW.md`), is built from the hadron up, a module a
 tier, each equal to its referee by bits with every planted fault caught. The nucleus is a count of the hadron's closed
 sets (S3c, `engine/kernel/S3C_RESULTS.md`): the count is the mass of ten nuclei within 0.78%, and the binding is owed.
+Its weak side turns one word of a nucleon, by the hand read beside the word's corner (S3w,
+`engine/kernel/S3W_RESULTS.md`). A neutron turned is a proton, and its mean life reads 545 s against the measured
+878.4 s: the count's ratio of the two strengths is 31% over the measured one, and the hadron owes it.
 The kernel solves the electrons of one molecule exactly in the declared basis STO-3G (S4e,
 `engine/kernel/S4E_RESULTS.md`), and of two waters at once, the engine's answer at 113 pairs within 1.5e-10 hartree
 (S4p, `engine/kernel/S4P_RESULTS.md`). The law stands on those solves: six columns (S5l,

@@ -1,0 +1,503 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.weak_turn",
+  "name": "the nucleus's weak side: one word of a nucleon turned",
+  "plain": "S3w turns one word of a nucleon. A down of the neutron becomes an up, the three words still close, and what stands is a proton; a charge of −1 leaves. The hand of the turn is read beside the word's corner on the walk and is not declared. By the count of three words the strength of a turn with the spin is −5/3 of the one without, and the electron and the antineutrino leave with the numbers −16, −20 and 80 over 84. Three misses stand. The count's ratio is 31% over the measured −1.2754. The neutron's life reads 545 s against the measured 878.4 s, 38% short. Boron-9's energy is 26% over the measured one. No test reads a measured number.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the last corner read, with its number, its beat and its hand; the set of three words that stands, its charge, the charge that left and its kind; the strengths and moments of a nucleon; the three numbers of how the electron and the antineutrino leave; the energy, the integral `f`, the rate and the life of the last nucleus asked for",
+    "unit_log10_m": -15
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s3w.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "shared_edge",
+      "basis": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "S3's and S3c's fragments and pins are the committed bytes; S3c's own gate on this module is red at its list of exports alone"
+      }
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S3W_RESULTS.md",
+      "quote": "**The kernel turns one word of a neutron, and what stands is a proton.** The neutron is the words 14, 5 and 3."
+    },
+    {
+      "path": "engine/kernel/S3W_RESULTS.md",
+      "quote": "**The hand of the turn is read and not declared.** The read beside a corner is 135 with no `π`, −45 with one, −1 with two and 3 with three."
+    },
+    {
+      "path": "engine/kernel/S3W_RESULTS.md",
+      "quote": "**By the hand rule `A + B` has the measured sign, and by the paper's rule it has the other one.**"
+    },
+    {
+      "path": "engine/kernel/S3W_RESULTS.md",
+      "quote": "**The count's `λ` is 31% over the measured one.** It is −5/3. The measured value is −1.2754 ± 0.0013."
+    },
+    {
+      "path": "engine/kernel/S3W_RESULTS.md",
+      "quote": "**The neutron's life is 38% short.** The kernel reads 545.4 s. The measured life is 878.4 ± 0.5 s."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the weak side's region after a call, whole numbers and f64, with the call's return and the region's digest"
+    },
+    {
+      "id": "hand",
+      "reads": "the whole number read beside a word's corner; its sign is the corner's hand"
+    },
+    {
+      "id": "strengths",
+      "reads": "the strengths of a turn without the spin and with it, the nucleon's norm and the tops of its two moments"
+    },
+    {
+      "id": "leaving",
+      "reads": "the three numbers of how the electron and the antineutrino leave a turned neutron, whole tops over one bottom"
+    },
+    {
+      "id": "fall",
+      "reads": "the integral over the energies of the neutron's fall and of the three mirror nuclei that send a positron"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the 24 whole numbers and the six f64 of the weak side's region, and its digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins3w.json, by holon-kernel-ref's examples/pin3w.rs)",
+            "over": "every call of the brief's seven scripts: 90 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "hand/true_beat",
+      "readers": [
+        {
+          "id": "true_beat",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "at `δ = θ = 10⁻³` is the whole number within 0.01"
+          },
+          "budget": {
+            "quantity": "the whole number read beside a word's corner less the gate's own, the change of the true beat's first number with the momenta and a kept reader's turn, in f64; the largest size over the sixteen words",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "hand"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "strengths/six_orders",
+      "readers": [
+        {
+          "id": "six_orders",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "18, 18, 30; the moments 54 and −36, so the neutron's over the proton's is −2/3"
+          },
+          "budget": {
+            "quantity": "the two strengths of a turn, the state's norm and the tops of the two moments, less the gate's own from a proton summed over the six orders of its three words",
+            "bound": 0,
+            "unit": "count"
+          },
+          "reads": [
+            "strengths"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "leaving/one_sum",
+      "readers": [
+        {
+          "id": "one_sum",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "the tops are −16, −20, 80 over 84; `B − A` is `1 − a` in whole numbers"
+          },
+          "budget": {
+            "quantity": "`B − A` less `1 − a`, by their whole tops over the one bottom, 84",
+            "bound": 0,
+            "unit": "count"
+          },
+          "reads": [
+            "leaving"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "fall/over_the_energy",
+      "readers": [
+        {
+          "id": "over_the_energy",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "the gate's own sum over the energy, 20,000 steps, gives `f` within 10⁻⁶ of itself at the neutron and the three mirrors with a positron"
+          },
+          "budget": {
+            "quantity": "the integral `f` by the kernel's 2,000 steps in the momentum, against the gate's 20,000 steps in the energy, over the latter; the largest size at the neutron and at boron-9, carbon-11 and neon-19",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "fall"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the 24 whole numbers and the six f64 of the weak side's region, and its digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins3w.json, by holon-kernel-ref's examples/pin3w.rs)",
+            "over": "every call of the brief's seven scripts: 90 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "true_beat",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "at `δ = θ = 10⁻³` is the whole number within 0.01"
+          },
+          "budget": {
+            "quantity": "the whole number read beside a word's corner less the gate's own, the change of the true beat's first number with the momenta and a kept reader's turn, in f64; the largest size over the sixteen words",
+            "bound": 0.01,
+            "unit": "absolute"
+          },
+          "reads": [
+            "hand"
+          ]
+        },
+        {
+          "id": "six_orders",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "18, 18, 30; the moments 54 and −36, so the neutron's over the proton's is −2/3"
+          },
+          "budget": {
+            "quantity": "the two strengths of a turn, the state's norm and the tops of the two moments, less the gate's own from a proton summed over the six orders of its three words",
+            "bound": 0,
+            "unit": "count"
+          },
+          "reads": [
+            "strengths"
+          ]
+        },
+        {
+          "id": "one_sum",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "the tops are −16, −20, 80 over 84; `B − A` is `1 − a` in whole numbers"
+          },
+          "budget": {
+            "quantity": "`B − A` less `1 − a`, by their whole tops over the one bottom, 84",
+            "bound": 0,
+            "unit": "count"
+          },
+          "reads": [
+            "leaving"
+          ]
+        },
+        {
+          "id": "over_the_energy",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/WEAK.md",
+            "quote": "the gate's own sum over the energy, 20,000 steps, gives `f` within 10⁻⁶ of itself at the neutron and the three mirrors with a positron"
+          },
+          "budget": {
+            "quantity": "the integral `f` by the kernel's 2,000 steps in the momentum, against the gate's 20,000 steps in the energy, over the latter; the largest size at the neutron and at boron-9, carbon-11 and neon-19",
+            "bound": 1e-06,
+            "unit": "relative"
+          },
+          "reads": [
+            "fall"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S3w on its own module: the sixteen words, the six sets with one word turned, the free neutron and the four mirror nuclei among S3's ten declared rows. A nucleon's three words share one place state, the first order in the contact. The quarks' mixing is not laid. Light's pull is the simple factor x/(1 − e^(−x)), and a mirror's charge is spread evenly in a ball of S3's radius. The brief's seven scripts; the runs of 2026-12-29 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+          },
+          "quote": "equal to the referee's pins at 90 records of seven scripts"
+        },
+        {
+          "gate": "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (pins3w.sha256; S3w 11 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "hand/true_beat",
+        "of": "reader",
+        "reader": "true_beat"
+      },
+      "bound": {
+        "value": 0.0045,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+          },
+          "quote": "135, −45, −1 and 3 by the number of `π`s, within 0.0045 of the gate's second road, the true beat in f64 (bar 0.01)"
+        },
+        {
+          "gate": "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (pins3w.sha256; S3w 11 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "strengths/six_orders",
+        "of": "reader",
+        "reader": "six_orders"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "count"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+          },
+          "quote": "18, 18 and 30, and the moments 54 and −36, by the gate's second road too"
+        },
+        {
+          "gate": "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (pins3w.sha256; S3w 11 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "leaving/one_sum",
+        "of": "reader",
+        "reader": "one_sum"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "count"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+          },
+          "quote": "the tops are −16, −20 and 80 over 84; `B − A` and `1 − a` are both 100 over 84"
+        },
+        {
+          "gate": "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (pins3w.sha256; S3w 11 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "fall/over_the_energy",
+        "of": "reader",
+        "reader": "over_the_energy"
+      },
+      "bound": {
+        "value": 2.6e-09,
+        "unit": "relative"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+          },
+          "quote": "`f` within 2.6·10⁻⁹ of the gate's own sum over the energy at the neutron and 3·10⁻¹³ at the three mirrors with a positron (bar 10⁻⁶)"
+        },
+        {
+          "gate": "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (pins3w.sha256; S3w 11 gates)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants3w.mjs: 25 in the fragment's text, one byte of S3's table and one page of memory; a fault is caught when the test that reads what it breaks is red",
+      "planted": 27,
+      "caught": 27,
+      "evidence": [
+        {
+          "path": "engine/kernel/S3W_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "f65283908f9e67a1ee6ec2008fa1d99a9bff94e8df0cfefbc837859b15deabbb"
+          },
+          "quote": "Planted faults: `node plants3w.mjs`, 27 of 27 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "ratio_by_the_count": {
+      "value": -1.6667,
+      "unit": "the strength with the spin over the one without, −5/3 by the count",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "It is −5/3. The measured value is −1.2754 ± 0.0013."
+      }
+    },
+    "ratio_over_the_measured": {
+      "value": 31,
+      "unit": "% over the measured −1.2754, in size",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "**The count's `λ` is 31% over the measured one.**"
+      }
+    },
+    "neutrons_life": {
+      "value": 545.4,
+      "unit": "s",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "The kernel reads 545.4 s. The measured life is 878.4 ± 0.5 s."
+      }
+    },
+    "life_short_of_the_measured": {
+      "value": 38,
+      "unit": "% short of the measured 878.4 s",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "**The neutron's life is 38% short.** The kernel reads 545.4 s."
+      }
+    },
+    "boron_9_over_the_measured": {
+      "value": 26,
+      "unit": "% over the measured 1.0680 MeV",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "**Boron-9's energy is 26% over**, 1.3431 MeV against 1.0680."
+      }
+    },
+    "sum_of_the_two_spin_numbers": {
+      "value": 0.714,
+      "unit": "`A + B`, 60/84; the measured sum is 0.861",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "The kernel reads 60/84, which is 0.714. The measured sum is 0.861."
+      }
+    },
+    "records_equal_to_the_referee": {
+      "value": 90,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S3W_RESULTS.md",
+        "quote": "equal to the referee's pins at 90 records of seven scripts"
+      }
+    }
+  },
+  "not_claimed": [
+    "That the walk derives Fermi's constant, the neutron's mass over the proton's or a nucleus's radius. They are declared.",
+    "That the sign of `A + B` is foretold. It was measured long before the brief was written.",
+    "A test against a measured number. No test reads one. The measured column stands beside the kernel's in the results and steers nothing.",
+    "A proof of the four numbers of the read. They are counted, and read a second way.",
+    "A mirror nucleus's rate or life. It wants the mirror's spin. That a mirror nucleus holds together is not claimed: boron-9 does not."
+  ],
+  "owed": [
+    "The words' motion in a nucleon, to which the brief lays the 31% of the ratio and with it the 38% of the life. It is the hadron's to derive.",
+    "The quarks' mixing, campaign 135's.",
+    "Light's own correction to the rate, and light's full pull on the electron."
+  ]
+}

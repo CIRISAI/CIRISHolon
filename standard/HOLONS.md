@@ -52,6 +52,7 @@
 | `kernel.water_third` | the kernel's law of water with what a third water adds to its pairs | measured | rung | computed | kernel.water_grown (context), kernel.third_solve (context), kernel.pair_solve (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); fit/reflections: reflections (1e-09 absolute); unseen/left_out: left_out (0.25 relative); sum/every_triple: every_triple (1e-07 absolute); all: referee (exact), reflections (1e-09 absolute), left_out (0.25 relative), every_triple (1e-07 absolute) | bound, realised, 0 bits for referee; bound, realised, 4.8e-15 absolute for reflections; bound, realised, 0.143 relative for left_out; bound, realised, 5.7e-15 absolute for every_triple | holds | `e03964ec34ac1705…` |
 | `kernel.water_walk` | the kernel's window on the folded cube | measured | rung | computed | kernel.water_ground (shared_edge) | state/referee: referee (exact); place/any_address: any_address (exact); excursion/no_trace: no_trace (exact); counts/counts_close: counts_close (0 absolute); step_time/referee_step: referee_step (0.0066732 seconds); all: referee (exact), any_address (exact), no_trace (exact), counts_close (0 absolute), referee_step (0.0066732 seconds) | bound, realised, 0 bits for referee; bound, realised, 0 bits for any_address; bound, realised, 0 bits for no_trace; bound, realised, 0 absolute for counts_close; bound, realised, 0.0009654 seconds for referee_step | holds | `826fdd605303307a…` |
 | `kernel.water_whole` | the kernel's law of water in which the whole liquid answers, near and far | measured | rung | computed | kernel.water_joined (context), kernel.limit_solve (context), kernel.arms_answer (context), kernel.water_looks (context), kernel.wide_solve (context) | state/referee: referee (exact); back/law_five: law_five (exact); reach/whole_sum: whole_sum (3 absolute); unseen/own_walk: own_walk (1.5 relative); all: referee (exact), law_five (exact), whole_sum (3 absolute), own_walk (1.5 relative) | bound, realised, 0 bits for referee; bound, realised, 0 bits for law_five; bound, realised, 1.87 absolute for whole_sum; bound, realised, 1.23 relative for own_walk | holds | `ed98c212d2cbaa9d…` |
+| `kernel.weak_turn` | the nucleus's weak side: one word of a nucleon turned | measured | rung | computed | kernel.nucleus_count (shared_edge) | state/referee: referee (exact); hand/true_beat: true_beat (0.01 absolute); strengths/six_orders: six_orders (0 count); leaving/one_sum: one_sum (0 count); fall/over_the_energy: over_the_energy (1e-06 relative); all: referee (exact), true_beat (0.01 absolute), six_orders (0 count), one_sum (0 count), over_the_energy (1e-06 relative) | bound, realised, 0 bits for referee; bound, realised, 0.0045 absolute for true_beat; bound, realised, 0 count for six_orders; bound, realised, 0 count for one_sum; bound, realised, 2.6e-09 relative for over_the_energy | holds | `c3a8b1bf0967bac7…` |
 | `kernel.wide_solve` | one, two and three waters' electrons, solved in the kernel in a wider space | measured | rung | computed | kernel.third_solve (context), kernel.pair_solve (context), kernel.electron_solve (context), kernel.nucleus_count (context), tiers.chemistry (context) | state/referee: referee (exact); pairs/exact: exact (0.15 absolute); known/hydrogen: hydrogen (1e-09 absolute); molecule/two_starts: two_starts (3.8e-06 absolute); all: referee (exact), exact (0.15 absolute), hydrogen (1e-09 absolute), two_starts (3.8e-06 absolute) | bound, realised, 0 bits for referee; bound, realised, 0.067 absolute for exact; bound, realised, 2.1e-11 absolute for hydrogen; bound, realised, 2.7e-10 absolute for two_starts | holds | `b4cd6ddae0c65cc1…` |
 | `ladder.atoms` | hydrogen, atom by atom | simulated | rung | computed | ladder.nucleus (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `b5e6ce8c5084f27c…` |
 | `ladder.baryon` | below the nucleus: a baryon on a chain | simulated | rung | computed | ladder.sea (shared_edge) | picture/holon_draw: holon_draw (1 px) | none | holds | `4f02d75b8cec14ef…` |
@@ -103,7 +104,7 @@
 | `tiers.fluid_element` | the fluid element | measured | tier | measured | tiers.molecule (function) | staggered_chart/continuity: continuity (0.2 relative); hydrodynamic_block/own_next_state: own_next_state (0.02 relative); all: continuity (0.2 relative), own_next_state (0.02 relative) | closure, realised, 0.18 relative for continuity; price 0.039 ± 0.0073 relative for own_next_state, carried | holds | `cd699def308f2fd3…` |
 | `tiers.fold` | the fold below the atom | measured | recorded | measured | nothing | none | none | holds | `35f73de01e68cc12…` |
 | `tiers.molecule` | the molecule | measured | recorded | measured | tiers.chemistry (function) | none | none | holds | `fb4a8500efe3e252…` |
-| `tiers.nucleus` | the nucleus | declared | input | declared | tiers.fold (context) | none | none | holds | `905ae5f48cf5f3f5…` |
+| `tiers.nucleus` | the nucleus | declared | input | declared | tiers.fold (context) | none | none | holds | `ca67568e534cfa20…` |
 | `twin.alm` | the twin's layer alm | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `2e0e70f2c1fb73f6…` |
 | `twin.arcs` | the twin's layer arcs | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `154dbe3ae00aa670…` |
 | `twin.calibration` | the twin's layer calibration | simulated | rung | computed | nothing | picture/twin_page: twin_page | none | pending | `c4bb714128068ec5…` |
@@ -124,7 +125,7 @@
 | `twin.wm_presence` | the twin's layer wm-presence | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `765bc7d82f930a2a…` |
 | `twin.wm_uneven` | the twin's layer wm-uneven | catalogue | rung | static | nothing | picture/twin_page: twin_page | none | holds | `1dbf8a4e8d2f2d09…` |
 
-119 declarations: 6 catalogue, 4 declared, 2 illustration, 63 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
+120 declarations: 6 catalogue, 4 declared, 2 illustration, 64 measured, 43 simulated, 1 wager, and 4 statements that are not declarations of a holon (cuts and stakes).
 
 ## Reads
 
@@ -378,6 +379,12 @@
 | `kernel.water_whole` | reach/whole_sum | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | whole_sum | none | single |
 | `kernel.water_whole` | unseen/own_walk | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | own_walk | none | single |
 | `kernel.water_whole` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, law_five, whole_sum, own_walk | not_stated | not_measured |
+| `kernel.weak_turn` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
+| `kernel.weak_turn` | hand/true_beat | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | true_beat | none | single |
+| `kernel.weak_turn` | strengths/six_orders | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | six_orders | none | single |
+| `kernel.weak_turn` | leaving/one_sum | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | one_sum | none | single |
+| `kernel.weak_turn` | fall/over_the_energy | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | over_the_energy | none | single |
+| `kernel.weak_turn` | all | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee, true_beat, six_orders, one_sum, over_the_energy | not_stated | not_measured |
 | `kernel.wide_solve` | state/referee | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | referee | none | single |
 | `kernel.wide_solve` | pairs/exact | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | exact | none | single |
 | `kernel.wide_solve` | known/hydrogen | ours | `0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98` | hydrogen | none | single |
@@ -545,6 +552,9 @@
 - `kernel.water_whole`: The arms' answers of the liquid's own pairs and triples, as the second edition of the map.
 - `kernel.water_whole`: The wider space's word on the triples (briefs/DEEP.md).
 - `kernel.water_whole`: The row of RUNS.md under this law with the count of the nuclei's motion, and the cube's sheet from it.
+- `kernel.weak_turn`: The words' motion in a nucleon, to which the brief lays the 31% of the ratio and with it the 38% of the life. It is the hadron's to derive.
+- `kernel.weak_turn`: The quarks' mixing, campaign 135's.
+- `kernel.weak_turn`: Light's own correction to the rate, and light's full pull on the electron.
 - `kernel.wide_solve`: The space's own limit: the bond still gains 3.64 kJ/mol from its neighbour's functions.
 - `kernel.wide_solve`: The law of the step formed from these pairs and thirds (briefs/JOINED.md).
 - `kernel.wide_solve`: Functions of the kernel's own, handed up by its atoms.

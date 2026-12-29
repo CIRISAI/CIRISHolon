@@ -633,6 +633,19 @@ cargo run -q --release -p holon-kernel-ref --example pin3c 2>/dev/null >/dev/nul
   && ok "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)" \
   || no "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3c; cd kernel; sha256sum -c pins3c.sha256; node gate3c.mjs)"
 
+# S3w (2026-12-29, build mode; kernel/briefs/WEAK.md): the nucleus's weak side, one word of a nucleon turned: which
+# words turn, with which hand, what is left, and how fast. A build, with no stake (CLAUDE.md, "How a build runs";
+# kernel/S3W_RESULTS.md; standard/registry/kernel.weak_turn.json). The referee's W0 is in the holon-kernel-ref tests
+# above. pin3w writes pins3w.json again; pins3w.sha256 holds it, S3's two fragments, S3c's, both tiers' pins, this
+# tier's own two fragments and the module, kernel_s3w.wasm, which kernel/build_s3w.sh builds from them. gate3w.mjs
+# reads W1 to W11, S3c's own gate on this module among them. No test reads a measured number.
+cargo run -q --release -p holon-kernel-ref --example pin3w 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins3w.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate3w.mjs 2>/dev/null | grep -q '^S3w kernel gates: 11/11 (90 records)$'); } \
+  && ok "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (pins3w.sha256; S3w 11 gates)" \
+  || no "the kernel, S3w: the committed kernel_s3w.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3w; cd kernel; sha256sum -c pins3w.sha256; node gate3w.mjs)"
+
 # S4e (2026-12-25, build mode; kernel/briefs/EXACT.md): a molecule's electrons solved in the kernel, all at once and
 # with nothing dropped, in the declared basis STO-3G: any molecule of S3's ten nuclei with ten orbitals or fewer, and
 # from it water's shape and charge. A build, with no stake (kernel/S4E_RESULTS.md). The referee's X0, against the

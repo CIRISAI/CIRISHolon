@@ -9,3 +9,4 @@ exit 0 after 15 s, 15 s of processor: scenes/own_18_sc.txt
 exit 0 after 11 s, 11 s of processor: scenes/own_15_triple.txt
 exit 0 after 138 s, 128 s of processor: falls_own.txt
 exit 0 after 80 s: dives/ice6_own_phone.txt
+exit 0 after 183 s, 183 s of processor: plants_rest_1.txt

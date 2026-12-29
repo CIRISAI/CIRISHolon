@@ -263,3 +263,6 @@ l5-p18 step: 419.4 s, 3.16 GB; 261 done, 38 left, 80 min
 vii-p19 step: 391.12 s, 3.16 GB; 262 done, 37 left, 80 min
 vii-t32 deep: 277.18 s, 1.27 GB; 263 done, 36 left, 82 min
 l2-t13 deep: 267.04 s, 1.27 GB; 264 done, 35 left, 85 min
+vii-p21 step: 355.32 s, 3.16 GB; 265 done, 34 left, 85 min
+l2-p25 step: 354.26 s, 3.16 GB; 266 done, 33 left, 86 min
+l5-p25 step: 352.75 s, 3.16 GB; 267 done, 32 left, 88 min

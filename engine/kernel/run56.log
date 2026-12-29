@@ -254,3 +254,5 @@ l2-t11+ wide: 47.65 s, 0.55 GB; 252 done, 67 left, 36 min
 l5-t10- wide: 54.05 s, 0.55 GB; 253 done, 66 left, 36 min
 vi-t11+ wide: 48.69 s, 0.55 GB; 254 done, 65 left, 36 min
 vii-t34- wide: 42.18 s, 0.54 GB; 255 done, 64 left, 36 min
+vii-t03 deep: 204.39 s, 1.27 GB; 256 done, 63 left, 39 min
+vii-t06 deep: 222.55 s, 1.27 GB; 257 done, 62 left, 40 min

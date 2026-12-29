@@ -1,0 +1,146 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.shown.picture",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T01:44:13+00:00",
+ "says": "The water cube page's picture runs evenly while the kernel's own water sloshes. Asked for 5 times real time, it runs at 5.0 throughout, where the page that drew each new state of the engine ran at 3.5 to 7.1.",
+ "about": {
+  "what": "instrument",
+  "name": "how the water cube page's picture follows its engine, by the module holon-draw-fluid"
+ },
+ "when": "The speeds are the water's time on the screen over each tenth of a second, in Chromium on one machine of four processors with the drawing held, at 15 cells a side. Asked for 20 times, which that machine does not reach, the picture runs at 12.1 to 19.9 against 6.1 to 57.3 before. On a recorded slosh the picture stands up to 0.73 s of the clock behind the engine, and up to 1.01 s with the machine taken three times slower; the numbers beside it are the engine's newest. A leaning plane of water is drawn 0.006 of a place off and 0.10° off its slope, root mean square, where the picture before stood 1.38 places and 19.7° off; a place is one of the picture's 64 a side. The module is built from Rust, and in the browser's form it draws the 8 test pictures of the native build by bits. It changes no number of the engine. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "94a87693554aef5f1af369e35e89ca43fff3ced07eb76ab8b422f21ee109f69f"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/water_runs/page/shots/even.txt"
+   },
+   "how": "the log of the speeds, before and now"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "979e0cda281d99a0af60d803d51073a64d4efea11d511a3d95fa74ed14f9a56e"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/crates/holon-draw-fluid/README.md"
+   },
+   "how": "the module's record"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "11403d9b0c9123d6bb26966350a404a4d942beb0e1b8609d708e9beb1fe0e052"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/crates/holon-draw-fluid/tests/smooth.rs"
+   },
+   "how": "its tests"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0ef103db4991b6e2d1df59b53ce08c06d5d406ae5cff732acbcac5bd90d6a312"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a docs/water-cube/holon_draw_fluid.wasm"
+   },
+   "how": "the module"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "fa25a63c6463834de0938b8f99b68535554222ce3954acd346b669d61b658b06"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d710693d8c71ea23a8bea0c96012fe1d5efad2b7fbae36ed81f747c7b3e35aa"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/shown_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  }
+ ],
+ "wrong_if": "The page, sloshed at 5 times real time on a machine that can reach it, shows the water's time at a speed more than 5% off, or the module draws one of the test pictures otherwise than the native build.",
+ "numbers": [
+  {
+   "name": "least speed at 5 times, now",
+   "value": "5.0",
+   "unit": "times real"
+  },
+  {
+   "name": "most speed at 5 times, now",
+   "value": "5.0",
+   "unit": "times real"
+  },
+  {
+   "name": "least speed at 5 times, before",
+   "value": "3.5",
+   "unit": "times real"
+  },
+  {
+   "name": "most speed at 5 times, before",
+   "value": "7.1",
+   "unit": "times real"
+  },
+  {
+   "name": "a leaning plane off its place",
+   "value": "0.006",
+   "unit": "places"
+  },
+  {
+   "name": "a leaning plane off its slope",
+   "value": "0.10",
+   "unit": "degrees"
+  },
+  {
+   "name": "lines of the page's check on the module",
+   "value": "7",
+   "unit": "lines",
+   "out_of": "7"
+  }
+ ],
+ "native": {
+  "id": "holon-draw-fluid",
+  "label": "the smooth picture"
+ }
+}

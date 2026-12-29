@@ -1,0 +1,142 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.shown.falls",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T01:44:13+00:00",
+ "says": "When the water cube page's cube is tilted, the kernel's own ice falls on a wall and stays ice. On the page's table, which ends at 1,000 MPa, no cell packs past 932 kg/m³. On the run's own sheet, which ends at 100 MPa, a cell packs to 6,131 kg/m³ in the same fall.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own ice in the page's cube when it falls on a wall"
+ },
+ "when": "The ice stands at 205 K under 691 atm of air at one gravity, 9 cells a side, and the cube is tilted by 60° at once and run for 24 s. Both tables are built from the same readings and differ in their end alone: each of the 140 numbers that the builder writes of the two is the same to one part in 100 million. In the hardest falls that the page's controls were found to make, over 200 s at 15 cells a side, the water met 253 MPa and stayed 100% ice. 38 reads found no state there, 37 of them in cells that held under 1 kg/m³ and none in a cell pressed past 112 MPa, and each such cell kept the state it had. The walks behind the table read up to 213 MPa. Past that the table is the function that was fitted to them, carried on, and no walk checks it. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "a5ee92b34b70fb31a1fa70c820d449c86c2aa0cf6e99ef837ff67ff715e334e8"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/live5h/falls.mjs"
+   },
+   "how": "the program of the falls"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "e3fc50b74ec27b2cdefb714736b554ef75450cd1854505948694b82db4808190"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/water_runs/page/shots/falls.txt"
+   },
+   "how": "its log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "099f62462f0cf31e5b8668d80b5dc013e4e386c79ccb690fac7ea6699f9b0d70"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a docs/water-cube/sheet5v.bin"
+   },
+   "how": "the page's table"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d8ce7e6771334fdb37e4617b1668a635b42ea49d74289fd67e5a75eb6513ed32"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/live5h/own/readings.json"
+   },
+   "how": "the readings that it is built from"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "d050820eb70a1d3e2696dd126d3110502ba3ce84ca8f0aa0fd9bd883f641f2e5"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/water_runs/sheet/final/out/sheet5v.bin"
+   },
+   "how": "the run's sheet"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d710693d8c71ea23a8bea0c96012fe1d5efad2b7fbae36ed81f747c7b3e35aa"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/shown_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.shown.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the sheet of the kernel's own water"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/falls.mjs, run again on these files, finds a cell more than 5% over the weight of the ice at rest, or a read that finds no state on the page's table in the check's fall.",
+ "numbers": [
+  {
+   "name": "the page's table ends at",
+   "value": "1000",
+   "unit": "MPa"
+  },
+  {
+   "name": "the heaviest cell on it",
+   "value": "932",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the heaviest cell on the run's sheet",
+   "value": "6131",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "the hardest fall found",
+   "value": "253",
+   "unit": "MPa"
+  },
+  {
+   "name": "the walks behind the table read up to",
+   "value": "213",
+   "unit": "MPa"
+  }
+ ],
+ "native": {
+  "id": "live5h/falls.mjs",
+  "label": "the falls"
+ }
+}

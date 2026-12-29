@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.shown.shown.falls.qualifies.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.shown.falls"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.page.two_waters"
+ },
+ "because": "The page's own table is no longer the run's sheet byte for byte: it is built from the same readings and carried further, so that a fall does not leave it."
+}

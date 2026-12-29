@@ -1,0 +1,57 @@
+{
+ "how": "this maker's own reading of the page's files and logs: the two builds of the own water's table beside each other, the falls, the picture's pace in a browser before and after, and the planted faults",
+ "table": {
+  "file": "docs/water-cube/sheet5v.bin",
+  "sha256": "099f62462f0cf31e5b8668d80b5dc013e4e386c79ccb690fac7ea6699f9b0d70",
+  "ends_at_MPa": 1000,
+  "the_run_s_ends_at_MPa": 100,
+  "numbers_compared": 140,
+  "farthest_apart": 5.2e-15,
+  "walks_read_to_MPa": 213
+ },
+ "the_check_s_fall": {
+  "on_the_page_s_table": {
+   "ice_percent": 100,
+   "heaviest_kg_m3": 932,
+   "reads_off": 0
+  },
+  "on_the_run_s_sheet": {
+   "ice_percent": 100,
+   "heaviest_kg_m3": 6131,
+   "reads_off": 6020
+  }
+ },
+ "the_hardest_falls": {
+  "seconds": 200,
+  "ice_percent": 100,
+  "heaviest_kg_m3": 948,
+  "at_most_MPa": 253,
+  "reads_off": 38,
+  "of_them_in_cells_under_1_kg_m3": 37,
+  "and_in_cells_pressed_to_at_most_MPa": 112
+ },
+ "pace_shown": {
+  "at_5": {
+   "before": [
+    3.5,
+    7.1
+   ],
+   "now": [
+    5,
+    5
+   ]
+  },
+  "at_20": {
+   "before": [
+    6.1,
+    57.3
+   ],
+   "now": [
+    12.1,
+    19.9
+   ]
+  }
+ },
+ "faults": 52,
+ "day": "2026-12-29"
+}

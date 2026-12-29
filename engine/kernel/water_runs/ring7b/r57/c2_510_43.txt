@@ -1,0 +1,1 @@
+c2_510_43: front, 1176 waters, 510 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 43, 2.5 fs, classical, settled 1 ps

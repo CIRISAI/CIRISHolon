@@ -1,0 +1,1 @@
+vi6_300_2.6_2: vi, 960 waters, 300 K, 2.6 GPa, a 6.0117 c 5.5387, 4 x 4 x 3 x 2, seed 560, 5 fs, spread, settled 1.5 ps

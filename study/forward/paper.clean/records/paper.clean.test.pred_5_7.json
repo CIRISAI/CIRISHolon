@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.7 (Primordial gravitational waves)"
  },
- "when": "WHAT: the value r below 10^-6 (the prediction that can be tested); the first frame's computed value is 4.8 × 10^-73: no primordial B-modes at any reachable level (freedom: none (a hot first frame, computed on the engine)). CONFIRMS: the deciding result agrees with r below 10^-6 (the prediction that can be tested); the first frame's computed value is 4.8 × 10^-73: no primordial B-modes at any reachable level, short of every kill below. KILLS: a detection, against the frame's start as written. DECIDED BY: LiteBIRD, CMB-S4. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at a12e2a4f, line 1590; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value r below 10^-6 (the prediction that can be tested); the first frame's computed value is 4.8 × 10^-73: no primordial B-modes at any reachable level (freedom: none (a hot first frame, computed on the engine)). CONFIRMS: the deciding result agrees with r below 10^-6 (the prediction that can be tested); the first frame's computed value is 4.8 × 10^-73: no primordial B-modes at any reachable level, short of every kill below. KILLS: a detection, against the frame's start as written. DECIDED BY: LiteBIRD, CMB-S4. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1591; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "a12e2a4f56aad995875c0fdc9ce2a4d3033e6ad5",
+     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1590, {#pred:5.7}"
+     "at": "line 1591, {#pred:5.7}"
     }
    },
    "how": "the paper states the result and the test that decides it (Prediction 5.7)"

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Identification 3.12 (Light is in the first band)"
  },
- "when": "WHAT: the gapless transverse pole. CONFIRMS: a gapless transverse pole in the beat's first band. KILLS: no gapless transverse pole in the beat's first band (light's pole gapped, or outside the band). DECIDED BY: the gapless transverse pole. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at a12e2a4f, line 1017; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
+ "when": "WHAT: the gapless transverse pole. CONFIRMS: a gapless transverse pole in the beat's first band. KILLS: no gapless transverse pole in the beat's first band (light's pole gapped, or outside the band). DECIDED BY: the gapless transverse pole. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1017; written 2026-12-19 by code (make_records.mjs) from the paper's words; CONFIRMS read by hand from the test's words, KILLS the paper's own Killed by line.",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "a12e2a4f56aad995875c0fdc9ce2a4d3033e6ad5",
+     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1017, {#id:3.12}"
     }

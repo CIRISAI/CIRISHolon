@@ -1,0 +1,4 @@
+press bh_470_41 front 470 5.07 16 3.305 7 12 41 --settle 1 --mode bare --tau 2.5
+press bh_480_42 front 480 5.07 16 3.305 7 12 42 --settle 1 --mode bare --tau 2.5
+press bh_490_41 front 490 5.07 16 3.305 7 12 41 --settle 1 --mode bare --tau 2.5
+press bh_500_42 front 500 5.07 16 3.305 7 12 42 --settle 1 --mode bare --tau 2.5

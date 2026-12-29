@@ -1,2 +1,4 @@
 r4_500_31: front, 1176 waters, 500 K, 5.07 GPa, a 3.305, 7 x 7 x 12, seed 31, a ring of 4 copies, masses over 1, settled 1 ps as one copy and 2 ps as a ring
 one copy settled: -38.071 kJ/mol, middle 1.5935 g/cm3, 320 s
+   1.0 ps  walls 5.057 sides 0.000 GPa  middle 1.5151 layers 0.0000 g/cm3  height 40.966 A  -36.744 kJ/mol  498.5 K  order 0.79 0.85 0.90 0.89 0.79 0.22 0.20 0.15 0.14 0.09  K 14.101  639 s
+   2.0 ps  walls 5.066 sides 0.000 GPa  middle 1.4904 layers 0.0000 g/cm3  height 40.901 A  -36.726 kJ/mol  494.7 K  order 0.80 0.89 0.89 0.88 0.79 0.38 0.09 0.19 0.15 0.03  K 14.079  740 s

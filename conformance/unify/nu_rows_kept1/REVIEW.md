@@ -69,3 +69,41 @@ Not checked:
 Numerical checks: one Node script. It made the beat and frame matrices at the rows and images with no reader in them, frame speeds and cosines on the 32-grid, and the bars' arithmetic. No reader's record was made at any angle, no take, and no kernel, host or instrument was run. No sealed file was opened. No check was at the staked point.
 
 Freeze after these fixes.
+
+## The mend (one pass, 2026-12-29), on the same draft
+
+Every finding was checked against the draft and the sources it cites before its fix was applied. Finding 2's counts were made
+again with a script that holds no reader: on the 32-grid, sixteen momenta at each of the four pairs of frame speed
+(`+-1/sqrt 3`) and frame cosine (`+-1/2`). No staked read was made.
+
+1. Applied. Section 5 states that a gate red at any momentum, a row's own or an image, stops S, and on any block T; CA, CW, CR
+   and CT are NOT-READ exactly when S or T is, so no line of C is NOT-READ by itself. Line M's NOT-READ row reads "S, T, CA or
+   CT is NOT-READ". The prereview's `read: yes/no` is replaced by NOT-READ among the answers of CA and CT (64 outcomes, one
+   branch each). G-TABLE takes the NOT-READ inputs and V.
+2. Applied in its first form. "Every momentum of its speed" is replaced by "every one of its four images" in the header, the
+   stake block, sections 0, 1, 3, 5, 6, 10 and 11 and the prereview. Section 3 gains "What the images leave", with the counts.
+   The other momenta are not staked: they stay owed, and `CAMPAIGNS.md`'s line is paid at the images.
+3. Applied. ROW-KILL is "this stake's form" of the kill line; the paper's words are quoted as naming the five momenta, and
+   AGAINST-TABLE is reported as meeting them whatever M is (section 6, the kills, section 12). This adds to what the research
+   lead ruled and is set before them at the freeze.
+4. Applied, and one step past the fix as written: `D1 > z1` is asked of every branch of M that states something from the take,
+   ROW-KILL, ROW-TABLE, ROW-OFF and ROW-SPLIT; ROW-CONTROL fires at `D1 <= z1` with CA whole; ROW-PARTS, which uses no take,
+   fires whatever `D1` is. The kills paragraph is limited to `D1 < -z1`. G-TABLE gains the plant "`D1` within its bar under
+   ROW-KILL".
+5. Applied as written, in ROW-TABLE.
+6. Applied: column five's head, the paragraph under the table, section 3's weak-bit sentence, section 11 (m) and section 12 (1).
+7. Applied as written, in section 11 (l).
+8. Applied.
+9. Applied: G-HOP has two plants, each on a named block; G-SERIES runs on the blocks `(pi/4, 0)` and `(0, pi/4)`.
+10. Applied: the bar is printed as `7.294e-11`.
+11. Applied to the labels: each size is "over its own bar". The numbers are unchanged.
+12. Applied in both places.
+13. Applied.
+14. Applied: the header, `status:` and section 12 (3) say two reviews; this file is the second review's record. The first
+    review's record is not in this tree.
+
+Found in the pass, outside the fourteen: section 4 printed `z_R = 3000 eps` as `6.662e-13`; it is `6.661e-13`. The paragraph
+"Named beside, deciding nothing" was brought to the paper's wording as landed on 29 December (commit `c9d9d45c0`), which names
+each take's member by its momentum.
+
+After the mend `prereview_check.py` prints PASSED and `prereg_audit.py` ADMITTED. The mend is unreviewed.

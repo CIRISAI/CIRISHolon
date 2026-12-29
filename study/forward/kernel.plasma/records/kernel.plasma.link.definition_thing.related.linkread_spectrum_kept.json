@@ -2,7 +2,7 @@
  "spec": "ciris/study/0",
  "type": "link",
  "id": "kernel.plasma.link.definition_thing.related.linkread_spectrum_kept",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "author": "CIRISHolon forward study, Claude",
  "from": {
   "record": "kernel.plasma.definition.thing"
  },

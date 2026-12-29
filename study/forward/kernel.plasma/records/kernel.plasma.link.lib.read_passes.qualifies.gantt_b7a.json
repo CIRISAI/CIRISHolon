@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.read_passes.qualifies.gantt_b7a",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.read_passes"
+ },
+ "relation": "qualifies",
+ "to": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b0723690f0576d9de0c4c1f0a2d82c28b28fb565",
+   "path": "GANTT.md",
+   "at": "line 163, B7a"
+  }
+ },
+ "because": "The older asks for the transformation \"in Lean, extending `LinkRead`\", and says that file \"holds only that a pure gauge leaves the read's turn unchanged\". The newer has a read built of hops \"with the links' angles on the read's own hops\", at any number of walkers, where its share passes; no theorem takes `LinkRead`'s finite matrices to the walk. Which rule the walk takes stays open, so B7a is not closed. The line is the research lead's to change. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+}

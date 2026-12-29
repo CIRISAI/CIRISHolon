@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url)), rec = join(here, "records"), forward = dirname(here);
 const STUDY = process.env.STUDY || "/Users/macmini/CIRISStudy";
 const COMMIT = "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147";
-const AUTHOR = "CIRISHolon forward study, Claude Fable 5.2", P = "kernel.plasma.";
+const AUTHOR = "CIRISHolon forward study, Claude", P = "kernel.plasma.";
 const TAG = " The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked.";
 const TAGP = " The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked.";
 const R = (id) => ({ record: id }), N = (id) => R(P + id);

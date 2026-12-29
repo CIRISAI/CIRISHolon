@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.read_passes",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "A walker's read built of hops, the value less a share of twice its turn, with the links' angles on the read's own hops, passes the local transformation at any number of walkers, where its share passes the walkers' turns.",
+ "about": {
+  "what": "model",
+  "name": "LinkCrew.read_passes"
+ },
+ "when": "Exact, on the infinite grid and on a torus of every side, for every hop of the read and in every field on the links. With the links' own field in the amplitude such a read commutes with every number read off the walkers' Gauss function that its share passes (LinkCrew.crewFluxRead_mul). For one walker on the grid twice its turn is LinkTurn's (LinkTime.solo_twice), and the read with its share is LinkJoin.linkShare (LinkTime.solo_share). Every beat made of moves that pass, this read among them, passes (LinkCrew.moves_gauge). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 68, row L24"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkCrew.lean",
+     "at": "read_passes, line 437"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkCrew.read_passes"
+ }
+}

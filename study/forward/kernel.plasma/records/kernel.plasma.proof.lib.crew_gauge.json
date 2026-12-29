@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.crew_gauge",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "Any number of walkers, each with a word that carries a whole-number charge, in one field of angles on the links: under every rule where they stand that leaves the words as they are and passes complex numbers, the walk of the transformed walkers in the transformed links is the transformed walk.",
+ "about": {
+  "what": "model",
+  "name": "LinkCrew.crew_gauge_words"
+ },
+ "when": "Exact, on the infinite grid and on a torus of every side, for any number of walkers at one site, any list of hops and charges that act by the numbers of a character. The rule's strength and its dependence on the places and on the words are free. ENCOUNTER-1's pair is the crew of two (LinkCrew.pair_is_crew). In general a rule passes exactly when it commutes with the angles that are equal for walkers on one site (LinkCrew.crewRule_covariant_iff). Which rule the walk takes is A9b's question. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 68, row L24"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkCrew.lean",
+     "at": "crew_gauge_words, line 687"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkCrew.crew_gauge_words"
+ }
+}

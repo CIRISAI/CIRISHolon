@@ -2,7 +2,7 @@
  "spec": "ciris/study/0",
  "type": "link",
  "id": "kernel.plasma.link.punctured_torus_s3.led_to.second_instrument",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "author": "CIRISHolon forward study, Claude",
  "from": {
   "record": "conformance.gravity.punctured_torus.s3"
  },

@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.sea_period",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "For the beat of RCA-GAUGE-CONE-1's amendment 1, the second differences in the twist of the filled sea's energy sum to zero over one period, 2 pi / n on a torus of side n, along every axis, at every strength of its encounter, for every number of steps and about every start.",
+ "about": {
+  "what": "model",
+  "name": "LinkSea.rcaSea_differences"
+ },
+ "when": "Exact, with no smoothness asked. The energy has that period (LinkSea.rcaSea_period) and the sum telescopes, so what it says of the energy is the period. The second derivative averages to zero where the energy is smooth (LinkSea.sea_curvature_average_zero); on this beat a level is on the cut at half the period on side 6 (LinkSea.rca_cut_at_half_period). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 66, row L22"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkSea.lean",
+     "at": "rcaSea_differences, line 2107"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkSea.rcaSea_differences"
+ }
+}

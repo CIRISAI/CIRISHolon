@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.crew_gauss.related.gantt_a10",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.crew_gauss"
+ },
+ "relation": "related",
+ "to": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b0723690f0576d9de0c4c1f0a2d82c28b28fb565",
+   "path": "GANTT.md",
+   "at": "line 135, A10"
+  }
+ },
+ "because": "The older: \"Decide whether an encounter acts on the copy index or changes a charge.\" The newer decides neither. It is the test for a rule that changes a charge: it commutes with the constraint \"exactly when it keeps the charge held at each site\". A rule that acts on the copies and leaves the words as they are has none to pass (LinkCrew.wordwise_commutes). The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.frozen_beat.related.a9b_thing",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.frozen_beat"
+ },
+ "relation": "related",
+ "to": {
+  "record": "found.a9b.encounter.thing"
+ },
+ "because": "The older's walkers are on \"Z_3^3 (periodic), spin one half, one word, labelled, each with its own reader bit\", and its beat of two is pairBeat. The newer: that matrix \"on each word's state\" is LinkMeet's walk on the torus of side 3 with no field on the links, so what LinkMeet proves there with a field on the links is about the older's beat with a field put on its box's links. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+}

@@ -2,7 +2,7 @@
  "spec": "ciris/study/0",
  "type": "link",
  "id": "kernel.plasma.link.lib.torus_step.replaces.torus_step",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "author": "CIRISHolon forward study, Claude",
  "from": {
   "record": "kernel.plasma.proof.lib.torus_step"
  },

@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.crew_gauss",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "A linear rule where any number of walkers stand, over finitely many words, commutes with the multiplication by every number read off their Gauss constraint exactly when it keeps the charge held at each site.",
+ "about": {
+  "what": "model",
+  "name": "LinkCrew.crewFluxRule_commutes_iff"
+ },
+ "when": "Both directions, with the links' own field in the amplitude, on the infinite grid and on a torus of every side, for charges in any additive group. A hand-over of two walkers' words at one site, where one table of charges serves every walker, is such a rule (LinkCrew.handover_keepsHeld). For whole-number charges it then passes the local transformation too (LinkCrew.keepsHeld_keepsCrew). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 68, row L24"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkCrew.lean",
+     "at": "crewFluxRule_commutes_iff, line 807"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkCrew.crewFluxRule_commutes_iff"
+ }
+}

@@ -2,7 +2,7 @@
  "spec": "ciris/study/0",
  "type": "statement",
  "id": "kernel.plasma.proof.lib.ramp_dress_period",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "author": "CIRISHolon forward study, Claude",
  "held": "reported",
  "kind": "proof",
  "field": "nature",
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "52a080ac6cba8a326e0f81effa57b84c13636fe1",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
      "path": "engine/kernel/briefs/CHARGE.md",
-     "at": "line 74, the brief stands on it here"
+     "at": "line 73, the brief stands on it here"
     }
    }
   },
@@ -31,9 +31,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "a15f88234a19060a8c7fd22ff30e715f1f7e1694",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
      "path": "lean/CIRISHolon/LinkField.lean",
-     "at": "ramp_dress_period, line 707"
+     "at": "ramp_dress_period, line 726"
     }
    }
   }

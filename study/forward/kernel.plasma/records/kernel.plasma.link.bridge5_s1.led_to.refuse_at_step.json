@@ -2,7 +2,7 @@
  "spec": "ciris/study/0",
  "type": "link",
  "id": "kernel.plasma.link.bridge5_s1.led_to.refuse_at_step",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "author": "CIRISHolon forward study, Claude",
  "from": {
   "record": "conformance.gravity.bridge5.s1"
  },

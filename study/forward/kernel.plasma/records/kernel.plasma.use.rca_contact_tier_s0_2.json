@@ -2,7 +2,7 @@
  "spec": "ciris/study/0",
  "type": "use",
  "id": "kernel.plasma.use.rca_contact_tier_s0_2",
- "author": "CIRISHolon forward study, Claude Fable 5.2",
+ "author": "CIRISHolon forward study, Claude",
  "statement": {
   "record": "conformance.unify.rca_contact_tier.s0_2"
  },

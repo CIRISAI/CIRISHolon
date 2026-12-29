@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.kind_levels",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "For any number of alike walkers with one table of charges that all hop at every sub-step, under a rule that passes their turns, the levels of each kind of state that an exchange of walkers tells apart are the same in a field on the links and in that field with the change of a site function added.",
+ "about": {
+  "what": "model",
+  "name": "LinkCrew.kindLevels_gauge"
+ },
+ "when": "Exact, on the infinite grid and on a torus of every side, for whole-number charges. On a torus of side n those levels are also left by a field along its own axis that sums to zero round the side (LinkCrew.kindLevels_lengthwise) and by one period of the twist (LinkCrew.kindLevels_twist). Under a rule that treats them alike and passes complex numbers the walk keeps each kind (LinkCrew.kind_kept). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 68, row L24"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkCrew.lean",
+     "at": "kindLevels_gauge, line 1376"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkCrew.kindLevels_gauge"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.gapped_sea",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "On the torus of side N = 2n, the sea of the beat of two hops of n along one axis with one rotation by m between them has the curvature -N^5 cos m / |sin m| in the twist at twist zero, the twist along that axis, and that curvature integrates to zero over one period of the twist.",
+ "about": {
+  "what": "model",
+  "name": "LinkSea.gapped_sea_curvature"
+ },
+ "when": "Exact, for sin m not zero, where no level is at 0 or at pi at any twist. It is a small beat chosen for its closed form and not the run's. A site it is -N^2 cos m / |sin m| at twist zero. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 66, row L22"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkSea.lean",
+     "at": "gapped_sea_curvature, line 1803"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkSea.gapped_sea_curvature"
+ }
+}

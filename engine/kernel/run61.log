@@ -280,3 +280,7 @@ l5-p20 step: 337.54 s, 3.16 GB; 278 done, 36 left, 81 min
 l2-p21 step: 341.95 s, 3.15 GB; 279 done, 35 left, 82 min
 l2-p26 step: 339.54 s, 3.16 GB; 280 done, 34 left, 82 min
 l2-t14 deep: 258.43 s, 1.27 GB; 281 done, 33 left, 84 min
+l5-t13 deep: 252.14 s, 1.27 GB; 282 done, 32 left, 86 min
+l5-p26 step: 343.39 s, 3.16 GB; 283 done, 31 left, 87 min
+vi-p24 step: 344.39 s, 3.16 GB; 284 done, 30 left, 88 min
+vi-t12 deep: 259.97 s, 1.27 GB; 285 done, 29 left, 88 min

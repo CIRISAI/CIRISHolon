@@ -9,7 +9,8 @@ real water and the kernel's own, and draws the one the switch names.
   `waters.js`, the sheets, the kernel, the picture, the zoom and the molecules. The same page runs unpacked from a
   server that serves `docs/water-cube`.
 - **Check the page:** `node browser.cjs OUT.html DIR` or `node browser.cjs URL DIR`, in Chromium at a phone's and a
-  desktop's size and, for a file, in a frame that refuses workers. It writes pictures into `DIR`, as JPEG, or as PNG with
+  desktop's size, on a phone whose frames grow slow after three hard drags, and, for a file, in a frame that refuses
+  workers. It writes pictures into `DIR`, as JPEG, or as PNG with
   `PICTURES=png`.
 - **The kernel's own water, in the page.** Its sliders' ends, its scenes' steps and every word on it are made from
   `docs/water-cube/waters.js`, which `waters.mjs` writes from the sheet's own folder. On the final law's sheet its
@@ -34,9 +35,10 @@ names, six numbers, guards, slider ends, critical points and the sheets' SHA-256
   the readings it was built from (`readings.json`). It writes `docs/water-cube/waters.js` and
   `docs/water-cube/sheet5v.bin`, and keeps `own/sheet5v.json` and `own/readings.json`.
 - **Check:** `node check.mjs`, 40 s of processor. `node ../../../docs/water-cube/smoke-waters.mjs`
-  is the page's smoke test, and `node plants.mjs` lays its 83 planted faults (`--share 0/4` to `3/4` side by side).
-- **Two measures:** `node falls.mjs` throws the own water's ice against the walls and lists the reads that find no
-  state. `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh.
+  is the page's smoke test, and `node plants.mjs` lays its 84 planted faults (`--share 0/4` to `3/4` side by side).
+- **Three measures:** `node falls.mjs` throws the own water's ice against the walls and lists the reads that find no
+  state. `node even.cjs URL NAME` tells in Chromium how evenly the page plays a slosh. `node slivers.mjs` tells what
+  one very short beat does to the water, by its length.
 - **New messages:** `init` carries `water`, and takes `pace` and `whole`. `{ t: 'pace', x }` takes 1, 5, 20, `'max'`,
   or `null` for the page's own asks by `add`. `{ t: 'draw', every, slice }` sets the least milliseconds between
   states. `{ t: 'play', goal, step }` is the page's clock: run to `goal` seconds of the water, and send a state at
@@ -54,6 +56,9 @@ names, six numbers, guards, slider ends, critical points and the sheets' SHA-256
   water a second got), `reach` (the same for the beats alone, by the clock), `ticksBeat`, `beatMs`, `fold`, `syncMs`.
 - **A folded box is spread, not opened.** At 27 a side the spread takes 0.23 ms a picture. Opening and folding again
   takes 3.0 ms. At 30 pictures a second that is 7 ms against 91 ms of each second.
+- **No sliver of a beat.** A time nearer than 1/64 of a tick to the cube's own counts as reached (`SLIVER`), and no
+  beat is made for it. The kernel divides what the pressure missed by the length of the beat before
+  (`../briefs/CELLS.md`, B5), so a beat after a sliver throws the pressures off. Another host needs the same rule.
 - **One rule beside the kernel's pick.** Where a tilted surface passes from layer to layer, a beat is held at one
   tick. The module (303,909 bytes, sha256 cac89aad...) ends a beat there by itself; the engine's rule stands beside
   it, and the table below is read with both.

@@ -11,3 +11,7 @@ which reads its springs with numpy) and twenty walks between walls held in place
 liquids of FROM 6 ps further: `press7.mjs` steers a liquid's walls too hard where the slab is thick or the push is low,
 the push swings from one look to the next and the rows read every second look, so the push that they print is not the
 mean one (`go_on.mjs` says how). `r0/` holds the last places of the thin liquids that this list goes on from.
+
+`front6.mjs` walks ice VI beside its own melt, 960 waters, and `bash go6.sh LIST OUT [N]` a list of them (`lists/vi57.txt`,
+`lists/vi60.txt`). The count of go_tie.sh sets ice VI beside ice VII to ± 1.2 kJ/mol only; the fronts set each beside the
+liquid.

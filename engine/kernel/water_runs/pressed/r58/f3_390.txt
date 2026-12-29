@@ -7,3 +7,8 @@ f3_390: front, 1176 waters, 390 K, 3.5 GPa, a 3.32, 7 x 7 x 12, seed 5, 5 fs, sp
    6.0 ps  walls 3.475 sides NaN GPa  middle 1.5339 layers 1.4578 g/cm3  height 41.304 A  -40.722 kJ/mol  389.7 K  order 0.53 0.87 0.91 0.90 0.81 0.47 0.17 0.07 0.08 0.15  583 s
    7.0 ps  walls 3.596 sides NaN GPa  middle 1.5224 layers 1.4532 g/cm3  height 41.362 A  -40.742 kJ/mol  390.1 K  order 0.50 0.86 0.91 0.90 0.79 0.43 0.22 0.07 0.12 0.12  635 s
    8.0 ps  walls 3.496 sides NaN GPa  middle 1.5415 layers 1.4568 g/cm3  height 41.302 A  -40.731 kJ/mol  391.7 K  order 0.55 0.85 0.91 0.90 0.81 0.45 0.13 0.11 0.11 0.11  687 s
+   9.0 ps  walls 3.457 sides NaN GPa  middle 1.5383 layers 1.4581 g/cm3  height 41.252 A  -40.708 kJ/mol  390.4 K  order 0.52 0.83 0.91 0.89 0.79 0.45 0.12 0.16 0.15 0.09  738 s
+  10.0 ps  walls 3.510 sides NaN GPa  middle 1.5377 layers 1.4591 g/cm3  height 41.180 A  -40.698 kJ/mol  390.8 K  order 0.56 0.83 0.90 0.90 0.83 0.53 0.12 0.09 0.06 0.06  789 s
+  11.0 ps  walls 3.656 sides NaN GPa  middle 1.5305 layers 1.4552 g/cm3  height 41.274 A  -40.683 kJ/mol  389.2 K  order 0.57 0.84 0.90 0.89 0.78 0.47 0.12 0.05 0.17 0.07  840 s
+  12.0 ps  walls 3.428 sides NaN GPa  middle 1.5318 layers 1.4493 g/cm3  height 41.398 A  -40.614 kJ/mol  388.8 K  order 0.52 0.84 0.91 0.91 0.82 0.44 0.07 0.12 0.15 0.06  892 s
+  13.0 ps  walls 3.432 sides NaN GPa  middle 1.5312 layers 1.4474 g/cm3  height 41.490 A  -40.785 kJ/mol  390.7 K  order 0.47 0.85 0.91 0.89 0.81 0.43 0.13 0.14 0.08 0.07  943 s

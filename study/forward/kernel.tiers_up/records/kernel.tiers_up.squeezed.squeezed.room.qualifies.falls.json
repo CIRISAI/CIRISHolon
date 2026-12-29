@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.squeezed.squeezed.room.qualifies.falls",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.squeezed.room"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.shown.falls"
+ },
+ "because": "Those falls met 253 MPa under the slider's older end of 691 atm. The slider now goes to 60,000, and the hardest handling comes to 6.98 GPa, on another sheet."
+}

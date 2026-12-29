@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.squeezed.squeezed.cold_end.qualifies.rough",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.squeezed.cold_end"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.open.rough"
+ },
+ "because": "The page no longer runs on the older module, and its slider for published water ends at 50,000 atm. In harder falls than those trials the cube on this module still stops between faces at 205 and at 208 K, so the page's coldest face is 209 K."
+}

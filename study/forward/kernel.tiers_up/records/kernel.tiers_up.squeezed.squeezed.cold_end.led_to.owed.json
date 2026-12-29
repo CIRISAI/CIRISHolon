@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.squeezed.squeezed.cold_end.led_to.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.squeezed.cold_end"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.squeezed.owed"
+ },
+ "because": "A cell that has lost its read packs before the cube stops."
+}

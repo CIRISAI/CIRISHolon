@@ -1,0 +1,171 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.fluid",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "The water cube page now shows the kernel's own water as one fluid. Its scene Supercritical holds every face at 667 K under 236 atm, over the 649 K and 200 atm of this water's critical point, and every cell of the cube comes to hold one fluid.",
+ "about": {
+  "what": "model",
+  "name": "the kernel's own water as one fluid on the water cube page"
+ },
+ "when": "At 9 cells a side, by the page's check, all 729 cells are one fluid at 112 s, at 665.8 to 673.0 K and 454 to 552 kg/m³, and no steam stands apart. At 15 cells a side, in Chromium, every cell is by 100 s at a desktop's size and by 104 s at a phone's, the coldest 10.7 and 14.3 K over that point. The point is the sheet's, within 8 K and 20 atm by its builder. The own water's slider now ends at 680 K, where it ended at 640. At the end of the zoom the kernel moves the fluid's molecules between 658 and 685 K and 445 and 668 kg/m³, where five states of it were walked. Past that the page shows none and says why, and no published model stands in. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ad8f94ee05bb340655d0fe932f35ee66dc8e8ef42c2327ac75a608fda2840a80"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c3517c02f4d3992b3d8051c2cd2ed01a38c97c3501e45aab280a11b8888bbf0"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "26eb937df34a32dee50cae8ebfb2109a6d25718aa8b933a25b4ef68ecec7be16"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/browser_served.txt"
+   },
+   "how": "the log of the page in Chromium"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9199349eebbc025fa321b03c750b21c2c539ba948c3d22ec29c870aa4ddeab45"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/own-scenes.js"
+   },
+   "how": "the scene, laid over the sheet's critical point"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "398203f870fd71bc1d911848665b7032aa2b0646db4a7e42d43bf2b9356477a9"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/beat-engine.js"
+   },
+   "how": "the page's engine"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/kernel_s6c.wasm"
+   },
+   "how": "the module it calls, tier S6c's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8601826e90ca6d2dc7a31070f6c0840d35bdb7fa0dfa1a4bd11e72e0105703cb"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the own water's sheet, tier S6b's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1eaf56066f50186cd22ecb458ae06c53d555f9123812eca71dff784b1d58c83a"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/own_runs.txt"
+   },
+   "how": "the states of the molecules"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "57edfb6ba4a0245c128faa9fab99a864887ee7d8b0702bd5a909f0130c73e2ee"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/cube-own.js"
+   },
+   "how": "what the page shows, and what it says where it shows none"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.critical"
+   },
+   "how": "the critical point"
+  }
+ ],
+ "wrong_if": "docs/water-cube/smoke-waters.mjs, run again on these files, reads its line W6g or W4 red.",
+ "numbers": [
+  {
+   "name": "cells that hold one fluid, 9 a side",
+   "value": "729",
+   "unit": "cells",
+   "out_of": "729"
+  },
+  {
+   "name": "the scene holds every face at",
+   "value": "667",
+   "unit": "K"
+  },
+  {
+   "name": "the scene's air",
+   "value": "236",
+   "unit": "atm"
+  },
+  {
+   "name": "the own water's slider ends at",
+   "value": "680",
+   "unit": "K"
+  }
+ ],
+ "native": {
+  "id": "own-scenes.js, sc",
+  "label": "the one fluid"
+ }
+}

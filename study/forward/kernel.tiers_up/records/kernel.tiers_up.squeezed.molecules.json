@@ -1,0 +1,174 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.molecules",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "At the end of the zoom into the kernel's own water the kernel now moves the molecules of its ice VI and its ice VII too, 480 and 432 of them. 14 states of the two were walked. In each the weight stands within 1.9% of the cell's, and no molecule of the crystal's inner half leaves its site.",
+ "about": {
+  "what": "model",
+  "name": "the molecules of ice VI and ice VII at the end of the water cube page's zoom"
+ },
+ "when": "The law is the final law's, and the module kernel_s5g.wasm. A crystal stands between two soft walls, 1.9 to 2.5 nm wide and 1.4 to 1.9 nm high, and walks for 4 to 12 ps. What the picture does not show: each molecule moves by Newton's law at its classical place, where the sheet was walked spread. The crystal is laid and nothing freezes. The stacking of ice VI and its cell's proportions are measured ones, and no weight, heat or push is. The layers at the walls loosen: up to 47 of 480 and 34 of 432 molecules are off their sites, and the page counts them. Two states missed on the first pass, and were seen by reading the lines. Ice VI at 205 K and 1,309 kg/m³ weighed 2.02% over its cell, for a bar of 2%. Ice VII at 507 K and 1,647 kg/m³, on its melting line, had 75 of 432 molecules off, for a bar of fewer than 72, and weighed 2.26% under it. The ranges that the page shows were narrowed after that, and no bar was moved. So ice VII is shown by the kernel's molecules from 40 K under its melting line on. Nearer to it the page shows a published model's, or none, and says which. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e27532983de3c816d24c938f28c242d289aa270a623b9e260534f5092233533"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/REPORT.md"
+   },
+   "how": "the page's runs, its section 18"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b6a2556edc87c551a1b1585d3b6630a573f1ba4230ce5d88b31af43c1e7ceb7b"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/own_runs.mjs"
+   },
+   "how": "the program of the states, with its bars"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1eaf56066f50186cd22ecb458ae06c53d555f9123812eca71dff784b1d58c83a"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/own_runs.txt"
+   },
+   "how": "its log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "57edfb6ba4a0245c128faa9fab99a864887ee7d8b0702bd5a909f0130c73e2ee"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/cube-own.js"
+   },
+   "how": "the page's part that lays the molecules"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "315221ec2f2fcb800d3206a2c657de9526f83b40f086327a21bd24ed559ecc2b"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/kernel_s5g.wasm"
+   },
+   "how": "the module, tier S5g's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ad8f94ee05bb340655d0fe932f35ee66dc8e8ef42c2327ac75a608fda2840a80"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c3517c02f4d3992b3d8051c2cd2ed01a38c97c3501e45aab280a11b8888bbf0"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.melting"
+   },
+   "how": "where ice VII melts on the sheet"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.spread.bits"
+   },
+   "how": "the module that moves the molecules"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.final.line"
+   },
+   "how": "the law"
+  }
+ ],
+ "wrong_if": "engine/kernel/water_runs/page/own_runs.mjs, run again on these files, misses a bar in one of the states, or docs/water-cube/smoke-waters.mjs reads its line W7d red.",
+ "numbers": [
+  {
+   "name": "states of the pressed ices that held",
+   "value": "14",
+   "unit": "states",
+   "out_of": "14"
+  },
+  {
+   "name": "states walked in all",
+   "value": "52",
+   "unit": "states",
+   "out_of": "52"
+  },
+  {
+   "name": "molecules of ice VI",
+   "value": "480",
+   "unit": "molecules"
+  },
+  {
+   "name": "molecules of ice VII",
+   "value": "432",
+   "unit": "molecules"
+  },
+  {
+   "name": "a weight off its cell's, at most",
+   "value": "1.9",
+   "unit": "%"
+  },
+  {
+   "name": "molecules of the inner half off their sites",
+   "value": "0",
+   "unit": "molecules"
+  }
+ ],
+ "native": {
+  "id": "own_runs.mjs",
+  "label": "the pressed ices' molecules"
+ }
+}

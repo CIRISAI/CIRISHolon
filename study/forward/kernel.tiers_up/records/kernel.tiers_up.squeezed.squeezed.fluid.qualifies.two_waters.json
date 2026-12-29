@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.squeezed.squeezed.fluid.qualifies.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.squeezed.fluid"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.page.two_waters"
+ },
+ "because": "Its slider no longer ends short of the critical point, so the page does show the own water as one fluid. Its sheet is now the pressed one, and its module the one for cells that are open to pressed air."
+}

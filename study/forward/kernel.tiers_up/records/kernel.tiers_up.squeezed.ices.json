@@ -1,0 +1,192 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.ices",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "The water cube page presses the kernel's own water to its own ice VI and its own ice VII. In the scene Ice VII all the water of a cube of 15, 18 and 27 cells a side is ice at the end. In the scene Ice VI 83.3% of it is ice after 60 s at 15 cells a side, and 85.2% at 18. At 27 it is 62.0% after 40 s, where that run ends.",
+ "about": {
+  "what": "model",
+  "name": "ice VI and ice VII of the kernel's own water in the water cube page's cube"
+ },
+ "when": "The scene Ice VI holds every face at 305 K under 14,000 atm. By its sheet this water turns to ice VI there at 11,800 atm. Real water does at 10,600, and its own scene presses to 12,000. The scene Ice VII presses to 50,000 atm at 300 K and then holds every face at 440 K, where this water's ice VII melts at 488 K. The page's check plays both at 15 cells a side until every cell is that ice, by 91 s for ice VI and by 28 s for ice VII, and for 60 s more. At 27 no scene was played past 64 s. In all 42 runs, the seven scenes of both waters at the three sizes, nothing is refused, no read leaves a sheet and the ledgers are 0. The flow is a declared model, and its cells turn by the sheet of water at rest. So the time that an ice takes here is the model's. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "18065b49cac5d5bf8f1bc1e06e0785662fe51d3652feafec794ba3fbad269478"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/live5h/scenes.mjs"
+   },
+   "how": "the program that plays the scenes past their ends"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b29d820df33b2963d16f589c3e89b2d4cd3b25a8bd508d9d8d5a9350b09b40c8"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/scenes.txt"
+   },
+   "how": "its lines"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ad8f94ee05bb340655d0fe932f35ee66dc8e8ef42c2327ac75a608fda2840a80"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/smoke.txt"
+   },
+   "how": "the log of the page's check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c3517c02f4d3992b3d8051c2cd2ed01a38c97c3501e45aab280a11b8888bbf0"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9199349eebbc025fa321b03c750b21c2c539ba948c3d22ec29c870aa4ddeab45"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/own-scenes.js"
+   },
+   "how": "the scenes and their words"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "398203f870fd71bc1d911848665b7032aa2b0646db4a7e42d43bf2b9356477a9"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/beat-engine.js"
+   },
+   "how": "the page's engine"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/kernel_s6c.wasm"
+   },
+   "how": "the module it calls, tier S6c's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8601826e90ca6d2dc7a31070f6c0840d35bdb7fa0dfa1a4bd11e72e0105703cb"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the own water's sheet, tier S6b's byte for byte"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.turns"
+   },
+   "how": "where this water turns to either ice"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.rule"
+   },
+   "how": "the module's rule for cells that are open to pressed air"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/scenes.mjs, run again on these files, gives other shares of ice, or docs/water-cube/smoke-waters.mjs reads its line W6h red.",
+ "numbers": [
+  {
+   "name": "ice in the scene Ice VI after 60 s at 15 cells a side",
+   "value": "83.3",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "ice in the scene Ice VI after 60 s at 18 cells a side",
+   "value": "85.2",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "ice in the scene Ice VI after 40 s at 27 cells a side",
+   "value": "62.0",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "ice in the scene Ice VII after 84 s at 15 cells a side",
+   "value": "100.0",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "ice in the scene Ice VII after 84 s at 18 cells a side",
+   "value": "100.0",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "ice in the scene Ice VII after 64 s at 27 cells a side",
+   "value": "100.0",
+   "unit": "% of the mass"
+  },
+  {
+   "name": "every cell is ice VI at 15 cells a side by",
+   "value": "91",
+   "unit": "s"
+  },
+  {
+   "name": "every cell is ice VII at 15 cells a side by",
+   "value": "28",
+   "unit": "s"
+  },
+  {
+   "name": "runs in which nothing is refused and no read is lost",
+   "value": "42",
+   "unit": "runs",
+   "out_of": "42"
+  }
+ ],
+ "native": {
+  "id": "live5h/scenes.mjs",
+  "label": "the scenes"
+ }
+}

@@ -14,11 +14,11 @@
 // past three waters, the water cube page's two waters, that page's falls and its smooth picture, what slips from
 // layer to layer in the cube's water, the air's push on the cells of it that are open to the air, that water pressed
 // between its walk's two walls until it is ice VI and ice VII, the melting of those two ices read again where no
-// wall touches them, that page's buttons and the white on its water, what one very short beat does to that water,
-// the lines that its drawer left in the froth, the nucleus's weak side with one word turned, two nitrogen molecules
-// with the law of their pull, and the row of the cube's clock read from the walk of its molecules. Two groups more
-// hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's
-// numbers. Code only.
+// wall touches them, that page on the pressed water's sheet, with both ices in its cube and at the end of its zoom,
+// that page's buttons and the white on its water, what one very short beat does to that water, the lines that its
+// drawer left in the froth, the nucleus's weak side with one word turned, two nitrogen molecules with the law of
+// their pull, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
+// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -28,8 +28,8 @@
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
 //                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, past, page,
-//                   shown, cells, tow, open, pressed, cores, white, sliver, lines, weak, nitrogen, row, pair_trial
-//                   and crossing_trial
+//                   shown, cells, tow, open, pressed, cores, squeezed, white, sliver, lines, weak, nitrogen, row,
+//                   pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -103,6 +103,7 @@ const TIER = {
   open: { make: openToAir, module: "kernel_s6c.wasm", tag: "6c", results: "S6C_RESULTS.md" },
   pressed: { make: pressed, trial: "S6B_RESULTS.md", results: "S6B_RESULTS.md" },
   cores: { make: cores, trial: "S6B_RESULTS.md", results: "S6B_RESULTS.md" },
+  squeezed: { make: squeezed, trial: "live5h/scenes.mjs", results: "PAGE_RESULTS.md" },
   white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
   sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   lines: { make: lines, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
@@ -8419,6 +8420,475 @@ async function cores(res) {
   link("cores.owed", "corrects", "pressed.owed", `Ice VI melts within ${within} K of its measured places, with ` +
     `errors of ${sure6} K, once no wall touches it. So that half of the question falls. Ice VII's stands, and so ` +
     "does the one on the four other ices.", "cores");
+}
+
+// ---- the water cube page on the pressed sheet: the own water's ice VI and ice VII in its cube and at the end of its
+// zoom, that water as one fluid, how hard both waters are pressed when they are thrown about, and where the page
+// stops real water. The numbers come from the page's files and from the logs of its last runs.
+async function squeezed() {
+  const whose = TIER.squeezed.results, found = since(kernel(whose), TODAY);
+  const site = (f) => path.join(ROOT, "docs/water-cube", f), page = (f) => kernel(`water_runs/page/${f}`);
+  const shot = (f) => page(`shots/${f}`), text = (f) => fs.readFileSync(f, "utf8"), log = (f) => text(shot(f))
+    .split("\n");
+  const pull = (f) => import(pathToFileURL(f).href), near = (x, d = 0) => Number(x).toFixed(d),
+    least = (a) => Math.min(...a);
+  const most = (a) => Math.max(...a), ATM = 101325, about = flat(page("REPORT.md"));
+  const same = (what, a, b) => { if (String(a) !== String(b)) throw new Error(`${what}: ${a} and ${b}`); };
+  const one = (lines, re, where) => {
+    const m = lines.map((l) => re.exec(l)).filter(Boolean);
+    if (m.length !== 1) throw new Error(`${where} has ${m.length} lines like ${re}`);
+    return m[0].slice(1);
+  };
+
+  // the page's modules beside the tree's own, and the sheets that waters.js names beside those that are laid
+  for (const f of ["kernel_s6c.wasm", "kernel_s5g.wasm"]) same(f, sha(site(f)), sha(kernel(f)));
+  const { real, own: mine } = (await pull(site("waters.js"))).default;
+  for (const w of [real, mine]) same(w.sheet.file, sha(site(w.sheet.file)), w.sheet.sha256);
+  const scenes = (await pull(site("own-scenes.js"))).scenesOf({ real, own: mine });
+  const { OWN_RANGES: shownIn, plan: laysOut } = await pull(site("cube-own.js"));
+  const atm = (p) => Number((p / ATM).toPrecision(3)), gpa = (p, d = 1) => (p / 1e9).toFixed(d);
+
+  // the logs. A red line in one of them stops the maker, but for the falls between colder faces, which tell their
+  // stops
+  const smoke = log("smoke.txt"), played = log("scenes.txt").filter(Boolean), cold = log("falls_cold.txt")
+    .filter(Boolean);
+  const thrown = log("falls.txt").filter((l) => /^(ok|FAIL)/.test(l));
+  const planted = (f) => log(f).filter((l) => /^(ok|FAIL)/.test(l) && !/clean copy/.test(l)),
+    hit = (l) => /^ok .*: caught by /.test(l);
+  const faults = [...planted("plants.txt"), ...planted("plants_w7.txt")], again = planted("plants_w7_after.txt");
+  const states = text(page("own_runs.txt")).split("\n").filter((l) => /^(ok|MISS)/.test(l));
+  const red = [...smoke, ...played, ...thrown, ...again, ...states].find((l) => /^(FAIL|BAD|RED|MISS)/.test(l));
+  if (red) throw new Error(`a log of the page's checks has a red line: ${red.slice(0, 160)}`);
+  const record6 = file("run", kernel(whose), "the record of the page as it stands");
+  const report = file("run", page("REPORT.md"), "the page's runs, its section 18");
+  const checked = [file("run", shot("smoke.txt"), "the log of the page's check"),
+    file("run", site("smoke-waters.mjs"), "the check")];
+  const engine = [file("run", site("beat-engine.js"), "the page's engine"),
+    file("run", site("kernel_s6c.wasm"), "the module it calls, tier S6c's byte for byte")];
+  const ownSheet = file("run", site("sheet6b.bin"), "the own water's sheet, tier S6b's byte for byte");
+  const hard = file("run", kernel("live5h/falls.mjs"), "the program of the falls and the sloshes");
+
+  // the planted faults: the list, the line that has to catch each, and how many were caught
+  const laid = [...text(kernel("live5h/plants.mjs")).matchAll(/^ {2}\[["'`].*'(W\d+)([a-z]?)'(?:, '\w+')?\],?$/gm)];
+  const caught = faults.filter(hit).length, passed = faults.filter((l) => !hit(l)), name = (l) => l.replace(/^\w+ +/,
+    "").split(": ")[0];
+  same("the faults that are laid and those that were planted", laid.length, faults.length);
+  same("the faults that passed", passed.map(name), "the one fluid's walls stand where a hot liquid's would");
+  if (!again.every(hit) ||
+    !again.some((l) => name(l) === name(passed[0]))) throw new Error("the fault that passed is not caught since");
+  same("the faults planted again", again.length, laid.filter(([, line]) => ["W7", "W8"].includes(line)).length);
+  const hardOnes = laid.filter(([, line, part]) => ["W5", "W12"].includes(line) || ["W6h", "W7d"]
+    .includes(line + part));
+  statement("squeezed.plants", { found, what: "instrument",
+    about: "the planted faults of the water cube page's two waters, their pressed ices and their hard handling",
+    says: `The check of the water cube page's two waters catches all ${laid.length} faults planted in them, one of ` +
+      "them only since " +
+      `that check was mended. ${hardOnes.length} are laid in the scenes' steps and words, in the pressed ices and ` +
+        "their molecules, " +
+      "and in the hard handling under the most air.",
+    when: "Each fault is laid into a copy of the page. It is caught when the line that is named with it reads red, " +
+      "or " +
+      "when the check cannot start. The long runs planted all of them, caught " + caught +
+        " and let one pass: the walls of the " +
+      "one fluid laid by a hot liquid's rule. The check walked that fluid for 1 ps where it is coolest and " +
+        "heaviest. There " +
+      "the two rules lie close, and one short walk cannot tell them apart. Now it walks the fluid as its scene " +
+        "shows it, and " +
+      `no bar was moved. The ${again.length} faults in the molecules and in the air's law were planted again after ` +
+        "that, and all " +
+      "were caught. The count speaks of the listed faults and of no other. No fault is planted in the " +
+      "check that runs in a browser, or in the programs that play the scenes past their ends and throw the waters " +
+        "about.",
+    grounds: [record6, file("run", kernel("live5h/plants.mjs"),
+      "the faults, each with the line that has to catch it"),
+      file("run", shot("plants.txt"), "the log of one part of them"),
+      file("run", shot("plants_w7.txt"), "the log of the other, with the one that passed"),
+      file("run", shot("plants_w7_after.txt"), "that other part once more, after the mend"), checked[1]],
+    wrong_if: "engine/kernel/live5h/plants.mjs, run again, leaves one of the caught faults green.",
+    numbers: [num("faults caught, since the check was mended", laid.length, "faults", laid.length),
+      num("faults caught in the long runs before that", caught, "faults", laid.length),
+      num("faults planted again after it and caught", again.length, "faults", again.length)],
+        native: { id: "live5h/plants.mjs" },
+    use: { f8: ["test", "F8 asks for planted faults behind each check, and these are the page's."] } });
+  const control = own("control", "squeezed.plants", "the check and its planted faults");
+
+  // the scenes past their ends: the page's engine tells how much of the water is ice when a run ends
+  const SCENE = new RegExp("^ok +(own|real) (\\d+) (\\w+): ([\\d.]+) s, ends at .*?; ice ([\\d.]+)%, .*?, most " +
+    "([\\d.]+) GPa; " +
+    "refused 0, under none 0, off 0, guards \\d+, ledgers 0 0 0 0 0;");
+  const runs = played.map((l) => SCENE.exec(l)), dirty = played.filter((l, i) => !runs[i]);
+  if (dirty.length) throw new Error(`a run of scenes.txt is not clean: ${dirty[0].slice(0, 200)}`);
+  const SIDES = [15, 18, 27], names = Object.keys(scenes.own);
+  same("the runs of the scenes", runs.length, 2 * SIDES.length * names.length);
+  const at = (n, scene) => {
+    const m = runs.filter((r) => r[1] === "own" && r[2] === String(n) && r[3] === scene);
+    if (m.length !== 1) throw new Error(`scenes.txt has ${m.length} runs of the own ${scene} at ${n} cells a side`);
+    return { s: near(m[0][4]), ice: m[0][5] };
+  };
+  const six = SIDES.map((n) => at(n, "ice6")), seven = SIDES.map((n) => at(n, "ice7"));
+  if (seven.some((r) =>
+    r.ice !== "100.0")) throw new Error("a cube is not whole ice at the end of the scene Ice VII");
+  if (six[0].s !== six[1].s ||
+    six.some((r) => r.ice === "100.0")) throw new Error("the scene Ice VI reads otherwise");
+  const furthest = near(most(runs.filter((r) => r[2] === "27").map((r) => Number(r[4]))));
+  const step6 = scenes.own.ice6.steps[0], [press7, hold7] = scenes.own.ice7.steps, real6 = scenes.real.ice6.steps[0];
+  const turnsAt = (w, T) => atm(w.ice6.stands.find((s) => s[0] === T)[1]);
+  const [melts7] = pick(hold7.say, /the kernel's own ice VII melts at (\d+) K/, "the words of the scene Ice VII");
+  const [whole6] = one(smoke,
+    /W6h the own water plays ice6 at 15 cells a side: by (\d+) s it is all ice VI; .*? 100\.0% ice/, "smoke.txt");
+  const [whole7] = one(smoke,
+    /W6h the own water plays ice7 at 15 cells a side: .*?by (\d+) s it is all ice VII; .*? 100\.0% ice/, "smoke.txt");
+  statement("squeezed.ices", { found, about: "ice VI and ice VII of the kernel's own water in the water cube " +
+    "page's cube",
+    says: "The water cube page presses the kernel's own water to its own ice VI and its own ice VII. In the scene " +
+      "Ice VII " +
+      `all the water of a cube of ${list(SIDES)} cells a side is ice at the end. In the scene Ice VI ` +
+        `${six[0].ice}% of it is ` +
+      `ice after ${six[0].s} s at ${SIDES[0]} cells a side, and ${six[1].ice}% at ${SIDES[1]}. At ${SIDES[2]} it ` +
+        "is " +
+      `${six[2].ice}% after ${six[2].s} s, where that run ends.`,
+    when: `The scene Ice VI holds every face at ${step6.T} K under ${big(step6.p)} atm. By its sheet this water ` +
+      "turns to ice " +
+      `VI there at ${big(turnsAt(mine, step6.T))} atm. Real water does at ${big(turnsAt(real, real6.T))}, and its ` +
+        "own scene " +
+      `presses to ${big(real6.p)}. The scene Ice VII presses to ${big(press7.p)} atm at ${press7.T} K and then ` +
+        "holds every " +
+      `face at ${hold7.T} K, where this water's ice VII melts at ${melts7} K. The page's check plays both at ` +
+        `${SIDES[0]} cells ` +
+      `a side until every cell is that ice, by ${whole6} s for ice VI and by ${whole7} s for ice VII, and for 60 s ` +
+        "more. At " +
+      `${SIDES[2]} no scene was played past ${furthest} s. In all ${runs.length} runs, the ${word(names.length)} ` +
+        "scenes of both " +
+      "waters at the three sizes, nothing is refused, no read leaves a sheet and the ledgers are 0. The flow is a " +
+        "declared " +
+      "model, and its cells turn by the sheet of water at rest. So the time that an ice takes here is the model's.",
+    grounds: [record6, file("run", kernel("live5h/scenes.mjs"), "the program that plays the scenes past their ends"),
+      file("run", shot("scenes.txt"), "its lines"), ...checked, file("run", site("own-scenes.js"),
+        "the scenes and their words"),
+      ...engine, ownSheet, control, own("rests_on", "cores.turns", "where this water turns to either ice"),
+      own("rests_on", "open.rule", "the module's rule for cells that are open to pressed air")],
+    wrong_if: "engine/kernel/live5h/scenes.mjs, run again on these files, gives other shares of ice, or " +
+      "docs/water-cube/smoke-waters.mjs reads its line W6h red.",
+    numbers: [...SIDES.map((n, i) => num(`ice in the scene Ice VI after ${six[i].s} s at ${n} cells a ` +
+      "side", six[i].ice, "% of the mass")),
+      ...SIDES.map((n, i) => num(`ice in the scene Ice VII after ${seven[i].s} s at ${n} cells a side`, seven[i].ice,
+        "% of the mass")),
+      num("every cell is ice VI at 15 cells a side by", whole6, "s"),
+        num("every cell is ice VII at 15 cells a side by", whole7, "s"),
+      num("runs in which nothing is refused and no read is lost", runs.length, "runs", runs.length)],
+    native: { id: "live5h/scenes.mjs", label: "the scenes" },
+    use: { f12: ["premise", "In the milestone's cube the kernel's own water now has an ice VI and an ice VII."] } });
+
+  // the one fluid: the check's line on the scene, and the states of its molecules
+  const [by, cells, of, cool, warm, thin, dense] = one(smoke,
+    new RegExp("W6g the own water in its scene Supercritical from a pushed " +
+    "pool, pressed by \\d+ s, at (\\d+) s: one fluid in (\\d+) of (\\d+) cells, ([\\d.]+) to ([\\d.]+) K, weighing " +
+      "(\\d+) to " +
+    "(\\d+) kg/m3"), "smoke.txt");
+  same("the cells of one fluid", cells, of);
+  const browsed = log("browser_served.txt"), BROWSED = (size) => one(browsed,
+    new RegExp(`^green fluid, ${size}: Supercritical at (\\d+) s, ` +
+    "the kernel's own water: one fluid in every cell, the coldest ([\\d.]+) K over its critical point"),
+      "browser_served.txt");
+  if (browsed.some((l) => /^RED/.test(l))) throw new Error("browser_served.txt has a red line");
+  const [desk, coldDesk] = BROWSED("desk"), [phone, coldPhone] = BROWSED("phone");
+  const over = scenes.own.sc.steps.at(-1), Q = shownIn.fluid, fluid = states.filter((l) => /^ok +fluid /.test(l))
+    .length;
+  const older = read(path.join(OUT, "records", `${EXP}.page.two_waters.json`)),
+    oldest = read(path.join(OUT, "records", `${EXP}.page.molecules.json`));
+  const [ended] = pick(older.when, /its slider ends at (\d+) K/, "page.two_waters");
+  statement("squeezed.fluid", { found, about: "the kernel's own water as one fluid on the water cube page",
+    says: "The water cube page now shows the kernel's own water as one fluid. Its scene Supercritical holds every " +
+      "face at " +
+      `${over.T} K under ${over.p} atm, over the ${near(mine.crit[0])} K and ${near(mine.crit[1] / ATM)} atm of ` +
+        "this water's " +
+      "critical point, and every cell of the cube comes to hold one fluid.",
+    when: `At 9 cells a side, by the page's check, all ${of} cells are one fluid at ${by} s, at ${cool} to ${warm} ` +
+      `K and ${thin} to ` +
+      `${dense} kg/m³, and no steam stands apart. At 15 cells a side, in Chromium, every cell is by ${desk} s at a ` +
+        "desktop's size and " +
+      `by ${phone} s at a phone's, the coldest ${coldDesk} and ${coldPhone} K over that point. The point is the ` +
+        "sheet's, within " +
+      `${near(mine.errors.crit[0])} K and ${near(mine.errors.crit[1] / ATM)} atm by its builder. The own water's ` +
+        "slider now ends at " +
+      `${mine.thi} K, where it ended at ${ended}. At the end of the zoom the ` +
+      `kernel moves the fluid's molecules between ${Q.tLo} and ${Q.tHi} K and ${Q.rhoLo} and ${Q.rhoHi} kg/m³, ` +
+        `where ${word(fluid)} ` +
+      "states of it were walked. Past that the page shows none and says why, and no published model stands in.",
+    grounds: [record6, ...checked, file("run", shot("browser_served.txt"), "the log of the page in Chromium"),
+      file("run", site("own-scenes.js"), "the scene, laid over the sheet's critical point"),
+      ...engine, ownSheet, file("run", page("own_runs.txt"), "the states of the molecules"),
+      file("run", site("cube-own.js"), "what the page shows, and what it says where it shows none"), control,
+      own("rests_on", "kept.critical", "the critical point")],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again on these files, reads its line W6g or W4 red.",
+    numbers: [num("cells that hold one fluid, 9 a side", cells, "cells", of), num("the scene holds every face at",
+      over.T, "K"),
+      num("the scene's air", over.p, "atm"), num("the own water's slider ends at", mine.thi, "K")],
+    native: { id: "own-scenes.js, sc", label: "the one fluid" },
+    use: { f12: ["premise", "The milestone's own water past its critical point, short of which its slider stopped " +
+      "before."] } });
+
+  // the molecules of the two ices: the states that were walked, and the two that missed before the ranges were
+  // narrowed
+  const ICE = new RegExp("^ok +ice (VI|VII) [^:]+: (\\d+) molecules, ([\\d.]+) by [\\d.]+ by ([\\d.]+) angstrom, " +
+    "(\\d+) ps; .*?; weight " +
+    "[\\d.]+ kg/m3 of \\d+ \\((-?[\\d.]+)%\\); .*?; (\\d+) of \\d+ oxygens off their sites, .*?; of the (\\d+) " +
+      "inner ones (\\d+) off");
+  const ices = states.map((l) => ICE.exec(l)).filter(Boolean)
+    .map(([, kind, n, side, tall, ps, off, left_, inner, inLeft]) =>
+    ({ kind, n, side: +side, tall: +tall, ps: +ps, off: +off, left: +left_, inner, inLeft: +inLeft }));
+  same("the ices' states", ices.length, states.filter((l) => /^ok +ice V/.test(l)).length);
+  const of6 = ices.filter((s) => s.kind === "VI"), of7 = ices.filter((s) => s.kind === "VII"),
+    atMost = most(ices.map((s) => Math.abs(s.off)));
+  if (ices.some((s) => s.inLeft)) throw new Error("a molecule of an ice's inner half is off its site");
+  const holds = (crystal, rho) => laysOut({ phase: "ice", crystal, T: 300, rho }).n;
+  same("the molecules of the crystals", `${holds("VI", 1400)} ${holds("VII", 1650)}`, `${of6[0].n} ${of7[0].n}`);
+  const [t6, w6, over6, bar6, t7, w7, off7, bar7, under7] = pick(about,
+    new RegExp("Ice VI at (\\d+) K and ([\\d,]+) kg/m³ weighed " +
+    "([\\d.]+)% over its cell \\(bar ([\\d.]+)%\\)\\. Ice VII at (\\d+) K and ([\\d,]+) kg/m³ had (\\d+) of 432 " +
+      "molecules off their " +
+    "sites \\(bar: fewer than (\\d+)\\) and weighed ([\\d.]+)% under it"), "REPORT.md");
+  const [beneath] = pick(about, /So the page shows ice VII from (\d+) K under that line on\./, "REPORT.md");
+  const [, stood] = pick(oldest.when, /()(\d+) states were walked before the page showed any/, "page.molecules");
+  statement("squeezed.molecules", { found, about: "the molecules of ice VI and ice VII at the end of the water " +
+    "cube page's zoom",
+    says: "At the end of the zoom into the kernel's own water the kernel now moves the molecules of its ice VI and " +
+      "its ice VII " +
+      `too, ${of6[0].n} and ${of7[0].n} of them. ${ices.length} states of the two were walked. In each the weight ` +
+        "stands within " +
+      `${near(atMost, 1)}% of the cell's, and no molecule of the crystal's inner half leaves its site.`,
+    when: `The law is the final law's, and the module kernel_s5g.wasm. A crystal stands between two soft walls, ` +
+      `${near(least(ices.map((s) => s.side)) / 10, 1)} to ${near(most(ices.map((s) => s.side)) / 10, 1)} nm wide ` +
+        "and " +
+      `${near(least(ices.map((s) => s.tall)) / 10, 1)} to ${near(most(ices.map((s) => s.tall)) / 10, 1)} nm high, ` +
+        "and walks for " +
+      `${least(ices.map((s) => s.ps))} to ${most(ices.map((s) => s.ps))} ps. What the picture does not show: each ` +
+        "molecule moves by " +
+      "Newton's law at its classical place, where the sheet was walked spread. The crystal is laid and nothing " +
+        "freezes. The " +
+      "stacking of ice VI and its cell's proportions are measured ones, and no weight, heat or push is. The layers " +
+        "at the walls " +
+      `loosen: up to ${most(of6.map((s) => s.left))} of ${of6[0].n} and ${most(of7.map((s) => s.left))} of ` +
+        `${of7[0].n} molecules are ` +
+      "off their sites, and the page counts them. Two states missed on the first pass, and were seen by reading " +
+        "the lines. Ice VI " +
+      `at ${t6} K and ${w6} kg/m³ weighed ${over6}% over its cell, for a bar of ${bar6}%. Ice VII at ${t7} K and ` +
+        `${w7} kg/m³, on its ` +
+      `melting line, had ${off7} of ${of7[0].n} molecules off, for a bar of fewer than ${bar7}, and weighed ` +
+        `${under7}% under it. The ` +
+      "ranges that the page shows were narrowed after that, and no bar was moved. So ice VII is shown by the " +
+        "kernel's molecules " +
+      `from ${beneath} K under its melting line on. Nearer to it the page shows a published model's, or none, and ` +
+        "says which.",
+    grounds: [record6, report, file("run", page("own_runs.mjs"), "the program of the states, with its bars"),
+      file("run", page("own_runs.txt"), "its log"), file("run", site("cube-own.js"),
+        "the page's part that lays the molecules"),
+      file("run", site("kernel_s5g.wasm"), "the module, tier S5g's byte for byte"), ...checked, control,
+      own("rests_on", "cores.melting", "where ice VII melts on the sheet"),
+      own("rests_on", "spread.bits", "the module that moves the molecules"), own("rests_on", "final.line",
+        "the law")],
+    wrong_if: "engine/kernel/water_runs/page/own_runs.mjs, run again on these files, misses a bar in one of the " +
+      "states, or " +
+      "docs/water-cube/smoke-waters.mjs reads its line W7d red.",
+    numbers: [num("states of the pressed ices that held", ices.length, "states", ices.length),
+      num("states walked in all", states.length, "states", states.length), num("molecules of ice VI", of6[0].n,
+        "molecules"),
+      num("molecules of ice VII", of7[0].n, "molecules"), num("a weight off its cell's, at most", near(atMost, 1),
+        "%"),
+      num("molecules of the inner half off their sites", 0, "molecules")],
+    native: { id: "own_runs.mjs", label: "the pressed ices' molecules" },
+    use: { f12: ["premise", "The milestone's zoom ends in the kernel's own molecules in the two pressed ices " +
+      "too."] } });
+
+  // how hard the own water is pressed when it is thrown about under the most air
+  const THROWN = new RegExp("^ok +own, the (check's fall|hardest falls|hardest slosh), (\\d) g, (\\d+) a side, " +
+    "(\\d+) s: ([\\d.]+)% ice, " +
+    "[\\d.]+ to [\\d.]+ K, (?:the heaviest cell (\\d+) kg/m3, )?([\\d.]+) GPa at most \\(at [\\d.]+ s\\): " +
+      "([\\d.]+) GPa of the room's " +
+    "([\\d.]+) GPa; (\\d+) reads off the table(?:, (\\d+) of them in cells that hold under 1 kg/m3)?; refused 0, " +
+      "ledgers 0 0 0 0 0$");
+  const throws_ = thrown.map((l) => THROWN.exec(l));
+  if (throws_.some((m) => !m)) throw new Error("falls.txt reads otherwise: " +
+    `${thrown[throws_.findIndex((m) => !m)].slice(0, 200)}`);
+  const top = near(most(throws_.map((m) => Number(m[7]))), 2), falls = throws_.find((m) => m[1] === "hardest falls");
+  const pushOf = near(most(throws_.map((m) => Number(m[8]))), 2), lost = throws_.reduce((s, m) => s + Number(m[10]),
+    0);
+  if (lost !== Number(falls[10]) || falls[10] !== falls[11] ||
+    falls[5] !== "100.0") throw new Error("falls.txt loses reads elsewhere");
+  const [told, rest] = pick(about,
+    /heaviest cell holds ([\d,]+) kg\/m³ in \d+ s of the same .*?, where its ice VII weighs ([\d,]+)\./, "REPORT.md");
+  same("the heaviest cell", told, big(falls[6]));
+  statement("squeezed.room", { found, about: "how hard the kernel's own water is pressed in the water cube page's " +
+    "cube when it is thrown about",
+    says: "In the hardest falls and sloshes that the water cube page's controls were found to make, the kernel's " +
+      "own water under " +
+      `${big(atm(mine.ptop))} atm of air is pressed to ${top} GPa at the most, and its sheet ends at ` +
+        `${gpa(mine.end)}. In the falls no cell packs: ` +
+      `the heaviest holds ${big(falls[6])} kg/m³, where ice VII at rest weighs ${rest} there.`,
+    when: "The cube is tilted by 60° and back under up to three gravities, with the page's Push between. In the " +
+      "hardest falls every " +
+      `face stands at ${mine.tlo} K, for ${falls[4]} s at ${falls[3]} cells a side, and the water stays ` +
+        `${falls[5]}% ice. In the sloshes ` +
+      `the faces go from 300 to 640 K. The air alone is ${gpa(mine.ptop, 2)} GPa, so the throwing adds ${pushOf} ` +
+        `at the most. ${falls[10]} reads find no ` +
+      "state, all in cells that hold under 1 kg/m³. Nothing is refused and the ledgers are 0. The walks behind the " +
+        "sheet read up to " +
+      `${gpa(mine.walked, 2)} GPa. Past that it is the function that was fitted to them, carried on, and no walk ` +
+        "checks it. The " +
+      "controls were searched by hand, and nothing shows that no harder way to throw the cube is left.",
+    grounds: [record6, hard, file("run", shot("falls.txt"), "its log"), ...engine, ownSheet, report, control,
+      own("rests_on", "cores.sheet", "the sheet, and how far its walks read"),
+      own("rests_on", "open.rule", "the module's rule for cells that are open to pressed air")],
+    wrong_if: "engine/kernel/live5h/falls.mjs, run again on these files, presses the own water past its sheet's " +
+      "end, or finds a cell " +
+      "more than 5% over the weight of the ice at rest.",
+    numbers: [num("the own water is pressed to at most", top, "GPa"), num("its sheet ends at", gpa(mine.end), "GPa"),
+      num("the walks behind the sheet read up to", gpa(mine.walked, 2), "GPa"), num("the heaviest cell", falls[6],
+        "kg/m³"),
+      num("reads that find no state in the hardest falls", falls[10], "reads")],
+    native: { id: "live5h/falls.mjs", label: "the falls under the most air" },
+    use: { f12: ["limit", "How far the milestone's own water is pressed on the page, and from where on no walk " +
+      "checks its sheet."] } });
+
+  // where the page stops real water's air and its faces, and what the hardest falls do past that
+  const COLD = new RegExp("^(ok|FAIL) +real, the hardest falls, 3 g, 15 a side, faces at (\\d+) K, the guard at " +
+    "(\\d+) K, (with|without) the " +
+    "Push, (\\d+) s: .*?the heaviest cell (\\d+) kg/m3 \\(at ([\\d.]+) s\\) and (\\d+) at rest, (\\d+) cells at " +
+      "once over twice that, ([\\d.]+) " +
+    "GPa at most \\(at ([\\d.]+) s\\): ([\\d.]+) GPa of the room's ([\\d.]+) GPa; (\\d+) reads off the table, " +
+      "(\\d+) of " +
+    "them in cells that hold under 1 kg/m3; refused (\\d+), ledgers 0 0 0 0 0(?:; IT STOPPED: .*? at ([\\d.]+) s " +
+      "of the cube)?");
+  const colds = cold.map((l) => COLD.exec(l)).map((m, i) => {
+    const wrong = !m || (m[1] === "FAIL") !== (m[17] !== undefined);
+    if (wrong) throw new Error(`falls_cold.txt reads otherwise: ${cold[i].slice(0, 200)}`);
+    return { T: Number(m[2]), guard: Number(m[3]), push: m[4] === "with", s: Number(m[5]), heavy: Number(m[6]),
+      rest: m[8], twice: Number(m[9]),
+      most: m[10], when: m[11], full: m[12] === m[13], off: Number(m[14]), crumbs: Number(m[15]), stops: m[17] };
+  });
+  const run = (T, push, s) => {
+    const m = colds.filter((c) => c.T === T && c.push === push && (s === undefined ? c.stops : c.s === s &&
+      !c.stops));
+    if (m.length !== 1) throw new Error(`falls_cold.txt has ${m.length} runs at ${T} K, push ${push}, like ${s}`);
+    return m[0];
+  };
+  const [stop5, stop5bare, stop8] = [run(205, true), run(205, false), run(208, true)], bare8 = run(208, false, 400);
+  const [long9, long9bare, first9] = [run(real.tlo, true, 400), run(real.tlo, false, 400), run(real.tlo, true, 200)];
+  const others = colds.filter((c) => c.stops && !(c.T === 205 || (c.T === 208 && c.push)));
+  if (others.length) throw new Error(`the falls stop at ${others[0].T} K too`);
+  same("the guard over real water's coldest face", real.guards[1], long9.guard);
+  const warmer = colds.filter((c) => c.T > real.tlo), packed = warmer.filter((c) => c.heavy > 2 * Number(c.rest))
+    .sort((a, b) => b.heavy - a.heavy);
+  if (!packed.length) throw new Error("no cell packs between warmer faces");
+  if (!long9.full || long9bare.full ||
+    Number(long9.most) !== real.end / 1e9) throw new Error("the falls of 400 s take other room");
+  const heavy9 = most([long9.heavy, long9bare.heavy]), sec = (x) => near(Math.floor(10 * x) / 10, 1);
+  statement("squeezed.cold_end", { found, about: "where the water cube page stops real water's air and its faces",
+    says: `The water cube page stops real water's air at ${big(atm(real.ptop))} atm and its coldest face at ` +
+      `${real.tlo} K. In the hardest ` +
+      `falls that its controls were found to make, the cube stops between faces at 205 K after ${sec(stop5.stops)} ` +
+        "s with the page's Push " +
+      `and after ${sec(stop5bare.stops)} s without it, and at 208 K after ${sec(stop8.stops)} s with it. At ` +
+        `${real.tlo} K it runs whole ` +
+      `for ${long9.s} s both ways.`,
+    when: "15 cells a side, three gravities, 60° of tilt and back every 12 s, the guard 3 K over the faces. Real " +
+      "water's sheet begins at " +
+      `${real.sheet.span[0]} K and ends at ${gpa(real.end)} GPa. Cold spray of its ice VII falls under that ` +
+        "beginning, its reads find no " +
+      "state, and where the cube stops the kernel refuses an amount. The air stops at the greatest whole ten " +
+        "thousand atmospheres that " +
+      `lies 1 GPa under the sheet's end. At 208 K without the Push the falls run whole for ${bare8.s} s as well. ` +
+        `At ${real.tlo} K ` +
+      `${big(first9.off)} reads still find no state in the first ${first9.s} s with the Push, ` +
+        `${big(first9.crumbs)} of them in cells that ` +
+      `hold under 1 kg/m³, and no cell holds over ${big(heavy9)} kg/m³ in ${long9.s} s, where ice VII at rest ` +
+        `weighs ${big(long9.rest)}. ` +
+      `But at ${long9.when} s of the run with the Push one cell comes to ${long9.most} GPa, within 0.01 of the ` +
+        `sheet's end. So ${real.tlo} K is better than ` +
+      `208 K, and it is not proven safe. A warmer end is no safeguard by itself: at ${packed[0].T} K with the Push ` +
+        "up to " +
+      `${word(packed[0].twice)} cells hold over twice what that ice weighs, the heaviest ${big(packed[0].heavy)} ` +
+        "kg/m³, and " +
+      `${big(packed[0].off)} reads find no state in ${packed[0].s} s. The ` +
+      `kernel's own sheet begins at ${mine.sheet.span[0]} K, and its faces go to ${mine.tlo} K and its air to ` +
+        `${big(atm(mine.ptop))} atm.`,
+    grounds: [record6, hard, file("run", shot("falls_cold.txt"), "its lines between colder and warmer faces"),
+      ...engine,
+      file("run", site("sheet5.bin"), "real water's sheet"), file("run", site("waters.js"),
+        "the ends of both sliders"),
+      file("run", kernel("live5h/waters.mjs"), "the two rules that set them"), report, control,
+      own("rests_on", "open.lost", "a cell whose read is lost")],
+    wrong_if: `engine/kernel/live5h/falls.mjs --water real --cold ${real.tlo}, run again on these files for ` +
+      `${long9.s} s, stops, with the ` +
+      "Push or with --no-push, or a sheet of real water with a colder and a higher end is laid in the page.",
+    numbers: [num("real water's most air", atm(real.ptop), "atm"), num("its coldest face", real.tlo, "K"),
+      num("the falls stop at 205 K with the Push after", stop5.stops, "s"), num("and without it after",
+        stop5bare.stops, "s"),
+      num("the falls stop at 208 K with the Push after", stop8.stops, "s"),
+        num(`the falls run whole at ${real.tlo} K for`, long9.s, "s"),
+      num(`a cell is pressed there to at most`, long9.most, "GPa"), num("real water's sheet ends at",
+        gpa(real.end, 2), "GPa")],
+    native: { id: "live5h/falls.mjs --cold", label: "the coldest face" },
+    use: { f12: ["limit", "Where the milestone's page stops real water's sliders, and what is left of the fault " +
+      "behind it."] } });
+
+  // what stays owed
+  const [pace, half] = [pick(text(path.join(ROOT, "engine/crates/holon-draw-fluid/src/play.rs")),
+    /dt\.clamp\(0\.0, ([\d.]+)\)/, "play.rs")[0],
+    pick(about, /a device that draws (\d+) pictures a second shows it at half the pace asked for/, "REPORT.md")[0]];
+  const slow8 = run(208, true, 200);
+  statement("squeezed.owed", { found, kind: "question", about: "what the water cube page still owes under the most " +
+    "air and on a slow device",
+    says: "Does a guard that goes by a lost cell's heat keep every cell of the pressed cube from packing, does the " +
+      "cube in front keep the pace " +
+      "asked for on a device that draws under ten pictures a second, and does the scene Ice VI end in whole ice at " +
+        "27 cells a side?",
+    when: "A cell whose read is lost keeps the temperature of its last read, and its guard goes by that. So " +
+      "nothing warms it, and its " +
+      `neighbours close into it: between faces at 208 K one packs to ${big(slow8.heavy)} kg/m³ in the falls that ` +
+        "stop at " +
+      `${sec(stop8.stops)} s. The guard is the module's, and no page mends it. The clock of the cube in front goes ` +
+        `on by ${pace} s a picture ` +
+      `at the most, so a device that draws ${half} a second shows half the pace asked for. The scene Ice VI at ` +
+        `${SIDES[2]} cells a side ` +
+      `was left at ${six[2].ice}% ice after ${six[2].s} s.`,
+    grounds: [own("rests_on", "squeezed.cold_end", "the falls between colder faces"), own("rests_on", "squeezed.ices",
+      "the scene at 27 cells a side"),
+      record6, report, file("run", path.join(ROOT, "engine/crates/holon-draw-fluid/src/play.rs"),
+        "the clock of the cube in front"),
+      file("source", kernel("briefs/FLOW.md"), "the guard and the temperature of a lost read, B6 and B10")],
+    wrong_if: "A record holds the falls on a module whose guard goes by a lost cell's heat, the front cube's pace " +
+      "at five pictures a second, " +
+      "and the scene Ice VI at 27 cells a side played until its ice stands still.",
+    decided_by: "live5h/falls.mjs --water real --cold 208 for 400 s on a module with such a guard, with the " +
+      "ledgers of its gate at 0; the water's " +
+      "time on the screen over the time asked for with the drawing held to five pictures a second; and " +
+        "live5h/scenes.mjs own 27 on the scene " +
+      "ice6 until its share of ice no longer moves.",
+    native: { id: "water_runs/page/REPORT.md, Not done", label: "owed" },
+    use: { f12: ["limit", "Until then the milestone's page keeps real water off its coldest falls, and a slow " +
+      "device shows it slower."] } });
+
+  link("cores.turns", "led_to", "squeezed.ices", "The scene's step is the least whole thousand atmospheres at " +
+    "which this water's ice VI stands " +
+    "with a tenth of the push to spare.", "squeezed");
+  link("squeezed.fluid", "qualifies", "page.two_waters", "Its slider no longer ends short of the critical point, " +
+    "so the page does show the own " +
+    "water as one fluid. Its sheet is now the pressed one, and its module the one for cells that are open to " +
+      "pressed air.", "squeezed");
+  link("squeezed.molecules", "qualifies", "page.molecules", `${states.length} states stand now where that record ` +
+    `has ${stood}. They are of the ` +
+    "pressed sheet's weights, with the two pressed ices and the one fluid among them.", "squeezed");
+  link("squeezed.room", "qualifies", "shown.falls", "Those falls met 253 MPa under the slider's older end of 691 " +
+    "atm. The slider now goes to 60,000, " +
+    `and the hardest handling comes to ${top} GPa, on another sheet.`, "squeezed");
+  link("squeezed.cold_end", "qualifies", "open.rough", "The page no longer runs on the older module, and its " +
+    "slider for published water ends at " +
+    `${big(atm(real.ptop))} atm. In harder falls than those trials the cube on this module still stops between ` +
+      "faces at 205 and at 208 K, so the " +
+    `page's coldest face is ${real.tlo} K.`, "squeezed");
+  link("squeezed.cold_end", "led_to", "squeezed.owed", "A cell that has lost its read packs before the cube stops.",
+    "squeezed");
 }
 
 // ---- the page's buttons and the white on its water: Boil heats the ice that stands, an even pool is given a push, and froth is worked out from the speeds

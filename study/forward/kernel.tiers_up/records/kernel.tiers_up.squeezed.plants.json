@@ -1,0 +1,109 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "The check of the water cube page's two waters catches all 120 faults planted in them, one of them only since that check was mended. 24 are laid in the scenes' steps and words, in the pressed ices and their molecules, and in the hard handling under the most air.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of the water cube page's two waters, their pressed ices and their hard handling"
+ },
+ "when": "Each fault is laid into a copy of the page. It is caught when the line that is named with it reads red, or when the check cannot start. The long runs planted all of them, caught 119 and let one pass: the walls of the one fluid laid by a hot liquid's rule. The check walked that fluid for 1 ps where it is coolest and heaviest. There the two rules lie close, and one short walk cannot tell them apart. Now it walks the fluid as its scene shows it, and no bar was moved. The 28 faults in the molecules and in the air's law were planted again after that, and all were caught. The count speaks of the listed faults and of no other. No fault is planted in the check that runs in a browser, or in the programs that play the scenes past their ends and throw the waters about. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "569b1c42574a953759024083c93e15b4a18d24f6d9d01badefeb774965cc8f14"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/live5h/plants.mjs"
+   },
+   "how": "the faults, each with the line that has to catch it"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "07f25d0e39a4b172ac7677cffdecb447f9e401642f7f29a0e8d1f3386d56f694"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/plants.txt"
+   },
+   "how": "the log of one part of them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "69429c14709c212335e93e06d149a7bbe516b0dc82d56c3fb475893fd001cb37"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/plants_w7.txt"
+   },
+   "how": "the log of the other, with the one that passed"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "0e87c4def8db89047cfc4291f121d675200ee5861421d2faa205773b86a77fc9"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/plants_w7_after.txt"
+   },
+   "how": "that other part once more, after the mend"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "9c3517c02f4d3992b3d8051c2cd2ed01a38c97c3501e45aab280a11b8888bbf0"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/plants.mjs, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught, since the check was mended",
+   "value": "120",
+   "unit": "faults",
+   "out_of": "120"
+  },
+  {
+   "name": "faults caught in the long runs before that",
+   "value": "119",
+   "unit": "faults",
+   "out_of": "120"
+  },
+  {
+   "name": "faults planted again after it and caught",
+   "value": "28",
+   "unit": "faults",
+   "out_of": "28"
+  }
+ ],
+ "native": {
+  "id": "live5h/plants.mjs"
+ }
+}

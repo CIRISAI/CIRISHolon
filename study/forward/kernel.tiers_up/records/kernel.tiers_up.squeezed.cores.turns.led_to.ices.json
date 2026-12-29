@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.squeezed.cores.turns.led_to.ices",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.cores.turns"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.tiers_up.squeezed.ices"
+ },
+ "because": "The scene's step is the least whole thousand atmospheres at which this water's ice VI stands with a tenth of the push to spare."
+}

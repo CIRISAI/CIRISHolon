@@ -1,0 +1,83 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "Does a guard that goes by a lost cell's heat keep every cell of the pressed cube from packing, does the cube in front keep the pace asked for on a device that draws under ten pictures a second, and does the scene Ice VI end in whole ice at 27 cells a side?",
+ "about": {
+  "what": "model",
+  "name": "what the water cube page still owes under the most air and on a slow device"
+ },
+ "when": "A cell whose read is lost keeps the temperature of its last read, and its guard goes by that. So nothing warms it, and its neighbours close into it: between faces at 208 K one packs to 42,901 kg/m³ in the falls that stop at 217.5 s. The guard is the module's, and no page mends it. The clock of the cube in front goes on by 0.1 s a picture at the most, so a device that draws 5 a second shows half the pace asked for. The scene Ice VI at 27 cells a side was left at 62.0% ice after 40 s. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.cold_end"
+   },
+   "how": "the falls between colder faces"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.ices"
+   },
+   "how": "the scene at 27 cells a side"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e27532983de3c816d24c938f28c242d289aa270a623b9e260534f5092233533"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/REPORT.md"
+   },
+   "how": "the page's runs, its section 18"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c0e68d4aa414dd36a59ae78a03e3f9467bfceb284b653b22d1f99ff5c2295411"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/crates/holon-draw-fluid/src/play.rs"
+   },
+   "how": "the clock of the cube in front"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "dc175a220be0ea3920db340fd886518ed3239f7e5a44274cc5b84800d7d42d3f"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/briefs/FLOW.md"
+   },
+   "how": "the guard and the temperature of a lost read, B6 and B10"
+  }
+ ],
+ "wrong_if": "A record holds the falls on a module whose guard goes by a lost cell's heat, the front cube's pace at five pictures a second, and the scene Ice VI at 27 cells a side played until its ice stands still.",
+ "decided_by": "live5h/falls.mjs --water real --cold 208 for 400 s on a module with such a guard, with the ledgers of its gate at 0; the water's time on the screen over the time asked for with the drawing held to five pictures a second; and live5h/scenes.mjs own 27 on the scene ice6 until its share of ice no longer moves.",
+ "native": {
+  "id": "water_runs/page/REPORT.md, Not done",
+  "label": "owed"
+ }
+}

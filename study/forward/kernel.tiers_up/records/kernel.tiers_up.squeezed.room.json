@@ -1,0 +1,149 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.room",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "In the hardest falls and sloshes that the water cube page's controls were found to make, the kernel's own water under 60,000 atm of air is pressed to 6.98 GPa at the most, and its sheet ends at 7.5. In the falls no cell packs: the heaviest holds 1,769 kg/m³, where ice VII at rest weighs 1,760 there.",
+ "about": {
+  "what": "model",
+  "name": "how hard the kernel's own water is pressed in the water cube page's cube when it is thrown about"
+ },
+ "when": "The cube is tilted by 60° and back under up to three gravities, with the page's Push between. In the hardest falls every face stands at 205 K, for 200 s at 15 cells a side, and the water stays 100.0% ice. In the sloshes the faces go from 300 to 640 K. The air alone is 6.08 GPa, so the throwing adds 0.91 at the most. 4 reads find no state, all in cells that hold under 1 kg/m³. Nothing is refused and the ledgers are 0. The walks behind the sheet read up to 6.25 GPa. Past that it is the function that was fitted to them, carried on, and no walk checks it. The controls were searched by hand, and nothing shows that no harder way to throw the cube is left. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c275ea634b918a21791e3c96a15171ed72b08445b2a60d52ae985697533552f6"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/live5h/falls.mjs"
+   },
+   "how": "the program of the falls and the sloshes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "860919b6fb6e9c47e67e64e35da8d41aaa4f61e6f93583cb37b5b4516d373913"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/falls.txt"
+   },
+   "how": "its log"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "398203f870fd71bc1d911848665b7032aa2b0646db4a7e42d43bf2b9356477a9"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/beat-engine.js"
+   },
+   "how": "the page's engine"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/kernel_s6c.wasm"
+   },
+   "how": "the module it calls, tier S6c's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8601826e90ca6d2dc7a31070f6c0840d35bdb7fa0dfa1a4bd11e72e0105703cb"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/sheet6b.bin"
+   },
+   "how": "the own water's sheet, tier S6b's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e27532983de3c816d24c938f28c242d289aa270a623b9e260534f5092233533"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/REPORT.md"
+   },
+   "how": "the page's runs, its section 18"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.cores.sheet"
+   },
+   "how": "the sheet, and how far its walks read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.rule"
+   },
+   "how": "the module's rule for cells that are open to pressed air"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/falls.mjs, run again on these files, presses the own water past its sheet's end, or finds a cell more than 5% over the weight of the ice at rest.",
+ "numbers": [
+  {
+   "name": "the own water is pressed to at most",
+   "value": "6.98",
+   "unit": "GPa"
+  },
+  {
+   "name": "its sheet ends at",
+   "value": "7.5",
+   "unit": "GPa"
+  },
+  {
+   "name": "the walks behind the sheet read up to",
+   "value": "6.25",
+   "unit": "GPa"
+  },
+  {
+   "name": "the heaviest cell",
+   "value": "1769",
+   "unit": "kg/m³"
+  },
+  {
+   "name": "reads that find no state in the hardest falls",
+   "value": "4",
+   "unit": "reads"
+  }
+ ],
+ "native": {
+  "id": "live5h/falls.mjs",
+  "label": "the falls under the most air"
+ }
+}

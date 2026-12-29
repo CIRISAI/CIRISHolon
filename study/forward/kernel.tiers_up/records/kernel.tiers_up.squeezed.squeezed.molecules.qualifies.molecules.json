@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.squeezed.squeezed.molecules.qualifies.molecules",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.squeezed.molecules"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.page.molecules"
+ },
+ "because": "52 states stand now where that record has 22. They are of the pressed sheet's weights, with the two pressed ices and the one fluid among them."
+}

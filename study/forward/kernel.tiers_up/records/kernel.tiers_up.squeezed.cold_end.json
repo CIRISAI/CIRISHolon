@@ -1,0 +1,179 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.squeezed.cold_end",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T21:14:31+00:00",
+ "says": "The water cube page stops real water's air at 50,000 atm and its coldest face at 209 K. In the hardest falls that its controls were found to make, the cube stops between faces at 205 K after 64.8 s with the page's Push and after 84.9 s without it, and at 208 K after 217.5 s with it. At 209 K it runs whole for 400 s both ways.",
+ "about": {
+  "what": "model",
+  "name": "where the water cube page stops real water's air and its faces"
+ },
+ "when": "15 cells a side, three gravities, 60° of tilt and back every 12 s, the guard 3 K over the faces. Real water's sheet begins at 200 K and ends at 6.5 GPa. Cold spray of its ice VII falls under that beginning, its reads find no state, and where the cube stops the kernel refuses an amount. The air stops at the greatest whole ten thousand atmospheres that lies 1 GPa under the sheet's end. At 208 K without the Push the falls run whole for 400 s as well. At 209 K 96,705 reads still find no state in the first 200 s with the Push, 96,681 of them in cells that hold under 1 kg/m³, and no cell holds over 1,909 kg/m³ in 400 s, where ice VII at rest weighs 1,661. But at 276.6 s of the run with the Push one cell comes to 6.50 GPa, within 0.01 of the sheet's end. So 209 K is better than 208 K, and it is not proven safe. A warmer end is no safeguard by itself: at 212 K with the Push up to three cells hold over twice what that ice weighs, the heaviest 12,788 kg/m³, and 537,447 reads find no state in 200 s. The kernel's own sheet begins at 182 K, and its faces go to 205 K and its air to 60,000 atm. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5c97f5292211ef42722501863276e53290b3bff85a5cf56885e57e59dff08664"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "c275ea634b918a21791e3c96a15171ed72b08445b2a60d52ae985697533552f6"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/live5h/falls.mjs"
+   },
+   "how": "the program of the falls and the sloshes"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1451bff4e112915425bf81a9595aa02158cc5abbd929e308d67039f22a97f037"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/shots/falls_cold.txt"
+   },
+   "how": "its lines between colder and warmer faces"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "398203f870fd71bc1d911848665b7032aa2b0646db4a7e42d43bf2b9356477a9"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/beat-engine.js"
+   },
+   "how": "the page's engine"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f951488e376eb2772bb566483d114fb9857f2d2a76ebf3265a834301e6a9454"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/kernel_s6c.wasm"
+   },
+   "how": "the module it calls, tier S6c's byte for byte"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a7edd5460cf21d9ff57e40ef3990810b6be1f8758502719f5936c89016d630d"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/sheet5.bin"
+   },
+   "how": "real water's sheet"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5dc33355ef4e97bf7098cb7ffd893307285de29a4f0353ddcd89693c4707a46b"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 docs/water-cube/waters.js"
+   },
+   "how": "the ends of both sliders"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "987190839f5f16ea5afb5b4adf7c02dccf6878667c77d03f6eaba472782f8480"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/live5h/waters.mjs"
+   },
+   "how": "the two rules that set them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "8e27532983de3c816d24c938f28c242d289aa270a623b9e260534f5092233533"
+    },
+    "at": "CIRISAI/CIRISHolon 8dd7912e8a8e90b11a29d32228205c7bc737d8d9 engine/kernel/water_runs/page/REPORT.md"
+   },
+   "how": "the page's runs, its section 18"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.squeezed.plants"
+   },
+   "how": "the check and its planted faults"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.open.lost"
+   },
+   "how": "a cell whose read is lost"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/falls.mjs --water real --cold 209, run again on these files for 400 s, stops, with the Push or with --no-push, or a sheet of real water with a colder and a higher end is laid in the page.",
+ "numbers": [
+  {
+   "name": "real water's most air",
+   "value": "50000",
+   "unit": "atm"
+  },
+  {
+   "name": "its coldest face",
+   "value": "209",
+   "unit": "K"
+  },
+  {
+   "name": "the falls stop at 205 K with the Push after",
+   "value": "64.85",
+   "unit": "s"
+  },
+  {
+   "name": "and without it after",
+   "value": "84.95",
+   "unit": "s"
+  },
+  {
+   "name": "the falls stop at 208 K with the Push after",
+   "value": "217.50",
+   "unit": "s"
+  },
+  {
+   "name": "the falls run whole at 209 K for",
+   "value": "400",
+   "unit": "s"
+  },
+  {
+   "name": "a cell is pressed there to at most",
+   "value": "6.50",
+   "unit": "GPa"
+  },
+  {
+   "name": "real water's sheet ends at",
+   "value": "6.50",
+   "unit": "GPa"
+  }
+ ],
+ "native": {
+  "id": "live5h/falls.mjs --cold",
+  "label": "the coldest face"
+ }
+}

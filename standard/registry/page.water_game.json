@@ -38,7 +38,7 @@
     },
     {
       "path": "engine/kernel/S8A_RESULTS.md",
-      "quote": "`node docs/water-game/smoke.mjs --plants`: 550 of 550 on the page."
+      "quote": "`node docs/water-game/smoke.mjs --plants`: 568 of 568 on the page."
     }
   ],
   "views": [
@@ -92,7 +92,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0ff92145a4380c2c68da2965ed5298884184bb6f99e99974960a8dbddcd97f72"
+            "value": "d37444b80f5eb4106d39c884ff42db456a58075dadfb690fe1f894a0c69e914d"
           },
           "quote": "The page's copy of the module is the pinned one, byte for byte"
         },
@@ -105,16 +105,16 @@
   "plants": [
     {
       "what": "the faults planted by smoke.mjs --plants, one edit each, in the page's files",
-      "planted": 550,
-      "caught": 550,
+      "planted": 568,
+      "caught": 568,
       "evidence": [
         {
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "0ff92145a4380c2c68da2965ed5298884184bb6f99e99974960a8dbddcd97f72"
+            "value": "d37444b80f5eb4106d39c884ff42db456a58075dadfb690fe1f894a0c69e914d"
           },
-          "quote": "`node docs/water-game/smoke.mjs --plants`: 550 of 550 on the page."
+          "quote": "`node docs/water-game/smoke.mjs --plants`: 568 of 568 on the page."
         }
       ]
     }

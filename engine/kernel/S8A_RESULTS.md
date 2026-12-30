@@ -59,6 +59,11 @@ does so after 0.9 s at the Earth and 1.2 s at Mars, and the planet is eaten 11 s
 the planet a hard ball. What touches a hole is gone: of 28 balls, ducks, crates and slow moons sent at one, none is left after
 ten seconds.
 
+**Its sounds, and its sparks.** Rock that grinds on rock is one low roll, where it was a blow six times a second. Of ten
+blows in a second three sound, each under three quarters of the one before, and in a world of a planet's size no break or
+knock rings over 900 Hz. A spark ends at a body outside the box and at a black hole, where it flew through both (the
+brief's B15).
+
 **And planets that stretch, tear and melt together.** With a cell of 671 km a parcel is a piece of rock or of iron. The page
 gives each the pull of all the others, the kernel keeps them from running into one another, and nothing else holds a planet
 together (`docs/water-game/soft.js`; the brief's B13). A black hole of a quarter of the Earth's mass, held 16,094 km from the
@@ -95,7 +100,7 @@ kernel.
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 550 of 550 on the page.
+`node docs/water-game/smoke.mjs --plants`: 568 of 568 on the page.
 
 ## The first measurements
 

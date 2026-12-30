@@ -691,6 +691,35 @@ and the module is the pinned one.
 Beginning the kernel again takes 0.6 to 0.9 s on this machine, and the first time 1.4 s: the picture stands still for that
 long. Nobody has read it on a phone.
 
+### B15. Sounds that are kind to the ear, and sparks that end where they land
+
+On 2026-12-30 the research lead played the planets: "lots of tinkles and BOOM BOOM BOOM", and "I swear I saw a lava arm
+pass right through a planet".
+
+- **The blows in a row.** While rock ground on rock, B13's world sent a blow every ninth step, six or seven a second, each
+  with a clap at 2,400 Hz and a roll of up to three seconds. Now grinding is a noise of its own, `rumble`: one low roll
+  that rises and falls with the grinding. A blow is a soft thud, one roll and a deep note of a scale of five, with two upper
+  notes that a phone's small speaker gives. Blows sound 0.4 s apart at the least.
+- **An ear that has heard much.** Every sound is as loud as it is, over one and what was heard just before: a blow counts
+  1.6 there and any other sound 0.5, and that fades in 1.2 s. Twenty knocks in a second are 3.8 times as loud as one.
+- **Nothing of a planet's size tinkles.** The page tells the sounds which worlds have cells of more than a metre. There a
+  break is a low crunch, and a knock rings at 240 Hz or lower with two of its notes. In a pool ice cracks with two notes
+  under 2,800 Hz where it had three up to 5,300, and the drops of a splash ring under 1,200 Hz.
+- **Sparks.** A spark is for the eye and is no parcel. In the box it ended at rock; outside the box it flew by the pull
+  alone, through whole bodies and through black holes. Now it ends at a body outside the box and at a black hole too.
+
+| read | before | now |
+|---|---|---|
+| sudden loud starts in 30 s of two Earths that meet and a hail of moons, rendered in Chromium | 18 | 6 |
+| the loudest moment of that | 0.8 dB under full | 4.7 dB under full |
+| time louder than 20 dB under full | 1.9 s | 0.3 s |
+| sparks seen inside a body outside the box or a black hole, in six rough games of 70 s | up to 478 and 590 a game | 0 in the three games that had the most |
+| parcels that go faster than 2 cells/s through rock that fills its cells, in three rough games | the farthest run is 0.57 cell | unchanged |
+| pieces outside the box inside a body there or a black hole, and bodies outside that lie on rock in the box | 0 | 0 |
+
+**Chosen, and nobody's law:** every number of the sounds. Nobody has heard them on a phone: the readings are of a rendering,
+and of that rendering through a filter that passes what is over 300 Hz, where it is 9 dB quieter than before.
+
 ## 5. Done when
 
 P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 is `step_time8a.mjs` with its bar, and P10 is
@@ -712,7 +741,7 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
 test). They stand in `plants8a.json` with the test that convicts each. `plants8a_ref.mjs` puts twenty into the referee, and
-the page has 550 of its own, `smoke.mjs --plants`.
+the page has 568 of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 

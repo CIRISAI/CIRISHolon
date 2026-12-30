@@ -178,7 +178,7 @@ lemma rowSup_uniformRelax {μ : ι → ℚ} {lam : ℚ}
         (mul_le_mul_of_nonneg_left (le_muMax μ j) hc) (hμ i)
   · -- attained at the diagonal
     have h := le_sup' (fun j => μ i * uniformRelax μ lam i j) (mem_univ i)
-    simpa [uniformRelax] using h
+    simpa [uniformRelax, -le_sup'_iff] using h
   · -- attained at (or dominated by) the largest block
     obtain ⟨k, -, hk⟩ := exists_mem_eq_sup' (univ_nonempty (α := ι)) μ
     have hpos : (0:ℚ) ≤ lam * (if i = k then 1 else 0) := by
@@ -248,7 +248,7 @@ theorem rent_uniform {lam : ℚ} (h0 : 0 ≤ lam) (h1 : lam ≤ 1) :
     field_simp
   have hsq : ∑ _i : ι, c ^ 2 = c := by
     rw [sum_const, card_univ, nsmul_eq_mul, hc]
-    field_simp; ring
+    field_simp
   rw [rent_uniformRelax_gini (fun _ => le_of_lt hcpos) hsum h0 h1
         (by rw [hMax, hMin]; simpa using h0), hsq]
 
@@ -285,12 +285,12 @@ lemma d4_muMax : muMax d4mu = 1/4 := by
   refine le_antisymm (sup'_le _ _ ?_) ?_
   · intro j _; fin_cases j <;> norm_num [d4mu]
   · have h := le_sup' d4mu (mem_univ (2 : Fin 5))
-    simpa [muMax, d4mu] using h
+    simpa [muMax, d4mu, -le_sup'_iff] using h
 
 lemma d4_muMin : muMin d4mu = 1/8 := by
   refine le_antisymm ?_ (le_inf' _ _ ?_)
   · have h := inf'_le d4mu (mem_univ (0 : Fin 5))
-    simpa [muMin, d4mu] using h
+    simpa [muMin, d4mu, -inf'_le_iff] using h
   · intro j _; fin_cases j <;> norm_num [d4mu]
 
 /-- **The measured value, reproduced.**  `W(v_classA) = 3/4`, from class sizes
@@ -447,7 +447,7 @@ theorem equivariant_kernel_colSum_eq_one (N : Φ → Φ → ℚ)
   have hcard : (0:ℚ) < (Fintype.card Φ : ℚ) := by exact_mod_cast Fintype.card_pos
   have htot : ∑ _z : Φ, colSum N y0 = (Fintype.card Φ : ℚ) := by
     rw [← sum_congr rfl (fun z (_ : z ∈ univ) => hconst z)]
-    simp only [colSum]
+    change ∑ z, ∑ x, N x z = _
     rw [sum_comm]
     simp [hrow]
   rw [sum_const, card_univ, nsmul_eq_mul] at htot
@@ -498,7 +498,11 @@ noncomputable def fstar (p q : ℚ) : ℚ := (q + (1 - q) * p) / (q + 2 * p * (1
 theorem knowing_stationary (p q : ℚ) (hD : q + 2 * p * (1 - q) ≠ 0) (g : Bool) :
     fstar p q * knowing p q false g + (1 - fstar p q) * knowing p q true g
       = (if g = false then fstar p q else 1 - fstar p q) := by
-  cases g <;> · simp only [knowing, fstar]; field_simp; ring
+  unfold fstar
+  obtain ⟨D, hD'⟩ : ∃ D, D = q + 2 * p * (1 - q) := ⟨_, rfl⟩
+  rw [← hD'] at hD ⊢
+  cases g <;>
+    · simp only [knowing, if_true, if_false, reduceCtorEq]; field_simp; rw [hD']; ring
 
 /-- And it sits strictly above the `1/|Φ|` floor exactly when the dose is
     positive: the design-knowing repair buys a level the blind one cannot. -/
@@ -555,7 +559,7 @@ lemma rowSup_fiberMotion {gam p : ℚ} (_hg0 : 0 ≤ gam) (hg1 : gam ≤ 1/2)
     cases a <;> cases b <;> cases c <;> cases d <;>
       simp [fiberMotion] <;> nlinarith
   · have h := le_sup' (fun t => (1/4 : ℚ) * fiberMotion gam p s t) (mem_univ s)
-    simpa [fiberMotion] using h
+    simpa [fiberMotion, -le_sup'_iff] using h
 
 /-- The full (view × fiber) view's rent. -/
 theorem rent_fiberMotion {gam p : ℚ} (hg0 : 0 ≤ gam) (hg1 : gam ≤ 1/2)

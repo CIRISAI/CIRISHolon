@@ -264,12 +264,10 @@ section Levels
 theorem mem_roots_iff {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] (f : W →ₗ[ℂ] W) (μ : ℂ) :
     μ ∈ (LinearMap.charpoly f).roots ↔ ∃ w : W, w ≠ 0 ∧ f w = μ • w := by
   have hdet : Polynomial.eval μ (LinearMap.charpoly f) = LinearMap.det (μ • LinearMap.id - f) := by
-    have b := Module.finBasis ℂ W
-    rw [← LinearMap.charpoly_toMatrix f b, Matrix.charpoly, Matrix.eval_det, Matrix.matPolyEquiv_charmatrix,
-      Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, ← LinearMap.det_toMatrix b, map_sub, map_smul,
-      LinearMap.toMatrix_id, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
+    rw [LinearMap.eval_charpoly, Algebra.algebraMap_eq_smul_one]
+    rfl
   have hker : LinearMap.det (μ • LinearMap.id - f) = 0 ↔ ∃ w : W, w ≠ 0 ∧ μ • w - f w = 0 :=
-    (LinearMap.hasEigenvalue_zero_tfae (μ • LinearMap.id - f)).out 3 5
+    (LinearMap.hasEigenvalue_zero_tfae (μ • LinearMap.id - f)).out 4 6
   rw [Polynomial.mem_roots (LinearMap.charpoly_monic f).ne_zero, Polynomial.IsRoot.def, hdet, hker]
   exact exists_congr fun w => and_congr_right fun _ => ⟨fun h => (sub_eq_zero.mp h).symm, fun h => by rw [h, sub_self]⟩
 
@@ -669,7 +667,7 @@ theorem charpoly_places {ι : Type} [Fintype ι] [DecidableEq ι] [FiniteDimensi
       = Matrix.blockDiagonal (fun z => LinearMap.toMatrix b b (A z)) := by
     ext ⟨i, z⟩ ⟨j, z'⟩
     have hb : (B.reindex e) (j, z') = B ⟨z', j⟩ := by
-      rw [Basis.reindex_apply]
+      rw [Module.Basis.reindex_apply]
       rfl
     have hr : ∀ φ : ι → V, ((B.reindex e).repr φ) (i, z) = b.repr (φ z) i := fun φ => rfl
     rw [LinearMap.toMatrix_apply, hb, hr, Matrix.blockDiagonal_apply, LinearMap.toMatrix_apply]
@@ -1214,7 +1212,7 @@ def heap (n : ℕ) (f : ℤ → ℝ) (j : ℤ) : ℝ := ∑ i ∈ Finset.range (
 
 theorem heap_period (n : ℕ) (f : ℤ → ℝ) (j : ℤ) : heap n f (j + n) = heap n f j := by
   unfold heap
-  rw [Int.add_emod_self]
+  rw [Int.add_emod_right]
 
 theorem periodic_mod (n : ℕ) (f : ℤ → ℝ) (hf : ∀ j, f (j + n) = f j) (j : ℤ) : f (j % (n : ℤ)) = f j := by
   have h : ∀ (m : ℤ) (i : ℤ), f (i + m * n) = f i := by
@@ -1364,7 +1362,7 @@ theorem wave_sum (n : ℕ) [NeZero n] (m : ℤ) (hm : ¬ (n : ℤ) ∣ m) (A φ 
   set ω : ℂ := Complex.exp (2 * Real.pi * Complex.I * (m / n)) with hω
   have h1 : ω ^ n = 1 := by
     rw [hω, ← Complex.exp_nat_mul, show (n : ℂ) * (2 * Real.pi * Complex.I * (m / n)) = m * (2 * Real.pi * Complex.I) by
-      field_simp; ring]
+      field_simp]
     exact Complex.exp_int_mul_two_pi_mul_I m
   have h2 : ω ≠ 1 := by
     intro h
@@ -1536,10 +1534,13 @@ theorem twoTurns_places (n : ℕ) (m m' : ℝ) (k : Axis → ℝ) (v : C2) :
           + (Real.cos m' : ℂ) * (q * ((Real.sin m : ℂ) * (p * v 0) + (Real.cos m : ℂ) * (q * v 1))) := by
   intro p q
   unfold twoTurns
-  rw [beatAt_cons, beatAt_cons, beatAt_cons, beatAt_cons, beatAt_nil, moveAt_read, moveAt_read]
   obtain ⟨a0, a1⟩ := hop_z_places n k v
   obtain ⟨b0, b1⟩ := hop_z_places n k
     (turnUD m (moveAt pauli (half_smul 1) (half_smul (-1)) k (.hop ⟨2, n⟩) v))
+  rw [beatAt_cons pauli (half_smul 1) (half_smul (-1)), beatAt_cons pauli (half_smul 1) (half_smul (-1)),
+    beatAt_cons pauli (half_smul 1) (half_smul (-1)), beatAt_cons pauli (half_smul 1) (half_smul (-1)),
+    beatAt_nil pauli (half_smul 1) (half_smul (-1)), moveAt_read pauli (half_smul 1) (half_smul (-1)),
+    moveAt_read pauli (half_smul 1) (half_smul (-1))]
   constructor
   · rw [turnUD_zero_place, b0, b1, turnUD_zero_place, turnUD_one_place, a0, a1]
   · rw [turnUD_one_place, b0, b1, turnUD_zero_place, turnUD_one_place, a0, a1]
@@ -1694,7 +1695,8 @@ theorem twoTurns_sea (n : ℕ) [NeZero n] [NeZero (2 * n)] (m m' t : ℝ) (h : -
       rw [hcos]
       exact htr
     rw [levelsAt_C2 seaShare _ _ htr' hdet, seaShare_pair _ (Real.arccos_nonneg _) hlt]
-  rw [seaAt_waves, Finset.sum_congr rfl fun q _ => hq q, Finset.sum_const, Finset.card_univ]
+  refine (seaAt_waves pauli (half_smul 1) (half_smul (-1)) (2 * n) (twoTurns n m m') still 2 t).trans ?_
+  rw [Finset.sum_congr rfl fun q _ => hq q, Finset.sum_const, Finset.card_univ]
   simp [ZMod.card]
 
 /-- **On the cut the sea holds both levels**: where the cosine is `-1` the two-turn beat's sea has the energy
@@ -1709,7 +1711,8 @@ theorem twoTurns_sea_cut (n : ℕ) [NeZero n] [NeZero (2 * n)] (m m' t : ℝ) (h
     intro q
     rw [twoTurns_levels n seaShare m m' t q, h, Real.arccos_neg_one]
     exact seaShare_cut
-  rw [seaAt_waves, Finset.sum_congr rfl fun q _ => hq q, Finset.sum_const, Finset.card_univ]
+  refine (seaAt_waves pauli (half_smul 1) (half_smul (-1)) (2 * n) (twoTurns n m m') still 2 t).trans ?_
+  rw [Finset.sum_congr rfl fun q _ => hq q, Finset.sum_const, Finset.card_univ]
   simp [ZMod.card]
 
 /-- The side of the torus of side `2n`, as a real number. -/
@@ -1766,6 +1769,7 @@ theorem gapped_slope (N c t : ℝ) (hc : c ^ 2 < 1) :
     simpa using this
   have h2 := (((Real.hasDerivAt_arccos hab.1.ne' hab.2.ne).comp t h1).const_mul (N ^ 3)).neg
   convert h2 using 1
+  · rfl
   ring
 
 theorem gapped_smooth (N c : ℝ) (hc : c ^ 2 < 1) :
@@ -1820,7 +1824,7 @@ theorem gapped_sea_curvature (n : ℕ) [NeZero n] [NeZero (2 * n)] (m : ℝ) (hm
       linarith [Real.sin_sq_add_cos_sq m]
     have hs : HasDerivAt (fun t : ℝ => Real.sin (side n * t)) (side n) 0 := by
       have := (Real.hasDerivAt_sin (side n * 0)).comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_mul (side n))
-      simpa using this
+      simpa [Function.comp_def] using this
     have hin : DifferentiableAt ℝ (fun t : ℝ => 1 - (Real.cos m * Real.cos (side n * t)) ^ 2) 0 := by
       fun_prop
     have hne : (fun t : ℝ => 1 - (Real.cos m * Real.cos (side n * t)) ^ 2) 0 ≠ 0 := by
@@ -1828,11 +1832,11 @@ theorem gapped_sea_curvature (n : ℕ) [NeZero n] [NeZero (2 * n)] (m : ℝ) (hm
       rw [h0]
       positivity
     have hh : DifferentiableAt ℝ (fun t : ℝ => 1 / √(1 - (Real.cos m * Real.cos (side n * t)) ^ 2)) 0 := by
-      refine (differentiableAt_const _).div ((Real.hasDerivAt_sqrt hne).differentiableAt.comp (0 : ℝ) hin) ?_
+      refine (differentiableAt_const _).fun_div (hin.sqrt hne) ?_
       show √(1 - (Real.cos m * Real.cos (side n * 0)) ^ 2) ≠ 0
       rw [h0, Real.sqrt_sq_eq_abs]
       exact abs_ne_zero.mpr hm
-    have hp := (hs.mul hh.hasDerivAt).const_mul (-(side n ^ 4 * Real.cos m))
+    have hp := (hs.fun_mul hh.hasDerivAt).const_mul (-(side n ^ 4 * Real.cos m))
     rw [hp.deriv, h0, Real.sqrt_sq_eq_abs, mul_zero, Real.sin_zero]
     ring
 
@@ -1901,9 +1905,11 @@ theorem arc_slope (N c t : ℝ) (hc : c ^ 2 < 1) :
   have h1 : HasDerivAt (fun t : ℝ => c * Real.sin (N / 2 * t)) (c * (Real.cos (N / 2 * t) * (N / 2))) t := by
     have := ((Real.hasDerivAt_sin (N / 2 * t)).comp t ((hasDerivAt_id t).const_mul (N / 2))).const_mul c
     simpa using this
-  have h2 := ((((Real.hasDerivAt_arcsin hab.1.ne' hab.2.ne).comp t h1).const_mul 2).const_mul (N ^ 3)).neg
+  have h2 := (((HasDerivAt.comp (h := fun t : ℝ => c * Real.sin (N / 2 * t)) t
+    (Real.hasDerivAt_arcsin hab.1.ne' hab.2.ne) h1).const_mul 2).const_mul (N ^ 3)).neg
   unfold arc
   convert h2 using 1
+  · rfl
   ring
 
 theorem arc_smooth (N c : ℝ) (hc : c ^ 2 < 1) : ContDiff ℝ 2 (arc N c) := by
@@ -1915,7 +1921,9 @@ theorem arc_smooth (N c : ℝ) (hc : c ^ 2 < 1) : ContDiff ℝ 2 (arc N c) := by
   have hab := abs_lt.mp ((sq_lt_one_iff_abs_lt_one _).mp hb)
   have h1 : ContDiffAt ℝ 2 (fun t : ℝ => c * Real.sin (N / 2 * t)) t :=
     (contDiff_const.mul (Real.contDiff_sin.comp (contDiff_const.mul contDiff_id))).contDiffAt
-  exact ((contDiffAt_const).mul (contDiffAt_const.mul ((Real.contDiffAt_arcsin hab.1.ne' hab.2.ne).comp t h1))).neg
+  have h2 : ContDiffAt ℝ 2 (fun t : ℝ => Real.arcsin (c * Real.sin (N / 2 * t))) t :=
+    ContDiffAt.comp (f := fun t : ℝ => c * Real.sin (N / 2 * t)) t (Real.contDiffAt_arcsin hab.1.ne' hab.2.ne) h1
+  exact (contDiffAt_const.mul (contDiffAt_const.mul h2)).neg
 
 /-- **Where they meet**: for `cos m` not zero the two quasienergies `± arccos (cos² m cos (N t) + sin² m)` are `0`
     at twist zero and at no other twist of the period. -/
@@ -1967,7 +1975,7 @@ theorem meeting_corner (n : ℕ) [NeZero n] [NeZero (2 * n)] (m : ℝ) (hm : Rea
     have h0 : HasDerivAt (arc (side n) (Real.cos m)) (-(side n ^ 4 * Real.cos m)) (-(0 : ℝ)) := by
       rw [neg_zero]; exact hd
     have h := h0.comp (0 : ℝ) (hasDerivAt_neg (0 : ℝ))
-    simpa using h
+    simpa [Function.comp_def] using h
   have hI := Ioo_mem_nhds (neg_neg_of_pos hT) hT
   constructor
   · refine hd'.hasDerivWithinAt.congr_of_eventuallyEq ?_ ?_
@@ -2189,7 +2197,7 @@ theorem size3_layer (α : ℝ) (j : Fin 3) (v : Fin 3 → C2) : size3 (rcaLayer 
         + ‖(Real.sin α : ℂ) * a + (Real.cos α : ℂ) * b‖ ^ 2
       = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
     intro a b
-    simp only [Complex.norm_eq_abs, Complex.sq_abs, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
       Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
       sub_zero, add_zero]
     linear_combination (a.re ^ 2 + a.im ^ 2 + b.re ^ 2 + b.im ^ 2) * hcs
@@ -2252,12 +2260,10 @@ theorem rca_level_circle (n : ℕ) [NeZero n] (α β : ℝ) (θ : Axis → ℝ) 
   rw [← h3, Pi.smul_apply, size3_smul] at h4
   have h5 : size3 ((waves n (Fin 3 → C2)).symm ψ q) ≠ 0 := fun h0 => hq (size3_eq_zero _ h0)
   have h6 : ‖μ‖ ^ 2 = 1 := mul_right_cancel₀ h5 (h4.trans (one_mul _).symm)
-  have h7 : Complex.abs μ = 1 := by
-    have := (pow_eq_one_iff_of_nonneg (norm_nonneg μ) two_ne_zero).mp h6
-    rwa [Complex.norm_eq_abs] at this
+  have h7 : ‖μ‖ = 1 := (pow_eq_one_iff_of_nonneg (norm_nonneg μ) two_ne_zero).mp h6
   unfold quasi
   rw [neg_neg]
-  have h8 := Complex.abs_mul_exp_arg_mul_I μ
+  have h8 := Complex.norm_mul_exp_arg_mul_I μ
   rw [h7, Complex.ofReal_one, one_mul] at h8
   exact h8.symm
 
@@ -2428,9 +2434,13 @@ theorem rca_cut_at_half_period (α β : ℝ) :
   classical
   let q₀ : Axis → ZMod 6 := fun a => if a = 0 then 2 else 0
   let φ : (Axis → ZMod 6) → (Fin 3 → C2) := fun q => if q = q₀ then fun _ => e₀ else 0
-  have hk : (fun a => waveNumber 6 q₀ a
-      - (still a + LinkTwist.alongAxis 0 (2 * Real.pi / ((6 : ℕ) : ℝ) / 2) a)) = halfPi := by
+  obtain ⟨θ, hθ⟩ : ∃ θ : Axis → ℝ, (fun b => still b + LinkTwist.alongAxis 0 (2 * Real.pi / ((6 : ℕ) : ℝ) / 2) b) = θ :=
+    ⟨_, rfl⟩
+  have hθa : ∀ a, θ a = still a + LinkTwist.alongAxis 0 (2 * Real.pi / ((6 : ℕ) : ℝ) / 2) a := fun a => by rw [← hθ]
+  rw [hθ]
+  have hk : (fun a => waveNumber 6 q₀ a - θ a) = halfPi := by
     funext a
+    rw [hθa]
     by_cases ha : a = 0
     · subst ha
       have h2 : ((2 : ZMod 6).val : ℝ) = 2 := by
@@ -2445,10 +2455,9 @@ theorem rca_cut_at_half_period (α β : ℝ) :
       simp only [waveNumber, q₀, still, LinkTwist.alongAxis, halfPi, if_neg ha]
       rw [h0]
       ring
-  have hw := torusBeat_waves rcaSpin rca_up rca_dn 6
-    (fun b => still b + LinkTwist.alongAxis 0 (2 * Real.pi / ((6 : ℕ) : ℝ) / 2) b) (rcaBeat α β) φ
-  have hb : (fun q => beatAt rcaSpin rca_up rca_dn (fun a => waveNumber 6 q a
-      - (still a + LinkTwist.alongAxis 0 (2 * Real.pi / ((6 : ℕ) : ℝ) / 2) a)) (rcaBeat α β) (φ q)) = (-1 : ℂ) • φ := by
+  have hw := torusBeat_waves rcaSpin rca_up rca_dn 6 θ (rcaBeat α β) φ
+  have hb : (fun q => beatAt rcaSpin rca_up rca_dn (fun a => waveNumber 6 q a - θ a) (rcaBeat α β) (φ q))
+      = (-1 : ℂ) • φ := by
     funext q
     rw [Pi.smul_apply]
     by_cases hq : q = q₀
@@ -2468,7 +2477,7 @@ theorem rca_cut_at_half_period (α β : ℝ) :
     show (if q₀ = q₀ then fun _ => e₀ else 0 : Fin 3 → C2) 0 = e₀
     rw [if_pos rfl]
   rw [h4] at h3
-  have h5 : e₀ 0 = (0 : ℂ) := congrFun h3 0
+  have h5 : e₀ 0 = (0 : ℂ) := congrFun (congrArg WithLp.ofLp h3) 0
   rw [e₀_zero] at h5
   exact one_ne_zero h5
 
@@ -2516,7 +2525,7 @@ theorem swap_not_passes : ¬ (Move.read swapWords).Passes oneCharge := by
     show Complex.exp (((oneUnit true • Real.pi : ℝ) : ℂ) * Complex.I) • e₀ = -e₀
     simp [oneUnit, Complex.exp_pi_mul_I]
   rw [h2, h3] at h1
-  have h4 : e₀ 0 = (-e₀) 0 := congrFun h1 0
+  have h4 : e₀ 0 = (-e₀) 0 := congrFun (congrArg WithLp.ofLp h1) 0
   have h5 : (-e₀) 0 = -(e₀ 0) := rfl
   rw [h5, e₀_zero] at h4
   norm_num at h4
@@ -2606,7 +2615,7 @@ theorem moved_no_period (n : ℕ) [NeZero n] [NeZero (2 * n)] :
         cases w
         · simp [oneUnit]
         · simp [oneUnit, Complex.exp_neg, Complex.exp_pi_mul_I, inv_neg_one])
-    simpa using h
+    simpa [T] using h
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro a v
     funext w
@@ -2674,8 +2683,7 @@ theorem alternateLinks_onTorus (A : ℝ) : LinksOnTorus ((2 : ℕ) : ℤ) (alter
   · rw [if_pos ha, if_pos ha]
     by_cases hb : b = 2
     · rw [hb, LinkLedger.move_at]
-      congr 1
-      exact alternate_two A (x 2)
+      exact congrArg (still a + ·) (alternate_two A (x 2))
     · rw [LinkLedger.move_off b _ x 2 (fun h => hb h.symm)]
   · rw [if_neg ha, if_neg ha]
 

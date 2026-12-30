@@ -88,6 +88,7 @@ OWED (sorry): `sectorProj_idem`, `sectorProj_relabel`, `sector_rank_plus`, `sect
   `joint_siteOnly_blind`.
 -/
 import Mathlib
+import CIRISHolon.MatrixProduct
 import CIRISHolon.ReadWidth
 import CIRISHolon.ReadStack
 import CIRISHolon.RelationalEndToEnd
@@ -385,7 +386,7 @@ theorem siteFrame_record (θ : ℝ) (as : List ℝ) (h : ∀ a ∈ as, a = 1 ∨
   induction as generalizing φ with
   | nil => simp [siteFrame]
   | cons a as ih =>
-    have ha := h a (List.mem_cons_self a as)
+    have ha := h a (List.mem_cons_self)
     have hs : ∀ b ∈ as, b = 1 ∨ b = -1 := fun b hb => h b (List.mem_cons_of_mem a hb)
     show siteFrame θ as (turnBy θ a (record φ 1)) = _
     rw [turnBy_record θ φ a ha, ih hs, List.sum_cons]
@@ -746,9 +747,9 @@ theorem walker_noread_divisible (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (ρ : 
     Regime as `walker_kept_not_divisible`. -/
 theorem walker_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (hN : 1 ≤ N ∧ N ≤ 3)
     (f g : Fin N → M)
-    (hfg : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * stdBasisMatrix f g 1 * sectorProj ε ≠ 0) :
+    (hfg : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * Matrix.single f g 1 * sectorProj ε ≠ 0) :
     keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12))
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) = 0 ↔
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) = 0 ↔
       Finset.univ.val.map (fun i => a (f i)) ≠ Finset.univ.val.map (fun i => a (g i)) := by
   sorry
 
@@ -846,8 +847,8 @@ theorem site_noread_divisible (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (site : 
 theorem site_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (θ : ℝ) (f g : Fin N → M) :
     keptS (V := Unit)
         (siteBeatMat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ (fun _ => ()))
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
-      (Real.cos (3 * θ * (∑ i, a (f i) - ∑ i, a (g i))) : ℂ) • (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) := by
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
+      (Real.cos (3 * θ * (∑ i, a (f i) - ∑ i, a (g i))) : ℂ) • (sectorProj ε * Matrix.single f g 1 * sectorProj ε) := by
   sorry
 
 /-- OWED. **The per-site fresh channel on states of the SET, at one fine site, at any turn `θ`**: three frames, a new
@@ -856,9 +857,9 @@ theorem site_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ 
     operator. -/
 theorem site_fresh_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (θ : ℝ) (f g : Fin N → M) :
     freshBeatS (V := Unit) (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ
-        (fun _ => ()) (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
+        (fun _ => ()) (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
       (Real.cos (θ * (∑ i, a (f i) - ∑ i, a (g i))) ^ 3 : ℂ) •
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) := by
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) := by
   sorry
 
 end PerSite
@@ -870,11 +871,11 @@ end PerSite
 theorem walker_coherence_still {M : Type} [Fintype M] [DecidableEq M] {N : ℕ} (ε : Sign) (a : M → ℝ)
     (ha : ∀ m, a m = 1 ∨ a m = -1) (θ : ℝ) (f g : Fin N → M) (hf : ∀ i, a (f i) = 1) (hg : ∀ i, a (g i) = -1) :
     keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ)
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
-      (Real.cos (6 * θ) ^ N : ℂ) • (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) ∧
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
+      (Real.cos (6 * θ) ^ N : ℂ) • (sectorProj ε * Matrix.single f g 1 * sectorProj ε) ∧
     freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
-      (Real.cos (2 * θ) ^ (3 * N) : ℂ) • (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) := by
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
+      (Real.cos (2 * θ) ^ (3 * N) : ℂ) • (sectorProj ε * Matrix.single f g 1 * sectorProj ε) := by
   sorry
 
 /-! ## 7b. The walk's cell: three fine sites, the walk's travel, occupants that meet and separate inside the beat
@@ -1253,7 +1254,7 @@ theorem plant_D_convicted (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (M
 
 -- The same plants in the block form a gate reads: the false statement must fail to check.
 /--
-error: tactic 'decide' proved that the proposition
+error: Tactic `decide` proved that the proposition
   jointCount IndexRule.exclusion (some ReaderPlace.perWalker) 1 [3] = 0
 is false
 -/
@@ -1261,7 +1262,7 @@ is false
 example : jointCount .exclusion (some .perWalker) 1 [3] = 0 := by decide
 
 /--
-error: tactic 'decide' proved that the proposition
+error: Tactic `decide` proved that the proposition
   jointCount IndexRule.exclusion (some ReaderPlace.perSite) 1 [2] =
     jointCount IndexRule.exclusion (some ReaderPlace.perWalker) 1 [2]
 is false
@@ -1270,7 +1271,7 @@ is false
 example : jointCount .exclusion (some .perSite) 1 [2] = jointCount .exclusion (some .perWalker) 1 [2] := by decide
 
 /--
-error: tactic 'decide' proved that the proposition
+error: Tactic `decide` proved that the proposition
   jointCount IndexRule.exclusion none 3 [3] = jointCount IndexRule.exclusion none 1 [3]
 is false
 -/
@@ -1283,7 +1284,7 @@ example : jointCount .exclusion none 3 [3] = jointCount .exclusion none 1 [3] :=
 theorem plant_P_convicted : exclModeCount 1 3 ≠ jointCount .exclusion (some .perWalker) 1 [3] := by decide
 
 /--
-error: tactic 'decide' proved that the proposition
+error: Tactic `decide` proved that the proposition
   exclModeCount 1 3 = jointCount IndexRule.exclusion (some ReaderPlace.perWalker) 1 [3]
 is false
 -/
@@ -1361,7 +1362,7 @@ theorem plant_JT_convicted :
 
 -- P-JT in the block form: the false claim "equal pair marginals give an equal triple record" fails to check.
 /--
-error: tactic 'decide' proved that the proposition
+error: Tactic `decide` proved that the proposition
   (∀ (k : Fin 3) (p : Fin 8), pairMarg8 k evenRec p = pairMarg8 k oddRec p) → evenRec 0 = oddRec 0
 is false
 -/

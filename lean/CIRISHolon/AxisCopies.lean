@@ -88,7 +88,7 @@ theorem axis_copies (a : Fin 3) (κ : ℝ) :
 theorem rot_eq_one_iff (a : Fin 3) (θ : ℝ) : rot a θ = 1 ↔ cos θ = 1 := by
   constructor
   · intro h
-    have := congrArg Quaternion.re h
+    have := congrArg QuaternionAlgebra.re h
     simpa [rot] using this
   · intro h
     have hs : sin θ = 0 := by
@@ -100,7 +100,7 @@ theorem rot_eq_one_iff (a : Fin 3) (θ : ℝ) : rot a θ = 1 ↔ cos θ = 1 := b
 theorem rot_eq_neg_one_iff (a : Fin 3) (θ : ℝ) : rot a θ = -1 ↔ cos θ = -1 := by
   constructor
   · intro h
-    have := congrArg Quaternion.re h
+    have := congrArg QuaternionAlgebra.re h
     simpa [rot] using this
   · intro h
     have hs : sin θ = 0 := by

@@ -35,7 +35,8 @@ lemma parity_parB (β : Fin 3 → Bool) : parity β = if parB β then -1 else 1 
       if xor x (xor y z) then -1 else 1 := by
     intro x y z
     cases x <;> cases y <;> cases z <;> simp [SharedBit.sign]
-  simpa only [parity, Fin.prod_univ_three, parB] using h (β 0) (β 1) (β 2)
+  rw [parity, Fin.prod_univ_three, h]
+  rfl
 
 lemma even_parB (β : Fin 3 → Bool) : even β = if parB β = false then 1 / 4 else 0 := by
   rw [even, parity_parB, Fintype.card_fin]
@@ -49,7 +50,7 @@ lemma odd_parB (β : Fin 3 → Bool) : odd β = if parB β = true then 1 / 4 els
     walk's modes inside the exchange sector. -/
 theorem even_mixture (ε : Sign) :
     rhoPar ε false = (6 : ℂ) • ∑ β : Fin 3 → Bool, ((even β : ℝ) : ℂ) •
-      (sectorProj ε * stdBasisMatrix (wb β) (wb β) 1 * sectorProj ε) := by
+      (sectorProj ε * Matrix.single (wb β) (wb β) 1 * sectorProj ε) := by
   rw [rhoPar, Finset.smul_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun β _ => ?_
   rw [even_parB]
@@ -64,7 +65,7 @@ theorem even_mixture (ε : Sign) :
 /-- **The odd mixture is its table with a sign at one occupant.** -/
 theorem odd_mixture (ε : Sign) :
     rhoPar ε true = (6 : ℂ) • ∑ β : Fin 3 → Bool, ((odd β : ℝ) : ℂ) •
-      (sectorProj ε * stdBasisMatrix (wb β) (wb β) 1 * sectorProj ε) := by
+      (sectorProj ε * Matrix.single (wb β) (wb β) 1 * sectorProj ε) := by
   rw [rhoPar, Finset.smul_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun β _ => ?_
   rw [odd_parB]

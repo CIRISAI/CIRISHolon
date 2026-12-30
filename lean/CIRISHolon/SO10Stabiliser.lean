@@ -20,6 +20,7 @@ import CIRISHolon.SO10Forced
 namespace CIRISHolon.SO10Stabiliser
 
 open CIRISHolon.Forced CIRISHolon.SO10ForcedDraft CIRISHolon.SO10ForcedOwed Equiv
+open scoped Fin.NatCast
 
 /-- The charge level of a state: three times the beat bit plus the number of corner bits on. -/
 def level (s : State) : Fin 7 :=
@@ -46,8 +47,8 @@ def levelStab : Subgroup (Perm State) where
   inv_mem' := by
     intro a ha s
     simp only [Set.mem_setOf_eq] at ha
-    have h := ha (a⁻¹ s)
-    rw [Perm.apply_inv_self] at h
+    have h : level (a (a.symm s)) = level (a⁻¹ s) := ha (a⁻¹ s)
+    rw [Equiv.apply_symm_apply] at h
     exact h.symm
 
 theorem mem_levelStab (e : Perm State) : e ∈ levelStab ↔ ∀ s, level (e s) = level s := Iff.rfl
@@ -71,7 +72,7 @@ theorem matches_finset_eq :
 /-- **The stabiliser is the product of the symmetric groups on the levels.** -/
 def levelStabEquiv : levelStab ≃* ((i : Fin 7) → Perm {s : State // level s = i}) where
   toFun e i := Perm.subtypePerm (e : Perm State) fun s => by
-    show level s = i ↔ level ((e : Perm State) s) = i
+    show level ((e : Perm State) s) = i ↔ level s = i
     rw [e.2 s]
   invFun g := ⟨DomMulAct.stabilizerEquiv_invFun_aux g, fun s =>
     DomMulAct.comp_stabilizerEquiv_invFun g s⟩

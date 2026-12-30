@@ -111,6 +111,7 @@ theorem resolvent_norm_le (a : A) [IsStarNormal a] (z : ℂ) (u : Aˣ) (hu : (u 
   haveI := normal_inv u
   have hsr := IsStarNormal.spectralRadius_eq_nnnorm (↑u⁻¹ : A)
   have hle : spectralRadius ℂ (↑u⁻¹ : A) ≤ ((r⁻¹).toNNReal : ℝ≥0∞) := by
+    rw [spectralRadius_eq_of_unital]
     apply iSup₂_le
     intro μ hμ
     rw [← spectrum.map_inv, Set.mem_inv, hu, ← spectrum.singleton_sub_eq] at hμ
@@ -120,7 +121,8 @@ theorem resolvent_norm_le (a : A) [IsStarNormal a] (z : ℂ) (u : Aˣ) (hu : (u 
     have hd : r ≤ ‖x - l‖ := by rw [norm_sub_rev]; exact h l hl
     have hzl' : x - l = μ⁻¹ := hzl
     have hμn : ‖μ‖ = ‖x - l‖⁻¹ := by rw [hzl', norm_inv, inv_inv]
-    rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal _ (inv_nonneg.mpr hr.le), hμn]
+    rw [enorm_eq_nnnorm, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnnorm,
+      Real.coe_toNNReal _ (inv_nonneg.mpr hr.le), hμn]
     exact inv_anti₀ hr hd
   rw [hsr, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnnorm,
     Real.coe_toNNReal _ (inv_nonneg.mpr hr.le)] at hle
@@ -131,14 +133,14 @@ theorem bauer_fike [Nontrivial A] (a d : A) [IsStarNormal a] (z : ℂ) (hz : z �
     ∃ l ∈ spectrum ℂ a, ‖l - z‖ ≤ ‖d‖ := by
   by_contra hcon
   push_neg at hcon
-  obtain ⟨l0, hl0, hmin⟩ := (spectrum.isCompact a).exists_isMinOn (spectrum.nonempty a)
+  obtain ⟨l0, hl0, hmin⟩ := (spectrum.isCompact ℂ a).exists_isMinOn (spectrum.nonempty a)
     (f := fun l => ‖l - z‖) (by fun_prop)
   have hr : ‖d‖ < ‖l0 - z‖ := hcon l0 hl0
   have hr0 : 0 < ‖l0 - z‖ := lt_of_le_of_lt (norm_nonneg _) hr
   have hall : ∀ l ∈ spectrum ℂ a, ‖l0 - z‖ ≤ ‖l - z‖ := fun l hl => hmin hl
   have hzn : z ∉ spectrum ℂ a := fun h => by
     have := hall z h; rw [sub_self, norm_zero] at this; linarith
-  rw [spectrum.not_mem_iff] at hzn
+  rw [spectrum.notMem_iff] at hzn
   obtain ⟨u, hu⟩ := hzn
   have hres := resolvent_norm_le a z u hu _ hr0 hall
   have hp : 0 < ‖(↑u⁻¹ : A)‖ := Units.norm_pos _
@@ -157,7 +159,7 @@ end CStar
 
 /-! ## Matrices. -/
 
-open scoped Matrix.L2OpNorm
+open scoped Matrix.Norms.L2Operator
 
 section Mat
 
@@ -172,7 +174,7 @@ theorem eigen_mem_spectrum (B : Matrix ι ι ℂ) (z : ℂ) (x : ι → ℂ) (hx
   rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not]
   apply Matrix.exists_mulVec_eq_zero_iff.mp
   refine ⟨x, hx, ?_⟩
-  rw [Algebra.algebraMap_eq_smul_one, Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec, h, sub_self]
+  rw [Algebra.algebraMap_eq_smul_one, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, h, sub_self]
 
 /-- `Xᴴ X = c 1` with `c ≤ r²` bounds the operator norm by `r`. -/
 theorem norm_le_of_ct_mul [Nonempty ι] (X : Matrix ι ι ℂ) (c r : ℝ) (hc : 0 ≤ c) (hr : 0 ≤ r)
@@ -253,7 +255,7 @@ theorem mix_unitary (θ : ℝ) :
 
 theorem mix_unitary' (θ : ℝ) :
     (MirrorCarrier.mix θ : Matrix (n ⊕ n) (n ⊕ n) ℂ) * (MirrorCarrier.mix θ)ᴴ = 1 :=
-  Matrix.mul_eq_one_comm.mp (mix_unitary θ)
+  mul_eq_one_comm.mp (mix_unitary θ)
 
 theorem norm_mix_le_one [Nonempty n] (θ : ℝ) : ‖(MirrorCarrier.mix θ : Matrix (n ⊕ n) (n ⊕ n) ℂ)‖ ≤ 1 :=
   norm_le_of_ct_mul _ 1 1 zero_le_one zero_le_one (by rw [mix_unitary, Complex.ofReal_one, one_smul])
@@ -403,12 +405,12 @@ theorem W_lipschitz (lam : ℝ) (hl : 0 ≤ lam) (k k' : Fin 3 → ℝ) :
 theorem mix_mem (θ : ℝ) :
     (MirrorCarrier.mix θ : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ)
       ∈ unitary (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) :=
-  unitary.mem_iff.mpr ⟨by rw [Matrix.star_eq_conjTranspose, mix_unitary],
+  Unitary.mem_iff.mpr ⟨by rw [Matrix.star_eq_conjTranspose, mix_unitary],
     by rw [Matrix.star_eq_conjTranspose, mix_unitary']⟩
 
 theorem diag_mem (k : Fin 3 → ℝ) : diag (U k) ∈ unitary (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) :=
-  unitary.mem_iff.mpr ⟨by rw [Matrix.star_eq_conjTranspose, diag_unitary],
-    by rw [Matrix.star_eq_conjTranspose]; exact Matrix.mul_eq_one_comm.mp (diag_unitary k)⟩
+  Unitary.mem_iff.mpr ⟨by rw [Matrix.star_eq_conjTranspose, diag_unitary],
+    by rw [Matrix.star_eq_conjTranspose]; exact mul_eq_one_comm.mp (diag_unitary k)⟩
 
 /-- `W` is unitary. -/
 theorem W_mem (lam : ℝ) (k : Fin 3 → ℝ) : W lam k ∈ unitary (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) :=
@@ -597,7 +599,7 @@ theorem d1_ball_shift (kn k e : Fin 3 → ℝ) (Λ q δ : ℝ) (hk : k ∈ Metri
     have hej : |q * e j| ≤ δ := by
       rw [abs_mul, abs_of_pos hq]; nlinarith [he j, abs_nonneg (e j)]
     calc |(k + q • e) j| = |k j + q * e j| := by simp
-      _ ≤ |k j| + |q * e j| := abs_add _ _
+      _ ≤ |k j| + |q * e j| := abs_add_le _ _
       _ ≤ Λ + δ := by linarith
   linarith [h 0, h 1, h 2]
 
@@ -608,8 +610,7 @@ theorem respGen_bounded_ball (Λ C g : ℝ) (hg : 0 < g) (N D : (Fin 3 → ℝ) 
       ≤ C / g * (MeasureTheory.volume (Metric.closedBall (0 : Fin 3 → ℝ) Λ)).toReal := by
   have hC : 0 ≤ C := le_trans (abs_nonneg _) (hN 0)
   rw [← Real.norm_eq_abs]
-  apply MeasureTheory.norm_setIntegral_le_of_norm_le_const' MeasureTheory.measure_closedBall_lt_top
-    Metric.isClosed_ball.measurableSet
+  apply MeasureTheory.norm_setIntegral_le_of_norm_le_const MeasureTheory.measure_closedBall_lt_top
   intro k hk
   have hd := hD k hk
   have hdpos : 0 < D k q := lt_of_lt_of_le hg hd
@@ -651,8 +652,7 @@ theorem rot_zero (a : Fin 3) : OrderBlind.rot a 0 = 1 := by
   fin_cases a <;> ext <;> simp [OrderBlind.rot]
 
 theorem rot0_add (x y : ℝ) : OrderBlind.rot 0 x * OrderBlind.rot 0 y = OrderBlind.rot 0 (x + y) := by
-  ext <;> simp [OrderBlind.rot, Real.cos_add, Real.sin_add]
-  ring
+  ext <;> simp [OrderBlind.rot, Real.cos_add, Real.sin_add] <;> ring
 
 /-- **The node `(π/3, 0, 0)` of orbit 1: the beat's quaternion is `-1`.** -/
 theorem node_rep1 : Qb (NoLogAtOne.rep 1) = ((-1 : ℝ) : ℍ[ℝ]) := by

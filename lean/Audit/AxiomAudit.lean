@@ -54,14 +54,11 @@ elab "assert_standard_axioms " n:ident : command => do
 elab "assert_namespace_clean " root:ident : command => do
   let env ← getEnv
   let rootName := root.getId
-  -- One walk for the whole sweep: what an earlier declaration reached is not walked again, and its axioms stay in the
-  -- list. The `collectAxioms` below is this one, in place of the one that starts afresh for each declaration.
-  -- So the sweep must stop at its first refusal, as `throwError` makes it: going on, it would blame every later one.
-  let walk ← IO.mkRef ({} : CollectAxioms.State)
-  let collectAxioms (n : Name) : CoreM (Array Name) := do
-    walk.modify fun s => (((CollectAxioms.collect n).run env).run s).2
-    return (← walk.get).axioms
-  let mut checked := 0
+  -- Each declaration is asked on its own, with Lean's `collectAxioms`, the one the named pins use. Since Lean 4.37
+  -- that is a lookup for an imported declaration: each module's file carries the axioms of its declarations, worked
+  -- out when the module was built, and only a declaration of this file has its term walked. So no walk is shared
+  -- between declarations, and what one declaration reached is never counted against another.
+  let mut checked : Nat := 0
   for (n, _) in env.constants.toList do
     unless rootName.isPrefixOf n do continue
     -- Internal names (`_cstage1`/`_cstage2` compiler stages, `_elambda_*`
@@ -2604,7 +2601,7 @@ above, so the sweep never sees it. Nothing here is imported by `CIRISHolon.lean`
 
 namespace CIRISHolon.AuditSelfTest
 
-/-- warning: declaration uses 'sorry' -/
+/-- warning: declaration uses `sorry` -/
 #guard_msgs in
 theorem planted_gap : False := by sorry
 
@@ -2636,10 +2633,12 @@ assert_standard_axioms CIRISHolon.AuditSelfTest.species_card_planted
 
 /-! ### The sweep, demonstrated FIRING
 
-The sweep keeps one walk for its whole namespace, a walk of its own, so the refusals above do not cover it. In `Gap` and
-`Ax` the clean declarations come first in the sweep's order and share a theorem with the planted one. That order goes by
-the names' hashes, so renaming one of them can undo it. The three asks do not show that the sweep reads the whole
-library: the count it prints does. Each ask stands on the line of its `#guard_msgs`, because
+The sweep is a command of its own, so the refusals above do not cover it. In `Gap` and `Ax` a clean declaration shares
+a theorem with the planted one, and the sweep must refuse the planted one by its own name and no other. These plants
+are declarations of this file, whose terms Lean walks; a declaration of the library is looked up in its module's own
+record of axioms, and the named pins above ask the same question of the library by the same route. The three asks do
+not show that the sweep reads the whole library: the count it prints does. Each ask stands on the line of its
+`#guard_msgs`, because
 `tools/evidence/appendix.mjs` takes every line that begins with the sweep's command for a swept namespace and prints it
 in the papers. Declared after the sweep of the library, as `planted_gap` is. -/
 
@@ -2647,7 +2646,7 @@ namespace CIRISHolon.AuditSweepTest
 
 theorem Gap.base (n : Nat) : n + 0 = n := rfl
 theorem Gap.clean : (5 : Nat) + 0 = 5 := Gap.base 5
-/-- warning: declaration uses 'sorry' -/
+/-- warning: declaration uses `sorry` -/
 #guard_msgs in
 theorem Gap.gap : (2 : Nat) + 0 = 3 := (Gap.base 2).trans (by sorry)
 

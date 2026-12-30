@@ -52,7 +52,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Probability.Distributions.Gaussian
+import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
@@ -140,15 +140,15 @@ theorem bell_step {b : ℝ} (hb : 0 < b) (n : ℕ) :
     intro y
     have h1 := (hasDerivAt_id y).pow (n + 1)
     have h2 := (((hasDerivAt_id y).pow 2).const_mul (-b)).exp
-    convert h1.mul h2 using 1
-    simp only [id, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat, Nat.reduceSub,
+    refine (h1.mul h2).congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, id, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat, Nat.reduceSub,
       pow_one, mul_one]
     ring
   have i0 := (bell_integrable hb n).const_mul ((n : ℝ) + 1)
   have i2 := (bell_integrable hb (n + 2)).const_mul (2 * b)
   have h0 := integral_eq_zero_of_hasDerivAt_of_integrable hd (i0.sub i2)
     (bell_integrable hb (n + 1))
-  rw [integral_sub i0 i2, integral_mul_left, integral_mul_left] at h0
+  rw [integral_sub i0 i2, integral_const_mul, integral_const_mul] at h0
   linarith
 
 /-- The bell's sum with the first power is 0. -/
@@ -157,12 +157,12 @@ theorem bell_first {b : ℝ} (hb : 0 < b) : ∫ y : ℝ, y ^ 1 * exp (-b * y ^ 2
       (-(2 * b) * (y ^ 1 * exp (-b * y ^ 2))) y := by
     intro y
     have h2 := (((hasDerivAt_id y).pow 2).const_mul (-b)).exp
-    convert h2 using 1
-    simp only [id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    refine h2.congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
     ring
   have i1 := (bell_integrable hb 1).const_mul (-(2 * b))
   have h0 := integral_eq_zero_of_hasDerivAt_of_integrable hd i1 (integrable_exp_neg_mul_sq hb)
-  rw [integral_mul_left] at h0
+  rw [integral_const_mul] at h0
   rcases mul_eq_zero.1 h0 with h | h
   · linarith
   · exact h
@@ -176,8 +176,11 @@ theorem var_ne {s : ℝ} (hs : s ≠ 0) : (⟨s ^ 2, sq_nonneg s⟩ : ℝ≥0) �
 theorem density (s y z : ℝ) :
     (gaussianPDFReal 0 ⟨s ^ 2, sq_nonneg s⟩ y).toNNReal • z
       = (√(2 * π * s ^ 2))⁻¹ * (z * exp (-(2 * s ^ 2)⁻¹ * y ^ 2)) := by
+  suffices key : ∀ v : ℝ≥0, (v : ℝ) = s ^ 2 → (gaussianPDFReal 0 v y).toNNReal • z
+      = (√(2 * π * s ^ 2))⁻¹ * (z * exp (-(2 * s ^ 2)⁻¹ * y ^ 2)) from key _ rfl
+  intro v hvs
   rw [NNReal.smul_def, Real.coe_toNNReal _ (gaussianPDFReal_nonneg _ _ _), smul_eq_mul]
-  simp only [gaussianPDFReal, NNReal.coe_mk, sub_zero]
+  simp only [gaussianPDFReal, hvs, sub_zero]
   have e : -y ^ 2 / (2 * s ^ 2) = -(2 * s ^ 2)⁻¹ * y ^ 2 := by
     ring
   rw [e]
@@ -197,9 +200,9 @@ theorem gauss_density {s : ℝ} (hs : s ≠ 0) :
 theorem gauss_bell {s : ℝ} (hs : s ≠ 0) (f : ℝ → ℝ) :
     ∫ y, f y ∂(gauss s)
       = (√(2 * π * s ^ 2))⁻¹ * ∫ y, f y * exp (-(2 * s ^ 2)⁻¹ * y ^ 2) := by
-  rw [gauss_density hs,
-    integral_withDensity_eq_integral_smul (measurable_gaussianPDFReal _ _).real_toNNReal,
-    ← integral_mul_left]
+  rw [gauss_density hs, ← integral_const_mul]
+  refine (integral_withDensity_eq_integral_smul
+    (measurable_gaussianPDFReal 0 (⟨s ^ 2, sq_nonneg s⟩ : ℝ≥0)).real_toNNReal f).trans ?_
   exact integral_congr_ae (ae_of_all _ fun y => density s y (f y))
 
 /-- The Gaussian of width 0 is the whole weight at 0. -/
@@ -208,7 +211,7 @@ theorem gauss_zero : gauss 0 = Measure.dirac 0 := by
   have e : (⟨(0 : ℝ) ^ 2, sq_nonneg 0⟩ : ℝ≥0) = 0 := by
     ext
     simp
-  rw [e, gaussianReal_zero_var]
+  exact (congrArg (gaussianReal 0) e).trans (gaussianReal_zero_var 0)
 
 /-- Every power has a finite mean under the Gaussian. -/
 theorem gauss_integrable (s : ℝ) (n : ℕ) : Integrable (fun y : ℝ => y ^ n) (gauss s) := by
@@ -216,8 +219,9 @@ theorem gauss_integrable (s : ℝ) (n : ℕ) : Integrable (fun y : ℝ => y ^ n)
   · rw [gauss_zero]
     exact (integrable_const _).congr (ae_eq_dirac (a := (0 : ℝ)) fun y : ℝ => y ^ n).symm
   · have hb : 0 < (2 * s ^ 2)⁻¹ := by positivity
-    rw [gauss_density hs,
-      integrable_withDensity_iff_integrable_smul (measurable_gaussianPDFReal _ _).real_toNNReal]
+    rw [gauss_density hs]
+    refine (integrable_withDensity_iff_integrable_smul
+      (measurable_gaussianPDFReal 0 (⟨s ^ 2, sq_nonneg s⟩ : ℝ≥0)).real_toNNReal).2 ?_
     exact ((bell_integrable hb n).const_mul (√(2 * π * s ^ 2))⁻¹).congr
       (ae_of_all _ fun y => (density s y (y ^ n)).symm)
 
@@ -240,8 +244,8 @@ theorem gauss_step (s : ℝ) (n : ℕ) :
 
 /-- The Gaussian's whole weight is 1. -/
 theorem gauss_zeroth (s : ℝ) : ∫ y, y ^ 0 ∂(gauss s) = 1 := by
-  unfold gauss
-  simp
+  have key : ∀ v : ℝ≥0, ∫ y, y ^ 0 ∂(gaussianReal 0 v) = 1 := fun v => by simp
+  exact key _
 
 /-- The Gaussian's mean of `y` is 0. -/
 theorem gauss_first (s : ℝ) : ∫ y, y ^ 1 ∂(gauss s) = 0 := by
@@ -377,9 +381,9 @@ theorem coin_law (c : ℕ → ℝ) (s : ℝ) :
     unfold sides
     rw [← sum_add_distrib, sum_div]
     exact sum_congr rfl fun n _ => by ring
-  rw [integral_finset_sum _ fun n _ => (gauss_integrable s n).const_mul (c n), lin]
+  rw [integral_finsetSum _ fun n _ => (gauss_integrable s n).const_mul (c n), lin]
   refine sum_congr rfl fun n hn => ?_
-  rw [integral_mul_left, coin_gauss s (by have := mem_range.1 hn; omega)]
+  rw [integral_const_mul, coin_gauss s (by have := mem_range.1 hn; omega)]
 
 /-- **Through the fifth power three values read the Gaussian's mean of the law.** -/
 theorem three_law (c : ℕ → ℝ) (s : ℝ) :
@@ -390,9 +394,9 @@ theorem three_law (c : ℕ → ℝ) (s : ℝ) :
     unfold three
     rw [mul_sum, mul_sum, mul_sum, ← sum_add_distrib, ← sum_add_distrib]
     exact sum_congr rfl fun n _ => by ring
-  rw [integral_finset_sum _ fun n _ => (gauss_integrable s n).const_mul (c n), lin]
+  rw [integral_finsetSum _ fun n _ => (gauss_integrable s n).const_mul (c n), lin]
   refine sum_congr rfl fun n hn => ?_
-  rw [integral_mul_left, three_gauss s (by have := mem_range.1 hn; omega)]
+  rw [integral_const_mul, three_gauss s (by have := mem_range.1 hn; omega)]
 
 /-- Three values raise a spring as its two sides do: by `k s²/2` at every place. -/
 theorem spring_three (k x s : ℝ) : three (spring k) x s = spring k x + k * s ^ 2 / 2 := by
@@ -521,7 +525,7 @@ theorem sinh_lt_mul_cosh {h : ℝ} (hh : 0 < h) : sinh h < h * cosh h := by
   have hd : ∀ u : ℝ, HasDerivAt (fun u : ℝ => u * cosh u - sinh u) (u * sinh u) u := by
     intro u
     have := ((hasDerivAt_id u).mul (Real.hasDerivAt_cosh u)).sub (Real.hasDerivAt_sinh u)
-    convert this using 1
+    refine this.congr_deriv ?_
     simp only [id]
     ring
   have := climbs hd (by simp) (fun t ht => mul_pos ht (sinh_pos_iff.2 ht)) h hh
@@ -539,9 +543,9 @@ theorem bend_second {h : ℝ} (hh : 0 < h) :
     have a := (hasDerivAt_id u).mul (c2.add s2)
     have b := (hasDerivAt_id u).const_mul (2 : ℝ)
     have c := ((Real.hasDerivAt_sinh u).mul (Real.hasDerivAt_cosh u)).const_mul (3 : ℝ)
-    convert (a.add b).sub c using 1
-    simp only [id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
-    linear_combination 2 * Real.cosh_sq u
+    refine ((a.add b).sub c).congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    linear_combination (-2) * Real.cosh_sq u
   exact climbs hd (by simp) (fun t ht =>
     mul_pos (mul_pos (by norm_num) (sinh_pos_iff.2 ht)) (sub_pos.2 (sinh_lt_mul_cosh ht))) h hh
 
@@ -555,8 +559,8 @@ theorem bend_first {h : ℝ} (hh : 0 < h) :
     have a := (hasDerivAt_id u).mul ((Real.hasDerivAt_sinh u).mul (Real.hasDerivAt_cosh u))
     have b := (hasDerivAt_id u).pow 2
     have c := ((Real.hasDerivAt_sinh u).pow 2).const_mul (2 : ℝ)
-    convert (a.add b).sub c using 1
-    simp only [id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    refine ((a.add b).sub c).congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
     ring
   exact climbs hd (by simp) (fun t ht => bend_second ht) h hh
 
@@ -568,8 +572,8 @@ theorem mul_cosh_le {h : ℝ} (hh : 0 ≤ h) : h * cosh h ≤ (1 + h ^ 2 / 3) * 
     have a := (((hasDerivAt_id u).pow 2).div_const (3 : ℝ)).const_add (1 : ℝ)
     have b := a.mul (Real.hasDerivAt_sinh u)
     have c := (hasDerivAt_id u).mul (Real.hasDerivAt_cosh u)
-    convert b.sub c using 1
-    simp only [id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    refine (b.sub c).congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
     ring
   have := Mean.grows hd (by simp) (fun u hu => by
     rcases hu.eq_or_lt with rfl | hu'
@@ -640,8 +644,8 @@ theorem ratio_falls {a b : ℝ} (ha : 0 < a) (hab : a < b) :
       (((Count.energy h - 1) / h * h ^ 2 - Count.free h * (2 * h)) / (h ^ 2) ^ 2) h := by
     intro h hh
     have := (Count.free_slope hh).div ((hasDerivAt_id h).pow 2) (pow_ne_zero 2 hh.ne')
-    convert this using 1
-    simp only [id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
+    refine this.congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, id, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
   have hm : StrictAntiOn (fun h => Count.free h / h ^ 2) (Set.Ioi 0) := by
     apply strictAntiOn_of_deriv_neg (convex_Ioi 0)
     · exact fun h hh => (hd h hh).continuousAt.continuousWithinAt
@@ -652,7 +656,6 @@ theorem ratio_falls {a b : ℝ} (ha : 0 < a) (hab : a < b) :
       have hw := wider_lt_free hh'
       have e : (Count.energy h - 1) / h * h ^ 2 = (Count.energy h - 1) * h := by
         field_simp
-        ring
       have ew : Mean.wider h = Count.energy h - 1 := rfl
       rw [e]
       apply div_neg_of_neg_of_pos
@@ -761,7 +764,6 @@ theorem free_stiff {h : ℝ} (hh : 0 < h) :
   have e1 : sinh h / h = exp h * (1 - exp (-(2 * h))) / (2 * h) := by
     rw [Real.sinh_eq, e0]
     field_simp
-    ring
   unfold Count.free
   rw [e1, Real.log_div (mul_pos (Real.exp_pos h) hx).ne' (mul_pos two_pos hh).ne',
     Real.log_mul (Real.exp_pos h).ne' hx.ne', Real.log_exp]
@@ -787,7 +789,7 @@ theorem free_lt_stiff {h : ℝ} (hh : 0 < h) : Count.free h < h - log (2 * h) :=
     fewer the ring is one copy or one pair. -/
 theorem ring_three {n : ℕ} (hn : 0 < n) : (∀ i : ZMod n, i + 1 ≠ i - 1) ↔ 3 ≤ n := by
   have key : (∀ i : ZMod n, i + 1 ≠ i - 1) ↔ ¬ n ∣ 2 := by
-    rw [← ZMod.natCast_zmod_eq_zero_iff_dvd]
+    rw [← ZMod.natCast_eq_zero_iff]
     constructor
     · intro h h2
       apply h 0

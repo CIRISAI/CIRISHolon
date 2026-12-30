@@ -127,7 +127,7 @@ theorem cube_le {x : ℝ} (h0 : 0 < x) (h1 : x ≤ 1) : x ^ 3 ≤ x := by
   nlinarith
 
 theorem sin_ge_three_quarters {x : ℝ} (h0 : 0 < x) (h1 : x ≤ 1) : 3 / 4 * x ≤ sin x := by
-  have := sin_gt_sub_cube h0 h1
+  have := sin_gt_sub_cube h0
   have := cube_le h0 h1
   linarith
 

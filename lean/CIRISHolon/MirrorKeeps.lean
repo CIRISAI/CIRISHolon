@@ -76,9 +76,9 @@ theorem beats_keep_odd (R U : V →ₗ[K] V) (hc : U ∘ₗ R = R ∘ₗ U) (φ 
     obtain ⟨h1, h2⟩ := ih
     have h3 : R (U ((U ^ n) v)) = -(U ((U ^ n) v)) := walk_keeps_odd R U hc h2
     refine ⟨?_, ?_⟩
-    · rw [Function.iterate_succ_apply', h1, pow_succ', LinearMap.mul_apply]
+    · rw [Function.iterate_succ_apply', h1, pow_succ', Module.End.mul_apply]
       exact read_leaves_odd R φ hφ keep r h3
-    · rw [pow_succ', LinearMap.mul_apply]
+    · rw [pow_succ', Module.End.mul_apply]
       exact h3
 
 /-- Read and then turn, any number of beats: the same. -/
@@ -90,9 +90,9 @@ theorem beats_keep_odd' (R U : V →ₗ[K] V) (hc : U ∘ₗ R = R ∘ₗ U) (φ
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
     refine ⟨?_, ?_⟩
-    · rw [Function.iterate_succ_apply', h1, pow_succ', LinearMap.mul_apply,
+    · rw [Function.iterate_succ_apply', h1, pow_succ', Module.End.mul_apply,
         read_leaves_odd R φ hφ keep r h2]
-    · rw [pow_succ', LinearMap.mul_apply]
+    · rw [pow_succ', Module.End.mul_apply]
       exact walk_keeps_odd R U hc h2
 
 /-- The read's functional stays zero on a mirror-odd vector after any number of beats. -/

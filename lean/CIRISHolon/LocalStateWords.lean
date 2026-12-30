@@ -80,14 +80,14 @@ theorem card_words (rule : IndexRule) (r : ReaderPlace) (V : Type) [Fintype V] [
     jointCount, mul_comm]
   congr 1
   simp only [card_block]
-  exact Fin.prod_univ_get' ns (ruleCount rule (localModes (some r) (Fintype.card V)))
+  exact Fin.prod_univ_fun_getElem ns (ruleCount rule (localModes (some r) (Fintype.card V)))
 
 /-- The same for the "none" column. -/
 theorem card_wordsNone (rule : IndexRule) (V : Type) [Fintype V] [DecidableEq V] (ns : List ℕ) :
     Fintype.card (WordsIdxNone rule V ns) = jointCount rule none (Fintype.card V) ns := by
   rw [Fintype.card_pi, jointCount]
   simp only [card_blockNone, siteFactor, reduceCtorEq, if_false, one_mul]
-  exact Fin.prod_univ_get' ns (ruleCount rule (localModes none (Fintype.card V)))
+  exact Fin.prod_univ_fun_getElem ns (ruleCount rule (localModes none (Fintype.card V)))
 
 /-- **The table's multi-word rows at the fine cell, as type sizes** (section 5: `[1,1]` 4/4/4, 8/8/8, 16/16/16;
     `[2,1]` 8/6/2, 16/12/4, 64/40/24; `[1,1,1]` 8/8/8, 16/16/16, 64/64/64; labelled / multiset / exclusion). -/

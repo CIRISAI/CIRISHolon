@@ -290,7 +290,10 @@ theorem W_levels (lam : ℝ) (k : Fin 3 → ℝ) (z : ℂ) (hz : IsLevel (W lam 
 theorem W_levels_iff (lam : ℝ) (k : Fin 3 → ℝ) (hr : 0 < sinPhi lam k) (z : ℂ) :
     IsLevel (W lam k) z ↔ z = cosPhi lam k + I * sinPhi lam k ∨ z = cosPhi lam k - I * sinPhi lam k := by
   rw [W_closed]
-  rw [sinPhi] at hr
+  rw [sinPhi] at hr ⊢
+  generalize cosPhi lam k = c
+  generalize NodeGap.imv (Qb k) = v at hr ⊢
+  generalize xB lam k = x at hr ⊢
   exact levels_iff _ _ _ (Real.sqrt_pos.mp hr) z
 
 theorem nsq_imv (q : ℍ[ℝ]) : WilsonRead.nsq (NodeGap.imv q) = q.imI ^ 2 + q.imJ ^ 2 + q.imK ^ 2 := by
@@ -311,7 +314,8 @@ theorem level_norm (lam : ℝ) (k : Fin 3 → ℝ) (z : ℂ) (hz : IsLevel (W la
   have hu := unit_phase lam k
   have hsq : ‖z‖ ^ 2 = 1 := by
     rw [Complex.sq_norm]
-    rcases W_levels lam k z hz with h | h <;> rw [h] <;> simp [Complex.normSq_apply] <;> nlinarith [hu]
+    rcases W_levels lam k z hz with h | h <;> rw [h] <;> clear h hz <;>
+      generalize cosPhi lam k = c at hu ⊢ <;> generalize sinPhi lam k = r at hu ⊢ <;> simp [Complex.normSq_apply] <;> nlinarith [hu]
   have := norm_nonneg z
   nlinarith
 

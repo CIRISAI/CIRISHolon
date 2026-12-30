@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.11 (Origin words are leptons)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1012, draft for the research lead of 2026-12-19, not posted. The test that decides it: the carriers' reads at the origin. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 124efc1c, line 1012, draft for the research lead of 2026-12-19, not posted. The test that decides it: the carriers' reads at the origin. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1012, {#id:3.11}"
     }

@@ -538,8 +538,10 @@ its `README.md`.
   Not read.
 - **The Majorana neutrino and the seesaw.** Majorana, "Teoria simmetrica dell'elettrone e del positrone",
   Nuovo Cimento 14, 171 (1937); Minkowski, "mu -> e gamma at a rate of one out of 10^9 muon decays?",
-  Phys. Lett. B 67, 421 (1977); Mohapatra and Senjanovic, "Neutrino mass and spontaneous parity
-  nonconservation", Phys. Rev. Lett. 44, 912 (1980). Convergent finding, credited: the seesaw on the one
+  Phys. Lett. B 67, 421 (1977); Gell-Mann, Ramond and Slansky, "Complex spinors and unified theories", in
+  *Supergravity* (North-Holland, 1979), p. 315, arXiv:1306.4669; Yanagida, "Horizontal gauge symmetry and
+  masses of neutrinos", KEK-79-18 (1979), p. 95; Mohapatra and Senjanovic, "Neutrino mass and spontaneous
+  parity nonconservation", Phys. Rev. Lett. 44, 912 (1980). Convergent finding, credited: the seesaw on the one
   charge-free word (`NeutrinoSeesaw.lean`) and the Majorana neutrino of the clean paper's Prediction 5.5
   are theirs in form. Not read.
 - The close relatives of each result are named with it in the entries below.

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.kept",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.kept"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "What the engine's reader turns by beside each of the sixteen's corners: by its sign, the hand."
+}

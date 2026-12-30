@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.kept.led_to.turn_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.kept"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "words.read.turn_owed"
+ },
+ "because": "The theorems are first order in the read's angle."
+}

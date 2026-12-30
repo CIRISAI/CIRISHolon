@@ -1,0 +1,54 @@
+G-FAST: R(fastWith) 0.637167595936, R(fastAgainst) -0.637167595936, against z_R 6.661e-13
+G-FAST GREEN; plant CONVICTED
+G-AXIS at the read: 10 of 10 series end with colour's axis stored
+G-BAR: 0 beats refused of 1710; plant (a zero start) 1 of 1
+G-BAR GREEN; plant CONVICTED
+  R fastWith     (0, pi/8, 0) own: 0.637167595935709 [3fe463ad4c53ac8e] sign 1; weak bit off; beside: R_1 0.906900, the bit with the beat's sign off
+  R fastAgainst  (0, -pi/8, 0) own: -0.637167595935709 [bfe463ad4c53ac8f] sign -1; weak bit on; beside: R_1 -0.906900, the bit with the beat's sign on
+  R thirdWith    (pi/4, pi/4, 0) own: -0.072948056175408 [bfb2acb94b94847a] sign -1; weak bit on; beside: R_1 -0.156505, the bit with the beat's sign off
+  R thirdWith    (-pi/4, pi/4, 0): 0.057598784944745 [3fad7d96834108a4] sign 1; weak bit off; beside: R_1 0.077485, the bit with the beat's sign on
+  R thirdWith    (0, pi/4, pi/4): -0.189077834305311 [bfc833b3d55eb24c] sign -1; weak bit on; beside: R_1 -0.156505, the bit with the beat's sign off
+  R thirdWith    (0, pi/4, -pi/4): 0.000140621742562 [3f226e7b92217800] sign 1; weak bit off; beside: R_1 0.026852, the bit with the beat's sign on
+  R thirdAgainst (pi/4, -pi/4, 0) own: 0.053600857870098 [3fab7192572de1cc] sign 1; weak bit off; beside: R_1 0.026852, the bit with the beat's sign on
+  R thirdAgainst (-pi/4, -pi/4, 0): 0.117237848869404 [3fbe034cb6bf5ac4] sign 1; weak bit off; beside: R_1 0.052168, the bit with the beat's sign on
+  R thirdAgainst (0, -pi/4, pi/4): 0.070881081581487 [3fb22543374c2f24] sign 1; weak bit off; beside: R_1 0.077485, the bit with the beat's sign on
+  R thirdAgainst (0, -pi/4, -pi/4): 0.039471975243643 [3fa435abb58f5830] sign 1; weak bit off; beside: R_1 0.052168, the bit with the beat's sign on
+  R rest         (pi/2, 0, pi/2) own: -0.178408961659745 [bfc6d61ad7d22a94] sign -1; weak bit on; beside: R_1 -0.181380, the bit with the beat's sign on
+  R rest         (-pi/2, 0, pi/2): 0.058041493854445 [3fadb79d5bd4e700] sign 1; weak bit off; beside: R_1 0.060460, the bit with the beat's sign off
+  R rest         (pi/2, 0, -pi/2): 0.185168788780734 [3fc7b39c6206cec5] sign 1; weak bit off; beside: R_1 0.181380, the bit with the beat's sign off
+  R rest         (-pi/2, 0, -pi/2): -0.057756028257706 [bfad9232b90703a2] sign -1; weak bit on; beside: R_1 -0.060460, the bit with the beat's sign on
+  D3 on the block (pi/4, 0): -2.502208596e-3 [bf647f8302c9f95a] bar 2.3116e-12 sign -1
+    more from k1 = +pi/4, on the beat the member moving against the read
+  D3 on the block (-pi/4, 0): 1.746867071e-3 [3f5c9ee43c4fb20e] bar 2.6844e-12 sign 1
+    more from k1 = -pi/4, on the beat the member moving with the read
+  D3 on the block (0, pi/4): -8.649595195e-4 [bf4c57ce6c990588] bar 2.7069e-12 sign -1
+    more from k1 = +pi/4, on the beat the member moving against the read
+  D3 on the block (0, -pi/4): 8.075513168e-4 [3f4a763b3f6f15f8] bar 2.8132e-12 sign 1
+    more from k1 = -pi/4, on the beat the member moving with the read
+  D1: 6.476111941e-3 [3f7a86b20fe69bba] bar 2.9570e-12 sign 1
+    more from fastAgainst, k1 = -pi/8
+  beside, F at beats 1, 22, 171: (pi/4, 0) m = 2: 0.995557291772 0.914167743250 0.527635118246
+  beside, F at beats 1, 22, 171: (pi/4, 0) m = 30: 0.998653330051 0.970867133766 0.802709063339
+  beside, F at beats 1, 22, 171: (-pi/4, 0) m = 2: 0.997281154532 0.943737762903 0.643697879285
+  beside, F at beats 1, 22, 171: (-pi/4, 0) m = 30: 0.993723644655 0.877226084012 0.456857271456
+  beside, F at beats 1, 22, 171: (0, pi/4) m = 2: 0.994846088553 0.903425429041 0.496317554958
+  beside, F at beats 1, 22, 171: (0, pi/4) m = 30: 0.996226003054 0.919387659008 0.559402184581
+  beside, F at beats 1, 22, 171: (0, -pi/4) m = 2: 0.996693032211 0.933426136975 0.563003102704
+  beside, F at beats 1, 22, 171: (0, -pi/4) m = 30: 0.993899902015 0.877471023247 0.457251441512
+  beside, F at beats 1, 22, 171: (0, 0) m = 1: 0.991646171902 0.943033979557 0.939302353952
+  beside, F at beats 1, 22, 171: (0, 0) m = 31: 0.991379057969 0.828653438959 0.318495048485
+  beside, the pair's difference of -ln F(171), - less +: (pi/4, 0): -4.195873553e-1 [bfdada84ec290f2f]
+  beside, the pair's difference of -ln F(171), - less +: (-pi/4, 0): 3.428584587e-1 [3fd5f1649ac5e4d0]
+  beside, the pair's difference of -ln F(171), - less +: (0, pi/4): -1.196527323e-1 [bfbea18fbc507b48]
+  beside, the pair's difference of -ln F(171), - less +: (0, -pi/4): 2.080516993e-1 [3fcaa1702634ba8c]
+  beside, the pair's difference of -ln F(171), - less +: (0, 0): 1.081530495e+0 [3ff14df2eb7a730e]
+  beside, D3 on (pi/4, 0), the plane held for the frame: -9.317074541e-4 [bf4e87ba85ba5ea8] bar 2.2706e-12 sign -1
+  beside, D3 on (pi/4, 0), shares by hop size, pi size / 72: -2.838083989e-3 [bf673fe4bd4bde3a] bar 2.3419e-12 sign -1
+BRANCH S: S-RULE
+BRANCH T: T-RULE
+BRANCH CA: WHOLE-OFF
+BRANCH CW: PARTS
+BRANCH CR: PARTS
+BRANCH CT: MIXED
+BRANCH M: ROW-SPLIT
+BRANCH V: RULE-TABLE

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.sixteen.qualifies.paper_clean_id_3_4",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.sixteen"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "paper.clean.id.3_4"
+ },
+ "because": "Read just below their corners by the engine's reader, the sixteen with the corners' hands are a generation. Read just above they are its mirror image."
+}

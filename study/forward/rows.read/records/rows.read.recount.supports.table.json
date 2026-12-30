@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.recount.supports.table",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.recount"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "rows.read.table"
+ },
+ "because": "The same numbers by a second way, floating point from the fifteen hops."
+}

@@ -1,0 +1,64 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.goal",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T01:15:52+00:00",
+ "says": "Does the engine's reader, kept across the beat and turned after every hop about colour's axis, give each of the sixteen states beside its own corner the second weak bit of the hand rule, so that the sixteen with the corners' hands are one family of the Standard Model?",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerRead.lean, its statements as written before their proofs"
+ },
+ "when": "The form of the read is fixed here, before the proof. It is the library's weak read, the beat's sign read against moving with the read (NuWeakRead.weakRead), with the reader of the paper's Definition 1.11 in the place of one frame's middle part: colour's axis (1, 1, 1) carried back through the hops before each of the beat's fifteen reads, the fifteen added, and the beat's three parts taken along that sum. It is first order in the read's angle. A state is read at a small step along colour's axis from its own corner, on each side, and at the corner itself. Seen before this was written, by working programs that are not in the repository: along colour's axis the term leaves the corners at the rates 135, −45, −1 and 3 by the number of π; the weak read is the hand rule's on the side below every corner and its mirror image's on the side above, out to steps of 0.24 or more; at the read's own angle of π/60 the reader's turn has the same signs; a reader turned once a frame gives 27, −9, 3 and −9. Also seen: on the neutrino rule's five rows the term has the sign of the one-frame part on the two fast rows, gives the rest row the same bit, and has the other sign on the two third rows, −0.75 and +0.129. The question says nothing of the beat's other 28 nodes. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "54c689f0ea49110b2b440af2b61d2b3ee1ba4cd115156d8a277fd1c548d6214c"
+    },
+    "at": "CIRISAI/CIRISHolon f03f907b2e810f7f1700c3684c56dc9038f7fecd lean/CIRISHolon/CornerRead.lean"
+   },
+   "how": "the statements, each with its proof open: keptAxis_corner, kept_leaves, keptRate_colour, rate_is_the_hand, above_level, weak_below, weak_above, weak_at, sixteen_below, sixteen_above, sixteen_at, balance_near, balance_far, no_one_sign, once_a_frame and carried_is_heisenberg"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.derived"
+   },
+   "how": "the hands, and the rates at which the beat leaves a corner"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.one_setting"
+   },
+   "how": "the hand rule, the one setting that the hands allow"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the engine's reader"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_13"
+   },
+   "how": "the paper's rule, read at the corner momenta"
+  }
+ ],
+ "wrong_if": "Lean refuses one of the statements as it is written at this commit, or one of them has to be changed to be proved.",
+ "decided_by": "lean/CIRISHolon/CornerRead.lean checked whole with no sorry and the three standard axioms, these statements unchanged: keptAxis_corner, kept_leaves, keptRate_colour, rate_is_the_hand, above_level, weak_below, weak_above, weak_at, sixteen_below, sixteen_above, sixteen_at, balance_near, balance_far, no_one_sign, once_a_frame and carried_is_heisenberg.",
+ "native": {
+  "id": "sixteen_below",
+  "label": "CIRISHolon.CornerRead"
+ }
+}

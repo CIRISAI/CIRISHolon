@@ -1,0 +1,7 @@
+file: lean/CIRISHolon/RowRead.lean sha-256 67ac017ac8ec4986f8089913ccd150a1b7ef897aab98e3405bb7c215ed8a4973
+lean: Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+open proofs in the file: 0
+build: Build completed successfully.
+AUDIT: 106 declarations under CIRISHolon.RowRead are sorry-free and use only propext / Classical.choice / Quot.sound
+theorems the audit names for this file: 23
+of them, printed on propext, Classical.choice and Quot.sound and no other axiom: 23

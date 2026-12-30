@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.turned",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "The kept reader's term is the beat started after each of its fifteen hops, each one's three parts added: it does not depend on where in the beat the reader starts. So the term, the beat's cosine and the read against the frame's phase are the same with the three directions turned one place. The one-frame read is not: it takes the third pair's member at (π/4, π/4, 0) and not the same member with the directions turned.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/RowRead.lean keptTerm_rotations, beat_re_turned, keptTerm_turned, weakFrame_turned, weakRead_names_an_axis"
+ },
+ "when": "For every momentum. The read is on where exactly one of two things holds: the frame's phase is even (cos k0 cos k1 cos k2 is not negative), and the kept reader's term is positive. The term is CornerRead.keptTerm, the reader of the paper's Definition 1.11 at first order in its angle. The one-frame read is NuWeakRead.weakRead, which reads frame 0's part along the middle axis. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67ac017ac8ec4986f8089913ccd150a1b7ef897aab98e3405bb7c215ed8a4973"
+    },
+    "at": "CIRISAI/CIRISHolon 10642b21eeaf2ac96751a57666df5a4fce43b689 lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "keptTerm_rotations, beat_re_turned, keptTerm_turned, weakFrame_turned and weakRead_names_an_axis, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "rows.read.phase"
+   },
+   "how": "the frame's parity with the directions turned"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the kept reader's term"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "weakFrame_turned",
+  "label": "CIRISHolon.RowRead"
+ }
+}

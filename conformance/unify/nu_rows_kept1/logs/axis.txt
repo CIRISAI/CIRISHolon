@@ -1,0 +1,2 @@
+G-AXIS: 10 staked series, 15 blocks each: 150 of 150 hold 1 / Math.sqrt(3) [3fe279a74590331d] on each of the three words; plant (the axis (1, 0, 1)/sqrt 2) 0 of 150
+G-AXIS GREEN; plant CONVICTED

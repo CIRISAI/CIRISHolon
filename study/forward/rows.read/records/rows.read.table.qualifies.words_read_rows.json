@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.table.qualifies.words_read_rows",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.table"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "words.read.rows"
+ },
+ "because": "That record reads the term against the beat's sign and finds the third pair's member at −π/4. Read against the frame's phase, which is the corners' parity, the same term takes the member at +π/4."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.table.related.paper_clean_comp_c_5",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.table"
+ },
+ "relation": "related",
+ "to": {
+  "record": "paper.clean.comp.c_5"
+ },
+ "because": "The computation is a take, about the axis (1, 0, 1)/√2, and goes to the third pair's member at −π/4. The read here is a sign, about colour's axis, and is on at the member at +π/4. They are two quantities."
+}

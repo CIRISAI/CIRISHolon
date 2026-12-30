@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "rows.read.checked",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:27:24+00:00",
+ "says": "Lean 4.14.0 checks the file whole with no open proof. Each of its 23 registered statements is word for word the one written at 74189f2226c1 before its proof: between that commit and 10642b21eeaf the file loses 23 lines, each of them the word sorry, and gains 451. The axiom audit's own commands hold the 23 theorems it names for the file, and every one of the 106 declarations of the file's namespace, to propext, Classical.choice and Quot.sound.",
+ "about": {
+  "what": "record",
+  "name": "lean/CIRISHolon/RowRead.lean at CIRISAI/CIRISHolon 10642b21eeaf2ac96751a57666df5a4fce43b689"
+ },
+ "when": "The module was built alone (lake build CIRISHolon.RowRead), and the audit's commands were run in a file of their own that imports it (study/forward/rows.read/check_lean.sh). The whole library and the whole of lean/Audit/AxiomAudit.lean were not built in that run. The statements are compared by code, each from its name to the start of its proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b2a83af7355daba4cfbd671cfec2b0c09705179413998c9103324809bdd79c62"
+    },
+    "at": "study/forward/rows.read/runs/check_lean.out"
+   },
+   "how": "study/forward/rows.read/check_lean.sh, its output kept"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "76df2facfdef59e5a54d7c8cc45dcd860f565a658fdbd802b7a1ba0d58408410"
+    },
+    "at": "CIRISAI/CIRISHolon 74189f2226c1611fe6114e63cb352c8a5a8b03fe lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "the statements, each proof open, 2026-12-29T04:14:05+00:00"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "67ac017ac8ec4986f8089913ccd150a1b7ef897aab98e3405bb7c215ed8a4973"
+    },
+    "at": "CIRISAI/CIRISHolon 10642b21eeaf2ac96751a57666df5a4fce43b689 lean/CIRISHolon/RowRead.lean"
+   },
+   "how": "the statements with their proofs, 2026-12-29T04:27:24+00:00"
+  }
+ ],
+ "wrong_if": "Lean refuses the file at that commit, the audit's commands name another axiom, or a statement differs between the two commits."
+}

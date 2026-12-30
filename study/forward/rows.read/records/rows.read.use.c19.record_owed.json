@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "rows.read.use.c19.record_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "rows.read.record_owed"
+ },
+ "task": "C19",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "The theorem is first order in the reader's angle; the engine's angle is π/60."
+}

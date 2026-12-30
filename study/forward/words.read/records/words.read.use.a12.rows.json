@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.rows"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "The reader that reads the hand names the other member of the neutrino rule's third pair than one frame's part does."
+}

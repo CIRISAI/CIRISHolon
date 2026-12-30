@@ -1,0 +1,28 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.side_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "What leaves the family's side of each corner light and clears the side where the kept reader gives its mirror image?",
+ "about": {
+  "what": "model",
+  "name": "the light states beside the corners on the walk with its read and its meetings on"
+ },
+ "when": "The reader gives the hand rule's bit on one side of a corner and the mirror image's on the other (words.read.sixteen), so the free walk with its reader holds both. A field that pairs states and keeps every charge is the construction on record that clears a set of sixteen on a lattice (N. Craig, arXiv:2612.33953). Issue 559 of CIRISAI/CIRISHolon holds what has been tried of such a field on the walk. The beat's other 28 nodes are part of the same question. Unreviewed: no review of this statement is on record.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.sixteen"
+   },
+   "how": "the two sides of a corner"
+  }
+ ],
+ "wrong_if": "A record holds which states beside the corners stay light on the walk with its read and its meetings on.",
+ "decided_by": "The walk with travel, read and a pairing on, its form fixed before it is run: the light states are the sixteen of one side, each once, and nothing else."
+}

@@ -1,0 +1,2 @@
+G-TURN: 32 drawn densities (16 odd places, 16 of each sign), sxr_turn about colour's axis and sxr_mixb against kr1ref: bit-equal on every word, largest difference 0.000e+0; plants: the sign turned differs, the weights 1 and 0 differ
+G-TURN GREEN; plant CONVICTED

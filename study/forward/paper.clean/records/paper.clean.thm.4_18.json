@@ -1,0 +1,254 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.thm.4_18",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "Let $P_j(k)$ be the first $j$ steps of the beat at momentum $k$, a unit quaternion, and $B = P_{15}$ the beat. Let \\[C(k) = \\sum_{j=1}^{15} P_j^{-1}\\,(e_1 + e_2 + e_3)\\,P_j, \\qquad \\tau(k) = \\sum_a C_a(k)\\,B_a(k),\\] colour's axis carried back through the steps made before each of the beat's fifteen reads, the fifteen added, and the beat's three parts $B_a$ along that sum. (i) For a unit quaternion $P$, written also for its matrix on the spin, and a vector $x$, $P^\\dagger\\,(\\sigma \\cdot x)\\,P = \\sigma \\cdot (P^{-1} x P)$: a read along $x$ made after the steps $P$ is the read along the carried axis made before them. (ii) At a corner $C_a = 5 + 4\\,(u_{a+1} + u_{a+2}) + 2\\,u_{a+1} u_{a+2}$, which is $15$, $3$ or $-1$ as none, one or both of the other two momenta are at $\\pi$, and $\\tau = 0$. (iii) At $k(b) + t\\,d$, $\\tau$ leaves zero at the rate $\\sum_a C_a r_a d_a$. Along colour's axis, $d = (1, 1, 1)$, the rate is \\[33\\,c + 23\\,(u_1 u_2 + u_2 u_3 + u_3 u_1) + 11\\,(u_1 + u_2 + u_3) = 135,\\ -45,\\ -1,\\ 3\\] at the corners with no, one, two and three momenta at $\\pi$. Its sign is the hand of the corner. Times the beat's own sign $c$ it is $135$, $45$, $-1$, $-3$: positive exactly where $|b| \\le 1$. (iv) For every $d$ the rates at the origin and at the three corners with one momentum at $\\pi$ add to zero, and so do the rates at the far corner and at the three corners with two. For no $d$ do the eight rates have one sign. (v) For a reader turned once a frame the sum runs over $j = 5, 10, 15$ alone. At a corner it is $3$ along each axis, and $3\\,(r_1 + r_2 + r_3)$ is $27$, $-9$, $3$, $-9$: positive exactly where $|b|$ is even. That is the sign $c$ of the beat, and no hand.",
+ "about": {
+  "what": "model",
+  "name": "Theorem 4.18 (The kept reader beside a corner)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1363, draft for the research lead of 2026-12-19, not posted. 17 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1363, {#thm:4.18}"
+    }
+   },
+   "how": "the paper states it (Theorem 4.18, mark ✓)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "toMat_tmul, line 521 (theorem)"
+    }
+   },
+   "how": "CornerRead.toMat_tmul: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "toMat_tconj, line 526 (theorem)"
+    }
+   },
+   "how": "CornerRead.toMat_tconj: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "carried_is_heisenberg, line 540 (theorem)"
+    }
+   },
+   "how": "CornerRead.carried_is_heisenberg: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "axisAt_values, line 97 (theorem)"
+    }
+   },
+   "how": "CornerRead.axisAt_values: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "keptAxis_corner, line 178 (theorem)"
+    }
+   },
+   "how": "CornerRead.keptAxis_corner: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "keptTerm_corner, line 196 (theorem)"
+    }
+   },
+   "how": "CornerRead.keptTerm_corner: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "kept_leaves, line 257 (theorem)"
+    }
+   },
+   "how": "CornerRead.kept_leaves: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "keptRate_colour, line 278 (theorem)"
+    }
+   },
+   "how": "CornerRead.keptRate_colour: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "keptRate_closed, line 285 (theorem)"
+    }
+   },
+   "how": "CornerRead.keptRate_closed: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "rate_is_the_hand, line 294 (theorem)"
+    }
+   },
+   "how": "CornerRead.rate_is_the_hand: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "above_level_values, line 300 (theorem)"
+    }
+   },
+   "how": "CornerRead.above_level_values: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "above_level, line 309 (theorem)"
+    }
+   },
+   "how": "CornerRead.above_level: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "balance_near, line 462 (theorem)"
+    }
+   },
+   "how": "CornerRead.balance_near: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "balance_far, line 469 (theorem)"
+    }
+   },
+   "how": "CornerRead.balance_far: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "no_one_sign, line 476 (theorem)"
+    }
+   },
+   "how": "CornerRead.no_one_sign: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "frameAxis_corner, line 493 (theorem)"
+    }
+   },
+   "how": "CornerRead.frameAxis_corner: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "lean/CIRISHolon/CornerRead.lean",
+     "at": "once_a_frame, line 500 (theorem)"
+    }
+   },
+   "how": "CornerRead.once_a_frame: proved, no sorry in its code; module CIRISHolon.CornerRead in the root import list lean/CIRISHolon.lean; axioms propext, Classical.choice, Quot.sound (pinned by name in the audit)"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_16"
+   },
+   "how": "the paper's marker: uses thm:4.16"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the paper's marker: uses def:1.11"
+  }
+ ],
+ "wrong_if": "A Lean declaration named in its proof grounds is missing from the tree, carries sorry, or its module leaves the root import list; or a reader finds that the declarations do not state what the paper's words say.",
+ "native": {
+  "id": "CLEAN_PAPER.md Theorem 4.18",
+  "label": "proved and checked; class: derived and checked"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.one_read",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.one_read"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "background",
+ "why": "Why the term is what the engine's reader turns by at first order."
+}

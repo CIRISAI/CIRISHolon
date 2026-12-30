@@ -1,0 +1,43 @@
+604b39c535284625c6736e1e76b4971107d085d396052d20a4ea3d879f010fed  nrk1.mjs
+3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd  ../kept_read1/kernel/fork.wasm
+bb23fdd3bda26114ef4a056087226a3b4209c12dcd047a01e4ad70af7c4e4131  kernel/rows.wasm
+3cef8ddd85400b1db98d999ceb7cc9c47ddb006d7907c87acf85c9e5bc9f29d7  kr1ref
+f7a2a15fe601aa529dff69ebd55e3e5182b860ad7abf767808c827e1ae949f60  nrk1ref
+G-TABLE: S 27 of 27, T 9 of 9, CA 81 of 81, CW 81 of 81, CR 81 of 81, CT 81 of 81, M 64 of 64, V 16 of 16; plants: the third pair's members exchanged (S true, T true), one sign turned under a WHOLE row (CA, CW, CR true; CT true), D1 within its bar under ROW-KILL gives ROW-CONTROL (true)
+G-TABLE GREEN; plant CONVICTED
+G-FORK: fork.wasm 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd; KEPT-READ-1's 3b92a91706097a91c65cc8f420a1e41bc9292c12060e24dea2ccbc50b6bfdcdd; plant_read.wasm 410c2a81832b49ef716c0fb58add215638844825944e27db0d30f40fac8b946e
+G-FORK GREEN; plant CONVICTED
+G-REPLAY-H: axis (1, 0, 1)/sqrt 2: D3 [3f526e7b485532ea] against [3f526e7b485532ea], D1 [3f7f8a21bd0f5041] against [3f7f8a21bd0f5041]; plant (theta_h = pi/120): D3 differs, D1 differs
+G-REPLAY-H GREEN; plant CONVICTED
+G-AXIS: 10 staked series, 15 blocks each: 150 of 150 hold 1 / Math.sqrt(3) [3fe279a74590331d] on each of the three words; plant (the axis (1, 0, 1)/sqrt 2) 0 of 150
+G-AXIS GREEN; plant CONVICTED
+G-TURN: 32 drawn densities (16 odd places, 16 of each sign), sxr_turn about colour's axis and sxr_mixb against kr1ref: bit-equal on every word, largest difference 0.000e+0; plants: the sign turned differs, the weights 1 and 0 differ
+G-TURN GREEN; plant CONVICTED
+G-HOP: largest word difference, five hops' product against the frame block (5 blocks x 3 frames x 32 modes) 0.000e+0 against 8.882e-15; plants at m = 2: hops 0 and 1 swapped on (pi/4, 0) 2.500e-1, hops 1 and 2 swapped on (0, pi/4) 5.000e-1
+G-HOP GREEN; plant CONVICTED
+G-SERIES: 2 beats at m = 2 of the blocks (pi/4, 0) and (0, pi/4), F of the kernel against kr1ref: bit-equal, largest difference 0.000e+0; plant (each frame's five turns at its start) differs on both
+G-SERIES GREEN; plant CONVICTED
+G-PLACE: 60 places recorded at sxr_turn over two beats, both branches; the first branch's: 0 1 1 2 2 3 3 3 3 4 4 4 6 6 6 6 7 7 8 8 9 9 9 9 10 10 10 12 12 12; plant (the plane held for the frame) differs
+G-PLACE GREEN; plant CONVICTED
+G-RESET: hops off, plane held, 1 beat: largest word difference 3.886e-16 against 1.421e-13; plant (the average after every hop) 8.304e-3
+G-RESET GREEN; plant CONVICTED
+G-MIX: hops off, plane held, 2 beats: largest word difference 4.441e-16 against 1.421e-13; plant (the reader kept across both) 1.519e-2
+G-MIX GREEN; plant CONVICTED
+G-MODE-T: 10 starts, largest eigen residual 2.483e-16 against 1.421e-14; plant (the frame's band at m = 2) 2.041e-1
+G-MODE-T GREEN; plant CONVICTED
+G-ZERO: 10 members, 171 beats, largest |F - 1| at theta_h = 0 3.642e-14 against 7.294e-11; plant (pi/120 about (1, 0, 1)/sqrt 2) 8.781e-2
+G-ZERO GREEN; plant CONVICTED
+G-ROW-FORK: fork.wasm 371 function bodies, 371 of them byte for byte in rows.wasm, which has 376; plant (plant_read.wasm's body) 370
+G-ROW-FORK GREEN; plant CONVICTED
+G-ROW-BIT: 32 drawn sets, both words of the fragment against nrk1ref: bit-equal, largest difference 0.000e+0; plant (the - branch's sign turned) differs at 32 of 32
+G-ROW-BIT GREEN; plant CONVICTED
+G-ROW-BEAT: 14 momenta, 0 red; largest word difference, fifteen hops against Lean's three frames 3.331e-16 against 8.993e-14; plants, the least over their momenta: fourth hop dropped, fast rows 0.173, third rows and images 0.268; first hop dropped, rest row and images 0.707; frame 0 at all three places, third rows and images 0.250
+G-ROW-BEAT GREEN; plant CONVICTED
+G-ROW-ONE: hops off, A's eigenspinor at +1: largest distance from 1 at pi/60 and from 1/2 at pi/180 1.221e-15 against 6.661e-13; plant (fourteen turns, pi/60) 5.478e-3
+G-ROW-ONE GREEN; plant CONVICTED
+G-ROW-FIRST GREEN; plant CONVICTED
+G-MODE-S: 14 starts, largest eigen residual 2.483e-16 against 1.421e-14; plant (the frame's band at thirdWith) 2.041e-1
+G-MODE-S GREEN; plant CONVICTED
+LINE S GREEN
+LINE T GREEN
+GATES-DONE; G-FAST and G-BAR are taken with the read

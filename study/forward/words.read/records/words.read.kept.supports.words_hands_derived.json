@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.kept.supports.words_hands_derived",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.kept"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "words.hands.derived"
+ },
+ "because": "Two ways to one list of hands. The hands come from the determinant of the beat's rates at a corner. The sign of the rate at which the kept reader's term leaves the corner along colour's axis is the same list."
+}

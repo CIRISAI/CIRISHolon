@@ -62,7 +62,7 @@ const earth = {
     { id: 'smash', name: 'Hit the Earth with a moon', how: 'Tap the Earth. Hold your finger down longer for a faster moon.', why: 'At 15 km a second it brings as much energy as the Sun sends us in half a million years.', test: s => s.hit && s.hit.moon ? 1 : 0 },
     { id: 'round', name: 'Send a moon round the Earth', how: 'Tap beside the Earth, not on it. One full turn without touching the sea counts.', why: 'It falls all the time, and it keeps missing the Earth.', test: s => s.best(t => t.own || t.kind.crumb || t.kind.eats ? 0 : t.turned / 6.2832) },
     { id: 'crash', name: 'Crash two moons into each other', how: 'Tap a moon that flies past, and another one goes to meet it.', why: 'Moons break where they meet this fast, and gravity pulls the pieces down again.', test: s => s.crashed ? 1 : 0 },
-    { id: 'drink', name: 'Let a black hole drink the sea', how: 'Throw one at the Earth, not too hard. It falls right through, and comes back. Or drag it over the sea with your finger. A tenth of the sea is enough.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea. This one is drawn larger.', test: s => 10 * s.eaten / s.begun },
+    { id: 'drink', name: 'Let a black hole drink the sea', how: 'Drag one over the sea with your finger. A tenth of the sea is enough.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea. This one is drawn larger.', test: s => 10 * s.eaten / s.begun },
   ],
 };
 

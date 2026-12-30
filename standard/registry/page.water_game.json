@@ -2,7 +2,7 @@
   "spec": "ciris/hsl/0",
   "id": "page.water_game",
   "name": "the water game page: a phone game on the kernel's water at the size of a pool and of a planet",
-  "plain": "A game for a phone. A planet of water, the Earth as a ball of rock and iron, the Earth with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave, moved by the kernel's module as you play (docs/water-game/kernel_s8a.wasm, which is engine/kernel/kernel_s8a.wasm byte for byte). You throw things of fourteen kinds, from cork to gold, as cold as liquid nitrogen or as hot as their stuff can bear. At the Earth and at Mars you throw moons and black holes too. The Earth, Mars and the ice moon have the real ones' size, mass and pull. How moons pull, the holes they make, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel. The Earth of rock and iron, and the moons and planets that you throw at it, are parcels that only their own pull holds together; the page works that pull out, and they stretch, tear, melt and merge. You draw with a freezing wand, a torch, a tap and a sponge, carry things, and send waves from a wall. Thirty-four dares are read from what the parcels do. A switch changes real water for the kernel's own, whose freezing and boiling points and heats come from the water cube's sheet. The picture draws the parcels; the light on them is the page's own. The flow is a model the project declares, not a result of the walk.",
+  "plain": "A game for a phone. A planet of water, the Earth as a ball of rock and iron, the Earth with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave, moved by the kernel's module as you play (docs/water-game/kernel_s8a.wasm, which is engine/kernel/kernel_s8a.wasm byte for byte). You throw things of fourteen kinds, from cork to gold, as cold as liquid nitrogen or as hot as their stuff can bear. At the Earth and at Mars you throw moons and black holes too. The Earth, Mars and the ice moon have the real ones' size, mass and pull. How moons pull, the holes they make, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel. The Earth of rock and iron, and the moons and planets that you throw at it, are parcels that only their own pull holds together; the page works that pull out, and they stretch, tear, melt and merge. You draw with a freezing wand, a torch, a tap and a sponge, carry things, and send waves from a wall. A black hole that comes to the rock of the Earth or of Mars turns the planet into such parcels and eats it. Thirty-six dares are read from what the parcels do. A switch changes real water for the kernel's own, whose freezing and boiling points and heats come from the water cube's sheet. The picture draws the parcels; the light on them is the page's own. The flow is a model the project declares, not a result of the walk.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -38,7 +38,7 @@
     },
     {
       "path": "engine/kernel/S8A_RESULTS.md",
-      "quote": "`node docs/water-game/smoke.mjs --plants`: 524 of 524 on the page."
+      "quote": "`node docs/water-game/smoke.mjs --plants`: 550 of 550 on the page."
     }
   ],
   "views": [
@@ -92,12 +92,12 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "001e104232b41e8a87d7615358c5f5c58c055eb3fc5a0ab9860b25becaefd6c3"
+            "value": "0ff92145a4380c2c68da2965ed5298884184bb6f99e99974960a8dbddcd97f72"
           },
           "quote": "The page's copy of the module is the pinned one, byte for byte"
         },
         {
-          "gate": "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-four dares met by scripted fingers"
+          "gate": "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-six dares met by scripted fingers"
         }
       ]
     }
@@ -105,16 +105,16 @@
   "plants": [
     {
       "what": "the faults planted by smoke.mjs --plants, one edit each, in the page's files",
-      "planted": 524,
-      "caught": 524,
+      "planted": 550,
+      "caught": 550,
       "evidence": [
         {
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "001e104232b41e8a87d7615358c5f5c58c055eb3fc5a0ab9860b25becaefd6c3"
+            "value": "0ff92145a4380c2c68da2965ed5298884184bb6f99e99974960a8dbddcd97f72"
           },
-          "quote": "`node docs/water-game/smoke.mjs --plants`: 524 of 524 on the page."
+          "quote": "`node docs/water-game/smoke.mjs --plants`: 550 of 550 on the page."
         }
       ]
     }

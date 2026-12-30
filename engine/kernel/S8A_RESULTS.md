@@ -36,7 +36,7 @@ processes.
 
 **A phone game runs on it.** `docs/water-game/` has eight worlds: a planet of water, the Earth as rock round iron, the Earth
 with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave. The page's copy of the module is the pinned one,
-byte for byte. Scripted fingers meet all thirty-four of its dares on that module, and in the worlds of water the heat's books
+byte for byte. Scripted fingers meet all thirty-six of its dares on that module, and in the worlds of water the heat's books
 read 0 after each of them. A die that plays for ten minutes in each world breaks nothing, and in the worlds of water no heat
 is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this machine, the page was opened at the sizes of a
 phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame. Every world
@@ -47,10 +47,17 @@ throws, and two fingers that spread on the buttons leave the page as large as it
 Earth's size, mass and pull. A moon let go 3,760 km over it goes round in 2.8 hours, as Newton's law says. Two large moons
 4,000 km apart pull each other 125 km out of their way in a quarter of an hour, and the world differs from the law by 11 km. A
 heavy thing held over the sea raises it by 46% under it and by 33% on the far side. A middle moon at 15 km a second opens a
-hole 7,106 km wide, within 1% of the law of craters. A black hole falls through the Earth and back and drinks 15% of the sea
+hole 7,106 km wide, within 1% of the law of craters. By those rules alone a black hole falls through the Earth and back and drinks 15% of the sea
 in twelve seconds, with every parcel counted. Mars and the ice moon Enceladus stand beside it at their own sizes, masses and
 pulls. The pull of the moons, the holes, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel
 (`engine/kernel/briefs/SPLASH.md`, B12).
+
+**A black hole that comes to rock eats the planet.** The Earth and Mars of these worlds are still solids of the kernel,
+which no call takes away. A hole whose middle reaches one hands the planet over to the world where it is parcels of rock and
+iron, with the hole and the moon where they were (the brief's B14). Thrown from 6 cells over the highest ground at 5 cells/s it
+does so after 0.9 s at the Earth and 1.2 s at Mars, and the planet is eaten 11 s and 9 s later. A hole held over the sea leaves
+the planet a hard ball. What touches a hole is gone: of 28 balls, ducks, crates and slow moons sent at one, none is left after
+ten seconds.
 
 **And planets that stretch, tear and melt together.** With a cell of 671 km a parcel is a piece of rock or of iron. The page
 gives each the pull of all the others, the kernel keeps them from running into one another, and nothing else holds a planet
@@ -88,7 +95,7 @@ kernel.
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 524 of 524 on the page.
+`node docs/water-game/smoke.mjs --plants`: 550 of 550 on the page.
 
 ## The first measurements
 
@@ -98,7 +105,7 @@ kernel.
 | the same pool half a second after fifteen red-hot balls fall into it | none | 4.32 ms |
 | the module against the referee, over all scripts and 80 worlds of rough play | equal to the bit | equal |
 | the module's size | none | 107,911 bytes |
-| the dares | each met by scripted fingers | thirty-four of thirty-four |
+| the dares | each met by scripted fingers | thirty-six of thirty-six |
 | a step of Mars with its sea and of the ice moon, against the water planet's 1.59 ms at rest and 3.25 ms in play | 1.25 of it | Mars 1.01 and 0.75, the ice moon 1.06 and 0.72 |
 | a step of the Earth, against the same | 1.25 of it | 1.21 in play, and 1.79 at rest: missed. At rest it is 1.01 of the step of the pool, the dearest small world, and it stays |
 | a step of the page in the world of rock, with the Moon coming down and with a second Earth | the pool's 6 ms | 2.92 and 5.06 ms, the means of 20 s; one in a hundred takes over 9.7 and 17.9 |

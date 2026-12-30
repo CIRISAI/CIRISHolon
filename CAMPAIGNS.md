@@ -265,7 +265,14 @@ The sources are opened in
   its mirror image, and at the corner the read is even parity's and they are neither; the origin and the three corners
   with one `pi` balance for every step, and so do the far corner and the three with two; a reader turned once a frame
   reads `27`, `-9`, `3`, `-9`, the beat's sign and no hand; 29 theorems, the goal on record before its proof in
-  `study/forward/words.read/`, branch `claude/corner-read`).
+  `study/forward/words.read/`, branch `claude/corner-read`);
+  `lean/CIRISHolon/LinkJoin.lean` (`cornerWave_step`, `gaugeField_pattern`: for a spin rule and a charge's action
+  that pass complex numbers, as the kernel's do, in every field on the links the field at a corner of the zone steps
+  to the corner's wave on the two parts of the field's own hop in the same links, and the transformation does not
+  see the wave, so a field on the links that turns one component of the walker's field gives every corner of that
+  component one charge) and `WordCurrent.lean` (with the charge a
+  label on the components, the current and Gauss's law for any whole-number charges, the sixteen's among them, each a
+  whole number of thirds, and each hand's set neutral).
   Owed: what clears the side of each corner where the reader gives the mirror image, and the beat's other 28 nodes
   (N. Craig's pairing field, arXiv:2612.33953, is the construction to run on the walk); the reader's record at the
   engine's angle `pi/60` past first order; or that a word is a label and not a corner (issue #559).

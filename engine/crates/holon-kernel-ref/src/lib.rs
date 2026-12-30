@@ -134,6 +134,8 @@ pub mod draw;
 pub mod x2;
 pub mod exact;
 pub mod exact3;
+// Tier Q1 (kernel/briefs/CHARGE.md): charge on the links of the walk, S1's whole-number walk in a link field with a ledger.
+pub mod charge;
 pub mod goldworm;
 pub mod kernel3;
 // LADDER (kernel/SPEC_LADDER.md): the walk on copies and the meeting.

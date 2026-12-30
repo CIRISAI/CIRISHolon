@@ -203,6 +203,7 @@ import CIRISHolon.ExcessFirstOrder
 import CIRISHolon.KObs
 import CIRISHolon.HeldValues
 import CIRISHolon.KTNoMixing
+import CIRISHolon.CopiesAreClasses
 import CIRISHolon.GenerationReps
 import CIRISHolon.WalkCurrent
 import CIRISHolon.Bodies
@@ -229,6 +230,7 @@ import CIRISHolon.CornerHands
 import CIRISHolon.LinkField
 import CIRISHolon.LinkGauss
 import CIRISHolon.WordCurrent
+import CIRISHolon.InteractingCurrent
 import CIRISHolon.LinkTurn
 import CIRISHolon.LinkLedger
 import CIRISHolon.LinkTwist
@@ -236,6 +238,7 @@ import CIRISHolon.LinkKernel
 import CIRISHolon.LinkJoin
 import CIRISHolon.LinkSea
 import CIRISHolon.LinkMeet
+import CIRISHolon.EncounterCurrent
 import CIRISHolon.LinkCrew
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead

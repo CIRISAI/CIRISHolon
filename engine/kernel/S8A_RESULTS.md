@@ -34,14 +34,14 @@ one core, at rest, against 16.7 ms that the step stands for. Half a second after
 same pool takes 4.32 ms. The referee compiled to WebAssembly takes 13.8 ms at rest. Each time is the median of five
 processes.
 
-**A phone game runs on it.** `docs/water-game/` has seven worlds: a planet of water, the Earth, Mars, an ice moon, an ice
-garden, a pool and a breaking wave. The page's copy of the module is the pinned one, byte for byte. Scripted fingers meet all
-twenty-seven of its dares on that module, and after each of them the heat's books read 0. A die that plays for ten minutes in
-each world breaks nothing, and no heat is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this
-machine, the page was opened at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and
-sideways, and a desk, and in a frame. The water runs and is drawn in every world, no error comes, every button is whole on the
-screen, 44 points or more and none on another, a finger throws, and two fingers that spread on the buttons leave the page as
-large as it was (`node docs/water-game/chromium.cjs`).
+**A phone game runs on it.** `docs/water-game/` has eight worlds: a planet of water, the Earth as rock round iron, the Earth
+with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave. The page's copy of the module is the pinned one,
+byte for byte. Scripted fingers meet all thirty-four of its dares on that module, and in the worlds of water the heat's books
+read 0 after each of them. A die that plays for ten minutes in each world breaks nothing, and in the worlds of water no heat
+is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this machine, the page was opened at the sizes of a
+phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame. Every world
+runs and is drawn, no error comes, every button is whole on the screen, 44 points or more and none on another, a finger
+throws, and two fingers that spread on the buttons leave the page as large as it was (`node docs/water-game/chromium.cjs`).
 
 **The same module carries an Earth.** With a cell of 400 km and a second of ten minutes the grid's sea lies on a globe of the
 Earth's size, mass and pull. A moon let go 3,760 km over it goes round in 2.8 hours, as Newton's law says. Two large moons
@@ -51,6 +51,18 @@ hole 7,106 km wide, within 1% of the law of craters. A black hole falls through 
 in twelve seconds, with every parcel counted. Mars and the ice moon Enceladus stand beside it at their own sizes, masses and
 pulls. The pull of the moons, the holes, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel
 (`engine/kernel/briefs/SPLASH.md`, B12).
+
+**And planets that stretch, tear and melt together.** With a cell of 671 km a parcel is a piece of rock or of iron. The page
+gives each the pull of all the others, the kernel keeps them from running into one another, and nothing else holds a planet
+together (`docs/water-game/soft.js`; the brief's B13). A black hole of a quarter of the Earth's mass, held 16,094 km from the
+Earth's middle, makes the Earth 413 km longer, where 421 are due. A moon on a round way 15,759 km from the middle, inside
+Roche's distance of 18,489 km, is torn apart within 7 s of play, and one 18,777 km out goes round whole in 42.5 s, where
+Kepler's law says 42.4. Of the motion that is lost when a moon or Mars comes down, 93.5% to 105.4% is heat afterwards. Two
+Earths that fall together from 20,118 km meet at 5.59 km a second, and 15 s after the start they are one glowing ball. A step
+of the page takes 2.92 ms with a moon coming down and 5.06 ms with a second Earth. Left alone for 100 s of play the Earth
+stays round to 12 km. Rock has no strength here, lava at 1,800 K cools about 680,000 times too fast, and what grows hotter
+than 6.2 MJ/kg gives the rest away as steam, half or more of the heat of a great blow. These are rules of the page beside the
+kernel.
 
 ## The tests
 
@@ -70,13 +82,13 @@ pulls. The pull of the moons, the holes, the rain of Mars and the jets of the ic
 | P7 begun again | 150 worlds begun one after another on one instance give the pins' records, the first of them after 44 calls with no world, and the largest grid begins as new before them and after them |
 | P8 refusals | 187 answers are the ones due, and what is refused leaves all as it was |
 | P9 the cost | 2.67 ms a step for the pool at rest, the median of five processes, against 6 |
-| P10 the page | every line is green, 81 of them |
+| P10 the page | every line is green, 110 of them |
 
 ## The planted faults
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 285 of 285 on the page.
+`node docs/water-game/smoke.mjs --plants`: 524 of 524 on the page.
 
 ## The first measurements
 
@@ -86,9 +98,10 @@ pulls. The pull of the moons, the holes, the rain of Mars and the jets of the ic
 | the same pool half a second after fifteen red-hot balls fall into it | none | 4.32 ms |
 | the module against the referee, over all scripts and 80 worlds of rough play | equal to the bit | equal |
 | the module's size | none | 107,911 bytes |
-| the dares | each met by scripted fingers | twenty-seven of twenty-seven |
+| the dares | each met by scripted fingers | thirty-four of thirty-four |
 | a step of Mars with its sea and of the ice moon, against the water planet's 1.59 ms at rest and 3.25 ms in play | 1.25 of it | Mars 1.01 and 0.75, the ice moon 1.06 and 0.72 |
 | a step of the Earth, against the same | 1.25 of it | 1.21 in play, and 1.79 at rest: missed. At rest it is 1.01 of the step of the pool, the dearest small world, and it stays |
+| a step of the page in the world of rock, with the Moon coming down and with a second Earth | the pool's 6 ms | 2.92 and 5.06 ms, the means of 20 s; one in a hundred takes over 9.7 and 17.9 |
 | a step on a phone | 16.7 ms | nobody has read it; the research lead's own phone is the first |
 
 ## What the build changed after a run
@@ -110,11 +123,17 @@ pulls. The pull of the moons, the holes, the rain of Mars and the jets of the ic
 - **A minute of big waves drained the breaker to half.** They send its water off the beach, and the spout that gives it
   back stood behind the moving wall and gave too little. Ten minutes of a die's play showed it. The spout now goes ahead of
   the wall and gives six times as much, and each big wave finds the sea full.
+- **A pull from one step ago holds every moon back**, and a moon on a round way came down in two rounds. All mass is laid out
+  anew before each pull is worked out, and a round way stays round.
+- **The kernel's pressure lags a little behind a body that moves**, and it pushed a whole Earth along and fed its swing. The
+  middle of all there is now moves as Newton's third law says, and the swing has a brake that keeps the turning.
 - **The first gate let seven faults through**, of the 57 that the parts' authors had planted. Its scripts took a small
   world for each of the seven, and the gate catches every fault of the list now.
 
 ## What it leaves out
 
+- **The strength of rock.** The planets of the brief's B13 are held by their pull alone. A cold moon stretches less than
+  theirs and comes nearer before it breaks.
 - **Drops of the size of a drop.** A parcel is an eighth or a quarter of a cell, 125 or 250 g of water. What is thinner
   than a cell is drawn and not solved.
 - **Surface tension and stickiness.** Water has neither here: a thin sheet does not draw itself together.

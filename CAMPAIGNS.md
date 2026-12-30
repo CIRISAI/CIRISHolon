@@ -1933,7 +1933,8 @@ Water at the size of a pool is S8a (`engine/kernel/briefs/SPLASH.md`, `engine/ke
 its own beside the cube's: parcels of water on a grid of cells 10 cm wide. Things float in it and stand in its way,
 ice breaks and melts, heat goes into one spot, water is poured in and let out, waves curl over and break, and froth
 makes the water lighter. `docs/water-game/` is a phone game on it: a planet of water, an ice garden, a pool and a
-breaking wave, and the Earth, Mars and an ice moon at their own size, to throw moons at. The flow is a declared model and no result of a walk. Owed: a step's time on a phone.
+breaking wave, the Earth and Mars at their own size, to throw moons at, an ice moon at its own size, and an Earth of rock and
+iron that only its own pull holds together. The flow is a declared model and no result of a walk. Owed: a step's time on a phone.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
 its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins

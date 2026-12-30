@@ -69,9 +69,11 @@ export const TRAY = [
 // the real one, 3,470 km across. `breaks`: it goes to pieces where it hits hard. `might`: how heavy it is, over the planet, at
 // its middle size; the others weigh what their stuff weighs. `eats`: it takes in what comes near.
 export const MOONS = [
-  { id: 'moon', name: 'Moon', shape: 'ball', of: 'moonrock', size: 3.1, breaks: true },
+  { id: 'moon', name: 'Moon', shape: 'ball', of: 'moonrock', size: 3.1, breaks: true, soft: { R: 2.59, iron: 0, air: 1.77, warm: [1.1, 900, 250, 0], tone: 1, skin: 'moon', called: 'the Moon' }, aslant: 0.65 },
+  { id: 'marsball', name: 'Mars', world: true, shape: 'ball', of: 'moonrock', size: 5, soft: { R: 5.055, iron: 0.24, air: 1.78, warm: [0.7, 1500, 150, 2300], tone: 2, skin: 'mars', called: 'Mars', spin: [0, 0, 0.0424] }, aslant: 0.6, speeds: [6.5, 14], many: 2, apart: 3 },
+  { id: 'twin', name: 'Another Earth', world: true, shape: 'ball', of: 'moonrock', size: 9.5, soft: { R: 9.5, iron: 0.32, air: 0.996, warm: [0, 1620, 220, 4300], tone: 0, skin: 'earth', called: 'the other Earth', sea: true, spin: [0, 0, 0.0436] }, sizes: [0.72, 1, 1.15], aslant: 0.7, speeds: [5, 9], many: 1 },
   { id: 'icemoon', name: 'Ice moon', shape: 'ball', of: 'ice', size: 2.7, breaks: true },
-  { id: 'ironmoon', name: 'Iron moon', shape: 'ball', of: 'iron', size: 2.2, breaks: true, look: { colour: [0.56, 0.52, 0.48], metal: 0.75, rough: 0.42, grain: 15 } },
+  { id: 'ironmoon', name: 'Iron moon', shape: 'ball', of: 'iron', size: 2.2, breaks: true, look: { colour: [0.56, 0.52, 0.48], metal: 0.75, rough: 0.42, grain: 15 }, soft: { R: 2.59, iron: 1, air: 0, warm: [1.1, 900, 250, 0], tone: 3, skin: 'iron', called: 'the iron moon' }, aslant: 0.65 },
   { id: 'hole', name: 'Black hole', shape: 'ball', of: 'dark', size: 1.1, might: 0.25, eats: true, from: 27, speeds: [4, 9], icon: [{ a: [0, 0, 0], r: 0.56 }, ...Array.from({ length: 44 }, (_, i) => { const a = i / 44 * 2 * Math.PI, k = 0.5 + 0.5 * Math.sin(a); return { a: [0.88 * Math.cos(a), 0.88 * Math.sin(a), 0], r: 0.1, grain: 0, heat: 1300 + 500 * k, colour: [0.9, 0.5, 0.2] }; })] },
 ];
 // What stands in a world at the start and is not in the tray. The boat is hollow: large, so that its walls keep water out. `room`

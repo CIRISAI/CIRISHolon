@@ -7,14 +7,15 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Side } from './side.js';
+import { Soft } from './soft.js';
 import { WORLDS } from './worlds.js';
 import { KINDS, MATERIALS, SIZES, TRAY } from './stuff.js';
 
 const HOT = 1400 + 273.15, FAR = 95;
 /// Where the camera stands when a world opens.
 const eye = ({ at: middle, stand: at = middle, turn, tilt }) => [at[0] + FAR * Math.cos(tilt) * Math.sin(turn[1]), at[1] - FAR * Math.cos(tilt) * Math.cos(turn[1]), at[2] + FAR * Math.sin(tilt)];
-/// The finger's ray through the place `x`, from where the world opens or from where the hand has turned it to (`turned`).
-const through = (side, x) => { const o = eye({ ...side.world.view, ...side.turned }), d = x.map((v, a) => v - o[a]), l = Math.hypot(...d); return [o, d.map(v => v / l)]; };
+/// The finger's ray through the place `x`, from where the world opens or from where the hand has turned it to (`turned`). The eye goes with a planet that is not fixed.
+const through = (side, x) => { const o = eye({ ...side.world.view, ...(side.bodies && { at: side.look }), ...side.turned }), d = x.map((v, a) => v - o[a]), l = Math.hypot(...d); return [o, d.map(v => v / l)]; };
 const between = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
 
 class Player {
@@ -46,6 +47,15 @@ class Player {
   /// The place on a globe at so many degrees north and east.
   ground(north, east) { const { middle, radius } = this.s.world.globe, n = north * Math.PI / 180, e = east * Math.PI / 180, l = radius * Math.cos(n); return [middle[0] + l * Math.cos(e), middle[1] + l * Math.sin(e), middle[2] + radius * Math.sin(n)]; }
   beside(b) { const m = this.s.world.pull.middle, [, d] = through(this.s, m), l = Math.hypot(d[0], d[1]); return [m[0] + d[1] / l * b, m[1] - d[0] / l * b, m[2]]; }
+  /// What the page sends with a finger: what the eye looks at, and which way.
+  get eye() { const m = this.s.look; return { at: m, a: through(this.s, m)[1] }; }
+  /// A place so many cells to the right of what the eye looks at, and so many over it.
+  aside(x, up = 0) { const m = this.s.look, [, d] = through(this.s, m), l = Math.hypot(d[0], d[1]); return [m[0] + d[1] / l * x, m[1] - d[0] / l * x, m[2] + up]; }
+  /// A finger takes the body that has been thrown and leads it, as quick as a hand, to a place so many cells to the right of the Earth.
+  lead(x, steps) {
+    const s = this.s, b = s.bodies.find(b => b !== s.home && !b.dead); if (!b || s.press(...through(s, b.x), 'throw', this.eye) !== 'grab') return; let at = b.x;
+    this.wait(steps, () => { const from = this.aside(0), d = this.aside(x).map((v, a) => v - from[a] + s.home.x[a] - at[a]), l = Math.hypot(...d); at = at.map((v, a) => v + d[a] * Math.min(1, 0.1 / l)); s.move(...through(s, at), this.eye); }); s.release();
+  }
   /// A place in the largest piece of ice, near its middle.
   largest() {
     const { F, I, px, pk, pl } = this.s; let b = 25, best = 1e9, at = null; for (let i = 25; i < 64; i++) if (I[96 * i + 56] && I[96 * i + 60] > (I[96 * b + 56] ? I[96 * b + 60] : 0)) b = i;
@@ -94,39 +104,56 @@ const PLAY = {
   curl(p) { p.wait(30); p.s.wave(1); p.wait(200); },
   surf(p) { const [duck] = p.find('duck'); p.drag('throw', [() => duck.p, [44, 10, 18]], 60); p.wait(20); for (let i = 0; i < 3 && !p.won; i++) { p.s.wave(0.8); p.wait(400); } },
   tower(p) { p.wait(30); p.s.wave(1); p.wait(300); },
+  // the soft Earth
+  stretch(p) { p.toss(p.near(p.aside(27)), 'marsball', { power: 0.2 }); p.wait(20); p.lead(21, 1200); },
+  torn(p) { p.toss(p.near(p.aside(24)), 'moon', { power: 0.2 }); p.wait(20); p.lead(17.5, 1200); },
+  theia(p) { p.toss(p.near(p.aside(2, 1)), 'marsball', { power: 0.3 }); p.wait(2700); },
+  melt(p) { for (let i = 0; i < 5; i++) { p.toss(p.near(p.aside(1 - i, i)), 'marsball', { power: 0.35 }); p.wait(900); if (p.won) return; } },
+  one(p) { p.toss(p.near(p.aside(1.5, 2)), 'twin', { power: 0.3 }); p.wait(3600); },
+  eat(p) { p.toss(p.near(p.aside(1, 1)), 'hole', { power: 0.2 }); p.wait(3600); },
+  lap(p) { p.toss(p.near(p.aside(30)), 'moon', { power: 0.2 }); p.wait(5400); },
 };
 
 /// Plays one dare on a fresh world. Gives whether it was met, after how many seconds of play, and how far it came.
-export function play(side, id, miss = 0, fine = 1) { const world = WORLDS.find(w => w.dares.some(d => d.id === id)), p = new Player(side, id, miss); side.begin(world.id, fine); side.turned = null; PLAY[id](p); side.turned = null; return { won: p.won, seconds: side.age, came: side.now[id] || 0, owed: Number(side.k.w_owed()) }; }
+export function play(side, id, miss = 0, fine = 1) { const world = WORLDS.find(w => w.dares.some(d => d.id === id)), p = new Player(side, id, miss); side.begin(world.id, fine); side.turned = null; PLAY[id](p); side.turned = null; return { won: p.won, seconds: side.age, came: side.now[id] || 0, owed: side.bodies ? 0 : Number(side.k.w_owed()) }; } // a soft world keeps its heat by itself
 /// The breaker's big wave, let go at every third step of the first 1.5 s: the most columns that hold water over air over
 /// water at one moment, and the parcels that have left by the open beach 5.5 s after it.
 export function waves(side) {
   const most = [], gone = []; for (let k = 0; k <= 90; k += 3) { side.begin('breaker', 1); let m = 0; for (let i = 0; i < k; i++) side.step(); side.wave(1); for (let i = 0; i < 330; i++) { side.step(); m = Math.max(m, side.curls()); } most.push(m); gone.push(side.lost); }
   const say = v => { v.sort((a, b) => a - b); return `${v[0]} to ${v.at(-1)}, ${v[v.length >> 1]} in the middle`; }; return `the breaker's big wave, let go at ${most.length} moments of the first 1.5 s: columns that overhang ${say(most)}; parcels gone after 5.5 s, of ${side.begun}, ${say(gone)}`;
 }
+/// What is wrong with a soft world, if anything is: a parcel has one name and a name is in one place, a number is one, a place is in the box, and a body's parcels are in the box when it is.
+export function audit(s) {
+  const F = Number.isFinite, n = s.k.w_num(0), { ph, px, pv, oi, op, who, E, got, chill } = s, seen = new Uint8Array(s.names); let bad = '';
+  const name = (id, where) => { if (!(id < s.names)) bad ||= `${where} holds the name ${id}, and ${s.names} are given`; else if (seen[id]++) bad ||= `${where} holds the name ${id} for the second time`; else if (!(E[id] >= 0 && E[id] < 9 && F(got[id]) && chill[id] >= 0 && chill[id] <= 1)) bad ||= `${where} holds a parcel of heat ${E[id]}, ${got[id]}, ${chill[id]}`; };
+  for (let i = 0; i < n; i++) { const o = 4 * i, id = ph[i]; name(id, 'the box'); for (let a = 0; a < 3; a++) if (!(px[o + a] >= 1.5 && px[o + a] <= 54.5 && F(pv[o + a]))) bad ||= `a parcel at ${px[o + a]} goes ${pv[o + a]}`; if (who[id] !== 255) { const b = s.bodies[who[id]]; if (!b || b.dead || b.out) bad ||= `a parcel in the box belongs to a body that is ${b?.out ? 'outside' : 'no more'}`; } }
+  for (let i = 0; i < s.outside; i++) { name(oi[i], 'space'); for (let k = 0; k < 8; k++) if (!F(op[8 * i + k])) bad ||= 'a piece outside has a number that is not one'; } for (const b of s.bodies) if (!b.dead) { if (b.out) for (const id of b.out.ids) name(id, 'a body outside'); if (!(b.crust >= 0 && b.crust <= 1.001) || ![b.R, b.long, b.across, b.drawn, b.m, ...b.x, ...b.v, ...b.w, ...b.q, ...b.S, ...b.map || [], ...b.shape || []].every(F)) bad ||= `${b.kind.id || 'the Earth'} has a number that is not one`; }
+  for (const id of s.free) name(id, 'the list of free names'); if (seen.includes(0)) bad ||= `${seen.filter(v => !v).length} names are lost`; if (![s.owed, s.given, s.molten, s.aloft, ...s.look, ...s.things_list(), ...Object.values(s.now)].every(F)) bad ||= 'the news hold a number that is not one'; return bad;
+}
 /// A long stay in one world: every 45 steps a die does something that the page has a button or a finger for. Gives what broke, if
 /// anything did, and what the world holds at the end.
 export function stay(side, id, minutes = 10, seed = 11) {
   let x = (Math.imul(seed + 77, 0x9e3779b1) ^ 0x5bd1e995) | 1; const die = (m = 1) => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296 * m; }, one = l => l[Math.floor(die(l.length))];
-  side.begin(id); const w = side.world, tray = [...KINDS.filter(k => w.tray?.includes(k.id)), ...TRAY], g = w.grid, most = { parcels: 0, ice: 0, things: 0 }; let held = 0, acts = 0, wrong = '', i = 0;
+  side.begin(id); const w = side.world, soft = w.kind === 'soft', picture = new Uint16Array(4 * 98304), tray = [...KINDS.filter(k => w.tray?.includes(k.id)), ...(soft ? [] : TRAY)], g = w.grid, most = { parcels: 0, ice: 0, things: 0 }; let held = 0, acts = 0, wrong = '', i = 0;
   const ray = () => { const o = [g[0] / 2 + 80 * (die(2) - 1), -60 + die(30), 20 + die(60)], d = [die(g[0]), die(g[1]), die(g[2] * 0.7)].map((v, a) => v - o[a]), l = Math.hypot(...d); return [o, d.map(v => v / l)]; };
   const act = () => {
-    acts++; const kind = one(tray), o = { size: Math.floor(die(SIZES.length)), heat: 77 + die(MATERIALS[kind.of].top + 196), power: 0.2 + die(0.8) }, r = ray();
+    acts++; const kind = one(tray), o = { size: Math.floor(die(SIZES.length)), heat: 77 + die((MATERIALS[kind.of]?.top || 0) + 196), power: 0.2 + die(0.8) }, r = ray();
     if (held && i - held <= 240 && die() < 0.7) { side.move(...r); return; } if (held) { side.release(); held = 0; }
     const u = die(); if (u < 0.45) side.throw(...r, kind.id, o); else if (u < 0.8) held = side.press(...r, one(['throw', 'wand', 'torch', 'tap', 'sponge'])) === 'free' ? 0 : i; else if (u < 0.88) side.wave(die()); else if (u < 0.92) side.hail(kind.id, o); else if (u < 0.96) side.weigh(one([0.165, 1, 1, 1, 2.53])); else side.air(w.air + one([-55, 0, 0, 60]));
   };
   for (; i < minutes * 3600 && !wrong; i++) {
     if (i % 45 === 0) act(); side.step(); if (i % 60 !== 59) continue;
-    const n = side.look(), news = side.news(), owed = Number(side.k.w_owed()); most.parcels = Math.max(most.parcels, n); most.ice = Math.max(most.ice, news.pieces); most.things = Math.max(most.things, side.things.size);
-    if (owed) wrong = `heat owed ${owed}`; else if (![...side.things_list(), news.fastest, news.white, news.wall, ...Object.values(news.dares)].every(Number.isFinite)) wrong = 'a number that is not one';
+    const n = soft ? side.parcels_into(picture) : side.look(), news = side.news(), owed = Number(side.k.w_owed()); most.parcels = Math.max(most.parcels, n); most.ice = Math.max(most.ice, news.pieces); most.things = Math.max(most.things, soft ? news.things : side.things.size);
+    if (soft) wrong = audit(side); else if (owed) wrong = `heat owed ${owed}`; else if (![...side.things_list(), news.fastest, news.white, news.wall, ...Object.values(news.dares)].every(Number.isFinite)) wrong = 'a number that is not one';
   }
-  return `${id}: ${wrong ? `after ${(i / 60).toFixed(0)} s ${wrong}` : 'nothing broke'} in ${minutes} minutes of a die, seed ${seed}: ${acts} acts, ${side.thrown} thrown, ${side.blows} blows; at most ${most.parcels} parcels, ${most.ice} pieces of ice, ${most.things} things; at the end ${side.k.w_num(0)} parcels, and ${side.begun} at the start`;
+  return `${id}: ${wrong ? `after ${(i / 60).toFixed(0)} s ${wrong}` : 'nothing broke'} in ${minutes} minutes of a die, seed ${seed}: ${acts} acts, ${side.thrown} thrown, ${side.blows ?? side.torn} ${soft ? 'torn' : 'blows'}; at most ${most.parcels} parcels, ${most.ice} pieces of ice, ${most.things} things; at the end ${side.k.w_num(0)} parcels, and ${side.begun ?? side.mass0 * side.parcels} at the start`;
 }
-export const open = async file => new Side((await WebAssembly.instantiate(readFileSync(file), {})).instance.exports);
+/// The rules of the worlds with hard ground, or those of the `soft` one, on a kernel of their own.
+export const open = async (file, kind) => new (kind === 'soft' ? Soft : Side)((await WebAssembly.instantiate(readFileSync(file), {})).instance.exports);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2), at = args.indexOf('--kernel'), file = at < 0 ? fileURLToPath(new URL('./kernel_s8a.wasm', import.meta.url)) : args.splice(at, 2)[1], side = await open(file);
-  if (args[0] === '--waves') console.log(waves(side)); else if (args[0] === '--stay') console.log(stay(side, args[1], +(args[2] || 10), +(args[3] || 11)));
-  else if (args[0] === '--tries') for (const id of args.slice(2)) { const all = Array.from({ length: +args[1] }, (_, i) => play(side, id, i)); console.log(`${id.padEnd(8)} met in ${all.filter(q => q.won).length} of ${all.length} tries, after ${all.map(q => q.won ? q.seconds.toFixed(0) : `(${q.came.toFixed(2)})`).join(' ')} s, heat owed ${all.reduce((n, q) => n + q.owed, 0)}`); }
-  else for (const id of args.length ? args : WORLDS.flatMap(w => w.dares.map(d => d.id))) { const t = performance.now(), q = play(side, id); console.log(`${id.padEnd(8)} ${q.won ? 'met' : `not met, ${q.came.toFixed(2)} of it,`} after ${q.seconds.toFixed(1)} s of play, heat owed ${q.owed} (${((performance.now() - t) / 1000).toFixed(1)} s here)`); }
+  const args = process.argv.slice(2), at = args.indexOf('--kernel'), file = at < 0 ? fileURLToPath(new URL('./kernel_s8a.wasm', import.meta.url)) : args.splice(at, 2)[1], sides = {}, on = async w => sides[w.kind || ''] ||= await open(file, w.kind), of = id => WORLDS.find(w => w.id === id || w.dares.some(d => d.id === id));
+  if (args[0] === '--waves') console.log(waves(await on(of('breaker')))); else if (args[0] === '--stay') console.log(stay(await on(of(args[1])), args[1], +(args[2] || 10), +(args[3] || 11)));
+  else if (args[0] === '--tries') for (const id of args.slice(2)) { const side = await on(of(id)), all = Array.from({ length: +args[1] }, (_, i) => play(side, id, i)); console.log(`${id.padEnd(8)} met in ${all.filter(q => q.won).length} of ${all.length} tries, after ${all.map(q => q.won ? q.seconds.toFixed(0) : `(${q.came.toFixed(2)})`).join(' ')} s, heat owed ${all.reduce((n, q) => n + q.owed, 0)}`); }
+  else for (const id of args.length ? args : WORLDS.flatMap(w => w.dares.map(d => d.id))) { const side = await on(of(id)), t = performance.now(), q = play(side, id); console.log(`${id.padEnd(8)} ${q.won ? 'met' : `not met, ${q.came.toFixed(2)} of it,`} after ${q.seconds.toFixed(1)} s of play, heat owed ${q.owed} (${((performance.now() - t) / 1000).toFixed(1)} s here)`); }
 }

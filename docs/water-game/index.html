@@ -32,7 +32,8 @@ body { overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; b
 button, input { font: inherit; color: inherit; touch-action: manipulation; }
 button { border: 0; background: none; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--float); outline-offset: 2px; }
-#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; transition: opacity .25s; } .coming #view { opacity: 0; transition: opacity .3s .2s; } /* a world that is long on its way: the old one goes, and a ring turns */
+.coming::after { content: ''; position: fixed; left: calc(50% - 18px); top: calc(38% - 18px); width: 36px; height: 36px; border-radius: 50%; border: 4px solid #fbfcf83a; border-top-color: #fbfcf8; opacity: 0; pointer-events: none; animation: coming 1s linear .5s infinite; } @keyframes coming { 0% { opacity: 1; } to { opacity: 1; transform: rotate(1turn); } }
 #view:focus-visible { outline-offset: -4px; }
 
 /* glazed tile, as round a swimming pool */
@@ -66,6 +67,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 #tray > * { max-width: 920px; margin-inline: auto; } #tray > #tiles { width: fit-content; max-width: min(100%, 1180px); }
 #dial, #job { min-height: 101px; padding: 0 calc(16px + env(safe-area-inset-right, 0px)) 0 calc(16px + env(safe-area-inset-left, 0px)); }
 #dial { display: grid; grid-template: minmax(57px, auto) 44px / 1fr auto; column-gap: 12px; align-items: center; } /* room for two lines of words, so that nothing moves while the heat is turned */
+[data-kind=soft] #dial { grid-template-rows: minmax(57px, auto); } [data-kind=soft] #dial, [data-kind=soft] #job { min-height: 57px; } /* planets have no heat to be set */
 #dial h2, #job h2 { font-size: 17px; font-weight: 700; line-height: 1.2; }
 #dial p, #job p { font-size: 14px; line-height: 1.3; color: var(--soft); }
 #hot { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -85,12 +87,13 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 #tiles { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 4px calc(16px + env(safe-area-inset-right, 0px)) 4px calc(16px + env(safe-area-inset-left, 0px)); touch-action: pan-x; }
 #tiles::-webkit-scrollbar { display: none; }
 
-#hint { position: fixed; left: 50%; bottom: calc(var(--tray, 178px) + 14px); transform: translateX(-50%); width: max-content; max-width: min(calc(100vw - 184px), 340px); text-align: center; font-size: 15px; line-height: 1.3; color: #fff; background: #06141aa6; padding: 5px 11px; border-radius: 10px; pointer-events: none; }
-#hint:empty { display: none; }
+#hint, #pull { position: fixed; left: 50%; bottom: calc(var(--tray, 178px) + 14px); transform: translateX(-50%); width: max-content; max-width: min(calc(100vw - 184px), 340px); text-align: center; text-wrap: balance; font-size: 15px; line-height: 1.3; color: #fff; background: #06141aa6; padding: 5px 11px; border-radius: 10px; pointer-events: none; }
+#hint:empty, #pull:empty { display: none; } #pull { font-variant-numeric: tabular-nums; }
 #ring { --p: 0; position: fixed; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; background: conic-gradient(var(--float) calc(var(--p) * 1turn), #ffffff66 0); -webkit-mask: radial-gradient(closest-side, #0000 78%, #000 80%); mask: radial-gradient(closest-side, #0000 78%, #000 80%); pointer-events: none; }
-#toast { position: fixed; left: 50%; top: calc(114px + env(safe-area-inset-top, 0px)); transform: translate(-50%, 0); width: max-content; max-width: min(calc(100vw - 48px), 360px); padding: 12px 18px; background: var(--lane); color: #fff; border-radius: 12px; box-shadow: 0 3px 14px #06141a66; font-size: 17px; text-align: center; opacity: 0; pointer-events: none; }
+#toast { position: fixed; left: 50%; top: calc(114px + env(safe-area-inset-top, 0px)); transform: translate(-50%, 0); width: max-content; max-width: min(calc(100vw - 48px), 360px); padding: 12px 18px; background: var(--lane); color: #fff; border-radius: 12px; box-shadow: 0 3px 14px #06141a66; font-size: 17px; text-align: center; text-wrap: balance; opacity: 0; pointer-events: none; }
 #toast i, #toast b, #toast span { display: block; } #toast i { font-style: normal; font-size: 15px; } #toast b { font-size: 20px; line-height: 1.25; } #toast span { margin-top: 4px; font-size: 16px; line-height: 1.35; }
 #toast.on { animation: rise 5.4s ease-out both; }
+[data-kind=soft] #toast { padding: 7px 14px; } [data-kind=soft] #toast i, [data-kind=soft] #toast b { display: inline; font-size: 15px; } [data-kind=soft] #toast i::after { content: ': '; } [data-kind=soft] #toast b + b::before { content: ', '; } [data-kind=soft] #toast span { display: none; } /* there the picture is worth more than the reason, which stands in the sheet of dares */
 @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 14px); } 6%, 90% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
 
 dialog { margin: auto; inset: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); width: min(480px, calc(100vw - 32px)); max-height: calc(100% - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 16px; padding: 18px; background: var(--edge); color: var(--ink); }
@@ -109,7 +112,7 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 #dareList i { display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--lane) calc(var(--p) * 100%), var(--grout) 0); }
 .row { display: grid; gap: 6px; margin-bottom: 14px; } .row h3 { font-size: 15px; font-weight: 700; }
 .pick { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--grout); } .pick button { flex: 1; min-height: 44px; padding: 4px 6px; border-radius: 9px; font-size: 15px; line-height: 1.2; } .pick button[aria-checked=true] { background: var(--tile); font-weight: 700; box-shadow: 0 1px 2px #0b1e2430; }
-#set section p { margin-bottom: 10px; font-weight: 400; } #set section h3 { font-size: 17px; margin: 18px 0 6px; } #set a { color: var(--lane); }
+#set section p { margin-bottom: 10px; font-weight: 400; } #set section h3 { font-size: 17px; margin: 18px 0 6px; } .of-rock, [data-kind=soft] .of-water { display: none; } [data-kind=soft] .of-rock { display: block; } #set a { color: var(--lane); }
 
 #load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; background: var(--edge); }
 #load h1 { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
@@ -117,10 +120,10 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 #load p { max-width: 34ch; color: var(--soft); overflow-wrap: anywhere; }
 #retry { min-height: 48px; margin-top: 8px; padding: 0 22px; font-size: 17px; font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) { #load:not(.bad) .bob { animation: bob 1.6s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(6px); } } }
-@media (prefers-reduced-motion: reduce) { #toast.on { animation-timing-function: step-end; } }
+@media (prefers-reduced-motion: reduce) { #toast.on, .coming::after { animation-timing-function: step-end; } }
 
 /* a small screen: the tools in one row, so that they stay off the name and the dare */
-@media (max-height: 540px) and (max-width: 559px) { #tools { grid-auto-flow: column; gap: 4px; } #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } #acts { gap: 6px; } .float { width: 52px; height: 52px; font-size: 14px; } #hint { bottom: calc(var(--tray, 178px) + 68px); } }
+@media (max-height: 600px) and (max-width: 559px) { #tools { grid-auto-flow: column; gap: 4px; } #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } #acts { gap: 6px; } .float { width: 52px; height: 52px; font-size: 14px; } #hint, #pull { bottom: calc(var(--tray, 178px) + 66px); left: 16px; transform: none; max-width: calc(100vw - 96px); font-size: 13px; text-align: left; } }
 
 /* a desk: four worlds in a row, so that all are seen at once */
 @media (min-width: 860px) and (min-height: 600px) { #worlds { width: 860px; } #worldList { grid-template-columns: repeat(4, 1fr); } }
@@ -129,11 +132,11 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 @media (max-height: 520px) and (min-width: 560px) {
   #worlds { width: min(720px, calc(100vw - 32px)); } #worldList { grid-template-columns: repeat(4, 1fr); }
   #tray { display: grid; grid-template-columns: calc(330px + env(safe-area-inset-left, 0px)) 1fr; column-gap: 12px; align-items: center; padding-top: 4px; } #tiles { padding-left: 4px; } #tray > * { margin: 0; max-width: none; } #dial, #job { padding-right: 0; } #sizes { padding: 2px; }
-  #acts { grid-auto-flow: column; } #hint { left: calc(50% - 40px); max-width: calc(100vw - 420px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+  #acts { grid-auto-flow: column; } #hint, #pull { left: calc(50% - 40px); max-width: calc(100vw - 420px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
   #dare { left: auto; right: calc(120px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); max-width: 300px; } #tools { grid-template-columns: 1fr 1fr; }
   #toast { left: calc(100vw - 151px - env(safe-area-inset-right, 0px)); top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 270px; padding: 9px 14px; } #toast i, #toast span { font-size: 14px; } #toast b { font-size: 17px; }
 }
-@media (max-height: 700px) and (max-width: 559px) { #toast { top: calc(62px + env(safe-area-inset-top, 0px)); } }
+@media (max-height: 700px) and (max-width: 559px) { #toast { top: calc(112px + env(safe-area-inset-top, 0px)); max-width: calc(100vw - 32px); padding: 7px 14px; } #toast i, #toast b { display: inline; font-size: 15px; } #toast i::after { content: ': '; } #toast b + b::before { content: ', '; } #toast span { display: none; } }
 @media (max-height: 300px) and (min-width: 560px) { #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } }
 </style>
 </head>
@@ -150,10 +153,10 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 <div id="tools" role="radiogroup" aria-label="Tools"></div>
 <div id="acts">
   <button type="button" id="slow" class="float" aria-pressed="false">Slow</button>
-  <button type="button" id="five" class="float" aria-label="Drop five at once">Five</button>
+  <button type="button" id="five" class="float" aria-label="Throw five at once">Five</button>
   <button type="button" id="wave" class="float" hidden>Wave</button>
 </div>
-<p id="hint" role="status"></p>
+<p id="hint" role="status"></p><p id="pull" aria-hidden="true"></p>
 <section id="tray" aria-label="What you throw">
   <div id="dial">
     <div><h2 id="what"></h2><p><span id="hot"></span> <span id="warm"></span></p></div>
@@ -169,22 +172,31 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 <dialog id="dares" aria-labelledby="dareWorld"><header><h2 id="dareWorld"></h2><button type="button" class="key glaze shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><ul id="dareList"></ul></dialog>
 <dialog id="set" aria-labelledby="setT"><header><h2 id="setT">Settings</h2><button type="button" class="key glaze shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
   <div class="row"><h3 id="s1">Sound</h3><div class="pick" id="soundIs" role="radiogroup" aria-labelledby="s1"></div></div>
-  <div class="row"><h3 id="s2">Gravity</h3><div class="pick" id="gravityIs" role="radiogroup" aria-labelledby="s2"></div></div>
-  <div class="row"><h3 id="s3">Air</h3><div class="pick" id="airIs" role="radiogroup" aria-labelledby="s3"></div></div>
+  <div class="row" id="gravityRow"><h3 id="s2">Gravity</h3><div class="pick" id="gravityIs" role="radiogroup" aria-labelledby="s2"></div></div>
+  <div class="row" id="airRow"><h3 id="s3">Air</h3><div class="pick" id="airIs" role="radiogroup" aria-labelledby="s3"></div></div>
   <div class="row" id="tilt" hidden><h3 id="s5">Tilt the phone and the water runs</h3><div class="pick" id="tiltIs" role="radiogroup" aria-labelledby="s5"></div><p id="tiltSays" role="status" hidden>Your phone did not allow it, so it stays off.</p></div>
-  <div class="row"><h3 id="s4">Water (starts the world over)</h3><div class="pick" id="waterIs" role="radiogroup" aria-labelledby="s4"></div></div>
+  <div class="row" id="waterRow"><h3 id="s4">Water (starts the world over)</h3><div class="pick" id="waterIs" role="radiogroup" aria-labelledby="s4"></div></div>
   <section>
     <h3>How it works</h3>
+    <div class="of-water">
     <p>The water is tens of thousands of small drops on a grid of cells 10 cm wide. Sixty times a second a small program, the kernel, works out how the water pushes on itself and on everything you throw in. A thing floats when it is lighter than the water that would fit in its place.</p>
     <p>Ice is frozen drops that hold on to each other. It breaks when it is hit hard enough. A red-hot ball hisses as it boils the water next to it. A skin of steam forms round it and keeps much of its heat in, so it goes dark slowly. When the steam lets go, the water cools it fast.</p>
     <p>Where water freezes and boils is read from a table of real water. Above you can pick the kernel's own water instead. It is worked out from first steps and not measured, and it freezes at −5 °C and boils at 101 °C.</p>
-    <p>The Earth, Mars and the ice moon have their real size, mass and gravity. A cell of the grid is 400 km wide on the Earth, 226 km on Mars and 17 km on the ice moon, and a second of play is ten or twenty minutes there. Mountains are drawn far too high, so that you can see them.</p>
+    <p>Ocean Earth, Mars and the ice moon have their real size, mass and gravity. A cell of the grid is 400 km wide on Ocean Earth, 226 km on Mars and 17 km on the ice moon, and a second of play is ten or twenty minutes there. Mountains are drawn far too high, so that you can see them.</p>
     <p>A moon that hits leaves a hole as wide as the law of craters says, the one that scientists use. Holes, flashes, flying rocks and the jets of the ice moon follow simple rules of this page, beside the kernel. The maps are cut from pictures by NASA and the U.S. Geological Survey.</p>
     <p>A red-hot ball cools about thirty times faster here than in a real pool, so nobody has to wait. How the water flows is a model we chose. It is not a result of the walk, the steps that the kernel's own water comes from.</p>
+    </div>
+    <div class="of-rock">
+    <p>The Earth here is not one hard ball. It is thousands of pieces of hot rock and iron, and only gravity holds them together: each piece pulls on all the others. Gravity shapes real planets too. They weigh so much that rock gives way, and that is why they are round.</p>
+    <p>When the Moon comes near, the Earth pulls the Moon's near side harder than its far side, and the Moon grows longer. Too close to the Earth, the Moon's own gravity can no longer hold it together, and it breaks up. The Moon stretches the Earth too. But it is 81 times lighter, so the Earth gets only a few tens of kilometres longer.</p>
+    <p>A moon that falls from far away hits the Earth at 10 km a second or more, and all that motion turns into heat. Rock glows, melts and flows, and the hottest of it boils. Then a new crust grows on the lava. A real sea of lava needs thousands to millions of years to turn to rock. Here it goes hundreds of thousands of times faster, so nobody has to wait.</p>
+    <p>One second of play is ten minutes. The Earth, the Moon and Mars have their real size, mass and gravity. Their maps are cut from pictures by NASA and the U.S. Geological Survey.</p>
+    <p>The kernel, the small program that moves the water in the other worlds, keeps the pieces from falling into one another. How they pull, stretch, melt and cool follows simple rules of this page. The rules are a model that we chose, and they do not come out of the kernel. Real rock is stiffer than ours: a cold moon stretches less, and comes nearer before it breaks.</p>
+    </div>
     <p id="pace"></p>
   </section>
 </dialog>
-<div id="load"><svg viewBox="0 0 84 72" aria-hidden="true"><g class="bob"><circle cx="42" cy="28" r="17" fill="#d8412a"/><path d="M25 28a17 17 0 0 1 34 0c-9 5-25 5-34 0Z" fill="#fbfcf8"/></g><path d="M4 46c8-7 15-7 22 0s15 7 22 0 15-7 22 0 8 5 10 4v18H4Z" fill="#0f7f8c"/></svg><h1>Throw it in</h1><p id="loadSays" role="alert">Filling it with water</p><button type="button" id="retry" class="glaze" hidden>Try again</button></div>
+<div id="load"><svg viewBox="0 0 84 72" aria-hidden="true"><g class="bob"><circle cx="42" cy="28" r="17" fill="#d8412a"/><path d="M25 28a17 17 0 0 1 34 0c-9 5-25 5-34 0Z" fill="#fbfcf8"/></g><path d="M4 46c8-7 15-7 22 0s15 7 22 0 15-7 22 0 8 5 10 4v18H4Z" fill="#0f7f8c"/></svg><h1>Throw it in</h1><p id="loadSays" role="alert">Getting it ready</p><button type="button" id="retry" class="glaze" hidden>Try again</button></div>
 <script>
 // a part of the game that never arrives says so here, since game.js can then say nothing. So does a browser that is too old
 // to read it: this part keeps to words that an old one knows

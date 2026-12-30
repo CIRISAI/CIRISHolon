@@ -64,9 +64,9 @@ theorem intertwine (X : Matrix n n ℂ) (S : ℂ) (hX : QuadLaw X S) (χ : n →
   unfold QuadLaw at hX
   have h2 : X *ᵥ ((X - (2 * S) • 1) *ᵥ χ) = -χ := by
     rw [Matrix.mulVec_mulVec, Matrix.mul_sub, hX, Matrix.mul_smul, Matrix.mul_one]
-    simp [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.neg_mulVec, Matrix.one_mulVec]
+    simp [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec]
   have h1 : (X - (2 * S) • 1) *ᵥ χ = X *ᵥ χ - (2 * S) • χ := by
-    simp [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.neg_mulVec, Matrix.one_mulVec]
+    simp [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec]
   rw [Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, h2, h1]
   module
 
@@ -78,7 +78,7 @@ theorem project (X : Matrix n n ℂ) (S : ℂ) (hX : QuadLaw X S) (η : n → �
   unfold QuadLaw at hX
   have e : ψ (t + 2) = (2 * S) • ψ (t + 1) - ψ t := by
     rw [hψ (t + 1), hψ t, Matrix.mulVec_mulVec, hX]
-    simp [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.neg_mulVec, Matrix.one_mulVec]
+    simp [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec]
   rw [e, dotProduct_sub, dotProduct_smul, smul_eq_mul]
   ring
 
@@ -99,7 +99,7 @@ theorem bracket (X : Matrix n n ℂ) (S : ℂ) (hX : QuadLaw X S) (χ η : n →
       simp only [sub_mul, mul_sub, smul_mul_smul_comm, Matrix.one_mul, Matrix.mul_one, Matrix.smul_mul,
         Matrix.mul_smul, hX]
       module
-    rw [this, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec_assoc]
+    rw [this, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec]
   have hneg : (X - (2 * S) • 1) *ᵥ χ = -(((2 * S) • 1 - X) *ᵥ χ) := by
     rw [← Matrix.neg_mulVec, neg_sub]
   constructor
@@ -318,7 +318,7 @@ theorem exchange_forces_27 (f B x D : ℝ) (hB : 0 < B) (hx : x ≠ 0) (hD : D �
     have := mul_right_cancel₀ hxD h
     field_simp at this
     have hB0 : B ≠ 0 := ne_of_gt hB
-    have : (f - 27) * B = 0 := by linarith
+    have : (f - 27) * B = 0 := by rw [this]; ring
     rcases mul_eq_zero.mp this with h0 | h0
     · linarith
     · exact absurd h0 hB0

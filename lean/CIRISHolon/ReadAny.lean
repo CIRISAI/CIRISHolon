@@ -347,23 +347,23 @@ def readMat {d : ℕ} (n : Fin d → ℝ) (e : ℝ) : Matrix (Fin d) (Fin d) ℝ
 
 /-- The matrix acts as the read. -/
 theorem readMat_mulVec {d : ℕ} (n : Fin d → ℝ) (e : ℝ) (v : Fin d → ℝ) :
-    (readMat n e).mulVec v = fun i => e * v i + (1 - e) * Matrix.dotProduct n v * n i := by
+    (readMat n e).mulVec v = fun i => e * v i + (1 - e) * dotProduct n v * n i := by
   funext i
   have h1 : ∑ j, e * (if i = j then (1 : ℝ) else 0) * v j = e * v i := by
     simp
-  have h2 : ∑ j, (1 - e) * (n i * n j) * v j = (1 - e) * Matrix.dotProduct n v * n i := by
-    simp only [Matrix.dotProduct, Finset.mul_sum, Finset.sum_mul]
+  have h2 : ∑ j, (1 - e) * (n i * n j) * v j = (1 - e) * dotProduct n v * n i := by
+    simp only [dotProduct, Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl (fun j _ => ?_)
     ring
   rw [← h1, ← h2, ← Finset.sum_add_distrib]
-  simp only [readMat, Matrix.mulVec, Matrix.dotProduct, Matrix.add_apply, Matrix.smul_apply,
+  simp only [readMat, Matrix.mulVec, dotProduct, Matrix.add_apply, Matrix.smul_apply,
     Matrix.one_apply, Matrix.vecMulVec_apply, smul_eq_mul]
   refine Finset.sum_congr rfl (fun j _ => ?_)
   ring
 
 /-- `Read.dot` is the dot product at `d = 3`. -/
-theorem dot_three (v w : Fin 3 → ℝ) : Read.dot v w = Matrix.dotProduct v w := by
-  simp [Read.dot, Matrix.dotProduct, Fin.sum_univ_three]
+theorem dot_three (v w : Fin 3 → ℝ) : Read.dot v w = dotProduct v w := by
+  simp [Read.dot, dotProduct, Fin.sum_univ_three]
 
 /-- **The three-vector read is the matrix `e I + (1 - e) n nᵀ` at `d = 3`.** -/
 theorem readMat_three (n : Fin 3 → ℝ) (e : ℝ) (v : Fin 3 → ℝ) :
@@ -377,6 +377,7 @@ theorem read_three (n v : Fin 3 → ℝ) (e : ℝ) :
       (read ((WithLp.equiv 2 (Fin 3 → ℝ)).symm n) e ((WithLp.equiv 2 (Fin 3 → ℝ)).symm v)) := by
   funext i
   simp [Read.read, Read.dot, read, PiLp.inner_apply, Fin.sum_univ_three]
+  left; left; ring
 
 /-! ## The read about an unnormalised axis
 
@@ -386,33 +387,33 @@ The kernel computes the read from an axis `a` that is not normalised
 `e v + (1 - e) ((a · v) / (a · a)) a`. -/
 
 /-- `a · a > 0` for every `a ≠ 0`. -/
-theorem dot_self_pos {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) : 0 < Matrix.dotProduct a a := by
-  have h0 : 0 ≤ Matrix.dotProduct a a :=
+theorem dot_self_pos {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) : 0 < dotProduct a a := by
+  have h0 : 0 ≤ dotProduct a a :=
     Finset.sum_nonneg (fun i _ => mul_self_nonneg (a i))
   rcases h0.lt_or_eq with h | h
   · exact h
-  · exact absurd (Matrix.dotProduct_self_eq_zero.mp h.symm) ha
+  · exact absurd (dotProduct_self_eq_zero.mp h.symm) ha
 
 /-- **`a / |a|` is a unit axis**, the hypothesis `hn : dot n n = 1` of the read's laws. -/
 theorem dot_unit_axis {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) :
-    Matrix.dotProduct ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a)
-      ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) = 1 := by
+    dotProduct ((Real.sqrt (dotProduct a a))⁻¹ • a)
+      ((Real.sqrt (dotProduct a a))⁻¹ • a) = 1 := by
   have hpos := dot_self_pos a ha
-  rw [Matrix.smul_dotProduct, Matrix.dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc,
+  rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc,
     ← mul_inv, Real.mul_self_sqrt hpos.le, inv_mul_cancel₀ hpos.ne']
 
 /-- **The read about an unnormalised axis, as the kernel computes it.** For `a ≠ 0`,
 `R_{a/|a|}(e) v = e v + (1 - e) ((a · v) / (a · a)) a`. -/
 theorem readMat_unnormalised {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) (e : ℝ) (v : Fin d → ℝ) :
-    (readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v
-      = fun i => e * v i + (1 - e) * (Matrix.dotProduct a v / Matrix.dotProduct a a) * a i := by
+    (readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v
+      = fun i => e * v i + (1 - e) * (dotProduct a v / dotProduct a a) * a i := by
   have hpos := dot_self_pos a ha
-  have hinv : (Real.sqrt (Matrix.dotProduct a a))⁻¹ * (Real.sqrt (Matrix.dotProduct a a))⁻¹
-      = (Matrix.dotProduct a a)⁻¹ := by
+  have hinv : (Real.sqrt (dotProduct a a))⁻¹ * (Real.sqrt (dotProduct a a))⁻¹
+      = (dotProduct a a)⁻¹ := by
     rw [← mul_inv, Real.mul_self_sqrt hpos.le]
   rw [readMat_mulVec]
   funext i
-  rw [Matrix.smul_dotProduct, smul_eq_mul, Pi.smul_apply, smul_eq_mul, div_eq_mul_inv, ← hinv]
+  rw [smul_dotProduct, smul_eq_mul, Pi.smul_apply, smul_eq_mul, div_eq_mul_inv, ← hinv]
   ring
 
 /-- At width 3: the three-vector read `Read.read` about `a / |a|` in the kernel's form. -/

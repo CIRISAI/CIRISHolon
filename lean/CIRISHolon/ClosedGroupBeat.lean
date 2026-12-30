@@ -331,8 +331,16 @@ theorem kept_loses_more (w : Fin 3 → ℝ) (a : Fin 3) (κ : ℝ) (hκ0 : κ �
     have := sq_abs κ
     nlinarith [abs_nonneg κ]
   rw [abs_le] at hkept
-  have hk4 : κ ^ 4 = κ ^ 2 * κ ^ 2 := by ring
-  nlinarith [hkept.1]
+  have hk4 : κ ^ 4 ≤ κ ^ 2 * (1 / 36) := by
+    rw [show κ ^ 4 = κ ^ 2 * κ ^ 2 by ring]
+    exact mul_le_mul_of_nonneg_left hk2 hpos.le
+  have hk := hkept.1
+  clear hkept hc hk2 hκ hκ0
+  generalize dot colour (letGoReads (beatKeeps (fun b => κ * unit a b)) colour) = Y at hlone ⊢
+  generalize dot colour (thingG w
+    (beatG (fun b => κ * unit a b) OrderBlind.subs (fun _ => colour))) = X at hk ⊢
+  generalize ReadLaw.G (fun b => κ * unit a b) = G at hk hG hlone
+  linarith only [hk, hk4, hpos, hG, hlone]
 
 /-! ## Item 5. -/
 

@@ -34,7 +34,8 @@ theorem photino_Z_unique (x Z : ℝ) (hc : cos (x / 2) ≠ 0) (hs : sin (x / 2) 
   have hd : (2 * (2 * sin (x / 2) * cos (x / 2))) ≠ 0 := by
     have := mul_ne_zero hs hc; intro h0; apply this; linarith
   field_simp at h
-  have h4 : sin (x / 2) * (Z - cos (x / 2)) = 0 := by linarith
+  have h4 : sin (x / 2) * (Z - cos (x / 2)) = 0 := by
+    rw [show Z = cos (x / 2) by linarith]; ring
   rcases mul_eq_zero.mp h4 with h5 | h5
   · exact absurd h5 hs
   · linarith

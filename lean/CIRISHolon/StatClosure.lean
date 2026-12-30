@@ -64,7 +64,6 @@ theorem pooled_eq_weighted_mean {ι : Type*} (s : Finset ι)
   intro c hc
   have h := hO c hc
   field_simp
-  ring
 
 /-- The defect itself, as the instrument prints it: `D = √(ratio)`. Monotone,
     so the bound on the ratio is the bound on `D`. -/

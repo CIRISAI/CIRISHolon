@@ -13,7 +13,7 @@ exactly 27 distinct values, by kernel reduction over the grid as `HeldPatterns.h
 
 Method: each such share is `r + s √2` with `(r, s) = qshare` rational, computed exactly in `ℤ[√2]`
 (`share_eq_qshare`); `(r, s) ↦ r + s √2` is injective by the irrationality of `√2` (`qsqrt2_injective`); the count of
-distinct rational pairs is a kernel reduction (`decide!`, no `native_decide`).
+distinct rational pairs is a kernel reduction (`decide +kernel`, no `native_decide`).
 
 OUTCOME: proved as stated. ONE thing or the SET: each share is of one held pattern at its one place; the count is
 over the set of 36. READER: the held read at the pattern's place (the diagonal read of `HeldPatterns`); no kept reader.
@@ -28,7 +28,7 @@ namespace CIRISHolon.Paid7
 open CIRISHolon.StraightLine CIRISHolon.HeldPatterns
 
 /-- The first place at which `t` is held, read off `heldFlags`. -/
-def heldPlace (t : Fin 8 × Fin 8 × Fin 8) : ℕ := (heldFlags (vec8 t)).indexOf true
+def heldPlace (t : Fin 8 × Fin 8 × Fin 8) : ℕ := (heldFlags (vec8 t)).idxOf true
 
 /-- The share at place `p`, as the rational pair `(r, s)` of `r + s √2`, computed exactly in `ℤ[√2]`. -/
 def qshare (j : Axis → Fin 8) (p : ℕ) : ℚ × ℚ :=
@@ -95,11 +95,11 @@ theorem heldPlace_heldAt (t : Fin 8 × Fin 8 × Fin 8)
   have hflag : (heldFlags (vec8 t))[p.val]'(by rw [heldFlags_length]; exact p.isLt) = true := by
     rw [heldFlags_get]; exact (heldAt_iff_Z2 _ _).mp hheld
   have hmem : true ∈ heldFlags (vec8 t) := by rw [← hflag]; exact List.getElem_mem _
-  have hlt : heldPlace t < (heldFlags (vec8 t)).length := List.indexOf_lt_length.mpr hmem
+  have hlt : heldPlace t < (heldFlags (vec8 t)).length := List.idxOf_lt_length_iff.mpr hmem
   rw [heldFlags_length] at hlt
   refine ⟨hlt, ?_⟩
   rw [heldAt_iff_Z2, ← heldFlags_get]
-  exact List.indexOf_get (l := heldFlags (vec8 t)) (by rw [heldFlags_length]; exact hlt)
+  exact List.idxOf_get (l := heldFlags (vec8 t)) (by rw [heldFlags_length]; exact hlt)
 
 /-- A pattern held at exactly one place: that place is `heldPlace`. -/
 theorem heldAt_eq_heldPlace (t : Fin 8 × Fin 8 × Fin 8)
@@ -126,7 +126,7 @@ theorem onePlace_filter_eq :
 theorem onePlace_qshares_27 :
     ((Finset.univ.filter fun t : Fin 8 × Fin 8 × Fin 8 => heldPlaceCount (vec8 t) = 1).image
       (fun t => qshare (vec8 t) (heldPlace t))).card = 27 := by
-  decide!
+  decide +kernel
 
 /-- **P38. The shares of the 36 patterns held at exactly one place, each at its held place, take exactly 27
     distinct values.** -/

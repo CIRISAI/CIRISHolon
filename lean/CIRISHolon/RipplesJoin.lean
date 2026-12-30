@@ -37,7 +37,7 @@ PROVED:
   * `skew_sq_falls`        The squared standardized third cumulant of `M` reads is `k3^2 / (M q^3)`.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 import CIRISHolon.RipplesTilt
 import CIRISHolon.RipplesSize
 import CIRISHolon.RipplesWrite
@@ -117,12 +117,12 @@ theorem kurtosis_falls (M u q : ℝ) (hM : 0 < M) (hu : u ≠ 0) (hq : 0 < q) :
     M * (u ^ 4 * (q * (1 - 6 * q))) / (M * u ^ 2 * q) ^ 2 = (1 - 6 * q) / (M * q) ∧
     M * (u ^ 4 * ((1 / 4) * (1 - 6 * (1 / 4)))) / (M * u ^ 2 * (1 / 4)) ^ 2 = -2 / M := by
   constructor
-  · field_simp; ring
+  · field_simp
   · field_simp; ring
 
 /-- **The squared skewness falls as `1 / M`.** -/
 theorem skew_sq_falls (M u q k3 : ℝ) (hM : 0 < M) (hu : u ≠ 0) (hq : 0 < q) :
     (M * u ^ 3 * k3) ^ 2 / (M * u ^ 2 * q) ^ 3 = k3 ^ 2 / (M * q ^ 3) := by
-  field_simp; ring
+  field_simp
 
 end CIRISHolon.RipplesJoin

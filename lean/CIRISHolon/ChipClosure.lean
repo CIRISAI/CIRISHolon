@@ -26,7 +26,8 @@ Beside it in the spine: `CIRISHolon.Drive.m_tick_slab_perm` (a region ticks `m` 
 `CIRISHolon.ChipLimits.uniform_onset` (one clock gives one onset).
 -/
 import Mathlib.Tactic
-import Mathlib.Algebra.Periodic
+import Mathlib.Algebra.Ring.Periodic
+import Mathlib.Algebra.Field.Periodic
 import Mathlib.Analysis.SpecificLimits.Basic
 
 namespace CIRISHolon.ChipClosure

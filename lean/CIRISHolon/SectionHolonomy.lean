@@ -120,7 +120,7 @@ theorem hol_eq_zero_of_hasSection {m : Fin n → Fin n} {c : Fin n → ZMod 2}
   intro i k hk
   have := section_transport hx k i
   rw [hk] at this
-  exact (self_eq_add_right.mp this)
+  exact (left_eq_add.mp this)
 
 /-- The fixed-point corollary, which is the sector SELECTOR-3's mechanism turns
     on: wherever the macro law stands still, the cochain must be zero. -/

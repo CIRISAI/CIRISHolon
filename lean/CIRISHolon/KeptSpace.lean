@@ -21,7 +21,7 @@ what the kernel's solves stand on when the space of states is widened:
 No `sorry`, no new axiom, no `native_decide`.
 -/
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -37,7 +37,7 @@ noncomputable def lowest (E : X → ℝ) (K : Set X) : ℝ := sInf (E '' K)
 /-- **A wider space never raises the lowest energy.** -/
 theorem lowest_anti (E : X → ℝ) {K L : Set X} (hK : K.Nonempty) (hKL : K ⊆ L)
     (hb : BddBelow (E '' L)) : lowest E L ≤ lowest E K :=
-  csInf_le_csInf hb (hK.image E) (image_subset E hKL)
+  csInf_le_csInf hb (hK.image E) (image_mono hKL)
 
 /-- The lowest energy of a space lies at or under every state it keeps. -/
 theorem lowest_le (E : X → ℝ) {K : Set X} (hb : BddBelow (E '' K)) {x : X} (hx : x ∈ K) :
@@ -57,7 +57,7 @@ theorem lowest_reaches (E : X → ℝ) (K : ℕ → Set X) (h0 : (K 0).Nonempty)
     | step _ ih => exact ih.trans (hm _)
   have hne : ∀ n, (K n).Nonempty := fun n => h0.mono (mono 0 n (Nat.zero_le n))
   have hbu : BddBelow (E '' univ) := by rwa [image_univ]
-  have hbK : ∀ n, BddBelow (E '' K n) := fun n => hbu.mono (image_subset E (subset_univ _))
+  have hbK : ∀ n, BddBelow (E '' K n) := fun n => hbu.mono (image_mono (subset_univ _))
   have hu : (E '' (univ : Set X)).Nonempty := ((h0.mono (subset_univ _)).image E)
   obtain ⟨y, ⟨x, _, rfl⟩, hy⟩ := exists_lt_of_csInf_lt hu
     (show sInf (E '' univ) < lowest E univ + ε by

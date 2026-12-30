@@ -101,7 +101,7 @@ theorem walk_home (u v w : Fin 3 → ℝ) (h : ∀ a, u a + v a + w a = 0)
   generalize dot v w = b at *
   generalize dot w u = c at *
   field_simp
-  linear_combination (-9 * (U * V * W) ^ 3) * f
+  linear_combination (-9) * f
 
 /-- **The third look's number.** A cloud that bends by `α` and rests at the rate
     `ω` gives a pair the second look, `C6 = 12·(ω/16)·α²`, for two walks go out

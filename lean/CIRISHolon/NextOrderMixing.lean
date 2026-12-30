@@ -38,11 +38,12 @@ theorem ratio_closed_form (R : Matrix (Fin 2) (Fin 2) ℂ) (c : ℂ) (hdet : (1 
   have hu : (Ring.inverse (1 - c • R).det) ≠ 0 := by
     rw [Ring.inverse_eq_inv']; exact inv_ne_zero hdet
   field_simp
+  ring
 
 /-- **The ratio's change.** -/
 theorem ratio_change (Rvu Rvv c c' : ℂ) (h : 1 - c * Rvv ≠ 0) (h' : 1 - c' * Rvv ≠ 0) :
     c' * Rvu / (1 - c' * Rvv) - c * Rvu / (1 - c * Rvv) = (c' - c) * Rvu / ((1 - c * Rvv) * (1 - c' * Rvv)) := by
-  field_simp
+  rw [div_sub_div _ _ h' h, div_eq_div_iff (mul_ne_zero h' h) (mul_ne_zero h h')]
   ring
 
 end CIRISHolon.NextOrderMixing

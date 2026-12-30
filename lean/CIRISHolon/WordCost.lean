@@ -88,7 +88,7 @@ theorem rent_per_pump (a ρ ε : ℝ) (ha0 : 0 < a) (ha1 : a < 1) (h0 : 0 ≤ ρ
   have ha' : a ≠ 0 := ha0.ne'
   have h1a' : 1 - a ≠ 0 := h1a.ne'
   have e : (a * (1 - ρ) / (1 - a)) / a = (1 - ρ) / (1 - a) := by
-    field_simp; ring
+    field_simp
   rw [e]
   exact ⟨(div_le_div_iff_of_pos_right h1a).mpr (by linarith), (div_le_div_iff_of_pos_right h1a).mpr (by linarith)⟩
 
@@ -211,7 +211,7 @@ theorem weak_hold_limit (ρ : ℝ → ι → ℝ) (S P : Finset ι) (hPne : P.No
     simpa using h1
   have hδ : (0 : ℝ) < 1 / (c + 1) := by positivity
   have hmem : Set.Ioo (0 : ℝ) (1 / (c + 1)) ∈ 𝓝[>] (0 : ℝ) :=
-    Ioo_mem_nhdsWithin_Ioi ⟨le_refl 0, hδ⟩
+    Ioo_mem_nhdsGT hδ
   refine squeeze_zero' (Eventually.of_forall fun a => norm_nonneg _) ?_ hb
   filter_upwards [hmem] with a ha
   obtain ⟨ha0, haδ⟩ := ha
@@ -296,7 +296,7 @@ theorem held_norm_le (M : E → E) (n f : E) (a κ : ℝ) (ha0 : 0 ≤ a) (ha1 :
       _ ≤ ‖(1 - a) • M f‖ + ‖a • n‖ := norm_add_le _ _
       _ = (1 - a) * ‖M f‖ + a := by
           rw [norm_smul, norm_smul, hn, Real.norm_of_nonneg h1a, Real.norm_of_nonneg ha0, mul_one]
-      _ ≤ (1 - a) * (κ * ‖f‖) + a := add_le_add_right (mul_le_mul_of_nonneg_left hM h1a) a
+      _ ≤ (1 - a) * (κ * ‖f‖) + a := add_le_add_left (mul_le_mul_of_nonneg_left hM h1a) a
   have hden : 0 < 1 - (1 - a) * κ := by nlinarith [mul_nonneg ha0 hκ0]
   rw [le_div_iff₀ hden]
   nlinarith [h1]
@@ -377,7 +377,7 @@ theorem free_kept_sum (B : F →ₗ[𝕜] F) (n : F) (z : 𝕜) (hz : z ≠ 1) (
   have h2 : n + (z * (1 - z)⁻¹) • n = (1 + z * (1 - z)⁻¹) • n := by rw [add_smul, one_smul]
   rw [map_smul, hB, smul_smul, h2]
   congr 1
-  field_simp
+  field_simp; ring
 
 end KeptSum
 

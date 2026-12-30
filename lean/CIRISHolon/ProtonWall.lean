@@ -92,7 +92,7 @@ theorem z4r_unique (N : ℕ) (hN : 3 ≤ N) (q h : ℤ)
     (hH : ¬ (N : ℤ) ∣ 2 * h - 2) (hA : ((eta N : ℕ) : ℤ) ∣ A3 q - A2 q h) :
     N = 4 ∧ (4 : ℤ) ∣ h ∧ (4 : ℤ) ∣ 2 * q - 2 := by
   have hNh : (N : ℤ) ∣ h := by
-    have := dvd_sub hW hY; ring_nf at this ⊢; simpa using this
+    have := dvd_sub hW hY; ring_nf at this; simpa using this
   have hEN : ((eta N : ℕ) : ℤ) ∣ (N : ℤ) := Int.natCast_dvd_natCast.mpr (eta_dvd N)
   have hEh := dvd_trans hEN hNh
   have hdiff : A3 q - A2 q h = 2 - h := by unfold A3 A2; ring

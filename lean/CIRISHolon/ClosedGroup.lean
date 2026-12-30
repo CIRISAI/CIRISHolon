@@ -171,7 +171,7 @@ PROVED.
   in units of the hop's turn. Also missing for the colour read: `Meeting`'s line is `z`; the
   meeting along the colour axis needs the pair written in a turned frame.
 -/
-import Mathlib.Data.Complex.ExponentialBounds
+import Mathlib.Analysis.Complex.ExponentialBounds
 import CIRISHolon.Contact
 import CIRISHolon.ThirdShare
 import CIRISHolon.Tower
@@ -696,8 +696,7 @@ theorem balance_every_pump (a l : ℝ) (hd : 1 - (1 - a) * l ≠ 0) :
   constructor
   · field_simp
     ring
-  · field_simp
-    ring
+  · linear_combination -(div_mul_cancel₀ a hd)
 
 /-- **Two pumps, both balanced.** At the beat's factor `λ = 1/2`, the pumps `a = 1/4` and
     `a = 1/2` each hold a length at rest with put-back equal to take, and the two lengths differ. -/

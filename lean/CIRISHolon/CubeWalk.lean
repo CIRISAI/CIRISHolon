@@ -509,9 +509,9 @@ theorem product_expand (K0 K1 K2 : List (Pl × GM)) (k : Fin 3 → ℝ) :
           (toCM p2.2 * toCM p1.2 * toCM p0.2)).sum).sum).sum := by
   simp only [wavesum, ← List.sum_map_mul_right, ← List.sum_map_mul_left, List.map_map,
     Function.comp_def]
-  congr 1; apply List.map_congr_left; intro p0 _
-  congr 1; apply List.map_congr_left; intro p1 _
-  congr 1; apply List.map_congr_left; intro p2 _
+  refine congrArg List.sum ?_; apply List.map_congr_left; intro p0 _
+  refine congrArg List.sum ?_; apply List.map_congr_left; intro p1 _
+  refine congrArg List.sum ?_; apply List.map_congr_left; intro p2 _
   rw [dotk_add, dotk_add]
   simp only [smul_mul_smul_comm, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
   congr 1

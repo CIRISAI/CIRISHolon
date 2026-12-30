@@ -137,8 +137,17 @@ proposal. The limits of a single clock on a chip are `CIRISHolon.ChipLimits`.
 -/
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.Multiset
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -231,7 +240,7 @@ sum: after `n` steps every site of the support lies within `r₀ + … + r_{n-1}
 half-cells of the starting site. -/
 theorem front_le_reach (steps : ℕ → Step) (r : ℕ → ℕ) (h : ∀ i, Reach (steps i) (r i))
     (p : Site) (n : ℕ) :
-    ∀ q ∈ run steps n {p}, |q.1 - p.1| ≤ ∑ i in Finset.range n, (r i : ℤ) := by
+    ∀ q ∈ run steps n {p}, |q.1 - p.1| ≤ ∑ i ∈ Finset.range n, (r i : ℤ) := by
   induction n with
   | zero =>
     intro q hq
@@ -589,7 +598,7 @@ def flux (f : Site → Site) (r : ℕ) (c : ℤ) : ℤ := (crossR f r c : ℤ) -
 
 /-- Counting a filter as a sum of indicators. -/
 theorem cast_card_filter (s : Finset Site) (P : Site → Prop) [DecidablePred P] :
-    ((s.filter P).card : ℤ) = ∑ p in s, if P p then (1 : ℤ) else 0 := by
+    ((s.filter P).card : ℤ) = ∑ p ∈ s, if P p then (1 : ℤ) else 0 := by
   first
     | exact (Finset.sum_boole _ _).symm
     | (rw [Finset.card_filter]; push_cast; rfl)
@@ -602,7 +611,7 @@ def gTerm (f : Site → Site) (c : ℤ) (p : Site) : ℤ :=
 
 /-- The flux as a sum of the indicator difference over the window. -/
 theorem flux_eq_sum (f : Site → Site) (r : ℕ) (c : ℤ) :
-    flux f r c = ∑ p in window r c, gTerm f c p := by
+    flux f r c = ∑ p ∈ window r c, gTerm f c p := by
   unfold flux crossR crossL
   rw [cast_card_filter, cast_card_filter, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun p _ => ?_
@@ -613,7 +622,7 @@ theorem flux_eq_sum (f : Site → Site) (r : ℕ) (c : ℤ) :
 window: the terms outside the window vanish. -/
 theorem flux_eq_sum_of_subset {f : Site → Site} {r : ℕ} {c : ℤ} {S : Finset Site}
     (hr : ∀ p, |(f p).1 - p.1| ≤ (r : ℤ)) (hS : window r c ⊆ S) :
-    flux f r c = ∑ p in S, gTerm f c p := by
+    flux f r c = ∑ p ∈ S, gTerm f c p := by
   rw [flux_eq_sum]
   apply Finset.sum_subset hS
   intro p _ hp
@@ -666,7 +675,7 @@ theorem preimage_column_card (f : Site → Site) (hf : Function.Bijective f) (r 
 /-- The count of sites landing in column `c` is 2, as a sum. -/
 theorem col_sum (f : Site → Site) (hf : Function.Bijective f) (r : ℕ)
     (hr : ∀ p, |(f p).1 - p.1| ≤ (r : ℤ)) (c : ℤ) :
-    ∑ p in window (r + 1) c, (if (f p).1 = c then (1 : ℤ) else 0) = 2 := by
+    ∑ p ∈ window (r + 1) c, (if (f p).1 = c then (1 : ℤ) else 0) = 2 := by
   have h := cast_card_filter (window (r + 1) c) (fun p => (f p).1 = c)
   rw [preimage_column_card f hf r hr c] at h
   rw [← h]
@@ -674,7 +683,7 @@ theorem col_sum (f : Site → Site) (hf : Function.Bijective f) (r : ℕ)
 
 /-- The count of sites starting in column `c` is 2, as a sum. -/
 theorem col_sum_id (r : ℕ) (c : ℤ) :
-    ∑ p in window (r + 1) c, (if p.1 = c then (1 : ℤ) else 0) = 2 :=
+    ∑ p ∈ window (r + 1) c, (if p.1 = c then (1 : ℤ) else 0) = 2 :=
   col_sum id Function.bijective_id r (fun p => by simp) c
 
 /-- The flux through the cut `c + 1` equals the flux through the cut `c`. -/

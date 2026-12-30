@@ -34,7 +34,7 @@ Credit: the democratic mass matrix and its heavy vector `(1, 1, 1) / sqrt 3` are
 Haut and Weyers (1978), Fritzsch (1978, 1979) and Koide (1983), a convergent finding; the
 walk supplies where the three and the one read come from.
 -/
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 import CIRISHolon.Locks
@@ -98,7 +98,6 @@ theorem class_weight_third (l : ℕ) (a : Fin 3) :
     of three such classes, fills its class three times as densely as it fills the lattice. -/
 theorem class_occupancy_thrice (p n : ℚ) (hn : n ≠ 0) : p / n = 3 * (p / (3 * n)) := by
   field_simp
-  ring
 
 /-- **The coupling of a third.** A rate is a squared coupling. If the whole's coupling is
     `y` and one copy's is `c`, both taken non-negative, and the copy's rate is a third of

@@ -25,7 +25,7 @@ PROVED.
                            `25.3449`.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace CIRISHolon.SchemeRead
 

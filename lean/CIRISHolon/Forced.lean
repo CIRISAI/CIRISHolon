@@ -287,7 +287,7 @@ theorem search_spec : ∀ (ws : List (ℕ × ℕ × Bool)) (acc : ℕ) (same : B
     search ws acc same = true → ∀ bs : List Bool, bs.length = ws.length →
       acc + censusL ws bs = target → same = true ∧ bs = forcedL ws
   | [], acc, same, h, bs, hl, hc => by
-    have hb : bs = [] := List.length_eq_zero.mp (by simpa using hl)
+    have hb : bs = [] := List.length_eq_zero_iff.mp (by simpa using hl)
     subst hb
     simp only [censusL, Nat.add_zero] at hc
     simp only [search, Bool.or_eq_true, bne_iff_ne, ne_eq] at h
@@ -315,7 +315,7 @@ theorem search_spec : ∀ (ws : List (ℕ × ℕ × Bool)) (acc : ℕ) (same : B
         exact ⟨hs.1, by rw [hb]; simp [forcedL, hs.2]⟩
 
 set_option maxRecDepth 1000000 in
-theorem search_all : search table 0 true = true := by decide!
+theorem search_all : search table 0 true = true := by decide +kernel
 
 /-- **The reading is forced.** Of the 65,536 ways to give the sixteen states a
     second weak bit, the only one whose words carry one generation's weak isospin
@@ -488,7 +488,7 @@ set_option maxRecDepth 100000 in
 theorem sixteen_encodings_agree :
     ((Finset.univ.filter (fun w : Word => Allowed w)).val.map fun w => (charge6 w : ℚ) / 6)
       = (locksCharges : Multiset ℚ) := by
-  decide!
+  decide +kernel
 
 /-! ## Paper 5's remaining finite statements -/
 
@@ -545,26 +545,30 @@ theorem anomalies_affine (α β γ : ℝ) :
         (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 0) ↔ L = 0) := by
   intro Y L
   have h1 : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 8 * L := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, L, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, L, stepCount,
       weakCount, Allowed, sg, isospin4]
     norm_num
     ring
   have h2 : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w)
       = 4 * L := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, L, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, L, stepCount,
       weakCount, Allowed, sg, isospin4]
     norm_num
     ring
   have h3 : (∑ w ∈ Finset.univ.filter
       (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 6 * L := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, L, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, L, stepCount,
       weakCount, Allowed, sg, isospin4]
     norm_num
     ring
   have h4 : L = 0 → (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3) = 0 := by
     intro hL
     have hγ : γ = -(3 * α + 2 * β) / 2 := by simp only [L] at hL; linarith
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, stepCount,
       weakCount, Allowed, sg, isospin4]
     norm_num
     rw [hγ]
@@ -601,36 +605,42 @@ theorem centring (c : ℝ) :
       (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 0 ↔ c = -1) := by
   intro Q Y
   have hQ : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Q w) = 16 * (c + 1) := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Q, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Q, stepCount,
       Allowed, sg]
     norm_num
     ring
   have hY : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w) = 16 * (c + 1) := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, stepCount,
       weakCount, Allowed, sg]
     norm_num
     ring
   have hD : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w ∧ isospin4 w ≠ 0), Y w)
       = 8 * (c + 1) := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, stepCount,
       weakCount, Allowed, sg, isospin4]
     norm_num
     ring
   have hC : (∑ w ∈ Finset.univ.filter
       (fun w : Word => Allowed w ∧ stepCount w ≠ 0 ∧ stepCount w ≠ 3), Y w) = 12 * (c + 1) := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, stepCount,
       weakCount, Allowed, sg]
     norm_num
     ring
   have hY3 : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w), Y w ^ 3)
       = 2 * (c + 1) * (8 * (c + 1) ^ 2 + 5) := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, Y, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [Y, stepCount,
       weakCount, Allowed, sg]
     norm_num
     ring
   have ht : (∑ w ∈ Finset.univ.filter (fun w : Word => Allowed w),
       ((w.2.2.2.1.toNat : ℝ) + (stepCount w : ℝ) / 3)) / 16 = 1 := by
-    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool, stepCount,
+    simp only [Finset.sum_filter, Fintype.sum_prod_type, Fintype.sum_bool]
+    simp only [stepCount,
       Allowed, sg]
     norm_num
   refine ⟨hQ, hY, hD, hC, hY3, ht, ?_, ?_, ?_, ?_⟩

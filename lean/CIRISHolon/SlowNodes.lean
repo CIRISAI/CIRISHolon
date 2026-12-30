@@ -20,7 +20,7 @@ PROVED.
                           zero and the light walk constants cancel the frozen ones.
 -/
 import CIRISHolon.CompoundKeep
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace CIRISHolon.SlowNodes
 

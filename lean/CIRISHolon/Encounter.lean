@@ -259,7 +259,7 @@ theorem meet_offsite (κ : ℝ) (p q : PR) (h : p.1.1.1 ≠ p.2.1.1) :
 theorem plant_L1_false : ¬ ∀ p : LR, read (Real.pi / 60) p p = 1 := by
   intro h
   have h1 := h ((fun _ => 0, 0), false)
-  simp [read] at h1
+  simp [read, -Complex.ofReal_cos] at h1
   have hlt : Real.cos (Real.pi / 60) < Real.cos 0 :=
     Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by positivity)
   rw [Real.cos_zero] at hlt
@@ -307,18 +307,20 @@ def meetP (_κ : ℝ) : Matrix PR PR ℂ := 1
 
 /- Metavariables print as `?_`, so no counter's value enters an expected message. -/
 set_option pp.mvars false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
 
 /--
 error: mod_cast has type
-  True : Prop
+  True
 but is expected to have type
-  Real.cos (Real.pi / 60) = 1 : Prop
+  Real.cos (Real.pi / 60) = 1
 -/
 #guard_msgs in
 example : ¬ ∀ p : LR, readP (Real.pi / 60) p p = 1 := by
   intro h
   have h1 := h ((fun _ => 0, 0), false)
-  simp [readP] at h1
+  simp [readP, -Complex.ofReal_cos] at h1
   have hlt : Real.cos (Real.pi / 60) < Real.cos 0 :=
     Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by positivity)
   rw [Real.cos_zero] at hlt
@@ -326,8 +328,11 @@ example : ¬ ∀ p : LR, readP (Real.pi / 60) p p = 1 := by
   linarith
 
 /--
-error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
   if (fun x => 0) = shiftBy 0 ↑1 fun x => 0 then ?_ else ?_
+in the target expression
+  True
+
 h : hopP 0 1 = 1
 hne : ∀ (d : ZMod 3), d ≠ 0 → (fun x => 0) ≠ shiftBy 0 d fun x => 0
 hz1 : ↑1 ≠ 0

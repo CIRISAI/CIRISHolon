@@ -41,6 +41,7 @@ by its pairs, by its pairs and triples, and by every set of up to `n` places.
 No `sorry`, no new axiom, no `native_decide`.
 -/
 import CIRISHolon.Bodies
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
@@ -304,15 +305,15 @@ lemma parted_two (A : Finset ι) (a b : ι) :
     parted A {a, b} = if (a ∈ A ↔ b ∈ A) then 0 else 1 := by
   rw [parted_eq]
   by_cases ha : a ∈ A <;> by_cases hb : b ∈ A <;>
-    simp [ha, hb, insert_inter_of_mem, insert_inter_of_not_mem, insert_sdiff_of_mem,
-      insert_sdiff_of_not_mem]
+    simp [ha, hb, insert_inter_of_mem, insert_inter_of_notMem, insert_sdiff_of_mem,
+      insert_sdiff_of_notMem]
 
 lemma parted_three (A : Finset ι) (a b c : ι) :
     parted A {a, b, c} = (parted A {a, b} + parted A {a, c} + parted A {b, c}) / 2 := by
   rw [parted_two, parted_two, parted_two, parted_eq]
   by_cases ha : a ∈ A <;> by_cases hb : b ∈ A <;> by_cases hc : c ∈ A <;>
-    simp [ha, hb, hc, insert_inter_of_mem, insert_inter_of_not_mem, insert_sdiff_of_mem,
-      insert_sdiff_of_not_mem]
+    simp [ha, hb, hc, insert_inter_of_mem, insert_inter_of_notMem, insert_sdiff_of_mem,
+      insert_sdiff_of_notMem]
 
 /-- **Three places cost half of the sum over their three pairs**: half the way round
     their triangle. Every cut that parts three places parts two of the three pairs. -/

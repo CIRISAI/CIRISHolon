@@ -59,8 +59,8 @@ theorem conj_rot_half (a : Fin 3) (h : ℝ) (v : Vec) :
   have hc : Real.cos (2 * h) = Real.cos h ^ 2 - Real.sin h ^ 2 := by
     rw [Real.cos_two_mul]; linear_combination hsc
   ext <;> fin_cases a <;>
-    simp [OrderBlind.rot, pure, turnAbout, unit, cr, Quaternion.mul_re, Quaternion.mul_imI,
-      Quaternion.mul_imJ, Quaternion.mul_imK, hc, hs0] <;>
+    simp [OrderBlind.rot, pure, turnAbout, unit, cr, Quaternion.re_mul, Quaternion.imI_mul,
+      Quaternion.imJ_mul, Quaternion.imK_mul, hc, hs0] <;>
     first
     | ring1
     | linear_combination (v 0) * hsc
@@ -110,9 +110,9 @@ theorem colour_of_quat (k : Fin 3 → ℝ) (l : List (Fin 3 × ℕ)) :
   have e1 : colour 1 = colour 0 := rfl
   have e2 : colour 2 = colour 0 := rfl
   set Q := qB k l
-  simp only [dot, h0, h1, h2, pure, e1, e2, Quaternion.mul_imI, Quaternion.mul_imJ,
-    Quaternion.mul_imK, Quaternion.mul_re, Quaternion.star_re, Quaternion.star_imI,
-    Quaternion.star_imJ, Quaternion.star_imK]
+  simp only [dot, h0, h1, h2, pure, e1, e2, Quaternion.imI_mul, Quaternion.imJ_mul,
+    Quaternion.imK_mul, Quaternion.re_mul, Quaternion.re_star, Quaternion.imI_star,
+    Quaternion.imJ_star, Quaternion.imK_star]
   linear_combination
     (3 * (Q.re ^ 2 - (Q.imI ^ 2 + Q.imJ ^ 2 + Q.imK ^ 2)) + 2 * (Q.imI + Q.imJ + Q.imK) ^ 2) * hs
       + hQ
@@ -246,6 +246,8 @@ theorem sin_near (x : ℝ) (hx : |x| ≤ 1) : |Real.sin x - x| ≤ x ^ 2 := by
     have := pow_le_pow_left₀ ha hx 1
     nlinarith [sq_nonneg |x|]
   have h4 : |x| ^ 4 ≤ |x| ^ 2 := by nlinarith [sq_nonneg |x|]
+  have h5 : |x| ^ 5 ≤ |x| ^ 4 := pow_le_pow_of_le_one ha hx (by norm_num)
+  have h40 : 0 ≤ |x| ^ 4 := pow_nonneg ha 4
   have e3 : |x ^ 3| = |x| ^ 3 := abs_pow x 3
   have e2 : |x| ^ 2 = x ^ 2 := sq_abs x
   calc |Real.sin x - x| = |(Real.sin x - (x - x ^ 3 / 6)) - x ^ 3 / 6| := by ring_nf
@@ -305,7 +307,7 @@ theorem Q_im_near (k : Fin 3 → ℝ) (hs : |k 0| + |k 1| + |k 2| ≤ 1 / 3) :
     calc |(4 * Real.sin (x / 2) + Real.sin x) - 3 * x|
         = |4 * (Real.sin (x / 2) - x / 2) + (Real.sin x - x)| := by ring_nf
       _ ≤ 4 * |Real.sin (x / 2) - x / 2| + |Real.sin x - x| := by
-          calc _ ≤ |4 * (Real.sin (x / 2) - x / 2)| + |Real.sin x - x| := abs_add _ _
+          calc _ ≤ |4 * (Real.sin (x / 2) - x / 2)| + |Real.sin x - x| := abs_add_le _ _
             _ = _ := by rw [abs_mul]; norm_num
       _ ≤ 4 * (x / 2) ^ 2 + x ^ 2 := by linarith
       _ ≤ 2 * s ^ 2 := by nlinarith
@@ -328,21 +330,21 @@ theorem Q_im_near (k : Fin 3 → ℝ) (hs : |k 0| + |k 1| + |k 2| ≤ 1 / 3) :
         ≤ |(4 * Real.sin (k 0 / 2) + Real.sin (k 0)) - 3 * k 0| + |(PL L - 1 - L.sum).imI| := by
           calc _ = |((4 * Real.sin (k 0 / 2) + Real.sin (k 0)) - 3 * k 0) + (PL L - 1 - L.sum).imI| := by
                 ring_nf
-            _ ≤ _ := abs_add _ _
+            _ ≤ _ := abs_add_le _ _
       _ ≤ 11 * s ^ 2 := by linarith
   · rw [cJ, uJ]
     calc |4 * Real.sin (k 1 / 2) + Real.sin (k 1) + (PL L - 1 - L.sum).imJ - 3 * k 1|
         ≤ |(4 * Real.sin (k 1 / 2) + Real.sin (k 1)) - 3 * k 1| + |(PL L - 1 - L.sum).imJ| := by
           calc _ = |((4 * Real.sin (k 1 / 2) + Real.sin (k 1)) - 3 * k 1) + (PL L - 1 - L.sum).imJ| := by
                 ring_nf
-            _ ≤ _ := abs_add _ _
+            _ ≤ _ := abs_add_le _ _
       _ ≤ 11 * s ^ 2 := by linarith
   · rw [cK, uK]
     calc |4 * Real.sin (k 2 / 2) + Real.sin (k 2) + (PL L - 1 - L.sum).imK - 3 * k 2|
         ≤ |(4 * Real.sin (k 2 / 2) + Real.sin (k 2)) - 3 * k 2| + |(PL L - 1 - L.sum).imK| := by
           calc _ = |((4 * Real.sin (k 2 / 2) + Real.sin (k 2)) - 3 * k 2) + (PL L - 1 - L.sum).imK| := by
                 ring_nf
-            _ ≤ _ := abs_add _ _
+            _ ≤ _ := abs_add_le _ _
       _ ≤ 11 * s ^ 2 := by linarith
 
 /-- The bound on the four terms. -/
@@ -361,8 +363,8 @@ theorem quad_core (A B C D s E : ℝ) (hA : |A| ≤ s * E) (hB : |B| ≤ 3 * E ^
   constructor <;> nlinarith [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, hD2, hD0]
 
 theorem abs_add3 (x y z : ℝ) : |x + y + z| ≤ |x| + |y| + |z| := by
-  have := abs_add x y
-  have := abs_add (x + y) z
+  have := abs_add_le x y
+  have := abs_add_le (x + y) z
   linarith
 
 /-- The algebra of the leading term. -/

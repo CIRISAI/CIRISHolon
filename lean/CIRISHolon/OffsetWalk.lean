@@ -190,19 +190,21 @@ theorem Fhalf_slope₁ (k₁ k₂ k₃ : ℝ) : HasDerivAt (fun t => Fhalf t k�
   have h := ((hasDerivAt_cos k₁).mul_const (cos k₂ * cos k₃)).sub
     ((hasDerivAt_sin k₁).mul_const (sin k₂ * sin k₃))
   convert h using 1
-  · funext t; simp only [Fhalf]; ring
+  · funext t; simp only [Fhalf, Pi.sub_apply]; ring
   · simp only [g₁]; ring
 
 theorem Fhalf_slope₂ (k₁ k₂ k₃ : ℝ) : HasDerivAt (fun t => Fhalf k₁ t k₃) (-g₂ k₁ k₂ k₃) k₂ := by
   have h := (((hasDerivAt_cos k₂).const_mul (cos k₁)).mul_const (cos k₃)).sub
     (((hasDerivAt_sin k₂).const_mul (sin k₁)).mul_const (sin k₃))
   convert h using 1
+  · rfl
   · simp only [g₂]; ring
 
 theorem Fhalf_slope₃ (k₁ k₂ k₃ : ℝ) : HasDerivAt (fun t => Fhalf k₁ k₂ t) (-g₃ k₁ k₂ k₃) k₃ := by
   have h := ((hasDerivAt_cos k₃).const_mul (cos k₁ * cos k₂)).sub
     ((hasDerivAt_sin k₃).const_mul (sin k₁ * sin k₂))
   convert h using 1
+  · rfl
   · simp only [g₃]; ring
 
 /-- `F` is symmetric in its three momenta. -/

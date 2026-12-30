@@ -30,10 +30,11 @@ PROVED:
 
 The exact arithmetic is carried in `ℤ[√2]` via `Zsqrtd.lift`, using the
 irrationality of `√2` (`f2_injective`), and checked by kernel reduction
-(`decide!`, standard axioms only, no `native_decide`).
+(`decide +kernel`, standard axioms only, no `native_decide`).
 -/
 import Mathlib.NumberTheory.Zsqrtd.Basic
-import Mathlib.Data.Real.Irrational
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Data.List.GetD
 import CIRISHolon.StraightLine
 
 namespace CIRISHolon.HeldPatterns
@@ -764,14 +765,14 @@ def pointOK (a b c : Fin 8) : Bool :=
         (decide (⟨3, 0⟩ * cumZ2 j p.val ≠ pz) && decide (⟨3, 0⟩ * cumZ2 j p.val ≠ ⟨2, 0⟩ * pz))
     nz && notFixed && shifted && noWordThird && noHeldThird
 
-theorem pointOK_0 : ∀ b c : Fin 8, pointOK 0 b c = true := by decide!
-theorem pointOK_1 : ∀ b c : Fin 8, pointOK 1 b c = true := by decide!
-theorem pointOK_2 : ∀ b c : Fin 8, pointOK 2 b c = true := by decide!
-theorem pointOK_3 : ∀ b c : Fin 8, pointOK 3 b c = true := by decide!
-theorem pointOK_4 : ∀ b c : Fin 8, pointOK 4 b c = true := by decide!
-theorem pointOK_5 : ∀ b c : Fin 8, pointOK 5 b c = true := by decide!
-theorem pointOK_6 : ∀ b c : Fin 8, pointOK 6 b c = true := by decide!
-theorem pointOK_7 : ∀ b c : Fin 8, pointOK 7 b c = true := by decide!
+theorem pointOK_0 : ∀ b c : Fin 8, pointOK 0 b c = true := by decide +kernel
+theorem pointOK_1 : ∀ b c : Fin 8, pointOK 1 b c = true := by decide +kernel
+theorem pointOK_2 : ∀ b c : Fin 8, pointOK 2 b c = true := by decide +kernel
+theorem pointOK_3 : ∀ b c : Fin 8, pointOK 3 b c = true := by decide +kernel
+theorem pointOK_4 : ∀ b c : Fin 8, pointOK 4 b c = true := by decide +kernel
+theorem pointOK_5 : ∀ b c : Fin 8, pointOK 5 b c = true := by decide +kernel
+theorem pointOK_6 : ∀ b c : Fin 8, pointOK 6 b c = true := by decide +kernel
+theorem pointOK_7 : ∀ b c : Fin 8, pointOK 7 b c = true := by decide +kernel
 
 theorem pointOK_all (a b c : Fin 8) : pointOK a b c = true := by
   fin_cases a
@@ -819,14 +820,14 @@ def zeroStats : ℕ × ℕ × ℕ × ℕ × List ℕ := (0, 0, 0, 0, List.replic
 def sliceStats (a : Fin 8) : ℕ × ℕ × ℕ × ℕ × List ℕ :=
   (sliceFlags a).foldl stepStats zeroStats
 
-theorem sliceStats_0 : sliceStats 0 = (0, 0, 0, 0, [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0]) := by decide!
-theorem sliceStats_1 : sliceStats 1 = (20, 4, 12, 4, [0,4,4,2,6, 0,4,2,8,2, 0,0,4,4,0]) := by decide!
-theorem sliceStats_2 : sliceStats 2 = (14, 6, 6, 2, [0,0,4,4,0, 0,0,0,0,0, 0,4,4,4,4]) := by decide!
-theorem sliceStats_3 : sliceStats 3 = (16, 8, 8, 0, [0,2,2,4,0, 0,2,8,2,4, 0,0,0,0,0]) := by decide!
-theorem sliceStats_4 : sliceStats 4 = (8, 0, 8, 0, [0,0,0,0,0, 0,0,0,0,0, 0,4,4,4,4]) := by decide!
-theorem sliceStats_5 : sliceStats 5 = (20, 4, 12, 4, [0,4,4,2,6, 0,4,2,8,2, 0,0,4,4,0]) := by decide!
-theorem sliceStats_6 : sliceStats 6 = (14, 6, 6, 2, [0,0,4,4,0, 0,0,0,0,0, 0,4,4,4,4]) := by decide!
-theorem sliceStats_7 : sliceStats 7 = (16, 8, 8, 0, [0,2,2,4,0, 0,2,8,2,4, 0,0,0,0,0]) := by decide!
+theorem sliceStats_0 : sliceStats 0 = (0, 0, 0, 0, [0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0]) := by decide +kernel
+theorem sliceStats_1 : sliceStats 1 = (20, 4, 12, 4, [0,4,4,2,6, 0,4,2,8,2, 0,0,4,4,0]) := by decide +kernel
+theorem sliceStats_2 : sliceStats 2 = (14, 6, 6, 2, [0,0,4,4,0, 0,0,0,0,0, 0,4,4,4,4]) := by decide +kernel
+theorem sliceStats_3 : sliceStats 3 = (16, 8, 8, 0, [0,2,2,4,0, 0,2,8,2,4, 0,0,0,0,0]) := by decide +kernel
+theorem sliceStats_4 : sliceStats 4 = (8, 0, 8, 0, [0,0,0,0,0, 0,0,0,0,0, 0,4,4,4,4]) := by decide +kernel
+theorem sliceStats_5 : sliceStats 5 = (20, 4, 12, 4, [0,4,4,2,6, 0,4,2,8,2, 0,0,4,4,0]) := by decide +kernel
+theorem sliceStats_6 : sliceStats 6 = (14, 6, 6, 2, [0,0,4,4,0, 0,0,0,0,0, 0,4,4,4,4]) := by decide +kernel
+theorem sliceStats_7 : sliceStats 7 = (16, 8, 8, 0, [0,2,2,4,0, 0,2,8,2,4, 0,0,0,0,0]) := by decide +kernel
 
 /-- Expected count of held patterns at place `p`. -/
 def expectedPlaceCount (p : Fin 15) : ℕ :=
@@ -888,7 +889,7 @@ private theorem foldl_stepStats_spec :
           acc.2.2.2.2.getD i 0 + (fs.filter fun fl => fl.getD i false).length
   | [], _, acc, hacc => ⟨by simp, by simp, by simp, by simp, hacc, fun _ _ => by simp⟩
   | fl :: fs, hfs, acc, hacc => by
-    have hfl : fl.length = 15 := hfs fl (List.mem_cons_self _ _)
+    have hfl : fl.length = 15 := hfs fl List.mem_cons_self
     have hfs' : ∀ x ∈ fs, x.length = 15 := fun x hx => hfs x (List.mem_cons_of_mem _ hx)
     obtain ⟨hc, hl, hg⟩ := accumFlags_spec fl acc.2.2.2.2 (hfl.trans hacc.symm)
     have hacc' : (stepStats acc fl).2.2.2.2.length = 15 := by
@@ -1184,7 +1185,7 @@ theorem kHalf_eq_grid8 : kHalf = grid8 (vec8 (0, 0, 2)) := by
 
 theorem kHalf_not_held : ¬ Held kHalf := by
   rw [kHalf_eq_grid8, held_iff_isHeld]
-  decide!
+  decide +kernel
 
 /-- **Held patterns on the walk's grid (floor 3, step 9)**: 108 held patterns (none at a
     word; 36 at 1 place, 60 at 2, 12 at 3), 36 groups of three under `sigma`, every share

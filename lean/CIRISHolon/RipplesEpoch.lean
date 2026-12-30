@@ -31,8 +31,8 @@ PROVED:
                           `eps ≤ nu / (2 t)`; at `nu = 0.5129`, `t > 21330`: `eps < 1.21e-5`.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import CIRISHolon.Read
 
 namespace CIRISHolon.RipplesEpoch

@@ -65,7 +65,6 @@ theorem divided_cot (a b : ℝ) (hs : Real.sin ((a - b) / 2) ≠ 0)
     rw [Real.cos_add, Real.cos_sub]; ring
   rw [hsin, hcos]
   field_simp
-  ring
 
 /-- **The pair form vanishes in the uniform limit.** -/
 theorem pair_form_uniform (a : ℝ) :

@@ -28,7 +28,7 @@ PROVED:
   * `fails_at_first_law`   At `t >= 116.14` it is more than `1.8` times `nu / (2 t)`.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import CIRISHolon.Whole
 
 namespace CIRISHolon.HandEpoch

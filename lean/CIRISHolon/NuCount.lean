@@ -30,7 +30,7 @@ VERDICT. Four light states: the member against the read is a returning pattern o
 own finite mass (`four_light`), as both members of the first orbit are states. NU-ORBITS's "not a fourth species. Three
 orbits, three light states" does not follow from its theorems; its theorem `rule_image_third` is a statement about values.
 -/
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 import CIRISHolon.Locks
 import CIRISHolon.NuOrbits

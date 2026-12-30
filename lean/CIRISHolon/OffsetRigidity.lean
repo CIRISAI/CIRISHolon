@@ -33,7 +33,7 @@ near zero, for every real `d ≠ 0` (rational or not), on real momenta. The equa
 import CIRISHolon.StraightLine
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace CIRISHolon.OffsetRigidity
 

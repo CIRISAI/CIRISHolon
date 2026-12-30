@@ -55,7 +55,7 @@ theorem commutes_of_invariant (R : Matrix (Fin 3) (Fin 3) ℂ) (hR : ∀ a b, R 
     Commutes R := by
   intro x
   funext a
-  simp only [Matrix.mulVec, Matrix.dotProduct, turnVec]
+  simp only [Matrix.mulVec, dotProduct, turnVec]
   rw [← Equiv.sum_comp (Equiv.addRight (1 : Fin 3)) (fun b => R (a + 1) b * x b)]
   simp only [Equiv.coe_addRight, hR]
 

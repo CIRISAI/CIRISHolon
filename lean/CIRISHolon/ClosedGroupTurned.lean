@@ -241,8 +241,11 @@ theorem meetAlong_meet (a : Fin 3) (c s c' s' : ℝ) (q : Meeting.Pair) :
 theorem kept_angles_add (a : Fin 3) (θ₁ θ₂ : ℝ) (q : Meeting.Pair) :
     meetAlong a (Real.cos θ₂) (Real.sin θ₂) (meetAlong a (Real.cos θ₁) (Real.sin θ₁) q)
       = meetAlong a (Real.cos (θ₁ + θ₂)) (Real.sin (θ₁ + θ₂)) q := by
-  rw [meetAlong_meet, Real.cos_add, Real.sin_add]
-  congr 1 <;> ring
+  rw [meetAlong_meet, Real.cos_add, Real.sin_add,
+    show Real.cos θ₂ * Real.cos θ₁ - Real.sin θ₂ * Real.sin θ₁
+      = Real.cos θ₁ * Real.cos θ₂ - Real.sin θ₁ * Real.sin θ₂ by ring,
+    show Real.sin θ₂ * Real.cos θ₁ + Real.cos θ₂ * Real.sin θ₁
+      = Real.sin θ₁ * Real.cos θ₂ + Real.cos θ₁ * Real.sin θ₂ by ring]
 
 /-- **With the partner kept, the colour part is a function of the summed angle alone.** -/
 theorem kept_along_n (n : Vec) (hn : dot n n = 1) (a : Fin 3) (Θ : ℝ) (p : Vec) :

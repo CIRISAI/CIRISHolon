@@ -27,7 +27,8 @@ PROVED.
                                  `16/3 + (2 sqrt 3 + 4 sqrt 6) / 3`.
   * `walk_deficit_window`        that is between `9.75` and `9.76`: `0.975` of what line G at `G* = 1` carries.
 -/
-import Mathlib.Analysis.SpecialFunctions.Integrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Integrals.Log
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import CIRISHolon.RipplesWrite
@@ -45,7 +46,6 @@ theorem expansion_per_frame (h a n M : ℝ) (hh : 0 < h) (ha : 0 < a) (hn : 0 < 
   have hpos : 0 ≤ 2 * h * a * n := by positivity
   rw [div_pow, Real.sq_sqrt hpos]
   field_simp
-  ring
 
 /-- **At the first frame the expansion is half a frame's worth.** -/
 theorem expansion_first_frame (h a M : ℝ) (hh : 0 < h) (ha : 0 < a) (hM : 0 < M) :
@@ -71,14 +71,14 @@ noncomputable def F (u : ℝ) : ℝ := -2 * Real.exp (-(u - 1)) * (u ^ 2 + 2 * u
 
 theorem lineG_antideriv (u : ℝ) : HasDerivAt F (2 * u ^ 2 * Real.exp (-(u - 1))) u := by
   have h1 : HasDerivAt (fun u : ℝ => -(u - 1)) (-1) u := by
-    simpa using ((hasDerivAt_id u).sub_const 1).neg
+    simpa using ((hasDerivAt_id u).sub_const 1).fun_neg
   have h2 : HasDerivAt (fun u : ℝ => Real.exp (-(u - 1))) (Real.exp (-(u - 1)) * (-1)) u := h1.exp
   have h3 : HasDerivAt (fun u : ℝ => u ^ 2 + 2 * u + 2) (2 * u + 2) u := by
     have := ((hasDerivAt_pow 2 u).add ((hasDerivAt_id u).const_mul 2)).add_const 2
     simpa [mul_comm] using this
   have h4 := (h2.const_mul (-2)).mul h3
   unfold F
-  convert h4 using 1
+  refine h4.congr_deriv ?_
   ring
 
 theorem lineG_one_value : F 1 = -10 := by

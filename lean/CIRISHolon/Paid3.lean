@@ -197,10 +197,10 @@ theorem end_to_end_rows : endToEndRows =
      "CIRISHolon.EndToEnd.Owed.last_write_whole"] := rfl
 
 /-- The count of the same. -/
-theorem end_to_end_rows_count : endToEndRows.length = 33 := by decide!
+theorem end_to_end_rows_count : endToEndRows.length = 33 := by decide +kernel
 
 /- PLANTED FALSE VARIANT (must fail): one number changed, 33 to 31 (the ledger page's own count of these rows).
-theorem end_to_end_rows_count_planted : endToEndRows.length = 31 := by decide!
+theorem end_to_end_rows_count_planted : endToEndRows.length = 31 := by decide +kernel
 -/
 
 set_option maxRecDepth 100000 in
@@ -306,11 +306,11 @@ theorem all_rows : allRows =
      "cross"] := rfl
 
 /-- **P11, the count: 55.** -/
-theorem all_rows_count : allRows.length = 55 := by decide!
+theorem all_rows_count : allRows.length = 55 := by decide +kernel
 
 /- PLANTED FALSE VARIANT (must fail): one number changed, 55 to 104 (the ledger page's count of named hypotheses,
    which is a count of rows of other theorems, not of the entry points' binders).
-theorem all_rows_count_planted : allRows.length = 104 := by decide!
+theorem all_rows_count_planted : allRows.length = 104 := by decide +kernel
 -/
 
 set_option maxRecDepth 100000 in
@@ -432,13 +432,13 @@ theorem ledger_counts :
     ledgerTable.length = 55 ∧ countOf .ledger = 31 ∧
     countOf .carried = 12 ∧ countOf .owed = 5 ∧ countOf .run = 4 ∧ countOf .outside = 3 ∧
     countOf .carried + countOf .owed + countOf .run + countOf .outside = 24 := by
-  decide!
+  decide +kernel
 
 /- PLANTED FALSE VARIANT (must fail): one number changed, 24 left out to 22 (the three newer entry points' binders
    alone, without `Measured.rhoQ_pos` and `Owed.share_range`).
 theorem ledger_counts_planted :
     countOf .carried + countOf .owed + countOf .run + countOf .outside = 22 := by
-  decide!
+  decide +kernel
 -/
 
 /-! ## 5. Binders the audit's 55 do not hold -/
@@ -456,10 +456,10 @@ def instRows : List String := inst_prop_binders% [CIRISHolon.EndToEnd.end_to_end
     binders, and `AddCommGroup E`, `Module ℂ E` are not propositions and give no row. It gives the row no class. It
     speaks of the set (the instance binders of all seven entry points together, the shared one once); no reader
     enters. -/
-theorem instance_rows_count : instRows.length = 1 := by decide!
+theorem instance_rows_count : instRows.length = 1 := by decide +kernel
 
 /- PLANTED FALSE VARIANT (must fail): one number changed, one to none (the audit's count, which lists named binders).
-theorem instance_rows_count_planted : instRows.length = 0 := by decide!
+theorem instance_rows_count_planted : instRows.length = 0 := by decide +kernel
 -/
 
 /-- The `Prop` binders of this branch's three statements of the short chain, generated. -/

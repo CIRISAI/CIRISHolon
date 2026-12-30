@@ -275,7 +275,7 @@ theorem plant_L1_false : ¬ ∀ p : LR, read (Real.pi / 60) p p = 1 := by
   have hlt : Real.cos (Real.pi / 60) < Real.cos 0 :=
     Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [Real.pi_pos]) (by positivity)
   rw [Real.cos_zero] at hlt
-  have h2 : Real.cos (Real.pi / 60) = 1 := by exact_mod_cast h1
+  have h2 : Real.cos (Real.pi / 60) = 1 := Complex.ofReal_injective (by push_cast; exact h1)
   linarith
 
 /-- P-L2 is false: the hop on axis 0 of weight 1 is not the identity (its diagonal entry at the origin is 0). -/
@@ -319,12 +319,14 @@ def meetP (_κ : ℝ) : Matrix PR PR ℂ := 1
 
 /- Metavariables print as `?_`, so no counter's value enters an expected message. -/
 set_option pp.mvars false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
 
 /--
 error: mod_cast has type
-  True : Prop
+  True
 but is expected to have type
-  Real.cos (Real.pi / 60) = 1 : Prop
+  Real.cos (Real.pi / 60) = 1
 -/
 #guard_msgs in
 example : ¬ ∀ p : LR, readP (Real.pi / 60) p p = 1 := by
@@ -338,8 +340,11 @@ example : ¬ ∀ p : LR, readP (Real.pi / 60) p p = 1 := by
   linarith
 
 /--
-error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
   if (fun x => 0) = shiftBy 0 ↑1 fun x => 0 then ?_ else ?_
+in the target expression
+  True
+
 h : hopP 0 1 = 1
 hne : ∀ (d : ZMod 3), d ≠ 0 → (fun x => 0) ≠ shiftBy 0 d fun x => 0
 hz1 : ↑1 ≠ 0

@@ -183,7 +183,7 @@ theorem stacked_le {Scene : Type*} (o : Scene → Q) (coarse : Q → ℝ)
         = (coarse (o (gen i)) - coarse (o (real i)))
           + (coarse (o (real i)) - truth (real i)) := by ring
     rw [hsplit]
-    exact (abs_add _ _).trans (add_le_add h1 h2)
+    exact (abs_add_le _ _).trans (add_le_add h1 h2)
   calc ∑ i ∈ s, |coarse (o (gen i)) - truth (real i)|
       ≤ ∑ i ∈ s, (K * dist (o (gen i)) (o (real i)) + ε) := Finset.sum_le_sum hpt
     _ = K * cost s (o ∘ gen) (o ∘ real) + s.card * ε := by

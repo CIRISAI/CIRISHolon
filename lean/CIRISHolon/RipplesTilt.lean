@@ -82,7 +82,7 @@ theorem log_slope (p c x : ℝ) (hx : 0 < x) :
     rw [neg_neg]; exact Real.hasDerivAt_log hx.ne'
   have hcomp := hlog.comp (-x) hneg
   have h2 := (hcomp.const_mul p).const_add (Real.log c)
-  convert h2 using 1
+  refine h2.congr_deriv ?_
   field_simp
 
 /-- **The running.** The tilt `p / l` (which is `-p / x` at `l = -x`) has slope `-p / x^2`. -/
@@ -114,7 +114,6 @@ theorem tier_tilt (K j : ℝ) (p : ℕ) (hK : 0 < K) (hj : 0 < j) :
   have hratio : K * (j + 1) ^ p / (K * j ^ p) = (1 + 1 / j) ^ p := by
     rw [one_add_div hj.ne', div_pow]
     field_simp
-    ring
   rw [hratio, Real.log_pow]
 
 /-- **The number.** With `62.40 ≤ x ≤ 62.42`, `0.9679 < 1 - 2/x < 0.9681`. -/
@@ -146,7 +145,7 @@ theorem window_tilt (mu v N : ℝ) (hv : 0 ≤ v) (hy : 0 < N + mu) :
   have hpos : 0 < (N + mu) ^ 2 + v := by positivity
   have h1 : HasDerivAt (fun n : ℝ => (n + mu) ^ 2 + v) (2 * (N + mu)) N := by
     have := ((hasDerivAt_id N).add_const mu).pow 2
-    convert this.add_const v using 1
+    refine (this.add_const v).congr_deriv ?_
     simp
   exact h1.log hpos.ne'
 

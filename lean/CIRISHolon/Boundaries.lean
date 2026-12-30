@@ -103,7 +103,7 @@ theorem digests_jointly_faithful {x y : Lanes} (hxy : x ≠ y) :
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hz
   have hdvd' : ((x i - y i).natAbs + 1) ∣ (x i - y i).natAbs := by
     have h2 := Int.natAbs_dvd_natAbs.mpr hdvd
-    rwa [Int.natAbs_ofNat] at h2
+    rwa [Int.natAbs_natCast] at h2
   have hpos : 0 < (x i - y i).natAbs := Int.natAbs_pos.mpr hd
   exact absurd (Nat.le_of_dvd hpos hdvd') (by omega)
 

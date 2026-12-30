@@ -42,7 +42,7 @@ the read" (`s = 1`), under which one definition gives the table (`with_table`); 
 gap ratio `0.106` (`against_table`). On the carrier a level of definite mass is the matter order alone only with the read's
 mass off, and within `x^2 / (4 b^2)` of it for a moving pattern (`dominant_weight_close`).
 -/
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 import CIRISHolon.Locks
 import CIRISHolon.NuOrbits

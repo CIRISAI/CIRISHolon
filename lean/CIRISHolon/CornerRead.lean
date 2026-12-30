@@ -147,7 +147,7 @@ theorem zwalk_eq (n : Axis → Bool) : ∀ l : List SubStep, (∀ s ∈ l, s.siz
   | [], _ => by ext <;> simp [walkOf, wave, zcast, zwalk]
   | s :: l, h => by
     have ih := zwalk_eq n l fun x hx => h x (List.mem_cons_of_mem _ hx)
-    rw [zwalk, zcast_mul, ← ih, ← zhop_eq n s (h s (List.mem_cons_self _ _))]
+    rw [zwalk, zcast_mul, ← ih, ← zhop_eq n s (h s List.mem_cons_self)]
     rfl
 
 /-- Every hop of the beat has size one or two. -/
@@ -172,7 +172,7 @@ theorem zpart_eq (b : Axis) (p : ZTurn) : part b (carried colourAxis (zcast p)) 
 /-- The kept axis at the eight corners, counted in whole numbers. -/
 theorem zaxis : ∀ (n : Axis → Bool) (b : Axis),
     ((List.range 15).map fun j => zpart b (zwalk n (beat.take (j + 1)))).sum =
-      if n (b + 1) then (if n (b + 2) then -1 else 3) else (if n (b + 2) then 3 else 15) := by decide!
+      if n (b + 1) then (if n (b + 2) then -1 else 3) else (if n (b + 2) then 3 else 15) := by decide +kernel
 
 /-- **The kept axis at a corner.** -/
 theorem keptAxis_corner (n : Axis → Bool) (b : Axis) : keptAxis (corner n) b = axisAt n b := by
@@ -241,7 +241,7 @@ theorem part_moves {P : ℝ → Turn} (p : Moves P) : ∀ b : Axis, Continuous f
 
 /-- The kept axis is continuous in the step. -/
 theorem keptAxis_moves (n : Axis → Bool) (d : Axis → ℝ) (b : Axis) : Continuous fun t => keptAxis (near n d t) b := by
-  refine continuous_finset_sum _ fun j _ => part_moves ?_ b
+  refine continuous_finsetSum _ fun j _ => part_moves ?_ b
   have h := walk_moves n d (beat.take (j + 1))
   have hc : Moves fun _ => colourAxis := ⟨continuous_const, continuous_const, continuous_const, continuous_const⟩
   exact Moves.mul ⟨h.re, h.i.neg, h.j.neg, h.k.neg⟩ (hc.mul h)
@@ -263,7 +263,7 @@ theorem kept_leaves (n : Axis → Bool) (d : Axis → ℝ) :
       rw [near_at, beat_corner]; fin_cases b <;> rfl
     have g := leaves_mul (keptAxis_moves n d b).continuousAt h0 (beat_part_rate n d b)
     rwa [near_at, keptAxis_corner, ← mul_assoc] at g
-  exact HasDerivAt.sum h
+  exact HasDerivAt.fun_sum h
 
 /-- The rate written out over the three axes. -/
 theorem keptRate_eq (n : Axis → Bool) (d : Axis → ℝ) :
@@ -313,6 +313,8 @@ theorem above_level (n : Axis → Bool) : 0 < sign n * keptRate n colourStep ↔
 
 /-! ## 3. The weak read beside a corner -/
 
+set_option linter.constructorNameAsVariable false
+
 /-- A term that leaves zero at a positive rate is positive just above and negative just below. -/
 theorem sign_beside {f : ℝ → ℝ} {r : ℝ} (h0 : f 0 = 0) (hf : HasDerivAt f r 0) (hr : 0 < r) :
     (∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < f t) ∧ ∀ᶠ t in 𝓝[<] (0 : ℝ), f t < 0 := by
@@ -320,9 +322,9 @@ theorem sign_beside {f : ℝ → ℝ} {r : ℝ} (h0 : f 0 = 0) (hf : HasDerivAt 
     filter_upwards [(hasDerivAt_iff_tendsto_slope.mp hf).eventually (lt_mem_nhds hr)] with t ht
     simpa [slope_def_field, h0] using ht
   constructor
-  · filter_upwards [h.filter_mono (nhdsWithin_mono 0 fun t (ht : 0 < t) => ht.ne'), self_mem_nhdsWithin] with t ht hp
+  · filter_upwards [h.filter_mono (nhdsWithin_mono 0 (by intro t ht; exact (Set.mem_Ioi.mp ht).ne' : Set.Ioi (0 : ℝ) ⊆ {0}ᶜ)), self_mem_nhdsWithin] with t ht hp
     exact (div_pos_iff_of_pos_right hp).mp ht
-  · filter_upwards [h.filter_mono (nhdsWithin_mono 0 fun t (ht : t < 0) => ht.ne), self_mem_nhdsWithin] with t ht hp
+  · filter_upwards [h.filter_mono (nhdsWithin_mono 0 (by intro t ht; exact (Set.mem_Iio.mp ht).ne : Set.Iio (0 : ℝ) ⊆ {0}ᶜ)), self_mem_nhdsWithin] with t ht hp
     by_contra hn; exact absurd ht (not_lt.mpr (div_nonpos_of_nonneg_of_nonpos (not_lt.mp hn) hp.le))
 
 /-- The kept term's sign on the two sides of a corner is the hand's. -/
@@ -336,17 +338,25 @@ theorem kept_sides (n : Axis → Bool) :
       have h1 : ¬ 0 < keptRate n colourStep := by rw [rate_is_the_hand, hh]; decide
       refine lt_of_le_of_ne (not_lt.mp h1) ?_
       rw [keptRate_colour]; split_ifs <;> norm_num
-    have h := sign_beside (by simpa using h0) hd.neg (neg_pos.mpr hr)
+    have h := sign_beside (f := fun t => -keptTerm (near n colourStep t)) (by rw [h0, neg_zero]) hd.fun_neg (neg_pos.mpr hr)
     constructor
     · filter_upwards [h.1] with t ht
+      rw [withKept]
+      generalize keptTerm (near n colourStep t) = z at ht ⊢
       exact decide_eq_false (not_lt.mpr (neg_pos.mp ht).le)
     · filter_upwards [h.2] with t ht
+      rw [withKept]
+      generalize keptTerm (near n colourStep t) = z at ht ⊢
       exact decide_eq_true (neg_lt_zero.mp ht)
-  · have h := sign_beside h0 hd ((rate_is_the_hand n).mpr hh)
+  · have h := sign_beside (f := fun t => keptTerm (near n colourStep t)) h0 hd ((rate_is_the_hand n).mpr hh)
     constructor
     · filter_upwards [h.1] with t ht
+      rw [withKept]
+      generalize keptTerm (near n colourStep t) = z at ht ⊢
       exact decide_eq_true ht
     · filter_upwards [h.2] with t ht
+      rw [withKept]
+      generalize keptTerm (near n colourStep t) = z at ht ⊢
       exact decide_eq_false (not_lt.mpr ht.le)
 
 /-- Above a corner along colour's axis the thing moves with the kept read exactly where the hand is plus. -/
@@ -362,19 +372,25 @@ theorem beatEven_beside (n : Axis → Bool) (d : Axis → ℝ) :
     ∀ᶠ t in 𝓝 (0 : ℝ), beatEven (near n d t) = decide (pis n % 2 = 0) := by
   have hc := (beat_leaves n d).re.continuousAt
   have h0 : (walkOf (near n d 0) beat).re = sign n := by rw [near_at, beat_corner]
+  have hc' : Filter.Tendsto (fun t => (walkOf (near n d t) beat).re) (𝓝 0) (𝓝 (sign n)) := by
+    rw [← h0]; exact hc
   have hs : (pis n % 2 = 0 ∧ sign n = 1) ∨ (¬ pis n % 2 = 0 ∧ sign n = -1) := by
     simp only [sign, u, pis]
     rcases Bool.eq_false_or_eq_true (n 0) with h0 | h0 <;> rcases Bool.eq_false_or_eq_true (n 1) with h1 | h1 <;>
       rcases Bool.eq_false_or_eq_true (n 2) with h2 | h2 <;> norm_num [h0, h1, h2]
   rcases hs with ⟨hp, hs⟩ | ⟨hp, hs⟩
   · have h : ∀ᶠ t in 𝓝 (0 : ℝ), 0 < (walkOf (near n d t) beat).re :=
-      hc.eventually (lt_mem_nhds (by simp only [h0, hs]; norm_num))
+      hc'.eventually_const_lt (by rw [hs]; norm_num)
     filter_upwards [h] with t ht
-    rw [beatEven, decide_eq_true ht.le, decide_eq_true hp]
+    rw [beatEven]
+    generalize (walkOf (near n d t) beat).re = z at ht ⊢
+    rw [decide_eq_true ht.le, decide_eq_true hp]
   · have h : ∀ᶠ t in 𝓝 (0 : ℝ), (walkOf (near n d t) beat).re < 0 :=
-      hc.eventually (gt_mem_nhds (by simp only [h0, hs]; norm_num))
+      hc'.eventually_lt_const (by rw [hs]; norm_num)
     filter_upwards [h] with t ht
-    rw [beatEven, decide_eq_false (not_le.mpr ht), decide_eq_false hp]
+    rw [beatEven]
+    generalize (walkOf (near n d t) beat).re = z at ht ⊢
+    rw [decide_eq_false (not_le.mpr ht), decide_eq_false hp]
 
 /-- **Below a state's corner the weak read is the hand rule's.** -/
 theorem weak_below (s : State) :
@@ -487,7 +503,7 @@ noncomputable def frameAxis (k : Axis → ℝ) (b : Axis) : ℝ :=
 
 /-- Colour's axis after each whole frame, at the eight corners, in whole numbers. -/
 theorem zframe : ∀ (n : Axis → Bool) (b : Axis), zpart b (zwalk n (beat.take 5)) = 1 ∧
-    zpart b (zwalk n (beat.take 10)) = 1 ∧ zpart b (zwalk n (beat.take 15)) = 1 := by decide!
+    zpart b (zwalk n (beat.take 10)) = 1 ∧ zpart b (zwalk n (beat.take 15)) = 1 := by decide +kernel
 
 /-- At a corner each frame returns colour's axis as it was. -/
 theorem frameAxis_corner (n : Axis → Bool) (b : Axis) : frameAxis (corner n) b = 3 := by

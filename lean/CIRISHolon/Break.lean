@@ -118,7 +118,7 @@ theorem gauge_safety {v : S → V} {f g : S → S} (hpe : PE v f g) :
             (h.step.trans' (gauge_of_pe hpe y))
       | knob a =>
           exact ih (fun b hb => hA b (List.mem_cons_of_mem _ hb)) _ _
-            (hA a (List.mem_cons_self _ _) x y h)
+            (hA a List.mem_cons_self x y h)
 
 /-- The form the criterion uses: a common starting state. -/
 theorem gauge_safety_common {v : S → V} {f g : S → S} (hpe : PE v f g)

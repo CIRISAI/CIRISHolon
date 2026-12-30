@@ -85,7 +85,7 @@ theorem quarter_values (k : ℤ) :
     have : Complex.I ^ (4 : ℕ) = 1 := Complex.I_pow_four
     exact_mod_cast this
   have hk : Complex.I ^ k = Complex.I ^ (k % 4) := by
-    conv_lhs => rw [← Int.emod_add_ediv k 4]
+    conv_lhs => rw [← Int.emod_add_mul_ediv k 4]
     rw [zpow_add₀ Complex.I_ne_zero, zpow_mul, h4, one_zpow, mul_one]
   have hr : k % 4 = 0 ∨ k % 4 = 1 ∨ k % 4 = 2 ∨ k % 4 = 3 := by omega
   rcases hr with h | h | h | h

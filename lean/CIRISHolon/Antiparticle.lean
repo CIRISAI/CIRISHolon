@@ -460,7 +460,7 @@ theorem antiparticle_frame_channel (n : Vec) (hn : dot n n = 1) (θ : ℝ) (hny 
           (readUnitary n θ * kron Fsys.1 1)ᴴ = _
       rw [Matrix.conjTranspose_mul, kron_conjTranspose, conjTranspose_one]
       simp only [Matrix.mul_assoc]
-      congr 1
+      refine congrArg (fun M => readUnitary n θ * M) ?_
       rw [← Matrix.mul_assoc (kron Fsys.1 1), kron_mul, one_mul,
         ← Matrix.mul_assoc (kron (Fsys.1 * ρ) bathZero), kron_mul, mul_one, Matrix.mul_assoc]
     rw [hmat]
@@ -504,7 +504,7 @@ theorem diagMap_bloch (e : ℝ) (v : Vec) :
 /-- The Choi matrix `C_{(i,k),(j,l)} = Φ(E_ij)_{kl}`. -/
 noncomputable def choi (Φ : Matrix (Fin 2) (Fin 2) ℂ → Matrix (Fin 2) (Fin 2) ℂ) :
     Matrix SB SB ℂ :=
-  Matrix.of fun p q => Φ (Matrix.stdBasisMatrix p.1 q.1 1) p.2 q.2
+  Matrix.of fun p q => Φ (Matrix.single p.1 q.1 1) p.2 q.2
 
 /-- The test vector `|01⟩ + |10⟩`. -/
 def bellX : SB → ℂ := fun p => if p.1 = p.2 then 0 else 1
@@ -515,8 +515,8 @@ theorem choi_not_psd (e : ℝ) (he : e < 1) :
     star bellX ⬝ᵥ (choi (diagMap e)).mulVec bellX = ((e - 1 : ℝ) : ℂ) ∧
     (star bellX ⬝ᵥ (choi (diagMap e)).mulVec bellX).re < 0 := by
   have h : star bellX ⬝ᵥ (choi (diagMap e)).mulVec bellX = ((e - 1 : ℝ) : ℂ) := by
-    simp [Matrix.dotProduct, Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two, choi,
-      bellX, diagMap, pauli, sx, sy, sz, Matrix.mul_apply, Matrix.stdBasisMatrix]
+    simp [dotProduct, Matrix.mulVec, Fintype.sum_prod_type, Fin.sum_univ_two, choi,
+      bellX, diagMap, pauli, sx, sy, sz, Matrix.mul_apply, Matrix.single]
     simp [Complex.ext_iff]
     ring_nf
   refine ⟨h, ?_⟩

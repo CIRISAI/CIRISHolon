@@ -57,7 +57,7 @@ task F10b; E6, E7, C15, C21, B25 to B27).
   * `share_range_from_running`   B25 to B27.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import CIRISHolon.EndToEnd
 import CIRISHolon.DerivedBars

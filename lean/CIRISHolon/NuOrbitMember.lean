@@ -51,8 +51,8 @@ NAMED, NOT PROVED (hypotheses of the record, `NU_ORBITS.md`):
   H-MEMBER  the rule's third mass is the matter-order member's (`w = 1`);
   H-LINE    the rule's read is a plane across the middle axis.
 -/
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Matrix.Notation
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 import CIRISHolon.NuOrbits

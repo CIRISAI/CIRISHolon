@@ -167,7 +167,6 @@ theorem taken_zero_iff (n : Vec) (hn : dot n n = 1) (v : Vec) (hv : dot v v = 1)
       rw [this, hv, hn, hd]; ring
     funext i
     have := zero_of_dot_self _ hz i
-    simp only at this
     linarith
   · intro h; rw [h, taken, hn]; ring
 

@@ -87,7 +87,7 @@ brief for charge on the links, 2026-12-29. What was read of each source, and whi
 in `conformance/unify/LINK_FIELD_PAID.md`, "Credit".
 -/
 import CIRISHolon.LinkField
-import Mathlib.MeasureTheory.Integral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 namespace CIRISHolon.LinkTwist
 
@@ -328,7 +328,7 @@ theorem curvature_average_cos (L : ℤ) (hL : L ≠ 0) :
     funext t
     have h : HasDerivAt (fun t : ℝ => Real.cos ((L : ℝ) * t)) (-Real.sin ((L : ℝ) * t) * (L : ℝ)) t := by
       have := (Real.hasDerivAt_cos ((L : ℝ) * t)).comp t ((hasDerivAt_id t).const_mul (L : ℝ))
-      simpa using this
+      simpa [Function.comp_def] using this
     rw [h.deriv]
     ring
   have d2 : deriv (deriv fun t : ℝ => Real.cos ((L : ℝ) * t))
@@ -338,7 +338,7 @@ theorem curvature_average_cos (L : ℤ) (hL : L ≠ 0) :
     have h : HasDerivAt (fun t : ℝ => -((L : ℝ) * Real.sin ((L : ℝ) * t)))
         (-((L : ℝ) * (Real.cos ((L : ℝ) * t) * (L : ℝ)))) t := by
       have := ((Real.hasDerivAt_sin ((L : ℝ) * t)).comp t ((hasDerivAt_id t).const_mul (L : ℝ))).const_mul (L : ℝ)
-      simpa using this.neg
+      simpa using this.fun_neg
     rw [h.deriv]
     ring
   refine ⟨?_, ?_⟩
@@ -466,7 +466,7 @@ def twistLevelEquiv (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.a
     (L : ℤ) (θ θ₀ : Axis → G) (hθ₀ : ∀ a v, c.act (L • θ₀ a) v = v) (l : List SubStep) (μ : ℂ) :
     level L (torusRun S c L θ l) μ ≃ level L (torusRun S c L (fun a => θ a + θ₀ a) l) μ :=
   ((torusDress c L θ₀ hθ₀).image (level L (torusRun S c L θ l) μ)).trans
-    (Equiv.setCongr (twist_levels S c hlin L θ θ₀ hθ₀ l μ))
+    (Set.equivOfEq (twist_levels S c hlin L θ θ₀ hθ₀ l μ))
 
 /-- The bijection is the dress. -/
 theorem twistLevelEquiv_apply (S : Spin V) (c : Charge S G) (hlin : ∀ g (z : ℂ) v, c.act g (z • v) = z • c.act g v)

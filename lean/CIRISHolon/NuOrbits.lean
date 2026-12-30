@@ -83,7 +83,7 @@ theorem middle_speed_flips {Ω : ℝ → ℝ → ℝ → ℝ} (h : FromTrace Ω)
     (hd : HasDerivAt (fun t => Ω k₁ t k₃) w k₂) :
     HasDerivAt (fun t => Ω k₁ t k₃) (-w) (-k₂) := by
   have hneg : HasDerivAt (fun t : ℝ => -t) (-1) (-k₂) := by
-    simpa using (hasDerivAt_id (-k₂)).neg
+    exact hasDerivAt_neg' (-k₂)
   have hd' : HasDerivAt (fun t => Ω k₁ t k₃) w (-(-k₂)) := by simpa using hd
   have hc := hd'.comp (-k₂) hneg
   have e : ((fun t => Ω k₁ t k₃) ∘ fun t : ℝ => -t) = fun t => Ω k₁ t k₃ := by
@@ -225,6 +225,7 @@ theorem rule_image_third :
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hd : (1 - -(1 / Real.sqrt 3)) = (Real.sqrt 3 + 1) / Real.sqrt 3 := by
     field_simp
+    ring
   show 4 / (1 - -(1 / Real.sqrt 3)) ^ 2 = 12 - 6 * Real.sqrt 3
   rw [hd, div_pow, hs, div_div_eq_mul_div, div_eq_iff (by positivity)]
   linear_combination (6 * Real.sqrt 3) * hs

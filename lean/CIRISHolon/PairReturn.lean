@@ -37,7 +37,6 @@ theorem weighted_rows {ι : Type*} [Fintype ι] (C : ι → ι → ℝ) (w x : �
     unfold term
     rw [symm j i]
     field_simp
-    rw [le_div_iff₀ (mul_pos hi hj)]
     linarith only [h]
   have total : ∑ i, ∑ j, term i j ≤ ρ * ∑ i, (x i)^2 := by
     rw [mul_sum]
@@ -48,7 +47,6 @@ theorem weighted_rows {ι : Type*} [Fintype ι] (C : ι → ι → ℝ) (w x : �
     refine (mul_le_mul_of_nonneg_right (rows i) (div_nonneg (sq_nonneg _) (pos i).le)).trans_eq ?_
     have := pos i
     field_simp
-    ring
   have twice : 2 * (∑ i, ∑ j, C i j * x i * x j) ≤
       ∑ i, ∑ j, (term i j + term j i) := by
     simp only [mul_sum]

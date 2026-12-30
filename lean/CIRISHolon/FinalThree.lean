@@ -43,7 +43,6 @@ noncomputable section
 theorem finite_density_scale (ρ c V : ℝ) (hV : V ≠ 0) :
     (ρ * V) * (c / V) = ρ * c := by
   field_simp
-  ring
 
 abbrev M3 := Matrix (Fin 3) (Fin 3) ℂ
 

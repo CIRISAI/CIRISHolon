@@ -336,7 +336,7 @@ theorem rca_on_cp {E : Type*} [AddCommGroup E] [Module ℂ E] [FiniteDimensional
   have hnc : RelationalEndToEnd.bracket Hu Hd ≠ 0 := by
     intro h
     apply hcp
-    rw [h, Matrix.det_zero (⟨0⟩ : Nonempty (Fin 3)), Complex.zero_im]
+    rw [h, Matrix.det_zero, Complex.zero_im]
   unfold RcaConcl
   refine ⟨RelationalEndToEnd.microscopic_foundation,
     RelationalEndToEnd.six_pulse_geometry.2.2.1,

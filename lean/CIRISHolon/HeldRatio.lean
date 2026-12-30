@@ -37,7 +37,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [Field K]
 theorem held_iff (M : Matrix n n K) (a : K) (ha : a ≠ 0) (f v : n → K) :
     f = (1 - a) • (M *ᵥ f) + a • v ↔
       ((1 : Matrix n n K) + ((1 - a) / a) • (1 - M)) *ᵥ f = v := by
-  rw [add_mulVec, one_mulVec, smul_mulVec_assoc, sub_mulVec, one_mulVec]
+  rw [add_mulVec, one_mulVec, smul_mulVec, sub_mulVec, one_mulVec]
   constructor
   · intro h
     have h2 : a • v = f - (1 - a) • (M *ᵥ f) := by

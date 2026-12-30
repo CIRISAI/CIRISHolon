@@ -28,7 +28,9 @@ open Complex
 theorem hasDerivAt_pair_term (a z : ℂ) (h : z * a - 1 ≠ 0) :
     HasDerivAt (fun z : ℂ => (z * a - 1)⁻¹) (-a / (z * a - 1) ^ 2) z := by
   have h1 : HasDerivAt (fun z : ℂ => z * a - 1) a z := by
-    simpa using ((hasDerivAt_id z).mul_const a).sub_const 1
+    have h0 : HasDerivAt (fun z : ℂ => id z * a - 1) (1 * a) z :=
+      ((hasDerivAt_id z).mul_const a).sub_const 1
+    simpa using h0
   have := h1.inv h
   convert this using 1
 

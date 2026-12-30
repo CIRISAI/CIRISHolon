@@ -71,7 +71,7 @@ theorem tail_bound {ι : Type*} (s : Finset ι) (w f : ι → ℝ) (B estimate s
     |estimate - (sampled + ∑ i ∈ s, w i * f i)| ≤
       |estimate - sampled| + (∑ i ∈ s, w i) * B := by
   rw [← sub_sub, sum_mul]
-  refine (abs_sub _ _).trans (add_le_add_left ?_ _)
+  refine (abs_sub _ _).trans (add_le_add_right ?_ _)
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum ?_)
   intro i hi
   rw [abs_mul, abs_of_nonneg (hw i hi)]

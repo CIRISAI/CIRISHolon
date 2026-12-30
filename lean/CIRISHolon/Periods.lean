@@ -24,10 +24,10 @@ families directly through `phase_period_iff`, and rules out all 111 remaining tr
 at every period `P : ℕ` by algebraic integrality in `CyclotomicField 32 ℚ`:
 `2 cos(2 π a / P)` is an algebraic integer, so in `ℤ[ζ_32]` every returning mode's
 `8 c0 c1 c2` has all 16 coordinates divisible by `4`, which fails for all 111 non-returning
-triples (`decide!`, standard axioms only, no `native_decide`).
+triples (`decide +kernel`, standard axioms only, no `native_decide`).
 -/
 import CIRISHolon.StraightLine
-import Mathlib.NumberTheory.Cyclotomic.Rat
+import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
 namespace CIRISHolon.Periods
@@ -174,13 +174,18 @@ private theorem hasPeriod_unique {ω : ℝ} {P₁ P₂ : ℕ}
 /-! ### 1. Algebraic integrality in `ℚ(ζ_32)` -/
 
 /-- The 32nd cyclotomic field, written with prime power `2^5` for `isIntegralClosure_adjoin_singleton_of_prime_pow`. -/
-private abbrev n32 : ℕ+ := (2 : ℕ+) ^ 5
+private abbrev n32 : ℕ := 2 ^ 5
 private abbrev K32 : Type := CyclotomicField n32 ℚ
+
+/-- Named, because instance search reads `Algebra ℚ K32` as the rational algebra of a division ring and
+    does not see through to `CyclotomicField.algebra` at instance transparency. -/
+private instance instCyc32 : IsCyclotomicExtension {n32} ℚ K32 :=
+  CyclotomicField.isCyclotomicExtension n32 ℚ
 
 private noncomputable def ζ32 : K32 := IsCyclotomicExtension.zeta n32 ℚ K32
 
-private theorem hζ32 : IsPrimitiveRoot ζ32 32 := by
-  simpa [n32] using IsCyclotomicExtension.zeta_spec n32 ℚ K32
+private theorem hζ32 : IsPrimitiveRoot ζ32 32 :=
+  IsCyclotomicExtension.zeta_spec n32 ℚ K32
 
 private noncomputable def zC : ℂ := Complex.exp (2 * π * Complex.I / 32)
 
@@ -208,13 +213,13 @@ private theorem ζ32_pow_16 : ζ32 ^ 16 = -1 := by
 /-- The embedding `ℚ(ζ_32) →ₐ[ℚ] ℂ` sending `ζ_32` to `exp(2πi/32)`. -/
 private noncomputable def emb32 : K32 →ₐ[ℚ] ℂ :=
   ((IsCyclotomicExtension.zeta_spec n32 ℚ K32).embeddingsEquivPrimitiveRoots ℂ
-    (Polynomial.cyclotomic.irreducible_rat n32.pos)).symm
-    ⟨zC, (mem_primitiveRoots n32.pos).mpr (by simpa [n32] using hzC)⟩
+    (Polynomial.cyclotomic.irreducible_rat (by norm_num : 0 < n32))).symm
+    ⟨zC, (mem_primitiveRoots (by norm_num : 0 < n32)).mpr (by simpa [n32] using hzC)⟩
 
 private theorem emb32_zeta : emb32 ζ32 = zC := by
   have h := ((IsCyclotomicExtension.zeta_spec n32 ℚ K32).embeddingsEquivPrimitiveRoots ℂ
-    (Polynomial.cyclotomic.irreducible_rat n32.pos)).apply_symm_apply
-    ⟨zC, (mem_primitiveRoots n32.pos).mpr (by simpa [n32] using hzC)⟩
+    (Polynomial.cyclotomic.irreducible_rat (by norm_num : 0 < n32))).apply_symm_apply
+    ⟨zC, (mem_primitiveRoots (by norm_num : 0 < n32)).mpr (by simpa [n32] using hzC)⟩
   exact congrArg Subtype.val h
 
 private theorem two_cos_isIntegral (P a : ℕ) (hP : 0 < P) :
@@ -227,17 +232,16 @@ private theorem two_cos_isIntegral (P a : ℕ) (hP : 0 < P) :
   have hpow : ∀ s : ℂ, (s = 1 ∨ s = -1) →
       (Complex.exp (s * (((2 * π * a / P : ℝ) : ℂ) * Complex.I))) ^ P = 1 := by
     intro s hs
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     have hP0 : (P : ℂ) ≠ 0 := by exact_mod_cast hP.ne'
     have hexp : (P : ℂ) * (s * (((2 * π * a / P : ℝ) : ℂ) * Complex.I)) =
         (s * a) * (2 * π * Complex.I) := by
       push_cast
       field_simp [hP0]
-      ring
     rw [hexp]
     rcases hs with rfl | rfl
-    · rw [one_mul, Complex.exp_nat_mul, Complex.exp_two_pi_mul_I, one_pow]
-    · rw [neg_one_mul, neg_mul, Complex.exp_neg, Complex.exp_nat_mul,
+    · rw [one_mul, Complex.exp_natCast_mul, Complex.exp_two_pi_mul_I, one_pow]
+    · rw [neg_one_mul, neg_mul, Complex.exp_neg, Complex.exp_natCast_mul,
         Complex.exp_two_pi_mul_I, one_pow, inv_one]
   have hint_u : ∀ u : ℂ, u ^ P = 1 → IsIntegral ℤ u := by
     intro u hu
@@ -274,9 +278,9 @@ private theorem four_dvd_of_cyc32_eq_eight_cos (c : Fin 16 → ℤ) (P a : ℕ) 
     change emb32.toRingHom (Polynomial.aeval y p) = 0
     rw [hmap]
     exact hp_eval
-  haveI : Fact (Nat.Prime ((2 : ℕ+) : ℕ)) := ⟨Nat.prime_two⟩
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hic := IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow
-    (p := (2 : ℕ+)) (k := 5) (K := K32) (IsCyclotomicExtension.zeta_spec n32 ℚ K32)
+    (p := 2) (k := 5) (K := K32) (IsCyclotomicExtension.zeta_spec n32 ℚ K32)
   obtain ⟨⟨y', hy'⟩, hyeq⟩ := hic.isIntegral_iff.mp hint_y
   have hy_mem : y ∈ Algebra.adjoin ℤ ({ζ32} : Set K32) := by
     have : y' = y := hyeq
@@ -296,7 +300,7 @@ private theorem four_dvd_of_cyc32_eq_eight_cos (c : Fin 16 → ℤ) (P a : ℕ) 
     simp [q, ζ32_pow_16]
   let r : Polynomial ℤ := f %ₘ q
   have hr_eval : Polynomial.aeval ζ32 r = y := by
-    have hdiv := Polynomial.modByMonic_add_div f hq_monic
+    have hdiv := Polynomial.modByMonic_add_div f q
     have hev := congrArg (Polynomial.aeval ζ32) hdiv
     simp only [map_add, map_mul, hq_eval, zero_mul, add_zero] at hev
     exact hev.trans hf
@@ -322,12 +326,14 @@ private theorem four_dvd_of_cyc32_eq_eight_cos (c : Fin 16 → ℤ) (P a : ℕ) 
     ring
   have heq : ∑ i : Fin 16, (c i : ℚ) • ζ32 ^ i.val =
       ∑ i : Fin 16, ((4 * r.coeff i.val : ℤ) : ℚ) • ζ32 ^ i.val := by
+    have hsm : ∀ (q : ℚ) (z : K32), q • z = (q : K32) * z := fun q z =>
+      (Algebra.smul_def q z).trans (by rw [eq_ratCast])
     have hl : ∑ i : Fin 16, (c i : ℚ) • ζ32 ^ i.val = x := by
-      simp only [x, Rat.smul_def, Rat.cast_intCast]
+      simp only [x, hsm, Rat.cast_intCast]
     have hr : ∑ i : Fin 16, ((4 * r.coeff i.val : ℤ) : ℚ) • ζ32 ^ i.val = (4 : K32) * y := by
       rw [hr_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [Rat.smul_def]
+      simp only [hsm]
       push_cast
       ring
     rw [hl, hr, h4y]
@@ -336,7 +342,7 @@ private theorem four_dvd_of_cyc32_eq_eight_cos (c : Fin 16 → ℤ) (P a : ℕ) 
     dsimp only [pb]
     have hmin : minpoly ℚ (IsCyclotomicExtension.zeta n32 ℚ K32) = Polynomial.cyclotomic n32 ℚ :=
       ((IsCyclotomicExtension.zeta_spec n32 ℚ K32).minpoly_eq_cyclotomic_of_irreducible
-        (Polynomial.cyclotomic.irreducible_rat n32.pos)).symm
+        (Polynomial.cyclotomic.irreducible_rat (by norm_num : 0 < n32))).symm
     rw [IsPrimitiveRoot.powerBasis_dim, hmin, Polynomial.natDegree_cyclotomic]
     decide
   have hlin : LinearIndependent ℚ (fun i : Fin 16 => ζ32 ^ i.val) := by
@@ -349,7 +355,8 @@ private theorem four_dvd_of_cyc32_eq_eight_cos (c : Fin 16 → ℤ) (P a : ℕ) 
     rw [heq_f]
     exact hbi.comp _ (Fin.cast_injective _)
   have hcoeff := Fintype.linearIndependent_iff.mp hlin (fun i => (c i : ℚ) - ((4 * r.coeff i.val : ℤ) : ℚ)) (by
-    simp only [sub_smul, Finset.sum_sub_distrib, heq, sub_self])
+    simp only [sub_smul, Finset.sum_sub_distrib]
+    exact sub_eq_zero.mpr heq)
   intro i
   have hi : (c i : ℚ) = ((4 * r.coeff i.val : ℤ) : ℚ) := sub_eq_zero.mp (hcoeff i)
   have hiZ : c i = 4 * r.coeff i.val := by exact_mod_cast hi
@@ -367,7 +374,7 @@ private def zc (k : ℤ) (i : Fin 16) : ℤ :=
 private theorem zC_zpow_eq_sum (k : ℤ) :
     zC ^ k = ∑ i : Fin 16, (zc k i : ℂ) * zC ^ i.val := by
   have hzne : zC ≠ 0 := hzC.ne_zero (by norm_num)
-  have hk : k = k % 32 + 32 * (k / 32) := (Int.emod_add_ediv k 32).symm
+  have hk : k = k % 32 + 32 * (k / 32) := (Int.emod_add_mul_ediv k 32).symm
   have hmod : zC ^ k = zC ^ (k % 32) := by
     conv_lhs => rw [hk]
     rw [zpow_add₀ hzne, zpow_mul, show zC ^ (32 : ℤ) = 1 from by exact_mod_cast zC_pow_32,
@@ -405,7 +412,7 @@ private theorem zC_zpow_eq_sum (k : ℤ) :
 private theorem two_cos_pi_div_16 (m : ℕ) :
     ((2 * Real.cos (π * m / 16) : ℝ) : ℂ) = zC ^ (m : ℤ) + zC ^ (-(m : ℤ)) := by
   rw [Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_cos, Complex.two_cos,
-    zC, zpow_natCast, zpow_neg, zpow_natCast, ← Complex.exp_nat_mul, ← Complex.exp_neg]
+    zC, zpow_natCast, zpow_neg, zpow_natCast, ← Complex.exp_natCast_mul, ← Complex.exp_neg]
   congr 1 <;> congr 1 <;> push_cast <;> ring
 
 /-- Coordinate `i` of `8 cos(π a / 16) cos(π b / 16) cos(π c / 16)` in `ℤ[ζ_32]`. -/
@@ -456,7 +463,7 @@ private def tripleNotDiv4 (a b c : Fin 8) : Bool :=
   !(decide (a.val ≤ b.val ∧ b.val ≤ c.val)) || isSpecialTriple a b c ||
     (List.finRange 16).any fun i => decide (coeff3 a.val b.val c.val i % 4 ≠ 0)
 
-private theorem tripleNotDiv4_all : ∀ a b c : Fin 8, tripleNotDiv4 a b c = true := by decide!
+private theorem tripleNotDiv4_all : ∀ a b c : Fin 8, tripleNotDiv4 a b c = true := by decide +kernel
 
 private theorem non_special_no_period (a b c : Fin 8) (hab : a.val ≤ b.val) (hbc : b.val ≤ c.val)
     (hns : isSpecialTriple a b c = false) (ε : ℤ) (hε : ε = 1 ∨ ε = -1)
@@ -571,7 +578,7 @@ private def classify (n : Fin 32 × Fin 32 × Fin 32) : ℕ :=
 private theorem classifySorted_mem :
     ∀ (a b c : Fin 9) (pos : Bool),
       classifySorted a b c pos = 0 ∨
-      classifySorted a b c pos ∈ ({1, 2, 3, 4, 6, 8, 16, 32} : Finset ℕ) := by decide!
+      classifySorted a b c pos ∈ ({1, 2, 3, 4, 6, 8, 16, 32} : Finset ℕ) := by decide +kernel
 
 private theorem hasPeriod_of_axis_cos (c : ℕ) (hc1 : 1 ≤ c) (hc7 : c ≤ 7) (ε : ℤ)
     (hε : ε = 1 ∨ ε = -1) (k0 k1 k2 : ℝ)
@@ -775,7 +782,7 @@ private def mult (m : Fin 9) (pos : Bool) : ℕ :=
 private theorem card_fold_sgn :
     ∀ (m : Fin 9) (b : Bool),
       (Finset.univ.filter fun n : Fin 32 => fold n = m ∧ decide (sgn n = 1) = b).card =
-        mult m b := by decide!
+        mult m b := by decide +kernel
 
 private def countPeriod (P : ℕ) : ℕ :=
   ∑ m0 : Fin 9, ∑ b0 : Bool, ∑ m1 : Fin 9, ∑ b1 : Bool, ∑ m2 : Fin 9, ∑ b2 : Bool,
@@ -840,7 +847,7 @@ private theorem modesOfPeriod_eq_countPeriod (P : ℕ) (hP : P ≠ 0) :
   refine Finset.sum_congr rfl fun m2 _ => ?_
   rw [Finset.mul_sum, Finset.mul_sum]
 
--- Fast list-based evaluator for `countPeriod` so kernel `decide!` runs in milliseconds.
+-- Fast list-based evaluator for `countPeriod` so kernel `decide +kernel` runs in milliseconds.
 private def countPeriodList (P : ℕ) : ℕ :=
   (List.finRange 9).foldl (fun acc0 m0 =>
     ([false, true] : List Bool).foldl (fun acc1 b0 =>
@@ -871,14 +878,14 @@ private theorem countPeriod_eq_list (P : ℕ) : countPeriod P = countPeriodList 
   unfold countPeriod countPeriodList
   simp_rw [foldl_add_eq, Nat.zero_add, sum_fin9_eq, sum_bool_eq]
 
-private theorem countPeriodList_1 : countPeriodList 1 = 4 := by decide!
-private theorem countPeriodList_2 : countPeriodList 2 = 4 := by decide!
-private theorem countPeriodList_3 : countPeriodList 3 = 48 := by decide!
-private theorem countPeriodList_4 : countPeriodList 4 = 5768 := by decide!
-private theorem countPeriodList_6 : countPeriodList 6 = 48 := by decide!
-private theorem countPeriodList_8 : countPeriodList 8 = 48 := by decide!
-private theorem countPeriodList_16 : countPeriodList 16 = 96 := by decide!
-private theorem countPeriodList_32 : countPeriodList 32 = 192 := by decide!
+private theorem countPeriodList_1 : countPeriodList 1 = 4 := by decide +kernel
+private theorem countPeriodList_2 : countPeriodList 2 = 4 := by decide +kernel
+private theorem countPeriodList_3 : countPeriodList 3 = 48 := by decide +kernel
+private theorem countPeriodList_4 : countPeriodList 4 = 5768 := by decide +kernel
+private theorem countPeriodList_6 : countPeriodList 6 = 48 := by decide +kernel
+private theorem countPeriodList_8 : countPeriodList 8 = 48 := by decide +kernel
+private theorem countPeriodList_16 : countPeriodList 16 = 96 := by decide +kernel
+private theorem countPeriodList_32 : countPeriodList 32 = 192 := by decide +kernel
 
 end CensusProof
 

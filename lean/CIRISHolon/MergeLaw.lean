@@ -35,7 +35,11 @@ Baquero–Zawirski (CRDTs), Valiant (BSP), Kuper–Newton (LVars), Demmel–Nguy
 (ReproBLAS, the float-hard version); exactness is what makes our instance the
 easy case, and this file is the part none of them state for a simulator.
 -/
-import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Tactic.Ring
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.Multiset
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.Data.ZMod.Basic
 
@@ -150,7 +154,7 @@ theorem digest_window_faithful {P : ℕ} [NeZero P] {x y : ℤ}
   have hdvd : (P : ℤ) ∣ (x - y) := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hz
   have hdvd' : P ∣ (x - y).natAbs := by
     have h2 := Int.natAbs_dvd_natAbs.mpr hdvd
-    rwa [Int.natAbs_ofNat] at h2
+    rwa [Int.natAbs_natCast] at h2
   have hlt : (x - y).natAbs < P := by
     have hle := Int.natAbs_sub_le x y
     omega

@@ -31,7 +31,7 @@ PROVED.
 import CIRISHolon.Read
 import CIRISHolon.StraightLine
 import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 namespace CIRISHolon.ReadEdges
 

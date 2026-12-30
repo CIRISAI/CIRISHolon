@@ -289,7 +289,7 @@ theorem hopFactor_turn (lam : ℝ) (k : Fin 3 → ℝ) (t : Fin 3 × ℕ) :
 /-- **The compounded leak is the same on the turned axes**, at every strength. -/
 theorem Kb_turn (lam : ℝ) (k : Fin 3 → ℝ) : Kb lam (turnK k) = Kb lam k := by
   unfold Kb beatKeep
-  congr 1
+  refine congrArg (fun x : ℝ => 1 - x) ?_
   calc keepOn lam (turnK k) subs = keepOn lam k (subs.map turnHop) := by
         unfold keepOn; rw [List.map_map]; rfl
     _ = keepOn lam k subs := keepOn_perm lam k subs_turn_perm

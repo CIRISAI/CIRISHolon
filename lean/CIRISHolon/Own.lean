@@ -20,7 +20,10 @@ module and `B` any symmetric bilinear form on it:
 
 No `sorry`, no new axiom, no `native_decide`.
 -/
-import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.Multiset
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Real.Basic
@@ -67,9 +70,9 @@ theorem third_eq (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (h : ∀ x y, B x y = B y
         + (if p.2 < p.1 then B (v p.1) (v p.2) else 0)
         + (if p.1 = p.2 then B (v p.1) (v p.2) else 0) := fun p _ => by
     rcases lt_trichotomy p.1 p.2 with l | e | g
-    · simp [l, l.ne, l.le.not_lt]
+    · simp [l, l.ne, l.le.not_gt]
     · simp [e]
-    · simp [g, g.ne', g.le.not_lt]
+    · simp [g, g.ne', g.le.not_gt]
   have other : ∑ p ∈ s ×ˢ s, (if p.2 < p.1 then B (v p.1) (v p.2) else 0)
       = ∑ p ∈ s ×ˢ s, (if p.1 < p.2 then B (v p.1) (v p.2) else 0) := by
     rw [Finset.sum_product, Finset.sum_product_right]

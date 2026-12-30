@@ -32,8 +32,8 @@ Hypotheses, each named on its theorem: `ha` the cell's square; `hy` the window o
 -/
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Complex.ExponentialBounds
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace CIRISHolon.RipplesSize
 

@@ -130,7 +130,7 @@ theorem abs_sum_le {α : Type*} (l : List α) (f g : α → ℝ) (h : ∀ x, |f 
   | nil => simp
   | cons x l ih =>
     simp only [List.map_cons, List.sum_cons]
-    calc |f x + (l.map f).sum| ≤ |f x| + |(l.map f).sum| := abs_add _ _
+    calc |f x + (l.map f).sum| ≤ |f x| + |(l.map f).sum| := abs_add_le _ _
       _ ≤ g x + (l.map g).sum := add_le_add (h x) ih
 
 /-- The mass `λ G / 3`. -/
@@ -220,7 +220,7 @@ theorem respGen_bounded (Λ C g : ℝ) (hg : 0 < g) (N D : (Fin 3 → ℝ) → �
     |respGen Λ N D q| ≤ C / g * (volume (Metric.closedBall (0 : Fin 3 → ℝ) Λ)).toReal := by
   have hC : 0 ≤ C := le_trans (abs_nonneg _) (hN 0)
   rw [← Real.norm_eq_abs]
-  apply norm_setIntegral_le_of_norm_le_const' measure_closedBall_lt_top Metric.isClosed_ball.measurableSet
+  refine norm_setIntegral_le_of_norm_le_const measure_closedBall_lt_top ?_
   intro k _
   have hd := hD k
   have hdpos : 0 < D k q := lt_of_lt_of_le hg hd

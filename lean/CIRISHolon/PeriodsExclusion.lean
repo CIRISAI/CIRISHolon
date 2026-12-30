@@ -14,10 +14,9 @@ PROVED:
   * `exclusion_two_pow`   on the `2^m`-grid every first return time divides `2^m`, or is 3 or 6 with `8 ∣ 2^m`.
   * `period_set_two_pow`  the period set of the `2^m`-grid, both directions.
 
-OWED for general `L`: the number theory after `galois` and the value step. By hand (not checked here), for general
-`L` the cyclotomic step leaves `P ∈ {2, 3, 4, 6}` and, for odd `L`, `P = 2 gcd (L, P)`; excluding those needs the 2-adic valuation argument
-the paper cites (Cohn; the referee's axis proof). On `2^m` the residue is only the grids 1, 2 and 4, checked here by
-value.
+On every grid the exclusion is `PeriodsEveryL.exclusion`, proved by the count at the prime 2 the paper cites (Cohn;
+the referee's axis proof), with no use of the cyclotomic step. This file's route stands as the proof on `L = 2^m`:
+after `galois` the residue is only the grids 1, 2 and 4, checked here by value.
 
 No `sorry`, no new axiom, no `native_decide`.
 -/
@@ -57,12 +56,12 @@ theorem cos_grid (L P n : ℕ) (hL : 0 < L) (hP : 0 < P) :
     2 * ((Real.cos (2 * π * n / L) : ℝ) : ℂ) =
       Complex.exp (2 * π * Complex.I / ((L * P : ℕ) : ℂ)) ^ (n * P) +
         (Complex.exp (2 * π * Complex.I / ((L * P : ℕ) : ℂ)) ^ (n * P))⁻¹ := by
-  rw [Complex.ofReal_cos, Complex.two_cos, ← Complex.exp_nat_mul, ← Complex.exp_neg]
+  rw [Complex.ofReal_cos, Complex.two_cos, ← Complex.exp_natCast_mul, ← Complex.exp_neg]
   have hL' : (L : ℂ) ≠ 0 := by exact_mod_cast hL.ne'
   have hP' : (P : ℂ) ≠ 0 := by exact_mod_cast hP.ne'
   have e : ((2 * π * n / L : ℝ) : ℂ) * Complex.I =
       ((n * P : ℕ) : ℂ) * (2 * π * Complex.I / ((L * P : ℕ) : ℂ)) := by
-    push_cast; field_simp; ring
+    push_cast; field_simp
   rw [e, neg_mul, ← e]
 
 theorem pow_eq_of_modEq {M : Type*} [Monoid M] (x : M) {n m : ℕ} (h : n ≡ m [MOD orderOf x]) :

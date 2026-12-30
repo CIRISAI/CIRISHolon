@@ -31,6 +31,7 @@ finite set of places and any `V` and `D`, what the two readings say of the sum.
 
 No `sorry`, no new axiom, no `native_decide`.
 -/
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -88,7 +89,7 @@ theorem total_slope (f : ι → ℝ) (l : ℝ) :
     HasDerivAt (total s V D b f) (-b * total s V D b (fun i => f i * D i) l) l := by
   have h : HasDerivAt (fun x => ∑ i ∈ s, weight V D b x i * f i)
       (∑ i ∈ s, -b * (weight V D b l i * D i) * f i) l :=
-    HasDerivAt.sum fun i _ => (weight_slope V D b l i).mul_const (f i)
+    HasDerivAt.fun_sum fun i _ => (weight_slope V D b l i).mul_const (f i)
   unfold total
   convert h using 1
   rw [mul_sum]
@@ -353,7 +354,7 @@ theorem start_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i �
     apply grows (u' := fun t => K - b * scatter s V D b t)
     · intro t
       have := ((hasDerivAt_id t).const_mul K).sub ((mean_slope s V D b hs t).const_sub (mean s V D b D 0))
-      convert this using 1
+      refine this.congr_deriv ?_
       simp
     · simp
     · intro t _
@@ -366,7 +367,7 @@ theorem start_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i �
     have a := (((hasDerivAt_id t).pow 2).const_mul K).div_const 2
     have c := ((hasDerivAt_id t).const_mul (mean s V D b D 0)).sub
       ((free_slope s V D b hb.ne' hs t).sub_const (free s V D b 0))
-    convert a.sub c using 1
+    refine (a.sub c).congr_deriv ?_
     simp
     ring
   have := h2 1 zero_le_one
@@ -385,7 +386,7 @@ theorem mean_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i �
     intro t
     have a := (mean_slope s V D b hs t).sub_const (g 0)
     have c := (hasDerivAt_id t).mul ((scatter_slope s V D b hs t).const_mul (-b))
-    convert a.sub c using 1
+    refine (a.sub c).congr_deriv ?_
     simp only [id]
     ring
   have hp : ∀ t, HasDerivAt (fun x => 2 * (free s V D b x - free s V D b 0) - x * (g 0 + g x))
@@ -393,7 +394,7 @@ theorem mean_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i �
     intro t
     have a := ((free_slope s V D b hb.ne' hs t).sub_const (free s V D b 0)).const_mul 2
     have c := (hasDerivAt_id t).mul ((mean_slope s V D b hs t).const_add (g 0))
-    convert a.sub c using 1
+    refine (a.sub c).congr_deriv ?_
     simp
     ring
   have bound : ∀ t, |b ^ 2 * lean s V D b t| ≤ K := fun t => by
@@ -408,7 +409,7 @@ theorem mean_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i �
       apply grows (u' := fun t => K * t - e * -(t * (b ^ 2 * lean s V D b t)))
       · intro t
         have a := (((hasDerivAt_id t).pow 2).const_mul K).div_const 2
-        convert a.sub ((hq t).const_mul e) using 1
+        refine (a.sub ((hq t).const_mul e)).congr_deriv ?_
         simp
         ring
       · simp
@@ -423,7 +424,7 @@ theorem mean_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i �
         (by simp) h1
       intro t
       have a := (((hasDerivAt_id t).pow 3).const_mul K).div_const 6
-      convert a.sub ((hp t).const_mul e) using 1
+      refine (a.sub ((hp t).const_mul e)).congr_deriv ?_
       simp
       ring
     have := h2 1 zero_le_one
@@ -457,7 +458,7 @@ theorem middle_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i 
         have a := ((scatter_slope s V D b hs (1 / 2 + t)).scomp t (up t)).const_mul (-b)
         have c := ((scatter_slope s V D b hs (1 / 2 - t)).scomp t (dn t)).const_mul b
         have d := (hasDerivAt_id t).const_mul (2 * K)
-        convert d.sub ((a.add c).const_mul e) using 1
+        refine (d.sub ((a.add c).const_mul e)).congr_deriv ?_
         simp only [smul_eq_mul]
         ring
       · simp
@@ -473,7 +474,7 @@ theorem middle_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i 
       have a := (mean_slope s V D b hs (1 / 2 + t)).scomp t (up t)
       have c := (mean_slope s V D b hs (1 / 2 - t)).scomp t (dn t)
       have d := ((hasDerivAt_id t).pow 2).const_mul K
-      convert d.sub (((a.add c).sub_const (2 * g (1 / 2))).const_mul e) using 1
+      refine (d.sub (((a.add c).sub_const (2 * g (1 / 2))).const_mul e)).congr_deriv ?_
       simp
       ring
     have h2 : ∀ t, 0 ≤ t → 0 ≤ K * t ^ 3 / 3 -
@@ -484,7 +485,7 @@ theorem middle_miss (hb : 0 < b) (hs : s.Nonempty) (h : ∀ i ∈ s, lo ≤ D i 
       have a := (free_slope s V D b hb.ne' hs (1 / 2 + t)).scomp t (up t)
       have c := (free_slope s V D b hb.ne' hs (1 / 2 - t)).scomp t (dn t)
       have d := (((hasDerivAt_id t).pow 3).const_mul K).div_const 3
-      convert d.sub (((a.sub c).sub ((hasDerivAt_id t).const_mul (2 * g (1 / 2)))).const_mul e) using 1
+      refine (d.sub (((a.sub c).sub ((hasDerivAt_id t).const_mul (2 * g (1 / 2)))).const_mul e)).congr_deriv ?_
       simp
       ring
     have := h2 (1 / 2) (by norm_num)
@@ -521,8 +522,8 @@ theorem wider_slope {h : ℝ} (hh : 0 < h) :
   have e : sinh h * sinh h - cosh h * cosh h = -1 := by
     have := cosh_sq h
     linarith [sq (sinh h), sq (cosh h)]
-  convert d using 1
-  simp only [id]
+  refine d.congr_deriv ?_
+  simp only [id, Pi.div_apply]
   rw [e]
   field_simp
   ring
@@ -534,7 +535,7 @@ theorem wider_slope {h : ℝ} (hh : 0 < h) :
 theorem gathered {h : ℝ} (hh : 0 < h) :
     HasDerivAt (fun x => wider x ^ 2 / 2) (wider h * (cosh h / sinh h - h / sinh h ^ 2)) h := by
   have d := ((wider_slope hh).pow 2).div_const 2
-  convert d using 1
+  refine d.congr_deriv ?_
   simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
   ring
 
@@ -547,9 +548,9 @@ theorem gathered_all {κ : Type*} (m : Finset κ) (x : κ → κ → ℝ) (hx : 
     (W : κ → ℝ → ℝ) (W' : κ → ℝ) (t : ℝ) (h : ∀ i, HasDerivAt (W i) (W' i) t) :
     HasDerivAt (fun u => (∑ i ∈ m, ∑ j ∈ m, x i j * (W i u * W j u)) / 2)
       (∑ i ∈ m, ∑ j ∈ m, x i j * (W i t * W' j)) t := by
-  have d := (HasDerivAt.sum (u := m) fun i _ => HasDerivAt.sum (u := m) fun j _ =>
+  have d := (HasDerivAt.fun_sum (u := m) fun i _ => HasDerivAt.fun_sum (u := m) fun j _ =>
     (((h i).mul (h j)).const_mul (x i j))).div_const 2
-  convert d using 1
+  refine d.congr_deriv ?_
   have e : ∑ i ∈ m, ∑ j ∈ m, x i j * (W' i * W j t) = ∑ i ∈ m, ∑ j ∈ m, x i j * (W i t * W' j) := by
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_

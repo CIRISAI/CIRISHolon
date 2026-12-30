@@ -224,7 +224,6 @@ theorem binds_more_rest (h : Weak k K c) (hK : ∀ a b, K a b = K b a) {x : ι �
     refine sum_congr rfl fun a _ => ?_
     have hk := (h.spring a).ne'
     field_simp
-    ring
   have h2 : ∑ a, p a * (p a / k a) = ∑ a, p a ^ 2 / k a :=
     sum_congr rfl fun a _ => by ring
   rw [energy, h1, h2]

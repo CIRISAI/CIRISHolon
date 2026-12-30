@@ -73,10 +73,10 @@ theorem eigen_shift_sq (q : ℍ[ℝ]) (l : ℂ) (x : Fin 2 → ℂ) (hx : x ≠ 
     (h : (block q).mulVec x = l • x) : (l - q.re) ^ 2 = -(WilsonRead.nsq (imv q) : ℂ) := by
   set B := block q - ((q.re : ℂ)) • (1 : Matrix (Fin 2) (Fin 2) ℂ)
   have hB : B.mulVec x = (l - q.re) • x := by
-    simp only [B, Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec, h, sub_smul]
+    simp only [B, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, h, sub_smul]
   have h2 : (B * B).mulVec x = ((l - q.re) ^ 2) • x := by
     rw [← Matrix.mulVec_mulVec, hB, Matrix.mulVec_smul, hB, smul_smul, sq]
-  rw [block_shift_sq, Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at h2
+  rw [block_shift_sq, Matrix.smul_mulVec, Matrix.one_mulVec] at h2
   obtain ⟨i, hi⟩ : ∃ i, x i ≠ 0 := by
     by_contra hc; push_neg at hc; exact hx (funext hc)
   have := congrFun h2 i
@@ -90,7 +90,7 @@ theorem vecn_sq (q : ℍ[ℝ]) : vecn q ^ 2 = WilsonRead.nsq (imv q) := by
   have h := normSq_eq_norm_mul_self q.im
   rw [normSq_def'] at h
   simp only [vecn, sq, ← h, WilsonRead.nsq, imv]
-  simp [Quaternion.im_re]
+  simp [Quaternion.re_im]
 
 theorem vecn_nonneg (q : ℍ[ℝ]) : 0 ≤ vecn q := norm_nonneg _
 
@@ -123,7 +123,7 @@ theorem norm_im_le (x : ℍ[ℝ]) : ‖x.im‖ ≤ ‖x‖ := by
   have h1 := normSq_eq_norm_mul_self x
   have h2 := normSq_eq_norm_mul_self x.im
   rw [normSq_def'] at h1 h2
-  simp only [Quaternion.im_re, Quaternion.im_imI, Quaternion.im_imJ, Quaternion.im_imK] at h2
+  simp only [Quaternion.re_im, Quaternion.imI_im, Quaternion.imJ_im, Quaternion.imK_im] at h2
   have a := norm_nonneg x
   have b := norm_nonneg x.im
   nlinarith [sq_nonneg x.re]

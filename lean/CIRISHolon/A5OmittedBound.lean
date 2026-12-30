@@ -39,10 +39,10 @@ theorem row_col_norm {ι κ : Type*} [Fintype ι] [Fintype κ]
     (cols : ∀ i, ∑ k, M k i ≤ C) :
     ∑ k, (∑ i, M k i * x i)^2 ≤ R * C * ∑ i, (x i)^2 := by
   have one (k : κ) : (∑ i, M k i * x i)^2 ≤ R * ∑ i, M k i * (x i)^2 := by
-    have cs := sum_sq_le_sum_mul_sum_of_sq_eq_mul (s := univ) (r := fun i => M k i * x i)
+    have cs := sum_sq_le_sum_mul_sum_of_sq_le_mul (s := univ) (r := fun i => M k i * x i)
       (f := fun i => M k i) (g := fun i => M k i * (x i)^2)
       (fun i _ => nonneg k i) (fun i _ => mul_nonneg (nonneg k i) (sq_nonneg _))
-      (fun i _ => by ring)
+      (fun i _ => le_of_eq (by ring))
     refine cs.trans ?_
     exact mul_le_mul_of_nonneg_right (rows k)
       (sum_nonneg fun i _ => mul_nonneg (nonneg k i) (sq_nonneg _))
@@ -74,9 +74,9 @@ theorem dominate {ι κ : Type*} [Fintype ι] [Fintype κ]
 theorem product_mono (d : ℕ) (h hhat : ℕ → ℝ)
     (pos : ∀ j ≤ d, 0 ≤ h j) (le : ∀ j ≤ d, h j ≤ hhat j) :
     ∏ j ∈ range (d+1), (h j)^2 ≤ ∏ j ∈ range (d+1), (hhat j)^2 := by
-  refine prod_le_prod (fun j _ => sq_nonneg _) fun j hj => ?_
+  refine prod_le_prod₀ (fun j _ => sq_nonneg _) fun j hj => ?_
   have hj' : j ≤ d := Nat.lt_succ_iff.mp (mem_range.mp hj)
-  exact pow_le_pow_left (pos j hj') (le j hj') 2
+  exact pow_le_pow_left₀ (pos j hj') (le j hj') 2
 
 /-- The capped return bound of `RCA_PAIR_RETURN1_RESULTS.md:76`, as a function of the norms. -/
 def returnBound (T : ℝ) (d : ℕ) (h : ℕ → ℝ) : ℝ :=

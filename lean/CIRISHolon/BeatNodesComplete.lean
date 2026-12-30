@@ -136,7 +136,10 @@ theorem csys_plus (a b c : ℝ) (ha : a ^ 2 ≤ 1) (hb : b ^ 2 ≤ 1) (hc : c ^ 
     have hB : b ^ 2 = 1 := by nlinarith [mul_le_mul_of_nonneg_left hc hb2]
     have hC : c ^ 2 = 1 := by rw [hB, one_mul] at hbc1; exact hbc1
     rcases pm_one hA with rfl | rfl <;> rcases pm_one hB with rfl | rfl <;>
-      rcases pm_one hC with rfl | rfl <;> norm_num at hg ⊢
+      rcases pm_one hC with rfl | rfl <;>
+      first
+      | (exfalso; norm_num at hg; done)
+      | norm_num
   · have hg' : a * b * c - 1 ≠ 0 := sub_ne_zero.mpr hg
     have g1 := (mul_eq_zero.mp G1).resolve_left hg'
     have g2 := (mul_eq_zero.mp G2).resolve_left hg'
@@ -365,7 +368,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -375,7 +378,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_mone (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -385,7 +388,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_mone (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -395,7 +398,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -405,7 +408,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -415,7 +418,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -425,7 +428,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_mhalf (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -435,7 +438,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_zero (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -448,7 +451,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -458,7 +461,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -468,7 +471,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -478,7 +481,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_one (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -488,7 +491,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_mone (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -498,7 +501,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_mone (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -508,7 +511,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_zero (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -518,7 +521,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_half (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -528,7 +531,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_cg (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH
@@ -538,7 +541,7 @@ theorem nodes_complete (k : Axis → ℝ) (hz : ∀ a, -π < k a ∧ k a ≤ π)
         rcases c_mcg (hz 2) hc with h2 | h2 <;>
         (rw [mom_of k _ _ _ h0 h1 h2] at hH ⊢
          first
-         | exact List.mem_map_of_mem _ (by decide)
+         | exact List.mem_map_of_mem (by decide)
          | (exfalso; rw [halfTrace_mom] at hH; simp only [cosv, sinv] at hH
             first
             | exact bad_cg _ (by ring) hH

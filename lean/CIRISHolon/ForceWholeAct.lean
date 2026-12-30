@@ -65,7 +65,10 @@ misses with `(7/8)^8 = 0.3436`.
 NOT IN THIS FILE. A theorem fixing the act's angle. The record holds none; the strength of the
 contact is the question campaign 44 carries for the hand.
 -/
-import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.Multiset
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.Tactic
 import CIRISHolon.ForceWhole
 
@@ -153,7 +156,8 @@ theorem eight_carry :
   refine ⟨by norm_num [Whole.sixteenIso, List.filter], by norm_num [Whole.sixteenIso, List.filter], ?_⟩
   intro w hw h
   simp only [Whole.sixteenIso, List.mem_cons, List.mem_nil_iff, or_false] at hw
-  rcases hw with h1 | h1 | h1 | h1 | h1 | h1 | h1 | h1 <;> subst h1 <;> norm_num at h ⊢
+  rcases hw with h1 | h1 | h1 | h1 | h1 | h1 | h1 | h1 <;> subst h1 <;>
+    first | (norm_num at h; done) | norm_num
 
 /-- **`hone` is a chance of one eighth.** With the form `g2 t^2`, each of the eight carries
     `g2 / 4`, and the whole holds exactly when that chance is `1/8`. -/

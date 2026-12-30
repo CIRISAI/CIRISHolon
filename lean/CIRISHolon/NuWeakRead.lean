@@ -402,7 +402,7 @@ theorem weakRead_corner (s : Forced.State) : weakRead (kCorner s) = !(Forced.odd
   cases ho : Forced.odd s
   · rw [ho] at h
     have : 0 ≤ cornerSign s := by
-      by_contra hn; exact absurd (h.mp (lt_of_not_le hn)) (by simp)
+      by_contra hn; exact absurd (h.mp (lt_of_not_ge hn)) (by simp)
     simp [this]
   · rw [ho] at h
     have : cornerSign s < 0 := h.mpr rfl
@@ -678,7 +678,7 @@ theorem pass_rows :
   have dW : dwellF (vRow .thirdWith) = Real.sqrt 3 / (Real.sqrt 3 - 1) := by
     simp only [dwellF, vRow]; field_simp
   have dA : dwellF (vRow .thirdAgainst) = Real.sqrt 3 / (Real.sqrt 3 + 1) := by
-    simp only [dwellF, vRow]; field_simp
+    simp only [dwellF, vRow]; field_simp; rw [sub_neg_eq_add, div_self (by positivity)]
   have dWlo : 2 < Real.sqrt 3 / (Real.sqrt 3 - 1) := by rw [lt_div_iff₀ (by linarith)]; linarith
   have dWhi : Real.sqrt 3 / (Real.sqrt 3 - 1) < 5 / 2 := by rw [div_lt_iff₀ (by linarith)]; linarith
   have dAlo : 0 < Real.sqrt 3 / (Real.sqrt 3 + 1) := by positivity

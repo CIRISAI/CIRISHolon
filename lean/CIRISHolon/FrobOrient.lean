@@ -147,13 +147,15 @@ def conjClass (x : F21) : Finset F21 :=
   Finset.univ.filter (fun y => IsConj x y)
 
 theorem mem_conjClass_self (x : F21) : x ∈ conjClass x := by
-  simp only [conjClass, Finset.mem_filter, Finset.mem_univ, true_and, IsConj]
+  simp only [conjClass, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [IsConj]
   exact ⟨1, by simp [conjBy]⟩
 
 theorem conjClass_eq_of_isConj {x y : F21} (h : IsConj x y) : conjClass x = conjClass y := by
   obtain ⟨g, rfl⟩ := h
   ext z
-  simp only [conjClass, Finset.mem_filter, Finset.mem_univ, true_and, IsConj]
+  simp only [conjClass, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [IsConj]
   constructor
   · rintro ⟨k, rfl⟩
     exact ⟨k * g⁻¹, by simp [conjBy, mul_assoc]⟩

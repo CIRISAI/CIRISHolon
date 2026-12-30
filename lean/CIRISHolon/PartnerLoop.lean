@@ -23,7 +23,7 @@ PROVED:
 -/
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 namespace CIRISHolon.PartnerLoop
 

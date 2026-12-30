@@ -107,7 +107,7 @@ theorem walk_jKj (x : ℤ) :
   have e16 : π * ((16 : ℤ) : ℝ) / 32 = π / 2 := by push_cast; ring
   have en : π * ((-x : ℤ) : ℝ) / 32 = -(π * (x : ℝ) / 32) := by push_cast; ring
   rw [e16, en, Real.cos_pi_div_two, Real.sin_pi_div_two, Real.cos_neg, Real.sin_neg]
-  ext <;> simp [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
 
 /-- The turn by 32 on axis 2 is `-1`. -/
 theorem walk_turn2_32 : ((walkTurn 2 32 : (ℍ[ℝ])ˣ) : ℍ[ℝ]) = -1 := by
@@ -272,13 +272,13 @@ theorem qrot_bcb (b g : ℝ) : qrot 1 b * qrot 2 g * qrot 1 b =
   have h := sin_sq_add_cos_sq b
   rw [cos_two_mul, sin_two_mul]
   ext
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
     linear_combination (-cos g) * h
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
     ring
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
     ring
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
     linear_combination (sin g) * h
 
 /-- The outside of the palindrome: `A X A` with `A` about `i` leaves the `j` and `k` parts of `X` alone and turns its
@@ -288,13 +288,13 @@ theorem qrot_axa (a : ℝ) (x : ℍ[ℝ]) (hx : x.imI = 0) : qrot 0 a * x * qrot
   have h := sin_sq_add_cos_sq a
   rw [cos_two_mul, sin_two_mul]
   ext
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK, hx]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, hx]
     linear_combination (-x.re) * h
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK, hx]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, hx]
     ring
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK, hx]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, hx]
     linear_combination x.imJ * h
-  · simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK, hx]
+  · simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, hx]
     linear_combination x.imK * h
 
 /-- **CLOSED.** The walk's frame is a point of the unit sphere in hyperspherical coordinates
@@ -378,7 +378,7 @@ theorem phi_mod (a : ℤ) : cos (phi (a % 32)) = cos (phi a) ∧ sin (phi (a % 3
   have e : phi a = phi (a % 32) + ((a / 32 : ℤ) : ℝ) * (2 * π) := by
     unfold phi
     have h : (a : ℝ) = ((a % 32 : ℤ) : ℝ) + 32 * ((a / 32 : ℤ) : ℝ) := by
-      have := Int.emod_add_ediv a 32
+      have := Int.emod_add_mul_ediv a 32
       exact_mod_cast this.symm
     rw [h]; ring
   rw [e, Real.cos_add_int_mul_two_pi, Real.sin_add_int_mul_two_pi]
@@ -427,7 +427,7 @@ def idFibre : Finset (ZMod 32 × ZMod 32 × ZMod 32) := {(0, 0, 0), (0, 16, 16),
 theorem mk_eq_one (a b c d : ℝ) :
     (QuaternionAlgebra.mk a b c d : ℍ[ℝ]) = 1 ↔ a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
   rw [QuaternionAlgebra.ext_iff]
-  simp only [Quaternion.one_re, Quaternion.one_imI, Quaternion.one_imJ, Quaternion.one_imK]
+  simp only [Quaternion.re_one, Quaternion.imI_one, Quaternion.imJ_one, Quaternion.imK_one]
 
 /-- **IDFIBRE** (a companion of CONST). -/
 theorem frame_eq_one_iff (t₁ t₂ t₃ : ℤ) :
@@ -503,7 +503,7 @@ theorem frameZ_of_eq {t : Z3} {a b c : ℤ} (h : t = ((a : ZMod 32), (b : ZMod 3
   rw [h, frameZ_cast]
 
 theorem frameZ_zero : frameZ 0 = 1 := by
-  have h : frameZ 0 = frame walkTurn 0 0 0 := frameZ_of_eq (by simp)
+  have h : frameZ 0 = frame walkTurn 0 0 0 := frameZ_of_eq (by simp; rfl)
   rw [h]
   simp [frame, turn_zero walk_adds]
 
@@ -919,9 +919,9 @@ theorem transform_eq_zero {ι : Type*} [Fintype ι] [DecidableEq ι] (A : X → 
       Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
     exact P.sum_neg_mul P' Q
   have hL : ((Fintype.card X : ℂ)⁻¹ • M.transpose) * Mn = 1 := by
-    rw [Matrix.mul_eq_one_comm, Matrix.mul_smul, hMM, smul_smul, inv_mul_cancel₀ hN, one_smul]
+    rw [mul_eq_one_comm, Matrix.mul_smul, hMM, smul_smul, inv_mul_cancel₀ hN, one_smul]
   have hR : M.transpose * ((Fintype.card X : ℂ)⁻¹ • Mn) = 1 := by
-    rw [Matrix.mul_eq_one_comm, Matrix.smul_mul, hMM, smul_smul, inv_mul_cancel₀ hN, one_smul]
+    rw [mul_eq_one_comm, Matrix.smul_mul, hMM, smul_smul, inv_mul_cancel₀ hN, one_smul]
   funext x y
   ext i j
   let a : Matrix X X ℂ := Matrix.of fun x y => A x y i j
@@ -1126,7 +1126,6 @@ theorem meetGen_kernel_eq (P : Pairing X) (A : X → X → Matrix ι ι ℂ) (p'
     simp only [e, ← Finset.mul_sum, ← Finset.sum_mul, P.sum_neg_mul]
     by_cases h1 : p'.1 = p.1 <;> by_cases h2 : p'.2 = p.2 <;> simp [h1, h2, Prod.ext_iff, sq]
   · refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-    dsimp only
     congr 1
     rw [neg_add, P.add_left, P.add_left]; ring
 

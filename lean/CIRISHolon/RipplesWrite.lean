@@ -100,7 +100,7 @@ theorem size_at_nine (y : ℝ) :
   have hl : Real.log 3 ≠ 0 := (Real.log_pos (by norm_num)).ne'
   have hp : π ≠ 0 := Real.pi_ne_zero
   constructor
-  · unfold size; field_simp; ring_nf; simp
+  · unfold size; field_simp; ring_nf
   · unfold size; field_simp; ring
 
 /-- **The number.** With `64.02 ≤ y ≤ 64.05`: `5.7e-5 < A < 8.0e-5`. -/

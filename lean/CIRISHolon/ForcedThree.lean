@@ -109,7 +109,7 @@ theorem every_site_in_a_class (p : Drive.Site) :
   obtain ⟨y, s⟩ := p
   refine Prod.ext ?_ rfl
   show 3 * (y / 3) + y % 3 = y
-  exact Int.ediv_add_emod y 3
+  exact Int.mul_ediv_add_emod y 3
 
 /-! ### The hand: when a contact is a turn -/
 

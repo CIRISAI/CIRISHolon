@@ -154,7 +154,6 @@ theorem level_scale (θ h : n → K) (μ Γ ε : K) (hε : ε ≠ 0) :
   · have hε2 : ε ^ 2 ≠ 0 := pow_ne_zero 2 hε
     rw [mul_div_assoc']
     field_simp
-    ring
 
 /-- A change of the read changes the heavy rate and so every light level by one factor; the vectors do not enter. -/
 theorem level_read_change (θ h : n → K) (μ Γ s : K) :

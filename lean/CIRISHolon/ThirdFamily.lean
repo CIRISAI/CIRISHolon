@@ -43,7 +43,7 @@ tau unified at large tan beta, Ananthanarayan, Lazarides and Shafi (1991), Hall,
 Convergent findings, reached here from the walk's join scale and coupling.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import CIRISHolon.ThirdShare
 import CIRISHolon.Whole
 
@@ -169,7 +169,7 @@ theorem masses_at_join (y v β : ℝ) (hc : Real.cos β ≠ 0) :
       y * (v * Real.sin β) = (y * (v * Real.cos β)) * Real.tan β ∧
       (y * (v * Real.sin β)) ^ 2 + (y * (v * Real.cos β)) ^ 2 = y ^ 2 * v ^ 2 := by
   refine ⟨?_, ?_⟩
-  · rw [Real.tan_eq_sin_div_cos]; field_simp; ring
+  · rw [Real.tan_eq_sin_div_cos]; field_simp
   · have := Real.sin_sq_add_cos_sq β
     linear_combination (y ^ 2 * v ^ 2) * this
 
@@ -202,7 +202,7 @@ theorem tan_beta_from_tau (y v β : ℝ) (hm : y * (v * Real.cos β) ≠ 0) :
   rw [Real.tan_eq_sin_div_cos]
   have := Real.sin_sq_add_cos_sq β
   field_simp
-  linear_combination (y ^ 2 * v ^ 2 * Real.cos β ^ 2) * this
+  linear_combination this
 
 /-! ## 5. The family's coupling from the whole -/
 

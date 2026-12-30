@@ -33,7 +33,7 @@ def nodeE (c s : ℚ) : ℚ := s * c ^ 2 / c ^ 3
 def nodeB (c s : ℚ) : ℚ := s * (c ^ 2 * c ^ 2 - 0 ^ 2) / c ^ 3
 
 theorem nodeE_eq (c s : ℚ) (hc : c ≠ 0) : nodeE c s = s / c := by
-  unfold nodeE; field_simp; ring
+  unfold nodeE; field_simp
 
 theorem nodeB_eq (c s : ℚ) (hc : c ≠ 0) : nodeB c s = s * c := by
   unfold nodeB; field_simp; ring

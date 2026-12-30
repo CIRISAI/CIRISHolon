@@ -418,7 +418,7 @@ theorem siteFrame_record (θ : ℝ) (as : List ℝ) (h : ∀ a ∈ as, a = 1 ∨
   induction as generalizing φ with
   | nil => simp [siteFrame]
   | cons a as ih =>
-    have ha := h a (List.mem_cons_self a as)
+    have ha := h a (List.mem_cons_self)
     have hs : ∀ b ∈ as, b = 1 ∨ b = -1 := fun b hb => h b (List.mem_cons_of_mem a hb)
     show siteFrame θ as (turnBy θ a (record φ 1)) = _
     rw [turnBy_record θ φ a ha, ih hs, List.sum_cons]
@@ -631,12 +631,12 @@ lemma sectorProj_ne_zero_rel (ε : Sign) (x y : Fin N → C) (h : (sectorProj ε
   simp [sectorProj, Matrix.smul_apply, Matrix.sum_apply, relabelMat, hc]
 
 lemma PEP_apply (ε : Sign) (f g x y : Fin N → C) :
-    (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) x y =
+    (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) x y =
       sectorProj ε x f * sectorProj ε g y := by
-  simp [Matrix.mul_apply, Matrix.stdBasisMatrix, ite_and, Finset.sum_mul]
+  simp [Matrix.mul_apply, Matrix.single, ite_and, Finset.sum_mul]
 
 lemma PEP_support (ε : Sign) (f g x y : Fin N → C)
-    (h : (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) x y ≠ 0) :
+    (h : (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) x y ≠ 0) :
     (∃ π : Equiv.Perm (Fin N), x = f ∘ π.symm) ∧ (∃ π : Equiv.Perm (Fin N), y = g ∘ π) := by
   rw [PEP_apply] at h
   obtain ⟨π, hπ⟩ := sectorProj_ne_zero_rel ε x f (left_ne_zero_of_mul h)
@@ -1485,8 +1485,8 @@ lemma cos_pi_div_six_cube_ne : (Real.cos (Real.pi / 6) : ℂ) ^ 3 ≠ 0 := by
   exact pow_ne_zero _ (by exact_mod_cast (div_pos (Real.sqrt_pos.2 (by norm_num : (0:ℝ) < 3)) two_pos).ne')
 
 lemma PEP_idem (ε : Sign) (f g : Fin N → M) :
-    (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) *
-      sectorProj ε = sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε := by
+    (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * (sectorProj ε * Matrix.single f g 1 * sectorProj ε) *
+      sectorProj ε = sectorProj ε * Matrix.single f g 1 * sectorProj ε := by
   simp only [← Matrix.mul_assoc, sectorProj_idem_aux]
   rw [Matrix.mul_assoc _ (sectorProj ε) (sectorProj ε), sectorProj_idem_aux]
 
@@ -1524,14 +1524,14 @@ lemma readOne_piT (A : Matrix M M ℂ) (θ : ℝ) (i : Fin N) :
   · rw [if_pos h, Finset.prod_eq_single i]
     · simp [read1]
     · intro j _ hj
-      rw [Function.update_noteq hj, Matrix.one_apply, if_pos (h j hj)]
+      rw [Function.update_of_ne hj, Matrix.one_apply, if_pos (h j hj)]
     · intro h'; exact absurd (Finset.mem_univ _) h'
   · rw [if_neg h]
     push_neg at h
     obtain ⟨j, hj, hne⟩ := h
     symm
     apply Finset.prod_eq_zero (Finset.mem_univ j)
-    rw [Function.update_noteq hj, Matrix.one_apply, if_neg hne]
+    rw [Function.update_of_ne hj, Matrix.one_apply, if_neg hne]
 
 lemma list_prod_piT (r : Matrix (M × Bool) (M × Bool) ℂ) (l : List (Fin N)) (hl : l.Nodup) :
     (l.map (fun i => piT (Function.update (fun _ => (1 : Matrix (M × Bool) (M × Bool) ℂ)) i r))).prod =
@@ -1544,7 +1544,7 @@ lemma list_prod_piT (r : Matrix (M × Bool) (M × Bool) ℂ) (l : List (Fin N)) 
     refine congrArg piT (funext fun j => ?_)
     by_cases hj : j = i
     · subst hj; simp [hl.1]
-    · simp [Function.update_noteq hj, hj]
+    · simp [Function.update_of_ne hj, hj]
 
 lemma frameRead_piT (A : Matrix M M ℂ) (θ : ℝ) :
     (frameRead A θ : Matrix (Fin N → M × Bool) (Fin N → M × Bool) ℂ) = piT (fun _ => read1 A θ) := by
@@ -1681,7 +1681,7 @@ theorem walker_kept_not_divisible (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m =
       keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)) ρ ≠
       freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12) ρ := by
   obtain ⟨f, g, j0, hf0, hg0, hrest, hPf, hPg⟩ := exists_witness ε a ha hboth hcard hN
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idem ε f g, ?_⟩
   rw [keptW_still a ha, freshW_still a ha]
   intro h
   have e := congrFun (congrFun h f) g
@@ -1807,9 +1807,9 @@ lemma cos_quarter_ite (a b : ℝ) (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1
     Regime as `walker_kept_not_divisible`. -/
 theorem walker_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (hN : 1 ≤ N ∧ N ≤ 3)
     (f g : Fin N → M)
-    (hfg : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * stdBasisMatrix f g 1 * sectorProj ε ≠ 0) :
+    (hfg : (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * Matrix.single f g 1 * sectorProj ε ≠ 0) :
     keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12))
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) = 0 ↔
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) = 0 ↔
       Finset.univ.val.map (fun i => a (f i)) ≠ Finset.univ.val.map (fun i => a (g i)) := by
   rw [keptW_still a ha]
   have hfac : ∀ x y : Fin N → M,
@@ -1819,7 +1819,7 @@ theorem walker_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 �
     simp_rw [cos_quarter_ite _ _ (ha _) (ha _)]
     rw [Fintype.prod_boole]; congr 1
   simp_rw [hfac]
-  obtain ⟨x0, y0, hxy⟩ : ∃ x y, (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε :
+  obtain ⟨x0, y0, hxy⟩ : ∃ x y, (sectorProj ε * Matrix.single f g 1 * sectorProj ε :
       Matrix (Fin N → M) (Fin N → M) ℂ) x y ≠ 0 := by
     by_contra hc
     push_neg at hc
@@ -1983,16 +1983,16 @@ lemma locS_mul_apply (site : M → V) (i j : Fin N) (hij : i ≠ j) (g h : M →
     split_ifs with h1 h2
     · exfalso; apply hz1; funext k
       by_cases hk : k = j
-      · subst hk; rw [Function.update_same]; exact (h1.1 k (Ne.symm hij)).symm
-      · rw [Function.update_noteq hk]; exact h2.1 k hk
+      · subst hk; rw [Function.update_self]; exact (h1.1 k (Ne.symm hij)).symm
+      · rw [Function.update_of_ne hk]; exact h2.1 k hk
     · simp
     · simp
     · simp
   · intro h; exact absurd (Finset.mem_univ _) h
   set u := Function.update y.1 j (x.1 j) with hu_def
-  have hui : u i = y.1 i := Function.update_noteq hij _ _
-  have huj : u j = x.1 j := Function.update_same _ _ _
-  have hu : ∀ k, k ≠ j → u k = y.1 k := fun k hk => Function.update_noteq hk _ _
+  have hui : u i = y.1 i := Function.update_of_ne hij _ _
+  have huj : u j = x.1 j := Function.update_self _ _ _
+  have hu : ∀ k, k ≠ j → u k = y.1 k := fun k hk => Function.update_of_ne hk _ _
   have hP2 : ∀ k, k ≠ j → u k = y.1 k := hu
   simp only [locS, hui, huj]
   by_cases hc1 : ∀ k, k ≠ i → k ≠ j → x.1 k = y.1 k
@@ -2011,12 +2011,12 @@ lemma locS_mul_apply (site : M → V) (i j : Fin N) (hij : i ≠ j) (g h : M →
           (Function.update y.2 (site (y.1 j)) false)]
         · have hq : ∀ c : Bool, ∀ v, v ≠ site (y.1 i) → x.2 v = Function.update y.2 (site (y.1 j)) c v := by
             intro c v hv
-            rw [Function.update_noteq (hs ▸ hv)]
+            rw [Function.update_of_ne (hs ▸ hv)]
             exact hc2 v hv (hs ▸ hv)
           have hr : ∀ c : Bool, ∀ v, v ≠ site (y.1 j) → Function.update y.2 (site (y.1 j)) c v = y.2 v :=
-            fun c v hv => Function.update_noteq hv _ _
+            fun c v hv => Function.update_of_ne hv _ _
           rw [if_pos (hq true), if_pos (hr true), if_pos (hq false), if_pos (hr false)]
-          rw [hs]; simp only [Function.update_same]
+          rw [hs]; simp only [Function.update_self]
         · intro e
           have := congrFun e (site (y.1 j))
           simp at this
@@ -2027,24 +2027,24 @@ lemma locS_mul_apply (site : M → V) (i j : Fin N) (hij : i ≠ j) (g h : M →
           cases hb : z2 (site (y.1 j))
           · apply hz2; funext v
             by_cases hv : v = site (y.1 j)
-            · subst hv; rw [Function.update_same, hb]
-            · rw [Function.update_noteq hv]; exact hz v hv
+            · subst hv; rw [Function.update_self, hb]
+            · rw [Function.update_of_ne hv]; exact hz v hv
           · apply hz1; funext v
             by_cases hv : v = site (y.1 j)
-            · subst hv; rw [Function.update_same, hb]
-            · rw [Function.update_noteq hv]; exact hz v hv
+            · subst hv; rw [Function.update_self, hb]
+            · rw [Function.update_of_ne hv]; exact hz v hv
       · rw [if_neg hs]
         rw [Finset.sum_eq_single (Function.update y.2 (site (y.1 j)) (x.2 (site (y.1 j))))]
         · have hq : ∀ v, v ≠ site (y.1 i) → x.2 v =
               Function.update y.2 (site (y.1 j)) (x.2 (site (y.1 j))) v := by
             intro v hv
             by_cases hvj : v = site (y.1 j)
-            · subst hvj; rw [Function.update_same]
-            · rw [Function.update_noteq hvj]; exact hc2 v hv hvj
+            · subst hvj; rw [Function.update_self]
+            · rw [Function.update_of_ne hvj]; exact hc2 v hv hvj
           have hr : ∀ v, v ≠ site (y.1 j) →
               Function.update y.2 (site (y.1 j)) (x.2 (site (y.1 j))) v = y.2 v :=
-            fun v hv => Function.update_noteq hv _ _
-          rw [if_pos hq, if_pos hr, Function.update_noteq hs, Function.update_same]
+            fun v hv => Function.update_of_ne hv _ _
+          rw [if_pos hq, if_pos hr, Function.update_of_ne hs, Function.update_self]
         · intro z2 _ hz
           by_cases hr : ∀ v, v ≠ site (y.1 j) → z2 v = y.2 v
           · rw [mul_eq_zero]; left
@@ -2052,8 +2052,8 @@ lemma locS_mul_apply (site : M → V) (i j : Fin N) (hij : i ≠ j) (g h : M →
             intro hq
             apply hz; funext v
             by_cases hv : v = site (y.1 j)
-            · subst hv; rw [Function.update_same]; exact (hq _ (Ne.symm hs)).symm
-            · rw [Function.update_noteq hv]; exact hr v hv
+            · subst hv; rw [Function.update_self]; exact (hq _ (Ne.symm hs)).symm
+            · rw [Function.update_of_ne hv]; exact hr v hv
           · rw [mul_eq_zero]; right; rw [if_neg hr]
         · intro h; exact absurd (Finset.mem_univ _) h
     · rw [if_neg (fun h => hc2 h.2)]
@@ -2490,8 +2490,8 @@ lemma siteLift_mul_RotS (e : M ≃ M) (ψ : (Fin N → M) → V → ℝ)
   congr 1; funext i; simp
 
 lemma PEP_idemS {M : Type} [Fintype M] [DecidableEq M] {N : ℕ} (ε : Sign) (f g : Fin N → M) :
-    (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) *
-      sectorProj ε = sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε := by
+    (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) * (sectorProj ε * Matrix.single f g 1 * sectorProj ε) *
+      sectorProj ε = sectorProj ε * Matrix.single f g 1 * sectorProj ε := by
   simp only [← Matrix.mul_assoc, sectorProj_idem_aux]
   rw [Matrix.mul_assoc _ (sectorProj ε) (sectorProj ε), sectorProj_idem_aux]
 
@@ -2509,7 +2509,7 @@ theorem site_kept_not_divisible (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1
       freshBeatS (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) (Real.pi / 12)
         (fun _ => ()) ρ := by
   obtain ⟨f, g, j0, hf0, hg0, hrest, hPf, hPg⟩ := exists_witness ε a ha hboth hcard hN
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idemS ε f g, ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idemS ε f g, ?_⟩
   rw [siteBeat_still a ha, keptS_RotS, freshBeatS, siteFrame_still a ha, keptS_RotS, keptS_RotS, keptS_RotS]
   intro h
   have e := congrFun (congrFun h f) g
@@ -2549,13 +2549,13 @@ theorem site_noread_divisible (e1 e2 e3 : M ≃ M) (A : Matrix M M ℂ) (site : 
 theorem site_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (θ : ℝ) (f g : Fin N → M) :
     keptS (V := Unit)
         (siteBeatMat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ (fun _ => ()))
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
-      (Real.cos (3 * θ * (∑ i, a (f i) - ∑ i, a (g i))) : ℂ) • (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) := by
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
+      (Real.cos (3 * θ * (∑ i, a (f i) - ∑ i, a (g i))) : ℂ) • (sectorProj ε * Matrix.single f g 1 * sectorProj ε) := by
   rw [siteBeat_still a ha, keptS_RotS]
   ext x y
   rw [Matrix.smul_apply, smul_eq_mul]
   simp only [Equiv.refl_symm, Equiv.coe_refl, Function.id_comp, Fintype.prod_unique]
-  by_cases h0 : (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
+  by_cases h0 : (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
   · rw [h0]; simp
   · obtain ⟨⟨π, hx⟩, ⟨σ, hy⟩⟩ := PEP_support ε f g x y h0
     rw [mul_comm]
@@ -2570,14 +2570,14 @@ theorem site_sector_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ 
     operator. -/
 theorem site_fresh_record (ε : Sign) (a : M → ℝ) (ha : ∀ m, a m = 1 ∨ a m = -1) (θ : ℝ) (f g : Fin N → M) :
     freshBeatS (V := Unit) (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ
-        (fun _ => ()) (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
+        (fun _ => ()) (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
       (Real.cos (θ * (∑ i, a (f i) - ∑ i, a (g i))) ^ 3 : ℂ) •
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) := by
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) := by
   rw [freshBeatS, siteFrame_still a ha, keptS_RotS, keptS_RotS, keptS_RotS]
   ext x y
   rw [Matrix.smul_apply, smul_eq_mul]
   simp only [Equiv.refl_symm, Equiv.coe_refl, Function.id_comp, Fintype.prod_unique]
-  by_cases h0 : (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
+  by_cases h0 : (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
   · rw [h0]; simp
   · obtain ⟨⟨π, hx⟩, ⟨σ, hy⟩⟩ := PEP_support ε f g x y h0
     have hc : (Real.cos (∑ i, θ * a (x i) - ∑ i, θ * a (y i)) : ℂ) =
@@ -2598,16 +2598,16 @@ end PerSite
 theorem walker_coherence_still {M : Type} [Fintype M] [DecidableEq M] {N : ℕ} (ε : Sign) (a : M → ℝ)
     (ha : ∀ m, a m = 1 ∨ a m = -1) (θ : ℝ) (f g : Fin N → M) (hf : ∀ i, a (f i) = 1) (hg : ∀ i, a (g i) = -1) :
     keptW (beat (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ)
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
-      (Real.cos (6 * θ) ^ N : ℂ) • (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) ∧
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
+      (Real.cos (6 * θ) ^ N : ℂ) • (sectorProj ε * Matrix.single f g 1 * sectorProj ε) ∧
     freshBeatW (Equiv.refl M) (Equiv.refl M) (Equiv.refl M) (diagonal (fun m => (a m : ℂ))) θ
-        (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
-      (Real.cos (2 * θ) ^ (3 * N) : ℂ) • (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) := by
+        (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
+      (Real.cos (2 * θ) ^ (3 * N) : ℂ) • (sectorProj ε * Matrix.single f g 1 * sectorProj ε) := by
   constructor
   · rw [keptW_still a ha]
     ext x y
     rw [Matrix.smul_apply, smul_eq_mul]
-    by_cases h0 : (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
+    by_cases h0 : (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
     · rw [h0]; simp
     · obtain ⟨⟨π, hx⟩, ⟨σ, hy⟩⟩ := PEP_support ε f g x y h0
       have hfac : ∀ j, (Real.cos (3 * θ * a (x j) - 3 * θ * a (y j)) : ℂ) = Real.cos (6 * θ) := by
@@ -2620,7 +2620,7 @@ theorem walker_coherence_still {M : Type} [Fintype M] [DecidableEq M] {N : ℕ} 
   · rw [freshW_still a ha]
     ext x y
     rw [Matrix.smul_apply, smul_eq_mul]
-    by_cases h0 : (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
+    by_cases h0 : (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) x y = 0
     · rw [h0]; simp
     · obtain ⟨⟨π, hx⟩, ⟨σ, hy⟩⟩ := PEP_support ε f g x y h0
       have hfac : ∀ j, (Real.cos (θ * a (x j) - θ * a (y j)) : ℂ) = Real.cos (2 * θ) := by
@@ -2943,7 +2943,7 @@ lemma witness_of_factors {N : ℕ} (ε : Sign)
     (hg : (sectorProj ε : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) g g ≠ 0) (kf ff : ℂ)
     (hK : ∀ ρ, K ρ f g = ρ f g * kf) (hF : ∀ ρ, F ρ f g = ρ f g * ff) (hne : kf ≠ ff) :
     ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧ K ρ ≠ F ρ := by
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => hne ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idem ε f g, fun h => hne ?_⟩
   have e := congrFun (congrFun h f) g
   rw [hK, hF, PEP_apply] at e
   exact mul_left_cancel₀ (mul_ne_zero hf hg) e
@@ -3857,7 +3857,7 @@ lemma SP_PEP {B : Type} [DecidableEq B] (C : M → M → M → M → ℂ) (β : 
     (hC : ∀ x y m m', C x y m m' ≠ 0 → β x = β m ∧ β y = β m') (ε : Sign) (f g x y : Fin N → M)
     (hf : Function.Injective (β ∘ f)) (hg : Function.Injective (β ∘ g)) (hx : β ∘ x = β ∘ f)
     (hy : β ∘ y = β ∘ g) :
-    SP C (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) x y =
+    SP C (sectorProj ε * Matrix.single f g 1 * sectorProj ε) x y =
       sectorProj ε f f * sectorProj ε g g * ∏ i, C (x i) (y i) (f i) (g i) := by
   simp only [SP, PEP_apply]
   have hf' : ∀ f' : Fin N → M, (sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) f' f ≠ 0 →
@@ -4201,7 +4201,7 @@ lemma walkOn_walker_key {N : ℕ} (ε : Sign) (f g x y : Fin N → WalkMode) (hf
     ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptW (walkBeatW (classA .walkOn)) ρ ≠
       freshBeatW walkTravel walkTravel walkTravel (classA .walkOn) (Real.pi / 12) ρ := by
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
   have e := congrFun (congrFun h x) y
   rw [keptW_walkOn, freshW_walkOn, SP_PEP CW blk CW_blk ε f g x y hf hg hx hy,
     SP_PEP CF blk CF_blk ε f g x y hf hg hx hy] at e
@@ -4269,7 +4269,7 @@ lemma psiF_off (r : Fin 3) (m : WalkMode) (h : blk m ≠ r) : psiF r m = m := by
 /-- The JOINT witness states. -/
 def rhoPar (ε : Sign) (par : Bool) : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ :=
   ((3 / 2 : ℝ) : ℂ) • ∑ β : Fin 3 → Bool,
-    if parB β = par then sectorProj ε * stdBasisMatrix (wb β) (wb β) 1 * sectorProj ε else 0
+    if parB β = par then sectorProj ε * Matrix.single (wb β) (wb β) 1 * sectorProj ε else 0
 
 lemma rhoPar_apply (ε : Sign) (par : Bool) (f g : Fin 3 → WalkMode) :
     rhoPar ε par f g = ((3 / 2 : ℝ) : ℂ) * ∑ β : Fin 3 → Bool,
@@ -4400,17 +4400,17 @@ lemma sectorProj_conjTranspose {C : Type} [Fintype C] [DecidableEq C] {N : ℕ} 
   simp only [this]
 
 lemma stdBasis_conjTranspose {ι : Type} [Fintype ι] [DecidableEq ι] (w : ι) :
-    (stdBasisMatrix w w (1 : ℂ))ᴴ = stdBasisMatrix w w 1 := by
+    (Matrix.single w w (1 : ℂ))ᴴ = Matrix.single w w 1 := by
   ext a b
-  simp only [Matrix.conjTranspose_apply, stdBasisMatrix]
+  simp only [Matrix.conjTranspose_apply, Matrix.single]
   by_cases h1 : w = a <;> by_cases h2 : w = b <;> simp [h1, h2, and_comm]
 
 lemma PEP_psd {C : Type} [Fintype C] [DecidableEq C] {N : ℕ} (ε : Sign) (w : Fin N → C) :
-    (sectorProj ε * stdBasisMatrix w w 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ).PosSemidef := by
-  have h : (sectorProj ε * stdBasisMatrix w w 1) * (sectorProj ε * stdBasisMatrix w w 1)ᴴ =
-      (sectorProj ε * stdBasisMatrix w w 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) := by
+    (sectorProj ε * Matrix.single w w 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ).PosSemidef := by
+  have h : (sectorProj ε * Matrix.single w w 1) * (sectorProj ε * Matrix.single w w 1)ᴴ =
+      (sectorProj ε * Matrix.single w w 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) := by
     rw [Matrix.conjTranspose_mul, stdBasis_conjTranspose, sectorProj_conjTranspose,
-      Matrix.mul_assoc (sectorProj ε) (stdBasisMatrix w w 1), ← Matrix.mul_assoc (stdBasisMatrix w w 1),
+      Matrix.mul_assoc (sectorProj ε) (Matrix.single w w 1), ← Matrix.mul_assoc (Matrix.single w w 1),
       StdBasisMatrix.mul_same, mul_one, Matrix.mul_assoc]
   rw [← h]
   exact Matrix.posSemidef_self_mul_conjTranspose _
@@ -4421,7 +4421,7 @@ lemma posSemidef_smul_real {ι : Type} [Fintype ι] (A : Matrix ι ι ℂ) (hA :
   · unfold Matrix.IsHermitian
     rw [Matrix.conjTranspose_smul, hA.1.eq]
     simp [Complex.star_def]
-  · rw [Matrix.smul_mulVec_assoc, dotProduct_smul, smul_eq_mul]
+  · rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
     exact mul_nonneg (Complex.zero_le_real.2 hr) (hA.2 x)
 
 lemma rhoPar_psd (ε : Sign) (par : Bool) : (rhoPar ε par).PosSemidef := by
@@ -4801,12 +4801,12 @@ lemma mul_locS_apply {α : Type} (X : Matrix α ((Fin N → M) × (V → Bool)) 
     simp only [φ, Prod.mk.injEq] at h
     have h1 := congrFun h.1 i
     have h2 := congrFun h.2 s
-    simp only [Function.update_same] at h1 h2
+    simp only [Function.update_self] at h1 h2
     exact Prod.ext h1 h2
   have hloc : ∀ p : M × Bool, locS site i g (φ p) w = g p.1 (w.1 i) p.2 (w.2 s) := by
     intro p
     simp only [locS, φ, ← hs]
-    rw [if_pos ⟨fun j hj => Function.update_noteq hj _ _, fun v hv => Function.update_noteq hv _ _⟩]
+    rw [if_pos ⟨fun j hj => Function.update_of_ne hj _ _, fun v hv => Function.update_of_ne hv _ _⟩]
     simp
   have hout : ∀ z, z ∉ Finset.univ.image φ → locS site i g z w = 0 := by
     intro z hz
@@ -4818,10 +4818,10 @@ lemma mul_locS_apply {α : Type} (X : Matrix α ((Fin N → M) × (V → Bool)) 
     refine Prod.ext (funext fun j => ?_) (funext fun v => ?_)
     · by_cases hj : j = i
       · subst hj; simp [φ]
-      · simp only [φ, Function.update_noteq hj]; exact (h1 j hj).symm
+      · simp only [φ, Function.update_of_ne hj]; exact (h1 j hj).symm
     · by_cases hv : v = s
       · subst hv; simp [φ]
-      · simp only [φ, Function.update_noteq hv]; exact (h2 v hv).symm
+      · simp only [φ, Function.update_of_ne hv]; exact (h2 v hv).symm
   rw [Matrix.mul_apply, ← Finset.sum_subset (Finset.subset_univ (Finset.univ.image φ))
     (fun z _ hz => by rw [hout z hz, mul_zero]), Finset.sum_image (fun p _ q _ h => hinj h),
     Fintype.sum_prod_type]
@@ -4875,7 +4875,7 @@ lemma W_PEP {B : Type} [DecidableEq B] (β : M → B) (ε : Sign) (f g x y : Fin
     (hW : ∀ f' g', W f' g' ≠ 0 → (∀ i, β (x i) = β (f' i)) ∧ (∀ i, β (y i) = β (g' i)))
     (hf : Function.Injective (β ∘ f)) (hg : Function.Injective (β ∘ g)) (hx : β ∘ x = β ∘ f)
     (hy : β ∘ y = β ∘ g) :
-    ∑ f', ∑ g', (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) f' g' *
+    ∑ f', ∑ g', (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → M) (Fin N → M) ℂ) f' g' *
       W f' g' =
       sectorProj ε f f * sectorProj ε g g * W f g := by
   simp only [PEP_apply]
@@ -5151,7 +5151,7 @@ lemma walkOn_site_key {N : ℕ} (ε : Sign) (f g x y : Fin N → WalkMode) (hf :
     ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptS (walkBeatS (classA .walkOn)) ρ ≠
       freshBeatS walkTravel walkTravel walkTravel (classA .walkOn) (Real.pi / 12) Prod.fst ρ := by
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
   have e := congrFun (congrFun h x) y
   rw [keptS_eq_WS, freshS_walkOn_eq,
     W_PEP blk ε f g x y _ (fun f' g' h => WS_kept_blk x y f' g' h) hf hg hx hy,
@@ -5497,7 +5497,7 @@ lemma walkOn_lone_key {N : ℕ} (ε : Sign) (f g x y : Fin N → WalkMode) (hf :
     (hne : WS (walkBeatS (classA .walkOn)) x y f g ≠ ∏ i, CL (x i) (y i) (f i) (g i)) :
     ∃ ρ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptS (walkBeatS (classA .walkOn)) ρ ≠ loneCarriedS (classA .walkOn) ρ := by
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
   have e := congrFun (congrFun h x) y
   rw [keptS_eq_WS, loneCarriedS_eq_SP,
     W_PEP blk ε f g x y _ (fun f' g' h => WS_kept_blk x y f' g' h) hf hg hx hy,
@@ -6133,7 +6133,7 @@ lemma ell_PEP_support {N : ℕ} (ε : Sign) (W : Fin N → Matrix WalkMode WalkM
     (S : Finset ((Fin N → WalkMode) × (Fin N → WalkMode)))
     (hS : ∀ x y : Fin N → WalkMode, (∃ p : Equiv.Perm (Fin N), x = relabel p f) →
       (∃ q : Equiv.Perm (Fin N), g = relabel q y) → (∏ i, W i (y i) (x i)) ≠ 0 → (x, y) ∈ S) :
-    ellW W (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) =
+    ellW W (sectorProj ε * Matrix.single f g 1 * sectorProj ε) =
       ∑ z ∈ S, (∏ i, W i (z.2 i) (z.1 i)) * (sectorProj ε z.1 f * sectorProj ε g z.2) := by
   simp only [ellW, PEP_apply]
   rw [← Fintype.sum_prod_type' (fun x y => (∏ i, W i (y i) (x i)) * (sectorProj ε x f * sectorProj ε g y))]
@@ -6189,7 +6189,7 @@ lemma wit_dec3 : ∀ p q : Equiv.Perm (Fin 3), (wg3 (q 0)).2 ≠ (wf3 (p.symm 0)
     ((∀ i, wf3 (p.symm i) = wf3 i) ∧ (∀ i, wg3 (q i) = wg3 i)) ∨
       ((∀ i, wf3 (p.symm i) = wf3 (Equiv.swap 1 2 i)) ∧ (∀ i, wg3 (q i) = wg3 (Equiv.swap 1 2 i))) := by decide
 
-lemma ell_wit1 (ε : Sign) : ellW (Wob 1) (sectorProj ε * stdBasisMatrix wf1 wg1 1 * sectorProj ε) ≠ 0 := by
+lemma ell_wit1 (ε : Sign) : ellW (Wob 1) (sectorProj ε * Matrix.single wf1 wg1 1 * sectorProj ε) ≠ 0 := by
   rw [ell_PEP_support ε _ wf1 wg1 {(wf1, wg1)}]
   · rw [Finset.sum_singleton]
     have hv : ∏ i, Wob 1 i (wg1 i) (wf1 i) = -1 := by simp [Wob, WJ, J2, wf1, wg1]
@@ -6204,7 +6204,7 @@ lemma ell_wit1 (ε : Sign) : ellW (Wob 1) (sectorProj ε * stdBasisMatrix wf1 wg
     simp only [Finset.mem_singleton, Prod.mk.injEq]
     exact ⟨funext h1, funext h2⟩
 
-lemma ell_wit2 (ε : Sign) : ellW (Wob 2) (sectorProj ε * stdBasisMatrix wf2 wg2 1 * sectorProj ε) ≠ 0 := by
+lemma ell_wit2 (ε : Sign) : ellW (Wob 2) (sectorProj ε * Matrix.single wf2 wg2 1 * sectorProj ε) ≠ 0 := by
   rw [ell_PEP_support ε _ wf2 wg2 {(wf2, wg2)}]
   · rw [Finset.sum_singleton]
     have hv : ∏ i, Wob 2 i (wg2 i) (wf2 i) = -1 := by
@@ -6220,7 +6220,7 @@ lemma ell_wit2 (ε : Sign) : ellW (Wob 2) (sectorProj ε * stdBasisMatrix wf2 wg
     simp only [Finset.mem_singleton, Prod.mk.injEq]
     exact ⟨funext h1, funext h2⟩
 
-lemma ell_wit3 (ε : Sign) : ellW (Wob 3) (sectorProj ε * stdBasisMatrix wf3 wg3 1 * sectorProj ε) ≠ 0 := by
+lemma ell_wit3 (ε : Sign) : ellW (Wob 3) (sectorProj ε * Matrix.single wf3 wg3 1 * sectorProj ε) ≠ 0 := by
   have hne : (wf3, wg3) ≠ (wf3 ∘ Equiv.swap 1 2, wg3 ∘ Equiv.swap 1 2) := by
     intro h; have := congrFun (congrArg Prod.fst h) 1; revert this; decide
   rw [ell_PEP_support ε _ wf3 wg3 {(wf3, wg3), (wf3 ∘ Equiv.swap 1 2, wg3 ∘ Equiv.swap 1 2)}]
@@ -6269,13 +6269,13 @@ theorem walker_kept_not_divisible_walk_walkAll {N : ℕ} (ε : Sign) (hN : 1 ≤
       keptW (walkBeatW (classA .walkAll)) ρ ≠
       freshBeatW walkTravel walkTravel walkTravel (classA .walkAll) (Real.pi / 12) ρ := by
   obtain ⟨f, g, hfg⟩ : ∃ f g : Fin N → WalkMode,
-      ellW (Wob N) (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε) ≠ 0 := by
+      ellW (Wob N) (sectorProj ε * Matrix.single f g 1 * sectorProj ε) ≠ 0 := by
     obtain ⟨h1, h3⟩ := hN
     interval_cases N
     · exact ⟨_, _, ell_wit1 ε⟩
     · exact ⟨_, _, ell_wit2 ε⟩
     · exact ⟨_, _, ell_wit3 ε⟩
-  refine ⟨sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
+  refine ⟨sectorProj ε * Matrix.single f g 1 * sectorProj ε, PEP_idem ε f g, fun h => ?_⟩
   have e := congrArg (ellW (Wob N)) h
   rw [ell_kept_walkAll hN.1, ell_fresh_walkAll hN.1] at e
   exact hfg ((mul_eq_zero.1 e.symm).resolve_left (pow_ne_zero 3 kap_ne))
@@ -6347,11 +6347,11 @@ lemma hS5_flip {V : Type} [Fintype V] [DecidableEq V] (χ b : V → Bool) (s : V
     hS5 χ (Function.update b s (!b s)) = sg5 (χ s) * hS5 χ b := by
   unfold hS5
   rw [Fintype.prod_eq_mul_prod_compl s, Fintype.prod_eq_mul_prod_compl s (fun v => sg5 (χ v && b v))]
-  rw [Function.update_same]
+  rw [Function.update_self]
   have hrest : ∏ v ∈ ({s}ᶜ : Finset V), sg5 (χ v && Function.update b s (!b s) v) =
       ∏ v ∈ ({s}ᶜ : Finset V), sg5 (χ v && b v) := by
     refine Finset.prod_congr rfl fun v hv => ?_
-    rw [Function.update_noteq (by simpa using hv)]
+    rw [Function.update_of_ne (by simpa using hv)]
   rw [hrest, ← mul_assoc]
   congr 1
   cases χ s <;> cases b s <;> simp [sg5]
@@ -6417,12 +6417,12 @@ lemma onI5_apply (i : Fin N) (r : Matrix M M ℂ) (f g : Fin N → M) :
   · rw [Finset.prod_eq_single i]
     · simp
     · intro j _ hj
-      rw [Function.update_noteq hj, Matrix.one_apply, if_pos (h j hj)]
+      rw [Function.update_of_ne hj, Matrix.one_apply, if_pos (h j hj)]
     · intro h'; exact absurd (Finset.mem_univ _) h'
   · push_neg at h
     obtain ⟨j, hj, hne⟩ := h
     apply Finset.prod_eq_zero (Finset.mem_univ j)
-    rw [Function.update_noteq hj, Matrix.one_apply, if_neg hne]
+    rw [Function.update_of_ne hj, Matrix.one_apply, if_neg hne]
 
 lemma LES_siteReadOne (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) (i : Fin N) :
     LES (siteReadOne A θ site i) (fun χ => onI5 i (rG5 A θ (fun m => sg5 (χ (site m))))) := by
@@ -6445,12 +6445,12 @@ lemma LES_siteReadOne (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) (i : Fin 
       unfold siteReadOne
       dsimp only
       rw [← hs, if_pos (And.intro hfg (fun v _ => rfl)),
-        if_pos (And.intro hfg (fun v hv => Function.update_noteq hv _ _))]
+        if_pos (And.intro hfg (fun v hv => Function.update_of_ne hv _ _))]
       have hb1 : (Function.update b' s (!b' s) = b') ↔ False := by
         constructor
         · intro h; exact hne h.symm
         · intro h; exact h.elim
-      simp only [hb1, and_false, if_false, if_true, and_true, Function.update_same]
+      simp only [hb1, and_false, if_false, if_true, and_true, Function.update_self]
       have hb2 : ((!b' s) = b' s) ↔ False := by cases b' s <;> simp
       simp only [hb2, if_false, rG5, hffg]
       simp only [Prod.mk.injEq, hb1, hffg, and_true, and_false, if_false]
@@ -6463,14 +6463,14 @@ lemma LES_siteReadOne (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) (i : Fin 
       funext v
       by_cases hv : v = s
       · subst hv
-        rw [Function.update_same]
+        rw [Function.update_self]
         have : b (site (g i)) ≠ b' (site (g i)) := by
           intro h3; apply hb.1; funext w
           by_cases hw : w = site (g i)
           · rw [hw]; exact h3
           · exact h2 w hw
         cases hb' : b' (site (g i)) <;> cases hbb : b (site (g i)) <;> simp_all
-      · rw [Function.update_noteq hv]; exact h2 v hv
+      · rw [Function.update_of_ne hv]; exact h2 v hv
   · rw [if_neg hfg, zero_mul]
     refine Finset.sum_eq_zero fun b _ => ?_
     simp only [siteReadOne]
@@ -6496,7 +6496,7 @@ lemma list_prod_piT5 {α : Type} [Fintype α] [DecidableEq α] (r : Matrix α α
     refine congrArg piT (funext fun j => ?_)
     by_cases hj : j = i
     · subst hj; simp [hl.1]
-    · simp [Function.update_noteq hj, hj]
+    · simp [Function.update_of_ne hj, hj]
 
 lemma LES_siteFrameRead (A : Matrix M M ℂ) (θ : ℝ) (site : M → V) :
     LES (siteFrameRead A θ site : Matrix ((Fin N → M) × (V → Bool)) ((Fin N → M) × (V → Bool)) ℂ)
@@ -7274,7 +7274,7 @@ lemma sum_right5 {C : Type} [Fintype C] [DecidableEq C] {N : ℕ} (ε : Sign) (g
 
 lemma sum_PEP5 {C : Type} [Fintype C] [DecidableEq C] {N : ℕ} (ε : Sign) (f g : Fin N → C)
     (H : (Fin N → C) → (Fin N → C) → ℂ) :
-    ∑ u, ∑ v, (sectorProj ε * stdBasisMatrix f g 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) u v * H u v =
+    ∑ u, ∑ v, (sectorProj ε * Matrix.single f g 1 * sectorProj ε : Matrix (Fin N → C) (Fin N → C) ℂ) u v * H u v =
       ((N.factorial : ℂ)⁻¹) ^ 2 * ∑ π : Equiv.Perm (Fin N), ∑ σ : Equiv.Perm (Fin N),
         signC ε π * signC ε σ * H (relabel π f) (relabel σ g) := by
   simp only [PEP_apply]
@@ -7374,7 +7374,7 @@ lemma fact3_C : ((Nat.factorial 3 : ℕ) : ℂ) = 6 := by norm_num [Nat.factoria
 theorem site_walk_not_lone_walkAll2 (ε : Sign) :
     ∃ ρ : Matrix (Fin 2 → WalkMode) (Fin 2 → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptS (walkBeatS (classA .walkAll)) ρ ≠ loneCarriedS (classA .walkAll) ρ := by
-  refine ⟨sectorProj ε * stdBasisMatrix swf2 swg2 1 * sectorProj ε, PEP_idem ε _ _, fun h => ?_⟩
+  refine ⟨sectorProj ε * Matrix.single swf2 swg2 1 * sectorProj ε, PEP_idem ε _ _, fun h => ?_⟩
   have e := congrFun (congrFun h swx2) swy2
   rw [keptS_walkBeatS5, loneCarriedS_eq5, KP5_eq_W5] at e
   simp only [SP] at e
@@ -7452,7 +7452,7 @@ lemma signC_swap12 (ε : Sign) : signC ε (Equiv.swap (1 : Fin 3) 2) = (match ε
 lemma sum_tr05_PEP3 (ε : Sign) (m a b c d : WalkMode) (hma : m ≠ a) (hmb : m ≠ b) (hmc : m ≠ c) (hmd : m ≠ d)
     (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d)
     (H : (Fin 2 → WalkMode) → (Fin 2 → WalkMode) → ℂ) :
-    ∑ u, ∑ v, tr05 (n := 2) (sectorProj ε * stdBasisMatrix ![m, a, b] ![m, c, d] 1 * sectorProj ε :
+    ∑ u, ∑ v, tr05 (n := 2) (sectorProj ε * Matrix.single ![m, a, b] ![m, c, d] 1 * sectorProj ε :
       Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ) u v * H u v =
       (36 : ℂ)⁻¹ * (H ![a, b] ![c, d] + signC ε (Equiv.swap (0 : Fin 2) 1) * H ![a, b] ![d, c] +
         signC ε (Equiv.swap (0 : Fin 2) 1) * H ![b, a] ![c, d] + H ![b, a] ![d, c]) := by
@@ -7474,7 +7474,7 @@ theorem site_walk_not_lone_walkAll3 (ε : Sign) :
     ∃ ρ : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ, sectorProj ε * ρ * sectorProj ε = ρ ∧
       keptS (walkBeatS (classA .walkAll)) ρ ≠ loneCarriedS (classA .walkAll) ρ := by
   obtain ⟨n1, n2, n3, n4, n5, n6, n7, n8⟩ := pairs3_ne
-  refine ⟨sectorProj ε * stdBasisMatrix ![(2, 0), (0, 0), (0, 1)] ![(2, 0), (1, 0), (1, 1)] 1 * sectorProj ε,
+  refine ⟨sectorProj ε * Matrix.single ![(2, 0), (0, 0), (0, 1)] ![(2, 0), (1, 0), (1, 1)] 1 * sectorProj ε,
     PEP_idem ε _ _, fun h => ?_⟩
   have h' := congrArg (tr05 (n := 2)) h
   rw [keptS_walkBeatS5, loneCarriedS_eq5, tr05_KP5 _ _ (fun χ a b => colU5_uS5 χ a b),
@@ -7502,20 +7502,20 @@ theorem site_walk_not_lone_walkAll3 (ε : Sign) :
 
 /-- A map on states of `N` occupants is given entry by entry by its values on matrix units. -/
 def LinRep5 {N : ℕ} (Φ : Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ → Matrix (Fin N → WalkMode) (Fin N → WalkMode) ℂ) :
-    Prop := ∀ σ x y, Φ σ x y = ∑ u, ∑ v, σ u v * Φ (stdBasisMatrix u v 1) x y
+    Prop := ∀ σ x y, Φ σ x y = ∑ u, ∑ v, σ u v * Φ (Matrix.single u v 1) x y
 
 lemma KP5_std {N : ℕ} (w : ℂ) (u : (Fin 3 → Bool) → Matrix WalkMode WalkMode ℂ) (f g : Fin N → WalkMode) (c : ℂ)
     (x y : Fin N → WalkMode) :
-    KP5 w u (stdBasisMatrix f g c) x y = c * (w * ∑ χ, (∏ i, u χ (x i) (f i)) * star (∏ i, u χ (y i) (g i))) := by
+    KP5 w u (Matrix.single f g c) x y = c * (w * ∑ χ, (∏ i, u χ (x i) (f i)) * star (∏ i, u χ (y i) (g i))) := by
   unfold KP5
   rw [Finset.sum_eq_single f]
   · rw [Finset.sum_eq_single g]
-    · simp [stdBasisMatrix]
-    · intro b _ hb; simp [stdBasisMatrix, Ne.symm hb]
+    · simp [Matrix.single]
+    · intro b _ hb; simp [Matrix.single, Ne.symm hb]
     · intro h; exact absurd (Finset.mem_univ _) h
   · intro b _ hb
     refine Finset.sum_eq_zero fun v _ => ?_
-    simp [stdBasisMatrix, Ne.symm hb]
+    simp [Matrix.single, Ne.symm hb]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 lemma LinRep5_KP5 {N : ℕ} (w : ℂ) (u : (Fin 3 → Bool) → Matrix WalkMode WalkMode ℂ) :
@@ -7537,16 +7537,16 @@ lemma LinRep5_comp {N : ℕ} {Φ Ψ : Matrix (Fin N → WalkMode) (Fin N → Wal
     (hΦ : LinRep5 Φ) (hΨ : LinRep5 Ψ) : LinRep5 (fun σ => Ψ (Φ σ)) := by
   intro σ x y
   dsimp only
-  calc Ψ (Φ σ) x y = ∑ u', ∑ v', Φ σ u' v' * Ψ (stdBasisMatrix u' v' 1) x y := hΨ _ x y
-    _ = ∑ u', ∑ v', ∑ u, ∑ v, σ u v * Φ (stdBasisMatrix u v 1) u' v' * Ψ (stdBasisMatrix u' v' 1) x y := by
+  calc Ψ (Φ σ) x y = ∑ u', ∑ v', Φ σ u' v' * Ψ (Matrix.single u' v' 1) x y := hΨ _ x y
+    _ = ∑ u', ∑ v', ∑ u, ∑ v, σ u v * Φ (Matrix.single u v 1) u' v' * Ψ (Matrix.single u' v' 1) x y := by
         refine Finset.sum_congr rfl fun u' _ => Finset.sum_congr rfl fun v' _ => ?_
         rw [hΦ σ u' v', Finset.sum_mul]
         exact Finset.sum_congr rfl fun u _ => by rw [Finset.sum_mul]
-    _ = ∑ u, ∑ v, ∑ u', ∑ v', σ u v * Φ (stdBasisMatrix u v 1) u' v' * Ψ (stdBasisMatrix u' v' 1) x y :=
+    _ = ∑ u, ∑ v, ∑ u', ∑ v', σ u v * Φ (Matrix.single u v 1) u' v' * Ψ (Matrix.single u' v' 1) x y :=
         sum_swap4 _
-    _ = ∑ u, ∑ v, σ u v * Ψ (Φ (stdBasisMatrix u v 1)) x y := by
+    _ = ∑ u, ∑ v, σ u v * Ψ (Φ (Matrix.single u v 1)) x y := by
         refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
-        rw [hΨ (Φ (stdBasisMatrix u v 1)) x y, Finset.mul_sum]
+        rw [hΨ (Φ (Matrix.single u v 1)) x y, Finset.mul_sum]
         refine Finset.sum_congr rfl fun u' _ => ?_
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun v' _ => by ring
@@ -7567,8 +7567,8 @@ lemma vec1_eq_iff {α : Type} (p : α) (x : Fin 1 → α) : (![p] = x) ↔ p = x
   · intro h; funext i; fin_cases i; exact h
 
 lemma frame_E5 (a b : WalkMode) (c : ℂ) (hab : (walkTravel a).1 ≠ (walkTravel b).1) :
-    KP5 (N := 1) (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (stdBasisMatrix ![a] ![b] c) =
-      stdBasisMatrix ![walkTravel a] ![walkTravel b] (c * ((Real.cos (Real.pi / 12) : ℝ) : ℂ) ^ 2) := by
+    KP5 (N := 1) (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (Matrix.single ![a] ![b] c) =
+      Matrix.single ![walkTravel a] ![walkTravel b] (c * ((Real.cos (Real.pi / 12) : ℝ) : ℂ) ^ 2) := by
   ext x y
   rw [KP5_std]
   simp only [Fin.prod_univ_one, Matrix.cons_val_zero, fS5, mul_Tm5]
@@ -7597,7 +7597,7 @@ lemma frame_E5 (a b : WalkMode) (c : ℂ) (hab : (walkTravel a).1 ≠ (walkTrave
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, hs1, hs2, hs12, mul_zero, sub_zero,
     add_zero]
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin,
-    nsmul_eq_mul, stdBasisMatrix, Matrix.of_apply, vec1_eq_iff]
+    nsmul_eq_mul, Matrix.single, Matrix.of_apply, vec1_eq_iff]
   by_cases hx : walkTravel a = x 0 <;> by_cases hy : walkTravel b = y 0
   · simp only [hx, hy, if_true, and_self]
     push_cast; ring
@@ -7606,7 +7606,7 @@ lemma frame_E5 (a b : WalkMode) (c : ℂ) (hab : (walkTravel a).1 ≠ (walkTrave
   · simp [hx, Ne.symm hx]
 
 lemma frame_E5_zero (a b x y : WalkMode) (c : ℂ) (hx : x.1 ≠ (walkTravel a).1) :
-    KP5 (N := 1) (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (stdBasisMatrix ![a] ![b] c) ![x] ![y] = 0 := by
+    KP5 (N := 1) (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (Matrix.single ![a] ![b] c) ![x] ![y] = 0 := by
   rw [KP5_std]
   simp only [Fin.prod_univ_one, Matrix.cons_val_zero, fS5, mul_Tm5, rG5_walkAll]
   have h1 : x ≠ walkTravel a := fun h => hx (by rw [h])
@@ -7617,7 +7617,7 @@ lemma frame_E5_zero (a b x y : WalkMode) (c : ℂ) (hx : x.1 ≠ (walkTravel a).
 
 lemma fresh1_zero5 :
     KP5 (N := 1) (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll))
-      (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (stdBasisMatrix ![(0, 0)] ![(0, 1)] 1))) ![(1, 1)] ![(2, 0)] = 0 := by
+      (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (Matrix.single ![(0, 0)] ![(0, 1)] 1))) ![(1, 1)] ![(2, 0)] = 0 := by
   rw [frame_E5 _ _ _ (by decide), wt00, wt01, frame_E5 _ _ _ (by decide), wt10, wt21]
   exact frame_E5_zero _ _ _ _ _ (by decide)
 
@@ -7633,7 +7633,7 @@ lemma fresh_lin5 {N : ℕ} (σ : Matrix (Fin N → WalkMode) (Fin N → WalkMode
     KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll))
       (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) σ)) x y = ∑ u, ∑ v, σ u v *
       KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll))
-        (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (stdBasisMatrix u v 1))) x y :=
+        (KP5 (8 : ℂ)⁻¹ (fS5 (classA .walkAll)) (Matrix.single u v 1))) x y :=
   LinRep5_fresh σ x y
 
 lemma tail2 {α : Type} (a b : α) : Fin.tail (![a, b] : Fin 2 → α) = ![b] := by funext i; fin_cases i; rfl
@@ -7648,13 +7648,13 @@ lemma sum_perm1 (F : Equiv.Perm (Fin 1) → ℂ) : ∑ π, F π = F 1 := by
   rw [Fintype.sum_unique]; congr 1
 
 lemma wit2_N1 (ε : Sign) (H : (Fin 1 → WalkMode) → (Fin 1 → WalkMode) → ℂ) :
-    ∑ u, ∑ v, (sectorProj ε * stdBasisMatrix ![((0 : Fin 3), (0 : Fin 2))] ![((0 : Fin 3), (1 : Fin 2))] 1 *
+    ∑ u, ∑ v, (sectorProj ε * Matrix.single ![((0 : Fin 3), (0 : Fin 2))] ![((0 : Fin 3), (1 : Fin 2))] 1 *
       sectorProj ε : Matrix (Fin 1 → WalkMode) (Fin 1 → WalkMode) ℂ) u v * H u v = H ![(0, 0)] ![(0, 1)] := by
   rw [sum_PEP5, sum_perm1, sum_perm1, relabel_one5, relabel_one5, signC_one5]
   simp [Nat.factorial]
 
 lemma wit2_N2 (ε : Sign) (H : (Fin 1 → WalkMode) → (Fin 1 → WalkMode) → ℂ) :
-    ∑ u, ∑ v, tr05 (n := 1) (sectorProj ε * stdBasisMatrix ![((2 : Fin 3), (0 : Fin 2)), (0, 0)] ![(2, 0), (0, 1)] 1 *
+    ∑ u, ∑ v, tr05 (n := 1) (sectorProj ε * Matrix.single ![((2 : Fin 3), (0 : Fin 2)), (0, 0)] ![(2, 0), (0, 1)] 1 *
       sectorProj ε : Matrix (Fin 2 → WalkMode) (Fin 2 → WalkMode) ℂ) u v * H u v = (4 : ℂ)⁻¹ * H ![(0, 0)] ![(0, 1)] := by
   rw [sum_tr05_2, sum_PEP5]
   simp only [sum_perm2, relabel_one5, relabel_swap5, tail2, Matrix.cons_val_zero, fact2_C, signC_one5]
@@ -7662,7 +7662,7 @@ lemma wit2_N2 (ε : Sign) (H : (Fin 1 → WalkMode) → (Fin 1 → WalkMode) →
   ring
 
 lemma wit2_N3 (ε : Sign) (H : (Fin 1 → WalkMode) → (Fin 1 → WalkMode) → ℂ) :
-    ∑ u, ∑ v, tr05 (n := 1) (tr05 (n := 2) (sectorProj ε * stdBasisMatrix ![((2 : Fin 3), (0 : Fin 2)), (1, 1), (0, 0)]
+    ∑ u, ∑ v, tr05 (n := 1) (tr05 (n := 2) (sectorProj ε * Matrix.single ![((2 : Fin 3), (0 : Fin 2)), (1, 1), (0, 0)]
       ![(2, 0), (1, 1), (0, 1)] 1 * sectorProj ε : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ)) u v * H u v =
       (18 : ℂ)⁻¹ * H ![(0, 0)] ![(0, 1)] := by
   rw [sum_tr05_2, sum_tr05_3, sum_PEP5]
@@ -7951,8 +7951,8 @@ def kJ5 : Sign → ℝ
 
 /-- The GHZ-like pair: `κ P (|f⟩ + c |h⟩)(⟨f| + c ⟨h|) P`, `c = ±1`. -/
 def rhoJ5 (ε : Sign) (c : ℂ) : Matrix (Fin 3 → WalkMode) (Fin 3 → WalkMode) ℂ :=
-  ((kJ5 ε : ℝ) : ℂ) • (sectorProj ε * (stdBasisMatrix (fJ5 ε) (fJ5 ε) 1 + c • stdBasisMatrix (fJ5 ε) (hJ5 ε) 1 +
-    c • stdBasisMatrix (hJ5 ε) (fJ5 ε) 1 + stdBasisMatrix (hJ5 ε) (hJ5 ε) 1) * sectorProj ε)
+  ((kJ5 ε : ℝ) : ℂ) • (sectorProj ε * (Matrix.single (fJ5 ε) (fJ5 ε) 1 + c • Matrix.single (fJ5 ε) (hJ5 ε) 1 +
+    c • Matrix.single (hJ5 ε) (fJ5 ε) 1 + Matrix.single (hJ5 ε) (hJ5 ε) 1) * sectorProj ε)
 
 local notation "PJ" => (sectorProj (C := WalkMode) (N := 3))
 
@@ -8037,8 +8037,8 @@ lemma rhoJ5_sector (ε : Sign) (c : ℂ) : PJ ε * rhoJ5 ε c * PJ ε = rhoJ5 ε
   rw [Matrix.mul_assoc _ (sectorProj ε) (sectorProj ε), sectorProj_idem_aux]
 
 lemma std5 {ι : Type} [DecidableEq ι] (i j a b : ι) (c : ℂ) :
-    stdBasisMatrix i j c a b = if a = i ∧ b = j then c else 0 := by
-  unfold stdBasisMatrix
+    Matrix.single i j c a b = if a = i ∧ b = j then c else 0 := by
+  unfold Matrix.single
   simp only [Matrix.of_apply]
   by_cases h1 : a = i <;> by_cases h2 : b = j
   · simp [h1, h2]
@@ -8052,8 +8052,8 @@ lemma rhoJ5_psd (ε : Sign) (c : ℂ) (hc : star c = c) (hc2 : c * c = 1) : (rho
     exact absurd this (by norm_num)
   have hhf : hJ5 ε ≠ fJ5 ε := Ne.symm hfh
   let w : Matrix (Fin 3 → WalkMode) Unit ℂ := fun u _ => (if u = fJ5 ε then 1 else 0) + c * (if u = hJ5 ε then 1 else 0)
-  have hM : stdBasisMatrix (fJ5 ε) (fJ5 ε) 1 + c • stdBasisMatrix (fJ5 ε) (hJ5 ε) 1 +
-      c • stdBasisMatrix (hJ5 ε) (fJ5 ε) 1 + stdBasisMatrix (hJ5 ε) (hJ5 ε) 1 = w * wᴴ := by
+  have hM : Matrix.single (fJ5 ε) (fJ5 ε) 1 + c • Matrix.single (fJ5 ε) (hJ5 ε) 1 +
+      c • Matrix.single (hJ5 ε) (fJ5 ε) 1 + Matrix.single (hJ5 ε) (hJ5 ε) 1 = w * wᴴ := by
     ext u v
     simp only [w, Matrix.mul_apply, Matrix.conjTranspose_apply, Fintype.sum_unique, Matrix.add_apply,
       Matrix.smul_apply, std5, smul_eq_mul, star_add, star_mul', star_ite0, star_one, star_zero, hc]
@@ -8318,7 +8318,7 @@ theorem walker_kept_not_divisible_minus_two (a : M → ℝ) (ha : ∀ m, a m = 1
   have hPg : (sectorProj Sign.minus : Matrix (Fin 2 → M) (Fin 2 → M) ℂ) ![mm, mp] ![mm, mp] ≠ 0 := by
     apply sectorProj_minus_diag
     intro i j h; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
-  refine ⟨sectorProj Sign.minus * stdBasisMatrix ![mp, mm] ![mm, mp] 1 * sectorProj Sign.minus,
+  refine ⟨sectorProj Sign.minus * Matrix.single ![mp, mm] ![mm, mp] 1 * sectorProj Sign.minus,
     PEP_idem _ _ _, ?_⟩
   rw [keptW_still a ha, freshW_still a ha]
   intro h
@@ -8358,7 +8358,7 @@ theorem walker_kept_not_divisible_minus_three (a : M → ℝ) (ha : ∀ m, a m =
   have hPg : (sectorProj Sign.minus : Matrix (Fin 3 → M) (Fin 3 → M) ℂ) ![mm, mp, m3] ![mm, mp, m3] ≠ 0 := by
     apply sectorProj_minus_diag
     intro i j h; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
-  refine ⟨sectorProj Sign.minus * stdBasisMatrix ![mp, mm, m3] ![mm, mp, m3] 1 * sectorProj Sign.minus,
+  refine ⟨sectorProj Sign.minus * Matrix.single ![mp, mm, m3] ![mm, mp, m3] 1 * sectorProj Sign.minus,
     PEP_idem _ _ _, ?_⟩
   rw [keptW_still a ha, freshW_still a ha]
   intro h
@@ -8411,7 +8411,7 @@ def walkerFineG : Fin 2 → Fin 2 := ![1, 0]
 
 /-- The one state of the minus sector at the fine cell, N = 2: `(|+-> - |-+>)(<+-| - <-+|) / 2`. -/
 noncomputable def walkerFineRho : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ :=
-  (2 : ℂ) • (sectorProj Sign.minus * stdBasisMatrix walkerFineF walkerFineF 1 * sectorProj Sign.minus)
+  (2 : ℂ) • (sectorProj Sign.minus * Matrix.single walkerFineF walkerFineF 1 * sectorProj Sign.minus)
 
 lemma walkerFine_Pff : (sectorProj Sign.minus : Matrix (Fin 2 → Fin 2) (Fin 2 → Fin 2) ℂ) walkerFineF walkerFineF
     = 1 / 2 := by

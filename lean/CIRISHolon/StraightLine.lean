@@ -122,11 +122,12 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Dynamics.PeriodicPts
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Dynamics.PeriodicPts.Defs
+import Mathlib.Dynamics.PeriodicPts.Lemmas
 import Mathlib.Tactic
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import CIRISHolon.Object
 import CIRISHolon.Locks
 import CIRISHolon.OffsetWalk
@@ -798,18 +799,18 @@ theorem adjSigma_sq (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) : adjSigma p ^ 2 = 4
 
 /-- (a) `uᵀ v = 1`. -/
 theorem adj_uv (p : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) :
-    Matrix.dotProduct (adjU p) (adjV p) = 1 := by
+    dotProduct (adjU p) (adjV p) = 1 := by
   have hs := adjSigma_sq p h0 h1
-  simp only [Matrix.dotProduct, Fin.sum_univ_three, adjU, adjV, Matrix.cons_val_zero,
+  simp only [dotProduct, Fin.sum_univ_three, adjU, adjV, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
   linear_combination hs
 
 /-- `v uᵀ` is idempotent when `uᵀ v = 1`. -/
 theorem vecMulVec_mul_self {n : ℕ} (v u : Fin n → ℝ) :
-    Matrix.vecMulVec v u * Matrix.vecMulVec v u = Matrix.dotProduct u v • Matrix.vecMulVec v u := by
+    Matrix.vecMulVec v u * Matrix.vecMulVec v u = dotProduct u v • Matrix.vecMulVec v u := by
   ext i j
   simp only [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.dotProduct, Finset.sum_mul]
+    dotProduct, Finset.sum_mul]
   exact Finset.sum_congr rfl (fun k _ => by ring)
 
 /-- (a) The reads compose: `R(λ) R(μ) = R(λ + μ)`, and `R(0) = 1`. -/
@@ -836,25 +837,27 @@ theorem adj_Gv (p : ℝ) : adjG.mulVec (adjV p) = (2 : ℝ) • adjU p := by
 /-- (b) `R(λ)` is `G`-self-adjoint: `Rᵀ G = G R`. -/
 theorem adjR_self_adjoint (p l : ℝ) : Matrix.transpose (adjR p l) * adjG = adjG * adjR p l := by
   ext i j
+  simp only [adjR, Matrix.transpose_apply, Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply,
+    Matrix.vecMulVec_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [adjR, adjG, adjV, adjU, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal,
-      Matrix.one_apply, Matrix.vecMulVec_apply] <;> ring
+    simp [adjG, adjV, adjU, Fin.sum_univ_three, Matrix.diagonal,
+      Matrix.one_apply] <;> ring
 
 /-- (d) The count `t(y) = A + B` is kept by every read. -/
 theorem adjR_keeps_count (p l : ℝ) (y : Fin 3 → ℝ) :
     (adjR p l).mulVec y 0 + (adjR p l).mulVec y 1 = y 0 + y 1 := by
-  simp [adjR, adjV, adjU, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_three,
+  simp [adjR, adjV, adjU, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
     Matrix.add_apply, Matrix.one_apply, Matrix.vecMulVec_apply]
   ring
 
 /-- (d) The read fixes every `y` with `uᵀ y = 0`, in particular `y = 0`. -/
-theorem adjR_fixes (p l : ℝ) (y : Fin 3 → ℝ) (hy : Matrix.dotProduct (adjU p) y = 0) :
+theorem adjR_fixes (p l : ℝ) (y : Fin 3 → ℝ) (hy : dotProduct (adjU p) y = 0) :
     (adjR p l).mulVec y = y := by
   have hM : (Matrix.vecMulVec (adjV p) (adjU p)).mulVec y
-      = fun i => adjV p i * Matrix.dotProduct (adjU p) y := by
+      = fun i => adjV p i * dotProduct (adjU p) y := by
     ext i
-    simp [Matrix.mulVec, Matrix.vecMulVec_apply, Matrix.dotProduct, Finset.mul_sum, mul_assoc]
-  rw [adjR, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec_assoc, hM, hy]
+    simp [Matrix.mulVec, Matrix.vecMulVec_apply, dotProduct, Finset.mul_sum, mul_assoc]
+  rw [adjR, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec, hM, hy]
   ext i
   simp
 
@@ -1616,7 +1619,7 @@ theorem walk_speed_le_one (k : Axis → ℝ)
         + (1 - c2 ^ 2) * (c0 * c1) ^ 2 := by
     rw [← s0, ← s1, ← s2]; ring
   rw [hsame] at hb
-  rw [div_add_div_same, div_add_div_same]
+  rw [← add_div, ← add_div]
   exact hb
 
 /-- **The modes of period 4 (paper 2, Prop. speeds (c) and t:rest).** Where one

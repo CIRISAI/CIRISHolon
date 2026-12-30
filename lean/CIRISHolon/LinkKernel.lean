@@ -471,7 +471,7 @@ theorem wholeR_sum {α : Type} (s : Finset α) (f : α → ℝ) (h : ∀ i ∈ s
   classical
   induction s using Finset.induction_on with
   | empty => simpa using wholeR_zero
-  | insert hi ih =>
+  | insert _ _ hi ih =>
     rw [Finset.sum_insert hi]
     exact wholeR_add (h _ (Finset.mem_insert_self _ _))
       (ih fun i hi' => h i (Finset.mem_insert_of_mem hi'))
@@ -480,7 +480,7 @@ theorem wholeR_sum {α : Type} (s : Finset α) (f : α → ℝ) (h : ∀ i ∈ s
 theorem wholeR_norm_sq {z : ℂ} (hz : Whole z) : WholeR (‖z‖ ^ 2) := by
   obtain ⟨m, n, rfl⟩ := hz
   refine ⟨m ^ 2 + n ^ 2, ?_⟩
-  rw [Complex.norm_eq_abs, Complex.sq_abs]
+  rw [Complex.sq_norm]
   have h : ((m : ℂ) + (n : ℂ) * Complex.I) = (((m : ℝ) : ℂ) + ((n : ℝ) : ℂ) * Complex.I) := by
     push_cast
     ring
@@ -696,7 +696,7 @@ theorem I_zpow_four : Complex.I ^ (4 : ℤ) = 1 := by
   exact_mod_cast h
 
 theorem I_zpow_mod (k : ℤ) : Complex.I ^ k = Complex.I ^ (k % 4) := by
-  conv_lhs => rw [← Int.emod_add_ediv k 4]
+  conv_lhs => rw [← Int.emod_add_mul_ediv k 4]
   rw [zpow_add₀ Complex.I_ne_zero, zpow_mul, I_zpow_four, one_zpow, mul_one]
 
 /-- **`i^m = 1` exactly when 4 divides `m`.** -/
@@ -744,7 +744,7 @@ theorem quarter_ramp_only (L : ℤ) (k : Axis → ℤ)
   have h0 := h (fun _ => v) (fun _ _ => rfl) a (fun _ => 0)
   have h1 : quarter.act (ramp k (move a L (fun _ => 0))) v = quarter.act (ramp k (fun _ => 0)) v := h0
   rw [ramp_move, quarter_act, quarter_act, zpow_add₀ Complex.I_ne_zero, smul_eq_mul] at h1
-  have h2 := congrFun h1 0
+  have h2 := congrArg (fun u : C2 => u 0) h1
   simp only [PiLp.smul_apply, smul_eq_mul, hv, mul_one] at h2
   have h3 : Complex.I ^ ramp k (fun _ => 0) ≠ 0 := zpow_ne_zero _ Complex.I_ne_zero
   have h4 : Complex.I ^ (L * k a) = 1 := by
@@ -767,7 +767,7 @@ theorem quarter_turns_nothing_only (L : ℤ) (k : Axis → ℤ) (h : ∀ a (v : 
   have hv : v 0 = 1 := by simp [v]
   have h1 := h a v
   rw [quarter_act, smul_eq_mul] at h1
-  have h2 := congrFun h1 0
+  have h2 := congrArg (fun u : C2 => u 0) h1
   simp only [PiLp.smul_apply, smul_eq_mul, hv, mul_one] at h2
   exact (I_zpow_eq_one_iff (L * k a)).mp h2
 
@@ -956,7 +956,7 @@ theorem words_turn_nothing_iff {ι : Type} (q : ι → ℤ) (L : ℤ) (k : Axis 
     have he : e 0 = 1 := by simp [e]
     have h1 := congrFun (h a (fun _ => e)) w
     have h2 : (Complex.I ^ (q w * (L * k a))) • e = e := h1
-    have h3 := congrFun h2 0
+    have h3 := congrArg (fun u : C2 => u 0) h2
     simp only [PiLp.smul_apply, smul_eq_mul, he, mul_one] at h3
     exact (I_zpow_eq_one_iff _).mp h3
   · intro h a v
@@ -1089,9 +1089,10 @@ theorem side_six_returns_one : returnsAt 6 C2 1 (torusRun pauli quarter 6 (fun _
   have h1 : (torusRun pauli quarter 6 (fun _ => 1) [⟨2, 6⟩] ⟨fun _ => e₀, fun _ _ => rfl⟩).1 (fun _ => 0)
       = e₀ :=
     congrFun (congrArg Subtype.val (congrFun h ⟨fun _ => e₀, fun _ _ => rfl⟩)) (fun _ => 0)
-  rw [torus_side_hop_neg pauli quarter 6 6 (by norm_num) (fun _ => 1) 2 hact] at h1
-  have h2 : -e₀ = e₀ := h1
-  have h3 := congrFun h2 0
+  have h2 : -e₀ = e₀ :=
+    (torus_side_hop_neg pauli quarter 6 6 (by norm_num) (fun _ => 1) 2 hact
+      ⟨fun _ => e₀, fun _ _ => rfl⟩ (fun _ => 0)).symm.trans h1
+  have h3 := congrArg (fun u : C2 => u 0) h2
   simp only [PiLp.neg_apply, e₀_zero] at h3
   norm_num at h3
 
@@ -1191,10 +1192,10 @@ theorem gate_six_returns_one :
   have h1 : (torusRun (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => 3) 6 (fun _ => 1) [⟨2, 6⟩]
       ⟨fun _ _ => e₀, fun _ _ => rfl⟩).1 (fun _ => 0) = fun _ => e₀ :=
     congrFun (congrArg Subtype.val (congrFun h ⟨fun _ _ => e₀, fun _ _ => rfl⟩)) (fun _ => 0)
-  rw [torus_side_hop_neg (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => 3) 6 6 (by norm_num)
-    (fun _ => 1) 2 hact] at h1
-  have h2 : -(fun _ : Unit => e₀) = fun _ : Unit => e₀ := h1
-  have h3 := congrFun (congrFun h2 ()) 0
+  have h2 : -(fun _ : Unit => e₀) = fun _ : Unit => e₀ :=
+    (torus_side_hop_neg (wordSpin Unit pauli) (wordCharge pauli quarter fun _ => 3) 6 6 (by norm_num)
+      (fun _ => 1) 2 hact ⟨fun _ _ => e₀, fun _ _ => rfl⟩ (fun _ => 0)).symm.trans h1
+  have h3 := congrArg (fun u : C2 => u 0) (congrFun h2 ())
   simp only [Pi.neg_apply, PiLp.neg_apply, e₀_zero] at h3
   norm_num at h3
 
@@ -1364,9 +1365,9 @@ theorem gate_round_differs :
     have h' : (torusRun (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) 6 (gateLink 1) gateRound
         ⟨fun _ _ => e₀, fun _ _ => rfl⟩).1 (fun _ => 0) = fun _ => e₀ :=
       congrFun (congrArg Subtype.val (congrFun h ⟨fun _ _ => e₀, fun _ _ => rfl⟩)) (fun _ => 0)
-    rw [gate_round_one] at h'
-    have h2 : -(fun _ : Bool => e₀) = fun _ : Bool => e₀ := h'
-    have h3 := congrFun (congrFun h2 true) 0
+    have h2 : -(fun _ : Bool => e₀) = fun _ : Bool => e₀ :=
+      (gate_round_one ⟨fun _ _ => e₀, fun _ _ => rfl⟩ (fun _ => 0)).symm.trans h'
+    have h3 := congrArg (fun u : C2 => u 0) (congrFun h2 true)
     simp only [Pi.neg_apply, PiLp.neg_apply, e₀_zero] at h3
     norm_num at h3
   rw [h1, h0]
@@ -1451,8 +1452,10 @@ theorem gateStored_eq (k : ℤ) (ψ : Torus 6 (Bool → C2)) (x : Site) :
     funext w
     show (Complex.I ^ (gateCharges w • g)) • (z • v w) = z • ((Complex.I ^ (gateCharges w • g)) • v w)
     exact smul_comm _ _ _
-  exact three_stored_steps (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) hup hdn hact
-    (uniform (gateLink k)) 0 2 ψ.1 x
+  unfold gateStored
+  refine (three_stored_steps (wordSpin Bool pauli) (wordCharge pauli quarter gateCharges) hup hdn hact
+    (uniform (gateLink k)) 0 2 ψ.1 x).trans ?_
+  simp only [torusRun, gateRound, linkRun_cons, linkRun_nil]
 
 /-- **With no link the two fields' stored numbers come back as 8 times the start**, at every site and from every
     start (`engine/kernel/briefs/CHARGE.md`, script `round`). -/
@@ -1488,11 +1491,11 @@ theorem e₀_one : e₀ 1 = 0 := by simp [e₀]
 /-- Two values of `C^2` with the same two places are one value. -/
 theorem C2_ext (v w : C2) (h0 : v 0 = w 0) (h1 : v 1 = w 1) : v = w := by
   have h : ∀ i : Fin 2, v i = w i := Fin.forall_fin_two.2 ⟨h0, h1⟩
-  exact funext h
+  exact PiLp.ext h
 
 theorem e₀_ne : e₀ ≠ 0 := by
   intro h
-  have h1 : e₀ 0 = (0 : C2) 0 := congrFun h 0
+  have h1 : e₀ 0 = (0 : C2) 0 := congrArg (fun u : C2 => u 0) h
   rw [e₀_zero] at h1
   have h2 : (1 : ℂ) = 0 := h1
   exact one_ne_zero h2
@@ -1545,7 +1548,8 @@ theorem side_hop_phase (n : ℕ) (θ : Axis → ℝ) (ψ : Torus (n : ℤ) C2) (
   have c1 : phaseKernel.act (-(n • θ 2)) (ψ.1 x) 1
       = Complex.exp (((-(n • θ 2) : ℝ) : ℂ) * Complex.I) * ψ.1 x 1 := by
     rfl
-  exact ⟨((congrFun hT 0).trans e0).trans c0, ((congrFun hT 1).trans e1).trans c1⟩
+  exact ⟨((congrArg (fun u : C2 => u 0) hT).trans e0).trans c0,
+    ((congrArg (fun u : C2 => u 1) hT).trans e1).trans c1⟩
 
 /-- The field of `e₀` is on the level `exp(i n θ)`. -/
 theorem side_hop_e₀ (n : ℕ) (θ : Axis → ℝ) :
@@ -1577,9 +1581,9 @@ theorem side_level_re (n : ℕ) (θ : Axis → ℝ) (μ : ℂ) (ψ : Torus (n : 
   have l0 : (μ • ψ.1 x) 0 = μ * ψ.1 x 0 := rfl
   have l1 : (μ • ψ.1 x) 1 = μ * ψ.1 x 1 := rfl
   have h0 : Complex.exp (((n • θ 2 : ℝ) : ℂ) * Complex.I) * ψ.1 x 0 = μ * ψ.1 x 0 :=
-    ((side_hop_phase n θ ψ x).1.symm.trans (congrFun hlev 0)).trans l0
+    ((side_hop_phase n θ ψ x).1.symm.trans (congrArg (fun u : C2 => u 0) hlev)).trans l0
   have h1 : Complex.exp (((-(n • θ 2) : ℝ) : ℂ) * Complex.I) * ψ.1 x 1 = μ * ψ.1 x 1 :=
-    ((side_hop_phase n θ ψ x).2.symm.trans (congrFun hlev 1)).trans l1
+    ((side_hop_phase n θ ψ x).2.symm.trans (congrArg (fun u : C2 => u 1) hlev)).trans l1
   by_cases hc : ψ.1 x 0 = 0
   · have hc1 : ψ.1 x 1 ≠ 0 := by
       intro h
@@ -1626,7 +1630,7 @@ theorem cos_twist_d1 (L : ℤ) :
   funext t
   have h : HasDerivAt (fun t : ℝ => Real.cos ((L : ℝ) * t)) (-Real.sin ((L : ℝ) * t) * (L : ℝ)) t := by
     have := (Real.hasDerivAt_cos ((L : ℝ) * t)).comp t ((hasDerivAt_id t).const_mul (L : ℝ))
-    simpa using this
+    simpa [Function.comp_def] using this
   rw [h.deriv]
   ring
 
@@ -1638,7 +1642,7 @@ theorem cos_twist_d2 (L : ℤ) :
       (-((L : ℝ) * (Real.cos ((L : ℝ) * t) * (L : ℝ)))) t := by
     have := ((Real.hasDerivAt_sin ((L : ℝ) * t)).comp t ((hasDerivAt_id t).const_mul (L : ℝ))).const_mul
       (L : ℝ)
-    simpa using this.neg
+    simpa using this.fun_neg
   rw [h.deriv]
   ring
 
@@ -1687,7 +1691,7 @@ theorem side_six_hop_place (k : ℤ) (ψ : Torus 6 C2) (x : Site) :
     rw [PiLp.add_apply, a1, b3, add_zero]
   have e1 : quarter.act (6 * k) (ψ.1 x) 0 = Complex.I ^ (6 * k) * ψ.1 x 0 := by
     rfl
-  exact ((congrFun hT 0).trans e0).trans e1
+  exact ((congrArg (fun u : C2 => u 0) hT).trans e0).trans e1
 
 /-- **The return read on the walk of one hop of side 6 is the period's condition**, at every number of quarter
     turns: the walk is back at its start after one pass exactly when 4 divides `6 k`. `side_six_returns_zero`,
@@ -1702,7 +1706,8 @@ theorem side_six_returns_iff (k : ℤ) :
       rw [if_neg hne] at h
       exact zero_ne_one h
     have h1 : (torusRun pauli quarter 6 (fun _ => k) [⟨2, 6⟩] (e₀T 6)).1 (fun _ => 0) 0 = e₀ 0 :=
-      congrFun (congrFun (congrArg Subtype.val (congrFun hid (e₀T 6))) (fun _ => 0)) 0
+      congrArg (fun u : C2 => u 0)
+        (congrFun (congrArg Subtype.val (congrFun hid (e₀T 6))) (fun _ => 0))
     rw [side_six_hop_place k (e₀T 6) (fun _ => 0)] at h1
     have h3 : Complex.I ^ (6 * k) * e₀ 0 = e₀ 0 := h1
     rw [e₀_zero, mul_one] at h3
@@ -1796,11 +1801,11 @@ theorem kernel_linear_is_number (φ : C2 →ₗ[ℂ] C2)
     · exact (half_z e₁).1.trans e₁_zero
     · exact (half_z e₁).2.1
   have p1 : φ e₀ 1 = 0 := by
-    have h := congrFun (h2 e₀) 1
+    have h := congrArg (fun u : C2 => u 1) (h2 e₀)
     rw [z2e₀] at h
     exact h.trans (half_z (φ e₀)).2.1
   have p2 : φ e₁ 0 = 0 := by
-    have h := congrFun (h2 e₁) 0
+    have h := congrArg (fun u : C2 => u 0) (h2 e₁)
     rw [z2e₁, map_zero] at h
     have h' : (0 : ℂ) = half 1 2 (φ e₁) 0 := h
     exact ((half_z (φ e₁)).1.symm.trans h'.symm)
@@ -1809,7 +1814,7 @@ theorem kernel_linear_is_number (φ : C2 →ₗ[ℂ] C2)
     have h : φ v = φ (v 0 • e₀ + v 1 • e₁) := congrArg (fun w => φ w) (C2_span v)
     rw [map_add, map_smul, map_smul] at h
     exact h
-  have hx := congrFun (h0 e₀) 1
+  have hx := congrArg (fun u : C2 => u 1) (h0 e₀)
   rw [hspan (half 1 0 e₀)] at hx
   simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hx
   rw [p1, (half_x e₀).2, (half_x (φ e₀)).2, p1, e₀_zero, e₀_one] at hx
@@ -1940,7 +1945,8 @@ theorem conjC2_add (v w : C2) : conjC2 (v + w) = conjC2 v + conjC2 w := by
 theorem conjC2_not_passes : ¬ ∀ (a : Axis) (v : C2), conjC2 (pauli.up a v) = pauli.up a (conjC2 v) := by
   intro h
   have key := kernel_additive_passes_I conjC2 conjC2_add h e₀
-  have k1 : (starRingEnd ℂ) (Complex.I * e₀ 0) = Complex.I * (starRingEnd ℂ) (e₀ 0) := congrFun key 0
+  have k1 : (starRingEnd ℂ) (Complex.I * e₀ 0) = Complex.I * (starRingEnd ℂ) (e₀ 0) :=
+    congrArg (fun u : C2 => u 0) key
   simp only [e₀_zero, mul_one, map_one, Complex.conj_I] at k1
   have him : (-Complex.I).im = Complex.I.im := congrArg Complex.im k1
   rw [Complex.neg_im, Complex.I_im] at him

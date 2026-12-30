@@ -226,7 +226,7 @@ theorem time_gauge (C : Crew κ V G) : ∀ (l : List (Moment κ V n G)), Passes 
   | d :: l, hl, g, Ψ => by
     have move : d.move (d.links + slope (g 0)) (crewGauge C (g 0) Ψ) = crewGauge C (g 0) (d.move d.links Ψ) := by
       rw [← tgauge_slope]
-      exact hl d.move (List.mem_cons_self _ _) (g 0) d.links Ψ
+      exact hl d.move List.mem_cons_self (g 0) d.links Ψ
     have step : crewGauge C (d.times + (g 1 - g 0)) (d.move (d.links + slope (g 0)) (crewGauge C (g 0) Ψ))
         = crewGauge C (g 1) (momentStep C d Ψ) := by
       have e : d.times + (g 1 - g 0) + g 0 = g 1 + d.times := by abel
@@ -245,7 +245,7 @@ theorem time_gauge_planted (C : Crew κ V G) : ∀ (l : List (Moment κ V n G)),
   | d :: l, hl, g, Ψ => by
     have move : d.move (d.links + slope (g 0)) (crewGauge C (g 0) Ψ) = crewGauge C (g 0) (d.move d.links Ψ) := by
       rw [← tgauge_slope]
-      exact hl d.move (List.mem_cons_self _ _) (g 0) d.links Ψ
+      exact hl d.move List.mem_cons_self (g 0) d.links Ψ
     have step : crewGauge C (d.times + 0) (d.move (d.links + slope (g 0)) (crewGauge C (g 0) Ψ))
         = crewGauge C (g 1) (momentStep C d Ψ) := by
       have e : d.times + 0 + g 0 = g 1 + d.times := by abel
@@ -518,8 +518,8 @@ omit [AddCommGroup V] in
 /-- **A field that stands still, with nothing on its links in time, has no electric part.** -/
 theorem still_electrics (u : TLinks n G) : ∀ l : List (Move κ V n G),
     ∀ e ∈ electrics (l.map fun M => (⟨M, u, 0⟩ : Moment κ V n G)), e = 0
-  | [], _, h => absurd h (List.not_mem_nil _)
-  | [_], _, h => absurd h (List.not_mem_nil _)
+  | [], _, h => absurd h (List.not_mem_nil)
+  | [_], _, h => absurd h (List.not_mem_nil)
   | M :: M' :: l, e, h => by
     rcases List.mem_cons.mp h with rfl | h
     · show u - u - slope (0 : TSite n → G) = 0
@@ -595,7 +595,7 @@ omit [AddCommGroup V] in
     start or any `γ` there, whose change leaves nothing on the links in time. -/
 theorem no_time_links : ∀ (l : List (Moment κ V n G)) (γ : TSite n → G),
     ∃ g : ℕ → TSite n → G, g 0 = γ ∧ ∀ d ∈ changed g l, d.times = 0
-  | [], γ => ⟨fun _ => γ, rfl, fun _ h => absurd h (List.not_mem_nil _)⟩
+  | [], γ => ⟨fun _ => γ, rfl, fun _ h => absurd h (List.not_mem_nil)⟩
   | d :: l, γ => by
     obtain ⟨g, h0, h⟩ := no_time_links l (γ - d.times)
     refine ⟨fun t => Nat.casesOn t γ g, rfl, fun b hb => ?_⟩
@@ -716,7 +716,7 @@ theorem time_kind {S : Spins κ W} (P : Alike S) (ε : Equiv.Perm κ → ℂ) (z
   | [], _, _, hΨ => hΨ
   | d :: l, hl, Ψ, hΨ =>
     time_kind P ε z q l (fun M hM => hl M (List.mem_cons_of_mem _ hM)) _
-      (gauge_kind P ε z q d.times _ (hl d.move (List.mem_cons_self _ _) d.links Ψ hΨ))
+      (gauge_kind P ε z q d.times _ (hl d.move List.mem_cons_self d.links Ψ hΨ))
 
 /-- The hops of every walker keep the kind, for alike walkers with one table of charges and a rule after the hops that
     treats the walkers alike and passes complex numbers. -/
@@ -803,8 +803,8 @@ theorem solo_step {S : Spin V} (c : Charge S G) (s : SubStep) (u : Links G) (R :
       (ψ (Function.update X () (tmove (n := 0) s.axis (-(s.size : ℤ)) (X ())) ())))
     + S.dn s.axis (c.act ((Pi.single () (-(talong (n := 0) u s.axis s.size (X ()))) : Unit → G) ())
       (ψ (Function.update X () (tmove (n := 0) s.axis (s.size : ℤ) (X ())) ()))))) = _
-  rw [Pi.single_eq_same, Pi.single_eq_same, Function.update_same, Function.update_same, side_zero, side_zero,
-    side_zero_along, side_zero_along]
+  rw [Pi.single_eq_same, Pi.single_eq_same, Function.update_self, Function.update_self]
+  erw [side_zero, side_zero, side_zero_along, side_zero_along]
   rfl
 
 /-- **ONE WALKER ON THE GRID IS A CREW OF ONE**, in every field that changes and with a read of its own after each hop.
@@ -831,8 +831,8 @@ theorem solo_twice {S : Spin V} (c : Charge S G) (u : Links G) (a : Axis) (m : �
         Unit → G) ()) (ψ (Function.update X () (tmove (n := 0) a (-(m : ℤ)) (X ())) ()))
       + c.act ((Pi.single () (-(talong (n := 0) u a m (X ()))) : Unit → G) ())
         (ψ (Function.update X () (tmove (n := 0) a (m : ℤ) (X ())) ()))) = _
-  rw [Pi.single_eq_same, Pi.single_eq_same, Function.update_same, Function.update_same, side_zero, side_zero,
-    side_zero_along, side_zero_along]
+  rw [Pi.single_eq_same, Pi.single_eq_same, Function.update_self, Function.update_self]
+  erw [side_zero, side_zero, side_zero_along, side_zero_along]
   rfl
 
 /-- And the read that takes a share of it, a number `z` times the value, is `LinkJoin.linkShare`. -/
@@ -953,9 +953,9 @@ theorem hop_each (C : Crew κ V G) (u : TLinks n G) (a : Axis) (w : ℕ) (j : κ
         = fun k => Function.update h j (fun y => h j (tmove a (w : ℤ) y)) k (X k) :=
       funext fun k => by
         by_cases hk : k = j
-        · rw [hk, Function.update_same, Function.update_same]
+        · rw [hk, Function.update_self, Function.update_self]
           exact e
-        · rw [Function.update_noteq hk, Function.update_noteq hk]
+        · rw [Function.update_of_ne hk, Function.update_of_ne hk]
     rw [f, ← C.turn_add, add_comm, C.turn_add]
   simp only [crewHop, eachGauge]
   rw [one _ _ (hj.both a w (X j)).symm, one _ _ rfl, C.turn_map_add, C.turn_up, C.turn_dn]
@@ -969,9 +969,9 @@ theorem hops_each (C : Crew κ V G) (u : TLinks n G) (a : Axis) (w : ℕ) : ∀ 
   | j :: ks, h, hh => by
     have moved : ∀ k, TwoOn (Function.update h j (fun y => h j (tmove a (w : ℤ) y)) k) := fun k => by
       by_cases hk : k = j
-      · rw [hk, Function.update_same]
+      · rw [hk, Function.update_self]
         exact (hh j).shift a w
-      · rw [Function.update_noteq hk]
+      · rw [Function.update_of_ne hk]
         exact hh k
     obtain ⟨h', two, pass⟩ := hops_each C u a w ks _ moved
     refine ⟨h', two, fun Ψ => ?_⟩
@@ -1006,7 +1006,7 @@ theorem walk_each (C : Crew κ V G) :
           (m.2.1.foldl (fun Φ k => crewHop C m.2.2.2.1 m.2.2.1.axis m.2.2.1.size k Φ) (eachGauge C h Ψ) X)) = _
       rw [pass]
       show C.turn (fun k => (m.2.2.2.2 + φ 0) (X k)) (m.1 X (C.turn (fun k => h₁ k (X k)) _)) = _
-      rw [hl m (List.mem_cons_self _ _), ← C.turn_add]
+      rw [hl m List.mem_cons_self, ← C.turn_add]
       show _ = C.turn (fun k => (φ 0 + h₁ k) (X k)) (C.turn (fun k => m.2.2.2.2 (X k)) _)
       rw [← C.turn_add]
       refine congrArg (fun g => C.turn g _) (funext fun k => ?_)

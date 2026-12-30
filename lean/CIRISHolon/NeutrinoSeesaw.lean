@@ -39,7 +39,7 @@ Senjanovic (1980); the right-handed neutrino in the 16 of SO(10), Georgi (1975),
 Convergent findings; the walk's part is the sixteen forced by the walk and the one coupling on the wall.
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import CIRISHolon.Forced
 import CIRISHolon.ThirdFamily
 
@@ -130,7 +130,7 @@ theorem sqrt_sq_form (mD M : ℝ) : Real.sqrt (M ^ 2 + 4 * mD ^ 2) ^ 2 = M ^ 2 +
 theorem light_eigen (mD M : ℝ) :
     (seesaw mD M).mulVec (fun i : Fin 2 => if i = 0 then mD else - mLight mD M) = (- mLight mD M) • (fun i : Fin 2 => if i = 0 then mD else - mLight mD M) := by
   have hs := sqrt_sq_form mD M
-  ext i; fin_cases i <;> simp [seesaw, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two, mLight]
+  ext i; fin_cases i <;> simp [seesaw, Matrix.mulVec, dotProduct, Fin.sum_univ_two, mLight]
   · ring
   · nlinarith [hs]
 
@@ -138,7 +138,7 @@ theorem light_eigen (mD M : ℝ) :
 theorem heavy_eigen (mD M : ℝ) :
     (seesaw mD M).mulVec (fun i : Fin 2 => if i = 0 then mD else mHeavy mD M) = (mHeavy mD M) • (fun i : Fin 2 => if i = 0 then mD else mHeavy mD M) := by
   have hs := sqrt_sq_form mD M
-  ext i; fin_cases i <;> simp [seesaw, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two, mHeavy]
+  ext i; fin_cases i <;> simp [seesaw, Matrix.mulVec, dotProduct, Fin.sum_univ_two, mHeavy]
   · ring
   · nlinarith [hs]
 

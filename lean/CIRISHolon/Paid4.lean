@@ -118,6 +118,11 @@ theorem reweighted_thirds (ε : ℝ) (hε : ε ≠ -3) (a : Axis) (k : Axis → 
   refine ⟨htot, fun r => ?_⟩
   unfold wshare zShift
   rw [htot, Phi_eq_Y]
+  clear htot
+  generalize Y 1 k = p at *
+  generalize Y 2 k = q at *
+  obtain ⟨D, rfl⟩ : ∃ D, q = D - 4 * p := ⟨q + 4 * p, by ring⟩
+  rw [show 4 * p + (D - 4 * p) = D by ring] at hk ⊢
   have hr : r = 0 ∨ r = 1 ∨ r = 2 := by fin_cases r <;> simp
   rcases hr with rfl | rfl | rfl <;> [rw [t0]; rw [t1]; rw [t2]] <;>
     rcases ha with rfl | rfl | rfl <;> simp [wt] <;> field_simp <;> ring
@@ -153,7 +158,7 @@ theorem pal0 (h : ℝ) (q : ℍ[ℝ]) : rot 0 h * q * rot 0 h =
     ⟨q.re * cos (2 * h) - q.imI * sin (2 * h), q.re * sin (2 * h) + q.imI * cos (2 * h), q.imJ, q.imK⟩ := by
   rw [rot0, cos_two_mul, sin_two_mul]
   have e := sin_sq_add_cos_sq h
-  ext <;> simp [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
   · linear_combination (-q.re) * e
   · linear_combination (-q.imI) * e
   · linear_combination q.imJ * e
@@ -163,7 +168,7 @@ theorem pal1 (h : ℝ) (q : ℍ[ℝ]) : rot 1 h * q * rot 1 h =
     ⟨q.re * cos (2 * h) - q.imJ * sin (2 * h), q.imI, q.re * sin (2 * h) + q.imJ * cos (2 * h), q.imK⟩ := by
   rw [rot1, cos_two_mul, sin_two_mul]
   have e := sin_sq_add_cos_sq h
-  ext <;> simp [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
   · linear_combination (-q.re) * e
   · linear_combination q.imI * e
   · linear_combination (-q.imJ) * e
@@ -173,7 +178,7 @@ theorem pal2 (h : ℝ) (q : ℍ[ℝ]) : rot 2 h * q * rot 2 h =
     ⟨q.re * cos (2 * h) - q.imK * sin (2 * h), q.imI, q.imJ, q.re * sin (2 * h) + q.imK * cos (2 * h)⟩ := by
   rw [rot2, cos_two_mul, sin_two_mul]
   have e := sin_sq_add_cos_sq h
-  ext <;> simp [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
   · linear_combination (-q.re) * e
   · linear_combination q.imI * e
   · linear_combination q.imJ * e
@@ -242,7 +247,7 @@ def htr (k : Fin 3 → ℝ) : ℝ := gam k ^ 3 - gam k * (1 - gam k) * (el1 k + 
 
 theorem beat_re (k : Fin 3 → ℝ) : (beat k).re = htr k := by
   rw [beat_blocks, F0, F1, F2]
-  simp only [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK]
+  simp only [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
   simp only [htr, gam, el1, el2, tau, Fin.prod_univ_three, Fin.sum_univ_three]
   have e0 := sin_sq_add_cos_sq (k 0)
   have e1 := sin_sq_add_cos_sq (k 1)
@@ -359,8 +364,8 @@ theorem outer_conj (η : ℝ) (h : Fin 3 → ℝ) :
 
 theorem re_conj_unit (q p : ℍ[ℝ]) (hq : normSq q = 1) : (star q * p * q).re = p.re := by
   rw [normSq_def'] at hq
-  simp only [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK, Quaternion.star_re,
-    Quaternion.star_imI, Quaternion.star_imJ, Quaternion.star_imK]
+  simp only [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, Quaternion.re_star,
+    Quaternion.imI_star, Quaternion.imJ_star, Quaternion.imK_star]
   linear_combination p.re * hq
 
 theorem outer_same_re (η : ℝ) (h : Fin 3 → ℝ) : (frameOuter η h).re = (frameOuter 0 h).re := by
@@ -370,10 +375,10 @@ theorem outer_same_re (η : ℝ) (h : Fin 3 → ℝ) : (frameOuter η h).re = (f
 def Vq : ℍ[ℝ] := ⟨1 / 2, 1 / 2, 1 / 2, 1 / 2⟩
 
 theorem V_conj (q : ℍ[ℝ]) : Vq * q * star Vq = ⟨q.re, q.imK, q.imI, q.imJ⟩ := by
-  ext <;> simp [Vq, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK] <;> ring
+  ext <;> simp [Vq, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] <;> ring
 
 theorem V_unit : star Vq * Vq = 1 := by
-  ext <;> simp [Vq, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK] <;> norm_num
+  ext <;> simp [Vq, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] <;> norm_num
 
 /-- `ρ k = (k₂, k₀, k₁)` (`StraightLine.sigma`, the paper's `ρ`). -/
 def rho (k : Fin 3 → ℝ) : Fin 3 → ℝ := fun j => k (j - 1)
@@ -518,13 +523,13 @@ def qk : ℍ[ℝ] := ⟨0, 0, 0, 1⟩
 theorem qrot_y_k (θ : ℝ) : Drive.qrot 1 θ * qk * Drive.qrot 1 θ = qk := by
   rw [Drive.qrot_y]
   have e := sin_sq_add_cos_sq θ
-  ext <;> simp [qk, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK] <;>
+  ext <;> simp [qk, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] <;>
     first | ring1 | linear_combination e
 
 theorem qrot_x_k (θ : ℝ) : Drive.qrot 0 θ * qk * Drive.qrot 0 θ = qk := by
   rw [Drive.qrot_x]
   have e := sin_sq_add_cos_sq θ
-  ext <;> simp [qk, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK] <;>
+  ext <;> simp [qk, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul] <;>
     first | ring1 | linear_combination e
 
 /-- **P15's converse, as worded, is refuted: frames at `t₃ = 8` do not separate modes.**
@@ -946,7 +951,7 @@ def frameInner (δ : ℝ) (h : Fin 3 → ℝ) : ℍ[ℝ] :=
 theorem inner_middle (a b c : ℝ) : rot 1 a * rot 2 c * rot 1 b =
     ⟨cos c * cos (a + b), sin c * sin (a - b), cos c * sin (a + b), sin c * cos (a - b)⟩ := by
   simp only [Q.rot1, Q.rot2]
-  ext <;> simp [Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ, Quaternion.mul_imK, cos_add, sin_add,
+  ext <;> simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, cos_add, sin_add,
     cos_sub, sin_sub] <;> ring
 
 /-- **DISC-01, the family `F_d` from the frame** (paper I, DISC-01; `papers/CLAIMS.tsv:19`).

@@ -52,7 +52,7 @@ PROVED:
 The grid facts are proved on an exact model: twice each turn has coordinates in `ℤ[√2]`
 (`rotZ2`; `ℤ[√3]` at `L = 9`), the beat is `2^-15` times a product of fifteen such
 (`beat_model`), and the kernel checks the model's scalar part at the `8³` residues
-(`decide!`, the kernel's own reduction).
+(`decide +kernel`, the kernel's own reduction).
 -/
 import Mathlib.Algebra.Quaternion
 import Mathlib.NumberTheory.Zsqrtd.Basic
@@ -116,7 +116,7 @@ theorem half_turn (B : ℍ[ℝ]) (hu : normSq B = 1) (h0 : B.re = 0) :
     B * B = -1 ∧ star B = -B := by
   refine ⟨?_, star_eq_neg.mpr h0⟩
   rw [normSq_def'] at hu
-  ext <;> simp [mul_re, mul_imI, mul_imJ, mul_imK, h0] <;> nlinarith
+  ext <;> simp [re_mul, imI_mul, imJ_mul, imK_mul, h0] <;> nlinarith
 
 /-- **On the cone**: a unit quaternion with scalar part `±1` is `±1`. -/
 theorem on_cone (B : ℍ[ℝ]) (hu : normSq B = 1) (h1 : B.re = 1 ∨ B.re = -1) :
@@ -155,13 +155,13 @@ def toH {d : ℤ} (f : ℤ√d →+* ℝ) (p : Q d) : ℍ[ℝ] := ⟨f p.r, f p.
 
 theorem toH_mul {d : ℤ} (f : ℤ√d →+* ℝ) (p q : Q d) :
     toH f (p.mul q) = toH f p * toH f q := by
-  ext <;> simp [toH, Q.mul, mul_re, mul_imI, mul_imJ, mul_imK, map_add, map_sub, map_mul]
+  ext <;> simp [toH, Q.mul, re_mul, imI_mul, imJ_mul, imK_mul, map_add, map_sub, map_mul, sub_eq_add_neg]
 
 theorem toH_one {d : ℤ} (f : ℤ√d →+* ℝ) : toH f Q.one = 1 := by
   ext <;> simp [toH, Q.one]
 
 theorem smul_mul_smul' (a b : ℝ) (X Y : ℍ[ℝ]) : (a • X) * (b • Y) = (a * b) • (X * Y) := by
-  ext <;> simp [mul_re, mul_imI, mul_imJ, mul_imK] <;> ring
+  ext <;> simp [re_mul, imI_mul, imJ_mul, imK_mul] <;> ring
 
 /-- Sub-steps on the model, each later one on the left. -/
 def walkZ {d : ℤ} (R : Fin 3 × ℕ → Q d) (l : List (Fin 3 × ℕ)) (acc : Q d) : Q d :=
@@ -177,7 +177,7 @@ theorem walk_model {d : ℤ} (f : ℤ√d →+* ℝ) (R : Fin 3 × ℕ → Q d) 
   | nil => simp [walkH, walkZ]
   | cons t l ih =>
     simp only [walkH, walkZ, List.foldl_cons] at ih ⊢
-    rw [hR t (List.mem_cons_self _ _), smul_mul_smul', ← toH_mul,
+    rw [hR t List.mem_cons_self, smul_mul_smul', ← toH_mul,
       ih (fun u hu => hR u (List.mem_cons_of_mem _ hu))]
     simp only [List.length_cons, pow_succ]
     congr 1
@@ -246,7 +246,7 @@ theorem cs2_mod (n : ℤ) : cs2 (n % 8) = cs2 n := by
 
 theorem cs2_real (n : ℤ) :
     cos (π * n / 4) = f2 (cs2 n).1 / 2 ∧ sin (π * n / 4) = f2 (cs2 n).2 / 2 := by
-  have hn : n = n % 8 + 8 * (n / 8) := (Int.emod_add_ediv n 8).symm
+  have hn : n = n % 8 + 8 * (n / 8) := (Int.emod_add_mul_ediv n 8).symm
   obtain ⟨r, hr, hr8⟩ : ∃ r : ℕ, n % 8 = r ∧ r < 8 :=
     ⟨(n % 8).toNat, by have := Int.emod_nonneg n (by norm_num : (8 : ℤ) ≠ 0); omega,
       by have := Int.emod_lt_of_pos n (by norm_num : (0 : ℤ) < 8); omega⟩
@@ -305,14 +305,14 @@ instance (x : ℤ√2) (a b c : Fin 8) : Decidable (ResOK x a b c) := by
 
 /-! The kernel's check at the `8³` residues, one first component at a time. -/
 
-theorem res12_0 : ∀ b c : Fin 8, ResOK (beatZ12 ![((0 : Fin 8) : ℤ), b, c]).r 0 b c := by decide!
-theorem res12_1 : ∀ b c : Fin 8, ResOK (beatZ12 ![((1 : Fin 8) : ℤ), b, c]).r 1 b c := by decide!
-theorem res12_2 : ∀ b c : Fin 8, ResOK (beatZ12 ![((2 : Fin 8) : ℤ), b, c]).r 2 b c := by decide!
-theorem res12_3 : ∀ b c : Fin 8, ResOK (beatZ12 ![((3 : Fin 8) : ℤ), b, c]).r 3 b c := by decide!
-theorem res12_4 : ∀ b c : Fin 8, ResOK (beatZ12 ![((4 : Fin 8) : ℤ), b, c]).r 4 b c := by decide!
-theorem res12_5 : ∀ b c : Fin 8, ResOK (beatZ12 ![((5 : Fin 8) : ℤ), b, c]).r 5 b c := by decide!
-theorem res12_6 : ∀ b c : Fin 8, ResOK (beatZ12 ![((6 : Fin 8) : ℤ), b, c]).r 6 b c := by decide!
-theorem res12_7 : ∀ b c : Fin 8, ResOK (beatZ12 ![((7 : Fin 8) : ℤ), b, c]).r 7 b c := by decide!
+theorem res12_0 : ∀ b c : Fin 8, ResOK (beatZ12 ![((0 : Fin 8) : ℤ), b, c]).r 0 b c := by decide +kernel
+theorem res12_1 : ∀ b c : Fin 8, ResOK (beatZ12 ![((1 : Fin 8) : ℤ), b, c]).r 1 b c := by decide +kernel
+theorem res12_2 : ∀ b c : Fin 8, ResOK (beatZ12 ![((2 : Fin 8) : ℤ), b, c]).r 2 b c := by decide +kernel
+theorem res12_3 : ∀ b c : Fin 8, ResOK (beatZ12 ![((3 : Fin 8) : ℤ), b, c]).r 3 b c := by decide +kernel
+theorem res12_4 : ∀ b c : Fin 8, ResOK (beatZ12 ![((4 : Fin 8) : ℤ), b, c]).r 4 b c := by decide +kernel
+theorem res12_5 : ∀ b c : Fin 8, ResOK (beatZ12 ![((5 : Fin 8) : ℤ), b, c]).r 5 b c := by decide +kernel
+theorem res12_6 : ∀ b c : Fin 8, ResOK (beatZ12 ![((6 : Fin 8) : ℤ), b, c]).r 6 b c := by decide +kernel
+theorem res12_7 : ∀ b c : Fin 8, ResOK (beatZ12 ![((7 : Fin 8) : ℤ), b, c]).r 7 b c := by decide +kernel
 
 theorem res12 (a b c : Fin 8) : ResOK (beatZ12 ![(a : ℤ), b, c]).r a b c := by
   fin_cases a
@@ -412,14 +412,14 @@ def PerOK (a b c : Fin 8) : Prop :=
 noncomputable instance (a b c : Fin 8) : Decidable (PerOK a b c) := by
   unfold PerOK; infer_instance
 
-theorem per12_0 : ∀ b c : Fin 8, PerOK 0 b c := by decide!
-theorem per12_1 : ∀ b c : Fin 8, PerOK 1 b c := by decide!
-theorem per12_2 : ∀ b c : Fin 8, PerOK 2 b c := by decide!
-theorem per12_3 : ∀ b c : Fin 8, PerOK 3 b c := by decide!
-theorem per12_4 : ∀ b c : Fin 8, PerOK 4 b c := by decide!
-theorem per12_5 : ∀ b c : Fin 8, PerOK 5 b c := by decide!
-theorem per12_6 : ∀ b c : Fin 8, PerOK 6 b c := by decide!
-theorem per12_7 : ∀ b c : Fin 8, PerOK 7 b c := by decide!
+theorem per12_0 : ∀ b c : Fin 8, PerOK 0 b c := by decide +kernel
+theorem per12_1 : ∀ b c : Fin 8, PerOK 1 b c := by decide +kernel
+theorem per12_2 : ∀ b c : Fin 8, PerOK 2 b c := by decide +kernel
+theorem per12_3 : ∀ b c : Fin 8, PerOK 3 b c := by decide +kernel
+theorem per12_4 : ∀ b c : Fin 8, PerOK 4 b c := by decide +kernel
+theorem per12_5 : ∀ b c : Fin 8, PerOK 5 b c := by decide +kernel
+theorem per12_6 : ∀ b c : Fin 8, PerOK 6 b c := by decide +kernel
+theorem per12_7 : ∀ b c : Fin 8, PerOK 7 b c := by decide +kernel
 
 theorem per12 (a b c : Fin 8) : PerOK a b c := by
   fin_cases a
@@ -556,7 +556,7 @@ def m9 : Fin 3 → ℤ := ![0, 1, 1]
 /-- The V-C beat at `L = 9`, `m = (0, 1, 1)`, in the model. -/
 noncomputable def beatZ9 : Q 3 := walkZ (fun t => rotZ3 t.1 (t.2 * (m9 t.1).toNat)) subs Q.one
 
-theorem beatZ9_re : beatZ9.r = ⟨5120, 0⟩ := by decide!
+theorem beatZ9_re : beatZ9.r = ⟨5120, 0⟩ := by decide +kernel
 
 /-- **At `L = 9` the point `m = (0, 1, 1)` is neither a half-turn nor on the cone**: its
     scalar part is `5/32`. -/
@@ -729,10 +729,11 @@ theorem inner_toHS48 (X Y : Mat48) :
     ⟪toHS48 X, toHS48 Y⟫ = (Matrix.trace (Xᴴ * Y)).re := by
   rw [PiLp.inner_apply, Fintype.sum_prod_type]
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-    Complex.re_sum, toHS48, WithLp.equiv_symm_pi_apply]
+    Complex.re_sum, toHS48]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  rw [Complex.inner, Complex.star_def]
+  rw [Complex.inner, Complex.star_def, mul_comm]
+  rfl
 
 /-- Embed a quaternion `q ∈ ℍ[ℝ]` into `M₂(ℂ)` as `q₀ I - i (q₁ σ_x + q₂ σ_y + q₃ σ_z)`. -/
 noncomputable def quatToSU2 (q : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -851,7 +852,7 @@ noncomputable def planeVec (σ : ℤ) (j : Fin 24) : ℂ :=
 /-- **The copy reflection on `Fin 24` sends plane `σ` to plane `-σ`**: `φ_σ(-j) = φ_{-σ}(j)`. -/
 theorem planeVec_neg (σ : ℤ) (j : Fin 24) : planeVec σ (-j) = planeVec (-σ) j := by
   unfold planeVec
-  congr 1
+  refine congrArg (· / (Real.sqrt 24 : ℂ)) ?_
   by_cases hj : j.val = 0
   · have hj0 : j = 0 := Fin.ext hj
     subst hj0; simp

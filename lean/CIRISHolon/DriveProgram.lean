@@ -85,7 +85,7 @@ def driven (turn : Fin 3 → ℤ → G) (m₁ m₂ m₃ k₁ k₂ k₃ : ℤ) : 
 theorem turn_zero {turn : Fin 3 → ℤ → G} (h : AddsAngles turn) (a : Fin 3) : turn a 0 = 1 := by
   have h0 := h a 0 0
   rw [add_zero] at h0
-  exact (mul_right_eq_self.mp h0.symm)
+  exact (mul_eq_left.mp h0.symm)
 
 theorem turn_neg {turn : Fin 3 → ℤ → G} (h : AddsAngles turn) (a : Fin 3) (j : ℤ) :
     turn a (-j) = (turn a j)⁻¹ := by
@@ -97,11 +97,11 @@ theorem turn_neg {turn : Fin 3 → ℤ → G} (h : AddsAngles turn) (a : Fin 3) 
 theorem turn_zpow {turn : Fin 3 → ℤ → G} (h : AddsAngles turn) (a : Fin 3) (j m : ℤ) :
     turn a j ^ m = turn a (m * j) := by
   induction m using Int.induction_on with
-  | hz => simp [turn_zero h]
-  | hp n ih =>
+  | zero => simp [turn_zero h]
+  | succ n ih =>
       rw [zpow_add_one, ih, ← h a]
       congr 1; ring
-  | hn n ih =>
+  | pred n ih =>
       rw [zpow_sub_one, ih, ← turn_neg h, ← h a]
       congr 1; ring
 
@@ -224,7 +224,7 @@ theorem driven_frame_mod_32 {turn : Fin 3 → ℤ → G} (h : AddsAngles turn) {
       = frame turn ((m₁ * k₁) % 32) ((m₂ * k₂) % 32) ((m₃ * k₃) % 32) := by
   rw [driven_frame_scaled_mode h]
   have e : ∀ x : ℤ, x = x % 32 + (x / 32) * 32 := fun x => by
-    have := Int.emod_add_ediv x 32
+    have := Int.emod_add_mul_ediv x 32
     linarith
   conv_lhs => rw [e (m₁ * k₁), e (m₂ * k₂), e (m₃ * k₃)]
   exact frame_period_32_mul h p _ _ _ _ _ _
@@ -252,14 +252,14 @@ theorem qrot_z (θ : ℝ) : qrot 2 θ = QuaternionAlgebra.mk (Real.cos θ) 0 0 (
 /-- Turns about one axis add their angles. -/
 theorem qrot_add : ∀ (a : Fin 3) (x y : ℝ), qrot a x * qrot a y = qrot a (x + y)
   | ⟨0, _⟩, x, y => by
-    ext <;> simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ,
-      Quaternion.mul_imK, Real.cos_add, Real.sin_add] <;> ring
+    ext <;> simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul,
+      Quaternion.imK_mul, Real.cos_add, Real.sin_add] <;> ring
   | ⟨1, _⟩, x, y => by
-    ext <;> simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ,
-      Quaternion.mul_imK, Real.cos_add, Real.sin_add] <;> ring
+    ext <;> simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul,
+      Quaternion.imK_mul, Real.cos_add, Real.sin_add] <;> ring
   | ⟨2, _⟩, x, y => by
-    ext <;> simp only [qrot, Quaternion.mul_re, Quaternion.mul_imI, Quaternion.mul_imJ,
-      Quaternion.mul_imK, Real.cos_add, Real.sin_add] <;> ring
+    ext <;> simp only [qrot, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul,
+      Quaternion.imK_mul, Real.cos_add, Real.sin_add] <;> ring
 
 /-- The turn by nothing is the identity. -/
 theorem qrot_zero : ∀ a : Fin 3, qrot a 0 = 1
@@ -350,7 +350,7 @@ theorem walk_frame_ne_one : frame walkTurn 1 0 0 ≠ 1 := by
   rw [e]
   intro h
   have h' := congrArg (fun u : (ℍ[ℝ])ˣ => (u : ℍ[ℝ]).imI) h
-  simp only [walkTurn_val, Units.val_one, Quaternion.one_imI, qrot_x] at h'
+  simp only [walkTurn_val, Units.val_one, Quaternion.imI_one, qrot_x] at h'
   have hs : 0 < Real.sin (π * ((2 : ℤ) : ℝ) / 32) := by
     apply Real.sin_pos_of_pos_of_lt_pi
     · push_cast; positivity
@@ -363,7 +363,7 @@ theorem walk_turns_noncommuting :
     walkTurn 0 16 * walkTurn 1 16 ≠ walkTurn 1 16 * walkTurn 0 16 := by
   intro h
   have h' := congrArg (fun u : (ℍ[ℝ])ˣ => (u : ℍ[ℝ]).imK) h
-  simp only [Units.val_mul, walkTurn_val, Quaternion.mul_imK, qrot_x, qrot_y] at h'
+  simp only [Units.val_mul, walkTurn_val, Quaternion.imK_mul, qrot_x, qrot_y] at h'
   have e : π * ((16 : ℤ) : ℝ) / 32 = π / 2 := by push_cast; ring
   rw [e, Real.sin_pi_div_two, Real.cos_pi_div_two] at h'
   norm_num at h'

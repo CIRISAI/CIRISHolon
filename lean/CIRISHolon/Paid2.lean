@@ -59,22 +59,22 @@ noncomputable section
     IT DOES NOT SAY: anything of rounding; that is `read_tier_error`. Nor the leg's bit-for-bit agreement of the
     kernel's tiers with each other: that is a statement of the set of tiers, held by the run's record. -/
 theorem read_kernel_order {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) (e : ℝ) (v : Fin d → ℝ) (i : Fin d) :
-    a i * (Matrix.dotProduct a v / Matrix.dotProduct a a)
-        + e * (v i - a i * (Matrix.dotProduct a v / Matrix.dotProduct a a))
-      = (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i := by
-  have hspec : (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i
-      = e * v i + (1 - e) * (Matrix.dotProduct a v / Matrix.dotProduct a a) * a i :=
+    a i * (dotProduct a v / dotProduct a a)
+        + e * (v i - a i * (dotProduct a v / dotProduct a a))
+      = (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i := by
+  have hspec : (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i
+      = e * v i + (1 - e) * (dotProduct a v / dotProduct a a) * a i :=
     congrFun (ReadAny.readMat_unnormalised a ha e v) i
   rw [hspec]
   ring
 
 /- PLANTED FALSE VARIANT (must fail): one direction changed, `across = along - v i`.
 theorem read_kernel_order_planted {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) (e : ℝ) (v : Fin d → ℝ) (i : Fin d) :
-    a i * (Matrix.dotProduct a v / Matrix.dotProduct a a)
-        + e * (a i * (Matrix.dotProduct a v / Matrix.dotProduct a a) - v i)
-      = (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i := by
-  have hspec : (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i
-      = e * v i + (1 - e) * (Matrix.dotProduct a v / Matrix.dotProduct a a) * a i :=
+    a i * (dotProduct a v / dotProduct a a)
+        + e * (a i * (dotProduct a v / dotProduct a a) - v i)
+      = (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i := by
+  have hspec : (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i
+      = e * v i + (1 - e) * (dotProduct a v / dotProduct a a) * a i :=
     congrFun (ReadAny.readMat_unnormalised a ha e v) i
   rw [hspec]
   ring
@@ -142,27 +142,27 @@ theorem read_entry_bound_planted (A x e q dh along across scaled out εd η : �
     twice the bound of each other, not equal bytes. That agreement is a claim of the set of tiers and the run's. -/
 theorem read_tier_error {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) (e : ℝ) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (v : Fin d → ℝ) (i : Fin d) (dh along across scaled out εd η : ℝ)
-    (hd : |dh - Matrix.dotProduct a v / Matrix.dotProduct a a| ≤ εd)
+    (hd : |dh - dotProduct a v / dotProduct a a| ≤ εd)
     (h1 : |along - a i * dh| ≤ η)
     (h2 : |across - (v i - along)| ≤ η)
     (h3 : |scaled - e * across| ≤ η)
     (h4 : |out - (along + scaled)| ≤ η) :
-    |out - (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i|
+    |out - (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i|
       ≤ |a i| * εd + 3 * η := by
-  have hspec : (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i
-      = e * v i + (1 - e) * (Matrix.dotProduct a v / Matrix.dotProduct a a) * a i :=
+  have hspec : (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i
+      = e * v i + (1 - e) * (dotProduct a v / dotProduct a a) * a i :=
     congrFun (ReadAny.readMat_unnormalised a ha e v) i
   rw [hspec]
-  exact read_entry_bound (a i) (v i) e (Matrix.dotProduct a v / Matrix.dotProduct a a) dh along across scaled out
+  exact read_entry_bound (a i) (v i) e (dotProduct a v / dotProduct a a) dh along across scaled out
     εd η he0 he1 hd h1 h2 h3 h4
 
 /- PLANTED FALSE VARIANT (must fail): one number changed, `3 * η` to `2 * η`.
 theorem read_tier_error_planted {d : ℕ} (a : Fin d → ℝ) (ha : a ≠ 0) (e : ℝ) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (v : Fin d → ℝ) (i : Fin d) (dh along across scaled out εd η : ℝ)
-    (hd : |dh - Matrix.dotProduct a v / Matrix.dotProduct a a| ≤ εd)
+    (hd : |dh - dotProduct a v / dotProduct a a| ≤ εd)
     (h1 : |along - a i * dh| ≤ η) (h2 : |across - (v i - along)| ≤ η)
     (h3 : |scaled - e * across| ≤ η) (h4 : |out - (along + scaled)| ≤ η) :
-    |out - (ReadAny.readMat ((Real.sqrt (Matrix.dotProduct a a))⁻¹ • a) e).mulVec v i|
+    |out - (ReadAny.readMat ((Real.sqrt (dotProduct a a))⁻¹ • a) e).mulVec v i|
       ≤ |a i| * εd + 2 * η :=
   read_tier_error a ha e he0 he1 v i dh along across scaled out εd η hd h1 h2 h3 h4
 -/

@@ -180,13 +180,13 @@ omit [AddCommGroup V] [Module ℂ V] in
 theorem onTorus_turns (L : ℤ) (ψ : Site → V) (h : OnTorus L ψ) (a : Axis) (m : ℤ) :
     ∀ x, ψ (move a (m * L) x) = ψ x := by
   induction m using Int.induction_on with
-  | hz => intro x; rw [zero_mul, move_zero]
-  | hp k ih =>
+  | zero => intro x; rw [zero_mul, move_zero]
+  | succ k ih =>
     intro x
     have e : move a (((k : ℤ) + 1) * L) x = move a L (move a ((k : ℤ) * L) x) := by
       rw [move_move, show L + (k : ℤ) * L = ((k : ℤ) + 1) * L by ring]
     rw [e, h, ih]
-  | hn k ih =>
+  | pred k ih =>
     intro x
     have e : move a (-(k : ℤ) * L) x = move a L (move a ((-(k : ℤ) - 1) * L) x) := by
       rw [move_move, show L + (-(k : ℤ) - 1) * L = -(k : ℤ) * L by ring]
@@ -199,7 +199,7 @@ theorem onTorus_mod (n : ℕ) (ψ : Site → V) (h : OnTorus (n : ℤ) ψ) (x : 
   have e : x = move 0 (x 0 / (n : ℤ) * (n : ℤ)) (move 1 (x 1 / (n : ℤ) * (n : ℤ))
       (move 2 (x 2 / (n : ℤ) * (n : ℤ)) (fun a => x a % (n : ℤ)))) := by
     funext b
-    have hb := Int.emod_add_ediv (x b) (n : ℤ)
+    have hb := Int.emod_add_mul_ediv (x b) (n : ℤ)
     fin_cases b <;> simp [move] at * <;> linarith
   conv_rhs => rw [e]
   rw [onTorus_turns _ _ h, onTorus_turns _ _ h, onTorus_turns _ _ h]
@@ -409,7 +409,7 @@ theorem torusBeat_twist (S : Spin V) (c : Charge S G) (L : ℤ) (θ θ₀ : Axis
         = torusDress c L θ₀ hθ₀ (moveT S c L θ m ψ) := by
       cases m with
       | hop s => exact torusRun_twist S c L θ θ₀ hθ₀ [s] ψ
-      | read R => exact Subtype.ext (funext fun x => hl _ (List.mem_cons_self _ _) (ramp θ₀ x) (ψ.1 x))
+      | read R => exact Subtype.ext (funext fun x => hl _ List.mem_cons_self (ramp θ₀ x) (ψ.1 x))
     show torusBeat S c L (fun a => θ a + θ₀ a) l (moveT S c L (fun a => θ a + θ₀ a) m (torusDress c L θ₀ hθ₀ ψ))
       = torusDress c L θ₀ hθ₀ (torusBeat S c L θ l (moveT S c L θ m ψ))
     rw [h1]
@@ -557,7 +557,7 @@ theorem beatIn_gauge (S : Spin V) (c : Charge S G) (L : ℤ) (g : Site → G) (h
         = siteTurn c L g hg (moveIn S c L u hu m ψ) := by
       cases m with
       | hop s => exact Subtype.ext (linkHop_gauge S c g u s.axis s.size ψ.1)
-      | read R => exact Subtype.ext (funext fun x => hl _ (List.mem_cons_self _ _) (g x) (ψ.1 x))
+      | read R => exact Subtype.ext (funext fun x => hl _ List.mem_cons_self (g x) (ψ.1 x))
     show beatIn S c L (gaugeLinks g u) hu' l (moveIn S c L (gaugeLinks g u) hu' m (siteTurn c L g hg ψ))
       = siteTurn c L g hg (beatIn S c L u hu l (moveIn S c L u hu m ψ))
     rw [h1]
@@ -1220,15 +1220,15 @@ theorem periodic_mod (n : ℕ) (f : ℤ → ℝ) (hf : ∀ j, f (j + n) = f j) (
   have h : ∀ (m : ℤ) (i : ℤ), f (i + m * n) = f i := by
     intro m
     induction m using Int.induction_on with
-    | hz => intro i; rw [zero_mul, add_zero]
-    | hp k ih => intro i; rw [show i + ((k : ℤ) + 1) * n = (i + k * n) + n by ring, hf, ih]
-    | hn k ih =>
+    | zero => intro i; rw [zero_mul, add_zero]
+    | succ k ih => intro i; rw [show i + ((k : ℤ) + 1) * n = (i + k * n) + n by ring, hf, ih]
+    | pred k ih =>
       intro i
       rw [← hf (i + (-(k : ℤ) - 1) * n), show i + (-(k : ℤ) - 1) * n + n = i + -(k : ℤ) * n by ring, ih]
   have e := h (-(j / n)) j
   rw [← e]
   congr 1
-  have := Int.emod_add_ediv j n
+  have := Int.emod_add_mul_ediv j n
   linarith
 
 /-- Where `f` has the period `n` and sums to zero over it, those sums step by `f`. -/
@@ -1650,7 +1650,6 @@ theorem twoTurns_levels (n : ℕ) [NeZero n] [NeZero (2 * n)] {M : Type} [AddCom
       simp only [waveNumber, still, LinkTwist.alongAxis, if_true, zero_add]
       push_cast
       field_simp
-      ring
     rw [e, Real.cos_nat_mul_two_pi_sub]
   rw [hk] at htr
   refine levelsAt_C2 g _ _ ?_ hdet
@@ -1685,7 +1684,6 @@ theorem twoTurns_sea (n : ℕ) [NeZero n] [NeZero (2 * n)] (m m' t : ℝ) (h : -
         simp only [waveNumber, still, LinkTwist.alongAxis, if_true, zero_add]
         push_cast
         field_simp
-        ring
       rw [e, Real.cos_nat_mul_two_pi_sub]
     rw [hk] at htr
     have htr' : entry (beatAt pauli (half_smul 1) (half_smul (-1))
@@ -1886,7 +1884,6 @@ theorem meeting_arc (n : ℕ) [NeZero n] [NeZero (2 * n)] (m : ℝ) (hm : Real.s
     calc side n / 2 * t ≤ side n / 2 * (2 * Real.pi / side n) := mul_le_mul_of_nonneg_left h1 (by positivity)
       _ = Real.pi := by
         field_simp
-        ring
   rw [meeting_sea n m hm t]
   unfold arc
   rw [← arccos_half (Real.cos m) (side n / 2 * t) hc.le (Real.cos_le_one m) hx0 hx1]
@@ -2023,7 +2020,6 @@ theorem meeting_sea_curvature (n : ℕ) [NeZero n] [NeZero (2 * n)] (m : ℝ) (h
     (arc_slope (side n) (Real.cos m) _ hc2).deriv, (arc_slope (side n) (Real.cos m) _ hc2).deriv]
   have e : side n / 2 * (2 * Real.pi / side n) = Real.pi := by
     field_simp
-    ring
   rw [e, mul_zero, Real.cos_pi, Real.sin_pi, Real.cos_zero, Real.sin_zero, mul_zero]
   norm_num
   rw [← two_mul, mul_assoc]
@@ -2219,7 +2215,7 @@ theorem size3_beatAt (k : Axis → ℝ) :
     rw [beatAt_cons, size3_beatAt k l (fun R hR => hl R (List.mem_cons_of_mem _ hR))]
     cases m with
     | hop s => exact size3_hop k s v
-    | read R => exact hl R (List.mem_cons_self _ _) v
+    | read R => exact hl R List.mem_cons_self v
 
 theorem size3_rcaBeat (α β : ℝ) (k : Axis → ℝ) (v : Fin 3 → C2) :
     size3 (beatAt rcaSpin rca_up rca_dn k (rcaBeat α β) v) = size3 v := by
@@ -2598,7 +2594,6 @@ theorem moved_no_period (n : ℕ) [NeZero n] [NeZero (2 * n)] :
     rw [nsmul_eq_mul]
     push_cast
     field_simp
-    ring
   have h1 : T (2 * Real.pi / ((2 * n : ℕ) : ℝ)) = fun ψ => (-1 : ℂ) • ψ := by
     have h := moved_beat n (2 * Real.pi / ((2 * n : ℕ) : ℝ)) (fun w => if w then -1 else 1)
       (fun w => by

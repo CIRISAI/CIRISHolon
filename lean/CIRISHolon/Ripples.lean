@@ -96,9 +96,9 @@ theorem spread_nonneg {ι : Type*} (S : Finset ι) (p m : ι → ℝ)
     (hp : ∀ a ∈ S, 0 ≤ p a) (hsum : ∑ a ∈ S, p a = 1) :
     0 ≤ (∑ a ∈ S, p a * m a ^ 2) - (∑ a ∈ S, p a * m a) ^ 2 := by
   have hcs : (∑ a ∈ S, p a * m a) ^ 2 ≤ (∑ a ∈ S, p a) * ∑ a ∈ S, p a * m a ^ 2 :=
-    sum_sq_le_sum_mul_sum_of_sq_eq_mul S hp
+    sum_sq_le_sum_mul_sum_of_sq_le_mul S hp
       (fun a ha => mul_nonneg (hp a ha) (sq_nonneg _))
-      (fun a _ => by ring)
+      (fun a _ => le_of_eq (by ring))
   rw [hsum, one_mul] at hcs
   linarith
 

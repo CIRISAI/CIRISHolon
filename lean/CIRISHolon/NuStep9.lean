@@ -32,7 +32,7 @@ theorem fast_turn (s : ℝ) (hs : s = 1 ∨ s = -1) : Phi (row 0 (s * (Real.pi /
   rw [Ne, Phi_eq_zero_iff]
   intro h
   have h1 := h 1
-  simp only [row, Matrix.cons_val_one, Matrix.head_cons] at h1
+  simp only [row, Matrix.cons_val_one, Matrix.cons_val_zero] at h1
   have hp := Real.pi_pos
   have hlt : Real.cos (Real.pi / 8) < 1 := by
     rw [← Real.cos_zero]

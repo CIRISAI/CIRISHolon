@@ -128,14 +128,14 @@ end Theory
 the Lean analogue of `tower.rs`'s `compile_fail` doctest, and held to the same
 standard: a gate that has never failed has never gated. -/
 
-/-- error: application type mismatch
-  A.add a b
-argument
+/-- error: Application type mismatch: The argument
   b
 has type
-  B.Op : Type
+  B.Op
 but is expected to have type
-  A.Op : Type
+  A.Op
+in the application
+  A.add a b
 -/
 #guard_msgs in
 example (A B : Carrier) (a : A.Op) (b : B.Op) : A.Op := A.add a b
@@ -328,7 +328,7 @@ theorem Node.better_price_le_left (a b : Node) : (a.better b).price ≤ a.price 
   unfold Node.better
   by_cases h : a.price ≤ b.price
   · rw [if_pos h]
-  · rw [if_neg h]; exact le_of_not_le h
+  · rw [if_neg h]; exact (not_le.mp h).le
 
 theorem Node.better_price_le_right (a b : Node) : (a.better b).price ≤ b.price := by
   unfold Node.better

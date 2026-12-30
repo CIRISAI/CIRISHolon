@@ -51,7 +51,7 @@ massless cones are the origin's alone and that their share is zero. A full state
 no logarithm to light's response, needs a definition of a gapped cone's contribution to the coefficient `L` of
 `L ln (1 / q)` (zero for `q` below its half-gap) and its proof from the carrier.
 -/
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import CIRISHolon.ReadLaw
 import CIRISHolon.WilsonRead
@@ -226,7 +226,7 @@ theorem nearest (m μ : ℝ) (j : ℤ) (h1 : j * π < m) (h2 : m < (j + 1) * π)
     (hb : μ ≤ (j + 1) * π - m) : ∀ j' : ℤ, μ ≤ |m - j' * π| := by
   intro j'
   have hp := Real.pi_pos
-  rcases le_or_lt j' j with h | h
+  rcases le_or_gt j' j with h | h
   · have hc : (j' : ℝ) ≤ j := by exact_mod_cast h
     have := mul_le_mul_of_nonneg_right hc hp.le
     rw [abs_of_pos (by linarith)]

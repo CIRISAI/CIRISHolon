@@ -206,8 +206,8 @@ theorem read_branch (θ a : ℝ) (f : Site → ℂ) (χ : Fin 2 → ℂ) (hχ : 
   obtain ⟨⟨x, s⟩, b⟩ := p
   have hs : (∑ t : Fin 2, colour s t * χ t) = (a : ℂ) * χ s := by
     have := congrFun hχ s
-    simpa [Matrix.mulVec, Matrix.dotProduct] using this
-  simp only [Matrix.mulVec, Matrix.dotProduct, read]
+    simpa [Matrix.mulVec, dotProduct] using this
+  simp only [Matrix.mulVec, dotProduct, read]
   rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
   simp only [ite_mul, zero_mul]
   rw [Finset.sum_eq_single x]

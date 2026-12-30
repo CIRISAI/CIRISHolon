@@ -27,6 +27,7 @@ No `sorry`, no new axiom, no `native_decide`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -65,7 +66,7 @@ private theorem six_pow_le (n : ℕ) : 6 ^ n * n.factorial ≤ (2 * n + 1).facto
 theorem sinh_le_mul_exp {h : ℝ} (hh : 0 < h) : sinh h ≤ h * exp (h ^ 2 / 6) := by
   have hs := Real.hasSum_sinh h
   have he : HasSum (fun n : ℕ => h * ((h ^ 2 / 6) ^ n / n.factorial)) (h * exp (h ^ 2 / 6)) := by
-    have := NormedSpace.expSeries_div_hasSum_exp ℝ (h ^ 2 / 6)
+    have := NormedSpace.expSeries_div_hasSum_exp (h ^ 2 / 6)
     rw [← Real.exp_eq_exp_ℝ] at this
     exact this.mul_left h
   refine hasSum_le (fun n => ?_) hs he
@@ -76,7 +77,6 @@ theorem sinh_le_mul_exp {h : ℝ} (hh : 0 < h) : sinh h ≤ h * exp (h ^ 2 / 6) 
     _ = h * ((h ^ 2 / 6) ^ n / n.factorial) := by
         rw [div_pow, ← pow_mul, pow_succ]
         field_simp
-        ring
 
 theorem sinh_le_mul_cosh {h : ℝ} (hh : 0 < h) : sinh h ≤ h * cosh h := by
   refine hasSum_le (fun n => ?_) (Real.hasSum_sinh h) ((Real.hasSum_cosh h).mul_left h)
@@ -104,12 +104,12 @@ theorem free_le {h : ℝ} (hh : 0 < h) : free h ≤ h ^ 2 / 6 := by
     counted energy less the classical one. -/
 theorem free_slope {h : ℝ} (hh : 0 < h) : HasDerivAt free ((energy h - 1) / h) h := by
   have hs : 0 < sinh h := sinh_pos_iff.2 hh
-  have hd := ((Real.hasDerivAt_sinh h).div (hasDerivAt_id h) hh.ne').log (div_pos hs hh).ne'
+  have hd := ((Real.hasDerivAt_sinh h).fun_div (hasDerivAt_id h) hh.ne').log (div_pos hs hh).ne'
   convert hd using 1
+  · rfl
   unfold energy
   simp only [id]
   field_simp
-  ring
 
 /-! ### The energy and the heat -/
 

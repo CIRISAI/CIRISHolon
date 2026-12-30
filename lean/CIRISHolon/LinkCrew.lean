@@ -141,10 +141,10 @@ theorem side_zero (a : Axis) (m : ℤ) (x : Site) : tmove (n := 0) a m x = move 
   by_cases hb : b = a
   · subst hb
     rw [if_pos rfl]
-    exact congrArg (fun t : ℤ => x b + t) (Pi.single_eq_same (f := fun _ : Axis => ZMod 0) b (Int.cast m))
+    exact congrArg (fun t : ℤ => x b + t) (Pi.single_eq_same (M := fun _ : Axis => ZMod 0) b (Int.cast m))
   · rw [if_neg hb]
     exact (congrArg (fun t : ℤ => x b + t)
-      (Pi.single_eq_of_ne (f := fun _ : Axis => ZMod 0) hb (Int.cast m))).trans (add_zero (x b))
+      (Pi.single_eq_of_ne (M := fun _ : Axis => ZMod 0) hb (Int.cast m))).trans (add_zero (x b))
 
 /-- There the angles of a walker's links are the grid's. -/
 theorem side_zero_along {G : Type} [AddCommGroup G] (u : Links G) (a : Axis) (w : ℕ) (x : Site) :
@@ -237,9 +237,9 @@ theorem angles_moved (g : TSite n → G) (X : Places κ n) (k : κ) (y : TSite n
   show (Pi.single k α : κ → G) j + g (Function.update X k y j) = g (X j) + (Pi.single k β : κ → G) j
   by_cases hj : j = k
   · subst hj
-    rw [Pi.single_eq_same, Pi.single_eq_same, Function.update_same]
+    rw [Pi.single_eq_same, Pi.single_eq_same, Function.update_self]
     exact h
-  · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne hj, Function.update_noteq hj, zero_add, add_zero]
+  · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne hj, Function.update_of_ne hj, zero_add, add_zero]
 
 /-- One walker's hop passes the transformation of all the walkers with the links. -/
 theorem crewHop_gauge (C : Crew κ V G) (g : TSite n → G) (u : TLinks n G) (a : Axis) (w : ℕ) (k : κ)
@@ -319,7 +319,7 @@ theorem crewHop_comm (C : Crew κ V G) (u : TLinks n G) (a b : Axis) (m w : ℕ)
     rw [← C.turn_add, ← C.turn_add, add_comm]
   have uu : ∀ (y z : TSite n), Function.update (Function.update X j y) k z
       = Function.update (Function.update X k z) j y := fun y z => Function.update_comm hjk y z X
-  simp only [crewHop, Function.update_noteq hjk, Function.update_noteq hjk.symm]
+  simp only [crewHop, Function.update_of_ne hjk, Function.update_of_ne hjk.symm]
   simp only [C.turn_map_add, C.turn_up, C.turn_dn, Spin.up_add, Spin.dn_add, tt, uu]
   rw [C.up_up j k hjk, C.up_dn j k hjk, ← C.up_dn k j hjk.symm, C.dn_dn j k hjk]
   abel
@@ -365,7 +365,7 @@ theorem moves_gauge (C : Crew κ V G) (g : TSite n → G) (u : TLinks n G) :
   | [], _, _ => rfl
   | M :: l, hl, Ψ => by
     show l.foldl (fun Φ M => M (tgauge g u) Φ) (M (tgauge g u) (crewGauge C g Ψ)) = _
-    rw [hl M (List.mem_cons_self _ _) g u Ψ]
+    rw [hl M List.mem_cons_self g u Ψ]
     exact moves_gauge C g u l (fun M' hM => hl M' (List.mem_cons_of_mem _ hM)) (M u Ψ)
 
 /-- **The hops of any walkers, with a rule after them that passes the crew's turns, are such a move.** -/
@@ -549,14 +549,14 @@ theorem pair_is_crew (θ κ₀ : ℝ) (c₁ : Charge (WordCurrent.wordSpin ι wa
   have e1 : crewHop (pairCrew c₁ c₂ h₁ h₂) u s.axis s.size true (fun X => Φ (X true) (X false))
       = fun X => tLink1 (WordCurrent.wordSpin ι walker1) c₁ u s.axis s.size Φ (X true) (X false) := by
     funext X
-    simp only [crewHop, t1, Function.update_same, Function.update_noteq (show (false : Bool) ≠ true by decide)]
+    simp only [crewHop, t1, Function.update_self, Function.update_of_ne (show (false : Bool) ≠ true by decide)]
     rfl
   have e2 : ∀ Φ' : TSite n → TSite n → ι → PV,
       crewHop (pairCrew c₁ c₂ h₁ h₂) u s.axis s.size false (fun X => Φ' (X true) (X false))
         = fun X => tLink2 (WordCurrent.wordSpin ι walker2) c₂ u s.axis s.size Φ' (X true) (X false) := by
     intro Φ'
     funext X
-    simp only [crewHop, t2, Function.update_same, Function.update_noteq (show (true : Bool) ≠ false by decide)]
+    simp only [crewHop, t2, Function.update_self, Function.update_of_ne (show (true : Bool) ≠ false by decide)]
     rfl
   show crewRule _ (crewHop _ u s.axis s.size false (crewHop _ u s.axis s.size true fun X => Φ (X true) (X false))) = _
   rw [e1, e2]
@@ -712,8 +712,8 @@ theorem held_moved (q : κ → ι → A) (X : Places κ n) (w : κ → ι) (k : 
     ← Finset.add_sum_erase Finset.univ (fun j => if y = X j then q j (w j) else 0) (Finset.mem_univ k)]
   have h : ∑ j ∈ Finset.univ.erase k, (if y = Function.update X k y' j then q j (w j) else 0)
       = ∑ j ∈ Finset.univ.erase k, if y = X j then q j (w j) else 0 :=
-    Finset.sum_congr rfl fun j hj => by rw [Function.update_noteq (Finset.ne_of_mem_erase hj)]
-  simp only [Function.update_same]
+    Finset.sum_congr rfl fun j hj => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
+  simp only [Function.update_self]
   rw [h]
   abel
 
@@ -835,7 +835,7 @@ theorem moves_commute (q : κ → ι → A) (χ : (TSite n → A) → ℂ) : ∀
   | [], _, _ => rfl
   | M :: l, hl, Ψ => by
     show l.foldl (fun Φ M => M Φ) (M (crewMul q χ Ψ)) = _
-    rw [hl M (List.mem_cons_self _ _) Ψ]
+    rw [hl M List.mem_cons_self Ψ]
     exact moves_commute q χ l (fun M' hM => hl M' (List.mem_cons_of_mem _ hM)) (M Ψ)
 
 /-- The amplitude carried forward along a hop of walker `k`: the string of its word's charge is off the links again. -/
@@ -1003,7 +1003,7 @@ theorem moves_wave [NeZero n] (z : AddChar G ℂ) (u : TLinks n G) :
   | [], _, _ => rfl
   | M :: l, hl, Φ => by
     show l.foldl (fun Ψ M => M.1 Ψ) (M.1 (crewWave z u Φ)) = _
-    rw [hl M (List.mem_cons_self _ _) Φ]
+    rw [hl M List.mem_cons_self Φ]
     exact moves_wave z u l (fun M' hM => hl M' (List.mem_cons_of_mem _ hM)) (M.2 u Φ)
 
 /-! ## 5. The levels: no site function moves one, and a twist brings them back -/
@@ -1495,7 +1495,7 @@ theorem own_smul (k : κ) (M : Matrix σ σ ℂ) (c : ℂ) (v : (κ → σ) → 
 
 theorem own_mul (k : κ) (M N : Matrix σ σ ℂ) (v : (κ → σ) → ℂ) : own k M (own k N v) = own k (M * N) v := by
   funext s
-  simp only [own, Function.update_same, Function.update_idem, Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
+  simp only [own, Function.update_self, Function.update_idem, Matrix.mul_apply, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun t' _ => Finset.sum_congr rfl fun t _ => (mul_assoc _ _ _).symm
 
@@ -1516,7 +1516,7 @@ theorem own_sum (k : κ) (M N : Matrix σ σ ℂ) (v : (κ → σ) → ℂ) : ow
 theorem own_comm (j k : κ) (hjk : j ≠ k) (M N : Matrix σ σ ℂ) (v : (κ → σ) → ℂ) :
     own j M (own k N v) = own k N (own j M v) := by
   funext s
-  simp only [own, Function.update_noteq hjk, Function.update_noteq hjk.symm, Finset.mul_sum]
+  simp only [own, Function.update_of_ne hjk, Function.update_of_ne hjk.symm, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun t' _ => Finset.sum_congr rfl fun t _ => ?_
   rw [Function.update_comm hjk, mul_left_comm]
@@ -1715,7 +1715,7 @@ def exchanged (v : PV) : PV := fun p => v p.swap
 theorem reads_comm (θ : ℝ) (v : PV) : readAt1 θ (readAt2 θ v) = readAt2 θ (readAt1 θ v) := by
   funext p
   obtain ⟨⟨a, b⟩, ⟨c, d⟩⟩ := p
-  simp only [readAt1, readAt2, spin1, spin2, flip1, flip2, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_two,
+  simp only [readAt1, readAt2, spin1, spin2, flip1, flip2, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
     Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
   ring
 

@@ -43,7 +43,7 @@ Credit: `sin^2 theta_W = 3/8` at unification is Georgi, Quinn and Weinberg (1974
 same sums; the sixteen as one home of a generation is Georgi, and Fritzsch and Minkowski
 (1975). Convergent findings. The count of the whole is the walk's.
 -/
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic
 import CIRISHolon.Locks
 import CIRISHolon.ThirdShare

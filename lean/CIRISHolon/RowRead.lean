@@ -152,6 +152,7 @@ theorem beat_backward (k : Axis → ℝ) :
 /-- The frame's parity is the same at a momentum and at its opposite. -/
 theorem frameEven_opposite (k : Axis → ℝ) : frameEven (opposite k) = frameEven k := by
   simp only [frameEven, frameCos, opposite, Real.cos_neg]
+  exact decide_eq_decide.mpr Iff.rfl
 
 /-- The frame's parity is the same with the directions turned. -/
 theorem frameEven_turned (k : Axis → ℝ) : frameEven (turned k) = frameEven k := by
@@ -412,7 +413,7 @@ theorem rwalk_eq (h : Axis → ℝ) (x : Axis → Root) (c : ℝ)
     have ih := rwalk_eq h x c hx l fun s hs => hl s (List.mem_cons_of_mem _ hs)
     have hr := rhop_eq h x c hx a
     show tmul (wave h l) (rot a ((m : ℝ) * h a)) = _
-    rcases hl ⟨a, m⟩ (List.mem_cons_self _ _) with e | e <;> dsimp only at e <;> subst e
+    rcases hl ⟨a, m⟩ (List.mem_cons_self) with e | e <;> dsimp only at e <;> subst e
     · rw [Nat.cast_one, one_mul, hr, ih, scaled_mul, ← pow_add]
       rfl
     · have e2 : ((2 : ℕ) : ℝ) * h a = h a + h a := by push_cast; ring
@@ -495,7 +496,7 @@ theorem keptTerm_rows :
       · exact ⟨fun e => absurd e (by decide), fun _ => by
           show Real.cos (Real.pi / 2 / 2) = _ ∧ Real.sin (Real.pi / 2 / 2) = _ * rcast (1, 0)
           rw [e4, rcast_one, mul_one]; exact ⟨Real.cos_pi_div_four, Real.sin_pi_div_four⟩⟩) (by decide)
-    have hz : rkept ![(1, 0), 0, (1, 0)] = (-192, 0) := by decide!
+    have hz : rkept ![(1, 0), 0, (1, 0)] = (-192, 0) := by decide +kernel
     have hc : (Real.sqrt 2 / 2) ^ 12 = 1 / 64 := by
       rw [show (Real.sqrt 2 / 2) ^ 12 = (Real.sqrt 2 ^ 2) ^ 6 / 4096 by ring, h2]; norm_num
     rw [h, hz, hc, rcast]
@@ -510,7 +511,7 @@ theorem keptTerm_rows :
           show Real.cos (Real.pi / 4 / 2) = _ ∧ Real.sin (Real.pi / 4 / 2) = _ * rcast (-1, 1)
           rw [e8, r1]; exact ⟨rfl, sin_eighth⟩⟩
       · exact ⟨fun _ => zero_div 2, fun e => absurd rfl e⟩) (by decide)
-    have hz : rkept ![(-1, 1), (-1, 1), 0] = (-38016, 26880) := by decide!
+    have hz : rkept ![(-1, 1), (-1, 1), 0] = (-38016, 26880) := by decide +kernel
     rw [h, hz, cos_eighth_twelve, rcast]
     push_cast
     linear_combination ((26880 : ℝ) * 70 * 8 / 4096) * h2
@@ -524,7 +525,7 @@ theorem keptTerm_rows :
           show Real.cos (-(Real.pi / 4) / 2) = _ ∧ Real.sin (-(Real.pi / 4) / 2) = _ * rcast (1, -1)
           rw [neg_div, e8, r2, Real.cos_neg, Real.sin_neg, mul_neg]; exact ⟨rfl, congrArg Neg.neg sin_eighth⟩⟩
       · exact ⟨fun _ => zero_div 2, fun e => absurd rfl e⟩) (by decide)
-    have hz : rkept ![(-1, 1), (1, -1), 0] = (221568, -156672) := by decide!
+    have hz : rkept ![(-1, 1), (1, -1), 0] = (221568, -156672) := by decide +kernel
     rw [h, hz, cos_eighth_twelve, rcast]
     push_cast
     linear_combination ((-156672 : ℝ) * 70 * 8 / 4096) * h2

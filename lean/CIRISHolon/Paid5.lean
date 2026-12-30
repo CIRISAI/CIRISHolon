@@ -563,6 +563,7 @@ theorem uniform_pairs (m : ℕ) :
     simp
   simp only [inner]
   simp
+  ring
 
 /- PLANTED-FALSE P01j (the number changed: the pairs counted unordered with the ordered total)
 theorem uniform_pairs_false (m : ℕ) :

@@ -55,7 +55,7 @@ def HasLogCoeff (F : ℝ → ℝ) (L : ℝ) : Prop :=
   Tendsto (fun q => F q / Real.log (1 / q)) (𝓝[>] 0) (𝓝 L)
 
 theorem log_inv_atTop : Tendsto (fun q : ℝ => Real.log (1 / q)) (𝓝[>] 0) atTop := by
-  have h := Real.tendsto_log_nhdsWithin_zero_right
+  have h := Real.tendsto_log_nhdsGT_zero
   have h2 : Tendsto (fun q : ℝ => -Real.log q) (𝓝[>] 0) atTop := tendsto_neg_atBot_atTop.comp h
   refine h2.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with q hq
@@ -70,7 +70,7 @@ theorem bounded_no_log (F : ℝ → ℝ) (B δ : ℝ) (hδ : 0 < δ) (hB : ∀ q
     tendsto_const_nhds.div_atTop hlog
   rw [tendsto_zero_iff_norm_tendsto_zero]
   have hpos : ∀ᶠ q in 𝓝[>] (0 : ℝ), 0 < Real.log (1 / q) := hlog.eventually_gt_atTop 0
-  have hin : ∀ᶠ q in 𝓝[>] (0 : ℝ), q ∈ Set.Ioo 0 δ := Ioo_mem_nhdsWithin_Ioi' hδ
+  have hin : ∀ᶠ q in 𝓝[>] (0 : ℝ), q ∈ Set.Ioo 0 δ := Ioo_mem_nhdsGT hδ
   apply squeeze_zero' (Eventually.of_forall (fun q => norm_nonneg _)) _ hB'
   filter_upwards [hpos, hin] with q h1 h2
   rw [Real.norm_eq_abs, abs_div, abs_of_pos h1]
@@ -88,7 +88,7 @@ theorem fit_L_zero (D0 D2 D4 L B δ : ℝ) (hδ : 0 < δ)
   have hL0 : 0 < |L| := abs_pos.mpr hL
   set B' := B + |D0| + |D2| + |D4|
   have ev1 : ∀ᶠ q in 𝓝[>] (0 : ℝ), B' / |L| + 1 < Real.log (1 / q) := hlog.eventually_gt_atTop _
-  have ev2 : ∀ᶠ q in 𝓝[>] (0 : ℝ), q ∈ Set.Ioo 0 (min δ 1) := Ioo_mem_nhdsWithin_Ioi' (lt_min hδ one_pos)
+  have ev2 : ∀ᶠ q in 𝓝[>] (0 : ℝ), q ∈ Set.Ioo 0 (min δ 1) := Ioo_mem_nhdsGT (lt_min hδ one_pos)
   obtain ⟨q, h1, h2⟩ := (ev1.and ev2).exists
   have hq0 : 0 < q := h2.1
   have hq1 : q < 1 := lt_of_lt_of_le h2.2 (min_le_right _ _)
@@ -160,8 +160,7 @@ theorem resp_bounded (m Λ C : ℝ) (hm : m ≠ 0) (N : (Fin 3 → ℝ) → ℝ 
   have hm0 : 0 < 2 * |m| := by have := abs_pos.mpr hm; linarith
   have hC : 0 ≤ C := le_trans (abs_nonneg _) (hN 0)
   rw [← Real.norm_eq_abs]
-  apply norm_setIntegral_le_of_norm_le_const' measure_closedBall_lt_top
-    Metric.isClosed_ball.measurableSet
+  refine norm_setIntegral_le_of_norm_le_const measure_closedBall_lt_top ?_
   intro k _
   have hd := denominator_ge m k (k + q • e)
   have hdpos : 0 < E m k + E m (k + q • e) := lt_of_lt_of_le hm0 hd

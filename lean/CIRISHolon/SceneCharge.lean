@@ -26,7 +26,13 @@ What this file does NOT say: that any such pair is a fermion, that it is closed
 or carried, or that it is a lepton. Those are measured stakes (FERMION-0), not
 consequences of counting.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 import CIRISHolon.ScenePopulation

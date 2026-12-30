@@ -112,18 +112,22 @@ theorem Leaves.mul {P Q : ℝ → Turn} {s s' : ℝ} {r r' : Fin 3 → ℝ} (hP 
   have q := hQ.at0
   constructor
   · simp [p, q, tmul]
-  · have h := (((hP.re.mul hQ.re).sub (hP.i.mul hQ.i)).sub (hP.j.mul hQ.j)).sub (hP.k.mul hQ.k)
+  · have h := (((hP.re.fun_mul hQ.re).fun_sub (hP.i.fun_mul hQ.i)).fun_sub (hP.j.fun_mul hQ.j)).fun_sub (hP.k.fun_mul hQ.k)
     simp only [p, q] at h
-    convert h using 1; ring
-  · have h := (((hP.re.mul hQ.i).add (hP.i.mul hQ.re)).add (hP.j.mul hQ.k)).sub (hP.k.mul hQ.j)
+    convert h using 1; · rfl
+    ring
+  · have h := (((hP.re.fun_mul hQ.i).fun_add (hP.i.fun_mul hQ.re)).fun_add (hP.j.fun_mul hQ.k)).fun_sub (hP.k.fun_mul hQ.j)
     simp only [p, q] at h
-    convert h using 1; ring
-  · have h := (((hP.re.mul hQ.j).sub (hP.i.mul hQ.k)).add (hP.j.mul hQ.re)).add (hP.k.mul hQ.i)
+    convert h using 1; · rfl
+    ring
+  · have h := (((hP.re.fun_mul hQ.j).fun_sub (hP.i.fun_mul hQ.k)).fun_add (hP.j.fun_mul hQ.re)).fun_add (hP.k.fun_mul hQ.i)
     simp only [p, q] at h
-    convert h using 1; ring
-  · have h := (((hP.re.mul hQ.k).add (hP.i.mul hQ.j)).sub (hP.j.mul hQ.i)).add (hP.k.mul hQ.re)
+    convert h using 1; · rfl
+    ring
+  · have h := (((hP.re.fun_mul hQ.k).fun_add (hP.i.fun_mul hQ.j)).fun_sub (hP.j.fun_mul hQ.i)).fun_add (hP.k.fun_mul hQ.re)
     simp only [p, q] at h
-    convert h using 1; ring
+    convert h using 1; · rfl
+    ring
 
 /-- The sign of the frame, and of the beat, at a corner: `(-1)^|n|`. -/
 def sign (n : Axis → Bool) : ℝ := u n 0 * u n 1 * u n 2
@@ -143,14 +147,14 @@ theorem frame_leaves (n : Axis → Bool) (d : Axis → ℝ) :
     simp only [frame0]
     constructor
     · ext <;> simp [near_zero, cos_corner, sin_corner, sign]
-    · have h := (c0.mul c1).mul c2; simpa using h
-    · have h := (s0.mul c1).mul c2
+    · have h := (c0.fun_mul c1).fun_mul c2; simpa using h
+    · have h := (s0.fun_mul c1).fun_mul c2
       simp only [near_zero, cos_corner, sin_corner] at h
       convert h using 1; simp [frameRate, sign]; ring
-    · have h := s1.mul c2
+    · have h := s1.fun_mul c2
       simp only [near_zero, cos_corner, sin_corner] at h
       convert h using 1; simp [frameRate]; ring
-    · convert s2 using 1
+    · convert s2 using 1; rfl
   | ⟨1, _⟩ => by
     show Leaves (fun t => walkOf (near n d t) (frame 1)) _ _
     have c0 := cos_rate n d 0; have c1 := cos_rate n d 1; have c2 := cos_rate n d 2
@@ -158,12 +162,12 @@ theorem frame_leaves (n : Axis → Bool) (d : Axis → ℝ) :
     simp only [frame1]
     constructor
     · ext <;> simp [near_zero, cos_corner, sin_corner, sign]
-    · have h := (c0.mul c1).mul c2; simpa using h
-    · convert s0 using 1
-    · have h := (s1.mul c2).mul c0
+    · have h := (c0.fun_mul c1).fun_mul c2; simpa using h
+    · convert s0 using 1; rfl
+    · have h := (s1.fun_mul c2).fun_mul c0
       simp only [near_zero, cos_corner, sin_corner] at h
       convert h using 1; simp [frameRate, sign]; ring
-    · have h := s2.mul c0
+    · have h := s2.fun_mul c0
       simp only [near_zero, cos_corner, sin_corner] at h
       convert h using 1; simp [frameRate]; ring
   | ⟨2, _⟩ => by
@@ -173,12 +177,12 @@ theorem frame_leaves (n : Axis → Bool) (d : Axis → ℝ) :
     simp only [frame2]
     constructor
     · ext <;> simp [near_zero, cos_corner, sin_corner, sign]
-    · have h := (c0.mul c1).mul c2; simpa using h
-    · have h := s0.mul c1
+    · have h := (c0.fun_mul c1).fun_mul c2; simpa using h
+    · have h := s0.fun_mul c1
       simp only [near_zero, cos_corner, sin_corner] at h
       convert h using 1; simp [frameRate]; ring
-    · convert s1 using 1
-    · have h := (s2.mul c0).mul c1
+    · convert s1 using 1; rfl
+    · have h := (s2.fun_mul c0).fun_mul c1
       simp only [near_zero, cos_corner, sin_corner] at h
       convert h using 1; simp [frameRate, sign]; ring
 
@@ -324,7 +328,7 @@ theorem mem_picks {α : Type*} [DecidableEq α] : ∀ (ws : List (α × α)) (r 
     · cases bs with
       | nil => simp only [picks, h, if_false, pick, List.length_nil, true_and]
                constructor
-               · intro hh; exact absurd hh (List.not_mem_nil _)
+               · intro hh; exact absurd hh (List.not_mem_nil)
                · intro hh; exact absurd (List.nil_perm.mp hh) h
       | cons b bs => simp [picks, h]
   | (t, f) :: ws, r, bs => by
@@ -368,10 +372,10 @@ def handBit (s : State) : Bool :=
 def handL : List Bool := (List.range 16).map fun i => handBit (stateAt i)
 
 set_option maxRecDepth 100000 in
-theorem search_hand : picks (choices hand) family = [handL] := by decide!
+theorem search_hand : picks (choices hand) family = [handL] := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem search_mirror : picks (choices hand) mirror = [handL.map not] := by decide!
+theorem search_mirror : picks (choices hand) mirror = [handL.map not] := by decide +kernel
 
 /-- **With the beat's hands exactly one setting of the second weak bit gives a family**, of the 65,536, and it is the hand
     rule. -/
@@ -419,7 +423,7 @@ def Told (v : List Bool) : Bool :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 4000000 in
 /-- All 256 lists of hands, each searched to its end. -/
-theorem told_all : ∀ a b c d e f g h : Bool, Told [a, b, c, d, e, f, g, h] = true := by decide!
+theorem told_all : ∀ a b c d e f g h : Bool, Told [a, b, c, d, e, f, g, h] = true := by decide +kernel
 
 theorem told (H : (Axis → Bool) → Bool) : (picks (choices H) family).length =
     if chargeSum H = 0 ∧ chargeCube H = 0 then 1 else 0 := by
@@ -437,12 +441,12 @@ theorem hands_allow_iff (H : (Axis → Bool) → Bool) :
   constructor
   · rintro ⟨bs, hl, hr⟩
     by_contra hn
-    rw [if_neg hn, List.length_eq_zero] at h
+    rw [if_neg hn, List.length_eq_zero_iff] at h
     have := (reading_iff H family bs hl).mp hr
     rw [h] at this
-    exact List.not_mem_nil _ this
+    exact List.not_mem_nil this
   · intro hc
-    rw [if_pos hc, List.length_eq_one] at h
+    rw [if_pos hc, List.length_eq_one_iff] at h
     obtain ⟨bs, hb⟩ := h
     have hm : bs ∈ picks (choices H) family := by rw [hb]; exact List.mem_singleton.mpr rfl
     have hl : bs.length = 16 := by have := ((mem_picks _ _ _).mp hm).1; simpa [choices] using this
@@ -456,7 +460,7 @@ theorem one_setting (H : (Axis → Bool) → Bool) (bs bs' : List Bool) (hl : bs
   have m' := (reading_iff H family bs' hl').mp h'
   have hk : (picks (choices H) family).length ≤ 1 := by rw [told H]; split_ifs <;> omega
   match hp : picks (choices H) family with
-  | [] => rw [hp] at m; exact absurd m (List.not_mem_nil _)
+  | [] => rw [hp] at m; exact absurd m (List.not_mem_nil)
   | [x] => rw [hp, List.mem_singleton] at m m'; rw [m, m']
   | x :: y :: l => rw [hp] at hk; simp at hk
 
@@ -526,7 +530,7 @@ def allHands : ℕ → List (List Bool)
 set_option maxRecDepth 1000000 in
 /-- **How often hands pass**: 40 of the 256 lists of hands pass both sums. -/
 theorem hands_40 : (allHands 8).length = 256 ∧
-    ((allHands 8).filter fun v => chargeSum (listed v) = 0 ∧ chargeCube (listed v) = 0).length = 40 := by decide!
+    ((allHands 8).filter fun v => chargeSum (listed v) = 0 ∧ chargeCube (listed v) = 0).length = 40 := by decide +kernel
 
 /-! ## 4. The two rules side by side -/
 

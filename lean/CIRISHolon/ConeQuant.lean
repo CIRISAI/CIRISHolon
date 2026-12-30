@@ -80,13 +80,13 @@ theorem ratio_sub (x t ZE ZB : ℝ) (he : 0 < ZE) (hb : 0 < ZB) (ht : 0 < t) :
     x / t - ZB / ZE = ZB / ZE * crossResidual x t ZE ZB := by
   unfold crossResidual
   field_simp
-  ring
 
 /-- `1 + R = x ZE / (ZB t)`. -/
 theorem one_add_cross (x t ZE ZB : ℝ) (hb : 0 < ZB) (ht : 0 < t) :
     1 + crossResidual x t ZE ZB = x * ZE / (ZB * t) := by
   unfold crossResidual
   field_simp
+  ring
 
 /-- `|R| (ZB t) = |x ZE - ZB t|`. -/
 theorem abs_cross_mul (x t ZE ZB : ℝ) (hb : 0 < ZB) (ht : 0 < t) :
@@ -456,7 +456,6 @@ theorem pair_within_free (x₁ t₁ x₂ t₂ ZE ZB e₁ e₂ : ℝ) (he : 0 < Z
         = x₁ * ZE / (ZB * t₁) - x₂ * ZE / (ZB * t₂) := by rw [← o₁, ← o₂]; ring
     rw [n, o₂]
     field_simp
-    ring
   rw [e, abs_div, abs_of_pos p]
   refine div_le_div₀ ?_ ?_ (by linarith) (by linarith [a₂.1])
   · linarith [abs_nonneg (crossResidual x₁ t₁ ZE ZB), abs_nonneg (crossResidual x₂ t₂ ZE ZB)]

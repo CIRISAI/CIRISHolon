@@ -21,9 +21,9 @@ world is stated in the steelman and is the business of a run, not of this file.
      `1 : 4 : (3 + sqrt 3)^2`, and the ratio of the gaps is
      `((12 + 6 sqrt 3)^2 - 1) / 15`.
 -/
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Rank
+import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 import CIRISHolon.Read
@@ -74,6 +74,8 @@ theorem J_is_read (v : Fin 3 → ℚ) (i : Fin 3) :
   simp only [J, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Read.read, Read.dot, evenAxis]
   push_cast
   field_simp
+  rw [Real.sq_sqrt (by norm_num)]
+  ring
 
 /-! ### The rate matrix on the three copies, for every class
 
@@ -109,8 +111,8 @@ theorem rate_rank_one (Γ : ℂ) (hΓ : Γ ≠ 0) (l : ℕ) : (rate Γ l).rank =
     exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_le_width _)
   · rw [Nat.one_le_iff_ne_zero]
     intro h0
-    rw [Matrix.rank_eq_finrank_span_cols, Submodule.finrank_eq_zero] at h0
-    have hmem : (rate Γ l)ᵀ 0 ∈ Submodule.span ℂ (Set.range (rate Γ l)ᵀ) :=
+    rw [← Matrix.finrank_span_range_col, Submodule.finrank_eq_zero] at h0
+    have hmem : (rate Γ l).col 0 ∈ Submodule.span ℂ (Set.range (rate Γ l).col) :=
       Submodule.subset_span ⟨0, rfl⟩
     rw [h0, Submodule.mem_bot] at hmem
     have h00 := congrFun hmem 0

@@ -24,7 +24,7 @@ and the gate holds the two together within the bend.
 No `sorry`, no new axiom, no `native_decide`.
 -/
 import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

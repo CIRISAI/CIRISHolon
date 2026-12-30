@@ -120,7 +120,7 @@ theorem pair_sum_bounded (w : ℕ → ℝ) (ρ : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ <
               mul_le_mul (hw t) (pow_le_one₀ (norm_nonneg z) hz) (by positivity) (by positivity)
           _ = ρ ^ t := mul_one _
     _ ≤ ∑' t, ρ ^ t :=
-        sum_le_tsum _ (fun t _ => pow_nonneg h0 t) (summable_geometric_of_lt_one h0 h1)
+        (summable_geometric_of_lt_one h0 h1).sum_le_tsum _ (fun t _ => pow_nonneg h0 t)
     _ = (1 - ρ)⁻¹ := tsum_geometric_of_lt_one h0 h1
 
 /-- **One axis on the turned list is the turned axis on the list.** `f` is the list's integrand along

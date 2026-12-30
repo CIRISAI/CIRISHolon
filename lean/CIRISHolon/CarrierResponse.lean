@@ -35,7 +35,7 @@ and Akama, Phys. Rev. D 15, 480 (1977) (`PRIOR_ART.md` C70); the scheme constant
 DR-bar as a sum of each field's finite part, the standard matching (`MATCHING_CARRIER_RESULTS.md`).
 -/
 import Mathlib.Tactic
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace CIRISHolon.CarrierResponse
 

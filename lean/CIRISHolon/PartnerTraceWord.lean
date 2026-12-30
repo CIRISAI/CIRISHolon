@@ -82,7 +82,7 @@ theorem walkU_trace (a b1 b2 b3 : ℝ) : (walkU a b1 b2 b3).trace = 2 * (a : ℂ
 theorem partner_frame (c s a b1 b2 b3 : ℝ) :
     herm2 (trSpin (carrier c s a b1 b2 b3)) = ((2 * a * (c ^ 2 - s ^ 2) : ℝ) : ℂ) • (1 : M2) := by
   ext i j
-  simp only [herm2, trSpin, carrier, smul_apply, add_apply, conjTranspose_apply, of_apply, Fin.sum_univ_two,
+  simp only [herm2, trSpin, carrier, Matrix.smul_apply, Matrix.add_apply, conjTranspose_apply, of_apply, Fin.sum_univ_two,
     lift_mul_apply]
   fin_cases i <;> fin_cases j <;>
     simp [mixE, walkU, Complex.ext_iff, sq, Matrix.one_apply, Prod.ext_iff] <;> (try ring_nf) <;> (try simp)
@@ -91,7 +91,7 @@ theorem partner_frame (c s a b1 b2 b3 : ℝ) :
 theorem word_frame (c s a b1 b2 b3 : ℝ) :
     herm4 (carrier c s a b1 b2 b3) = ((a * (c ^ 2 - s ^ 2) : ℝ) : ℂ) • (1 : M4) := by
   ext ⟨i, k⟩ ⟨j, l⟩
-  simp only [herm4, carrier, smul_apply, add_apply, conjTranspose_apply, lift_mul_apply]
+  simp only [herm4, carrier, Matrix.smul_apply, Matrix.add_apply, conjTranspose_apply, lift_mul_apply]
   fin_cases i <;> fin_cases k <;> fin_cases j <;> fin_cases l <;>
     simp [mixE, walkU, Complex.ext_iff, sq, Matrix.one_apply, Prod.ext_iff] <;> (try ring_nf) <;> (try simp)
 

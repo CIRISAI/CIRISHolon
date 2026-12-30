@@ -24,7 +24,10 @@ of water stands on:
 
 No `sorry`, no new axiom, no `native_decide`.
 -/
-import Mathlib.Algebra.BigOperators.Ring
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Ring.Multiset
+import Mathlib.Algebra.BigOperators.Ring.List
+import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -178,7 +181,7 @@ theorem remainder_apart (E : Finset ι → ℝ) (A B : Finset ι) (hAB : Disjoin
             intro x hx
             refine mem_inter.2 ⟨hTS.1 hx, ?_⟩
             rcases mem_union.1 (hTAB hx) with hxA | hxB
-            · exact absurd (mem_inter.2 ⟨hx, hxA⟩) (by rw [hne]; exact not_mem_empty x)
+            · exact absurd (mem_inter.2 ⟨hx, hxA⟩) (by rw [hne]; exact notMem_empty x)
             · exact hxB
           · by_contra hne
             rw [not_nonempty_iff_eq_empty] at hne
@@ -187,13 +190,13 @@ theorem remainder_apart (E : Finset ι → ℝ) (A B : Finset ι) (hAB : Disjoin
             refine mem_inter.2 ⟨hTS.1 hx, ?_⟩
             rcases mem_union.1 (hTAB hx) with hxA | hxB
             · exact hxA
-            · exact absurd (mem_inter.2 ⟨hx, hxB⟩) (by rw [hne]; exact not_mem_empty x)
+            · exact absurd (mem_inter.2 ⟨hx, hxB⟩) (by rw [hne]; exact notMem_empty x)
       have hinter : (S ∩ A).powerset ∩ (S ∩ B).powerset = {∅} := by
         ext T
         simp only [mem_inter, mem_powerset, mem_singleton]
         constructor
         · rintro ⟨h1, h2⟩
-          rw [eq_empty_iff_forall_not_mem]
+          rw [eq_empty_iff_forall_notMem]
           intro x hx
           exact (disjoint_left.1 hAB (mem_inter.1 (h1 hx)).2) (mem_inter.1 (h2 hx)).2
         · rintro rfl

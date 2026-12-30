@@ -191,7 +191,7 @@ theorem Ginf_at_Wstar (γ δ : ℝ) (hγ : 0 < γ) (hδ : 0 < δ) (hδ1 : δ < 1
   unfold Ginf Wstar
   have hden : (1 - (1 - γ)) + (1 - δ) * γ / (γ + δ * (1 - γ)) * (1 - γ)
       = γ / (γ + δ * (1 - γ)) := by
-    field_simp
+    rw [eq_div_iff hE', add_mul, mul_right_comm, div_mul_cancel₀ _ hE']
     ring
   rw [hden, div_div_eq_mul_div, div_mul_cancel₀ _ hE',
       mul_div_cancel_right₀ _ hγ.ne']

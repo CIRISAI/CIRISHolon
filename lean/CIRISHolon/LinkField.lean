@@ -180,7 +180,7 @@ theorem Charge.act_act_neg {S : Spin V} (c : Charge S G) (g : G) (v : V) : c.act
 theorem Charge.act_at_zero {S : Spin V} (c : Charge S G) (g : G) : c.act g (0 : V) = 0 := by
   have h := c.act_map_add g 0 0
   rw [add_zero] at h
-  exact self_eq_add_right.mp h
+  exact left_eq_add.mp h
 
 /-- Back along an axis and forward again. -/
 theorem move_back (a : Axis) (n : ℤ) (x : Site) : move a n (move a (-n) x) = x := by
@@ -452,7 +452,7 @@ theorem covariant_list {S : Spin V} (c : Charge S G) :
   | [], _ => fun _ _ _ => rfl
   | T :: l, h => by
     intro g u ψ
-    have hT : Covariant c T := h T (List.mem_cons_self T l)
+    have hT : Covariant c T := h T (List.mem_cons_self)
     have hl : Covariant c (fun u ψ => l.foldl (fun φ T => T u φ) ψ) :=
       covariant_list c l (fun T' hT' => h T' (List.mem_cons_of_mem T hT'))
     show l.foldl (fun φ T => T (gaugeLinks g u) φ) (T (gaugeLinks g u) (gaugeField c g ψ))
@@ -754,15 +754,15 @@ theorem removes_uniform_ramp (θ : Axis → G) (g : Site → G) (hoff : gaugeLin
     have e : g (move a 1 y) + θ a = (θ a + g (move a 1 y) - g y) + g y := by abel
     rw [e, h', zero_add]
   induction j using Int.induction_on with
-  | hz => rw [move_zero, zero_smul, add_zero]
-  | hp i ih =>
+  | zero => rw [move_zero, zero_smul, add_zero]
+  | succ i ih =>
     have e : move a ((i : ℤ) + 1) x = move a 1 (move a (i : ℤ) x) := by
       rw [move_move, add_comm]
     rw [e, add_smul, one_smul, ← ih]
     have := h1 (move a (i : ℤ) x)
     rw [← this]
     abel
-  | hn i ih =>
+  | pred i ih =>
     have e : move a (-(i : ℤ)) x = move a 1 (move a (-(i : ℤ) - 1) x) := by
       rw [move_move]
       exact congrArg (fun k => move a k x) (by ring)
@@ -799,10 +799,10 @@ theorem removes_uniform_ramp_act {S : Spin V} (c : Charge S G) (θ : Axis → G)
       abel
     rw [e, c.act_add, hoff]
   induction j using Int.induction_on with
-  | hz =>
+  | zero =>
     intro x v
     rw [move_zero, zero_smul, add_zero]
-  | hp i ih =>
+  | succ i ih =>
     intro x v
     have e : g (move a ((i : ℤ) + 1) x) + ((i : ℤ) + 1) • θ a
         = (g (move a 1 (move a (i : ℤ) x)) + θ a) + (i : ℤ) • θ a := by
@@ -810,7 +810,7 @@ theorem removes_uniform_ramp_act {S : Spin V} (c : Charge S G) (θ : Axis → G)
       abel
     rw [e, c.act_add, h1, ← c.act_add]
     exact ih x v
-  | hn i ih =>
+  | pred i ih =>
     intro x v
     have e1 : move a 1 (move a (-(i : ℤ) - 1) x) = move a (-(i : ℤ)) x := by
       rw [move_move]
@@ -1375,7 +1375,7 @@ theorem keepsGauss_list (f : V → M) :
   | [], _ => fun _ _ => rfl
   | T :: l, h => by
     intro σ x
-    have hT : KeepsGauss f T := h T (List.mem_cons_self T l)
+    have hT : KeepsGauss f T := h T (List.mem_cons_self)
     have hl : KeepsGauss f (fun σ => l.foldl (fun τ T => T τ) σ) :=
       keepsGauss_list f l (fun T' hT' => h T' (List.mem_cons_of_mem T hT'))
     show gaussAt f (l.foldl (fun τ T => T τ) (T σ)) x = gaussAt f σ x
@@ -1495,7 +1495,6 @@ theorem phase_period_charge (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V)
   have e : q • (L • (2 * Real.pi / ((q : ℝ) * (L : ℝ)))) = ((1 : ℤ) : ℝ) * (2 * Real.pi) := by
     simp only [zsmul_eq_mul, Int.cast_one, one_mul]
     field_simp
-    ring
   rw [e]
   exact phase_whole_turns S hup hdn 1 v
 
@@ -1540,7 +1539,6 @@ theorem phase_period_charge_only (S : Spin V)
     have e : q • (L • ((m : ℝ) * (2 * Real.pi / ((q : ℝ) * (L : ℝ))))) = (m : ℝ) * (2 * Real.pi) := by
       simp only [zsmul_eq_mul]
       field_simp
-      ring
     rw [e]
     exact phase_whole_turns S hup hdn m v₀
 
@@ -1562,7 +1560,7 @@ theorem phase_period_turns (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V),
   have h1 : (1 : ℝ) = (m : ℝ) * (L : ℝ) :=
     mul_left_cancel₀ hpi (by linear_combination h2)
   have h4 : (1 : ℤ) = m * L := by exact_mod_cast h1
-  rcases Int.isUnit_iff.mp (isUnit_of_mul_eq_one L m (by rw [mul_comm]; exact h4.symm)) with rfl | rfl <;>
+  rcases Int.isUnit_iff.mp (IsUnit.of_mul_eq_one m (by rw [mul_comm]; exact h4.symm)) with rfl | rfl <;>
     norm_num at hL
 
 end Phase

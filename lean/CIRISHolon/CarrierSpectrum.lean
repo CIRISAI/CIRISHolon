@@ -154,15 +154,15 @@ theorem shift_levels (α x : ℝ) (v : Fin 3 → ℝ) (z : ℂ)
   have hρ : 0 ≤ WilsonRead.nsq v + x ^ 2 := by have := GappedNoLog.nsq_nonneg v; positivity
   set A := WilsonRead.dirac v x
   have hB : (-(I • A)).mulVec y = (z - α) • y := by
-    rw [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at h
-    rw [Matrix.neg_mulVec, Matrix.smul_mulVec_assoc, sub_smul, ← h]
-    simp only [Matrix.smul_mulVec_assoc]
+    rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at h
+    rw [Matrix.neg_mulVec, Matrix.smul_mulVec, sub_smul, ← h]
+    simp only [Matrix.smul_mulVec]
     abel
   have h2 : ((-(I • A)) * (-(I • A))).mulVec y = ((z - α) ^ 2) • y := by
     rw [← Matrix.mulVec_mulVec, hB, Matrix.mulVec_smul, hB, smul_smul, sq]
   have hsq : (-(I • A)) * (-(I • A)) = (-((WilsonRead.nsq v + x ^ 2 : ℝ) : ℂ)) • (1 : M4) := by
     rw [neg_mul_neg, smul_mul_smul_comm, WilsonRead.dirac_sq, smul_smul, I_mul_I, neg_one_mul]
-  rw [hsq, Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at h2
+  rw [hsq, Matrix.smul_mulVec, Matrix.one_mulVec] at h2
   obtain ⟨i, hi⟩ : ∃ i, y i ≠ 0 := by
     by_contra hc; push_neg at hc; exact hy (funext hc)
   have e := congrFun h2 i
@@ -210,9 +210,9 @@ theorem level_plus (α x : ℝ) (v : Fin 3 → ℝ) (hρ : 0 < WilsonRead.nsq v 
   refine ⟨((r : ℂ) • 1 - A).mulVec y, hy, ?_⟩
   have hAw : A.mulVec (((r : ℂ) • 1 - A).mulVec y) = (-(r : ℂ)) • (((r : ℂ) • 1 - A).mulVec y) := by
     rw [Matrix.mulVec_mulVec, Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one, hA2]
-    simp only [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec]
+    simp only [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
     module
-  simp only [Matrix.sub_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at hAw ⊢
+  simp only [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at hAw ⊢
   rw [hAw]
   module
 
@@ -234,9 +234,9 @@ theorem level_minus (α x : ℝ) (v : Fin 3 → ℝ) (hρ : 0 < WilsonRead.nsq v
   refine ⟨((r : ℂ) • 1 + A).mulVec y, hy, ?_⟩
   have hAw : A.mulVec (((r : ℂ) • 1 + A).mulVec y) = (r : ℂ) • (((r : ℂ) • 1 + A).mulVec y) := by
     rw [Matrix.mulVec_mulVec, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, hA2]
-    simp only [Matrix.add_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec]
+    simp only [Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
     module
-  simp only [Matrix.sub_mulVec, Matrix.add_mulVec, Matrix.smul_mulVec_assoc, Matrix.one_mulVec] at hAw ⊢
+  simp only [Matrix.sub_mulVec, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at hAw ⊢
   rw [hAw]
   module
 
@@ -290,6 +290,7 @@ theorem W_levels (lam : ℝ) (k : Fin 3 → ℝ) (z : ℂ) (hz : IsLevel (W lam 
 theorem W_levels_iff (lam : ℝ) (k : Fin 3 → ℝ) (hr : 0 < sinPhi lam k) (z : ℂ) :
     IsLevel (W lam k) z ↔ z = cosPhi lam k + I * sinPhi lam k ∨ z = cosPhi lam k - I * sinPhi lam k := by
   rw [W_closed]
+  rw [sinPhi] at hr
   exact levels_iff _ _ _ (Real.sqrt_pos.mp hr) z
 
 theorem nsq_imv (q : ℍ[ℝ]) : WilsonRead.nsq (NodeGap.imv q) = q.imI ^ 2 + q.imJ ^ 2 + q.imK ^ 2 := by
@@ -309,7 +310,7 @@ theorem unit_phase (lam : ℝ) (k : Fin 3 → ℝ) : cosPhi lam k ^ 2 + sinPhi l
 theorem level_norm (lam : ℝ) (k : Fin 3 → ℝ) (z : ℂ) (hz : IsLevel (W lam k) z) : ‖z‖ = 1 := by
   have hu := unit_phase lam k
   have hsq : ‖z‖ ^ 2 = 1 := by
-    rw [Complex.norm_eq_abs, Complex.sq_abs]
+    rw [Complex.sq_norm]
     rcases W_levels lam k z hz with h | h <;> rw [h] <;> simp [Complex.normSq_apply] <;> nlinarith [hu]
   have := norm_nonneg z
   nlinarith
@@ -359,7 +360,7 @@ theorem node_sinPhi (lam : ℝ) (kn : Fin 3 → ℝ) (s : ℝ) (hnode : Qb kn = 
     rw [← Qb, hnode, Quaternion.normSq_coe] at h
     exact h
   have hv : WilsonRead.nsq (NodeGap.imv (Qb kn)) = 0 := by rw [nsq_imv, hnode]; simp
-  rw [sinPhi, hv, zero_add, xB, hnode, Quaternion.coe_re, Real.sqrt_sq_eq_abs, abs_mul]
+  rw [sinPhi, hv, zero_add, xB, hnode, Quaternion.re_coe, Real.sqrt_sq_eq_abs, abs_mul]
   have habs : |s| = 1 := by
     have h0 := abs_nonneg s
     have h2 : |s| ^ 2 = 1 := by rw [_root_.sq_abs, hs]
@@ -388,7 +389,7 @@ noncomputable def qq (lam : ℝ) (k : Fin 3 → ℝ) : ℍ[ℝ] := ⟨xB lam k, 
 
 theorem sinPhi_eq_norm (lam : ℝ) (k : Fin 3 → ℝ) : sinPhi lam k = ‖qq lam k‖ := by
   rw [← Real.sqrt_mul_self (norm_nonneg (qq lam k)), ← normSq_eq_norm_mul_self, normSq_def', sinPhi, nsq_imv]
-  congr 1
+  refine congrArg Real.sqrt ?_
   simp only [qq]
   ring
 
@@ -410,16 +411,19 @@ theorem qq_sub_le (lam : ℝ) (k k' : Fin 3 → ℝ) :
   have hX : ‖X‖ ≤ ‖Qb k - Qb k'‖ := by
     apply norm_le_of_normSq_le
     rw [normSq_def', normSq_def']
-    simp only [X, Quaternion.sub_re, Quaternion.sub_imI, Quaternion.sub_imJ, Quaternion.sub_imK]
+    simp only [X, Quaternion.re_sub, Quaternion.imI_sub, Quaternion.imJ_sub, Quaternion.imK_sub]
     have h1 := Real.sin_sq_le_one m
-    nlinarith [sq_nonneg ((Qb k).re - (Qb k').re), mul_nonneg (sq_nonneg ((Qb k).re - (Qb k').re))
+    generalize Qb k = p
+    generalize Qb k' = p'
+    nlinarith [sq_nonneg (p.re - p'.re), mul_nonneg (sq_nonneg (p.re - p'.re))
       (by linarith : 0 ≤ 1 - Real.sin m ^ 2)]
   have hY : ‖Y‖ ≤ |m - m'| := by
     have hQ := ClosedGroupLead.qB_normSq k' OrderBlind.subs
     rw [normSq_def'] at hQ
     have hs : (Qb k').re ^ 2 ≤ 1 := by
-      simp only [Qb]; nlinarith [sq_nonneg (ClosedGroupLead.qB k' OrderBlind.subs).imI,
-        sq_nonneg (ClosedGroupLead.qB k' OrderBlind.subs).imJ, sq_nonneg (ClosedGroupLead.qB k' OrderBlind.subs).imK]
+      rw [Qb]
+      generalize ClosedGroupLead.qB k' OrderBlind.subs = p at hQ ⊢
+      nlinarith [sq_nonneg p.imI, sq_nonneg p.imJ, sq_nonneg p.imK]
     have hd := NodeVertex.abs_sin_sub_sin m m'
     have hYn : ‖Y‖ * ‖Y‖ = ((Qb k').re * (Real.sin m - Real.sin m')) ^ 2 := by
       rw [← normSq_eq_norm_mul_self, normSq_def']; simp [Y]
@@ -428,7 +432,7 @@ theorem qq_sub_le (lam : ℝ) (k k' : Fin 3 → ℝ) :
       have h5 : (Qb k').re ^ 2 * (Real.sin m - Real.sin m') ^ 2 ≤ 1 * (Real.sin m - Real.sin m') ^ 2 :=
         mul_le_mul_of_nonneg_right hs (sq_nonneg _)
       rw [hYn, abs_mul_abs_self, mul_pow]
-      nlinarith
+      exact h5.trans (by rw [one_mul, ← pow_two]; exact hd2)
     exact (mul_self_le_mul_self_iff (norm_nonneg _) (abs_nonneg _)).mpr h3
   rw [e]
   calc ‖X + Y‖ ≤ ‖X‖ + ‖Y‖ := norm_add_le _ _
@@ -484,7 +488,7 @@ theorem node_gap_closed (i : Fin 10) (hi : i ≠ 0) (kn : Fin 3 → ℝ) (s : �
   have h2 := lower_im 1 k' z' hz' hl
   have h3 := sinPhi_near i hi kn s hnode hm k
   have h4 := sinPhi_near i hi kn s hnode hm k'
-  have h5 : |(z - z').im| ≤ ‖z - z'‖ := by rw [Complex.norm_eq_abs]; exact Complex.abs_im_le_abs _
+  have h5 : |(z - z').im| ≤ ‖z - z'‖ := Complex.abs_im_le_norm _
   rw [Complex.sub_im, h1, h2] at h5
   have h6 : sinPhi 1 k - -sinPhi 1 k' ≤ |sinPhi 1 k - -sinPhi 1 k'| := le_abs_self _
   linarith
@@ -534,7 +538,7 @@ theorem d1_ball_shift (kn k e : Fin 3 → ℝ) (Λ q δ : ℝ) (hk : k ∈ Metri
     have hej : |q * e j| ≤ δ := by
       rw [abs_mul, abs_of_pos hq]; nlinarith [he j, abs_nonneg (e j)]
     calc |(k + q • e) j| = |k j + q * e j| := by simp
-      _ ≤ |k j| + |q * e j| := abs_add _ _
+      _ ≤ |k j| + |q * e j| := abs_add_le _ _
       _ ≤ Λ + δ := by linarith
   linarith [h 0, h 1, h 2]
 
@@ -545,8 +549,7 @@ theorem respGen_bounded_ball (Λ C g : ℝ) (hg : 0 < g) (N D : (Fin 3 → ℝ) 
       ≤ C / g * (MeasureTheory.volume (Metric.closedBall (0 : Fin 3 → ℝ) Λ)).toReal := by
   have hC : 0 ≤ C := le_trans (abs_nonneg _) (hN 0)
   rw [← Real.norm_eq_abs]
-  apply MeasureTheory.norm_setIntegral_le_of_norm_le_const' MeasureTheory.measure_closedBall_lt_top
-    Metric.isClosed_ball.measurableSet
+  refine MeasureTheory.norm_setIntegral_le_of_norm_le_const MeasureTheory.measure_closedBall_lt_top ?_
   intro k hk
   have hd := hD k hk
   have hdpos : 0 < D k q := lt_of_lt_of_le hg hd
@@ -590,7 +593,7 @@ theorem rot_zero (a : Fin 3) : OrderBlind.rot a 0 = 1 := by
 
 theorem rot0_add (x y : ℝ) : OrderBlind.rot 0 x * OrderBlind.rot 0 y = OrderBlind.rot 0 (x + y) := by
   ext <;> simp [OrderBlind.rot, Real.cos_add, Real.sin_add]
-  ring
+  all_goals ring
 
 /-- **The node `(π/3, 0, 0)` of orbit 1: the beat's quaternion is `-1`.** -/
 theorem node_rep1 : Qb (NoLogAtOne.rep 1) = ((-1 : ℝ) : ℍ[ℝ]) := by

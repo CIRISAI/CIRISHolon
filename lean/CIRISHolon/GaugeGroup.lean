@@ -39,7 +39,7 @@ THE THEOREMS.
   * `gauge_group_four_of_132` of the 132, a candidate is consistent if and only if it is one of
                               those four.
 
-Standard axioms only; the searches run by `decide!` (kernel reduction), as in `Forced.lean` and
+Standard axioms only; the searches run by `decide +kernel` (kernel reduction), as in `Forced.lean` and
 `Periods.lean`; no `native_decide`, no `sorry`, no `axiom`.
 -/
 
@@ -186,7 +186,7 @@ def labelBound (g : Alg) (i : Nat) : Nat := climb g i 32 0
 /-- Every label vector with `0 ≤ lambda_i ≤ b_i`. -/
 def box : List Nat → List (List Int)
   | [] => [[]]
-  | b :: bs => (List.range (b + 1)).flatMap fun t => (box bs).map fun rest => (t : Int) :: rest
+  | b :: bs => (List.range (b + 1)).flatMap fun (t : Nat) => (box bs).map fun rest => (t : Int) :: rest
 
 /-- The dominant highest weights of dimension 2 to 32. -/
 def inRange (n : Int) : Bool := decide (2 ≤ n) && decide (n ≤ 32)
@@ -540,123 +540,123 @@ def groupsL : List Alg :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A1 : simple 'A' 1 = algA1 := by decide!
+theorem simple_A1 : simple 'A' 1 = algA1 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A2 : simple 'A' 2 = algA2 := by decide!
+theorem simple_A2 : simple 'A' 2 = algA2 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A3 : simple 'A' 3 = algA3 := by decide!
+theorem simple_A3 : simple 'A' 3 = algA3 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A4 : simple 'A' 4 = algA4 := by decide!
+theorem simple_A4 : simple 'A' 4 = algA4 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A5 : simple 'A' 5 = algA5 := by decide!
+theorem simple_A5 : simple 'A' 5 = algA5 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A6 : simple 'A' 6 = algA6 := by decide!
+theorem simple_A6 : simple 'A' 6 = algA6 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A7 : simple 'A' 7 = algA7 := by decide!
+theorem simple_A7 : simple 'A' 7 = algA7 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_A8 : simple 'A' 8 = algA8 := by decide!
+theorem simple_A8 : simple 'A' 8 = algA8 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B2 : simple 'B' 2 = algB2 := by decide!
+theorem simple_B2 : simple 'B' 2 = algB2 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B3 : simple 'B' 3 = algB3 := by decide!
+theorem simple_B3 : simple 'B' 3 = algB3 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B4 : simple 'B' 4 = algB4 := by decide!
+theorem simple_B4 : simple 'B' 4 = algB4 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B5 : simple 'B' 5 = algB5 := by decide!
+theorem simple_B5 : simple 'B' 5 = algB5 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B6 : simple 'B' 6 = algB6 := by decide!
+theorem simple_B6 : simple 'B' 6 = algB6 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B7 : simple 'B' 7 = algB7 := by decide!
+theorem simple_B7 : simple 'B' 7 = algB7 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_B8 : simple 'B' 8 = algB8 := by decide!
+theorem simple_B8 : simple 'B' 8 = algB8 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_C3 : simple 'C' 3 = algC3 := by decide!
+theorem simple_C3 : simple 'C' 3 = algC3 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_C4 : simple 'C' 4 = algC4 := by decide!
+theorem simple_C4 : simple 'C' 4 = algC4 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_C5 : simple 'C' 5 = algC5 := by decide!
+theorem simple_C5 : simple 'C' 5 = algC5 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_C6 : simple 'C' 6 = algC6 := by decide!
+theorem simple_C6 : simple 'C' 6 = algC6 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_C7 : simple 'C' 7 = algC7 := by decide!
+theorem simple_C7 : simple 'C' 7 = algC7 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_C8 : simple 'C' 8 = algC8 := by decide!
+theorem simple_C8 : simple 'C' 8 = algC8 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_D4 : simple 'D' 4 = algD4 := by decide!
+theorem simple_D4 : simple 'D' 4 = algD4 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_D5 : simple 'D' 5 = algD5 := by decide!
+theorem simple_D5 : simple 'D' 5 = algD5 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_D6 : simple 'D' 6 = algD6 := by decide!
+theorem simple_D6 : simple 'D' 6 = algD6 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_D7 : simple 'D' 7 = algD7 := by decide!
+theorem simple_D7 : simple 'D' 7 = algD7 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_D8 : simple 'D' 8 = algD8 := by decide!
+theorem simple_D8 : simple 'D' 8 = algD8 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_E6 : simple 'E' 6 = algE6 := by decide!
+theorem simple_E6 : simple 'E' 6 = algE6 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_E7 : simple 'E' 7 = algE7 := by decide!
+theorem simple_E7 : simple 'E' 7 = algE7 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_F4 : simple 'F' 4 = algF4 := by decide!
+theorem simple_F4 : simple 'F' 4 = algF4 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem simple_G2 : simple 'G' 2 = algG2 := by decide!
+theorem simple_G2 : simple 'G' 2 = algG2 := by decide +kernel
 
 theorem groups_unfold : groups = [simple 'A' 1, simple 'A' 2, simple 'A' 3, simple 'A' 4, simple 'A' 5, simple 'A' 6, simple 'A' 7, simple 'A' 8, simple 'B' 2, simple 'B' 3, simple 'B' 4, simple 'B' 5, simple 'B' 6, simple 'B' 7, simple 'B' 8, simple 'C' 3, simple 'C' 4, simple 'C' 5, simple 'C' 6, simple 'C' 7, simple 'C' 8, simple 'D' 4, simple 'D' 5, simple 'D' 6, simple 'D' 7, simple 'D' 8, simple 'E' 6, simple 'E' 7, simple 'F' 4, simple 'G' 2] := rfl
 
@@ -671,152 +671,152 @@ theorem groups_eq : groups = groupsL := by
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A1 : (candidatesOf [algA1]).map Cand.summary =
-    [("A1", [1], true, false, true), ("A1", [2], true, false, true), ("A1", [3], true, false, true), ("A1", [4], true, false, true), ("A1", [5], true, false, true), ("A1", [6], true, false, true), ("A1", [7], true, false, true), ("A1", [8], true, false, true), ("A1", [9], true, false, true), ("A1", [10], true, false, true), ("A1", [11], true, false, true), ("A1", [12], true, false, true), ("A1", [13], true, false, true), ("A1", [14], true, false, true), ("A1", [15], true, false, true), ("A1", [16], true, false, true), ("A1", [17], true, false, true), ("A1", [18], true, false, true), ("A1", [19], true, false, true), ("A1", [20], true, false, true), ("A1", [21], true, false, true), ("A1", [22], true, false, true), ("A1", [23], true, false, true), ("A1", [24], true, false, true), ("A1", [25], true, false, true), ("A1", [26], true, false, true), ("A1", [27], true, false, true), ("A1", [28], true, false, true), ("A1", [29], true, false, true), ("A1", [30], true, false, true), ("A1", [31], true, false, true)] := by decide!
+    [("A1", [1], true, false, true), ("A1", [2], true, false, true), ("A1", [3], true, false, true), ("A1", [4], true, false, true), ("A1", [5], true, false, true), ("A1", [6], true, false, true), ("A1", [7], true, false, true), ("A1", [8], true, false, true), ("A1", [9], true, false, true), ("A1", [10], true, false, true), ("A1", [11], true, false, true), ("A1", [12], true, false, true), ("A1", [13], true, false, true), ("A1", [14], true, false, true), ("A1", [15], true, false, true), ("A1", [16], true, false, true), ("A1", [17], true, false, true), ("A1", [18], true, false, true), ("A1", [19], true, false, true), ("A1", [20], true, false, true), ("A1", [21], true, false, true), ("A1", [22], true, false, true), ("A1", [23], true, false, true), ("A1", [24], true, false, true), ("A1", [25], true, false, true), ("A1", [26], true, false, true), ("A1", [27], true, false, true), ("A1", [28], true, false, true), ("A1", [29], true, false, true), ("A1", [30], true, false, true), ("A1", [31], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A2 : (candidatesOf [algA2]).map Cand.summary =
-    [("A2", [0, 1], true, true, false), ("A2", [0, 2], true, true, false), ("A2", [0, 3], true, true, false), ("A2", [0, 4], true, true, false), ("A2", [0, 5], true, true, false), ("A2", [0, 6], true, true, false), ("A2", [1, 0], true, true, false), ("A2", [1, 1], true, false, true), ("A2", [1, 2], true, true, false), ("A2", [1, 3], true, true, false), ("A2", [2, 0], true, true, false), ("A2", [2, 1], true, true, false), ("A2", [2, 2], true, false, true), ("A2", [3, 0], true, true, false), ("A2", [3, 1], true, true, false), ("A2", [4, 0], true, true, false), ("A2", [5, 0], true, true, false), ("A2", [6, 0], true, true, false)] := by decide!
+    [("A2", [0, 1], true, true, false), ("A2", [0, 2], true, true, false), ("A2", [0, 3], true, true, false), ("A2", [0, 4], true, true, false), ("A2", [0, 5], true, true, false), ("A2", [0, 6], true, true, false), ("A2", [1, 0], true, true, false), ("A2", [1, 1], true, false, true), ("A2", [1, 2], true, true, false), ("A2", [1, 3], true, true, false), ("A2", [2, 0], true, true, false), ("A2", [2, 1], true, true, false), ("A2", [2, 2], true, false, true), ("A2", [3, 0], true, true, false), ("A2", [3, 1], true, true, false), ("A2", [4, 0], true, true, false), ("A2", [5, 0], true, true, false), ("A2", [6, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A3 : (candidatesOf [algA3]).map Cand.summary =
-    [("A3", [0, 0, 1], true, true, false), ("A3", [0, 0, 2], true, true, false), ("A3", [0, 0, 3], true, true, false), ("A3", [0, 1, 0], true, false, true), ("A3", [0, 1, 1], true, true, false), ("A3", [0, 2, 0], true, false, true), ("A3", [1, 0, 0], true, true, false), ("A3", [1, 0, 1], true, false, true), ("A3", [1, 1, 0], true, true, false), ("A3", [2, 0, 0], true, true, false), ("A3", [3, 0, 0], true, true, false)] := by decide!
+    [("A3", [0, 0, 1], true, true, false), ("A3", [0, 0, 2], true, true, false), ("A3", [0, 0, 3], true, true, false), ("A3", [0, 1, 0], true, false, true), ("A3", [0, 1, 1], true, true, false), ("A3", [0, 2, 0], true, false, true), ("A3", [1, 0, 0], true, true, false), ("A3", [1, 0, 1], true, false, true), ("A3", [1, 1, 0], true, true, false), ("A3", [2, 0, 0], true, true, false), ("A3", [3, 0, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A4 : (candidatesOf [algA4]).map Cand.summary =
-    [("A4", [0, 0, 0, 1], true, true, false), ("A4", [0, 0, 0, 2], true, true, false), ("A4", [0, 0, 1, 0], true, true, false), ("A4", [0, 1, 0, 0], true, true, false), ("A4", [1, 0, 0, 0], true, true, false), ("A4", [1, 0, 0, 1], true, false, true), ("A4", [2, 0, 0, 0], true, true, false)] := by decide!
+    [("A4", [0, 0, 0, 1], true, true, false), ("A4", [0, 0, 0, 2], true, true, false), ("A4", [0, 0, 1, 0], true, true, false), ("A4", [0, 1, 0, 0], true, true, false), ("A4", [1, 0, 0, 0], true, true, false), ("A4", [1, 0, 0, 1], true, false, true), ("A4", [2, 0, 0, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A5 : (candidatesOf [algA5]).map Cand.summary =
-    [("A5", [0, 0, 0, 0, 1], true, true, false), ("A5", [0, 0, 0, 0, 2], true, true, false), ("A5", [0, 0, 0, 1, 0], true, true, false), ("A5", [0, 0, 1, 0, 0], true, false, true), ("A5", [0, 1, 0, 0, 0], true, true, false), ("A5", [1, 0, 0, 0, 0], true, true, false), ("A5", [2, 0, 0, 0, 0], true, true, false)] := by decide!
+    [("A5", [0, 0, 0, 0, 1], true, true, false), ("A5", [0, 0, 0, 0, 2], true, true, false), ("A5", [0, 0, 0, 1, 0], true, true, false), ("A5", [0, 0, 1, 0, 0], true, false, true), ("A5", [0, 1, 0, 0, 0], true, true, false), ("A5", [1, 0, 0, 0, 0], true, true, false), ("A5", [2, 0, 0, 0, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A6 : (candidatesOf [algA6]).map Cand.summary =
-    [("A6", [0, 0, 0, 0, 0, 1], true, true, false), ("A6", [0, 0, 0, 0, 0, 2], true, true, false), ("A6", [0, 0, 0, 0, 1, 0], true, true, false), ("A6", [0, 1, 0, 0, 0, 0], true, true, false), ("A6", [1, 0, 0, 0, 0, 0], true, true, false), ("A6", [2, 0, 0, 0, 0, 0], true, true, false)] := by decide!
+    [("A6", [0, 0, 0, 0, 0, 1], true, true, false), ("A6", [0, 0, 0, 0, 0, 2], true, true, false), ("A6", [0, 0, 0, 0, 1, 0], true, true, false), ("A6", [0, 1, 0, 0, 0, 0], true, true, false), ("A6", [1, 0, 0, 0, 0, 0], true, true, false), ("A6", [2, 0, 0, 0, 0, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A7 : (candidatesOf [algA7]).map Cand.summary =
-    [("A7", [0, 0, 0, 0, 0, 0, 1], true, true, false), ("A7", [0, 0, 0, 0, 0, 1, 0], true, true, false), ("A7", [0, 1, 0, 0, 0, 0, 0], true, true, false), ("A7", [1, 0, 0, 0, 0, 0, 0], true, true, false)] := by decide!
+    [("A7", [0, 0, 0, 0, 0, 0, 1], true, true, false), ("A7", [0, 0, 0, 0, 0, 1, 0], true, true, false), ("A7", [0, 1, 0, 0, 0, 0, 0], true, true, false), ("A7", [1, 0, 0, 0, 0, 0, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_A8 : (candidatesOf [algA8]).map Cand.summary =
-    [("A8", [0, 0, 0, 0, 0, 0, 0, 1], true, true, false), ("A8", [1, 0, 0, 0, 0, 0, 0, 0], true, true, false)] := by decide!
+    [("A8", [0, 0, 0, 0, 0, 0, 0, 1], true, true, false), ("A8", [1, 0, 0, 0, 0, 0, 0, 0], true, true, false)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B2 : (candidatesOf [algB2]).map Cand.summary =
-    [("B2", [0, 1], true, false, true), ("B2", [0, 2], true, false, true), ("B2", [0, 3], true, false, true), ("B2", [1, 0], true, false, true), ("B2", [1, 1], true, false, true), ("B2", [2, 0], true, false, true), ("B2", [3, 0], true, false, true)] := by decide!
+    [("B2", [0, 1], true, false, true), ("B2", [0, 2], true, false, true), ("B2", [0, 3], true, false, true), ("B2", [1, 0], true, false, true), ("B2", [1, 1], true, false, true), ("B2", [2, 0], true, false, true), ("B2", [3, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B3 : (candidatesOf [algB3]).map Cand.summary =
-    [("B3", [0, 0, 1], true, false, true), ("B3", [0, 1, 0], true, false, true), ("B3", [1, 0, 0], true, false, true), ("B3", [2, 0, 0], true, false, true)] := by decide!
+    [("B3", [0, 0, 1], true, false, true), ("B3", [0, 1, 0], true, false, true), ("B3", [1, 0, 0], true, false, true), ("B3", [2, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B4 : (candidatesOf [algB4]).map Cand.summary =
-    [("B4", [0, 0, 0, 1], true, false, true), ("B4", [1, 0, 0, 0], true, false, true)] := by decide!
+    [("B4", [0, 0, 0, 1], true, false, true), ("B4", [1, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B5 : (candidatesOf [algB5]).map Cand.summary =
-    [("B5", [0, 0, 0, 0, 1], true, false, true), ("B5", [1, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("B5", [0, 0, 0, 0, 1], true, false, true), ("B5", [1, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B6 : (candidatesOf [algB6]).map Cand.summary =
-    [("B6", [1, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("B6", [1, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B7 : (candidatesOf [algB7]).map Cand.summary =
-    [("B7", [1, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("B7", [1, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_B8 : (candidatesOf [algB8]).map Cand.summary =
-    [("B8", [1, 0, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("B8", [1, 0, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_C3 : (candidatesOf [algC3]).map Cand.summary =
-    [("C3", [0, 0, 1], true, false, true), ("C3", [0, 1, 0], true, false, true), ("C3", [1, 0, 0], true, false, true), ("C3", [2, 0, 0], true, false, true)] := by decide!
+    [("C3", [0, 0, 1], true, false, true), ("C3", [0, 1, 0], true, false, true), ("C3", [1, 0, 0], true, false, true), ("C3", [2, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_C4 : (candidatesOf [algC4]).map Cand.summary =
-    [("C4", [0, 1, 0, 0], true, false, true), ("C4", [1, 0, 0, 0], true, false, true)] := by decide!
+    [("C4", [0, 1, 0, 0], true, false, true), ("C4", [1, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_C5 : (candidatesOf [algC5]).map Cand.summary =
-    [("C5", [1, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("C5", [1, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_C6 : (candidatesOf [algC6]).map Cand.summary =
-    [("C6", [1, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("C6", [1, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_C7 : (candidatesOf [algC7]).map Cand.summary =
-    [("C7", [1, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("C7", [1, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_C8 : (candidatesOf [algC8]).map Cand.summary =
-    [("C8", [1, 0, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("C8", [1, 0, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_D4 : (candidatesOf [algD4]).map Cand.summary =
-    [("D4", [0, 0, 0, 1], true, false, true), ("D4", [0, 0, 1, 0], true, false, true), ("D4", [0, 1, 0, 0], true, false, true), ("D4", [1, 0, 0, 0], true, false, true)] := by decide!
+    [("D4", [0, 0, 0, 1], true, false, true), ("D4", [0, 0, 1, 0], true, false, true), ("D4", [0, 1, 0, 0], true, false, true), ("D4", [1, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_D5 : (candidatesOf [algD5]).map Cand.summary =
-    [("D5", [0, 0, 0, 0, 1], true, true, true), ("D5", [0, 0, 0, 1, 0], true, true, true), ("D5", [1, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("D5", [0, 0, 0, 0, 1], true, true, true), ("D5", [0, 0, 0, 1, 0], true, true, true), ("D5", [1, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_D6 : (candidatesOf [algD6]).map Cand.summary =
-    [("D6", [0, 0, 0, 0, 0, 1], true, false, true), ("D6", [0, 0, 0, 0, 1, 0], true, false, true), ("D6", [1, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("D6", [0, 0, 0, 0, 0, 1], true, false, true), ("D6", [0, 0, 0, 0, 1, 0], true, false, true), ("D6", [1, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_D7 : (candidatesOf [algD7]).map Cand.summary =
-    [("D7", [1, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("D7", [1, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_D8 : (candidatesOf [algD8]).map Cand.summary =
-    [("D8", [1, 0, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide!
+    [("D8", [1, 0, 0, 0, 0, 0, 0, 0], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_E6 : (candidatesOf [algE6]).map Cand.summary =
-    [("E6", [0, 0, 0, 0, 0, 1], true, true, true), ("E6", [1, 0, 0, 0, 0, 0], true, true, true)] := by decide!
+    [("E6", [0, 0, 0, 0, 0, 1], true, true, true), ("E6", [1, 0, 0, 0, 0, 0], true, true, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_E7 : (candidatesOf [algE7]).map Cand.summary =
-    [] := by decide!
+    [] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_F4 : (candidatesOf [algF4]).map Cand.summary =
-    [("F4", [0, 0, 0, 1], true, false, true)] := by decide!
+    [("F4", [0, 0, 0, 1], true, false, true)] := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem summary_G2 : (candidatesOf [algG2]).map Cand.summary =
-    [("G2", [0, 1], true, false, true), ("G2", [1, 0], true, false, true), ("G2", [2, 0], true, false, true)] := by decide!
+    [("G2", [0, 1], true, false, true), ("G2", [1, 0], true, false, true), ("G2", [2, 0], true, false, true)] := by decide +kernel
 
 /-! ## The candidates are every representation of dimension 2 to 32
 
@@ -963,7 +963,7 @@ def groupFacts (g : Alg) : Bool :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem groupFacts_all : ∀ g ∈ groupsL, groupFacts g = true := by decide!
+theorem groupFacts_all : ∀ g ∈ groupsL, groupFacts g = true := by decide +kernel
 
 theorem irreps_complete (g : Alg) (hg : groupFacts g = true) (l : List Int)
     (hlen : l.length = g.rank) (hnn : NN l) (h2 : 2 ≤ g.dim l) (h32 : g.dim l ≤ 32) :
@@ -1150,7 +1150,7 @@ theorem candidates_summary : candidates.map Cand.summary = bigSummary := by
 
 set_option maxRecDepth 1000000 in
 theorem summary_mem {c : Cand} (hc : c ∈ candidates) : c.summary ∈ bigSummary :=
-  candidates_summary ▸ List.mem_map_of_mem _ hc
+  candidates_summary ▸ List.mem_map_of_mem hc
 
 set_option maxRecDepth 1000000 in
 /-- **There are 132 candidates**: the irreducible representations of dimension 2 to 32 of the
@@ -1164,7 +1164,7 @@ set_option maxRecDepth 1000000 in
 /-- **Freudenthal's count is the Weyl dimension** for every candidate (the record's check). -/
 theorem freudenthal_is_weyl : ∀ c ∈ candidates, c.g.dim c.hw = wdim c.weights := by
   intro c hc
-  have hall : ∀ x ∈ bigSummary, x.2.2.1 = true := by decide!
+  have hall : ∀ x ∈ bigSummary, x.2.2.1 = true := by decide +kernel
   have := hall _ (summary_mem hc)
   simpa [Cand.summary, summW] using this
 
@@ -1177,7 +1177,7 @@ set_option maxRecDepth 1000000 in
 /-- **52 of the 132 are complex** (chiral). -/
 theorem complex_count : candidates.countP Cand.complex = 52 := by
   have h := countP_summary (fun x => x.2.2.2.1)
-  exact h.trans (by decide!)
+  exact h.trans (by decide +kernel)
 
 set_option maxRecDepth 1000000 in
 /-- **Exactly four are complex and anomaly-free**, and they are SO(10)'s 16 and 16bar and E6's
@@ -1185,7 +1185,7 @@ set_option maxRecDepth 1000000 in
 theorem complex_anomaly_free_count :
     candidates.countP (fun c => c.complex && c.anomalyFree) = 4 := by
   have h := countP_summary (fun x => x.2.2.2.1 && x.2.2.2.2)
-  exact h.trans (by decide!)
+  exact h.trans (by decide +kernel)
 
 /-- The four, by algebra and highest weight. -/
 def fourNames : List (String × List Int) :=
@@ -1196,7 +1196,7 @@ theorem complex_anomaly_free_iff : ∀ c ∈ candidates,
     (c.complex && c.anomalyFree) = true ↔ (c.g.name, c.hw) ∈ fourNames := by
   intro c hc
   have hall : ∀ x ∈ bigSummary, (x.2.2.2.1 && x.2.2.2.2) = true ↔ (x.1, x.2.1) ∈ fourNames := by
-    decide!
+    decide +kernel
   exact hall _ (summary_mem hc)
 
 
@@ -1298,25 +1298,25 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem so10_16_generation : genWitness so10_16 embD5 [3, 1, -1, -3, 0] 1 content16bar = true := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem so10_16bar_generation : genWitness so10_16bar embD5 [3, 1, -1, -3, 0] 1 content16 = true := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem e6_27_generation : genWitness e6_27 embE6 [3, -3, 1, -1, 0, 0] 1 content27 = true := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem e6_27bar_generation : genWitness e6_27bar embE6 [3, -3, 1, -1, 0, 0] 1 content27bar = true := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 /-- **Each of the four holds one generation.** -/
@@ -1371,7 +1371,7 @@ theorem candidate_alg : ∀ c ∈ candidates, c.g = algOf c.g.name := by
   rw [candidates, groups_eq] at hc
   simp only [candidatesOf, List.mem_flatMap, List.mem_map] at hc
   obtain ⟨g, hg, hw, _, rfl⟩ := hc
-  have hall : ∀ g ∈ groupsL, g = algOf g.name := by decide!
+  have hall : ∀ g ∈ groupsL, g = algOf g.name := by decide +kernel
   exact hall g hg
 
 set_option maxRecDepth 1000000 in
@@ -1389,7 +1389,7 @@ theorem gauge_group_four_of_132 : ∀ c ∈ candidates,
     simp only [fourNames, List.mem_cons, Prod.mk.injEq, List.mem_singleton,
       List.not_mem_nil, or_false] at hm
     rcases hm with ⟨hn, rfl⟩ | ⟨hn, rfl⟩ | ⟨hn, rfl⟩ | ⟨hn, rfl⟩ <;>
-      rw [hn] at halg <;> subst halg <;> decide!
+      rw [hn] at halg <;> subst halg <;> decide +kernel
   · intro hm
     have hfour := four_hold_a_generation
     simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hm

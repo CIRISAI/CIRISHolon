@@ -1162,7 +1162,7 @@ theorem tpairing_tgauge [NeZero n] (E : TLinks n ℤ) (g : TSite n → G) (u : T
     unfold tdiv
     simp only [Finset.sum_smul, sub_smul]
     rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun b _ => Finset.sum_sub_distrib
+    exact Finset.sum_congr rfl fun b _ => Finset.sum_sub_distrib _ _
   rw [hdiv]
   unfold tpairing tgauge
   rw [← Finset.sum_sub_distrib]

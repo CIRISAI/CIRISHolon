@@ -40,7 +40,7 @@ theorem rule_turn (θ : ℝ) (hs : sin θ ≠ 0) (h : cos θ + sin θ ≠ 0) :
   have h3 : 1 - (2 * cos θ ^ 2 - 1) = 2 * sin θ ^ 2 := by linarith
   rw [h1, h3]
   field_simp
-  linear_combination (8 * sin θ ^ 2) * hu
+  linear_combination 4 * hu
 
 /-- The right side, `2 (1 + sin 2θ) / (1 - cos 2θ)`. -/
 noncomputable def turnRule (θ : ℝ) : ℝ := 2 * (1 + sin (2 * θ)) / (1 - cos (2 * θ))

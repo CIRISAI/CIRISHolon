@@ -156,7 +156,7 @@ theorem turnOp_on_mode (T Tinv : Matrix n n ℂ) (v : n → ℂ) (lam : ℂ)
     (hT : T *ᵥ v = lam • v) (hTi : Tinv *ᵥ v = lam⁻¹ • v) (m : ℕ) :
     turnOp T Tinv m *ᵥ v = (1 - (lam ^ m + lam⁻¹ ^ m) / 2) • v := by
   unfold turnOp
-  rw [Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec_assoc, Matrix.add_mulVec,
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec, Matrix.add_mulVec,
     pow_on_mode T v lam hT, pow_on_mode Tinv v lam⁻¹ hTi]
   ext i
   simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
@@ -240,7 +240,7 @@ theorem turn_vertex (m : ℕ) (k : ℝ) :
     simpa using (hasDerivAt_id k).const_mul (m : ℝ)
   have h2 := (Real.hasDerivAt_cos ((m : ℝ) * k)).comp k h1
   have h3 := h2.const_sub 1
-  convert h3 using 1
+  refine h3.congr_deriv ?_
   ring
 
 /-- **The second contact.** The rate itself moves at `m^2 cos (m k)`. -/
@@ -251,7 +251,7 @@ theorem turn_contact (m : ℕ) (k : ℝ) :
     simpa using (hasDerivAt_id k).const_mul (m : ℝ)
   have h2 := (Real.hasDerivAt_sin ((m : ℝ) * k)).comp k h1
   have h3 := h2.const_mul (m : ℝ)
-  convert h3 using 1
+  refine h3.congr_deriv ?_
   ring
 
 /-- **At the origin the first contact is zero**: the read does not touch the origin's cone at

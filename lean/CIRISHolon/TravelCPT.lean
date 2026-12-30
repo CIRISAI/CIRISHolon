@@ -28,7 +28,7 @@ homomorphism, as the hypothesis `hF` of `Locks.antiparticle_frame`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 namespace CIRISHolon.TravelCPT

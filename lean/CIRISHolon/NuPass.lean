@@ -16,7 +16,7 @@ PROVED.
 The dose of one pass gives every pattern its mass; it does not say which of an orbit's two members is the light state
 (`NU_GAPS1_STAKE.md`: "The three are chosen, not selected by the rule").
 -/
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 import CIRISHolon.Locks
 import CIRISHolon.NuOrbits
@@ -34,7 +34,7 @@ theorem dwell_third_with : dwell (1 / Real.sqrt 3) = (3 + Real.sqrt 3) / 2 := by
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hlt : (1 : ℝ) < Real.sqrt 3 := by nlinarith
   unfold dwell
-  rw [div_eq_div_iff (by field_simp; linarith) (by norm_num)]
+  rw [div_eq_div_iff (sub_pos.2 ((div_lt_one h3).2 hlt)).ne' (by norm_num)]
   field_simp
   nlinarith [hs]
 
@@ -42,7 +42,7 @@ theorem dwell_third_against : dwell (-(1 / Real.sqrt 3)) = (3 - Real.sqrt 3) / 2
   have h3 : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
   have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   unfold dwell
-  rw [div_eq_div_iff (by field_simp; positivity) (by norm_num)]
+  rw [div_eq_div_iff (by linarith [one_div_pos.2 h3] : (0 : ℝ) < 1 - -(1 / Real.sqrt 3)).ne' (by norm_num)]
   field_simp
   nlinarith [hs]
 

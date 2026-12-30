@@ -840,7 +840,7 @@ theorem fluxMoves_gaussMul (q : A) (φ : (Site → A) → V → V)
   | nil => rfl
   | cons T l ih =>
     show l.foldl (fun Φ T => T Φ) (T (gaussMul q φ Ψ)) = gaussMul q φ (l.foldl (fun Φ T => T Φ) (T Ψ))
-    rw [hl T (List.mem_cons_self T l) Ψ]
+    rw [hl T List.mem_cons_self Ψ]
     exact ih (fun T' hT' => hl T' (List.mem_cons_of_mem T hT')) (T Ψ)
 
 /-- **Twice the turn, as a map, takes a constant amplitude to zero.** So it is the read's turn and not a read that
@@ -1829,7 +1829,11 @@ theorem phaseCharge_faithful (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V
   have e : (n • (Real.pi / (n : ℝ)) : ℝ) = Real.pi := by
     rw [zsmul_eq_mul, mul_div_cancel₀ _ hnr]
   rw [e, Complex.exp_pi_mul_I, neg_one_smul] at key
-  exact hv ((self_eq_neg ℂ V).mp key.symm)
+  have h2 : (2 : ℂ) • v₀ = 0 := by
+    rw [two_smul]
+    nth_rewrite 1 [← key]
+    exact neg_add_cancel v₀
+  exact hv ((smul_eq_zero.mp h2).resolve_left two_ne_zero)
 
 /-- **So at the phase with real angles a relabelling is covariant exactly when it keeps the sum of the two charges**,
     on a space with a value that is not zero. At the kernel's quarter turns for a third it is covariant exactly when
@@ -2750,7 +2754,7 @@ theorem sites_alone_fail :
   have key' : LinkKernel.quarter.act (-1 : ℤ) LinkKernel.e₀ = LinkKernel.quarter.act (0 : ℤ) LinkKernel.e₀ :=
     (congrArg (fun k : ℤ => LinkKernel.quarter.act k LinkKernel.e₀) hm).symm.trans key
   have key'' : Complex.I ^ (-1 : ℤ) • LinkKernel.e₀ = Complex.I ^ (0 : ℤ) • LinkKernel.e₀ := key'
-  have k0 := congrFun key'' 0
+  have k0 := congrFun (congrArg WithLp.ofLp key'') 0
   simp only [PiLp.smul_apply, smul_eq_mul, LinkKernel.e₀_zero, mul_one, zpow_zero] at k0
   obtain ⟨c, hc⟩ := (LinkKernel.I_zpow_eq_one_iff (-1)).mp k0
   omega
@@ -2840,7 +2844,7 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
 /-- The overlap, at the site `x`, of the step in the links `u` with the step in the links `u + w`. -/
 def overlap (S : Spin V) (c : Charge S ℝ) (u w : Links ℝ) (a : Axis) (n : ℕ) (ψ : Site → V) (x : Site) : ℂ :=
-  inner (linkHop S c u a n ψ x) (linkHop S c (fun b z => u b z + w b z) a n ψ x)
+  inner ℂ (linkHop S c u a n ψ x) (linkHop S c (fun b z => u b z + w b z) a n ψ x)
 
 theorem conj_exp_mul_exp (s t : ℝ) :
     (starRingEnd ℂ) (Complex.exp ((s : ℂ) * Complex.I)) * Complex.exp (((s + t : ℝ) : ℂ) * Complex.I)
@@ -2863,7 +2867,7 @@ theorem overlap_turns (S : Spin V) (hup : ∀ (a : Axis) (z : ℂ) (v : V), S.up
           * ((normSq (S.dn a (ψ (move a (n : ℤ) x))) : ℝ) : ℂ) := by
   unfold overlap
   rw [linkHop_turns, linkHop_turns, turnFwd_add, turnBack_add]
-  show inner
+  show inner ℂ
       (S.up a (Complex.exp (((turnFwd u a n (move a (-(n : ℤ)) x) : ℝ) : ℂ) * Complex.I) • ψ (move a (-(n : ℤ)) x))
         + S.dn a (Complex.exp (((turnBack u a n (move a (n : ℤ) x) : ℝ) : ℂ) * Complex.I) • ψ (move a (n : ℤ) x)))
       (S.up a (Complex.exp (((turnFwd u a n (move a (-(n : ℤ)) x) + turnFwd w a n (move a (-(n : ℤ)) x) : ℝ) : ℂ)
@@ -3175,16 +3179,16 @@ theorem const_along_links {T : Type} (h : Site → T) (hl : ∀ a x, h (move a 1
     ∀ (n : ℤ) (x : Site), h (move a n x) = h x := by
   intro n
   induction n using Int.induction_on with
-  | hz =>
+  | zero =>
     intro x
     rw [move_zero]
-  | hp k ih =>
+  | succ k ih =>
     intro x
     have e : move a ((k : ℤ) + 1) x = move a 1 (move a (k : ℤ) x) := by
       rw [move_move]
       exact congrArg (fun t => move a t x) (by ring)
     rw [e, hl, ih]
-  | hn k ih =>
+  | pred k ih =>
     intro x
     have e : move a 1 (move a (-(k : ℤ) - 1) x) = move a (-(k : ℤ)) x := by
       rw [move_move]

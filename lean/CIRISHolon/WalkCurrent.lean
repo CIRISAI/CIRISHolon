@@ -56,6 +56,7 @@ nor produce a charged pole. Those remain the registered test of Identification 3
 import CIRISHolon.StraightLine
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Algebra.BigOperators.Finprod
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 namespace CIRISHolon.WalkCurrent
 
@@ -173,18 +174,18 @@ def moveEquiv (a : Axis) (n : ℤ) : Site ≃ Site where
 theorem up_zero (S : Spin V) (a : Axis) : S.up a 0 = 0 := by
   have h := S.up_add a 0 0
   rw [add_zero] at h
-  exact (self_eq_add_right.mp h)
+  exact (left_eq_add.mp h)
 
 theorem dn_zero (S : Spin V) (a : Axis) : S.dn a 0 = 0 := by
   have h := S.dn_add a 0 0
   rw [add_zero] at h
-  exact (self_eq_add_right.mp h)
+  exact (left_eq_add.mp h)
 
 /-- A splitting density vanishes at zero. -/
 theorem density_zero (S : Spin V) (f : V → M) (hf : Splits S f) : f 0 = 0 := by
   have h := hf 0 0 0
   rw [up_zero, dn_zero, add_zero] at h
-  exact self_eq_add_right.mp h
+  exact left_eq_add.mp h
 
 /-- A step keeps a field finitely supported. -/
 theorem finite_hop (S : Spin V) (a : Axis) (n : ℤ) (ψ : Site → V) (hψ : (Function.support ψ).Finite) :

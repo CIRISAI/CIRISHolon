@@ -121,8 +121,8 @@ theorem kept_is_not_drive (w : Fin 3 → ℝ) (a : Fin 3) (m : ℤ)
       exact_mod_cast this
     have hmne : (m : ℝ) ≠ 0 := by exact_mod_cast hm0
     have h1 := hc (Real.pi / (6 * (m : ℝ)))
-    rw [show 6 * ((m : ℝ) * (Real.pi / (6 * (m : ℝ)))) = Real.pi by field_simp; ring, Real.cos_pi,
-      show 6 * (Real.pi / (6 * (m : ℝ))) = Real.pi / (m : ℝ) by field_simp; ring] at h1
+    rw [show 6 * ((m : ℝ) * (Real.pi / (6 * (m : ℝ)))) = Real.pi by field_simp, Real.cos_pi,
+      show 6 * (Real.pi / (6 * (m : ℝ))) = Real.pi / (m : ℝ) by field_simp] at h1
     have hp := Real.pi_pos
     have hb : |Real.pi / (m : ℝ)| ≤ Real.pi / 2 := by
       rw [abs_div, abs_of_pos hp, div_le_div_iff₀ (by linarith) (by norm_num)]

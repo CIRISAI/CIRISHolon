@@ -172,7 +172,8 @@ theorem assigns_nodup : ∀ n : ℕ, (assigns n).Nodup
     rw [List.nodup_append]
     refine ⟨(assigns_nodup n).map (fun _ _ h => by simpa using h),
       (assigns_nodup n).map (fun _ _ h => by simpa using h), ?_⟩
-    intro x hx hy
+    intro x hx y hy hxy
+    subst hxy
     simp only [List.mem_map] at hx hy
     obtain ⟨a, -, rfl⟩ := hx
     obtain ⟨b, -, hb⟩ := hy
@@ -209,15 +210,15 @@ theorem assigns_card : (assigns 16).length = 65536 := by rw [length_assigns]; rf
 
 set_option maxRecDepth 1000000 in
 /-- **One generation: 1 of 65,536** (the record's count, walked again here). -/
-theorem count_gen : cnt isGen sts Acc.zero = 1 := by decide!
+theorem count_gen : cnt isGen sts Acc.zero = 1 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 /-- **Anomaly-free: 1,602 of 65,536.** -/
-theorem count_af : cnt isAF sts Acc.zero = 1602 := by decide!
+theorem count_af : cnt isAF sts Acc.zero = 1602 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 /-- **Anomaly-free and chiral: 2 of 65,536.** -/
-theorem count_af_chiral : cnt isAFC sts Acc.zero = 2 := by decide!
+theorem count_af_chiral : cnt isAFC sts Acc.zero = 2 := by decide +kernel
 
 /-- The forced assignment and its complement. -/
 def fA : List Bool := sts.map forcedBit
@@ -238,7 +239,7 @@ theorem search2_spec (P : Acc → Bool) : ∀ (ss : List State) (acc : Acc) (sf 
       P (acc.add (accOf ss bs)) = true →
       (sf = true ∧ bs = ss.map forcedBit) ∨ (sc = true ∧ bs = ss.map fun s => !forcedBit s)
   | [], acc, sf, sc, h, bs, hl, hp => by
-    have hb : bs = [] := List.length_eq_zero.mp (by simpa using hl)
+    have hb : bs = [] := List.length_eq_zero_iff.mp (by simpa using hl)
     subst hb
     simp only [accOf, Acc.add_zero] at hp
     simp only [search2, hp, Bool.not_true, Bool.false_or, Bool.or_eq_true] at h
@@ -268,7 +269,7 @@ theorem search2_spec (P : Acc → Bool) : ∀ (ss : List State) (acc : Acc) (sf 
           exact Or.inr ⟨hs.1, by rw [hb]; simp [hs.2]⟩
 
 set_option maxRecDepth 1000000 in
-theorem search2_all : search2 isAFC sts Acc.zero true true = true := by decide!
+theorem search2_all : search2 isAFC sts Acc.zero true true = true := by decide +kernel
 
 /-- **Anomaly freedom and chirality alone fix the reading, up to the complement.** No target
     table enters: of the 65,536 second weak bits, a set is anomaly-free and chiral exactly when it
@@ -326,7 +327,7 @@ theorem plantCensus_eq : plantCensus = ((([(2, 2), (2, 2), (2, 2), (-2, 2), (-2,
 
 set_option maxRecDepth 1000000 in
 theorem count_plant : cnt (fun a => a.cen == plantCensus) sts Acc.zero = 0 := by
-  rw [plantCensus_eq]; decide!
+  rw [plantCensus_eq]; decide +kernel
 
 /-- **The planted target has no reading**: the record's procedure, run against a different
     table, fails. -/
@@ -341,7 +342,7 @@ theorem plant_no_reading (bs : List Bool) (hl : bs.length = 16) :
   rw [← count_eq] at h0
   have hmem : bs ∈ (assigns 16).filter fun bs => (accOf sts bs).cen == plantCensus := by
     rw [List.mem_filter, mem_assigns]; exact ⟨hl, by simp [hc]⟩
-  rw [List.length_eq_zero] at h0
+  rw [List.length_eq_zero_iff] at h0
   rw [h0] at hmem
   simp at hmem
 
@@ -367,11 +368,11 @@ theorem be_counts :
     ((List.range 16).filter fun r => isGen (accOf sts (sts.map (beRule r)))).length = 1 ∧
     ((List.range 16).filter fun r => isAF (accOf sts (sts.map (beRule r)))).length = 6 ∧
     ((List.range 16).filter fun r => isAFC (accOf sts (sts.map (beRule r)))).length = 2 := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 theorem be_tables_distinct :
-    ((List.range 16).map fun r => (accOf sts (sts.map (beRule r))).cen).Nodup := by decide!
+    ((List.range 16).map fun r => (accOf sts (sts.map (beRule r))).cen).Nodup := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 /-- **The rules of (beat, |n|)**: 256 rules; 1 generation, 18 anomaly-free, 2 anomaly-free and
@@ -380,11 +381,11 @@ theorem bn_counts :
     ((List.range 256).filter fun r => isGen (accOf sts (sts.map (bnRule r)))).length = 1 ∧
     ((List.range 256).filter fun r => isAF (accOf sts (sts.map (bnRule r)))).length = 18 ∧
     ((List.range 256).filter fun r => isAFC (accOf sts (sts.map (bnRule r)))).length = 2 := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 theorem bn_tables_distinct :
-    ((List.range 256).map fun r => (accOf sts (sts.map (bnRule r))).cen).Nodup := by decide!
+    ((List.range 256).map fun r => (accOf sts (sts.map (bnRule r))).cen).Nodup := by decide +kernel
 
 set_option maxRecDepth 100000 in
 /-- **Two readings, one table** (against CHANCE_LEDGER.md:79): the forced reading with the
@@ -417,7 +418,7 @@ set_option maxHeartbeats 0 in
 theorem weyl_count_and_keeps :
     (Finset.univ.filter fun g : G5 => evenFlip g.2).card = 1920 ∧
     ∀ g : G5, evenFlip g.2 = true → ∀ w : Word, Allowed w → Allowed (act g.1 g.2 w) := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -426,7 +427,7 @@ set_option maxHeartbeats 0 in
 theorem walk_compatible_six :
     (Finset.univ.filter fun g : G5 => evenFlip g.2 ∧ ∀ w : Word, Allowed w →
       (act g.1 g.2 w).2.2.2.1 = w.2.2.2.1 ∧ stepCount (act g.1 g.2 w) = stepCount w).card = 6 := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -434,7 +435,7 @@ set_option maxHeartbeats 0 in
 theorem charge_preserving_six :
     (Finset.univ.filter fun g : G5 => evenFlip g.2 ∧ ∀ w : Word, Allowed w →
       charge6 (act g.1 g.2 w) = charge6 w).card = 6 := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -442,7 +443,7 @@ set_option maxHeartbeats 0 in
 theorem ty_preserving_six :
     (Finset.univ.filter fun g : G5 => evenFlip g.2 ∧ ∀ w : Word, Allowed w →
       isospin4 (act g.1 g.2 w) = isospin4 w ∧ hyper12 (act g.1 g.2 w) = hyper12 w).card = 6 := by
-  decide!
+  decide +kernel
 
 /-! ## The relational misfits: what one word holds, what only the set holds -/
 
@@ -587,7 +588,7 @@ theorem owed_list_eq (bs : List Bool) (hl : bs.length = 16) :
   · rw [List.getElem?_map]
     have hs : sts[n]? = some (stateAt n) := by
       simp [sts, List.getElem?_map, List.getElem?_range hn]
-    rw [hs, Option.map_some', owed_idx_stateAt ⟨n, hn⟩, List.getD_eq_getElem?_getD]
+    rw [hs, Option.map_some, owed_idx_stateAt ⟨n, hn⟩, List.getD_eq_getElem?_getD]
     have : n < bs.length := by omega
     simp [List.getElem?_eq_getElem this]
   · rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by simp [owed_sts_length]; omega)]
@@ -687,7 +688,7 @@ theorem prefix_generation_one (e : State → Bool × Bool × Bool × Bool) (he :
   have hr : ∀ g : State → Bool, accVia e sts (sts.map g) = accOf sts (sts.map fun t => g (E.symm t)) :=
     fun g => owed_reindex E g
   have h1 := count_gen
-  rw [← count_eq, List.length_eq_one] at h1
+  rw [← count_eq, List.length_eq_one_iff] at h1
   obtain ⟨x, hx⟩ := h1
   have hxmem : x ∈ (assigns 16).filter fun bs => isGen (accOf sts bs) := by rw [hx]; simp
   rw [List.mem_filter, mem_assigns] at hxmem
@@ -977,9 +978,9 @@ def isAFm (m : Bool × Bool × Bool × Bool) (a : Acc) : Bool :=
 
 set_option maxRecDepth 1000000 in
 /-- **`Σ Y = 0`, `Σ Y^3 = 0` and chirality alone select the pair**: no multiplet predicate is
-    needed. OWED (`decide!`, one 65,536-fold walk). -/
+    needed. OWED (`decide +kernel`, one 65,536-fold walk). -/
 theorem af_two_sums : cnt (fun a => isAFm (true, true, false, false) a && isChiral a) sts Acc.zero = 2 := by
-  decide!
+  decide +kernel
 
 /-! ## 4. A plant in the CODE, not the table: another `U(1)` in place of `hyper12` -/
 
@@ -1002,14 +1003,14 @@ theorem hyper12_is_weight : ∀ w : Word, wY ![2, 2, 2, 3, 3] w = hyper12 w := b
 
 set_option maxRecDepth 1000000 in
 /-- **Code plant PC1**: the weight `(1, 2, 3, 4, 5)` widens the anomaly-free chiral set to 12.
-    OWED (`decide!`). -/
+    OWED (`decide +kernel`). -/
 theorem code_plant_generic : cntY (wY ![1, 2, 3, 4, 5]) isAFC sts Acc.zero = 12 := by
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
-/-- **Code plant PC2**: the weight `(0, 0, 0, 3, 3)` leaves none. OWED (`decide!`). -/
+/-- **Code plant PC2**: the weight `(0, 0, 0, 3, 3)` leaves none. OWED (`decide +kernel`). -/
 theorem code_plant_weak : cntY (wY ![0, 0, 0, 3, 3]) isAFC sts Acc.zero = 0 := by
-  decide!
+  decide +kernel
 
 /-! ## 5. A plant the old search can reach -/
 
@@ -1017,13 +1018,13 @@ theorem code_plant_weak : cntY (wY ![0, 0, 0, 3, 3]) isAFC sts Acc.zero = 0 := b
 def plant2 : Multiset (ℤ × ℤ) := qnList (fA.set 1 true)
 
 set_option maxRecDepth 1000000 in
-/-- The target search finds it: three readings carry it. OWED (`decide!`). -/
+/-- The target search finds it: three readings carry it. OWED (`decide +kernel`). -/
 theorem plant2_count : cnt (fun a => a.cen == (accOf sts (fA.set 1 true)).cen) sts Acc.zero = 3 := by
   have h : (accOf sts (fA.set 1 true)).cen =
       16821015962606962206074713159384913289224450811239623916529038030708024527302368 := by
     decide
   rw [h]
-  decide!
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 /-- **No anomaly-free chiral reading carries it**: characterise first, then compare, misses.

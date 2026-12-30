@@ -19,9 +19,9 @@ PROVED, at `L = 32` (the finite part of the all-`L` statement):
                         `4`, `L³ - (L-2)³` at 4 when `4 ∣ L`, `12 φ(r)` at other divisors; `+48` at 3 and at 6 when
                         `8 ∣ L`) is the census of the 32-grid at every `r`.
 
-OWED: that no other period occurs for general `L` (paper I: outside 1, 2, 3, 4, 6 two momenta lie in `{0, π}`, the
-valuation argument and the referee's axis proof), and the multiplicity table for general `L`. Both are analytic;
-they are checked here at `L = 32` only.
+That no other period occurs on a general grid (paper I: outside 1, 2, 3, 4, 6 two momenta lie in `{0, π}`, the
+valuation argument and the referee's axis proof) is `PeriodsEveryL.exclusion` and `PeriodsEveryL.on_axis_of_period`.
+The multiplicity table is checked here at `L = 32`.
 -/
 import CIRISHolon.Periods
 
@@ -46,7 +46,7 @@ theorem latL_div (L r : ℕ) (hL : 0 < L) (hr : r ∣ L) (hr0 : 0 < r) : latL L 
   rw [Nat.cast_div hr (by exact_mod_cast hr0.ne')]
   have hL' : (L : ℝ) ≠ 0 := by exact_mod_cast hL.ne'
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr0.ne'
-  field_simp; ring
+  field_simp
 
 /-- **Every divisor of `L` occurs.** -/
 theorem divisor_occurs (L r : ℕ) (hL : 0 < L) (hr : r ∣ L) : PeriodOn L r := by

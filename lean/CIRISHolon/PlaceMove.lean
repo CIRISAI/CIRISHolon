@@ -167,7 +167,7 @@ theorem orth_hyp_iff (l m : ℕ) : 3 ∣ (2 * l + m) ↔ l % 3 = m % 3 := by ome
 theorem moved_read_takes_nothing (Γ : ℂ) (l m : ℕ) (hlm : l % 3 ≠ m % 3) :
     (Locks.rate Γ m).mulVec (fun a => Locks.omega ^ (l * a.val)) = 0 := by
   funext a
-  rw [Matrix.mulVec, Matrix.dotProduct]
+  rw [Matrix.mulVec, dotProduct]
   simp only [Locks.rate, Matrix.of_apply, Pi.zero_apply]
   have hs : ∑ b : Fin 3, Locks.omega ^ ((2 * m + l) * b.val) = 0 :=
     class_sum_zero _ (by rw [orth_hyp_iff]; exact fun h => hlm h.symm)

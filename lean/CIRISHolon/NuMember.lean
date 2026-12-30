@@ -44,7 +44,7 @@ The step the record does not give: the sign `s = 1`, that the third neutrino's p
 pattern rides with the read while the lightest's fast pattern rides against it
 (`conformance/unify/NU_MEMBER_NOTE.md`).
 -/
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic
 import CIRISHolon.Locks
 import CIRISHolon.NuOrbits

@@ -45,13 +45,14 @@ Mohapatra and Senjanovic (1978), Babu and Mohapatra (1990), a convergent finding
 The commutator's determinant as the measure of the mixing's phase: Jarlskog (1985).
 -/
 import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Tactic
 
 namespace CIRISHolon.StrongCP
 
 open Matrix
-open scoped ComplexOrder
+open scoped ComplexOrder MatrixOrder
 
 variable {n k : Type*} [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k]
 
@@ -76,9 +77,9 @@ theorem kept_of_pair (R S : Matrix n n ℂ) (h : Rᴴ * R + Sᴴ * S = 1) :
 /-- Any number of kept branches. A thing in contact with others is kept along many branches
 `K i`; if they and one marked branch keep the whole, what is taken is a non-negative form. -/
 theorem kept_of_many {ι : Type*} (I : Finset ι) (Kb : ι → Matrix n n ℂ) (S : Matrix n n ℂ)
-    (h : ∑ i in I, (Kb i)ᴴ * Kb i + Sᴴ * S = 1) :
-    (1 - ∑ i in I, (Kb i)ᴴ * Kb i).PosSemidef := by
-  have e : 1 - ∑ i in I, (Kb i)ᴴ * Kb i = Sᴴ * S := by rw [← h, add_sub_cancel_left]
+    (h : ∑ i ∈ I, (Kb i)ᴴ * Kb i + Sᴴ * S = 1) :
+    (1 - ∑ i ∈ I, (Kb i)ᴴ * Kb i).PosSemidef := by
+  have e : 1 - ∑ i ∈ I, (Kb i)ᴴ * Kb i = Sᴴ * S := by rw [← h, add_sub_cancel_left]
   rw [e]
   exact posSemidef_conjTranspose_mul_self S
 
@@ -143,8 +144,8 @@ theorem angle_kept (W R S : Matrix n n ℂ) (hW : Wᴴ * W = 1) (hRS : Rᴴ * R 
 /-- The form's own root: the non-negative root of a non-negative form has argument zero too, and
 its square is the form. -/
 theorem root_det_arg (M : Matrix k k ℂ) (h : M.PosSemidef) :
-    h.sqrt ^ 2 = M ∧ Complex.arg h.sqrt.det = 0 :=
-  ⟨h.sq_sqrt, form_det_arg _ h.posSemidef_sqrt⟩
+    (CFC.sqrt M) ^ 2 = M ∧ Complex.arg (CFC.sqrt M).det = 0 :=
+  ⟨CFC.sq_sqrt M h.nonneg, form_det_arg _ (CFC.sqrt_nonneg M).posSemidef⟩
 
 /-- A form that is its own mirror (Hermitian) has a real determinant: the angle is `0` or `pi`. -/
 theorem mirror_det_real (M : Matrix k k ℂ) (h : M.IsHermitian) : M.det.im = 0 := by

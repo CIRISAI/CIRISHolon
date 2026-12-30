@@ -33,7 +33,13 @@ What this file does NOT say: what any source is. That people are conserved by
 moving is a declaration a consumer makes and a checker tests; that the handed
 charge's source is the electric field is physics, staked in ANOMALY-0.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic
 import CIRISHolon.SceneCharge

@@ -264,7 +264,7 @@ def isAFm (m : Bool × Bool × Bool × Bool) (a : Acc) : Bool :=
   (!m.1 || a.y1 == 0) && (!m.2.1 || a.y3 == 0) && (!m.2.2.1 || a.yd == 0) && (!m.2.2.2 || a.yc == 0)
 
 /-- **`Σ Y = 0`, `Σ Y^3 = 0` and chirality alone select the pair**: no multiplet predicate is
-    needed. OWED (`decide!`, one 65,536-fold walk). -/
+    needed. OWED (`decide +kernel`, one 65,536-fold walk). -/
 theorem af_two_sums : cnt (fun a => isAFm (true, true, false, false) a && isChiral a) sts Acc.zero = 2 := by
   sorry
 
@@ -288,10 +288,10 @@ def wY (a : Fin 5 → ℤ) (w : Word) : ℤ :=
 theorem hyper12_is_weight : ∀ w : Word, wY ![2, 2, 2, 3, 3] w = hyper12 w := by decide
 
 /-- **Code plant PC1**: the weight `(1, 2, 3, 4, 5)` widens the anomaly-free chiral set to 12.
-    OWED (`decide!`). -/
+    OWED (`decide +kernel`). -/
 theorem code_plant_generic : cntY (wY ![1, 2, 3, 4, 5]) isAFC sts Acc.zero = 12 := by sorry
 
-/-- **Code plant PC2**: the weight `(0, 0, 0, 3, 3)` leaves none. OWED (`decide!`). -/
+/-- **Code plant PC2**: the weight `(0, 0, 0, 3, 3)` leaves none. OWED (`decide +kernel`). -/
 theorem code_plant_weak : cntY (wY ![0, 0, 0, 3, 3]) isAFC sts Acc.zero = 0 := by sorry
 
 /-! ## 5. A plant the old search can reach -/
@@ -299,7 +299,7 @@ theorem code_plant_weak : cntY (wY ![0, 0, 0, 3, 3]) isAFC sts Acc.zero = 0 := b
 /-- **A reachable wrong target**: the table of the forced reading with state 1's bit set. -/
 def plant2 : Multiset (ℤ × ℤ) := qnList (fA.set 1 true)
 
-/-- The target search finds it: three readings carry it. OWED (`decide!`). -/
+/-- The target search finds it: three readings carry it. OWED (`decide +kernel`). -/
 theorem plant2_count : cnt (fun a => a.cen == (accOf sts (fA.set 1 true)).cen) sts Acc.zero = 3 := by
   sorry
 

@@ -50,14 +50,14 @@ void main(){ vec3 d=normalize(mat3(iV)*vec3((uv*2.-1.)*tan_,-1.)), m=fire.xyz-ey
 
 // ---- a black hole: what is behind it is seen round its edge, and a disc of glowing stuff goes round it
 export const HOLE_F = `
-in vec2 uv; uniform mat4 V, iV; uniform vec2 tan_, clip; uniform vec3 eye; uniform vec4 hole; uniform sampler2D t, tDepth, tWater; out vec4 o;
+in vec2 uv; uniform mat4 V, iV; uniform vec2 tan_, clip; uniform vec3 eye; uniform vec4 hole; uniform float deep; uniform sampler2D t, tDepth, tWater; out vec4 o; // deep: 1 where a hole that lies deep in rock bends no light
 float depth(vec2 u){ float q=texture(tDepth,u).r, z=clip.x*clip.y/(clip.y-q*(clip.y-clip.x)); vec4 w=texture(tWater,u); return w.a>.4?min(z,w.z/w.a):z; }
 vec2 seen(vec3 p){ vec3 e=(V*vec4(p,1.)).xyz; return e.xy/-e.z/tan_*.5+.5; }
 const vec3 way=vec3(.2873,-.3831,.8779);
 vec4 disc(vec3 p, vec3 d){ float s=dot(hole.xyz-p,way)/dot(d,way); if(s<0.) return vec4(0,0,0,-1.); vec3 x=p+d*s-hole.xyz; float q=length(x)/hole.w; if(q<1.5||q>4.2) return vec4(0,0,0,-1.); vec3 g=cross(way,x)/(q*hole.w); vec3 e=normalize(vec3(way.z,0.,-way.x)), f=cross(way,e); float a=atan(dot(x,f),dot(x,e)); float turn=clock*3.4/pow(q,1.5); float n=noise(vec3(q*7.,cos(a-turn)*1.6,sin(a-turn)*1.6))*.6+noise(vec3(q*19.,cos(a-turn)*3.2,sin(a-turn)*3.2))*.4; float w=smoothstep(1.5,1.8,q)*fall(2.2,4.2,q)*(.12+1.5*smoothstep(.25,.8,n)); float to=1.-.5*dot(g,d); vec3 c=mix(vec3(1.5,1.2,.92),vec3(.95,.27,.045),smoothstep(1.6,3.1,q))*to*to*to*(.55+.9*n); return vec4(c,w); }
 void main(){ vec3 e=vec3((uv*2.-1.)*tan_,-1.); float l=length(e); vec3 d=normalize(mat3(iV)*e), m=hole.xyz-eye; float t_=dot(d,m), r=hole.w, zs=depth(uv)*l; vec3 near_=m-d*t_; float b=length(near_); vec3 c=texture(t,uv).rgb; if(t_<0.||b>r*9.||zs<t_-r*4.3){ o=vec4(c,1.); return; }
   // what stands before the hole is seen as it is, and what stands behind it is seen bent
-  float say=(1.-smoothstep(r*5.5,r*9.,b))*smoothstep(-r,r,zs-t_), ring=2.1*r; vec2 mid=seen(hole.xyz), at=clamp(mix(uv,mid+(uv-mid)*(1.-ring*ring/max(b*b,.01)),say),vec2(.002),vec2(.998)); c=mix(c,texture(t,at).rgb,step(.001,say)); float free=smoothstep(-r,-r*.3,zs-t_); c*=1.-free*(1.-smoothstep(r*.98,r*1.06,b)); c+=free*vec3(1.1,.85,.6)*exp(-pow((b-r*1.07)/(.05*r),2.));
+  float say=(1.-smoothstep(r*5.5,r*9.,b))*smoothstep(-r,r,zs-t_), ring=2.1*r; vec2 mid=seen(hole.xyz); say*=1.-deep*smoothstep(.5*r,2.5*r,-(V*vec4(hole.xyz,1.)).z-depth(mid)); vec2 at=clamp(mix(uv,mid+(uv-mid)*(1.-ring*ring/max(b*b,.01)),say),vec2(.002),vec2(.998)); c=mix(c,texture(t,at).rgb,step(.001,say)); float free=smoothstep(-r,-r*.3,zs-t_); c*=1.-free*(1.-smoothstep(r*.98,r*1.06,b)); c+=free*vec3(1.1,.85,.6)*exp(-pow((b-r*1.07)/(.05*r),2.));
   vec3 p=eye+d*t_, d2=normalize(d+near_/max(b,.01)*(.8*r/max(b,.01)+.9*pow(r/max(b,r),5.))); vec4 g1=disc(eye,d), g2=b>r*1.02?disc(p,d2):vec4(0,0,0,-1.); float s1=dot(hole.xyz-eye,way)/dot(d,way), s2=t_+dot(hole.xyz-p,way)/dot(d2,way); if(g2.w>0.&&s2<zs) c=mix(c,g2.rgb,min(1.,g2.w)); if(g1.w>0.&&s1<t_&&s1<zs) c=mix(c,g1.rgb,min(1.,g1.w)); o=vec4(c,1.); }`;
 
 // ---- Saturn, as it hangs in the sky of its moon: 28 degrees wide, a little flat, and its rings seen from the side, because the moon

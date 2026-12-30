@@ -6,6 +6,7 @@
 import { SHAPES, MEASURED, MATERIALS, KINDS, TOOLS } from './stuff.js';
 import { PER_THING } from './side.js';
 import { SKYWARD, GLOBE_V, GLOBE_F, SHELL_V, SHELL_F, FIRE_F, HOLE_F, FOLD_F, globe_mesh, SATURN } from './globe.js';
+import { Melt } from './melt.js';
 
 // ---- small sums with arrows and tables (columns first, as WebGL wants them)
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
@@ -94,6 +95,9 @@ void main(){
   float lo=portrait>.5?1.:mix(.45,1.,smoothstep(1.2,5.,X.z-1.6*(1.-n.z))); if(stars>.5) lo=1.;
   vec3 env=rough<.625?mix(skySun(r),around(r),rough*1.6):around(r); vec3 near_=portrait>.5?vec3(0):embers(X,n); vec3 col=c*(1.-metal)*(around(n)*lo+s*nl*.62+near_)+F*(env*lo+min(spec,14.)*nl*s+near_*.35);
   if(grain==5){ vec3 g=c; float e=pow(1.-nv,2.5); vec3 thru=mix(sky(refract(-v,n,.66)),around(-n),.4)*mix(vec3(1),g,.6)+s*pow(max(dot(-n,sun),0.),6.)*.8; col=thru*(1.-e)+skySun(r)*(.06+e)+min(spec,20.)*nl*s*.06; }
+#ifdef BIG
+  if(wet<0.) col=max(col,-wet*c*(.35+.65*nv)); // what the player holds is seen on the night side as well
+#endif
   if(T>760.) col+=glow(T)*(.5+.5*nv)*(.8+.35*noise(own*2.3))
 #ifdef BIG
     *crust
@@ -242,8 +246,8 @@ void main(){ vec2 q=gl_PointCoord*2.-1.; float d=dot(q,q); if(d>1.) discard; vec
 // ---- glow round what is bright, and the last step to the screen
 const BRIGHT_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 px; out vec4 o; void main(){ vec3 c=vec3(0); for(int i=0;i<4;i++){ vec2 d=vec2(i&1,i>>1)*2.-1.; vec3 a=texture(t,uv+d*px).rgb; c+=min(a,vec3(24.)); } c*=.25; float l=max(c.r,max(c.g,c.b)); o=vec4(c*smoothstep(1.15,3.2,l),1.); }`;
 const BLUR_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 way; out vec4 o; void main(){ vec3 c=texture(t,uv).rgb*.227; c+=(texture(t,uv+way*1.385).rgb+texture(t,uv-way*1.385).rgb)*.316; c+=(texture(t,uv+way*3.231).rgb+texture(t,uv-way*3.231).rgb)*.07; o=vec4(c,1.); }`;
-const LAST_F = HEAD + `in vec2 uv; uniform sampler2D t, tGlow, tGlow2; uniform float clock, bright; out vec4 o; vec3 film(vec3 x){ x*=.72*bright; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-void main(){ vec3 c=texture(t,uv).rgb+texture(tGlow,uv).rgb*.42+texture(tGlow2,uv).rgb*.5; c=film(c); c=pow(c,vec3(1./2.2)); vec2 q=uv-.5; c*=1.-.32*dot(q,q); float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); o=vec4(c+(g-.5)/255.,1.); }`;
+const LAST_F = HEAD + `in vec2 uv; uniform sampler2D t, tGlow, tGlow2; uniform float clock, bright, halo; out vec4 o; vec3 film(vec3 x){ x*=.72*bright; return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){ vec3 c=texture(t,uv).rgb+texture(tGlow,uv).rgb*.42*halo+texture(tGlow2,uv).rgb*.5*halo; c=film(c); c=pow(c,vec3(1./2.2)); vec2 q=uv-.5; c*=1.-.32*dot(q,q); float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453); o=vec4(c+(g-.5)/255.,1.); }`;
 
 const EVEN_F = HEAD + `in vec2 uv; uniform sampler2D t; uniform vec2 px; out vec4 o; float lum(vec3 c){ return dot(c,vec3(.3,.59,.11)); }
 void main(){ vec3 m=texture(t,uv).rgb; float a=lum(textureOffset(t,uv,ivec2(-1,-1)).rgb),b=lum(textureOffset(t,uv,ivec2(1,-1)).rgb),c=lum(textureOffset(t,uv,ivec2(-1,1)).rgb),d=lum(textureOffset(t,uv,ivec2(1,1)).rgb),e=lum(m); float lo=min(e,min(min(a,b),min(c,d))),hi=max(e,max(max(a,b),max(c,d))); if(hi-lo<max(.03,hi*.1)){ o=vec4(m,1.); return; }
@@ -263,7 +267,7 @@ export class Draw {
   // ---- programs are made when first asked for
   use(name, v, f) { const gl = this.gl, big = this.big && (v + f).includes('#ifdef BIG'); if (big) { name += 'Big'; v = v.replace('\n', '\n#define BIG\n'); f = f.replace('\n', '\n#define BIG\n'); } let p = this.made[name]; if (!p) { const s = (k, t) => { const o = gl.createShader(k); gl.shaderSource(o, t); gl.compileShader(o); return o; }; const a = s(gl.VERTEX_SHADER, v), b = s(gl.FRAGMENT_SHADER, f); const id = gl.createProgram(); gl.attachShader(id, a); gl.attachShader(id, b); gl.linkProgram(id); if (!gl.getProgramParameter(id, gl.LINK_STATUS)) throw new Error(name + ': ' + (gl.getShaderInfoLog(a) || '') + (gl.getShaderInfoLog(b) || '') + gl.getProgramInfoLog(id)); p = this.made[name] = { id, at: {} }; } gl.useProgram(p.id); this.p = p; return p; }
   at(n) { const a = this.p.at; return n in a ? a[n] : a[n] = this.gl.getUniformLocation(this.p.id, n); }
-  set(o) { const gl = this.gl; for (const n in o) { const l = this.at(n), v = o[n]; if (l === null) continue; if (typeof v === 'number') gl.uniform1f(l, v); else if (v.length === 16) gl.uniformMatrix4fv(l, false, v); else if (v.length === 4) gl.uniform4fv(l, v); else if (v.length === 3) gl.uniform3fv(l, v); else gl.uniform2fv(l, v); } }
+  set(o) { const gl = this.gl; for (const n in o) { const l = this.at(n), v = o[n]; if (l === null) continue; if (typeof v === 'number') gl.uniform1f(l, v); else if (v.length === 16) gl.uniformMatrix4fv(l, false, v); else if (v.length === 9) gl.uniformMatrix3fv(l, false, v); else if (v.length === 4) gl.uniform4fv(l, v); else if (v.length === 3) gl.uniform3fv(l, v); else gl.uniform2fv(l, v); } }
   whole(o) { for (const n in o) { const l = this.at(n); if (l !== null) Array.isArray(o[n]) ? this.gl.uniform2iv(l, o[n]) : this.gl.uniform1i(l, o[n]); } }
   bind(o) { const gl = this.gl; let i = 0; for (const n in o) { const l = this.at(n); if (l === null) continue; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, o[n].t || o[n]); gl.uniform1i(l, i++); } }
   // ---- pictures to draw into
@@ -309,12 +313,17 @@ export class Draw {
     const [w, x, y, z] = q, r = [[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]];
     for (const t of parts) { const c = paints ? paints[t.paint || 0] : t.colour || look.colour, b = t.b || [t.r, t.r, t.r]; list.push(...r[0], p[0], ...r[1], p[1], ...r[2], p[2], ...b, t.r, t.a[0] - middle[0], t.a[1] - middle[1], t.a[2] - middle[2], scale, ...c, t.grain ?? look.grain, t.metal ?? look.metal, t.rough ?? look.rough, t.heat ? t.heat + 273 : heat, wet); }
   }
+  /// Draws a list of copies of the block.
+  blocks(list, lit, maps) { const gl = this.gl, count = this.copies_of(list); this.use('part', PART_V, PART_F); this.light_up(lit); this.bind(maps); gl.bindVertexArray(this.blockVao); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); }
   copies_of(list) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, this.copies); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.DYNAMIC_DRAW); return list.length / 28; }
+
+  /// Planets that are not hard are drawn by melt.js, with the programs and the pictures of this file.
+  get melting() { return this.melt ??= new Melt(this, { HEAD, LIGHT, QUAD, SKY_F, SMOOTH_F, SKIN_F, look_at, flat, times }); }
 
   // ---- a world: its light, its ground, what stands in it
   world(w) {
     for (const n in this.charts) if (this.charts[n].lost) { this.gl.deleteTexture(this.charts[n].t); delete this.charts[n]; }
-    this.w = w; this.damp = 0; this.sky = SKIES[w.sky]; this.sky.sun = unit(this.sky.sun); const [nx, ny, nz] = w.grid, g = w.ground; const list = []; const plain = (colour, grain, rough = 0.7) => ({ colour, grain, metal: 0, rough }); const still = (part, look) => Draw.parts(list, [part], [0, 0, 0], 1, [0, 0, 0], [1, 0, 0, 0], null, look);
+    this.w = w; this.damp = 0; this.sky = SKIES[w.sky]; this.sky.sun = unit(this.sky.sun); this.soft = w.kind === 'soft'; if (this.soft) { this.big = true; this.melting.world(w); return; } const [nx, ny, nz] = w.grid, g = w.ground; const list = []; const plain = (colour, grain, rough = 0.7) => ({ colour, grain, metal: 0, rough }); const still = (part, look) => Draw.parts(list, [part], [0, 0, 0], 1, [0, 0, 0], [1, 0, 0, 0], null, look);
     const box = (x0, x1, y0, y1, z0, z1, r = 0.4) => ({ a: [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], b: [(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2], r }); this.walls = [];
     if (g === 'tile') { const [x0, y0, x1, y1] = w.inside, t = plain([0.36, 0.84, 0.86], 6, 0.2), lip = plain([0.96, 0.94, 0.88], 0, 0.5), rim = 14.6; still(box(1, nx - 1, 1, ny - 1, -0.2, 2, 0.1), t); const side = (n, bx) => this.walls.push([n, bx, t], [n, { a: [bx.a[0], bx.a[1], rim + 0.1], b: [bx.b[0] + 0.2, bx.b[1] + 0.2, 0.35], r: 0.3, lip: 1 }, lip]); side([-1, 0, 0], box(1, x0, 1, ny - 1, -0.2, rim, 0.1)); side([1, 0, 0], box(x1, nx - 1, 1, ny - 1, -0.2, rim, 0.1)); side([0, -1, 0], box(1, nx - 1, 1, y0, -0.2, rim, 0.1)); side([0, 1, 0], box(1, nx - 1, y1, ny - 1, -0.2, rim, 0.1)); }
     if (g === 'snow') { const t = plain([0.95, 0.97, 1.0], 8, 0.8); for (let i = 0; i < 46; i++) { const u = i / 46 * 2 * (nx + ny - 8), a = nx - 5.6, b = ny - 5.6; const [x, y] = u < a ? [u, 0] : u < a + b ? [a, u - a] : u < 2 * a + b ? [2 * a + b - u, b] : [0, 2 * a + 2 * b - u]; const r = 2 + 1.5 * Math.abs(Math.sin(i * 7.3)); still({ a: [x + 2.8 + 0.7 * Math.sin(i * 3.1), y + 2.8 + 0.7 * Math.cos(i * 5.7), 4.5 - r * 0.8], r }, t); } }
@@ -342,6 +351,7 @@ export class Draw {
 
   // ---- one picture. view: { eye, V, P, tan, near, far }; state: { drops: Uint16Array, n, things: Float32Array, news }
   frame(view, state, dt) {
+    if (this.soft) return this.melting.frame(view, state, dt);
     const gl = this.gl; this.time += dt; const W = this.canvas.width, H = this.canvas.height, w = this.w, half = (v, k) => Math.max(8, Math.round(v / k)); if (state.fresh) { gl.bindBuffer(gl.ARRAY_BUFFER, this.drops); gl.bufferSubData(gl.ARRAY_BUFFER, 0, state.drops, 0, 4 * state.n); this.n = state.n; this.slush = 0; for (let i = 3; i < 4 * state.n && !this.slush; i += 4) if ((state.drops[i] & 3) === 3) this.slush = 1; }
     const all = this.n, n = Math.min(all, state.news.spray ?? all), tan = view.tan; if (w.maps?.wet) this.damp += (Math.min(1, state.news.water / w.maps.wet.from) - this.damp) * Math.min(1, dt / 2.5); const tan2 = [tan * W / H, tan], iV = view.iV, clip = [view.near, view.far]; const ice = state.news.ice + (this.slush || 0) > 0;
     // things of this moment
@@ -379,9 +389,12 @@ export class Draw {
     const f = state.news.flash; if (this.big && f && f.t < 3) { gl.blendFunc(gl.ONE, gl.ONE); this.use('fire', QUAD, HEAD + LIGHT + FIRE_F); const k = 8 * Math.exp(-f.t / 0.16) + 1.3 * Math.exp(-f.t / 0.6); this.light_up({ iV, tan_: tan2, clip, eye: view.eye, fire: [...f.x, f.r * (0.7 + 1.5 * Math.sqrt(f.t))], fireIs: [k, k * (0.3 + 0.55 * Math.exp(-f.t / 0.5)), k * (0.06 + 0.7 * Math.exp(-f.t / 0.22))], ...sunny }); this.bind({ tDepth: A.d, ...sunT }); this.fill(); } gl.disable(gl.BLEND);
     for (const h of holes) { const to = this.picture(out === J ? 'join2' : 'join', W, H, 'hdr'); this.into(to); this.use('hole', QUAD, HEAD + LIGHT + HOLE_F); this.light_up({ V: view.V, iV, tan_: tan2, clip, eye: view.eye, hole: h, ...sunny }); this.bind({ t: out, tDepth: A.d, tWater: waterSkin, ...sunT }); this.fill(); out = to; }
 
-    // glow, then the screen
-    const g1 = this.picture('glow1', qw, qh, 'hdr'), g2 = this.picture('glow2', qw, qh, 'hdr'), e1 = this.picture('glow3', half(W, 12), half(H, 12), 'hdr'), e2 = this.picture('glow4', half(W, 12), half(H, 12), 'hdr'); this.into(g1); this.use('bright', QUAD, BRIGHT_F); this.set({ px: [1 / W, 1 / H] }); this.bind({ t: out }); this.fill(); const blur = (a, b, d) => { this.into(b); this.use('blur', QUAD, BLUR_F); this.set({ way: d }); this.bind({ t: a }); this.fill(); }; blur(g1, g2, [1 / qw, 0]); blur(g2, g1, [0, 1 / qh]); blur(g1, e1, [0, 0]); blur(e1, e2, [1.4 / e1.w, 0]); blur(e2, e1, [0, 1.4 / e1.h]); blur(e1, e2, [2.6 / e1.w, 0]); blur(e2, e1, [0, 2.6 / e1.h]); if (this.big) for (const k of [4.4, 1.7]) { blur(e1, e2, [k / e1.w, 0]); blur(e2, e1, [0, k / e1.h]); }
-    const plain = this.picture('plain', W, H, 'plain'); this.into(plain); this.use('last', QUAD, LAST_F); this.set({ clock: this.time, bright: w.sky === 'space' ? 1.1 : 1 }); this.bind({ t: out, tGlow: g1, tGlow2: e1 }); this.fill(); this.into(null); this.use('even', QUAD, EVEN_F); this.set({ px: [1 / W, 1 / H] }); this.bind({ t: plain }); this.fill();
+    this.show(out, w.sky === 'space' ? 1.1 : 1);
+  }
+  /// The last steps to the screen: a glow round what is bright, the curve of a film, and even edges.
+  show(out, bright, halo = 1) {
+    const gl = this.gl, W = this.canvas.width, H = this.canvas.height, half = (v, k) => Math.max(8, Math.round(v / k)), qw = half(W, 4), qh = half(H, 4), g1 = this.picture('glow1', qw, qh, 'hdr'), g2 = this.picture('glow2', qw, qh, 'hdr'), e1 = this.picture('glow3', half(W, 12), half(H, 12), 'hdr'), e2 = this.picture('glow4', half(W, 12), half(H, 12), 'hdr'); this.into(g1); this.use('bright', QUAD, BRIGHT_F); this.set({ px: [1 / W, 1 / H] }); this.bind({ t: out }); this.fill(); const blur = (a, b, d) => { this.into(b); this.use('blur', QUAD, BLUR_F); this.set({ way: d }); this.bind({ t: a }); this.fill(); }; blur(g1, g2, [1 / qw, 0]); blur(g2, g1, [0, 1 / qh]); blur(g1, e1, [0, 0]); blur(e1, e2, [1.4 / e1.w, 0]); blur(e2, e1, [0, 1.4 / e1.h]); blur(e1, e2, [2.6 / e1.w, 0]); blur(e2, e1, [0, 2.6 / e1.h]); if (this.big) for (const k of [4.4, 1.7]) { blur(e1, e2, [k / e1.w, 0]); blur(e2, e1, [0, k / e1.h]); }
+    const plain = this.picture('plain', W, H, 'plain'); this.into(plain); this.use('last', QUAD, LAST_F); this.set({ clock: this.time, bright, halo }); this.bind({ t: out, tGlow: g1, tGlow2: e1 }); this.fill(); this.into(null); this.use('even', QUAD, EVEN_F); this.set({ px: [1 / W, 1 / H] }); this.bind({ t: plain }); this.fill();
   }
   /// How far the clouds are blown aside by the last hits, and how strong the ring at the front still is.
   wind(news) {
@@ -393,17 +406,17 @@ export class Draw {
   }
   paddle(list, x) { const w = this.w; if (!w.wall) return; const [, y0, , y1] = w.inside, m = (y0 + y1) / 2, wide = (y1 - y0) / 2 - 0.06, tall = w.wall.tall, t = w.wall.thick; Draw.parts(list, [{ a: [x, m, 2 + tall / 2], b: [t, wide, tall / 2], r: 0.35 }, { a: [x, m, 2 + tall], b: [t + 0.3, wide, 0.5], r: 0.4, colour: [0.95, 0.93, 0.88] }], [0, 0, 0], 1, [0, 0, 0], [1, 0, 0, 0], null, { colour: w.wall.colour, grain: 0, metal: 0, rough: 0.5 }); }
   // the wand, the torch and the spout, where the finger holds them
-  helpers(list, news) {
-    const t = news.tool; if (!t) return; const at = t.x, up = this.w.pull ? unit(sub(at, this.w.pull.middle)) : [0, 0, 1], a = unit(cross(up, [0.35, 1, 0.1])), d = unit(up.map((v, i) => v * 0.8 + a[i] * 0.6)), along = (x, w, l) => x.map((v, k) => v + w[k] * l), flame = 1330 + 70 * Math.sin(this.time * 23);
+  helpers(list, news, middle = this.w.pull?.middle) {
+    const t = news.tool; if (!t) return; const at = t.x, up = middle ? unit(sub(at, middle)) : [0, 0, 1], a = unit(cross(up, [0.35, 1, 0.1])), d = unit(up.map((v, i) => v * 0.8 + a[i] * 0.6)), along = (x, w, l) => x.map((v, k) => v + w[k] * l), flame = 1330 + 70 * Math.sin(this.time * 23);
     // the parts of the tool in the tray, with their upper end turned to `z`
-    const put = (x, z, size) => { const c = Math.max(1e-3, 1 + z[2]), l = Math.hypot(c, z[1], z[0]); Draw.parts(list, TOOLS.find(k => k.id === t.name).parts.map(p => p.heat ? { ...p, heat: flame } : p), [0, 0, 0], size, x, [c / l, -z[1] / l, z[0] / l, 0], null, { colour: [1, 1, 1], grain: 0, metal: 0, rough: 0.5 }); }, down = d.map(v => -v);
+    const put = (x, z, size) => { const c = Math.max(1e-3, 1 + z[2]), l = Math.hypot(c, z[1], z[0]); Draw.parts(list, TOOLS.find(k => k.id === t.name).parts.map(p => p.heat ? { ...p, heat: flame } : p), [0, 0, 0], size, x, [c / l, -z[1] / l, z[0] / l, 0], null, { colour: [1, 1, 1], grain: 0, metal: 0, rough: 0.5 }, 0, this.big ? -0.34 : 0); }, down = d.map(v => -v);
     if (t.name === 'tap') { if (t.spout) put(along(t.spout, up, 2.9), up, 3.4); } else if (t.name === 'sponge') put(along(at, up, 1.2), up, 2.4); else if (t.name === 'wand') put(along(at, d, 4.6), down, 4.2);
     else { put(along(at, d, 6.4), down, 4.2); for (let i = 0; i < 3; i++) Draw.parts(list, [{ a: [0, 0, 0], r: 0.5 - 0.12 * i }], [0, 0, 0], 1, along(at, d, 1.6 - 0.7 * i), [1, 0, 0, 0], null, { colour: [0.9, 0.5, 0.2], grain: 0, metal: 0, rough: 0.5 }, flame + 273 - 120 * i); }
   }
   /// A picture of one thing for the tray, as pixels: `heat` K.
   portrait(kind, heat, px) {
-    const wasBig = this.big, face = !kind.parts && (kind.look || MATERIALS[kind.of].look); this.big = !!face && face.grain > 11; if (this.big) this.moons(); const shade = this.picture('shade', 1024, 1024, 'shade'), top = this.picture('top', 256, 256, 'top'), gl = this.gl, p = this.picture('portrait', px, px, 'hdr+depth'), q = this.picture('portraitOut', px, px, 'plain'), list = [], keep = this.sky; if (kind.parts) Draw.parts(list, kind.parts, [0, 0, 0], 0.92, [0, 0, 0], kind.id === 'sponge' || kind.id === 'tap' ? [0.95, 0.12, 0, -0.3] : [0.9, 0.12, 0.42, 0], null, kind.parts[0], 0); else Draw.parts(list, kind.icon || SHAPES[kind.shape].parts, MEASURED[kind.shape].middle, 1 / MEASURED[kind.shape].hold, [0, 0, 0], kind.icon ? [0.96, 0.2, 0.16, 0] : kind.shape === 'ring' ? [0.83, 0.4, 0.3, 0.1] : [0.92, 0, 0, kind.shape === 'ball' ? 0.3 : -0.38], kind.paints, face, heat);
-    this.sky = { ...SKIES.day, sun: unit([-0.5, -0.55, 0.75]) }; const eye = [0.35, -4.6, 1.9], V = look_at(eye, [0, 0, 0], [0, 0, 1]), P = lens(0.232, 1, 1, 12), count = this.copies_of(list); this.into(p); gl.clearColor(0, 0, 0, 0); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.use('part', PART_V, PART_F); this.light_up({ V, P, eye, portrait: 1, toSun: new Float32Array(16), sunBox: [1, 1, 0.001, 0] }); this.bind({ tShade: shade, tTop: top, ...(this.big ? { tMoon: this.moons() } : {}) }); gl.bindVertexArray(this.blockVao); gl.enable(gl.CULL_FACE); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST);
+    const wasBig = this.big, face = !kind.parts && (kind.look || MATERIALS[kind.of].look), planet = !!kind.world; this.big = planet || !!face && face.grain > 11; if (this.big) this.moons(); const shade = this.picture('shade', 1024, 1024, 'shade'), top = this.picture('top', 256, 256, 'top'), gl = this.gl, p = this.picture('portrait', px, px, 'hdr+depth'), q = this.picture('portraitOut', px, px, 'plain'), list = [], keep = this.sky; if (kind.parts) Draw.parts(list, kind.parts, [0, 0, 0], 0.92, [0, 0, 0], kind.id === 'sponge' || kind.id === 'tap' ? [0.95, 0.12, 0, -0.3] : [0.9, 0.12, 0.42, 0], null, kind.parts[0], 0); else Draw.parts(list, kind.icon || SHAPES[kind.shape].parts, MEASURED[kind.shape].middle, 1 / MEASURED[kind.shape].hold, [0, 0, 0], kind.icon ? [0.96, 0.2, 0.16, 0] : kind.shape === 'ring' ? [0.83, 0.4, 0.3, 0.1] : [0.92, 0, 0, kind.shape === 'ball' ? 0.3 : -0.38], kind.paints, face, heat);
+    this.sky = { ...SKIES.day, sun: unit([-0.5, -0.55, 0.75]) }; const eye = [0.35, -4.6, 1.9], V = look_at(eye, [0, 0, 0], [0, 0, 1]), P = lens(0.232, 1, 1, 12), count = this.copies_of(list); this.into(p); gl.clearColor(0, 0, 0, 0); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const lit = { V, P, eye, portrait: 1, toSun: new Float32Array(16), sunBox: [1, 1, 0.001, 0] }; if (planet) this.melting.portrait(kind, { ...lit, sun: this.sky.sun, shades: { tShade: shade, tTop: top } }); else { this.use('part', PART_V, PART_F); this.light_up(lit); this.bind({ tShade: shade, tTop: top, ...(this.big ? { tMoon: this.moons() } : {}) }); gl.bindVertexArray(this.blockVao); gl.enable(gl.CULL_FACE); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); gl.disable(gl.CULL_FACE); } gl.disable(gl.DEPTH_TEST);
     this.into(q); this.use('stamp', QUAD, HEAD + 'in vec2 uv; uniform sampler2D t; out vec4 o; void main(){ vec4 c=texture(t,uv); vec3 x=c.rgb*.72; x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); o=vec4(pow(x,vec3(1./2.2)),c.a); }'); this.bind({ t: p }); this.fill(); const out = new Uint8ClampedArray(4 * px * px), row = new Uint8Array(4 * px * px); gl.readPixels(0, 0, px, px, gl.RGBA, gl.UNSIGNED_BYTE, row); for (let y = 0; y < px; y++) out.set(row.subarray(4 * px * (px - 1 - y), 4 * px * (px - y)), 4 * px * y); this.sky = keep; this.big = wasBig; return new ImageData(out, px, px);
   }
 }

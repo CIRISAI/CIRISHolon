@@ -52,7 +52,7 @@ const at_ = (north, east, r) => [E[0] + r * Math.cos(north * rad) * Math.cos(eas
 const land = (north, east, wide, up = 0.8) => { const t = EARTH + up, d = (t * t - EARTH * EARTH) / (2 * t - 2 * EARTH * Math.cos(wide * rad)); return { ...ball(...at_(north, east, d), t - d), look: 'land' }; };
 const LANDS = [[65, -127, 10], [48, -98, 21], [-3, -67, 14], [-13, -56, 17], [20, 1, 16], [17, 8, 9], [54, 37, 17], [27, 47, 12], [12, 27, 20], [-14, 26, 14], [41, 83, 22], [37, 98, 20], [-85, 90, 19], [55, 106, 22], [-26, 134, 14]].map(l => land(...l));
 const earth = {
-  id: 'earth', name: 'Earth', planet: 'the Earth', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: E, radius: EARTH, strength: 8.8, mass: 94500 }, air: 275, soft: 0.85, moons: true, rules: MOON_RULES, cell: 400, second: 600, hit: 220,
+  id: 'earth', name: 'Ocean Earth', planet: 'the Earth', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: E, radius: EARTH, strength: 8.8, mass: 94500 }, air: 275, soft: 0.85, moons: true, rules: MOON_RULES, cell: 400, second: 600, hit: 220,
   view: { at: E, wide: 23, tall: 25, turn: [0.96, 0.96], tilt: 0.3, near: 30, most: 260, free: true }, sky: 'orbit', from: 44, speeds: [17, 26], hail: [42, 18], sunshine: 5.48e24, tray: ['moon', 'icemoon', 'ironmoon', 'hole'],
   maps: { colour: 'maps/earth.webp', more: 'maps/earth-more.webp', lift: [EARTH, 0.45, 1.1, 13.2], bed: [0.066, 0.056, 0.048], shell: 17.1, veil: [1, 0.8] },
   still: [{ ...ball(...E, 13.2), look: 'seabed' }, ...LANDS], first: 'moon',
@@ -63,6 +63,23 @@ const earth = {
     { id: 'round', name: 'Send a moon round the Earth', how: 'Tap beside the Earth, not on it. One full turn without touching the sea counts.', why: 'It falls all the time, and it keeps missing the Earth.', test: s => s.best(t => t.own || t.kind.crumb || t.kind.eats ? 0 : t.turned / 6.2832) },
     { id: 'crash', name: 'Crash two moons into each other', how: 'Tap a moon that flies past, and another one goes to meet it.', why: 'Moons break where they meet this fast, and gravity pulls the pieces down again.', test: s => s.crashed ? 1 : 0 },
     { id: 'drink', name: 'Let a black hole drink the sea', how: 'Throw one at the Earth, not too hard. It falls right through, and comes back. Or drag it over the sea with your finger. A tenth of the sea is enough.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea. This one is drawn larger.', test: s => 10 * s.eaten / s.begun },
+  ],
+};
+
+// ---- the soft Earth: a ball of rock round iron that only its own pull holds together (soft.js). A cell is 671 km and a second ten minutes, so 9.8 m/s² is 5.27 cells/s²
+const real = {
+  id: 'real', name: 'Earth', planet: 'the Earth', kind: 'soft', grid: [56, 56, 56], open: true, twice: true, cell: 670.6, second: 600, room: 56000, speeds: [6, 16], sunshine: 5.48e24, sky: 'orbit', first: 'moon', tray: ['moon', 'marsball', 'twin', 'ironmoon', 'hole'],
+  body: { name: 'Earth', strength: 5.266, day: 144, soft: { R: 9.5, iron: 0.32, air: 0.996, warm: [0, 1620, 220, 4300], tone: 0, skin: 'earth', called: 'the Earth', sea: true } },
+  view: { at: [28, 28, 28], wide: 17, tall: 19, turn: [0.96, 0.96], tilt: 0.3, near: 30, most: 260, free: true, sway: 0.6 },
+  hints: { grab: 'Catch what flies by, and hold it close to the Earth.', wand: 'Hold it on lava until it is rock.', cold: 'Melt some ground with the blow torch first.', torch: 'Hold it on the ground until it melts.', tap: 'Hold to pour.', sponge: 'Hold it on the ground to dig.' }, names: { tap: 'Lava tap' }, does: { wand: 'It turns lava to rock.', torch: 'It melts rock.', tap: 'It pours lava.', sponge: 'It takes rock away.' },
+  dares: [
+    { id: 'stretch', name: 'Stretch the Earth', how: 'Throw Mars, catch it with your finger, and hold it close to the Earth. They must not touch. The Earth has to get 200 km longer.', why: 'Gravity pulls the near side harder than the far side.', test: s => s.home.hurt || s.home.dead || s.home.crust < 0.9 ? null : !s.grab || !(s.home.tug > 0.1) ? 0 : s.home.drawn * 670.6 / 200 },
+    { id: 'torn', name: 'Tear a moon apart', how: 'Throw the Moon, catch it with your finger, and hold it still close to the Earth. It has to break up before it touches.', why: 'Nearer than about 10,000 km, the Earth pulls the Moon apart harder than the Moon holds itself together.', test: s => s.torn ? 1 : s.home.dead ? null : s.bodies.reduce((m, b) => b.dead || b.hurt || b.pile || b === s.home || !s.by_home(b) ? m : Math.max(m, Math.min(0.95, Math.max(1.27 * (b.long / b.R - 1), (1 - b.left) / 0.6))), 0) },
+    { id: 'theia', name: 'Make rock for a new moon', how: 'Throw Mars at the Earth, a little inside the edge. Twelve seconds after the hit, the Earth must still hold enough rock for a moon up there.', why: 'Most scientists think that our own Moon began like this.', test: s => s.rock ? Math.min(s.aloft, 0.1 + 0.9 * clamp(s.after_hit / 12)) : null },
+    { id: 'melt', name: 'Melt the whole Earth', how: 'Melt all of the old ground. Planets do it faster than moons.', why: 'The motion of the fall turns into heat.', test: s => s.home.gone ? null : s.home.dead ? (s.lava > 0.7 * s.mass0 ? 1 : null) : 0.95 * (1 - s.home.crust) },
+    { id: 'one', name: 'Turn two Earths into one', how: 'Throw Another Earth at the Earth, and wait until they are one.', why: 'They fall into each other, and the heat of the fall melts them both.', test: s => !s.rock ? null : s.one ? 0.4 + s.one / 13 : s.twins.size ? 0.4 * clamp(s.rock / s.mass0 - 1) : 0 },
+    { id: 'eat', name: 'Feed the Earth to a black hole', how: 'Throw one at the Earth, not too hard, and wait.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea.', test: s => s.home.gone || !s.rock && s.eaten < 0.9 * s.mass0 ? null : Math.min(s.eaten / (0.9 * s.mass0), s.home.dead ? 1 : 0.9) },
+    { id: 'lap', name: 'Keep a moon', how: 'Zoom out, and tap the space far from the Earth. The Moon has to go round once and stay whole.', why: 'A moon falls all the time, and it keeps missing the Earth.', test: s => s.home.dead && !s.rock ? null : s.bodies.reduce((m, b) => b.dead || b === s.home || b.pile ? m : Math.max(m, (b.turned || 0) / 6.2832), 0) },
   ],
 };
 
@@ -151,4 +168,4 @@ const breaker = {
   ],
 };
 
-export const WORLDS = [planet, earth, mars, icemoon, garden, pool, breaker];
+export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker];

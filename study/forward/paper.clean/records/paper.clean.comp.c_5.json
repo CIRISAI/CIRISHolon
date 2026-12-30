@@ -10,9 +10,9 @@
  "says": "With one reader kept across the beat and turned at every step by $\\pi/60$ about $(1, 0, 1)/\\sqrt 2$, the walk takes more from the third pair's member at $(\\pi/4, -\\pi/4, 0)$, which on the beat moves with the read, by \\mbox{$1.12 \\times 10^{-3}$} a beat, against a bar of \\mbox{$2.9 \\times 10^{-12}$}, as registered beforehand; read twice, byte for byte equal. With one reader kept across the beat and turned once a frame, by $\\pi/12$, about the same axis, it takes the same member, by \\mbox{$1.59 \\times 10^{-4}$} a beat against a bar of \\mbox{$7.9 \\times 10^{-13}$}, against the side that computation's registration forecast; read twice, byte for byte equal, and replayed bit for bit in the run above.",
  "about": {
   "what": "model",
-  "name": "Computation C.5 (The take on the engine's reader)"
+  "name": "Computation C.5 (The take on one kept reader about (1, 0, 1)/√2)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1269, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1270, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1269, {#comp:C.5}"
+     "at": "line 1270, {#comp:C.5}"
     }
    },
    "how": "the paper states it (Computation C.5, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "conformance/unify/HOP_READ1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "conformance/unify/KEPT_READ1_RESULTS.md",
      "at": "the results document"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "conformance/unify/hop_read1/logs/hread_1.txt",
      "at": "the whole file"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "conformance/unify/hop_read1/logs/hread_2.txt",
      "at": "the whole file"
     }

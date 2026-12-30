@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.7 (The rule is the neutrino masses)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 977, draft for the research lead of 2026-12-19, not posted. The test that decides it: the rule's rows on the beat. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 978, draft for the research lead of 2026-12-19, not posted. The test that decides it: the rule's rows on the beat. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 977, {#id:3.7}"
+     "at": "line 978, {#id:3.7}"
     }
    },
    "how": "the paper states it (Identification 3.7, mark ○)"

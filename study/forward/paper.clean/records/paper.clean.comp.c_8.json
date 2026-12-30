@@ -1,0 +1,105 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "paper.clean.comp.c_8",
+ "author": "CIRISHolon forward study, Claude Opus 5.5",
+ "held": "reported",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-19",
+ "says": "With the engine's reader of Definition 1.11, one reader kept across the beat and turned at every step by $\\pi/60$ about colour's axis $(1, 1, 1)/\\sqrt 3$, as registered beforehand. (i) The reader's record at every site is $-0.637$ at $(0, -\\pi/8, 0)$, $-0.178$ at $(\\pi/2, 0, \\pi/2)$ and $-0.073$ at $(\\pi/4, \\pi/4, 0)$, where the read is on, and $+0.637$ at $(0, \\pi/8, 0)$ and $+0.054$ at $(\\pi/4, -\\pi/4, 0)$, where it is off, against a bar of \\mbox{$6.7 \\times 10^{-13}$}: the table of Theorem 4.20 (iii), at the engine's own angle. (ii) With the read's plane across the middle axis the walk takes more from $(0, -\\pi/8, 0)$, by \\mbox{$6.48 \\times 10^{-3}$} a beat, and more from the third pair's member at $(\\pi/4, \\pi/4, 0)$, by \\mbox{$2.50 \\times 10^{-3}$} a beat, each against a bar under \\mbox{$3 \\times 10^{-12}$}. The registration forecast the third pair's other member, the side of Computation C.5. So at the five rows the record and the take both name the rule's three rows: the engine's reader takes the rule's own table. (iii) An image of a row is a momentum got from it by turning the signs of its two components off the read's line, or by exchanging them; it has the row's speed along the read. By the record the row at $12 - 6\\sqrt 3$ is weak-read at none of its four images. The record is on at two of the four images of $(\\pi/4, \\pi/4, 0)$, itself and $(0, \\pi/4, \\pi/4)$, and at two of the four of $(\\pi/2, 0, \\pi/2)$, itself and $(-\\pi/2, 0, -\\pi/2)$. On the third pair's four blocks the take goes to $(\\pi/4, \\pi/4, 0)$, $(-\\pi/4, -\\pi/4, 0)$, $(0, \\pi/4, \\pi/4)$ and $(0, -\\pi/4, -\\pi/4)$: on two of the four it goes to a member at which the record is off. Read twice, byte for byte equal.",
+ "about": {
+  "what": "model",
+  "name": "Computation C.8 (The engine's reader at the rule's rows)"
+ },
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1523, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "path": "papers/one_walk/one_walk.tex",
+     "at": "line 1523, {#comp:C.8}"
+    }
+   },
+   "how": "the paper states it (Computation C.8, mark ◇)"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "path": "conformance/unify/NU_ROWS_KEPT1_RESULTS.md",
+     "at": "the results document"
+    }
+   },
+   "how": "the run's results, as the paper's Appendix C reads them"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "path": "conformance/unify/nu_rows_kept1/logs/read_1.txt",
+     "at": "the whole file"
+    }
+   },
+   "how": "replay: the staked read, read 1"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "path": "conformance/unify/nu_rows_kept1/logs/read_2.txt",
+     "at": "the whole file"
+    }
+   },
+   "how": "replay: the staked read, read 2 (the stake compares the two logs byte for byte)"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "701450b7d8b4cc49c851aa12cf00a529c5c68ab7",
+     "path": "conformance/unify/NU_ROWS_KEPT1_STAKE.md",
+     "at": "head: frozen 2026-12-29"
+    }
+   },
+   "how": "the stake, frozen 2026-12-29 at 701450b7; read by conformance/unify/NU_ROWS_KEPT1_RESULTS.md"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_11"
+   },
+   "how": "the paper's marker: uses def:1.11"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_20"
+   },
+   "how": "the paper's marker: uses thm:4.20"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.prop.2_17"
+   },
+   "how": "the paper's marker: uses prop:2.17"
+  }
+ ],
+ "wrong_if": "The run, repeated with the instrument and stake its results document names, gives a different value or verdict.",
+ "native": {
+  "id": "CLEAN_PAPER.md Computation C.8",
+  "label": "computed; class: computed"
+ }
+}

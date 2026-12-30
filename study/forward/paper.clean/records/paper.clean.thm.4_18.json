@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 4.18 (The kept reader beside a corner)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1360, draft for the research lead of 2026-12-19, not posted. 17 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1361, draft for the research lead of 2026-12-19, not posted. 17 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1360, {#thm:4.18}"
+     "at": "line 1361, {#thm:4.18}"
     }
    },
    "how": "the paper states it (Theorem 4.18, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "toMat_tmul, line 521 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "toMat_tconj, line 526 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "carried_is_heisenberg, line 540 (theorem)"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "axisAt_values, line 97 (theorem)"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "keptAxis_corner, line 178 (theorem)"
     }
@@ -92,7 +92,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "keptTerm_corner, line 196 (theorem)"
     }
@@ -104,7 +104,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "kept_leaves, line 257 (theorem)"
     }
@@ -116,7 +116,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "keptRate_colour, line 278 (theorem)"
     }
@@ -128,7 +128,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "keptRate_closed, line 285 (theorem)"
     }
@@ -140,7 +140,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "rate_is_the_hand, line 294 (theorem)"
     }
@@ -152,7 +152,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "above_level_values, line 300 (theorem)"
     }
@@ -164,7 +164,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "above_level, line 309 (theorem)"
     }
@@ -176,7 +176,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "balance_near, line 462 (theorem)"
     }
@@ -188,7 +188,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "balance_far, line 469 (theorem)"
     }
@@ -200,7 +200,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "no_one_sign, line 476 (theorem)"
     }
@@ -212,7 +212,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "frameAxis_corner, line 493 (theorem)"
     }
@@ -224,7 +224,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/CornerRead.lean",
      "at": "once_a_frame, line 500 (theorem)"
     }

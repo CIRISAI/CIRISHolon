@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number: 13 survey distances \\\\ Freedom: none \\\\ Measured: the survey's distances \\\\ As registered or reported: $p = 0.153$",
+ "says": "Number: 13 survey distances \\\\ Freedom: nothing fitted to the distances; the point takes two measured numbers, the baryon count and the horizon \\\\ Measured: the survey's distances \\\\ As registered or reported: outcome FITS: $p = 0.153$ with the errors of those two numbers carried, as staked; $p = 2.35 \\times 10^{-4}$ with the survey's covariance alone",
  "about": {
   "what": "world",
   "name": "Prediction 5.19 (The frame's cosmology as one point)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1690, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1716, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1690, {#pred:5.19}"
+     "at": "line 1716, {#pred:5.19}"
     }
    },
    "how": "the paper states it (Prediction 5.19, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "conformance/unify/COSMO_POINT1_RESULTS.md",
      "at": "the results document"
     }

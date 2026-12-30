@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number: $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error \\\\ Freedom: given the partner spectrum \\\\ Measured: $125.25$ GeV \\\\ As registered or reported: inside the range",
+ "says": "Number: $111.6$ to $128.5$ GeV over 3,851 spectra, 772 within error; $110.0 \\pm 2.1$ GeV on the finite boundary's own spectrum \\\\ Freedom: given the partner spectrum \\\\ Measured: $125.25$ GeV \\\\ As registered or reported: inside the range over the 3,851 (N-SOME); the finite boundary's root is $15$ GeV under (H-BELOW)",
  "about": {
   "what": "world",
   "name": "Prediction 5.21 (The Higgs)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1706, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1732, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1706, {#pred:5.21}"
+     "at": "line 1732, {#pred:5.21}"
     }
    },
    "how": "the paper states it (Prediction 5.21, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "conformance/unify/HIGGS2_RESULTS.md",
      "at": "the results document"
     }

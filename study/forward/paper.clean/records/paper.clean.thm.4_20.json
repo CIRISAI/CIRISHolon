@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 4.20 (The rule's rows, read against the frame's parity)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 1447, draft for the research lead of 2026-12-19, not posted. 27 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1448, draft for the research lead of 2026-12-19, not posted. 27 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1447, {#thm:4.20}"
+     "at": "line 1448, {#thm:4.20}"
     }
    },
    "how": "the paper states it (Theorem 4.20, mark ✓)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "weakFrame_table, line 559 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "keptTerm_rows, line 472 (theorem)"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frameEven_rows, line 533 (theorem)"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "beat_sign_other_member, line 569 (theorem)"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frame_phase_one, line 98 (theorem)"
     }
@@ -92,7 +92,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frameEven_opposite, line 153 (theorem)"
     }
@@ -104,7 +104,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frameEven_turned, line 157 (theorem)"
     }
@@ -116,7 +116,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frame_backward, line 139 (theorem)"
     }
@@ -128,7 +128,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "beat_backward, line 146 (theorem)"
     }
@@ -140,7 +140,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "beat_hand, line 165 (theorem)"
     }
@@ -152,7 +152,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "beat_sign_opposite, line 174 (theorem)"
     }
@@ -164,7 +164,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frameEven_corner, line 105 (theorem)"
     }
@@ -176,7 +176,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frameEven_beside, line 185 (theorem)"
     }
@@ -188,7 +188,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "weakFrame_beside, line 206 (theorem)"
     }
@@ -200,7 +200,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "weakFrame_at, line 212 (theorem)"
     }
@@ -212,7 +212,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frameL_beside, line 217 (theorem)"
     }
@@ -224,7 +224,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frame_sixteen_below, line 226 (theorem)"
     }
@@ -236,7 +236,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "frame_sixteen_above, line 232 (theorem)"
     }
@@ -248,7 +248,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "keptTerm_rotations, line 578 (theorem)"
     }
@@ -260,7 +260,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "beat_re_turned, line 583 (theorem)"
     }
@@ -272,7 +272,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "keptTerm_turned, line 620 (theorem)"
     }
@@ -284,7 +284,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "weakFrame_turned, line 631 (theorem)"
     }
@@ -296,7 +296,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/RowRead.lean",
      "at": "weakRead_names_an_axis, line 635 (theorem)"
     }
@@ -308,7 +308,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/NuWeakRead.lean",
      "at": "beat_fast, line 310 (theorem)"
     }
@@ -320,7 +320,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/NuWeakRead.lean",
      "at": "beat_rest, line 364 (theorem)"
     }
@@ -332,7 +332,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/NuWeakRead.lean",
      "at": "beat_third, line 343 (theorem)"
     }
@@ -344,7 +344,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "lean/CIRISHolon/NuWeakRead.lean",
      "at": "beat_turn_form, line 535 (theorem)"
     }

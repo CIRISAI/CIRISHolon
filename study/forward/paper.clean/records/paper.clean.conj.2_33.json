@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "The price of Computation C.3 is \\[\\frac{16\\ln 3 - 3}{72\\pi^2} = 0.0205144,\\] the coefficient $32/9$ of Lemma 2.15 with $\\ln 3$. The computed \\mbox{$0.0205139$} lies within the sixth resolution's error of it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its error from $32/9$.",
+ "says": "The price of Computation C.3 is \\[\\frac{16\\ln 3 - 3}{72\\pi^2} = 0.0205144,\\] the coefficient $32/9$ of Lemma 2.15 with $\\ln 3$. The computed \\mbox{$0.0205139$} lies within the sixth resolution's error of it. A registered computation, PRICE-FORM-2, decides it at $10^{-6}$ and is unread: its ladder's law is a step ratio of $1/8$, the record it starts from approaches at $0.758$, and the amendment that takes that setting of the point rule to its limit comes before its read. It fails if the coefficient read there lies more than twice its error from $32/9$.",
  "about": {
   "what": "model",
   "name": "Conjecture 2.33 (The price's closed form)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 6c2532e6, line 775, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 775, draft for the research lead of 2026-12-19, not posted. The test that decides it: the registered computation of the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "6c2532e6758d2a2e4ac1c66844db6eeee3115ee6",
+     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 775, {#conj:2.33}"
     }

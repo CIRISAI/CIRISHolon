@@ -1,30 +1,75 @@
-ok    clean copy: the check passes
-ok    the page shows the one fluid's molecules for the own water: caught (W4)
-ok    the zoom's start asks the model's verdict past the own water's rule: caught (W4)
-ok    the page no longer imports waters.js: caught (W1)
-ok    one byte of the page's kernel is changed: caught (W2)
-ok    beat-side.js names another digest for the kernel: caught (W2)
-ok    the engine calls the kernel by a name it does not have: caught (W2, W6)
-ok    the own water's melting is typed 2 K higher in waters.js: caught (W3, W4)
-ok    real water's conductivity is typed anew in waters.js: caught (W3, W6)
-ok    one byte of the own water's sheet is changed: caught (W3)
-ok    the builder's critical temperature is changed after waters.js was written: caught (W3)
-ok    words on the own water are typed into the page: caught (W4)
-ok    the model's molecules are no longer named as a model where they stand in for the own water: caught (W4)
-ok    the page does not say that the kernel moves the own water's molecules: caught (W4)
-ok    the switch's button for real water is taken out: caught (W4)
-ok    the own water's ice VI scene asks for real water's pressure: caught (W5)
-ok    the boil scene's words read a number the water does not have: caught (W5)
-ok    the own water has no ice VI scene: caught (W5)
-ok    a step that is not a scene's last has no end: caught (W5)
-ok    the engine hands the kernel the six numbers in another order: caught (W6)
-ok    the engine reports the melting 1 K higher than the sheet has it: caught (W6)
-ok    the freeze scene says the own water stays liquid: caught (W6)
-ok    the engine lays the own water with no guards: caught (W6)
-ok    the side by side has the difference the wrong way round: caught (W4)
-ok    the swelling is shown for half a kelvin: caught (W4)
-ok    the weight at 300 K is said to be good to 1: caught (W4)
-ok    a real number of the side by side is typed: caught (W4)
-ok    a law of a digest alone is called law 0: caught (W4)
-ok    the errors are printed without their factor: caught (W3)
-28 of 28 planted faults caught
+ok    clean copy: the check passes on W4, W2, W3, W5, W6c, W9a, W9c, W10a, W10b, W10c, W11b, W11c, W11e
+ok    clean copy: the check passes on W4, W2, W3, W5, W6d, W6e, W9a, W9d, W9b, W10a, W10b, W10d, W11b, W11d, W11f
+ok    clean copy: the check passes on W1, W3, W4, W5, W6a, W6f, W9a, W9b, W9d, W10a, W10b, W10d, W11c, W11d
+ok    clean copy: the check passes on W2, W3, W4, W5, W6b, W9a, W9b, W6c, W10a, W10b, W10c, W11a, W11c, W11e
+ok    the page shows the one fluid's molecules for the own water: caught by W4
+ok    the zoom's start asks the model's verdict past the own water's rule: caught by W4
+ok    the page no longer imports waters.js: caught by W1
+ok    one byte of the page's kernel is changed: caught by W2
+ok    beat-side.js names another digest for the kernel: caught by W2
+ok    the engine calls the kernel by a name it does not have: caught by W2
+ok    the own water's melting is typed 2 K higher in waters.js: caught by W3
+ok    real water's conductivity is typed anew in waters.js: caught by W3
+ok    one byte of the own water's sheet is changed: caught by W3
+ok    the builder's critical temperature is changed after waters.js was written: caught by W3
+ok    words on the own water are typed into the page: caught by W4
+ok    the model's molecules are no longer named as a model where they stand in for the own water: caught by W4
+ok    the page does not say that the kernel moves the own water's molecules: caught by W4
+ok    the switch's button for real water is taken out: caught by W4
+ok    the own water's ice VI scene asks for real water's pressure: caught by W5
+ok    the boil scene's words read a number the water does not have: caught by W5
+ok    the own water has no ice VI scene: caught by W5
+ok    a step that is not a scene's last has no end: caught by W5
+ok    the engine hands the kernel the six numbers in another order: caught by W6a
+ok    the engine reports the melting 1 K higher than the sheet has it: caught by W6b
+ok    the freeze scene says the own water stays liquid: caught by W6c
+ok    the engine lays the own water with no guards: caught by W6d
+ok    the engine makes a beat for any time that is left, however short: caught by W6f
+ok    the side by side has the difference the wrong way round: caught by W4
+ok    the swelling is shown for half a kelvin: caught by W4
+ok    the weight at 300 K is said to be good to 1: caught by W4
+ok    a real number of the side by side is typed: caught by W4
+ok    a law of a digest alone is called law 0: caught by W4
+ok    the errors are printed without their factor: caught by W3
+ok    the own water's sheet ends at 100 MPa: caught by W6e
+ok    one byte of the smoother's module is changed: caught by W9a
+ok    the drawer looks for the surface at another share than the smoother lays: caught by W9a
+ok    the page does not tell the engine how far to run: caught by W9a
+ok    the page draws at the engine's time and not at the clock's: caught by W9a
+ok    the smoother is told the engine's work for the water's time: caught by W9b
+ok    the smoother draws two fluids as one: caught by W9b
+ok    the smoother gives a picture anew where nothing changed: caught by W9c
+ok    the engine does not hear the page's clock: caught by W9d
+ok    the engine sends its states by the clock alone: caught by W9d
+ok    the kernel is the tier before, which refuses amounts at the own water's triple point: caught by W6c
+ok    a step waits for an end that never comes: caught by W6c
+ok    the white changes sides at another share than the surface: caught by W9a
+ok    the halving that finds the surface looks for another share: caught by W9a
+ok    the white changes sides over half a place: caught by W9a
+ok    the picture's froth holds another share of air than the engine's: caught by W9a
+ok    the smoother is not given the froth and the bubbles: caught by W9b
+ok    Boil lays fresh pools always: caught by W10a
+ok    Freeze and Boil go on whatever the pressure: caught by W10a
+ok    the pressure that a cube goes to is not asked: caught by W10a
+ok    a scene goes on in a cube that has stopped: caught by W10a
+ok    a scene goes on in a cube that has boiled away: caught by W10a
+ok    every button lays a fresh pool: caught by W10b
+ok    no button lays a fresh pool: caught by W10b
+ok    a pool gets its push before it is laid: caught by W10b
+ok    the page's first pools get no push: caught by W10b
+ok    a fresh pool gets no push: caught by W10c
+ok    the push of a fresh pool is nothing: caught by W10c
+ok    the ice is dropped when Boil begins: caught by W10d
+ok    the own water's hot plate is no hotter than its pool: caught by W10d
+ok    the froth takes a hundredth of the weight off the water: caught by W11a
+ok    nothing holds the surface against the stirring: caught by W11b
+ok    the water's crashes are not read: caught by W11b
+ok    the froth fades at a tenth of its rate: caught by W11c
+ok    a tenth of the froth is lost from column to column: caught by W11c
+ok    the froth goes at half the water's speed: caught by W11c
+ok    froth stands on ice: caught by W11d
+ok    a folded box keeps its froth: caught by W11d
+ok    thrown water is shown wherever the flow hands on a little: caught by W11e
+ok    thrown water is shown four times as far as it flies: caught by W11e
+ok    a white is told by the way of the light and not by its share: caught by W11f
+70 of 70 planted faults caught, in four parts side by side (18 of 18, 18 of 18, 17 of 17, 17 of 17)

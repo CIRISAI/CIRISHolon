@@ -11,8 +11,10 @@
 // cube's sheet from a walk, that sheet in counts, that count with the walk's step right, heavy water beside ordinary
 // water, a trial law's walks beside real water, the final law with each part of its answer apart, that law's walks
 // beside real water, the cube's sheet read from walks with the nuclei's width in them, the water cube page's two
-// waters, and the row of the cube's clock read from the walk of its molecules. Two groups more hold the trials a
-// tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
+// waters, that page's falls and its smooth picture, what slips from layer to layer in the cube's water, that page's
+// buttons and the white on its water, what one very short beat does to that water, and the row of the cube's clock
+// read from the walk of its molecules. Two groups
+// more hold the trials a tier's brief stands on: one pair of molecules solved from end to end, and the fit of the law's numbers. Code only.
 // Each number is read from a module's exports, from a pinned results file or from a run's or a trial's log, and none
 // is typed here.
 //
@@ -21,8 +23,8 @@
 //   --store DIR     the harvested store (default: $STUDY_STORE, else store_default of tools/evidence/config.json)
 //   --only a,b      these groups alone, of nucleus, bench, exact, pair, law, crossing, grown, third, trio, looks,
 //                   wide, limit, arms, joined, whole, deep, natural, next, pulls, summed, shared, fields, inner, lag,
-//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, cells,
-//                   row, pair_trial and crossing_trial
+//                   fine, motion, spread, ring, sheet, counted, step, heavy, trial, final, walked, kept, page, shown,
+//                   cells, tow, white, sliver, row, pair_trial and crossing_trial
 //   --gates g=N/M   a group's green tests, where no results file names them or in the place of its count
 //   --plants g=N/M  a group's caught faults, the same way
 //   --time          time the modules again; without it a reading in evidence/ stands while the module's bytes do
@@ -86,7 +88,11 @@ const TIER = {
   walked: { make: walked, trial: "FINAL_WALKS_RESULTS.md", results: "FINAL_WALKS_RESULTS.md" },
   kept: { make: keptSheet, module: "kernel_s5e.wasm", tag: "5e", results: "S5E_RESULTS.md" },
   page: { make: pageNow, trial: "PAGE_RESULTS.md", results: "PAGE_RESULTS.md" },
+  shown: { make: shown, trial: "live5h/falls.mjs", results: "PAGE_RESULTS.md" },
   cells: { make: cells, module: "kernel_s5h.wasm", tag: "5h", results: "S5H_RESULTS.md" },
+  tow: { make: tow, module: "kernel_s6a.wasm", tag: "6a", results: "S6A_RESULTS.md" },
+  white: { make: white, trial: "live5h/browser.cjs", results: "PAGE_RESULTS.md" },
+  sliver: { make: sliver, trial: "live5h/slivers.mjs", results: "S6A_RESULTS.md" },
   row: { make: row, trial: "s5y_runs/row", results: "ROW_RESULTS.md" },
   pair_trial: { make: pairTrial, trial: "s4p_runs/trial" },
   crossing_trial: { make: crossingTrial, trial: "s5x_runs/trial" },
@@ -5867,6 +5873,67 @@ async function pageNow(res) {
   link("page.models", "qualifies", "page.molecules", "Steam too thin for the module's box is a published model's.", "page");
 }
 
+// ---- the page since: a fall no longer leaves the own water's table, and the picture follows the engine evenly. The group `page` speaks of the
+// page at its own commit. The table has since been built past the run's sheet, so that group is left out on this tree and its older records stand.
+async function shown() {
+  const res = kernel(TIER.shown.results), whose = TIER.shown.results, found = since(res, TODAY), all = fs.readFileSync(res, "utf8"), from = all.indexOf("\n## The page now: two waters\n"), to = all.indexOf("\n## ", from + 5), text = all.slice(from, to).replace(/\s+/g, " ");
+  const site = (f) => path.join(ROOT, "docs/water-cube", f), run_ = (f) => kernel(`water_runs/page/shots/${f}`), log = (f) => fs.readFileSync(run_(f), "utf8"), crate = (f) => path.join(ROOT, "engine/crates/holon-draw-fluid", f);
+  const same = (what, a, b) => { if (String(a) !== String(b)) throw new Error(`${what}: ${whose} tells ${a}, and the files ${b}`); };
+
+  // the table: the run's readings with one number changed, and the builder's numbers of both sheets
+  const { own: mine } = (await import(pathToFileURL(site("waters.js")).href)).default, long = read(kernel("live5h/own/readings.json")), short = read(kernel("water_runs/sheet/final/out/readings.json")), ends = [short.region.pmax, long.region.pmax];
+  if (JSON.stringify({ ...long, region: { ...long.region, pmax: ends[0] } }) !== JSON.stringify(short)) throw new Error("own/readings.json is not the run's readings with another end");
+  const was = read(kernel("water_runs/sheet/final/out/sheet5v.json")).numbers, is = read(kernel("live5h/own/sheet5v.json")).numbers, names = Object.keys(is).filter((k) => is[k].value !== null), apart = Math.max(...names.map((k) => Math.abs((is[k].value / was[k].value) - 1)));
+  if (!(apart < 1e-8)) throw new Error(`a number of the two sheets parts by ${apart}`);
+  const walked = Math.round(mine.walked / 1e6); same("how far the walks read", pick(text, /The walks behind the table read up to (\d+) MPa/, whose)[0], walked);
+
+  // the falls
+  const falls = log("falls.txt"), FALL = (name) => pick(falls, new RegExp(`the check's fall, ${name} \\(to (\\d+) MPa\\), 1 g, 9 a side, 24 s: ([\\d.]+)% ice, the heaviest cell (\\d+) kg/m3, \\d+ MPa at most, (\\d+) reads`), "falls.txt").map(Number), kept = FALL("the page's table"), left_ = FALL("the run's sheet");
+  const [span, ice, heavy, press, reads, crumbs, pressed] = pick(falls, /the hardest falls, the page's table, 3 g, 15 a side, (\d+) s: ([\d.]+)% ice, the heaviest cell (\d+) kg\/m3, (\d+) MPa at most \(at \d+ s\), (\d+) reads off the table \(\d+ traced\), (\d+) of them in cells that hold under 1 kg\/m3, the fullest [\d.]+, none of them pressed past (\d+) MPa/, "falls.txt").map(Number);
+  same("the packed cell", pick(text, /a cell packed to ([\d,]+) kg\/m³ where ice weighs/, whose)[0], big(left_[2])); same("the cell that no longer packs", pick(text, /no cell passes ([\d,]+) kg\/m³ and no read leaves the table/, whose)[0], big(kept[2]));
+  same("the hardest fall", pick(text, /thrown from wall to wall by the page's own controls, met (\d+) MPa/, whose)[0], press); same("the reads that find no state", pick(text, /Over (\d+) s of the hardest falls that was (\d+) reads, (\d+) of them in cells that held under 1 kg\/m³\. None of the cells was pressed past (\d+) MPa/, whose).join(" "), [span, reads, crumbs, pressed].join(" "));
+  if (kept[1] !== 100 || kept[3] !== 0 || kept[0] !== ends[1] || left_[0] !== ends[0]) throw new Error("falls.txt is not of these two tables");
+
+  // the picture: the page in a browser before and after, and the crate's own tests
+  const even = log("even.txt"), EVEN = (name, pace) => pick(even, new RegExp(`${name}, ${pace}: times real, over each tenth of a second: least ([\\d.]+), .*?, most ([\\d.]+); one picture stands (\\d+) ms at most, and the next is ([\\d.]+) s`), "even.txt").map(Number), at5 = [EVEN("before", 5), EVEN("now", 5)], at20 = [EVEN("before", 20), EVEN("now", 20)];
+  const about = fs.readFileSync(crate("README.md"), "utf8").replace(/\s+/g, " "), [off9, off15, off27] = pick(about, /places off, rms \| ([\d.]+), ([\d.]+), ([\d.]+) \|/, "holon-draw-fluid/README.md"), [offBefore, turnBefore] = pick(about, /stood ([\d.]+) places off \(rms\) and faced ([\d.]+)° off \(rms\)/, "holon-draw-fluid/README.md"), [turn15] = pick(about, /degrees off, rms \| [\d.]+, ([\d.]+), [\d.]+ \|/, "holon-draw-fluid/README.md"), [behind, behindSlow] = pick(about, /the picture behind the engine, at most \| ([\d.]+) s; ([\d.]+) s on a machine three times slower/, "holon-draw-fluid/README.md");
+  const smoke = log("smoke.txt"), wires = smoke.split("\n").filter((l) => /^ok +W9/.test(l)).length, [digests] = pick(smoke, /W9b the page's module draws the (\d+) pictures of the crate's tests to their digests/, "smoke.txt"); if (/^FAIL/m.test(smoke)) throw new Error("smoke.txt has a red line");
+  const [caught, of] = pick(text, /`node engine\/kernel\/live5h\/plants\.mjs` \| (\d+) planted faults, all caught/, whose).concat(null), halves = ["plants.txt", "plants_w7.txt"].map((f) => pick(log(f), /(\d+) of (\d+) planted faults caught/, f).map(Number)), inFile = [...fs.readFileSync(kernel("live5h/plants.mjs"), "utf8").matchAll(/^ {2}\[(['"])/gm)].length; void of;
+  same("the planted faults", caught, inFile); same("their halves", inFile, halves[0][0] + halves[1][0]); if (halves.some(([x, y]) => x !== y)) throw new Error("a planted fault is not caught");
+  const seen = evidence("shown_read.json", { how: "this maker's own reading of the page's files and logs: the two builds of the own water's table beside each other, the falls, the picture's pace in a browser before and after, and the planted faults", table: { file: "docs/water-cube/sheet5v.bin", sha256: sha(site("sheet5v.bin")), ends_at_MPa: ends[1], the_run_s_ends_at_MPa: ends[0], numbers_compared: names.length, farthest_apart: Number(apart.toExponential(1)), walks_read_to_MPa: walked },
+    the_check_s_fall: { on_the_page_s_table: { ice_percent: kept[1], heaviest_kg_m3: kept[2], reads_off: kept[3] }, on_the_run_s_sheet: { ice_percent: left_[1], heaviest_kg_m3: left_[2], reads_off: left_[3] } }, the_hardest_falls: { seconds: span, ice_percent: ice, heaviest_kg_m3: heavy, at_most_MPa: press, reads_off: reads, of_them_in_cells_under_1_kg_m3: crumbs, and_in_cells_pressed_to_at_most_MPa: pressed },
+    pace_shown: { at_5: { before: at5[0].slice(0, 2), now: at5[1].slice(0, 2) }, at_20: { before: at20[0].slice(0, 2), now: at20[1].slice(0, 2) } }, faults: inFile });
+  const record5 = file("run", res, "the record of the page as it stands"), mineRead = file("run", seen, "this maker's own reading of the page's files and logs"), checkLog = file("run", run_("smoke.txt"), "the log of the page's check");
+
+  statement("shown.plants", { found, what: "instrument", about: "the planted faults of the water cube page's two waters, its falls and its smooth picture",
+    says: `The check of the water cube page's two waters catches ${caught} of the ${inFile} faults planted in them. The faults are laid in the waters' tables, in the module that draws the picture, in the page's engine and in the page.`,
+    when: "Each fault is laid into a copy of the page, and it is caught when the line that is named with it reads red, or any line where none is named. The count speaks of the listed faults and of no other. No fault is planted in the check that runs in a browser.",
+    grounds: [record5, file("run", kernel("live5h/plants.mjs"), "the faults"), file("run", run_("plants.txt"), "the log of a run"), file("run", run_("plants_w7.txt"), "the log of the molecules' faults"), file("run", site("smoke-waters.mjs"), "the check"), mineRead],
+    wrong_if: "engine/kernel/live5h/plants.mjs, run again, leaves one of the caught faults green.", numbers: [num("faults caught", caught, "faults", inFile)], native: { id: "live5h/plants.mjs" }, use: { f8: ["test", "F8 asks for planted faults behind each check, and these are the page's."] } });
+  const control = own("control", "shown.plants", "the check and its planted faults");
+
+  statement("shown.falls", { found, about: "the kernel's own ice in the page's cube when it falls on a wall",
+    says: `When the water cube page's cube is tilted, the kernel's own ice falls on a wall and stays ice. On the page's table, which ends at ${big(ends[1])} MPa, no cell packs past ${big(kept[2])} kg/m³. On the run's own sheet, which ends at ${ends[0]} MPa, a cell packs to ${big(left_[2])} kg/m³ in the same fall.`,
+    when: `The ice stands at 205 K under 691 atm of air at one gravity, 9 cells a side, and the cube is tilted by 60° at once and run for 24 s. Both tables are built from the same readings and differ in their end alone: each of the ${names.length} numbers that the builder writes of the two is the same to one part in 100 million. In the hardest falls that the page's controls were found to make, over ${span} s at 15 cells a side, the water met ${press} MPa and stayed ${ice}% ice. ${reads} reads found no state there, ${crumbs} of them in cells that held under 1 kg/m³ and none in a cell pressed past ${pressed} MPa, and each such cell kept the state it had. ` +
+      `The walks behind the table read up to ${walked} MPa. Past that the table is the function that was fitted to them, carried on, and no walk checks it.`,
+    grounds: [record5, file("run", kernel("live5h/falls.mjs"), "the program of the falls"), file("run", run_("falls.txt"), "its log"), file("run", site("sheet5v.bin"), "the page's table"), file("run", kernel("live5h/own/readings.json"), "the readings that it is built from"), file("run", kernel("water_runs/sheet/final/out/sheet5v.bin"), "the run's sheet"), mineRead, control, own("rests_on", "kept.water", "the sheet of the kernel's own water")],
+    wrong_if: "engine/kernel/live5h/falls.mjs, run again on these files, finds a cell more than 5% over the weight of the ice at rest, or a read that finds no state on the page's table in the check's fall.",
+    numbers: [num("the page's table ends at", ends[1], "MPa"), num("the heaviest cell on it", kept[2], "kg/m³"), num("the heaviest cell on the run's sheet", left_[2], "kg/m³"), num("the hardest fall found", press, "MPa"), num("the walks behind the table read up to", walked, "MPa")],
+    native: { id: "live5h/falls.mjs", label: "the falls" }, use: { f12: ["limit", "How far the milestone's own water can be pressed on the page, and where its table stands on no walk."] } });
+
+  statement("shown.picture", { found, what: "instrument", about: "how the water cube page's picture follows its engine, by the module holon-draw-fluid",
+    says: `The water cube page's picture runs evenly while the kernel's own water sloshes. Asked for 5 times real time, it runs at ${at5[1][0].toFixed(1) === at5[1][1].toFixed(1) ? `${at5[1][0].toFixed(1)} throughout` : `${at5[1][0].toFixed(1)} to ${at5[1][1].toFixed(1)}`}, where the page that drew each new state of the engine ran at ${at5[0][0].toFixed(1)} to ${at5[0][1].toFixed(1)}.`,
+    when: `The speeds are the water's time on the screen over each tenth of a second, in Chromium on one machine of four processors with the drawing held, at 15 cells a side. Asked for 20 times, which that machine does not reach, the picture runs at ${at20[1][0].toFixed(1)} to ${at20[1][1].toFixed(1)} against ${at20[0][0].toFixed(1)} to ${at20[0][1].toFixed(1)} before. On a recorded slosh the picture stands up to ${behind} s of the clock behind the engine, and up to ${behindSlow} s with the machine taken three times slower; the numbers beside it are the engine's newest. ` +
+      `A leaning plane of water is drawn ${off15} of a place off and ${turn15}° off its slope, root mean square, where the picture before stood ${offBefore} places and ${turnBefore}° off; a place is one of the picture's 64 a side. The module is built from Rust, and in the browser's form it draws the ${digests} test pictures of the native build by bits. It changes no number of the engine.`,
+    grounds: [record5, file("run", run_("even.txt"), "the log of the speeds, before and now"), file("run", crate("README.md"), "the module's record"), file("run", crate("tests/smooth.rs"), "its tests"), file("run", site("holon_draw_fluid.wasm"), "the module"), checkLog, mineRead, control],
+    wrong_if: "The page, sloshed at 5 times real time on a machine that can reach it, shows the water's time at a speed more than 5% off, or the module draws one of the test pictures otherwise than the native build.",
+    numbers: [num("least speed at 5 times, now", at5[1][0].toFixed(1), "times real"), num("most speed at 5 times, now", at5[1][1].toFixed(1), "times real"), num("least speed at 5 times, before", at5[0][0].toFixed(1), "times real"), num("most speed at 5 times, before", at5[0][1].toFixed(1), "times real"), num("a leaning plane off its place", off15, "places"), num("a leaning plane off its slope", turn15, "degrees"), num("lines of the page's check on the module", wires, "lines", wires)],
+    native: { id: "holon-draw-fluid", label: "the smooth picture" }, use: { f12: ["premise", "The milestone's cube is watched through this picture."] } });
+
+  link("shown.falls", "qualifies", "page.two_waters", "The page's own table is no longer the run's sheet byte for byte: it is built from the same readings and carried further, so that a fall does not leave it.", "shown");
+  link("shown.picture", "qualifies", "page.two_waters", "The page draws its engine's states through this module and no longer draws each as it comes.", "shown");
+}
+
 // ---- the cells' own clock and size (S5h): what a cube of water costs once its slow parts wait and a like direction is held once
 function cells(mod) {
   const whose = TIER.cells.results, text = results("cells").replaceAll("−", "-"), found = since(kernel(whose), TODAY);
@@ -5967,6 +6034,82 @@ function cells(mod) {
   link("looks.third", "led_to", "cells.clock", "The same three looks that set the walk's clocks set the cube's.", "cells");
   link("cells.slow", "qualifies", "cells.speed", "The five fast scenes have a like direction, and these four have none.");
   link("cells.slow", "led_to", "cells.place_owed", "One loud place holds the whole box back.");
+}
+
+// ---- what slips from layer to layer in the cube's water takes its motion along (S6a), and a film over the ice no longer runs away
+function tow(mod) {
+  const whose = TIER.tow.results, text = results("tow"), found = since(kernel(whose), TODAY);
+  checks("tow", found);
+  const [was, loud, beats, stop] = pick(text, /a level face reaches ([\d,]+) m\/s, (\d+) of ([\d,]+) beats hold one over 60 m\/s, and at ([\d.]+) s of the water the kernel refuses/, whose), [now, span] = pick(text, /The fastest level face of the same scene is ([\d.]+) m\/s in (\d+) s\./, whose);
+  statement("tow.film", { found, about: "a film of water over the ice of the kernel's own water, in the scene of the triple point",
+    says: `In the water cube page's Triple point scene a film of the kernel's own water stays under ${Math.ceil(now)} m/s for ${span} s, because what slips from one layer to the next now takes its motion along. Without that rule the film reached ${was} m/s and the kernel refused its numbers at ${stop} s.`,
+    when: "15 cells a side, from a fresh pool with the page's start push. Steam rises and denser water sinks between two layers by a declared rule of thumb. The older module moved their mass and heat and left their motion behind, so a film that drained sped up. The new rule adds no number: each layer's motion is shared out by the mass that comes and goes, in whole numbers, and the ledgers stay 0. The gate plays the scene to 60 s on both modules. No measured speed of a film is compared.",
+    grounds: [file("run", kernel(whose), "the record of the scenes and of the gate"), file("run", kernel("gate6a.mjs"), "the gate, which plays the scene on both modules"), file("run", mod, "the module that ran"), file("run", kernel("kernel_s5h.wasm"), "the module before it"), own("control", "tow.bits"), own("rests_on", "kept.water", "the sheet of the kernel's own water")],
+    wrong_if: "engine/kernel/gate6a.mjs, run again on these bytes, finds a level face over 60 m/s in that scene, an amount that the kernel refuses, or a ledger that is not 0.",
+    numbers: [num("the fastest level face, now", now, "m/s"), num("the fastest level face, before", was.replace(",", ""), "m/s"), num("the older module stopped at", stop, "s"), num("beats of the older module over 60 m/s", loud, "beats", beats.replace(",", ""))],
+    native: { id: "TOW.md, T1", label: "the tow" }, use: { f12: ["premise", "The milestone's page plays its Triple point scene to the end on this rule."] } });
+  link("tow.film", "qualifies", "cells.clock", "The cells' own beats now carry the motion of what slips from layer to layer. Mass, heat and the upright motion of a beat are the older module's by bits.", "tow");
+  link("tow.film", "led_to", "page.two_waters", "The page runs both of its waters on this module.", "tow");
+}
+
+// ---- the page's buttons and the white on its water: Boil heats the ice that stands, an even pool is given a push, and froth is worked out from the speeds
+function white() {
+  const whose = TIER.white.results, found = since(kernel(whose), TODAY), shot = (f) => kernel(`water_runs/page/shots/${f}`), smoke = fs.readFileSync(shot("smoke.txt"), "utf8"), seen = fs.readFileSync(shot("browser_served.txt"), "utf8"), site = (f) => path.join(ROOT, "docs/water-cube", f);
+  if (/^FAIL/m.test(smoke) || /^RED/m.test(seen)) throw new Error("a log of the page's checks has a red line");
+  const record6 = file("run", kernel(whose), "the record of the page as it stands"), logs = [file("run", shot("smoke.txt"), "the log of the page's check"), file("run", site("smoke-waters.mjs"), "the check")], page = [file("run", site("own-scenes.js"), "the scenes, and which of them go on from the cube as it stands"), file("run", site("index.html"), "the page")], control = own("control", "shown.plants", "the check and its planted faults");
+
+  const [iced, kept, gone, steam, pools] = pick(smoke, /W10d Freeze for 60 s and then Boil, as the page plays them: ([\d.]+)% is ice and ([\d.]+)% as Boil begins; the ice is gone after (\d+) s, and over 0\.5% is steam after (\d+) s; (\d+) fresh pools/, "smoke.txt"), [through] = pick(smoke, /W10d .*; the steam breaks through its flat layer after (\d+) s/, "smoke.txt");
+  if (pools !== "0") throw new Error("Boil laid a fresh pool");
+  const BY = (size) => pick(seen, new RegExp(`${size}: boil after the freeze, in the same pools: from ([\\d.]+)% ice at (\\d+) s to steam ([\\d.]+)% at (\\d+) s in real water, from ([\\d.]+)% at (\\d+) s to ([\\d.]+)% at (\\d+) s in the kernel's own`), "browser_served.txt"), desk = BY("desk"); BY("phone");
+  statement("white.boil_on_ice", { found, what: "instrument", about: "Boil pressed on a frozen cube, on the water cube page",
+    says: `On the water cube page Boil heats the cube as it stands. After 60 s of Freeze ${iced}% of the kernel's own water is ice and Boil keeps it; over the hot floor the ice is gone after ${gone} s, and over 0.5% of the water is steam after ${steam} s. The steam lies flat under the water until ${through} s, then it breaks through.`,
+    when: `9 cells a side, by the page's own functions on its engine. Pressed in Chromium at a desktop's size, 15 cells a side, the two buttons take real water from ${desk[0]}% ice at ${desk[1]} s to ${desk[2]}% steam at ${desk[3]} s, and the kernel's own from ${desk[4]}% at ${desk[5]} s to ${desk[6]}% at ${desk[7]} s. Boil and Freeze go on where both cubes stand near 1 atm and hold over half of their water. Every other scene but Water lays two fresh pools.`,
+    grounds: [record6, ...logs, ...page, file("run", kernel("live5h/browser.cjs"), "the program that presses the buttons"), file("run", shot("browser_served.txt"), "its log"), control],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again, reads its line W10d red, or live5h/browser.cjs finds a fresh pool after Boil is pressed on a frozen cube.",
+    numbers: [num("ice as Boil begins", kept, "% of the mass"), num("the ice is gone after", gone, "s"), num("over 0.5% is steam after", steam, "s"), num("the steam breaks through after", through, "s")], native: { id: "own-scenes.js, goesOn" }, use: { f12: ["premise", "The milestone's page is used by its buttons, one after another."] } });
+
+  const [apart, low, , , stack, bare] = pick(smoke, /W10c Boil from a pool the page lays: the dense shares in one layer are ([\d.]+) apart by 90 s and ([\d.]+) in a layer of the lowest three by 200 s; with no push they are ([\d.]+) and ([\d.]+); the most dense water that a layer holds over one under it at 200 s is ([\d.]+) with the push and ([\d.]+) without/, "smoke.txt");
+  statement("white.even_pool", { found, about: "a pool of the kernel's own water that is even to the last bit, over a hot floor",
+    says: `A pool that is even to the last bit stays even over a hot floor in the water cube page's engine, and its steam stacks under the water in flat layers. After one small push at the start its boil is uneven within 90 s, and at 200 s a layer holds more water than a layer under it by at most ${Math.ceil(100 * stack)}% of its volume.`,
+    when: `9 cells a side, 640 K under 1 atm, 200 s. Unpushed, one layer ends with more water than a layer under it by ${Math.round(100 * bare)}% of its volume. The push is 2.4 and 1.5 m/s² along two sides and dies away over 1.5 s. The flow has no noise of its own, so nothing in it breaks an even pool; real water is never that even. The page gives the push to every fresh pool.`,
+    grounds: [record6, ...logs, ...page, file("run", site("beat-engine.js"), "the engine"), control],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again, reads its line W10c red.",
+    numbers: [num("water in one layer over a layer under it, pushed", stack, "of the volume"), num("water in one layer over a layer under it, not pushed", bare, "of the volume"), num("shares in one layer apart by 90 s, pushed", apart, "of the volume"), num("shares apart in the lowest three layers by 200 s, pushed", low, "of the volume")],
+    native: { id: "own-scenes.js, PUSH" }, use: { f12: ["limit", "The cube's flow breaks no symmetry by itself, and the page says how it starts."] } });
+
+  const [d1, d2, most] = pick(smoke, /W11a the white never moves the water: 8 s after the start of a hard pull the kernel's digest of the water is (\w{16}) with the froth and (\w{16}) with its work taken out \((\d+) and 0 white columns\)/, "smoke.txt"), [at8, of, fastest] = pick(smoke, /W11b a pull of 12, 9 and 3 m\/s2 for 3 s whitens (\d+) of (\d+) columns over half by 8 s; the page's push alone, with water at ([\d.]+) m\/s at most, gives no mist, no thrown water, no froth and no bubbles in 20 s/, "smoke.txt"); void most;
+  if (d1 !== d2) throw new Error("the froth moved the water");
+  statement("white.froth", { found, what: "instrument", about: "the froth that the water cube page works out beside the kernel",
+    says: `The water cube page whitens breaking water by the energy that the flow loses at its surface. A pull of 12, 9 and 3 m/s² for 3 s turns ${at8} of the cube's ${of} columns more than half white by 8 s, and the push that starts the page whitens none in 20 s. The water is the same by bits with the froth and without it.`,
+    when: `The kernel's own water at 15 cells a side; the start push moves it at up to ${fastest} m/s. Froth starts where the loss in a kilogram can lift the surface against its weight and its pull at one size, 1.6 W/kg, and a tenth of what is over carries air down. That tenth, froth of 5% air, bubbles of 2 mm and their rise of 0.25 m/s are declared rules of thumb. No whitecap was measured beside it. The kernel keeps the air as a pressure alone, so the water does not feel the froth.`,
+    grounds: [record6, ...logs, file("run", site("beat-engine.js"), "the engine, with its class Froth"), control],
+    wrong_if: "docs/water-cube/smoke-waters.mjs, run again, reads its line W11a or W11b red.",
+    numbers: [num("columns more than half white 8 s after the pull began", at8, "columns", of)], native: { id: "beat-engine.js, Froth" }, use: { f12: ["limit", "What the milestone's picture adds to the kernel's water, and by which declared numbers."] } });
+  link("white.boil_on_ice", "qualifies", "page.two_waters", "Two of the page's scenes no longer lay a fresh pool: they go on from the cubes as they stand.", "white");
+  link("white.froth", "qualifies", "shown.picture", "The picture now shows froth, which the page works out beside the kernel.", "white");
+}
+
+// ---- one very short beat, which the kernel makes where a host asks for a time a hair past the last beat
+function sliver() {
+  const whose = TIER.sliver.results, found = since(kernel(whose), TODAY), shot = (f) => kernel(`water_runs/page/shots/${f}`), site = (f) => path.join(ROOT, "docs/water-cube", f);
+  const read = fs.readFileSync(shot("slivers.txt"), "utf8"), smoke = fs.readFileSync(shot("smoke.txt"), "utf8"), seen = fs.readFileSync(shot("browser_served.txt"), "utf8"), faults = fs.readFileSync(shot("plants.txt"), "utf8");
+  if (/^FAIL/m.test(smoke) || /^RED/m.test(seen)) throw new Error("a log of the page's checks has a red line");
+  if (!/^ok .*however short: caught by W6f$/m.test(faults)) throw new Error("the planted fault of W6f is not on record as caught");
+  if ((seen.match(/^green slow: three hard drags .* it runs on, 0 reads off its sheet/gm) || []).length !== 2) throw new Error("the slow phone is not on record in both waters");
+  // own water and real water in the drag: with no short beat, cut in half, after a beat of 1/256 of a tick and of 1/2^30
+  const block = (water) => pick(read, new RegExp(`${water} water, drag: a tick is ([\\d.]+) ms; with no short beat ([\\d.]+) atm at most\\n((?:  .*\\n)+)`), "slivers.txt"), row = (rows, e) => pick(rows, new RegExp(`1/2\\^${e} tick +([\\d.]+) K apart, [\\d.]+ atm root mean square, ([\\d.]+) atm at most, (\\d+) reads off the table`), "slivers.txt");
+  const [tick, calm, mine] = block("own"), [, realCalm, theirs] = block("real"), half = row(mine, 1), fine = row(mine, 8), worst = row(mine, 30), realWorst = row(theirs, 30);
+  if (Number(fine[0]) > Number(half[0]) || Number(fine[2]) !== 0) throw new Error("a beat of 1/256 of a tick does more than a beat cut in half");
+  const [d1, d2] = pick(smoke, /W6f after a hard pull a time 1e-9 s past the last beat is asked for 20 times: the own water's digest is (\w{16}) with the asks and (\w{16}) without/, "smoke.txt"); if (d1 !== d2) throw new Error("the asks moved the water");
+  const [least] = pick(fs.readFileSync(site("beat-engine.js"), "utf8"), /^const SLIVER = 1 \/ (\d+);$/m, "beat-engine.js");
+  statement("sliver.short_beat", { found, about: "a beat of the water cube's kernel that follows a far shorter one",
+    says: `In a hard wave one beat 2^30 times shorter than a tick breaks the water cube's flow: within 0.4 s the highest pressure in the kernel's own water goes from ${calm} to ${Number(worst[1]).toFixed(0)} atm. A beat of 1/256 of a tick does less than cutting one beat in half does. The page's engine now makes no beat under 1/${least} of a tick.`,
+    when: `15 cells a side, a tick of ${tick} ms, 1.3 s after the last of three hard drags. The kernel divides what the pressure missed by the length of the beat before. It cuts no such beat itself, but makes one where its host asks for a time a hair past the last beat, as the page did when its frames were slow. Real water breaks the same way, from ${realCalm} to ${Number(realWorst[1]).toFixed(0)} atm. A still pool does not. The rule stands in the page's engine and not in the kernel.`,
+    grounds: [file("run", kernel(whose), "the record, with the table by length"), file("run", kernel("live5h/slivers.mjs"), "the program that lays the short beat"), file("run", shot("slivers.txt"), "its output"), file("run", site("beat-engine.js"), "the engine with the rule"), file("run", shot("smoke.txt"), "the page's check, whose line W6f asks for such times"), file("run", shot("browser_served.txt"), "the page in Chromium with slow frames after hard drags"), own("control", "shown.plants", "the check and its planted faults"), own("rests_on", "cells.clock", "the beat that divides by the length of the one before")],
+    wrong_if: "engine/kernel/live5h/slivers.mjs, run again on these bytes, gives other lines, or docs/water-cube/smoke-waters.mjs reads its line W6f red.",
+    numbers: [num("the highest pressure after a beat of 1/2^30 of a tick", worst[1], "atm"), num("the highest pressure without it", calm, "atm"), num("a cell's temperature apart after a beat cut in half, at most", half[0], "K"), num("a cell's temperature apart after a beat of 1/256 of a tick, at most", fine[0], "K"), num("reads off the water's table after a beat of 1/2^30 of a tick", worst[2], "reads")],
+    native: { id: "beat-engine.js, SLIVER" }, use: { f12: ["limit", "Another host of the milestone's kernel needs the same rule."] } });
+  link("sliver.short_beat", "qualifies", "cells.clock", "The clock's beats are safe for a host that names no time nearer than 1/256 of a tick to the last beat.", "sliver");
 }
 
 // ================================================================ the row of the kernel's own water: s5y_runs/row

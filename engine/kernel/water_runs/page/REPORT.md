@@ -383,6 +383,112 @@ page shows no one fluid for this water. The nearest to a bar is the thin liquid 
 **Pictures kept**, JPEG, `shots/`: `whole_phone`, `whole_wide`, `words_phone`, `boil_phone`, `desk_own_boil`, `dive_phone_own`,
 `dive_wide_own`, `dive_wide_own_freeze`, `dive_wide_own_boil`, `dive_phone_own_air`.
 
+## 13. The table carried to 1,000 MPa, and the smooth picture
+
+Two faults of the page were seen on a phone on 28 December 2026.
+
+**A frozen cube, tilted, came to look like water.** Its ice was never lost: every state read 100% ice. It was pressed.
+A fall presses a cell past 100 MPa, where section 12's sheet ends; a cell whose read leaves the sheet keeps its old
+state, so it stops pushing back and its neighbours pack into it; and where the ice's mean weight passes 1,010 kg/m³
+the page draws it clear blue, as it draws ice VI. The sheet is built again from the same readings with one number
+changed, `region.pmax` from 100 to 1000 (`live5h/own/readings.json`). `live5h/falls.mjs` runs the falls
+(`shots/falls.txt`):
+
+| the fall of the check, 9 a side, 60° of tilt at once, 24 s | the sheet to 100 MPa: ice, heaviest cell, reads with no state | the table to 1,000 MPa |
+|---|---|---|
+| under 1 g | 100.0%, 6,131 kg/m³, 6,020 | 100.0%, 932 kg/m³, 0 |
+| under 3 g | 100.0%, 11,619 kg/m³, 49,377 | 100.0%, 931 kg/m³, 0 |
+
+The hardest falls that the page's controls were found to make (15 a side, 3 g, 200 s) reach 253 MPa. 38 reads found no state
+there, 37 in cells that held under 1 kg/m³ and none in a cell pressed past 112 MPa.
+
+`waters.mjs` now takes the readings beside the sheet, writes how far the walks read (212.6 MPa, at 350 K and 1.055
+g/cm³) and refuses a sheet that ends under ten times the slider's most air. The slider's end is a third of the walks'
+reach in whole tens of MPa, 70 MPa, as before. The zoom's 22 states stand: the weights that they are laid by are the
+same to the last figure kept.
+
+**At high speed the slosh stopped and jumped.** The engine's work for a second of a sloshing pool swings by more than
+ten times, and the page drew each state as it came. The engine now sends its cells and makes no picture, and
+`holon-draw-fluid` plays them out (`engine/crates/holon-draw-fluid/README.md`). `live5h/even.cjs` reads the page in
+Chromium, before and now (`shots/even.txt`):
+
+| asked for | the page before: times real, over each tenth of a second | the page now |
+|---|---|---|
+| 5 times | 3.5 to 7.1, half the time under 4.4 | 5.0 to 5.0, half the time under 5.0 |
+| 20 times | 6.1 to 57.3, half the time under 11.7 | 12.1 to 19.9, half the time under 17.8 |
+| as fast as it goes | 5.9 to 33.0, half the time under 10.2 | 9.6 to 17.7, half the time under 16.0 |
+
+**The runs.** Every step of `lay.sh` but the walks was run on this section's files, some side by side, each as a command
+of its own.
+
+1. `smoke.mjs`, 127 lines (`shots/smoke.txt`); `check.mjs`, green (`shots/check.txt`); `falls.mjs` and `even.cjs`, the two
+   tables above.
+2. `plants.mjs`, 52 of 52: 38 in `shots/plants.txt`, and the 14 of the molecules in `shots/plants_w7.txt`.
+3. `t_smoke_plants.mjs`, the six of the 85 that touch a file changed here, 6 of 6 (`shots/cube_port_plants_smooth.txt`). The
+   other 79 were not run again; each still finds its place in the changed files.
+4. Chromium, from a server and as one file, the dives and the whole page: green.
+
+The first run of the faults left one uncaught, an engine that sends its states by the clock alone, and one caught only by
+the check's stop, a byte of the module changed. W9d now bounds the time between states, and W9a reads the digest before the
+module is compiled.
+
+## 14. White water, Boil on the ice that stands, and the kernel with the tow
+
+Two faults of the page were seen on a phone on 29 December 2026, and a third was found beside them. What was wrong and
+what is laid stands in `PAGE_RESULTS.md` ("The page now") and in `S6A_RESULTS.md`. The page runs both waters on
+`kernel_s6a.wasm` from here on.
+
+The falls of section 13 on this module (`shots/falls.txt`):
+
+| the fall of the check, 9 a side, 60° of tilt at once, 24 s | the sheet to 100 MPa: ice, heaviest cell, reads with no state | the table to 1,000 MPa |
+|---|---|---|
+| under 1 g | 100.0%, 6,194 kg/m³, 5,747 | 100.0%, 932 kg/m³, 0 |
+| under 3 g | 100.0%, 12,880 kg/m³, 43,100 | 100.0%, 932 kg/m³, 0 |
+
+The hardest falls reach 300 MPa here. 124 reads found no state, all in cells that held under 1 kg/m³ and none in a cell
+pressed past 70 MPa.
+
+**The runs.** Every step of `lay.sh` but the walks was run on this section's files, some side by side, each as a command
+of its own.
+
+1. `smoke.mjs`, 141 lines (`shots/smoke.txt`); `check.mjs`, green (`shots/check.txt`); `falls.mjs`, the table above.
+2. `plants.mjs`, 83 of 83: 69 in `shots/plants.txt`, and the 14 of the molecules in `shots/plants_w7.txt`.
+3. `t_smoke_plants.mjs`, the six of the 85 that touch a file changed here, 6 of 6 (`shots/cube_port_plants_tow.txt`). The
+   other 79 were not run again; each still finds its place in the changed files.
+4. Chromium, from a server at a phone's and a desktop's size and as one file, the dives and the whole page: green.
+   `browser.cjs` now presses Freeze and then Boil on one pair of cubes and reads the steam. `whole.cjs` waited 90 s for
+   a boil that a folded box gives at once; it now draws nothing while it waits, and waits for the whole box.
+
+The last sentence of the Boil scene and the last clause of W10d were laid after the runs of the faults and the dives. The
+13 faults of the buttons were planted again on the files with them, all 13 caught, and so were run `smoke.mjs`,
+`browser.cjs` and `whole.cjs`. `even.cjs` was not run again: section 13's table was read on the module before the tow.
+
+## 15. The sliver of a beat
+
+After section 14's files were on the site, three hard drags in a row stopped the kernel's own water in Chromium. The
+checks had held the drawing back while the water ran, so no frame of theirs was slow. The cause and the repair stand
+in `PAGE_RESULTS.md` ("The engine makes no sliver of a beat"). No file of the kernel changed.
+
+| three drags of 264 points, a phone's size, pace 1, the picture drawn | runs | the water stops |
+|---|---|---|
+| before | 9 | in 5, at 4.16, 4.30, 5.07, 5.16 and 9.36 s of the water |
+| now | 6 | in none; the shown water runs to 16.9 s and more, 0 reads off its sheet |
+
+The engine alone, with goals 1e-15 to 1e-3 s past the last beat, was run 18 times in both waters: 0 reads off the
+sheets, and no cell leaves 298 to 300 K. Before, goals 1e-15 to 1e-7 s past it broke the own water, and those of 1e-13
+and 1e-9 s real water. `live5h/slivers.mjs` lays one short beat of a given length by hand and reads what it does
+(`shots/slivers.txt`; the table stands in `S6A_RESULTS.md`).
+
+**The runs**, on this section's files.
+
+1. `smoke.mjs`, 142 lines (`shots/smoke.txt`). The new one, W6f, asks for a time 1e-9 s past the last beat 20 times
+   after a hard pull: the kernel's digest is the same with the asks and without, in both waters.
+2. `plants.mjs`, 84 of 84: 70 in `shots/plants.txt`, and the 14 of the molecules in `shots/plants_w7.txt`. With the
+   repair taken out W6f stops at 2.00 s.
+3. `browser.cjs`, from a server and as one file: green. It has a part more, `slow`: a phone whose frames take over a
+   quarter second after three hard drags, in each water. On the engine before, that part is red.
+4. `whole.cjs`: green. `check.mjs`, `falls.mjs`, `even.cjs`, the dives and the 85 older faults were not run again.
+
 ## Shown before anything goes on the site
 
 - The page opens on the kernel's own water.
@@ -400,4 +506,3 @@ page shows no one fluid for this water. The nearest to a bar is the thin liquid 
 
 - **The swelling.** The own water swells by 62% too much near 300 K. The task: find which term of the law sets it, on the walk.
 - **The older planted faults are not in `lay.sh`.** They take an hour of processor; a new sheet changes no file they read.
-- Nothing is on the site, and nothing is on `main`.

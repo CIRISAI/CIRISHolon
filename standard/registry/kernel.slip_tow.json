@@ -1,0 +1,487 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.slip_tow",
+  "name": "what slips from layer to layer in the cube's water takes its motion along",
+  "plain": "In the cube's water steam rises and denser water sinks from one layer of cells to the next. What crosses now takes its share of its layer's motion along, by the mass that comes and goes, in whole numbers. The beat before left that motion behind. A film of water over the ice drained, kept its motion and sped up to 4,682 m/s, and in the Triple point scene the kernel's own water stopped after 45 s. With the tow the fastest level face of that scene is 27.5 m/s in 90 s, nothing is refused, and mass and heat are the older beat's by bits. The water cube page runs both of its waters on this module (`page.water_cube`).",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the flow's box, up to 27 composites a side of about 1 cm, held whole or as one slice of a like direction; its amounts, energies and momenta as whole numbers, and for each pair of layers in a column what the beat's slip moved each way",
+    "unit_log10_m": -2
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s6a.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_cells",
+      "relation": "function",
+      "basis": {
+        "path": "engine/kernel/S6A_RESULTS.md",
+        "quote": "is S5h's module with one fragment more, `src_s6a/9h_beat5.wat`. In a box with no motion along its layers it gives S5h's bits."
+      }
+    },
+    {
+      "id": "kernel.water_flow",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_sheet",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.kept_sheet",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S6A_RESULTS.md",
+      "quote": "is S5h's module with one fragment more, `src_s6a/9h_beat5.wat`. In a box with no motion along its layers it gives S5h's bits."
+    },
+    {
+      "path": "engine/kernel/S6A_RESULTS.md",
+      "quote": "**A film of water ran away, and the slip was the cause.** Steam rises and denser water sinks from one layer of composites to the next."
+    },
+    {
+      "path": "engine/kernel/S6A_RESULTS.md",
+      "quote": "**With the motion carried along, the scene plays on.** The mass that the slip moves takes its share of the motion of the faces beside it: the tow."
+    },
+    {
+      "path": "engine/kernel/S6A_RESULTS.md",
+      "quote": "**It changes nothing else.** Mass, energy and the upright motion of a beat are S5h's by bits from the same state."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, every cell, count, account and ledger of the box, folded or not, the beat's head and the state's digest after it is opened"
+    },
+    {
+      "id": "sums",
+      "reads": "the five ledgers of mass, of energy and of momentum along three ways, summed by the gate from the kernel's memory"
+    },
+    {
+      "id": "level",
+      "reads": "the momentum of every level face after one beat, and every other array and account beside it"
+    },
+    {
+      "id": "film",
+      "reads": "the speed of the fastest level face at each beat of the page's Triple point scene"
+    },
+    {
+      "id": "picked",
+      "reads": "the temperature of the wet composites after a stretch at the beat the kernel picks, beside the same stretch by beats of one tick"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "the module equals its pins at every record, and the files are the bytes `pins6a.sha256` lists"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins6a.json, by holon-kernel-ref's examples/pin6a.rs)",
+            "over": "every record of 42 scripts: 182 records over 4,577 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sums/gate",
+      "readers": [
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "the gate sums the five from memory: 0 at every record"
+          },
+          "budget": {
+            "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
+            "agrees_with": "0, what a ledger with nothing lost reads",
+            "over": "2,414 places: after each of 2,233 calls of the beat and at each of 181 records, 823 of them with the box folded"
+          },
+          "reads": [
+            "sums"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "level/own_shares",
+      "readers": [
+        {
+          "id": "own_shares",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "`M`, `E` and `PZ` equal by bits, and `PX`, `PY` apart by exactly what the gate's own arithmetic gives"
+          },
+          "budget": {
+            "quantity": "the momentum of a level face after a beat, against the gate's own whole-number shares from the state before it; every other array and account against the older module's for the same beat",
+            "agrees_with": "the gate's arithmetic of the rule, and engine/kernel/kernel_s5h.wasm from the same state",
+            "over": "four states with steam, ice, a vent and motion, at 7 and 9 composites a side, each beaten once at 1 and at 3 ticks"
+          },
+          "reads": [
+            "level"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "film/film_bar",
+      "readers": [
+        {
+          "id": "film_bar",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "the kernel's own water at 15 a side plays the page's Triple point to 60 s with nothing refused, no read off the sheet and no level face over 60 m/s"
+          },
+          "budget": {
+            "quantity": "the fastest level face of the page's Triple point of the kernel's own water at 15 composites a side, over 60 s, in m/s",
+            "bound": 60,
+            "unit": "absolute"
+          },
+          "reads": [
+            "film"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "picked/one_tick_a_beat",
+      "readers": [
+        {
+          "id": "one_tick_a_beat",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "FW3 the pick against single ticks in this module, S5h's scenes of part 2, root mean square"
+          },
+          "budget": {
+            "quantity": "the root mean square over the wet composites of the temperature at the picked beat less that of the same water moved by beats of one tick, in kelvin: the largest of seven stretches",
+            "bound": 0.3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "picked"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "the module equals its pins at every record, and the files are the bytes `pins6a.sha256` lists"
+          },
+          "budget": {
+            "quantity": "a call's return and refusal, the cells, the counts, the accounts, the ledgers, the head and the digest, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins6a.json, by holon-kernel-ref's examples/pin6a.rs)",
+            "over": "every record of 42 scripts: 182 records over 4,577 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "the gate sums the five from memory: 0 at every record"
+          },
+          "budget": {
+            "quantity": "a ledger summed from memory, in the kernel's whole units, against 0",
+            "agrees_with": "0, what a ledger with nothing lost reads",
+            "over": "2,414 places: after each of 2,233 calls of the beat and at each of 181 records, 823 of them with the box folded"
+          },
+          "reads": [
+            "sums"
+          ]
+        },
+        {
+          "id": "own_shares",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "`M`, `E` and `PZ` equal by bits, and `PX`, `PY` apart by exactly what the gate's own arithmetic gives"
+          },
+          "budget": {
+            "quantity": "the momentum of a level face after a beat, against the gate's own whole-number shares from the state before it; every other array and account against the older module's for the same beat",
+            "agrees_with": "the gate's arithmetic of the rule, and engine/kernel/kernel_s5h.wasm from the same state",
+            "over": "four states with steam, ice, a vent and motion, at 7 and 9 composites a side, each beaten once at 1 and at 3 ticks"
+          },
+          "reads": [
+            "level"
+          ]
+        },
+        {
+          "id": "film_bar",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "the kernel's own water at 15 a side plays the page's Triple point to 60 s with nothing refused, no read off the sheet and no level face over 60 m/s"
+          },
+          "budget": {
+            "quantity": "the fastest level face of the page's Triple point of the kernel's own water at 15 composites a side, over 60 s, in m/s",
+            "bound": 60,
+            "unit": "absolute"
+          },
+          "reads": [
+            "film"
+          ]
+        },
+        {
+          "id": "one_tick_a_beat",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/TOW.md",
+            "quote": "FW3 the pick against single ticks in this module, S5h's scenes of part 2, root mean square"
+          },
+          "budget": {
+            "quantity": "the root mean square over the wet composites of the temperature at the picked beat less that of the same water moved by beats of one tick, in kelvin: the largest of seven stretches",
+            "bound": 0.3,
+            "unit": "absolute"
+          },
+          "reads": [
+            "picked"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S6a on S5h's fragments: the page's seven scenes from a pool with the page's start push, on published water's sheet and on the kernel's own to 1,000 MPa, at 15 and 18 composites a side, and its Triple point at 27; beats of 1 to 8 ticks as the kernel picks them; whole numbers for the ledgers and binary64 for the quotients; the runs of 2026-12-29 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+          },
+          "quote": "pins at 182 records of 42 scripts, 4,577 steps"
+        },
+        {
+          "gate": "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sums/gate",
+        "of": "reader",
+        "reader": "gate"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+          },
+          "quote": "the five summed from memory are 0 after each of 2,233 calls of the beat and at each of 181 records, 823 times with the box folded"
+        },
+        {
+          "gate": "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "level/own_shares",
+        "of": "reader",
+        "reader": "own_shares"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+          },
+          "quote": "every level face is the gate's to the unit, and all else is S5h's by bits"
+        },
+        {
+          "gate": "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "film/film_bar",
+        "of": "reader",
+        "reader": "film_bar"
+      },
+      "bound": {
+        "value": 26.8,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+          },
+          "quote": "the page's Triple point of the kernel's own water to 60 s: 26.8 m/s at most over 6,098 beats (bar 60), 0 amounts refused, 0 reads off the sheet, 0 guard acts, the ledgers 0"
+        },
+        {
+          "gate": "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "picked/one_tick_a_beat",
+        "of": "reader",
+        "reader": "one_tick_a_beat"
+      },
+      "bound": {
+        "value": 0.246,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S6A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+          },
+          "quote": "| boiling with steam on the floor, 61 to 81 s | 2.2 | 0.246, 0.62 | 2.34, 7.4 |"
+        },
+        {
+          "gate": "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants6a.mjs, one edit each, in the tow's shares, its masses, its quotients, its faces and its count of ticks; a fault is caught when a test that is green with no fault is red",
+      "planted": 8,
+      "caught": 8,
+      "evidence": [
+        {
+          "path": "engine/kernel/S6A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "72630d648e1b12992d2584b0d93048a7d25cac553830c268343d2e639e6c1505"
+          },
+          "quote": "`node plants6a.mjs --jobs 2`: 8 of 8 planted faults, and the module with no fault is green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "fastest_level_face_of_the_film_before": {
+      "value": 4682,
+      "unit": "m/s",
+      "source": {
+        "path": "engine/kernel/S6A_RESULTS.md",
+        "quote": "At 15 composites a side a level face reaches 4,682 m/s, 745 of 4,550 beats hold one over 60 m/s"
+      }
+    },
+    "fastest_level_face_of_the_scene_now": {
+      "value": 27.5,
+      "unit": "m/s",
+      "source": {
+        "path": "engine/kernel/S6A_RESULTS.md",
+        "quote": "The fastest level face of the same scene is 27.5 m/s in 90 s."
+      }
+    },
+    "the_older_beat_stops_at": {
+      "value": 45.0,
+      "unit": "s of the water",
+      "source": {
+        "path": "engine/kernel/S6A_RESULTS.md",
+        "quote": "at 45.0 s of the water the kernel refuses four amounts and stops"
+      }
+    },
+    "fastest_level_face_of_the_triple_point_27_a_side": {
+      "value": 59.9,
+      "unit": "m/s",
+      "source": {
+        "path": "engine/kernel/S6A_RESULTS.md",
+        "quote": "its fastest level face is 59.9 m/s"
+      }
+    }
+  },
+  "not_claimed": [
+    "That the slip is a law of water. How fast steam and denser water trade places inside a composite is a declared rule of thumb, and stays one.",
+    "That a film of water over ice runs at these speeds in nature. No measured speed is laid in or compared.",
+    "That upright faces over a thin film run slowly. They still reach 301 m/s in published water's Triple point; they carry no water there.",
+    "That a beat of any length is safe. A beat under 1/256 of a tick throws the pressures of the beat after it off, in S5h as here: that one divides what the pressure missed by the length of the beat before. The page's engine makes none under 1/64 of a tick.",
+    "Anything of a tick outside a beat: f_tick, f_ticks and f_settle keep the older flow's bits and tow nothing.",
+    "The other scenes at 27 composites a side. The Triple point alone is read there, for 45 s and 40 s, and freezing and then boiling in the kernel's own water."
+  ],
+  "owed": [
+    "The upright motion of what the slip moves, and the motion of what leaves through the lid.",
+    "A clock that goes by place, on this beat (engine/kernel/briefs/ROUNDS.md)."
+  ]
+}

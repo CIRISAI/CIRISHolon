@@ -1029,6 +1029,45 @@ cargo run -q --release -p holon-kernel-ref --example pin5h 2>/dev/null >/dev/nul
   && ok "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (pins5h.sha256; S5h 7 gates, the cost a quiet-machine run and red in four of its nine scenes)" \
   || no "the kernel, S5h: the committed kernel_s5h.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin5h; cd kernel; sha256sum -c pins5h.sha256; node gate5h.mjs --no-cost)"
 
+# S6a (2026-12-29, build mode; kernel/briefs/TOW.md): the tow. Steam rises and denser water sinks from one layer of
+# the cube's composites to the next, and their mass now takes its share of its layer's motion along. S5h's beat left
+# that motion behind, and a film of water over the ice ran to 4,682 m/s. A build, with no stake
+# (kernel/S6A_RESULTS.md; standard/registry/kernel.slip_tow.json). The referee's own tests are in the holon-kernel-ref
+# tests above. pin6a writes pins6a.json again; pins6a.sha256 holds it, the fragments and the module, kernel_s6a.wasm,
+# which kernel/build_s6a.sh builds: S5h's fragments with src_s6a/9h_beat5.wat in place of S5h's, 303,909 bytes, 1,449
+# pages. gate6a.mjs reads five tests: the records by bits, the ledgers from memory, the tow by the gate's own whole
+# numbers with all else S5h's by bits, the film of the page's Triple point, and six of S5h's own tests on this module.
+cargo run -q --release -p holon-kernel-ref --example pin6a 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins6a.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate6a.mjs --no-cost 2>/dev/null | grep -q '^S6a kernel gates: 5/5 (182 records)'); } \
+  && ok "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6a; cd kernel; sha256sum -c pins6a.sha256; node gate6a.mjs --no-cost)"
+
+# holon-splash-ref: the referee of kernel tier S8a (kernel/briefs/SPLASH.md). ZERO dependencies. RELEASE: the pins are the
+# release build's, and rough play throws worlds and calls by a die.
+n_hsr=$(cargo test -q --release -p holon-splash-ref -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_hsr:-0}" -gt 0 ] \
+  && ok "holon-splash-ref reaches $n_hsr tests" \
+  || no "holon-splash-ref reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q --release -p holon-splash-ref 2>/dev/null >/dev/null \
+  && ok "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted" \
+  || no "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted"
+
+# S8a (2026-12-29, build mode; kernel/briefs/SPLASH.md): the splash. Water at the size of a pool, as parcels on a grid of
+# cells 10 cm wide, with things that float, ice that breaks and melts, heat at one spot, a spout and a drain, and waves
+# that curl over. A build, with no stake (kernel/S8A_RESULTS.md; standard/registry/kernel.water_parcels.json). pin8a
+# writes pins8a.json again; pins8a.sha256 holds it, the scripts, the fragments and the module, kernel_s8a.wasm, which
+# kernel/build_s8a.sh builds from src_s8a/ alone: 107,911 bytes, 922 pages. gate8a.mjs reads eight tests: the regime, the
+# memory's map, the records by bits, each call by bits, the books from memory, that every number is one, a world begun
+# again, and the refusals. The cost is a quiet-machine run (--no-cost).
+cargo run -q --release -p holon-splash-ref --example pin8a 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins8a.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate8a.mjs --no-cost 2>/dev/null | grep -q '^S8a kernel gates: 8/8 (432 records)'); } \
+  && ok "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)" \
+  || no "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-splash-ref --example pin8a; cd kernel; sha256sum -c pins8a.sha256; node gate8a.mjs --no-cost)"
+
 # The sheet in counts (2026-12-26, build mode; kernel/briefs/COUNTED.md): the nuclei's counts heard at the places that
 # the sheet is made from, one free energy added for the fluid and one for ice, and the readings moved by their slopes.
 # No new kernel text and no new module: build_s5n.sh lays the count past a law's last page, and with no argument it
@@ -1287,6 +1326,20 @@ n_hdl=$(cargo test -q -p holon-draw-ladder -- --list 2>/dev/null | grep -c ': te
 cargo test -q -p holon-draw-ladder 2>/dev/null >/dev/null \
   && ok "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps" \
   || no "holon-draw-ladder: rungs tile the range, a pixel spans the same metres on every window, the hadron chain solves and steps"
+# holon-draw-fluid: the smooth picture of the water cube's water. RELEASE: a test draws forty leaning planes at three
+# sizes. Its module is committed in docs/water-cube/, so it is built again here and compared byte for byte.
+n_hdf=$(cargo test -q --release -p holon-draw-fluid -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_hdf:-0}" -gt 0 ] \
+  && ok "holon-draw-fluid reaches $n_hdf tests" \
+  || no "holon-draw-fluid reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q --release -p holon-draw-fluid 2>/dev/null >/dev/null \
+  && ok "holon-draw-fluid: an uneven engine plays evenly, a cell never leaves its two states, a leaning plane is drawn as that plane, a film's depth is bounded, the pictures on file come out by bits" \
+  || no "holon-draw-fluid: an uneven engine plays evenly, a cell never leaves its two states, a leaning plane is drawn as that plane, a film's depth is bounded, the pictures on file come out by bits"
+fluid_wasm=$(mktemp)
+sh crates/holon-draw-fluid/build-web.sh "$fluid_wasm" >/dev/null 2>&1 && cmp -s "$fluid_wasm" ../docs/water-cube/holon_draw_fluid.wasm \
+  && ok "holon-draw-fluid's committed module is what its source builds" \
+  || no "holon-draw-fluid's committed module is what its source builds (sh engine/crates/holon-draw-fluid/build-web.sh, then its size and digest in docs/water-cube/smooth.js)"
+rm -f "${fluid_wasm:?}"
 # The Holon Situation Language and the holon declaration it extends (standard/HSL-DRAFT.md, HOLON-DECL.md): the registry compiles; the engine's
 # ladder agrees with it in the name, unit, status and cuts of every rung and draws no rung that
 # is not declared, with the same marks, band, label and joins; every refusal of the vocabulary is
@@ -1777,15 +1830,18 @@ fi
 # or to air stops at the level its wider box of molecules asks for. The check asks its engine in one message
 # for exactly the seconds left to each moment, so a run ends at the engine's first tick at or past it and
 # reads the same cells at every run.
-# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s5h.wasm. smoke-waters.mjs, which
+# The page shows two waters, real water and the kernel's own, both on kernel/kernel_s6a.wasm. smoke-waters.mjs, which
 # smoke.mjs runs, reads that module and both sheets against their sources, forms waters.js again, reads the beats
 # against the single ticks, and reads the page's words and its side by side against waters.js. It walks the own water's
 # molecules on the page's copy of kernel/kernel_s5g.wasm: a box of the liquid and one of steam hold the cell's heat and
 # weight, and keep their energy with the bath off; every state the page shows is one that was run
 # (kernel/water_runs/page/own_runs.txt); and steam too thin for the module's box falls to the model with the page's
 # words. The air's pairs, solved from the electrons in an outside program and on trial, give the 72 places and the second
-# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). The planted faults
-# are kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
+# virials that came with them, and a box of air keeps its energy (kernel/water_runs/page/air.mjs). It plays every scene
+# of both waters from a pool that has the page's push, through all of its steps; presses Freeze and then Boil on one
+# cube, by the page's own functions; and reads the white on the water: froth never moves the water, by the kernel's
+# digest, a hard pull whitens most of the surface and the page's push none of it. The planted faults are
+# kernel/live5h/plants.mjs and air.mjs --plants, run by hand.
 #
 #     DEMONSTRATED FAILING CASES (t_smoke_plants.mjs beside the engine's sources; 85 in all): an element
 #     taken out of the page, one changed byte of the page's sheet, a clock put back into the drawer, a time
@@ -1832,6 +1888,19 @@ if command -v node >/dev/null 2>&1; then
          no "water cube page: its water is the kernel's flow module byte for byte and meets the referee's pins through the page's messages with the five ledgers at 0, its engine, its sheet and its copy of the kernel's clock are their sources', heat passes only through a held face, the picture has no clock, the zoom keeps the kernel's ledger and the ice's edge at every level, and its molecules start from the engine's cell inside what their runs checked"; }
 else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
+fi
+
+# THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8a.wasm, byte for
+# byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all twenty-seven
+# dares by rays and messages as a finger does, and then plays at random. It needs node alone. Where Playwright has a
+# browser it opens each world there too, and says so where there is none.
+if command -v node >/dev/null 2>&1; then
+  node ../docs/water-game/smoke.mjs >/dev/null 2>&1 \
+    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all twenty-seven dares met by scripted fingers" \
+    || { node ../docs/water-game/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all twenty-seven dares met by scripted fingers"; }
+else
+  no "water game page gate needs node, which is not on PATH (NOT skipped)"
 fi
 
 # The archive: root documents as they stood before a rewrite, never edited again.

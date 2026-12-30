@@ -1,0 +1,29 @@
+{
+  "name": "Throw it in",
+  "short_name": "Throw it in",
+  "description": "A phone game about water: throw a moon at the Earth, red-hot balls at ice, or a duck round a planet of water.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#eef1ea",
+  "theme_color": "#eef1ea",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -32,6 +32,9 @@ members = [
   # holon-draw-atoms: the 3D atoms scene through holon-draw instead of Bevy; depends on
   # holon-render, holon-chem and holon-draw only, so no graphics crate enters the workspace.
   "crates/holon-draw-atoms",
+  # holon-draw-fluid: the smooth picture of a fluid that an engine moves in cells (the water
+  # cube's page). ZERO dependencies, std only.
+  "crates/holon-draw-fluid",
   # holon-draw-ladder: one zoom from the vacuum to the universe; depends on holon-draw and
   # holon-draw-atoms only.
   "crates/holon-draw-ladder",
@@ -119,6 +122,9 @@ members = [
   # holon-kernel-ref: the Rust referee and pin writer for the hand-written WebAssembly kernel
   # (kernel/SPEC.md). Depends on holon-closure and holon-draw only, both zero-dependency.
   "crates/holon-kernel-ref",
+  # holon-splash-ref: the Rust referee of kernel tier S8a (kernel/briefs/SPLASH.md): water as parcels, with things
+  # that float, ice that breaks and heat in whole numbers. Zero dependencies, std only.
+  "crates/holon-splash-ref",
   # holon-kernel-cmp: the referee as a wasm cdylib, measured beside the hand-written kernel (K8).
   "crates/holon-kernel-cmp",
   # holon-matter: the molecular-dynamics core and the committed property table. std and

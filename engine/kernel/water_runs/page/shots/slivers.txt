@@ -1,0 +1,48 @@
+own water, drag: a tick is 13.72 ms; with no short beat 170.7 atm at most
+  1/2^1 tick  0.105 K apart, 1.377 atm root mean square, 170.7 atm at most, 0 reads off the table, 0 refused
+  1/2^2 tick  0.037 K apart, 0.536 atm root mean square, 170.6 atm at most, 0 reads off the table, 0 refused
+  1/2^4 tick  0.027 K apart, 0.321 atm root mean square, 170.6 atm at most, 0 reads off the table, 0 refused
+  1/2^6 tick  0.012 K apart, 0.043 atm root mean square, 170.7 atm at most, 0 reads off the table, 0 refused
+  1/2^8 tick  0.052 K apart, 0.030 atm root mean square, 170.7 atm at most, 0 reads off the table, 0 refused
+  1/2^10 tick 0.211 K apart, 0.149 atm root mean square, 170.7 atm at most, 0 reads off the table, 0 refused
+  1/2^12 tick 0.889 K apart, 0.703 atm root mean square, 170.7 atm at most, 0 reads off the table, 0 refused
+  1/2^14 tick 3.334 K apart, 1.767 atm root mean square, 194.2 atm at most, 0 reads off the table, 0 refused
+  1/2^16 tick 14.350 K apart, 3.731 atm root mean square, 774.1 atm at most, 0 reads off the table, 0 refused
+  1/2^20 tick 81.404 K apart, 32.681 atm root mean square, 5625.1 atm at most, 195 reads off the table, 0 refused
+  1/2^30 tick 299.325 K apart, 350.105 atm root mean square, 9427.3 atm at most, 10165 reads off the table, 0 refused
+own water, still: a tick is 14.24 ms; with no short beat 98.6 atm at most
+  1/2^1 tick  0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^2 tick  0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^4 tick  0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^6 tick  0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^8 tick  0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^10 tick 0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^12 tick 0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^14 tick 0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^16 tick 0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^20 tick 0.000 K apart, 0.000 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+  1/2^30 tick 0.143 K apart, 0.072 atm root mean square, 98.6 atm at most, 0 reads off the table, 0 refused
+real water, drag: a tick is 14.07 ms; with no short beat 169.5 atm at most
+  1/2^1 tick  0.094 K apart, 1.417 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^2 tick  0.017 K apart, 0.417 atm root mean square, 169.4 atm at most, 0 reads off the table, 0 refused
+  1/2^4 tick  0.021 K apart, 0.458 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^6 tick  0.001 K apart, 0.019 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^8 tick  0.003 K apart, 0.005 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^10 tick 0.014 K apart, 0.003 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^12 tick 0.055 K apart, 0.010 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^14 tick 0.235 K apart, 0.241 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^16 tick 0.906 K apart, 0.219 atm root mean square, 169.5 atm at most, 0 reads off the table, 0 refused
+  1/2^20 tick 14.382 K apart, 2.600 atm root mean square, 260.5 atm at most, 0 reads off the table, 0 refused
+  1/2^30 tick 498.369 K apart, 262.797 atm root mean square, 10763.3 atm at most, 3015 reads off the table, 0 refused
+real water, still: a tick is 14.47 ms; with no short beat 96.9 atm at most
+  1/2^1 tick  0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^2 tick  0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^4 tick  0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^6 tick  0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^8 tick  0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^10 tick 0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^12 tick 0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^14 tick 0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^16 tick 0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^20 tick 0.000 K apart, 0.000 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused
+  1/2^30 tick 0.099 K apart, 0.027 atm root mean square, 96.9 atm at most, 0 reads off the table, 0 refused

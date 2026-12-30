@@ -1,0 +1,77 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.tow.bits",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:52:20+00:00",
+ "says": "kernel_s6a.wasm equals its Rust referee by bits at 182 call records of 42 scripts. The gate of kernel_s6a.wasm reads 5 of 5 tests green.",
+ "about": {
+  "what": "instrument",
+  "name": "kernel_s6a.wasm against its Rust referee"
+ },
+ "when": "The module is hand-written WebAssembly text and the referee is Rust, and they share no code. The comparison covers the calls of the scripts and no other call. It is a comparison of bits and not a proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/S6A_RESULTS.md"
+   },
+   "how": "the record of the gate's reading and of the planted faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/kernel_s6a.wasm"
+   },
+   "how": "the module that was read"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "db8d8c11b4b098c54c83c5389817a8b41f029d6e809ba7cf89ae58812d02cd22"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/pins6a.json"
+   },
+   "how": "what the referee computes at every record"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.tow.plants"
+   }
+  }
+ ],
+ "wrong_if": "engine/kernel/gate6a.mjs, run again on these bytes, reads another count of green tests.",
+ "numbers": [
+  {
+   "name": "call records equal by bits",
+   "value": "182",
+   "unit": "records",
+   "out_of": "182"
+  },
+  {
+   "name": "tests green",
+   "value": "5",
+   "unit": "tests",
+   "out_of": "5"
+  }
+ ],
+ "native": {
+  "id": "gate6a.mjs",
+  "label": "bits"
+ }
+}

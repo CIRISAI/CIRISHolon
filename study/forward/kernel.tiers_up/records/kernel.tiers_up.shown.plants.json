@@ -1,0 +1,97 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.shown.plants",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T01:44:13+00:00",
+ "says": "The check of the water cube page's two waters catches 52 of the 52 faults planted in them. The faults are laid in the waters' tables, in the module that draws the picture, in the page's engine and in the page.",
+ "about": {
+  "what": "instrument",
+  "name": "the planted faults of the water cube page's two waters, its falls and its smooth picture"
+ },
+ "when": "Each fault is laid into a copy of the page, and it is caught when the line that is named with it reads red, or any line where none is named. The count speaks of the listed faults and of no other. No fault is planted in the check that runs in a browser. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "ab0245049d5cc71db1db8be66f35c85b15e28f9ba4faa25a8dd023cede5d49f2"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/PAGE_RESULTS.md"
+   },
+   "how": "the record of the page as it stands"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "3e8c034a27f5d4cc4276db7a0c16b717fce5a0767151e6fffd11db530af3d73b"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/live5h/plants.mjs"
+   },
+   "how": "the faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "42f38cf125440105f8230db2016d389f0c2f60ece24dd2ff281e365288e2f8ff"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/water_runs/page/shots/plants.txt"
+   },
+   "how": "the log of a run"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "f038ac4c392f42efbcdb0ab62a20e84b4dcb0ff7ae1df059fb36a58df60016ee"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a engine/kernel/water_runs/page/shots/plants_w7.txt"
+   },
+   "how": "the log of the molecules' faults"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1a54a0f5009cf630b747217605d3e01ae3d0a874bb45dde8eee6f218481d4fc9"
+    },
+    "at": "CIRISAI/CIRISHolon 1d791bc434e0a79b08922978d6dbb4a9b368724a docs/water-cube/smoke-waters.mjs"
+   },
+   "how": "the check"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "5d710693d8c71ea23a8bea0c96012fe1d5efad2b7fbae36ed81f747c7b3e35aa"
+    },
+    "at": "study/forward/kernel.tiers_up/evidence/shown_read.json"
+   },
+   "how": "this maker's own reading of the page's files and logs"
+  }
+ ],
+ "wrong_if": "engine/kernel/live5h/plants.mjs, run again, leaves one of the caught faults green.",
+ "numbers": [
+  {
+   "name": "faults caught",
+   "value": "52",
+   "unit": "faults",
+   "out_of": "52"
+  }
+ ],
+ "native": {
+  "id": "live5h/plants.mjs"
+ }
+}

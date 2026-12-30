@@ -10,6 +10,8 @@
 //! S5h (`engine/kernel/briefs/CELLS.md`, brief 24, B2) reads this flow from the outside, in `beat5.rs`: the read
 //! leaves the square of the sound's speed in `c2`, conduction's cap is `f_cap`, an eighth outside a beat, the
 //! scratch is laid by a function of its own, and the passes are open to the beat. No bit of a tick turns on it.
+//! S6a (`engine/kernel/briefs/TOW.md`, brief 46, T1) asks the exchange for the gross masses that it moves up and down
+//! a layer: `gross`, kept where a beat lays one and none elsewhere. No bit of a tick turns on it either.
 
 use super::phase::{fin, Phases};
 
@@ -160,6 +162,15 @@ pub(super) struct Scratch {
     pub(super) st0: Vec<u8>,
 }
 
+/// The gross masses that a beat's exchanges move from each composite to the one over it (`U`) and to the one under it
+/// (`W`), in units of `M`: the steam that rises and the light phase go up, the heavy phase goes down. What leaves
+/// through the lid counts in neither.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Gross {
+    pub up: Vec<i64>,
+    pub down: Vec<i64>,
+}
+
 /// The flow on its own reader.
 pub struct Flow {
     pub ph: Phases,
@@ -248,6 +259,8 @@ pub struct Flow {
     /// of conduction gives it.
     pub c2: Vec<f64>,
     pub f_cap: f64,
+    /// S6a: the masses that the exchanges move, summed while a record of them is laid here.
+    pub gross: Option<Gross>,
     pub(super) s: Scratch,
     /// The referee's planted faults (`tests/kernel5f_ref.rs`): 0 none; 1 a full composite found empty books
     /// nothing; 2 the sideways carry of z momentum rounds its fourth part on its own; 3 a thin face's velocity is
@@ -340,6 +353,7 @@ impl Flow {
             handed: true,
             c2: Vec::new(),
             f_cap: LIM,
+            gross: None,
             s: Scratch::default(),
             plant: 0,
         }
@@ -1414,6 +1428,9 @@ impl Flow {
                             self.m[a] = self.m[a].wrapping_add(dmi);
                             self.e[b] = self.e[b].wrapping_sub(de);
                             self.e[a] = self.e[a].wrapping_add(de);
+                            if let Some(g) = &mut self.gross {
+                                g.up[b] = g.up[b].wrapping_add(dmi);
+                            }
                         } else if self.lid == 1 && self.has_ret {
                             let dr = n!(self, dmr * (self.h_ret + self.ks[b] + self.gz[kb]) * S18);
                             self.e[b] = self.e[b].wrapping_add(dr.wrapping_sub(de));
@@ -1454,6 +1471,10 @@ impl Flow {
             self.m[a] = self.m[a].wrapping_add(mu.wrapping_sub(md));
             self.e[b] = self.e[b].wrapping_add(ed.wrapping_sub(eu));
             self.e[a] = self.e[a].wrapping_add(eu.wrapping_sub(ed));
+            if let Some(g) = &mut self.gross {
+                g.up[b] = g.up[b].wrapping_add(mu);
+                g.down[a] = g.down[a].wrapping_add(md);
+            }
         }
     }
 

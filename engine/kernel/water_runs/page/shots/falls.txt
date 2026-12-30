@@ -1,0 +1,6 @@
+the kernel's own ice at 205 K under 691 atm; at rest it weighs 927.6 kg/m3 there; the walks behind its table read up to 213 MPa
+the check's fall, the page's table (to 1000 MPa), 1 g, 9 a side, 24 s: 100.0% ice, the heaviest cell 932 kg/m3, 124 MPa at most, 0 reads off the table
+the check's fall, the page's table (to 1000 MPa), 3 g, 9 a side, 24 s: 100.0% ice, the heaviest cell 932 kg/m3, 132 MPa at most, 0 reads off the table
+the check's fall, the run's sheet (to 100 MPa), 1 g, 9 a side, 24 s: 100.0% ice, the heaviest cell 6194 kg/m3, 87 MPa at most, 5747 reads off the table
+the check's fall, the run's sheet (to 100 MPa), 3 g, 9 a side, 24 s: 100.0% ice, the heaviest cell 12880 kg/m3, 99 MPa at most, 43100 reads off the table
+the hardest falls, the page's table, 3 g, 15 a side, 200 s: 100.0% ice, the heaviest cell 953 kg/m3, 300 MPa at most (at 198 s), 124 reads off the table (124 traced), 124 of them in cells that hold under 1 kg/m3, the fullest 0.23, none of them pressed past 70 MPa; ledgers 0 0 0 0 0, refused 0

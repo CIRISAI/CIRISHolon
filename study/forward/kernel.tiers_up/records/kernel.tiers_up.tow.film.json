@@ -1,0 +1,104 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.tiers_up.tow.film",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T04:52:20+00:00",
+ "says": "In the water cube page's Triple point scene a film of the kernel's own water stays under 28 m/s for 90 s, because what slips from one layer to the next now takes its motion along. Without that rule the film reached 4,682 m/s and the kernel refused its numbers at 45.0 s.",
+ "about": {
+  "what": "model",
+  "name": "a film of water over the ice of the kernel's own water, in the scene of the triple point"
+ },
+ "when": "15 cells a side, from a fresh pool with the page's start push. Steam rises and denser water sinks between two layers by a declared rule of thumb. The older module moved their mass and heat and left their motion behind, so a film that drained sped up. The new rule adds no number: each layer's motion is shared out by the mass that comes and goes, in whole numbers, and the ledgers stay 0. The gate plays the scene to 60 s on both modules. No measured speed of a film is compared. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "6f537599fcd66bb190f27a88d19523a056903ad37d1f7420822f5bd2592414e4"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/S6A_RESULTS.md"
+   },
+   "how": "the record of the scenes and of the gate"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "1baa67423c55927f4593e35ca5f1140df796f55a84159e509980231db78da3ed"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/gate6a.mjs"
+   },
+   "how": "the gate, which plays the scene on both modules"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "cac89aad62f9e8c34e544490abb9f63660d13edb49b55e82e8cf3548c9c5f0f0"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/kernel_s6a.wasm"
+   },
+   "how": "the module that ran"
+  },
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f"
+    },
+    "at": "CIRISAI/CIRISHolon 1ee395545dcd7410ceb3cab8b659e74834d8d010 engine/kernel/kernel_s5h.wasm"
+   },
+   "how": "the module before it"
+  },
+  {
+   "role": "control",
+   "ref": {
+    "record": "kernel.tiers_up.tow.bits"
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.tiers_up.kept.water"
+   },
+   "how": "the sheet of the kernel's own water"
+  }
+ ],
+ "wrong_if": "engine/kernel/gate6a.mjs, run again on these bytes, finds a level face over 60 m/s in that scene, an amount that the kernel refuses, or a ledger that is not 0.",
+ "numbers": [
+  {
+   "name": "the fastest level face, now",
+   "value": "27.5",
+   "unit": "m/s"
+  },
+  {
+   "name": "the fastest level face, before",
+   "value": "4682",
+   "unit": "m/s"
+  },
+  {
+   "name": "the older module stopped at",
+   "value": "45.0",
+   "unit": "s"
+  },
+  {
+   "name": "beats of the older module over 60 m/s",
+   "value": "745",
+   "unit": "beats",
+   "out_of": "4550"
+  }
+ ],
+ "native": {
+  "id": "TOW.md, T1",
+  "label": "the tow"
+ }
+}

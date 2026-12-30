@@ -41,7 +41,7 @@ counterexample, an earlier proof we missed, or a replay on another machine.
 | **[For scientists](https://cirisai.github.io/CIRISHolon/ladder/scientists.html)** | Three layers, firmest first: what is exact or reproduced, what is new and quick to check, the proposal and its open questions; every record and its code. |
 | **[The predictions](https://cirisai.github.io/CIRISHolon/ladder/predictions.html)** | Sixteen predictions, who can check each, and its number. |
 | **[For the spiritual](https://cirisai.github.io/CIRISHolon/ladder/spiritual.html)** | What the frame says and leaves alone, the old words it shares, and the lead's own belief. |
-| **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the unified stage. |
+| **[All live pages](https://cirisai.github.io/CIRISHolon/)** | The workbench, the atom viewers, the water cube, the water game, the unified stage. |
 
 AI-assisted research directed by Eric Moore, a non-physicist. Claude Fable 5.2 and other models
 helped draft and check the work. M. Drake Stapleton [rebuilt an earlier version](https://github.com/CIRISAI/CIRISHolon/issues/138)
@@ -292,12 +292,13 @@ node docs/workbench/smoke.mjs
   `engine/kernel/S5E_RESULTS.md`). The page prints the two side by side. Under 1 atm the own
   water's ice melts at 269 K against 273 and its liquid boils at 374 K against 373. Near 300 K
   it swells by 62% too much as it warms. One kernel module moves both waters
-  (`engine/kernel/kernel_s5h.wasm`, byte for byte; `BUILD_MODE.md` §10): mass, momentum and heat
+  (`engine/kernel/kernel_s6a.wasm`, byte for byte; `BUILD_MODE.md` §10): mass, momentum and heat
   move between cells as whole numbers, with five ledgers that read 0. The page's engine is read
   against the engine on single ticks beside it, which gives the referee's pinned states by bits
   through the page's own controls (`engine/kernel/PAGE_RESULTS.md`). Heat enters and leaves only
   through the cube's six faces, each held at a set temperature or closed. The picture draws what
-  the engine holds and adds no effect of its own. The zoom runs from the whole cube to the
+  the engine holds. It is white where drops, bubbles and froth throw light back. The page works
+  out the froth alone, from the engine's speeds. The zoom runs from the whole cube to the
   molecules with no cut: the cube's engine drawn closer down to 58 m; then the kernel's clock
   module (`engine/kernel/kernel_s5t.wasm`), begun from the cube's cells by the page's own rule
   and placed one level finer up to 19 times, each level showing 9 times less time a second; then
@@ -312,6 +313,17 @@ node docs/workbench/smoke.mjs
   a result of a walk, and the zoom's hand-downs are the page's own rule: the page is an
   engineering artifact, not a certified tier. The 64³ GPU fluid the page ran on before is in
   `docs/holon-draw/`. Details are in `STANCE.md`, "Engineering artifacts".
+- **The water game** (`docs/water-game/`): "Throw it in", a phone game on water at the size of a
+  pool and at the size of a planet. There are seven worlds: a planet of water, the Earth, Mars,
+  an ice moon, an ice garden, a pool and a breaking wave. You throw things from cork to gold, as
+  cold as liquid nitrogen or as hot as their stuff can bear, and you draw with a freezing wand, a
+  torch, a tap and a sponge. Things float as deep as their weight says, ice breaks and melts,
+  red-hot metal boils the water, and waves curl over. At the Earth, at Mars and at the ice moon
+  you throw moons and black holes. The three have the real ones' size, mass and pull; what a moon
+  does to them are simple rules of the page. The kernel moves the water (`engine/kernel/kernel_s8a.wasm`, byte for byte;
+  `engine/kernel/S8A_RESULTS.md`). A switch changes real water for the kernel's own, with its
+  own freezing and boiling points. Heat runs faster than in a real pool. The flow is a model the
+  project declares, not a result of a walk.
 
 ## License and ethical use
 

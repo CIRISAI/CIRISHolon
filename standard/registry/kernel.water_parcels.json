@@ -1,0 +1,359 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.water_parcels",
+  "name": "water at the size of a pool, in parcels that carry things, break, freeze and boil",
+  "plain": "Water in cells 10 cm wide, a sixtieth of a second a step: a pool, a tank, or a globe held by its own pull. It is parcels that move over a grid, and the grid's pressure keeps the water's volume. Things of any weight float, sink, stand in the way and push the water as it pushes them. Ice is pieces of frozen parcels: it floats, breaks under a hard blow, melts, and freezes on where a cold wand touches. A red-hot ball boils the water round it, behind a film of steam when it is hot enough. Water is poured in and let out, waves curl over and break, and froth makes the water lighter. The module is written by hand and gives the Rust referee's bits. A pool of 45,000 parcels takes 2.67 ms a step on one core at rest, and 4.32 ms with fifteen red-hot balls in it. The flow is a model the project declares, not a result of the walk.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to 98,304 parcels of water, ice and steam, each with a place, a speed, a kind, a heat in whole numbers and a label; up to 24 things and 39 pieces of ice with place, turn, speed, spin and heat; the grid of up to 196,608 cells; the books and the die",
+    "unit_log10_m": -1
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s8a.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_flow",
+      "relation": "context"
+    },
+    {
+      "id": "kernel.water_phases",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S8A_RESULTS.md",
+      "quote": "The 46 scripts of the pins, 432 records and 420 steps made call by call agree to the bit"
+    },
+    {
+      "path": "engine/kernel/S8A_RESULTS.md",
+      "quote": "balls and crates of 0.24 to 0.917 of water's weight lie within 0.27 cell of Archimedes' depth"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call gives, and at each record the counts, the parcels, the movers, the cells' heat, the books, the die and what the picture reads"
+    },
+    {
+      "id": "sums",
+      "reads": "the heat and the parcels, summed by the gate from the kernel's memory"
+    },
+    {
+      "id": "depth",
+      "reads": "how deep a ball or a crate lies in a still pool, against the depth its weight asks"
+    },
+    {
+      "id": "time",
+      "reads": "one core's time for a step of the game's pool"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "in 46 scripts every number that a call gives, every record and every digest is the referee's"
+          },
+          "budget": {
+            "quantity": "a call's number, the counts, the parcels, the movers, the books, the die and what the picture reads, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins8a.json, by holon-splash-ref's examples/pin8a.rs)",
+            "over": "every record of 46 scripts: 432 records, and 420 steps made call by call"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "sums/gate",
+      "readers": [
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "at every record the gate's own sums of heat and parcels, in its own whole numbers from memory, close to 0 against the books"
+          },
+          "budget": {
+            "quantity": "the heat and the parcels that are there, summed from memory, less what the books say came and went",
+            "agrees_with": "0, what books with nothing lost read",
+            "over": "every record of 46 scripts"
+          },
+          "reads": [
+            "sums"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "depth/archimedes",
+      "readers": [
+        {
+          "id": "archimedes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "things lie within 0.4 cell of Archimedes' depth"
+          },
+          "budget": {
+            "quantity": "how far a floating ball's or crate's depth stands from the depth that Archimedes gives, in cells of 0.1 m: the largest of eight",
+            "bound": 0.4,
+            "unit": "cells"
+          },
+          "reads": [
+            "depth"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "time/clock",
+      "readers": [
+        {
+          "id": "clock",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "takes 6 ms a step or less, on one core of this machine with nothing beside it"
+          },
+          "budget": {
+            "quantity": "one core's time for a step of the game's pool, 45,000 parcels",
+            "bound": 0.006,
+            "unit": "seconds"
+          },
+          "reads": [
+            "time"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "in 46 scripts every number that a call gives, every record and every digest is the referee's"
+          },
+          "budget": {
+            "quantity": "a call's number, the counts, the parcels, the movers, the books, the die and what the picture reads, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins8a.json, by holon-splash-ref's examples/pin8a.rs)",
+            "over": "every record of 46 scripts: 432 records, and 420 steps made call by call"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gate",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "at every record the gate's own sums of heat and parcels, in its own whole numbers from memory, close to 0 against the books"
+          },
+          "budget": {
+            "quantity": "the heat and the parcels that are there, summed from memory, less what the books say came and went",
+            "agrees_with": "0, what books with nothing lost read",
+            "over": "every record of 46 scripts"
+          },
+          "reads": [
+            "sums"
+          ]
+        },
+        {
+          "id": "archimedes",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "things lie within 0.4 cell of Archimedes' depth"
+          },
+          "budget": {
+            "quantity": "how far a floating ball's or crate's depth stands from the depth that Archimedes gives, in cells of 0.1 m: the largest of eight",
+            "bound": 0.4,
+            "unit": "cells"
+          },
+          "reads": [
+            "depth"
+          ]
+        },
+        {
+          "id": "clock",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/SPLASH.md",
+            "quote": "takes 6 ms a step or less, on one core of this machine with nothing beside it"
+          },
+          "budget": {
+            "quantity": "one core's time for a step of the game's pool, 45,000 parcels",
+            "bound": 0.006,
+            "unit": "seconds"
+          },
+          "reads": [
+            "time"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "Cells of 0.1 m, steps of 1/60 s, 4 or 8 parcels a cell, grids of 8 to 128 cells a side; water between freezing and boiling at one atmosphere, on real water's numbers and on the kernel's own; the pull even at 9.8 m/s² or to a centre; binary32 for motion and 64-bit whole numbers for heat; the runs of 2026-12-29 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S8A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+          },
+          "quote": "The 46 scripts of the pins, 432 records and 420 steps made call by call agree to the bit"
+        },
+        {
+          "gate": "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "sums/gate",
+        "of": "reader",
+        "reader": "gate"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S8A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+          },
+          "quote": "`node gate8a.mjs --no-cost` reads 8 of 8: 432 records of 46 scripts."
+        },
+        {
+          "gate": "the kernel, S8a: the committed kernel_s8a.wasm meets the referee's pins (pins8a.sha256; S8a 8 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "depth/archimedes",
+        "of": "reader",
+        "reader": "archimedes"
+      },
+      "bound": {
+        "value": 0.27,
+        "unit": "cells"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S8A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+          },
+          "quote": "balls and crates of 0.24 to 0.917 of water's weight lie within 0.27 cell of Archimedes' depth"
+        },
+        {
+          "gate": "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "time/clock",
+        "of": "reader",
+        "reader": "clock"
+      },
+      "bound": {
+        "value": 0.00267,
+        "unit": "seconds"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S8A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+          },
+          "quote": "A pool of 45,000 parcels with a boat, a raft, a ring and a duck takes 2.67 ms a step on one core"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants8a.mjs, one edit each, in the module's text: its regime, its map, its calls, its books, its refusals; a fault is caught when a test that is green with no fault is red",
+      "planted": 150,
+      "caught": 150,
+      "evidence": [
+        {
+          "path": "engine/kernel/S8A_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+          },
+          "quote": "`node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green."
+        }
+      ]
+    }
+  ],
+  "not_claimed": [
+    "That a pool moves as real water does, to a number not named in the results.",
+    "That the flow follows from the walk. It is a declared model.",
+    "That heat runs at its real pace. It runs faster, by the factors of the brief's part 2.",
+    "Drops smaller than a parcel, the air, and the bending of ice.",
+    "That a phone keeps real time. No phone has been read."
+  ],
+  "owed": [
+    "A step's time on a phone.",
+    "Any checked relation between this flow and the flow of the water cube (kernel.water_flow)."
+  ]
+}

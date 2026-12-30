@@ -1,0 +1,6 @@
+before, 5: times real, over each tenth of a second: least 3.5, a tenth under 4.0, half 4.4, a tenth over 6.4, most 7.1; one picture stands 67 ms at most, and the next is 0.26 s of the water on at most
+before, 20: times real, over each tenth of a second: least 6.1, a tenth under 7.8, half 11.7, a tenth over 23.9, most 57.3; one picture stands 50 ms at most, and the next is 2.95 s of the water on at most
+before, max: times real, over each tenth of a second: least 5.9, a tenth under 8.2, half 10.2, a tenth over 12.2, most 33.0; one picture stands 50 ms at most, and the next is 1.96 s of the water on at most
+now, 5: times real, over each tenth of a second: least 5.0, a tenth under 5.0, half 5.0, a tenth over 5.0, most 5.0; one picture stands 17 ms at most, and the next is 0.08 s of the water on at most
+now, 20: times real, over each tenth of a second: least 12.1, a tenth under 14.4, half 17.8, a tenth over 19.8, most 19.9; one picture stands 17 ms at most, and the next is 0.33 s of the water on at most
+now, max: times real, over each tenth of a second: least 9.6, a tenth under 12.4, half 16.0, a tenth over 17.1, most 17.7; one picture stands 17 ms at most, and the next is 0.31 s of the water on at most

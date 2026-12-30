@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Throw it in</title>
+<meta name="description" content="Throw a moon at the Earth, red-hot balls at ice, or a duck round a planet of water.">
+<link rel="canonical" href="https://cirisai.github.io/CIRISHolon/water-game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Throw it in">
+<meta property="og:description" content="Throw a moon at the Earth, red-hot balls at ice, or a duck round a planet of water.">
+<meta property="og:url" content="https://cirisai.github.io/CIRISHolon/water-game/">
+<meta property="og:image" content="https://cirisai.github.io/CIRISHolon/water-game/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Earth in space, hit by a moon: a fire on the coast of South America, a white ring in the clouds, and the sea and glowing rocks thrown far out. A second moon flies beside it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cirisai.github.io/CIRISHolon/water-game/share.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1ea">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face { font-family: Rubik; src: url(rubik.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --tile: #fbfcf8; --edge: #eef1ea; --grout: #c3d0cc; --ink: #14363d; --soft: #4d686c; --float: #d8412a; --lane: #0f7f8c; --safe: env(safe-area-inset-bottom, 0px); color-scheme: only light; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overscroll-behavior: none; }
+body { overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; background: #1b2230; color: var(--ink); font: 500 16px/1.4 Rubik, ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; touch-action: manipulation; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--float); outline-offset: 2px; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#view:focus-visible { outline-offset: -4px; }
+
+/* glazed tile, as round a swimming pool */
+.glaze { background: var(--tile); border-radius: 10px; box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 0 #d9e2dd, 0 1px 3px #0b1e2440; }
+#top { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); display: flex; gap: 8px; pointer-events: none; }
+#top > * { pointer-events: auto; }
+#where { min-width: 0; height: 44px; padding: 0 12px 0 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+#where svg { flex: none; width: 12px; }
+#name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.key { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+.key svg { width: 22px; }
+.gap { flex: 1; pointer-events: none !important; }
+#dare { position: fixed; top: calc(62px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); max-width: calc(100vw - 32px); min-height: 44px; padding: 6px 14px 6px 10px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; line-height: 1.25; }
+#dareBar { --p: 0; flex: none; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(closest-side, var(--tile) 62%, #0000 64%), conic-gradient(var(--lane) calc(var(--p) * 1turn), var(--grout) 0); }
+
+#tools { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); display: grid; gap: 6px; }
+#acts { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); display: grid; gap: 10px; justify-items: end; }
+#tools, #acts { bottom: calc(var(--tray, 178px) + 12px); }
+.tile { flex: none; width: 60px; height: 60px; border-radius: 10px; background: var(--tile); box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 0 #d9e2dd; display: grid; place-items: center; scroll-snap-align: center; }
+.tile canvas { width: 54px; height: 54px; pointer-events: none; }
+#tools .tile { width: 54px; height: 54px; box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 0 #d9e2dd, 0 1px 3px #0b1e2440; }
+#tools .tile canvas { width: 48px; height: 48px; }
+.tile[aria-checked=true], #tools .tile[aria-checked=true] { box-shadow: inset 0 0 0 3px var(--float); }
+/* floats of a lane rope */
+.float { width: 62px; height: 62px; border-radius: 50%; background: var(--tile); font-weight: 700; font-size: 15px; box-shadow: inset 0 0 0 5px var(--tile), inset 0 0 0 7px var(--grout), 0 2px 4px #0b1e2455; }
+.float:active { transform: translateY(1px); }
+#wave { --p: 0; touch-action: none; background: radial-gradient(closest-side, var(--float) 82%, #0000 84%), conic-gradient(#fff calc(var(--p) * 1turn), #ffffff70 0); color: #fff; box-shadow: inset 0 0 0 3px var(--float), 0 2px 4px #0b1e2455; }
+#slow[aria-pressed=true] { background: var(--lane); color: #fff; box-shadow: inset 0 0 0 5px var(--lane), inset 0 0 0 7px #ffffff70, 0 2px 4px #0b1e2455; }
+
+#tray { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 0 calc(8px + var(--safe)); background: var(--edge); box-shadow: 0 -1px 0 #fff, 0 -3px 0 var(--grout), 0 -6px 18px #0b1e2430; }
+#tray > * { max-width: 920px; margin-inline: auto; } #tray > #tiles { width: fit-content; max-width: min(100%, 1180px); }
+#dial, #job { min-height: 101px; padding: 0 calc(16px + env(safe-area-inset-right, 0px)) 0 calc(16px + env(safe-area-inset-left, 0px)); }
+#dial { display: grid; grid-template: minmax(57px, auto) 44px / 1fr auto; column-gap: 12px; align-items: center; } /* room for two lines of words, so that nothing moves while the heat is turned */
+#dial h2, #job h2 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+#dial p, #job p { font-size: 14px; line-height: 1.3; color: var(--soft); }
+#hot { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+#job { align-content: center; }
+#job:not([hidden]) { display: grid; }
+#sizes { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--grout); }
+#sizes button { width: 44px; height: 44px; border-radius: 9px; display: grid; place-items: center; }
+#sizes button[aria-checked=true] { background: var(--tile); box-shadow: inset 0 1.5px 0 #fff, 0 1px 2px #0b1e2430; }
+#sizes i { border-radius: 50%; background: var(--soft); width: 10px; height: 10px; }
+#sizes button:nth-child(2) i { width: 16px; height: 16px; } #sizes button:nth-child(3) i { width: 24px; height: 24px; }
+#sizes button[aria-checked=true] i { background: var(--ink); }
+#heat { --top: 100%; grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; touch-action: pan-x; }
+#heat::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; border: 1px solid #0b1e2433; background: linear-gradient(90deg, #0000 var(--top), #eef1eacc 0), linear-gradient(90deg, #5aa6e6, #bfe3f5 16%, #f4f1e4 30%, #f3d3a0 44%, #b8351b 62%, #f2701c 80%, #fff3c4); background-origin: border-box; }
+#heat::-moz-range-track { height: 14px; border-radius: 7px; border: 1px solid #0b1e2433; background: linear-gradient(90deg, #0000 var(--top), #eef1eacc 0), linear-gradient(90deg, #5aa6e6, #bfe3f5 16%, #f4f1e4 30%, #f3d3a0 44%, #b8351b 62%, #f2701c 80%, #fff3c4); background-origin: border-box; }
+#heat::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -9px; border-radius: 50%; background: var(--tile); border: 3px solid var(--ink); }
+#heat::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--tile); border: 3px solid var(--ink); }
+#tiles { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 4px calc(16px + env(safe-area-inset-right, 0px)) 4px calc(16px + env(safe-area-inset-left, 0px)); touch-action: pan-x; }
+#tiles::-webkit-scrollbar { display: none; }
+
+#hint { position: fixed; left: 50%; bottom: calc(var(--tray, 178px) + 14px); transform: translateX(-50%); width: max-content; max-width: min(calc(100vw - 184px), 340px); text-align: center; font-size: 15px; line-height: 1.3; color: #fff; background: #06141aa6; padding: 5px 11px; border-radius: 10px; pointer-events: none; }
+#hint:empty { display: none; }
+#ring { --p: 0; position: fixed; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; background: conic-gradient(var(--float) calc(var(--p) * 1turn), #ffffff66 0); -webkit-mask: radial-gradient(closest-side, #0000 78%, #000 80%); mask: radial-gradient(closest-side, #0000 78%, #000 80%); pointer-events: none; }
+#toast { position: fixed; left: 50%; top: calc(114px + env(safe-area-inset-top, 0px)); transform: translate(-50%, 0); width: max-content; max-width: min(calc(100vw - 48px), 360px); padding: 12px 18px; background: var(--lane); color: #fff; border-radius: 12px; box-shadow: 0 3px 14px #06141a66; font-size: 17px; text-align: center; opacity: 0; pointer-events: none; }
+#toast i, #toast b, #toast span { display: block; } #toast i { font-style: normal; font-size: 15px; } #toast b { font-size: 20px; line-height: 1.25; } #toast span { margin-top: 4px; font-size: 16px; line-height: 1.35; }
+#toast.on { animation: rise 5.4s ease-out both; }
+@keyframes rise { 0% { opacity: 0; transform: translate(-50%, 14px); } 6%, 90% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
+
+dialog { margin: auto; inset: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); width: min(480px, calc(100vw - 32px)); max-height: calc(100% - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 16px; padding: 18px; background: var(--edge); color: var(--ink); }
+dialog::backdrop { background: #06141a99; }
+dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.shut { flex: none; }
+#worldList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--tile); border-radius: 12px; padding: 6px 6px 10px; text-align: left; box-shadow: inset 0 -2px 0 #d9e2dd; }
+.card[aria-current=true] { box-shadow: inset 0 0 0 3px var(--float); }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; background: #9fc4c8; }
+.card b, .card span { display: block; padding: 0 4px; } .card b { font-weight: 700; margin-top: 8px; } .card span { font-size: 14px; color: var(--soft); }
+#dareList { list-style: none; padding: 0; display: grid; gap: 8px; }
+#dareList li { --p: 0; padding: 12px 14px; background: var(--tile); border-radius: 12px; }
+#dareList b, #dareList span { display: block; } #dareList em { float: right; margin-left: 12px; font-style: normal; font-weight: 700; font-size: 15px; color: var(--lane); } #dareList b { font-weight: 700; } #dareList span { font-size: 15px; color: var(--soft); }
+#dareList i { display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--lane) calc(var(--p) * 100%), var(--grout) 0); }
+.row { display: grid; gap: 6px; margin-bottom: 14px; } .row h3 { font-size: 15px; font-weight: 700; }
+.pick { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--grout); } .pick button { flex: 1; min-height: 44px; padding: 4px 6px; border-radius: 9px; font-size: 15px; line-height: 1.2; } .pick button[aria-checked=true] { background: var(--tile); font-weight: 700; box-shadow: 0 1px 2px #0b1e2430; }
+#set section p { margin-bottom: 10px; font-weight: 400; } #set section h3 { font-size: 17px; margin: 18px 0 6px; } #set a { color: var(--lane); }
+
+#load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; background: var(--edge); }
+#load h1 { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+#load svg { width: 84px; }
+#load p { max-width: 34ch; color: var(--soft); overflow-wrap: anywhere; }
+#retry { min-height: 48px; margin-top: 8px; padding: 0 22px; font-size: 17px; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { #load:not(.bad) .bob { animation: bob 1.6s ease-in-out infinite; } @keyframes bob { 50% { transform: translateY(6px); } } }
+@media (prefers-reduced-motion: reduce) { #toast.on { animation-timing-function: step-end; } }
+
+/* a small screen: the tools in one row, so that they stay off the name and the dare */
+@media (max-height: 540px) and (max-width: 559px) { #tools { grid-auto-flow: column; gap: 4px; } #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } #acts { gap: 6px; } .float { width: 52px; height: 52px; font-size: 14px; } #hint { bottom: calc(var(--tray, 178px) + 68px); } }
+
+/* a desk: four worlds in a row, so that all are seen at once */
+@media (min-width: 860px) and (min-height: 600px) { #worlds { width: 860px; } #worldList { grid-template-columns: repeat(4, 1fr); } }
+
+/* a phone on its side: everything in one row at the bottom */
+@media (max-height: 520px) and (min-width: 560px) {
+  #worlds { width: min(720px, calc(100vw - 32px)); } #worldList { grid-template-columns: repeat(4, 1fr); }
+  #tray { display: grid; grid-template-columns: calc(330px + env(safe-area-inset-left, 0px)) 1fr; column-gap: 12px; align-items: center; padding-top: 4px; } #tiles { padding-left: 4px; } #tray > * { margin: 0; max-width: none; } #dial, #job { padding-right: 0; } #sizes { padding: 2px; }
+  #acts { grid-auto-flow: column; } #hint { left: calc(50% - 40px); max-width: calc(100vw - 420px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+  #dare { left: auto; right: calc(120px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); max-width: 300px; } #tools { grid-template-columns: 1fr 1fr; }
+  #toast { left: calc(100vw - 151px - env(safe-area-inset-right, 0px)); top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 270px; padding: 9px 14px; } #toast i, #toast span { font-size: 14px; } #toast b { font-size: 17px; }
+}
+@media (max-height: 700px) and (max-width: 559px) { #toast { top: calc(62px + env(safe-area-inset-top, 0px)); } }
+@media (max-height: 300px) and (min-width: 560px) { #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="application"></canvas>
+<div id="ring" hidden></div>
+<div id="top">
+  <button type="button" id="where" class="glaze" aria-haspopup="dialog"><span id="name">Water planet</span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></button>
+  <span class="gap"></span>
+  <button type="button" id="again" class="key glaze" aria-label="Start this world over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v5h5"/><path d="M5.6 10A7.5 7.5 0 1 1 4.5 14"/></svg></button>
+  <button type="button" id="more" class="key glaze" aria-label="Settings and how it works" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m6 0h1M4 17h1m6 0h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+</div>
+<button type="button" id="dare" class="glaze" aria-haspopup="dialog"><i id="dareBar"></i><span id="dareName"></span></button>
+<div id="tools" role="radiogroup" aria-label="Tools"></div>
+<div id="acts">
+  <button type="button" id="slow" class="float" aria-pressed="false">Slow</button>
+  <button type="button" id="five" class="float" aria-label="Drop five at once">Five</button>
+  <button type="button" id="wave" class="float" hidden>Wave</button>
+</div>
+<p id="hint" role="status"></p>
+<section id="tray" aria-label="What you throw">
+  <div id="dial">
+    <div><h2 id="what"></h2><p><span id="hot"></span> <span id="warm"></span></p></div>
+    <div id="sizes" role="radiogroup" aria-label="Size"></div>
+    <input id="heat" type="range" min="0" max="100" step="0.5" aria-label="How hot it is">
+  </div>
+  <div id="job" hidden><h2 id="jobName"></h2><p id="jobDoes"></p></div>
+  <div id="tiles" role="radiogroup" aria-label="Things to throw"></div>
+</section>
+<div id="toast" role="status"></div>
+
+<dialog id="worlds" aria-labelledby="worldsT"><header><h2 id="worldsT">Where to?</h2><button type="button" class="key glaze shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="worldList"></div></dialog>
+<dialog id="dares" aria-labelledby="dareWorld"><header><h2 id="dareWorld"></h2><button type="button" class="key glaze shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><ul id="dareList"></ul></dialog>
+<dialog id="set" aria-labelledby="setT"><header><h2 id="setT">Settings</h2><button type="button" class="key glaze shut" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="row"><h3 id="s1">Sound</h3><div class="pick" id="soundIs" role="radiogroup" aria-labelledby="s1"></div></div>
+  <div class="row"><h3 id="s2">Gravity</h3><div class="pick" id="gravityIs" role="radiogroup" aria-labelledby="s2"></div></div>
+  <div class="row"><h3 id="s3">Air</h3><div class="pick" id="airIs" role="radiogroup" aria-labelledby="s3"></div></div>
+  <div class="row" id="tilt" hidden><h3 id="s5">Tilt the phone and the water runs</h3><div class="pick" id="tiltIs" role="radiogroup" aria-labelledby="s5"></div><p id="tiltSays" role="status" hidden>Your phone did not allow it, so it stays off.</p></div>
+  <div class="row"><h3 id="s4">Water (starts the world over)</h3><div class="pick" id="waterIs" role="radiogroup" aria-labelledby="s4"></div></div>
+  <section>
+    <h3>How it works</h3>
+    <p>The water is tens of thousands of small drops on a grid of cells 10 cm wide. Sixty times a second a small program, the kernel, works out how the water pushes on itself and on everything you throw in. A thing floats when it is lighter than the water that would fit in its place.</p>
+    <p>Ice is frozen drops that hold on to each other. It breaks when it is hit hard enough. A red-hot ball hisses as it boils the water next to it. A skin of steam forms round it and keeps much of its heat in, so it goes dark slowly. When the steam lets go, the water cools it fast.</p>
+    <p>Where water freezes and boils is read from a table of real water. Above you can pick the kernel's own water instead. It is worked out from first steps and not measured, and it freezes at −5 °C and boils at 101 °C.</p>
+    <p>The Earth, Mars and the ice moon have their real size, mass and gravity. A cell of the grid is 400 km wide on the Earth, 226 km on Mars and 17 km on the ice moon, and a second of play is ten or twenty minutes there. Mountains are drawn far too high, so that you can see them.</p>
+    <p>A moon that hits leaves a hole as wide as the law of craters says, the one that scientists use. Holes, flashes, flying rocks and the jets of the ice moon follow simple rules of this page, beside the kernel. The maps are cut from pictures by NASA and the U.S. Geological Survey.</p>
+    <p>A red-hot ball cools about thirty times faster here than in a real pool, so nobody has to wait. How the water flows is a model we chose. It is not a result of the walk, the steps that the kernel's own water comes from.</p>
+    <p id="pace"></p>
+  </section>
+</dialog>
+<div id="load"><svg viewBox="0 0 84 72" aria-hidden="true"><g class="bob"><circle cx="42" cy="28" r="17" fill="#d8412a"/><path d="M25 28a17 17 0 0 1 34 0c-9 5-25 5-34 0Z" fill="#fbfcf8"/></g><path d="M4 46c8-7 15-7 22 0s15 7 22 0 15-7 22 0 8 5 10 4v18H4Z" fill="#0f7f8c"/></svg><h1>Throw it in</h1><p id="loadSays" role="alert">Filling it with water</p><button type="button" id="retry" class="glaze" hidden>Try again</button></div>
+<script>
+// a part of the game that never arrives says so here, since game.js can then say nothing. So does a browser that is too old
+// to read it: this part keeps to words that an old one knows
+(function () { var old = false, get = function (id) { return document.getElementById(id); }, again = function () { get("retry").hidden = false; }, say = function (words) { if (old || get("load").hidden) return; get("load").className = "bad"; get("loadSays").textContent = words; again(); }; get("retry").onclick = function () { location.reload(); }; setTimeout(again, 15000);
+  addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT") say("The game did not load. Look at the connection and try again."); }, true);
+  try { new Function("a", "a ??= a?.b"); } catch (e) { if (e instanceof SyntaxError) { say("This browser is too old for the water. An iPhone needs iOS 16.4 or newer. On another phone, update the browser."); old = true; } } })();
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

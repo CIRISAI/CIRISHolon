@@ -4,14 +4,22 @@
 // its ice melts and where it boils under 1 atm, its triple and its critical point, the ends of its sheet and of its
 // sliders. A new sheet gives new scenes with no edit here.
 //
-// Both cubes play at once, each from its own numbers: a step with `until` ends when that cube meets it. Every scene
-// but the plain water one starts both cubes from a fresh pool, so that they start alike. A fresh pool lies still, and
-// the kernel holds a still box as one slice.
+// Both cubes play at once, each from its own numbers: a step with `until` ends when that cube meets it.
 import { SCENES, stepDone } from "./cube-scenes.js";
 export { stepDone };
-// the scene that goes on from the state the cubes are in
-export const GOES_ON = "water";
-const ATM = 101325, K = (x) => `${Math.round(x)} K`, C = (x) => `${Math.round(x - 273.15)} °C`.replace("-", "−"), KC = (x) => `${K(x)} (${C(x)})`;
+const ATM = 101325;
+// Whether a scene goes on from the cubes as they stand. Plain water always does. The cold top and the hot plate do
+// while the air in both cubes is within a factor of two of 1 atm and both hold half of their water: a hot plate under
+// ice melts it and then boils it. Every other scene, and those two from a pressed, a thinned or an empty cube, starts
+// both cubes from a fresh pool, so that they start alike. cubes: the numbers of each cube, with its last picture.
+export const goesOn = (scene, cubes) => scene === "water" || ((scene === "freeze" || scene === "boil")
+  && cubes.every((c) => !!c && !c.failed && [c.p, c.pSet].every((p) => p > 0.5 * ATM && p < 2 * ATM) && c.left > 0.5));
+// The one small push that every fresh pool gets, in the page's units: 2.4 and 1.5 m/s2 for a moment, so that its
+// surface moves. A fresh pool is even to the bit, and an even pool stays even: the flow has nothing in it that could
+// begin to go to one side. Over a hot plate the steam then finds no way up through the water and stacks under it in
+// flat layers. No pool is that even.
+export const PUSH = [8, 5, 0];
+const K = (x) => `${Math.round(x)} K`, C = (x) => `${Math.round(x - 273.15)} °C`.replace("-", "−"), KC = (x) => `${K(x)} (${C(x)})`;
 // atmospheres in three figures, with commas
 const atm = (pa) => { const a = pa / ATM, d = a >= 100 ? 0 : a >= 1 ? 1 : Math.max(0, 2 - Math.floor(Math.log10(a))); return `${Number(a.toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: d })} atm`; };
 
@@ -32,7 +40,7 @@ export function ownScenes(W, R, real = SCENES) {
         : `The kernel's own water stays liquid here. Move the slider to ${K(W.tlo)}, its cold end, and a thin skin of ice forms at the top.`) },
     ] },
     boil: { steps: [
-      { faces: "floor", T: hot, p: 1, say: `The floor is a hot plate at ${KC(hot)}.` + (W.boil !== undefined ? ` Under 1 atm the kernel's own water boils at ${K(W.boil)}.` : "") + " The deep water is under the weight of the water above it and boils hotter. Steam forms at the floor and rises." },
+      { faces: "floor", T: hot, p: 1, say: `The floor is a hot plate at ${KC(hot)}.` + (W.boil !== undefined ? ` Under 1 atm the kernel's own water boils at ${K(W.boil)}.` : "") + " The deep water is under the weight of the water above it and boils hotter. Ice, where there is any, melts first. Steam forms at the floor. In a calm pool it lies flat under the water for two to three minutes of the cube, then it breaks through and rises." },
     ] },
     triple: W.triple && freezes ? { steps: [
       { faces: "all", T: 300, p: 1, until: "cool", say: "Step 1 of 3. The water is brought to 300 K (27 °C) under 1 atm, so that the scene starts from plain water." },

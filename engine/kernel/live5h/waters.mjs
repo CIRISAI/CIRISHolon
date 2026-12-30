@@ -2,11 +2,12 @@
 //   node waters.mjs --own DIR
 // DIR is the folder the referee's builder wrote for the kernel's own water (examples/sheet5v.rs): sheet5v.bin, and in
 // sheet5v.json the six numbers in f_law's order (flow), the critical and the triple point, where ice melts and the
-// liquid boils at one atmosphere, and the liquid's density at 300 K, each with its error. Real water's are the site's
+// liquid boils at one atmosphere, and the liquid's density at 300 K, each with its error; and beside them the
+// readings of the walks that it was built from, readings.json. Real water's are the site's
 // page, docs/water-cube (its sheet5.bin, and the guards and the critical point in walk-engine.js), and the six numbers
 // the kernel's gate hands it (scripts5h.mjs, TYPED).
-// It writes waters.js and the own water's sheet, sheet5v.bin, into docs/water-cube, and keeps sheet5v.json in own/
-// beside this file. docs/water-cube/smoke-waters.mjs forms waters.js again from those files and compares.
+// It writes waters.js and the own water's sheet, sheet5v.bin, into docs/water-cube, and keeps sheet5v.json and
+// readings.json in own/ beside this file. docs/water-cube/smoke-waters.mjs forms waters.js again from those files and compares.
 // A water is { name, six, guards [hot, cold], tlo, thi, ptop, faceRate, crit [K, Pa], heats, sheet { file, bytes,
 // sha256, span } }:
 //   six      ice's, the liquid's and steam's conductivities, W/m/K, and their heats, J/kg/K, as f_law takes them;
@@ -14,8 +15,12 @@
 //   tlo, thi the temperature slider's ends: 5 K over the cold end and 110 K under the hot one. Where a water's ice
 //            melts less than 20 K over its sheet's cold end, the cold guard stands 1 K over the cold end and the
 //            slider goes down to the end itself: a skin of ice forms at the top, and no read leaves the sheet;
-//   ptop     the pressure slider's top, Pa: the page's own, or the sheet's top less 30 MPa, whichever is less. The
-//            water's own weight at three gravities is under that 30 MPa;
+//   ptop     the pressure slider's top, Pa. Real water's is the page's own, or its sheet's top less 30 MPa, whichever
+//            is less: the water's own weight at three gravities is under that 30 MPa. The kernel's own water's is a
+//            third of the greatest pressure that its walks read, in whole tens of MPa, so that the water under the
+//            slider's air and its weight stands on walks. A fall presses it much harder. Its ice under 70 MPa of air
+//            and three gravities, thrown from wall to wall, met 396 MPa, and a cell pressed past the sheet's end
+//            stops pushing back and piles up. So a sheet that ends under ten times the slider's top is refused;
 //   faceRate how fast a held face moves to the slider, kelvins a second of the cube's time; null is at once. The
 //            kernel's own takes 10. On law 5's sheet, with a step from 300 to 440 K on all six faces under 500 atm,
 //            86,964 reads left the sheet in 30 s. At 10 and at 20 K a second none did, up to 640 K and 690 atm;
@@ -26,6 +31,8 @@
 //            J/kg/K, over 10 K. What a sheet does not hold is left out;
 // and the kernel's own water has besides:
 //   law      the law's name, as the builder wrote it;
+//   walked   the greatest pressure that its walks read, Pa. From there to the sheet's end stands the function that was
+//            fitted to them, carried on;
 //   melt, boil, triple  where ice melts and the liquid boils at one atmosphere, K, and the triple point [K, Pa]; the
 //            scenes' steps and words are made from them (docs/water-cube/own-scenes.js);
 //   rho300   the liquid's density at 300 K and one atmosphere and its error, kg/m³;
@@ -38,7 +45,7 @@ import { fileURLToPath } from 'node:url';
 import { TYPED } from '../scripts5h.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const SITE = join(here, '../../../docs/water-cube'), KEPT = join(here, 'own/sheet5v.json'), FACE_RATE = 10;
+export const SITE = join(here, '../../../docs/water-cube'), KEPT = join(here, 'own/sheet5v.json'), READ = join(here, 'own/readings.json'), FACE_RATE = 10;
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 
 // the sheet's span: the least and the most temperature of its nodes, K, and their greatest pressure, Pa
@@ -48,7 +55,7 @@ function spanOf(b) {
   return [lo, hi, p];
 }
 // the page's side by side, read from a sheet's bytes by the kernel
-const reader = new WebAssembly.Module(readFileSync(join(SITE, 'kernel_s5h.wasm')));
+const reader = new WebAssembly.Module(readFileSync(join(SITE, 'kernel_s6a.wasm')));
 function sideOf(b) {
   const X = new WebAssembly.Instance(reader, {}).exports, p = 101325, out = {}; new Uint8Array(X.memory.buffer).set(b, X.p_base()); if (X.p_boot(b.length) <= 0) throw new Error('the kernel refuses the sheet');
   const h = (k) => X.p_out(11 + k) + p * X.p_out(8 + k);
@@ -85,9 +92,13 @@ function realOf(dir) {
     crit: read(/T_CRIT = ([\d.]+), P_CRIT = ([\d.e]+);/), heats: read(/K_ICE = ([\d.]+), K_LIQ = ([\d.]+), C_ICE = ([\d.]+), C_LIQ = ([\d.]+);/), side: sideOf(b),
     sheet: { file: 'sheet5.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
-// the kernel's own water: every number from the builder's sheet5v.json (its text) and from the sheet's own nodes
-function ownOf(text, b, ptopPage, wide) {
-  const j = JSON.parse(text), [lo, hi, top] = spanOf(b), w = wide ? JSON.parse(wide) : null;
+// the kernel's own water: every number from the builder's sheet5v.json (its text), from the readings it was built from
+// (their text) and from the sheet's own nodes
+function ownOf(text, b, ptopPage, wide, readings) {
+  const j = JSON.parse(text), [lo, hi, top] = spanOf(b), w = wide ? JSON.parse(wide) : null, r = JSON.parse(readings);
+  if (r.law !== j.law || r.region.pmax !== j.region.pmax || !r.W1.length) throw new Error('readings.json is not what sheet5v.json was built from');
+  const walked = 1e6 * Math.max(...r.W1.map((x) => x.p[0])), ptop = Math.min(ptopPage, 1e7 * Math.floor(walked / 3e7));
+  if (top < 10 * ptop) throw new Error(`the own water's sheet ends at ${(top / 1e6).toFixed(0)} MPa, and its slider goes to ${(ptop / 1e6).toFixed(0)}: a fall under that air leaves it`);
   if (w) {
     if (!(w.widen >= 1) || !Array.isArray(w.of)) throw new Error('widen.json is of another shape');
     for (const k of w.of) { if (!j.numbers[k]) throw new Error(`widen.json names ${k}, which sheet5v.json has not`); j.numbers[k].error *= w.widen; }
@@ -97,23 +108,23 @@ function ownOf(text, b, ptopPage, wide) {
   const tc = num('critical temperature'), pc = num('critical pressure'), tm = num('ice melts at 1 atm'), tb = num('the liquid boils at 1 atm'), tt = num('triple temperature'), pt = num('triple pressure');
   const r3 = num('liquid at 300 K and 1 atm: density'), near = tm.value < lo + 20, six = j.flow;
   if (pc.unit !== 'MPa' || pt.unit !== 'MPa' || r3.unit !== 'g/cm3' || six.length !== 6) throw new Error('sheet5v.json is of another shape');
-  return { name: "the kernel's own water", law: j.law, six, guards: [hi - 20, lo + (near ? 1 : 8)], tlo: lo + (near ? 0 : 5), thi: hi - 110, ptop: Math.min(ptopPage, top - 3e7), faceRate: FACE_RATE,
+  return { name: "the kernel's own water", law: j.law, six, guards: [hi - 20, lo + (near ? 1 : 8)], tlo: lo + (near ? 0 : 5), thi: hi - 110, ptop, walked, faceRate: FACE_RATE,
     crit: [tc.value, 1e6 * pc.value], melt: tm.value, boil: tb.value, triple: [tt.value, 1e6 * pt.value], rho300: [1000 * r3.value, 1000 * r3.error],
-    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b), states: statesOf(b, Math.min(ptopPage, top - 3e7), tc.value, 1e6 * pc.value),
+    errors: { crit: [tc.error, 1e6 * pc.error], melt: tm.error, boil: tb.error }, heats: [six[0], six[1], six[3], six[4]], side: sideOf(b), states: statesOf(b, ptop, tc.value, 1e6 * pc.value),
     sheet: { file: 'sheet5v.bin', bytes: b.length, sha256: sha(b), span: [lo, hi, top] } };
 }
 // both waters, and the text of waters.js. site: the page's folder; json: the text of the own water's sheet5v.json;
 // bin: the bytes of its sheet
-// wide: the text of its widen.json, where there is one
-export function watersOf(site, json, bin, wide = null) { const real = realOf(site); return { real, own: ownOf(json, bin, real.ptop, wide) }; }
+// wide: the text of its widen.json, where there is one; readings: the text of its readings.json
+export function watersOf(site, json, bin, wide, readings) { const real = realOf(site); return { real, own: ownOf(json, bin, real.ptop, wide, readings) }; }
 export const textOf = (waters) => '// docs/water-cube/waters.js: the two waters of the page. engine/kernel/live5h/waters.mjs writes this file from the\n'
   + `// sheets, and it is not edited by hand.\nexport default ${JSON.stringify(waters, null, 1)};\n`;
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const at = process.argv.indexOf('--own'), own = at > 0 ? process.argv[at + 1] : null;
   if (!own) { console.log('usage: node waters.mjs --own DIR'); process.exit(2); }
-  const json = readFileSync(join(own, 'sheet5v.json'), 'utf8'), bin = readFileSync(join(own, 'sheet5v.bin')), wide = existsSync(join(own, 'widen.json')) ? readFileSync(join(own, 'widen.json'), 'utf8') : null, waters = watersOf(SITE, json, bin, wide);
+  const json = readFileSync(join(own, 'sheet5v.json'), 'utf8'), bin = readFileSync(join(own, 'sheet5v.bin')), readings = readFileSync(join(own, 'readings.json'), 'utf8'), wide = existsSync(join(own, 'widen.json')) ? readFileSync(join(own, 'widen.json'), 'utf8') : null, waters = watersOf(SITE, json, bin, wide, readings);
   writeFileSync(join(SITE, 'waters.js'), textOf(waters)); writeFileSync(join(SITE, 'sheet5v.bin'), bin);
-  mkdirSync(dirname(KEPT), { recursive: true }); if (resolve(own, 'sheet5v.json') !== KEPT) copyFileSync(join(own, 'sheet5v.json'), KEPT);
+  mkdirSync(dirname(KEPT), { recursive: true }); if (resolve(own, 'sheet5v.json') !== KEPT) { copyFileSync(join(own, 'sheet5v.json'), KEPT); copyFileSync(join(own, 'readings.json'), READ); }
   for (const k of Object.keys(waters)) console.log(`${k}: ${JSON.stringify(waters[k])}`);
 }

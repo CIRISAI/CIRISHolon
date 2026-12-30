@@ -2,9 +2,10 @@
 # One command that lays a new sheet of the kernel's own water into the site's page and checks the page after it.
 #   bash engine/kernel/water_runs/page/lay.sh READINGS.json [--law RECORD.bin] [--rehearsal] [--no-browser] [--pictures]
 # READINGS.json is a pass's readings in the shape the referee's builder takes (examples/sheet5v.rs), such as
-# engine/kernel/s5s_runs/press/counted/readings_counted.json. A folder that holds sheet5v.json and sheet5v.bin is
-# taken as it stands, and the builder is not run. A widen.json in it, { widen, of, why }, multiplies the errors that the
-# page prints of the numbers it names; without it they are the sheet's own.
+# engine/kernel/live5h/own/readings.json, which are the page's own. A folder that holds sheet5v.json, sheet5v.bin and
+# the readings they were built from, readings.json, is taken as it stands, and the builder is not run. A widen.json in
+# it, { widen, of, why }, multiplies the errors that the page prints of the numbers it names; without it they are the
+# sheet's own.
 # It does, in turn, and stops at the first that fails:
 #   1. the builder: sheet5v.bin and sheet5v.json, into engine/kernel/live5h/own/ (the .bin is not kept in the tree);
 #   2. waters.mjs: docs/water-cube/waters.js and docs/water-cube/sheet5v.bin, from them;
@@ -15,7 +16,8 @@
 #      --rehearsal lays a law beside a sheet that is not its own, to try the way; a real run never carries it;
 #   3. docs/water-cube/smoke.mjs, which runs smoke-waters.mjs;
 #   4. live5h/check.mjs: the engine on beats against the engine on ticks, both waters, and its cost;
-#   5. live5h/plants.mjs: the planted faults of smoke-waters.mjs, in two halves side by side;
+#   5. live5h/falls.mjs: the ice thrown against the walls, on the page's table; and live5h/plants.mjs: the planted
+#      faults of smoke-waters.mjs, in two halves side by side;
 #   6. the page in Chromium, on a server of this machine and as one file: live5h/browser.cjs, with pictures into
 #      engine/kernel/water_runs/page/shots/, and the dives to the molecules (dive.cjs). --no-browser leaves this out.
 # --pictures lays the page (1 and 2) and takes its pictures, and checks nothing: a look before the checks.
@@ -29,10 +31,11 @@ own="$live/own"; mkdir -p "$own" "$here/shots"
 
 echo "== 1. the sheet"
 if [ -d "$src" ]; then
-  if [ "$(cd "$src" && pwd)" != "$own" ]; then cp "$src/sheet5v.json" "$src/sheet5v.bin" "$own/"; rm -f "${own:?}/widen.json"; if [ -f "$src/widen.json" ]; then cp "$src/widen.json" "$own/"; fi; fi
+  if [ "$(cd "$src" && pwd)" != "$own" ]; then cp "$src/sheet5v.json" "$src/sheet5v.bin" "$src/readings.json" "$own/"; rm -f "${own:?}/widen.json"; if [ -f "$src/widen.json" ]; then cp "$src/widen.json" "$own/"; fi; fi
 else
   src="$(cd "$(dirname "$src")" && pwd)/$(basename "$src")"
   (cd "$root/engine" && RUSTC_WRAPPER= CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 nice -n 19 cargo run -q --release -p holon-kernel-ref --example sheet5v -- "$src" --out "$own" 2> "$here/shots/builder.log" | tail -3) || { tail -20 "$here/shots/builder.log"; exit 1; }
+  if [ "$src" != "$own/readings.json" ]; then cp "$src" "$own/readings.json"; fi
 fi
 echo "== 2. waters.js"
 (cd "$live" && node waters.mjs --own "$own" | cut -c1-160)
@@ -55,7 +58,8 @@ echo "== 3. the smoke test"
 node "$site/smoke.mjs" > "$here/shots/smoke.txt" || { grep -v '^ok' "$here/shots/smoke.txt"; exit 1; }; tail -1 "$here/shots/smoke.txt"
 echo "== 4. the engine's check"
 (cd "$live" && nice -n 19 node check.mjs | tee "$here/shots/check.txt" | grep -v '^      ')
-echo "== 5. the planted faults"
+echo "== 5. the falls and the planted faults"
+(cd "$live" && node falls.mjs > "$here/shots/falls.txt"); tail -1 "$here/shots/falls.txt"
 (cd "$live" && node plants.mjs --page "$PAGE" W7 > "$here/shots/plants_w7.txt") & half=$!
 (cd "$live" && node plants.mjs --page "$PAGE" rest > "$here/shots/plants.txt") || { grep -v '^ok' "$here/shots/plants.txt"; exit 1; }
 wait "$half" || { grep -v '^ok' "$here/shots/plants_w7.txt"; exit 1; }; tail -1 "$here/shots/plants.txt"; tail -1 "$here/shots/plants_w7.txt"

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.tiers_up.shown.shown.picture.qualifies.two_waters",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.tiers_up.shown.picture"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "kernel.tiers_up.page.two_waters"
+ },
+ "because": "The page draws its engine's states through this module and no longer draws each as it comes."
+}

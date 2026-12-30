@@ -3,7 +3,7 @@
 //!
 //! A script calls the module's exports by their names, and the pins carry every call with its return, so that the
 //! kernel's gate repeats them from the pins and holds no script of its own. The openings are S5f's
-//! ([`crate::water5f::steps`]) with its ticks turned to beats.
+//! ([`crate::water5f::steps`]) with its ticks turned to beats. S6a's scripts stand on these (`water6a`).
 
 use crate::water5::beat5::Cells;
 use crate::water5::flow::{Flow, Fnv, ACCOUNTS, N_ACC, TYPED};
@@ -195,7 +195,7 @@ impl<'a> Run<'a> {
 
     /// `n` beats held at `m`, or at the pick's where `m` is 0, by calls of ten; where the medium has an aim, one by
     /// one, each after the medium's step taken as many times as the beat has ticks.
-    fn beats(&mut self, n: i32, m: i32, medium: &mut Medium) {
+    pub(crate) fn beats(&mut self, n: i32, m: i32, medium: &mut Medium) {
         let mut made = 0;
         while made < n {
             let mut one = self.per_call.min(n - made);
@@ -211,7 +211,7 @@ impl<'a> Run<'a> {
     }
 
     /// An opening's step, S5f's.
-    fn step(&mut self, s: Step, medium: &mut Medium, dz: &mut f64) {
+    pub(crate) fn step(&mut self, s: Step, medium: &mut Medium, dz: &mut f64) {
         match s {
             Step::Box(nx, ny, nz, dx, dy, dzz) => {
                 self.must("f_begin", &[I(nx), I(ny), I(nz), F(dx), F(dy), F(dzz), F(ATM), F(G0)]);
@@ -253,7 +253,7 @@ impl<'a> Run<'a> {
     }
 
     /// The sheet and the six numbers.
-    fn hand(&mut self) {
+    pub(crate) fn hand(&mut self) {
         self.boot();
         self.must("f_law", &TYPED.map(F));
     }
@@ -555,9 +555,15 @@ fn run_json(r: &Run) -> String {
 
 /// `pins5h.json`'s text.
 pub fn pins_json(sheet: &[u8], runs: &[Run]) -> String {
+    pins_text("S5h", "CELLS.md", sheet, runs)
+}
+
+/// The pins' text for a tier and its brief (`kernel/PINS5H_SHAPE.md`).
+pub(crate) fn pins_text(tier: &str, brief: &str, sheet: &[u8], runs: &[Run]) -> String {
     let named = |v: &[&str]| dec(v);
     format!(
-        "{{\n\"tier\":\"S5h\",\n\"brief\":\"engine/kernel/briefs/CELLS.md\",\n\"sheet\":{{\"file\":\"sheet5.bin\",\"bytes\":{},\"sha256\":\"{}\"}},\n\
+        "{{\n\"tier\":\"{tier}\",\n\"brief\":\"engine/kernel/briefs/{brief}\",\n\
+         \"sheet\":{{\"file\":\"sheet5.bin\",\"bytes\":{},\"sha256\":\"{}\"}},\n\
          \"law\":[{}],\n\"call_fields\":[\"call\",\"arguments\",\"return\",\"f_why\"],\n\
          \"record_fields\":[{}],\n\"accounts\":[{}],\n\"scripts\":[\n{}\n]\n}}\n",
         sheet.len(),

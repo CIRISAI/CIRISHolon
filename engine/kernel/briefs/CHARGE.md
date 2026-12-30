@@ -48,8 +48,7 @@ part 5; it is no referee and made no pin. The tiers after this one, and what eac
 
 **It is a build** by `BUILD_MODE.md` section 1. The tier's law is a set of identities with proofs, and its walk is S1's,
 met by bits. Every open question above is left out of it. Two things are said of the basis: the theorems of the eight
-Lean files were built on one machine with the library, and their check is CI's Lean job at the commit that carries
-them; the numbers nobody has read are part 6's.
+Lean files are proved, and CI's Lean job passed on them at `5b80800bc`; the numbers nobody has read are part 6's.
 
 "Library" is a file the root imports, built here with the whole library and its audit.
 
@@ -60,7 +59,7 @@ them; the numbers nobody has read are part 6's.
 | S1's whole-number walk on `32³`, four i32 a site | 7 frames; the norm reads `2^(8t)` | `SPEC_S1.md` 120 to 126, `S1_RESULTS.md` Y1; `pins3.json`, `exact3` | run, met by bits |
 | the step in a link field is a bijection, and with the sites and the links transformed together it is the transformed step | exact, every link field | `LinkField.linkHopPerm` 291, `linkHop_gauge` 360, `linkRun_gauge` 375 | library |
 | the sites transformed without the links pass a step only where the site angles at its two ends act alike on every value: one quarter turn a half-cell along the third axis does not pass the step of one half-cell along it alone, and four a half-cell along any axis pass every step along that axis | exact | `LinkField.links_needed` 409, `LinkJoin.links_needed_both` 2726, `sites_alone_fail` 2737, `sites_alone_pass_four` 2763 | library |
-| the charge that crosses a link is the same sum in every link field, links of whole numbers included: the sum, over the parts that link's angle turns, of the turn times the part's density. With real angles, the phase for the charge, a spin rule whose two parts are orthogonal and `θ` more on that one link, the imaginary part of the step's overlap with the step in the changed links, summed over the sites where those parts arrive, is `sin θ` times the current of the norm density through that link, and the derivative at zero is that current | exact | `LinkField.coupled_local_law` 970, `link_turns_what_current_counts` 1153; `LinkJoin.current_counts_turns` 2785, `current_is_response` 2904, `current_is_derivative` 2976 | library |
+| the charge that crosses a link is the same sum in every link field, links of whole numbers included: the sum, over the parts that link's angle turns, of the turn times the part's density. With real angles, the phase for the charge, a spin rule whose two parts pass complex numbers and are orthogonal, and `θ` more on that one link, the imaginary part of the step's overlap with the step in the changed links, summed over the sites where those parts arrive, is `sin θ` times the current of the norm density through that link, and the derivative at zero is that current | exact | `LinkField.coupled_local_law` 970, `link_turns_what_current_counts` 1153; `LinkJoin.current_counts_turns` 2785, `current_is_response` 2904, `current_is_derivative` 2976 | library |
 | a step that takes its current off the links it crossed keeps the residual at every site; one that leaves it on moves the residual by the current's divergence | exact | `LinkField.gauss_kept` 1257, `gauss_without_deposit` 1275 | library |
 | S1's rule `(1 ± σ_a)/2` is a spin rule, its two parts orthogonal on every axis, and its doubled parts are the sums the sub-step writes | the lines of Q2 and Q3 | `LinkKernel.pauli` 170, `orth_pauli` 190, `two_half_x` 211, `two_half_y` 217, `half_z` 224, `deposit_x` 236, `deposit_y` 252, `deposit_z` 270 | library |
 | a quarter turn takes whole numbers to whole numbers and keeps the density; whole numbers stay whole through every sub-step of S1's rule in quarter-turn links, carried without the halving along the first two axes | four values: `1, i, −1, −i` | `LinkLedger.quarter_values` 82, `invariant_quarter` 121; `LinkKernel.whole_step_xy` 361, `whole_step_z` 371 | library |
@@ -439,8 +438,8 @@ number of a plasma: its frequency, its screening length and its damping are firs
 
 ## 7. Tasks
 
-Task 1: CI's Lean job on the eight files, which the root imports (`LinkField`, `LinkGauss`, `WordCurrent`,
-`LinkTurn`, `LinkLedger`, `LinkTwist`, `LinkKernel`, `LinkJoin`). 2: the referee, its scripts and its test file. 3:
+Task 1, done: CI's Lean job on the eight files, which the root imports (`LinkField`, `LinkGauss`, `WordCurrent`,
+`LinkTurn`, `LinkLedger`, `LinkTwist`, `LinkKernel`, `LinkJoin`); it passed at `5b80800bc`. 2: the referee, its scripts and its test file. 3:
 the pins, their shape file and their digests. 4: the memory fragment, the charge fragment and the build script. 5:
 the gate and the planted faults. 6: FQ1 to FQ3. 7: the demo. 8: the results, the register's statement
 `kernel.charge`, `CAMPAIGNS.md` and the CI block.

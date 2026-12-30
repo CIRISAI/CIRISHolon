@@ -43,11 +43,24 @@ function pulls(s, dt) {
 }
 
 /// A black hole goes where the pulls send it, through rock as well, or with the finger that holds it, and takes in what comes near.
+/// What touches it is gone: the hole is a ball to the kernel, and a ball that lay against it never came nearer than their two radii. A moon that comes faster than 4 cells a second
+/// breaks on it first (`hits`), and its pieces go in one by one.
 function hole(s, a, g, dt) {
   const { t, m, x, r } = a, k = s.k, p = s.world.pull, inside = Math.min(1, (r / p.radius) ** 3), G = might(s); t.go ??= t.v; const own = sub(x, p.middle).map(v => -v * G * inside / r ** 3);
   if (!t.grabbed) t.go = t.go.map((v, i) => v + (own[i] + g[i]) * dt); const v = len(t.go); if (v > 60) t.go = t.go.map(c => c * 60 / v); k.w_drive(t.b, 1, ...t.go, 0, 0, 0);
   if (x.every((c, i) => c > 3 && c < s.grid[i] - 3)) { const n = k.w_num(0); k.w_drain(90, ...x, 1.4 * t.scale); s.eaten += n - k.w_num(0); }
-  for (const o of [...s.things.values()]) if (o !== t && !o.kind.eats && !o.kind.fixed && len(sub(o.p, x)) < 1.2 + o.scale * 0.6) { s.gulps++; s.noises.push({ what: 'gulp', loud: 0.8, x: o.p }); s.lose(o.b); }
+  for (const o of [...s.things.values()]) if (o !== t && !o.kind.eats && !o.kind.fixed && len(sub(o.p, x)) < Math.max(1.2 + o.scale * 0.6, o.kind.breaks && len(sub(o.v, t.go)) > 4 ? 0 : (t.scale * t.f.hold + o.scale * o.f.hold) * 1.08 + 0.1)) { s.gulps++; s.noises.push({ what: 'gulp', loud: 0.8, x: o.p }); s.lose(o.b); }
+  if (s.rock && !s.handed && s.world.still.some(p => !p.b && len(sub(x, p.a)) < p.r)) s.handed = gives(s, t, x);
+}
+
+/// The hole's middle has come to rock. The rock of this world is a still ball of the kernel's, which no call takes away, so the planet goes over
+/// to the world where it is parcels (`s.rock`): this says what goes along, in that world's cells from the middle of the planet's shape. The hole
+/// keeps its place, its speed and the size it is drawn at, and so does every moon that world knows which is clear of the ground. A cell here
+/// is `f` of a cell there, and a second is a second in both.
+export function gives(s, t, x) {
+  const w = s.world, mid = w.globe?.middle || w.pull.middle, f = w.cell / s.rock.cell, far = p => sub(p, mid).map(c => c * f), fast = v => v.map(c => c * f), top = Math.max(...w.still.map(p => len(sub(p.a, mid)) + (p.b ? 0 : p.r)));
+  const moons = [...s.things.values()].filter(o => o !== t && o.kind.soft && s.rock.tray.includes(o.kind.id) && !o.grabbed && len(sub(o.p, mid)) > top + o.scale + 1).map(o => ({ id: o.kind.id, s: o.scale * w.cell / (o.kind.soft.R * s.rock.cell), x: far(o.p), v: fast(o.v) }));
+  return { world: s.rock.id, hole: { s: t.scale / t.kind.size, r: t.scale * f, x: far(x), v: fast(t.go || t.v) }, moons };
 }
 
 /// What floats on the sea or lies on the ground is a part of the ground for a moon that comes down on it, and so is hot ground. In space a

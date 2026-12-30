@@ -24,7 +24,7 @@ export class Side {
   // ---- a world
   /// Builds world `id`. `fine`: 0 for slow phones (half the parcels), 1 as meant.
   begin(id, fine = 1, water = 'real') {
-    const w = this.world = WORLDS.find(w => w.id === id) || WORLDS[0], k = this.k; this.g = 1; const [nx, ny, nz] = this.grid = w.grid; this.parcels = fine ? w.parcels : 4; this.count = (this.count || 0) + 1;
+    const w = this.world = WORLDS.find(w => w.id === id) || WORLDS[0], k = this.k; this.g = 1; this.rock = WORLDS.find(q => q.of === w.id) || null; this.handed = null; const [nx, ny, nz] = this.grid = w.grid; this.parcels = fine ? w.parcels : 4; this.count = (this.count || 0) + 1;
     if (!k.w_begin(nx, ny, nz, w.shut, this.parcels)) throw new Error('This world does not fit the kernel.'); this.water_is(water);
     NAMES.forEach((n, s) => SHAPES[n].parts.forEach((p, i) => { const c = MEASURED[n].middle; k.w_part(s, i, p.b ? 1 : 0, p.a[0] - c[0], p.a[1] - c[1], p.a[2] - c[2], ...(p.b || [0, 0, 0]), p.r); }));
     if (w.pull) { this.down = null; k.w_pull(...w.pull.middle, w.pull.radius, w.pull.strength); } else { this.down = [0, 0, -98]; k.w_pull(0, 0, -98, 0, 0); }

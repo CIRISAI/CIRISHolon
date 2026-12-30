@@ -62,7 +62,7 @@ const earth = {
     { id: 'smash', name: 'Hit the Earth with a moon', how: 'Tap the Earth. Hold your finger down longer for a faster moon.', why: 'At 15 km a second it brings as much energy as the Sun sends us in half a million years.', test: s => s.hit && s.hit.moon ? 1 : 0 },
     { id: 'round', name: 'Send a moon round the Earth', how: 'Tap beside the Earth, not on it. One full turn without touching the sea counts.', why: 'It falls all the time, and it keeps missing the Earth.', test: s => s.best(t => t.own || t.kind.crumb || t.kind.eats ? 0 : t.turned / 6.2832) },
     { id: 'crash', name: 'Crash two moons into each other', how: 'Tap a moon that flies past, and another one goes to meet it.', why: 'Moons break where they meet this fast, and gravity pulls the pieces down again.', test: s => s.crashed ? 1 : 0 },
-    { id: 'drink', name: 'Let a black hole drink the sea', how: 'Throw one at the Earth, not too hard. It falls right through, and comes back. Or drag it over the sea with your finger. A tenth of the sea is enough.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea. This one is drawn larger.', test: s => 10 * s.eaten / s.begun },
+    { id: 'drink', name: 'Let a black hole drink the sea', how: 'Drag one over the sea with your finger. A tenth of the sea is enough.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea. This one is drawn larger.', test: s => 10 * s.eaten / s.begun },
   ],
 };
 
@@ -168,4 +168,17 @@ const breaker = {
   ],
 };
 
-export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker];
+// ---- the same two planets as rock and iron in parcels (soft.js). A black hole that reaches the rock of Mars or of the Earth with its sea
+// finds a hard ball there that nothing can take away, so the game goes on in the world that is `of` that one, at the cells of the soft Earth, with
+// the hole and the moons where they were (moons.js, `gives`). Such a world is in no list of worlds, and a start over leads back to the first.
+const hints = called => ({ grab: `Catch what flies by, and hold it close to ${called}.`, wand: 'Hold it on lava until it is rock.', cold: 'Melt some ground with the blow torch first.', torch: 'Hold it on the ground until it melts.', tap: 'Hold to pour.', sponge: 'Hold it on the ground to dig.' });
+const eat = (called, part) => ({ id: 'eat', name: `Feed ${called} to a black hole`, how: `Throw one at ${called}, not too hard, and wait.`, why: `A black hole as heavy as a quarter of ${part} is smaller than a pea.`, test: real.dares.find(d => d.id === 'eat').test });
+const earth_rock = { ...real, id: 'earthrock', of: 'earth', name: earth.name, first: 'hole', tray: ['moon', 'ironmoon', 'hole'], dares: [eat('the Earth', 'the Earth')] };
+const mars_rock = {
+  id: 'marsrock', of: 'mars', name: 'Mars', planet: 'Mars', kind: 'soft', grid: real.grid, open: true, cell: real.cell, twice: true, second: 600, room: real.room, speeds: [3, 8], sunshine: mars.sunshine, sky: 'dust', first: 'hole', tray: ['moon', 'ironmoon', 'hole'],
+  body: { name: 'Mars', strength: 1.992, day: 148, soft: { R: 5.055, iron: 0.24, air: 1.78, warm: [0.7, 1500, 150, 2300], tone: 2, skin: 'mars', called: 'Mars' } },
+  view: { at: [28, 28, 28], wide: 9.5, tall: 10.5, turn: [5.27, 5.27], tilt: 0.9, near: 14, most: 260, free: true, sway: 0.6 },
+  hints: hints('Mars'), names: real.names, does: real.does, dares: [eat('Mars', 'Mars')],
+};
+
+export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker, earth_rock, mars_rock];

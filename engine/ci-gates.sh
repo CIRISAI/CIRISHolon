@@ -1891,14 +1891,14 @@ else
 fi
 
 # THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8a.wasm, byte for
-# byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all thirty-four
+# byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all thirty-six
 # dares by rays and messages as a finger does, and then plays at random. It needs node alone. Where Playwright has a
 # browser it opens each world there too, and says so where there is none.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-game/smoke.mjs >/dev/null 2>&1 \
-    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-four dares met by scripted fingers" \
+    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-six dares met by scripted fingers" \
     || { node ../docs/water-game/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-four dares met by scripted fingers"; }
+         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-six dares met by scripted fingers"; }
 else
   no "water game page gate needs node, which is not on PATH (NOT skipped)"
 fi

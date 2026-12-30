@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Theorem 4.7 (The adjoint order is antimatter's step order)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1137, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 124efc1c, line 1137, draft for the research lead of 2026-12-19, not posted. 2 Lean declarations named by its marker, each found in this tree with no sorry, every module in the root import list; no Lean or lake build was run for this record (the tree's CI builds the root). Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "proved",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1137, {#thm:4.7}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "lean/CIRISHolon/Read.lean",
      "at": "read_order_adj, line 118 (theorem)"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "lean/CIRISHolon/WalkCPT.lean",
      "at": "cpt_travel, line 164 (theorem)"
     }

@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Prediction 5.17 (Dark matter over baryons)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1702, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at 124efc1c, line 1702, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,7 +20,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "papers/one_walk/one_walk.tex",
      "at": "line 1702, {#pred:5.17}"
     }
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "conformance/unify/WORD_COST_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "STEELMAN.md",
      "at": "the document"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "commit": "124efc1c3d3d60d52ef9b6fe0839a21e7fbfbc78",
      "path": "conformance/unify/WORD_COST4_RESULTS.md",
      "at": "the document"
     }

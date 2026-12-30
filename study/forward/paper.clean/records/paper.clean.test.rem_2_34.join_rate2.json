@@ -12,7 +12,7 @@
   "what": "instrument",
   "name": "the test of Remark 2.34 (Registered checks of the instrument)"
  },
- "when": "WHAT: JOIN-RATE-2: the reader's rate at the join by GGS's own integrals at the join's coupling, and the one tan beta it gives. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: JOIN_RATE2_STAKE (frozen 2026-12-14 at e386291c, not read). Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 785; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: JOIN-RATE-2: the reader's rate at the join by GGS's own integrals at the join's coupling, and the one tan beta it gives. CONFIRMS: the stake's own outcomes, written before the run (not restated here). KILLS: the stake's own kill lines, written before the run (not restated here). DECIDED BY: the stake's run and read. REGISTERED: JOIN_RATE2_STAKE (frozen 2026-12-14 at e386291c, not read). Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 787; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 785, {#rem:2.34}"
+     "at": "line 787, {#rem:2.34}"
     }
    },
    "how": "Remark 2.34 lists it among the registered checks that wait to be read"

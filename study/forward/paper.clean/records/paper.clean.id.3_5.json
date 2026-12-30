@@ -12,7 +12,7 @@
   "what": "world",
   "name": "Identification 3.5 (Corners are the price's coefficient)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 962, draft for the research lead of 2026-12-19, not posted. The test that decides it: the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 964, draft for the research lead of 2026-12-19, not posted. The test that decides it: the price at 1e-6. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "wager",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 962, {#id:3.5}"
+     "at": "line 964, {#id:3.5}"
     }
    },
    "how": "the paper states it (Identification 3.5, mark ○)"

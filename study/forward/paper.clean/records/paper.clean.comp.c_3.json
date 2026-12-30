@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.3 (The price)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 767, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 769, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 767, {#comp:C.3}"
+     "at": "line 769, {#comp:C.3}"
     }
    },
    "how": "the paper states it (Computation C.3, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/PRICE_FORM1_RESULTS.md",
      "at": "line 9"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "engine/kernel/L2J_RESULTS.md",
      "at": "line 24"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/price_form2/RUN2.md",
      "at": "lines 3-6"
     }
@@ -68,7 +68,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/LORENTZ3C_ROUTE_R.md",
      "at": "the document"
     }
@@ -80,7 +80,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/END_TO_END_SHORT_2.md",
      "at": "the document"
     }

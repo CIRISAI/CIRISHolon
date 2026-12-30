@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.1 (The local state)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 747, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 749, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 747, {#comp:C.1}"
+     "at": "line 749, {#comp:C.1}"
     }
    },
    "how": "the paper states it (Computation C.1, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/A9A_LOCAL_STATE_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/a9a_local_state/read/run3_second.log",
      "at": "lines 2-4"
     }
@@ -56,7 +56,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/a9a_local_state/logs/g5_runs_sha256.log",
      "at": "lines 2-5"
     }

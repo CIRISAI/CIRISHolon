@@ -12,7 +12,7 @@
   "what": "model",
   "name": "Computation C.4 (The registered check of the sixteen)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1185, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1187, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "measured",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1185, {#comp:C.4}"
+     "at": "line 1187, {#comp:C.4}"
     }
    },
    "how": "the paper states it (Computation C.4, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/SO10_FORCED1_RESULTS.md",
      "at": "the results document"
     }
@@ -44,7 +44,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/so10_forced_runs/logs/G5_run3.log",
      "at": "lines 4-5"
     }

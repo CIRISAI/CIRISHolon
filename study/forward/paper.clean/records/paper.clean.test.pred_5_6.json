@@ -12,7 +12,7 @@
   "what": "world",
   "name": "the test of Prediction 5.6 (The proton)"
  },
- "when": "WHAT: the value stable at tree level behind the wall, a boundary across a fifth direction. CONFIRMS: the deciding result agrees with stable at tree level behind the wall, a boundary across a fifth direction, short of every kill below. KILLS: a sighting of proton decay. DECIDED BY: Hyper-Kamiokande, DUNE. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at caeec56b, line 1609; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
+ "when": "WHAT: the value stable at tree level behind the wall, a boundary across a fifth direction. CONFIRMS: the deciding result agrees with stable at tree level behind the wall, a boundary across a fifth direction, short of every kill below. KILLS: a sighting of proton decay. DECIDED BY: Hyper-Kamiokande, DUNE. REGISTERED: not registered. Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1611; written 2026-12-19 by code (make_records.mjs) from the paper's words.",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "caeec56b9ebe8fb8e8ce7095cc4ecaac4e17d2e5",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1609, {#pred:5.6}"
+     "at": "line 1611, {#pred:5.6}"
     }
    },
    "how": "the paper states the result and the test that decides it (Prediction 5.6)"

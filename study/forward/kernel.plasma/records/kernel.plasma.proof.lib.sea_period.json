@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkSea.rcaSea_differences"
  },
- "when": "Exact, with no smoothness asked. The energy has that period (LinkSea.rcaSea_period) and the sum telescopes, so what it says of the energy is the period. The second derivative averages to zero where the energy is smooth (LinkSea.sea_curvature_average_zero); on this beat a level is on the cut at half the period on side 6 (LinkSea.rca_cut_at_half_period). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, with no smoothness asked. The energy has that period (LinkSea.rcaSea_period) and the sum telescopes, so what it says of the energy is the period. The second derivative averages to zero where the energy is smooth (LinkSea.sea_curvature_average_zero); on this beat a level is on the cut at half the period on side 6 (LinkSea.rca_cut_at_half_period). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

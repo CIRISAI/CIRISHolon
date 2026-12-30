@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkKernel.twist_gate_differs_side_six"
  },
- "when": "Exact. The read, whether the walk returns, is unchanged by every dress of the torus's fields (LinkTwist.dressBlind_returnsAt), so one quarter turn is no period of such reads on side 6, where two quarter turns meet the period's condition (LinkKernel.twist_gate_side_six). It is one hop of six half-cells along the third axis and not the kernel's frame: the gate's own read is a run. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact. The read, whether the walk returns, is unchanged by every dress of the torus's fields (LinkTwist.dressBlind_returnsAt), so one quarter turn is no period of such reads on side 6, where two quarter turns meet the period's condition (LinkKernel.twist_gate_side_six). It is one hop of six half-cells along the third axis and not the kernel's frame: the gate's own read is a run. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

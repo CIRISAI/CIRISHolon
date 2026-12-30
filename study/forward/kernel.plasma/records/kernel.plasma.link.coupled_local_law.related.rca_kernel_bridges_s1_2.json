@@ -10,5 +10,5 @@
  "to": {
   "record": "conformance.unify.rca_kernel_bridges.s1_2"
  },
- "because": "The older: \"fd_charge_current sums on-site Pauli expectations\" and does not compute the local current. The newer is the law of that missing kind of current, \"The charge that crosses a link\", which the plan's ledger takes. That it is the older's derivative in the link is not in this record. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+ "because": "The older: \"fd_charge_current sums on-site Pauli expectations\" and does not compute the local current. The newer is the law of that missing kind of current, \"The charge that crosses a link\", which the plan's ledger takes. That it is the older's derivative in the link is not in this record. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
 }

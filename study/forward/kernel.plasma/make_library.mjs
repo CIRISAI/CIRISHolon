@@ -56,8 +56,8 @@ function ganttLine(task) {
   if (hit.length !== 1) throw new Error(`${task} is on ${hit.length} rows of GANTT.md at ${MAIN.slice(0, 8)}`);
   return hit[0];
 }
-const LIB = " In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.";
-const TAG = " The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written.";
+const LIB = " In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.";
+const TAG = " The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written.";
 
 for (const f of readdirSync(rec)) if (f.startsWith(P + "proof.lib.") || f.startsWith(P + "link.lib.")) rmSync(join(rec, f));
 let np = 0, nl = 0;
@@ -141,7 +141,7 @@ link("bare_pair", "qualifies", "bare_charge",
 // ---- eight more that the brief's basis names ----------------------------------------------------------------------
 proof("pauli", "LinkKernel", "orth_pauli", "`orth_pauli`",
   "S1's rule, the projection (1 + sigma_a)/2 moving up axis a and (1 - sigma_a)/2 moving down, is a spin rule of the walk, and its two parts are orthogonal on every axis.",
-  "On C^2 with the three Pauli matrices. The general theorems of the link files hold for every spin rule with orthogonal parts, so with this one each is a statement about the walk the kernel steps. It says nothing of the module's bytes.");
+  "On C^2 with the three Pauli matrices. The general theorems of the link files hold for every spin rule that meets the conditions each one names; this rule's two parts pass complex numbers and are orthogonal, so with this one each is a statement about the walk the kernel steps. It says nothing of the module's bytes.");
 proof("whole_step", "LinkKernel", "whole_step_xy", "`LinkKernel.whole_step_xy`",
   "In links of quarter turns, the sub-step along the first or the second axis, carried without its halving, takes a field whose parts are whole numbers at every site to such a field; the sub-step along the third axis does so with no doubling.",
   "For the kernel's own spin rule and links of any whole number of quarter turns. The third axis is LinkKernel.whole_step_z. Whole numbers here are the Gaussian integers' two parts.");
@@ -152,7 +152,7 @@ proof("torus_neutral", "LinkLedger", "torus_neutral", "`LinkLedger.torus_neutral
   "Where Gauss's law holds on one period of a torus of side L and each component of the links' field has the period L along its own axis, the total charge of the period is zero.",
   "For values in any additive group. So a lone charge cannot stand on the torus with Gauss's law solved, which is why the tier's sets are neutral.");
 proof("current_is_response", "LinkJoin", "current_is_response", "`current_is_response`",
-  "With the phase for the charge and a spin rule whose two parts are orthogonal, the angle theta more on one link changes the overlap of the step with the step in the changed links: its imaginary part, summed over the sites where the parts that cross that link arrive, is the sine of theta times the current through the link.",
+  "With the phase for the charge and a spin rule whose two parts pass complex numbers and are orthogonal, the angle theta more on one link changes the overlap of the step with the step in the changed links: its imaginary part, summed over the sites where the parts that cross that link arrive, is the sine of theta times the current through the link.",
   "Exact, for the norm density, any links and any field, one step and one link. The derivative in theta at zero is the current (LinkJoin.current_is_derivative). The response of a whole beat is not summed, and a read built of hops carries a current that is not here.");
 proof("whole_ledger", "LinkKernel", "whole_ledger_xy", "`whole_ledger_xy`",
   "For fields whose parts are whole numbers at every site, in links of quarter turns with the kernel's spin rule, a ledger of whole numbers is a ledger of whole numbers after the doubled sub-step along the first or the second axis with its deposit and its factor 4.",
@@ -194,7 +194,7 @@ proof("sea_period", "LinkSea", "rcaSea_differences", { row: "L22" },
 linkOut("sea_period", "qualifies", "rca_gauge_cone1_s1_2", { record: "conformance.unify.rca_gauge_cone1.s1_2" },
   "The older's amendment calls K_xx(0,0) \"the twist curvature: zero in the twist average\". The newer proves that for the run's own beat and for \"the second differences in the twist\"; for the second derivative it holds where the energy is smooth. It says nothing of the value -136.23 on one grid. The twist-averaged run is owed, and the comparison is disputed and waits for a person.");
 proof("gapped_sea", "LinkSea", "gapped_sea_curvature", { row: "L22" },
-  "On the torus of side N = 2n, the sea of the beat of two hops of n along one axis with one rotation by m between them has the curvature -N^5 cos m / |sin m| in the twist at twist zero, the twist along that axis, and that curvature integrates to zero over one period of the twist.",
+  "On the torus of side N = 2n, the sea of the beat of two hops of n along one axis with one rotation by m between them in the plane of the two spin parts the hop sends forward and back has the curvature -N^5 cos m / |sin m| in the twist at twist zero, the twist along that axis, and that curvature integrates to zero over one period of the twist.",
   "Exact, for sin m not zero, where no level is at 0 or at pi at any twist. It is a small beat chosen for its closed form and not the run's. A site it is -N^2 cos m / |sin m| at twist zero.");
 linkOut("gapped_sea", "qualifies", "rca_gauge_cone1_s1_2", { record: "conformance.unify.rca_gauge_cone1.s1_2" },
   "The older: \"K_xx(0,0) was -136.23 against 1e-11\". The newer is a sea with a gap whose curvature is \"-N^5 cos m / |sin m| in the twist at twist zero\" and \"integrates to zero over one period of the twist\", so a curvature at twist zero that is not zero is no failure of an identity. It is another beat, does not give the number's size, and leaves the red per-k gate (\"worst 0.561 against 1e-7\") as it stands.");

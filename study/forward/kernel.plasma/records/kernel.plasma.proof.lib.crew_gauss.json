@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkCrew.crewFluxRule_commutes_iff"
  },
- "when": "Both directions, with the links' own field in the amplitude, on the infinite grid and on a torus of every side, for charges in any additive group. A hand-over of two walkers' words at one site, where one table of charges serves every walker, is such a rule (LinkCrew.handover_keepsHeld). For whole-number charges it then passes the local transformation too (LinkCrew.keepsHeld_keepsCrew). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Both directions, with the links' own field in the amplitude, on the infinite grid and on a torus of every side, for charges in any additive group. A hand-over of two walkers' words at one site, where one table of charges serves every walker, is such a rule (LinkCrew.handover_keepsHeld). For whole-number charges it then passes the local transformation too (LinkCrew.keepsHeld_keepsCrew). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

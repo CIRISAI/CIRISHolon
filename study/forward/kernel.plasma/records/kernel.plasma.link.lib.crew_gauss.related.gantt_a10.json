@@ -15,5 +15,5 @@
    "at": "line 135, A10"
   }
  },
- "because": "The older: \"Decide whether an encounter acts on the copy index or changes a charge.\" The newer decides neither. It is the test for a rule that changes a charge: it commutes with the constraint \"exactly when it keeps the charge held at each site\". A rule that acts on the copies and leaves the words as they are has none to pass (LinkCrew.wordwise_commutes). The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+ "because": "The older: \"Decide whether an encounter acts on the copy index or changes a charge.\" The newer decides neither. It is the test for a rule that changes a charge: it commutes with the constraint \"exactly when it keeps the charge held at each site\". A rule that acts on the copies and leaves the words as they are has none to pass (LinkCrew.wordwise_commutes). The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
 }

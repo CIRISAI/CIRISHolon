@@ -10,5 +10,5 @@
  "to": {
   "record": "kernel.plasma.proof.links_needed"
  },
- "because": "The older is \"stated for the part that moves up only\" and puts the other part in a scratch file. The newer is in the library and is on both parts: \"act alike on every value\". The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+ "because": "The older is \"stated for the part that moves up only\" and puts the other part in a scratch file. The newer is in the library and is on both parts: \"act alike on every value\". The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
 }

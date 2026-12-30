@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkMeet.frozen_beat"
  },
- "when": "Exact, for every strength of the meeting and of the reads. Encounter.lean is ENCOUNTER-1's frozen file, unmodified; LinkMeet.lean imports it, and so it is in the library's build. With the two meeting where they share a site of the box, the grid's own walk on the pair's fields of period 3 is the same beat (LinkMeet.frozen_on_grid). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, for every strength of the meeting and of the reads. Encounter.lean is ENCOUNTER-1's frozen file, unmodified; LinkMeet.lean imports it, and so it is in the library's build. With the two meeting where they share a site of the box, the grid's own walk on the pair's fields of period 3 is the same beat (LinkMeet.frozen_on_grid). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

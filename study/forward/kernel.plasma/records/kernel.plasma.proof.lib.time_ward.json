@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkTime.time_ward"
  },
- "when": "Exact, on the infinite grid and on a torus of every side. A hop passes, and so does a rule where the walkers stand that passes their turns. A density that the charges keep is such a read, and so is each part of a walker's current (LinkTime.kept_parts, LinkTime.solo_reads_kept). It says nothing of the answer to a field that is no such change. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, on the infinite grid and on a torus of every side. A hop passes, and so does a rule where the walkers stand that passes their turns. A density that the charges keep is such a read, and so is each part of a walker's current (LinkTime.kept_parts, LinkTime.solo_reads_kept). It says nothing of the answer to a field that is no such change. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

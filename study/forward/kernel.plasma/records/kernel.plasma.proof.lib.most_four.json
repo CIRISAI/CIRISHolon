@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkCrew.most_four_on_a_site"
  },
- "when": "Exact, for any number of walkers in all, on the infinite grid and on a torus of every side. The second part is LinkCrew.most_two_on_a_site. The count is of the states, whatever the rule. Which kind the walkers are, and where the bit sits, is A9a's question, and no theorem here chooses. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, for any number of walkers in all, on the infinite grid and on a torus of every side. The second part is LinkCrew.most_two_on_a_site. The count is of the states, whatever the rule. Which kind the walkers are, and where the bit sits, is A9a's question, and no theorem here chooses. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkSea.sea_ward"
  },
- "when": "Exact, for one walker's levels, any list of hops and of on-site reads, each read one complex-linear map that is the same at every site, and every side. So the static response to such a change is zero, the contact term's part in it (LinkSea.sea_ward_response), at every wave number and amplitude (LinkSea.sea_ward_wave). A field that changes in time is not here; it is LinkTime.time_ward's. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, for one walker's levels, any list of hops and of on-site reads, each read one complex-linear map that is the same at every site, and every side. So the static response to such a change is zero, the contact term's part in it (LinkSea.sea_ward_response), at every wave number and amplitude (LinkSea.sea_ward_wave). A field that changes in time is not here; it is LinkTime.time_ward's. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

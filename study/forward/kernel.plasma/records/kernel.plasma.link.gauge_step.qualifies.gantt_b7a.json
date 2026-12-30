@@ -15,5 +15,5 @@
    "at": "line 163, B7a"
   }
  },
- "because": "The older: \"`LinkRead.lean` holds only that a pure gauge leaves the read's turn unchanged\", with B7a's Lean still to come. The newer has the travel's transformation for every link field: \"The same holds for every list of steps, so for a frame and the beat.\" The contact from the encounter rule stays owed, so B7a is not closed. The line is the research lead's to change. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+ "because": "The older: \"`LinkRead.lean` holds only that a pure gauge leaves the read's turn unchanged\", with B7a's Lean still to come. The newer has the travel's transformation for every link field: \"The same holds for every list of steps, so for a frame and the beat.\" The contact from the encounter rule stays owed, so B7a is not closed. The line is the research lead's to change. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
 }

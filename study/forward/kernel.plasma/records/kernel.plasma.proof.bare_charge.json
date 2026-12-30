@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkGauss.bare_charge_sector"
  },
- "when": "Exact, on the infinite grid Z^3. It is of one charge; the bare pair is a separate statement in lean_holes/Joins.lean. In the library: the root file imports it, and its .olean was built on this machine on 2026-12-29. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
+ "when": "Exact, on the infinite grid Z^3. It is of one charge; the bare pair is a separate statement in lean_holes/Joins.lean. In the library: the root file imports it, and its .olean was built on this machine on 2026-12-29. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

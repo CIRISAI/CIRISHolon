@@ -10,5 +10,5 @@
  "to": {
   "record": "steelman.l69.thirds_are_charge"
  },
- "because": "The older: \"the charge operator is owed (B17a)\". The newer gives part of it: for a charge laid as a label, \"the change of the charge density, the sum of q_w times each density, is minus the divergence of the sum of q_w times each field's own current\". What stays owed is that the walk's share of a turn is that label, the contact, and the charged pole; the identification is no nearer. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+ "because": "The older: \"the charge operator is owed (B17a)\". The newer gives part of it: for a charge laid as a label, \"the change of the charge density, the sum of q_w times each density, is minus the divergence of the sum of q_w times each field's own current\". What stays owed is that the walk's share of a turn is that label, the contact, and the charged pole; the identification is no nearer. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
 }

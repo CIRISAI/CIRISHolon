@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkJoin.bare_pair_sector"
  },
- "when": "Exact, on the infinite grid Z^3, for a separation of at least one half-cell. LinkGauss.dressed_pair is the same pair with its string of field, which solves the law. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, on the infinite grid Z^3, for a separation of at least one half-cell. LinkGauss.dressed_pair is the same pair with its string of field, which solves the law. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

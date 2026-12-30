@@ -15,7 +15,7 @@ const STUDY = process.env.STUDY || "/Users/macmini/CIRISStudy";
 const COMMIT = "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147";
 const AUTHOR = "CIRISHolon forward study, Claude", P = "kernel.plasma.";
 const TAG = " The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked.";
-const TAGP = " The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked.";
+const TAGP = " The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked.";
 const R = (id) => ({ record: id }), N = (id) => R(P + id);
 const place = (path, at) => ({ place: { repo: "CIRISAI/CIRISHolon", commit: COMMIT, path, at } });
 const dirs = [rec, join(STUDY, "fields/nature/holon/store/records"), join(STUDY, "fields/nature/holon-documents/store/records"),

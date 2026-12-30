@@ -15,5 +15,5 @@
    "at": "line 160, B17a"
   }
  },
- "because": "The older: \"No current, source or continuity check is on record\". The newer puts a current weighted by the word charges and its law in Lean, \"For several fields with whole-number charges q_w in one link field\", and the free walk's was there before it (paper.clean.thm.4_5). The interacting walk's current, the source and the continuity run stay owed. The line is the research lead's to change. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older one is taken as generated, not re-checked."
+ "because": "The older: \"No current, source or continuity check is on record\". The newer puts a current weighted by the word charges and its law in Lean, \"For several fields with whole-number charges q_w in one link field\", and the free walk's was there before it (paper.clean.thm.4_5). The interacting walk's current, the source and the continuity run stay owed. The line is the research lead's to change. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
 }

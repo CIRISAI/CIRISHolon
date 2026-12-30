@@ -7,12 +7,12 @@
  "kind": "proof",
  "field": "nature",
  "found": "2026-12-29",
- "says": "With the phase for the charge and a spin rule whose two parts are orthogonal, the angle theta more on one link changes the overlap of the step with the step in the changed links: its imaginary part, summed over the sites where the parts that cross that link arrive, is the sine of theta times the current through the link.",
+ "says": "With the phase for the charge and a spin rule whose two parts pass complex numbers and are orthogonal, the angle theta more on one link changes the overlap of the step with the step in the changed links: its imaginary part, summed over the sites where the parts that cross that link arrive, is the sine of theta times the current through the link.",
  "about": {
   "what": "model",
   "name": "LinkJoin.current_is_response"
  },
- "when": "Exact, for the norm density, any links and any field, one step and one link. The derivative in theta at zero is the current (LinkJoin.current_is_derivative). The response of a whole beat is not summed, and a read built of hops carries a current that is not here. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "Exact, for the norm density, any links and any field, one step and one link. The derivative in theta at zero is the current (LinkJoin.current_is_derivative). The response of a whole beat is not summed, and a read built of hops carries a current that is not here. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

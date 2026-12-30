@@ -15,5 +15,5 @@
    "at": "line 165, B11"
   }
  },
- "because": "The older: \"Verify Ward identities with periodic site-phase pure gauges at allowed momenta and the contact term, on the instrument B8, B9 and B10 use\". The newer is that identity in Lean, \"At every wave number of a torus and every frequency\", so the instrument has two answers to form, each by itself, and to set side by side. The instrument and its run are owed, so B11 is not closed. The line is the research lead's to change. The new theorem was checked on one machine only; CI's Lean job has not run on it and no person has reviewed it. The older record is left as it was written."
+ "because": "The older: \"Verify Ward identities with periodic site-phase pure gauges at allowed momenta and the contact term, on the instrument B8, B9 and B10 use\". The newer is that identity in Lean, \"At every wave number of a torus and every frequency\", so the instrument has two answers to form, each by itself, and to set side by side. The instrument and its run are owed, so B11 is not closed. The line is the research lead's to change. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
 }

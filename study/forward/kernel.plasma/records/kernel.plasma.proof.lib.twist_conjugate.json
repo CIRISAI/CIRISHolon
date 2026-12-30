@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkField.twist_period"
  },
- "when": "For any charge action and any list of steps. The hypothesis is on what the angle does: L times theta_0 turns no value. For the phase that is every angle with L theta_0 a whole number of turns (LinkField.phase_whole_turns; for a value that is not zero only those, LinkField.phase_turns_nothing_only), and for quarter turns every k with 4 dividing L k (LinkKernel.kernel_twist_period). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "For any charge action and any list of steps. The hypothesis is on what the angle does: L times theta_0 turns no value. For the phase that is every angle with L theta_0 a whole number of turns (LinkField.phase_whole_turns; for a value that is not zero only those, LinkField.phase_turns_nothing_only), and for quarter turns every k with 4 dividing L k (LinkKernel.kernel_twist_period). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

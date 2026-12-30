@@ -12,7 +12,7 @@
   "what": "model",
   "name": "LinkKernel.orth_pauli"
  },
- "when": "On C^2 with the three Pauli matrices. The general theorems of the link files hold for every spin rule with orthogonal parts, so with this one each is a statement about the walk the kernel steps. It says nothing of the module's bytes. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job has not run on it, and conformance/unify/LINK_FIELD_PAID.md says that until it passes nothing there is on the record as proved. Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "when": "On C^2 with the three Pauli matrices. The general theorems of the link files hold for every spin rule that meets the conditions each one names; this rule's two parts pass complex numbers and are orthogonal, so with this one each is a statement about the walk the kernel steps. It says nothing of the module's bytes. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
  "strength": "proved",
  "grounds": [
   {

@@ -1789,7 +1789,7 @@ The neutrino ratio is the one prediction registered before the measurement that 
 \section*{Appendix F. Formal verification}
 \addcontentsline{toc}{section}{Appendix F. Formal verification}
 
-\textit{Appendices F, C, P and D are generated at repository commit \texttt{ad73ef786a52}, the archived snapshot this paper cites. They are pasted unedited.}
+\textit{Appendices F, C, P and D are generated at repository commit \texttt{ab511cc00aa0}, the archived snapshot this paper cites. They are pasted unedited.}
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no \texttt{sorry} in its code and its module is in the root import list that CI builds. Axioms are those the audit \path{lean/Audit/AxiomAudit.lean} pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}.
 
@@ -2160,7 +2160,7 @@ Theorem 2.30 & CIRISOntology & \texttt{Core.\allowbreak{}Third.\allowbreak{}thir
 \section*{Appendix C. Computations}
 \addcontentsline{toc}{section}{Appendix C. Computations}
 
-Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{ad73ef786a52}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
+Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{ab511cc00aa0}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
 
 {\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2503\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2782\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1468\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3247\linewidth-2\tabcolsep\relax}}
@@ -2175,9 +2175,10 @@ Theorem 4.1 (The cone within residuals) & \path{conformance/unify/B16A_CONE_THEO
 Proposition 4.2 (The species set) & \path{conformance/unify/B14A_SPECIES_STAKE.md} & \texttt{19c80c22} & \path{conformance/unify/B14A_SPECIES_RESULTS.md} (\texttt{98d0a05f3ad9}) \\ \addlinespace[6pt]
 Computation C.4 (The registered check of the sixteen) & \path{conformance/unify/SO10_FORCED_STAKE.md} & \texttt{7c4b7330} & \path{conformance/unify/SO10_FORCED1_RESULTS.md} (\texttt{ce8be168588a}) \\ \addlinespace[6pt]
 Theorem 4.15 (A contact applied once does not turn) & \path{conformance/unify/F3A_G6_STAKE.md} & \texttt{4036538e} & \path{conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md} (\texttt{8eb4a9cb4f45}) \\ \addlinespace[6pt]
-Computation C.5 (The take on the engine's reader) & \path{conformance/unify/HOP_READ1_STAKE.md} & \texttt{44a2e349} & \path{conformance/unify/HOP_READ1_RESULTS.md} (\texttt{70a1855a6370}) \\ \addlinespace[6pt]
-Computation C.5 (The take on the engine's reader) & \path{conformance/unify/KEPT_READ1_STAKE.md} & \texttt{f520bbae} & \path{conformance/unify/KEPT_READ1_RESULTS.md} (\texttt{01dfdfe6990e}) \\ \addlinespace[6pt]
+Computation C.5 (The take on one kept reader about (1, 0, 1)/√2) & \path{conformance/unify/HOP_READ1_STAKE.md} & \texttt{44a2e349} & \path{conformance/unify/HOP_READ1_RESULTS.md} (\texttt{70a1855a6370}) \\ \addlinespace[6pt]
+Computation C.5 (The take on one kept reader about (1, 0, 1)/√2) & \path{conformance/unify/KEPT_READ1_STAKE.md} & \texttt{f520bbae} & \path{conformance/unify/KEPT_READ1_RESULTS.md} (\texttt{01dfdfe6990e}) \\ \addlinespace[6pt]
 Computation C.6 (The meeting at the engine's cadence) & \path{conformance/unify/A9B_ENCOUNTER1_STAKE.md} & \texttt{0b819434} & \path{conformance/unify/A9B_ENCOUNTER1_RESULTS.md} (\texttt{1a6f017ec9f0}) \\ \addlinespace[6pt]
+Computation C.8 (The engine's reader at the rule's rows) & \path{conformance/unify/NU_ROWS_KEPT1_STAKE.md} & \texttt{701450b7} & \path{conformance/unify/NU_ROWS_KEPT1_RESULTS.md} (\texttt{564100f9b5fe}) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & none named & none recorded & \path{conformance/m1/REPLAY_RESULTS.md} (\texttt{e5ea510e86c6}) \\ \addlinespace[6pt]
 Prediction 5.17 (Dark matter over baryons) & \path{conformance/unify/WORD_COST1_STAKE.md} & \texttt{c4e9643c} & \path{conformance/unify/WORD_COST_RESULTS.md} (\texttt{b7369e69e39d}) \\ \addlinespace[6pt]
 Prediction 5.19 (The frame's cosmology as one point) & \path{conformance/unify/COSMO_POINT1_STAKE.md} & \texttt{85f375c5} & \path{conformance/unify/COSMO_POINT1_RESULTS.md} (\texttt{1bbcc24ed0a6}) \\ \addlinespace[6pt]
@@ -2249,10 +2250,13 @@ Prediction 5.13 (The three families) & \texttt{STEELMAN.\allowbreak{}md} (\textt
 Prediction 5.15 (Ratio of the neutrino gaps) & \path{conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md} (\texttt{46f679cb3499}) \\ \addlinespace[6pt]
 Prediction 5.15 (Ratio of the neutrino gaps) & \path{conformance/ERRATA_2026-12-20.md} (\texttt{b10cf237eaa9}) \\ \addlinespace[6pt]
 Prediction 5.17 (Dark matter over baryons) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
+Prediction 5.17 (Dark matter over baryons) & \path{conformance/unify/WORD_COST4_RESULTS.md} (\texttt{fea3f71c312d}) \\ \addlinespace[6pt]
 Prediction 5.18 (The background universe from eta alone) & \path{conformance/unify/TABLE_ROWS1_NOTE.md} (\texttt{8aa8e24a871a}) \\ \addlinespace[6pt]
 Prediction 5.18 (The background universe from eta alone) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 Prediction 5.22 (The ripples' tilt) & \path{papers/VI.md} (\texttt{694da94fb019}) \\ \addlinespace[6pt]
+Prediction 5.22 (The ripples' tilt) & \path{conformance/omega/FIRST_RIPPLES_NOTE.md} (\texttt{ba88e67d00b6}) \\ \addlinespace[6pt]
 Prediction 5.23 (The cell) & \path{conformance/unify/CLOSED_GROUP.md} (\texttt{db82e9d5f5d1}) \\ \addlinespace[6pt]
+Prediction 5.23 (The cell) & \path{conformance/unify/CELL1_RESULTS.md} (\texttt{37bb8a7cb25b}) \\ \addlinespace[6pt]
 Prediction 5.25 (The join at rank one) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 \bottomrule
 \end{longtable}}
@@ -2263,7 +2267,7 @@ Prediction 5.25 (The join at rank one) & \texttt{STEELMAN.\allowbreak{}md} (\tex
 Each registration the paper cites, with the date and commit at which it was frozen, and whether a results file reads it. A registration is a file written and committed alone, then frozen, before its run or its measurement. A sealed registration is listed by its question only; it is not opened.
 
 {\scriptsize\setlength{\tabcolsep}{2pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2461\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2234\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1495\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1378\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2434\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2420\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2350\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1474\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1366\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2390\linewidth-2\tabcolsep\relax}}
 \toprule
 registration & question & frozen & commit & read \\
 \midrule
@@ -2294,6 +2298,7 @@ registration & question & frozen & commit & read \\
 \path{conformance/unify/LORENTZ3D_STAKE.md} & How do the partners move on the beat, with light on the beat's first band? & 2026-12-03 & \texttt{2b771103} & unread \\ \addlinespace[6pt]
 \path{conformance/unify/NU_DOSE1_STAKE.md} & Which member of the third orbit does the moving read take more from, and how does the take grow with the dose? & 2026-12-14 & \texttt{e2b30e3e} & read (\texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A4.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A5.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A7.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A8.\allowbreak{}md}) \\ \addlinespace[6pt]
 \path{conformance/unify/NU_PASS2_STAKE.md} & NU-PASS-2 stake: one pass of the moving read on an open line, at the derived width and the record's strength, and the dose law & 2026-12-14 & \texttt{2adec247} & read (\texttt{NU\_\allowbreak{}PASS2\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
+\path{conformance/unify/NU_ROWS_KEPT1_STAKE.md} & NU-ROWS-KEPT-1 stake: the neutrino rule's five rows under the engine's reader & 2026-12-29 & \texttt{701450b7} & read (\texttt{NU\_\allowbreak{}ROWS\_\allowbreak{}KEPT1\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
 \path{conformance/unify/PRICE_FORM2_STAKE.md} & Does the frame's own cut pay the coefficient 32/9 to one part in a million, with every setting of the computation taken to its limit? & 2026-12-07 & \texttt{78fc675b} & unread \\ \addlinespace[6pt]
 \path{conformance/unify/RANK_JOIN1_STAKE.md} & Does rank one close the join with one coupling and one crossing? & 2026-12-07 & \texttt{1d7329fc} & read (\texttt{RANK\_\allowbreak{}JOIN1\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
 \path{conformance/unify/SO10_FORCED_STAKE.md} & How much of one generation's Spin(10) sixteen does the walk force, and how much is chosen or inherited? & 2026-12-19 & \texttt{7c4b7330} & read (\texttt{SO10\_\allowbreak{}FORCED1\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
@@ -2309,7 +2314,7 @@ registration & question & frozen & commit & read \\
 \bottomrule
 \end{longtable}}
 
-38 registrations: 37 frozen, 15 read, 16 frozen and unread, 7 sealed.
+39 registrations: 38 frozen, 16 read, 16 frozen and unread, 7 sealed.
 
 \section*{Appendix D. Dependencies}
 \addcontentsline{toc}{section}{Appendix D. Dependencies}
@@ -2407,13 +2412,14 @@ Theorem 4.12 (2,592 matchings) & Theorem 4.11 (stated, graph); Definition 1.13 (
 Theorem 4.13 (Parity is the frame's cosine sign) & Definition 1.13 (stated, Lean, graph); Definition 1.14 (stated, Lean, graph) \\ \addlinespace[6pt]
 Theorem 4.14 (Six symmetries) & Theorem 4.11 (stated, graph); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
 Theorem 4.15 (A contact applied once does not turn) & Lemma 2.21 (stated, witness, graph); Lemma 2.4 (witness); Theorem 2.19 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
-Computation C.5 (The take on the engine's reader) & Definition 1.11 (stated); Theorem 2.6 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
+Computation C.5 (The take on one kept reader about (1, 0, 1)/√2) & Definition 1.11 (stated); Theorem 2.6 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
 Computation C.6 (The meeting at the engine's cadence) & Definition 1.11 (stated); Theorem 2.28 (stated); Theorem 2.30 (stated); Theorem 2.6 (witness); Theorem 2.19 (witness) \\ \addlinespace[6pt]
 Theorem 4.16 (The hands of the corners) & Definition 1.14 (stated, graph); Definition 1.5 (stated, Lean, graph); Theorem 2.10 (stated, graph); Definition 1.1 (Lean); Definition 1.7 (Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
 Theorem 4.17 (The hand rule) & Theorem 4.16 (stated, graph); Theorem 4.13 (stated, graph); Theorem 4.10 (stated, graph); Definition 1.13 (stated, Lean, graph); Definition 1.12 (Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Theorem 4.18 (The kept reader beside a corner) & Theorem 4.16 (stated, graph); Definition 1.11 (stated, graph); Definition 1.1 (Lean); Definition 1.14 (Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
 Theorem 4.19 (The sixteen, read beside their corners) & Theorem 4.17 (stated, Lean, graph); Theorem 4.18 (stated, Lean, graph); Proposition 2.17 (stated, Lean, graph); Theorem 4.13 (stated, graph); Definition 1.1 (Lean); Definition 1.7 (Lean); Theorem 4.16 (Lean); Definition 1.13 (Lean); Theorem 2.10 (Lean) \\ \addlinespace[6pt]
 Theorem 4.20 (The rule's rows, read against the frame's parity) & Theorem 4.13 (stated, graph); Theorem 4.18 (stated, Lean, graph); Theorem 4.19 (stated, Lean, graph); Proposition 2.17 (stated, Lean, graph); Definition 1.11 (stated, graph); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.14 (Lean); Definition 1.7 (Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
+Computation C.8 (The engine's reader at the rule's rows) & Definition 1.11 (stated, witness); Theorem 4.20 (stated); Proposition 2.17 (stated); Theorem 2.3 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & none \\ \addlinespace[6pt]
 Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering) & Lemma 2.16 (stated); Proposition 2.17 (stated); Identification 3.7 (stated) \\ \addlinespace[6pt]
 Prediction 5.2 (The two gaps) & Lemma 2.16 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]

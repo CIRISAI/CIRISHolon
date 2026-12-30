@@ -54,6 +54,7 @@ elab "assert_standard_axioms " n:ident : command => do
 elab "assert_namespace_clean " root:ident : command => do
   let env ← getEnv
   let rootName := root.getId
+  let mut st : CollectAxioms.State := {}
   let mut checked := 0
   for (n, _) in env.constants.toList do
     unless rootName.isPrefixOf n do continue
@@ -63,10 +64,10 @@ elab "assert_namespace_clean " root:ident : command => do
     -- content, and an extracted subproof carrying a gap puts `sorryAx` into its
     -- PARENT's closure, which this sweep checks under the parent's own name.
     if n.isInternal then continue
-    let axs ← liftCoreM <| collectAxioms n
-    if axs.contains ``sorryAx then
+    st := (((CollectAxioms.collect n).run env).run st).2
+    if st.axioms.contains ``sorryAx then
       throwError "AUDIT FAILURE: {n} transitively depends on sorryAx"
-    for a in axs do
+    for a in st.axioms do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "AUDIT FAILURE: {n} depends on non-standard axiom {a}"
     checked := checked + 1

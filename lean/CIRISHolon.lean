@@ -196,6 +196,9 @@ import CIRISHolon.GaloisDrive
 import CIRISHolon.SpeedEveryList
 import CIRISHolon.PalindromeCJWW
 import CIRISHolon.ShearedCone
+import CIRISHolon.ReadAdjointForm
+import CIRISHolon.RentOffOrigin
+import CIRISHolon.ExcessFirstOrder
 import CIRISHolon.WalkCurrent
 import CIRISHolon.Bodies
 import CIRISHolon.Third

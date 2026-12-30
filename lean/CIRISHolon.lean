@@ -189,6 +189,8 @@ import CIRISHolon.HandTwoRowsPremised
 import CIRISHolon.ChainPremised
 import CIRISHolon.BeatNodesComplete
 import CIRISHolon.PeriodsExclusion
+import CIRISHolon.PeriodsEveryL
+import CIRISHolon.PeriodsCount
 import CIRISHolon.WalkCurrent
 import CIRISHolon.Bodies
 import CIRISHolon.Third

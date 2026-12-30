@@ -141,7 +141,7 @@ Proof: formally verified (F.15).
 
 ## Appendix F. Formal verification
 
-*Appendices F, C, P and D are generated at repository commit `001d459fcadb`, the archived snapshot this paper cites. They are pasted unedited.*
+*Appendices F, C, P and D are generated at repository commit `27dfad205157`, the archived snapshot this paper cites. They are pasted unedited.*
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no `sorry` in its code and its module is in the root import list that CI builds. Axioms are those the audit `lean/Audit/AxiomAudit.lean` pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -159,24 +159,86 @@ Each row is a result of the body checked in Lean 4. Status is read from the tree
 | F.6 | Theorem 2.8 | Cyclic symmetry and reflection force isotropy | `FinalThree.cyclic_reflection_forces_isotropy` | `CIRISHolon.FinalThree` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `FinalThree.isotropic_cone_iff` | `CIRISHolon.FinalThree` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 | F.7 | Theorem 2.9 | DISC-14 · The common-cone criterion | `ContactEndToEnd.cone_iff_cross` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.8 | Theorem 3.1 | The cone within residuals | `ConeQuant.cone_within` | `CIRISHolon.ConeQuant` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.9 | Proposition 3.2 | The species set | `SpeciesPlug.species_cone_within` | `CIRISHolon.SpeciesPlug` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.8 | Theorem 2.10 | The walk in a field on the links | `LinkField.linkRun_gauge` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.covariant_list` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.coupled_local_law` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.gauss_kept` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.keepsGauss_ampere` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.keepsGauss_faraday` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.keepsGauss_list` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.contact_covariant_iff` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.pairRun_gauge` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkJoin.relabel_keepsPair_phase` | `CIRISHolon.LinkJoin` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkGauss.fluxBeat_gaussMul` | `CIRISHolon.LinkGauss` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTurn.covariant_twiceTurn` | `CIRISHolon.LinkTurn` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkJoin.current_is_response` | `CIRISHolon.LinkJoin` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkJoin.gauge_is_gaussMul` | `CIRISHolon.LinkJoin` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkJoin.gauss_generates_gauge` | `CIRISHolon.LinkJoin` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkJoin.gauge_is_gaussMul_fin` | `CIRISHolon.LinkJoin` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkJoin.fluxBeatRead_gaussMul` | `CIRISHolon.LinkJoin` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.encounter_gauge_words` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.torusEncounter_gauge` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.encounter_commutes_gauss` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.torusFlux_commutes_gauss` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.twave_gauge` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.pairMap_levels` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkMeet.frozen_beat` | `CIRISHolon.LinkMeet` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.crew_gauge_words` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.wordwise_commutes` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.crew_commutes_gauss` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.crewFluxRule_commutes_iff` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.keepsHeld_keepsCrew` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.crewWave_gauge` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.crew_level` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.pair_is_crew` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.moves_gauge` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.moves_commute` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.read_passes` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.crewFluxRead_mul` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+| F.9 | Theorem 2.11 | The twist and the Ward identity | `LinkField.ramp_dress_period` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkField.uniform_removed_only` | `CIRISHolon.LinkField` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTwist.torusRun_conj` | `CIRISHolon.LinkTwist` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTwist.twistLevelEquiv` | `CIRISHolon.LinkTwist` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTwist.twist_sum_zero` | `CIRISHolon.LinkTwist` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTwist.phase_curvature_average_zero` | `CIRISHolon.LinkTwist` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTwist.dressBlind_returnsAt` | `CIRISHolon.LinkTwist` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.dressBlind_levelSum` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.seaAt_period` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.sea_differences_sum_zero` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.sea_curvature_average_zero` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.sea_ward` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.sea_ward_response` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkSea.sea_lengthwise_wave` | `CIRISHolon.LinkSea` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.kindLevels_gauge` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.kindLevels_lengthwise` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkCrew.kindLevels_twist` | `CIRISHolon.LinkCrew` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTime.time_gauge` | `CIRISHolon.LinkTime` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTime.kept_at` | `CIRISHolon.LinkTime` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTime.kept_parts` | `CIRISHolon.LinkTime` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTime.time_ward` | `CIRISHolon.LinkTime` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTime.wave_for_wave` | `CIRISHolon.LinkTime` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkTime.uniform_time` | `CIRISHolon.LinkTime` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkKernel.twist_side_six` | `CIRISHolon.LinkKernel` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkKernel.twist_one_differs_side_six` | `CIRISHolon.LinkKernel` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+|  |  |  | `LinkKernel.gate_round_differs` | `CIRISHolon.LinkKernel` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+| F.10 | Theorem 3.1 | The cone within residuals | `ConeQuant.cone_within` | `CIRISHolon.ConeQuant` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
+| F.11 | Proposition 3.2 | The species set | `SpeciesPlug.species_cone_within` | `CIRISHolon.SpeciesPlug` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `ConeQuant.cone_within` | `CIRISHolon.ConeQuant` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
-| F.10 | Proposition 3.3 | DISC-14 · Why measure both sectors? | `ContactEndToEnd.independent_stiffness` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.11 | Theorem 3.4 | DISC-15 · Strong CP and a mixing phase | `StrongCP.angle_kept` | `CIRISHolon.StrongCP` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.12 | Proposition 3.3 | DISC-14 · Why measure both sectors? | `ContactEndToEnd.independent_stiffness` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.13 | Theorem 3.4 | DISC-15 · Strong CP and a mixing phase | `StrongCP.angle_kept` | `CIRISHolon.StrongCP` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StrongCP.two_sectors` | `CIRISHolon.StrongCP` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `StrongCP.phase_stays` | `CIRISHolon.StrongCP` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.12 | Proposition 3.5 | A displaced zero | `ContactEndToEnd.shifted_zero` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
-| F.13 | Theorem 4.1 | One speed, at most one | `StraightLine.Step1` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.14 | Proposition 3.5 | A displaced zero | `ContactEndToEnd.shifted_zero` | `CIRISHolon.ContactEndToEnd` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
+| F.15 | Theorem 4.1 | One speed, at most one | `StraightLine.Step1` | `CIRISHolon.StraightLine` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `OffsetWalk.speed_bound` | `CIRISHolon.OffsetWalk` | proved, no sorry | propext, Classical.choice, Quot.sound (pinned by name in the audit) |
 |  |  |  | `Paid0.signal_bound_units` | `CIRISHolon.Paid0` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 |  |  |  | `Paid0.common_speed_le_one` | `CIRISHolon.Paid0` | proved, no sorry | at most the standard three (the audit's namespace sweep) |
 
-13 results, 24 declarations; 13 proved, 0 owed.
+15 results, 86 declarations; 15 proved, 0 owed.
 
 ## Appendix C. Computations
 
-Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit `001d459fcadb`): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
+Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit `27dfad205157`): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
 
 | result | registration | frozen at | results (sha-256) |
 |---|---|---|---|
@@ -213,7 +275,7 @@ Each registration the paper cites, with the date and commit at which it was froz
 | `conformance/unify/B16A_CONE_THEOREM_STAKE.md` | Do bounds on each species' residuals put every species within a stated distance of one cone? | 2026-12-18 | `530c4e2b` | read (`B16A_CONE_WITHIN_RESULTS.md`) |
 | `conformance/unify/EFFECTIVE_CONE2_STAKE.md` | EFFECTIVE-CONE-2: Volume Convergence ($L = 6, 9, 12$) & Gapless Branch Stake | 2026-12-15 | `804e5720` | read (`EFFECTIVE_CONE2_RESULTS.md`) |
 | `conformance/unify/PRICE_FORM2_STAKE.md` | Does the frame's own cut pay the coefficient 32/9 to one part in a million, with every setting of the computation taken to its limit? | 2026-12-07 | `78fc675b` | unread |
-| `conformance/unify/RCA_GAUGE_CONE1_STAKE.md` | RCA-GAUGE-CONE-1: Joint Gauge-Stiffness ($Z_E, Z_B$) and Universal Speed ($c_\gamma$ vs $c_e$) Stake | 2026-12-15 | `f349de5c` | read (`RCA_GAUGE_CONE1_RESULTS.md`) |
+| `conformance/unify/RCA_GAUGE_CONE1_STAKE.md` | RCA-GAUGE-CONE-1: Joint Gauge-Stiffness ($Z_E, Z_B$) and Universal Speed ($c_\gamma$ vs $c_e$) Stake | 2026-12-15 | `f349de5c` | read (`RCA_GAUGE_CONE1_RESULTS.md`, `RCA_GAUGE_CONE1_RESULTS_places_amend.md`) |
 
 6 registrations: 6 frozen, 4 read, 2 frozen and unread, 0 sealed.
 
@@ -234,6 +296,8 @@ For each result, the results of this paper it uses: stated in its marker, named 
 | Definition 2.7 (The half-Hessian) | Definition 1.1 (stated) |
 | Theorem 2.8 (Cyclic symmetry and reflection force isotropy) | Definition 2.7 (stated) |
 | Theorem 2.9 (DISC-14 · The common-cone criterion) | Theorem 2.8 (stated, Lean) |
+| Theorem 2.10 (The walk in a field on the links) | none |
+| Theorem 2.11 (The twist and the Ward identity) | Theorem 2.10 (Lean) |
 | Theorem 3.1 (The cone within residuals) | Theorem 2.9 (stated, witness); Theorem 2.8 (witness); Proposition 3.3 (witness) |
 | Proposition 3.2 (The species set) | Theorem 3.1 (stated); Theorem 2.9 (witness); Proposition 3.3 (witness) |
 | Proposition 3.3 (DISC-14 · Why measure both sectors?) | Theorem 2.9 (stated) |

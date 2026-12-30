@@ -1,6 +1,6 @@
 # kernel.plasma: every block proposed for the root documents and the record, before and after
 
-Proposed on `claude/plasma-kernel`, 2026-12-29. **None of the blocks is applied.** The branch changes no root document; these blocks wait for the research lead's word. They say "in Lean", and CI's Lean job passed on the twelve files of `conformance/unify/LINK_FIELD_PAID.md` at `5b80800bc`. Every before occurs exactly once in its file at `main` `2c22067a1`, but campaign 90's second form, which is pull request 563's text and occurs once at `b2b9f99d4`. With all of them applied to a scratch copy of the tree, `python3 Audit/claims_audit.py` answers ADMITTED with 0 failures and `python3 standard/tools/holonc.py --check --vectors` exits 0. No scorecard row moves and no cell's word changes: `STEELMAN.md`, `STANCE.md` and `CLAUDE.md` are untouched.
+Proposed on `claude/plasma-kernel`, 2026-12-29. **None of the blocks is applied.** The branch changes no root document; these blocks wait for the research lead's word. They say "in Lean", and CI's Lean job passed on the twelve files of `conformance/unify/LINK_FIELD_PAID.md` at `5b80800bc`. Every before occurs exactly once in its file at `main` `4bbde3b04`, which holds pull request 563; for campaign 90 that is the second form, and the first is of the tree before it. With all of them applied to a scratch copy of the tree, `python3 Audit/claims_audit.py` answers ADMITTED with 0 failures and `python3 standard/tools/holonc.py --check --vectors` exits 0. No scorecard row moves and no cell's word changes: `STEELMAN.md`, `STANCE.md` and `CLAUDE.md` are untouched.
 
 Paper V's appendices F, C, P and D are generated; they are made again by the paper's own step after the body changes (`tools/evidence/paper_land.mjs`), and no block here edits them. Two theorems are added, so the body's six later row numbers move by two.
 
@@ -211,7 +211,7 @@ After:
 >   Owed: which of the two the walk's read takes at a coloured corner, or that a word is a label and not a corner
 >   (issue #559).
 
-Where pull request 563 is in `main` first, the entry ends in other words and the same lines go in after its own. Before:
+With pull request 563 in `main`, as it is since `4bbde3b04`, the entry ends in other words and the same lines go in after its own. This form is the one that applies. Before:
 
 >   reads `27`, `-9`, `3`, `-9`, the beat's sign and no hand; 29 theorems, the goal on record before its proof in
 >   `study/forward/words.read/`, branch `claude/corner-read`).
@@ -345,7 +345,7 @@ After:
 >   up: Pauli, Heisenberg and Dirac; Adler, and Bell and Jackiw; what Karsten and Smit, and Nielsen and Ninomiya, say of the doublers' charge.
 > - Every citation in "The exact simulator", "The gauge and tensor-network lane" and the sweep of
 
-Ten rows added to the table of "Matter, the lattice chains and unification", after its last row, which is C131 on `main` and C133 with pull request 563. They are numbered C134 to C143, because that pull request's two rows are C132 and C133 at its head, `b2b9f99d4`. Columns: #, our result and where it is on the record, their result and citation, how the two relate, status of the read.
+Ten rows added to the table of "Matter, the lattice chains and unification", after its last row, which is C133 on `main` at `4bbde3b04`. They are numbered C134 to C143. Columns: #, our result and where it is on the record, their result and citation, how the two relate, status of the read.
 
 > | C134 | The hop of the walk in a field on the links, and that every list of hops and of on-site reads that commute with the charge's action, with the sites and the links transformed together, is the transformed list, while a site function passes alone only where its angles at a step's two ends act alike (`lean/CIRISHolon/LinkField.lean`, `linkRun_gauge`, `covariant_list`, `links_needed`; `LinkJoin.links_needed_both`, `sites_alone_fail`; `conformance/unify/LINK_FIELD_PAID.md`) | Cedzich, Geib, Werner and Werner, "Quantum walks in external gauge fields", J. Math. Phys. 60, 012107 (2019), arXiv:1808.10850: translation systems are equivalent exactly when a gauge transformation connects them. Márquez-Martín, Arnault, Di Molfetta and Pérez, "Electromagnetic lattice gauge invariance in two-dimensional discrete-time quantum walks", arXiv:1808.04488 (Phys. Rev. A 98, 032333 (2018)) | **Convergent finding, credited.** Discrete minimal coupling and the gauge invariance of a walk in link phases are theirs. Ours is the same covariance for this walk's frame on the grid of three axes, for any additive action that commutes with the spin rule, checked in Lean. | abstracts only, by search on 2026-12-29; the second's journal reference not looked up |
 

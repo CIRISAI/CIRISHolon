@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.gauge_step.supports.paid0_unit_gauge",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.gauge_step"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "paid.theorems.thm.paid0.unit_gauge"
+ },
+ "because": "The older: \"The dress by unit site phases is the local gauge transformation, and the one-walker beat is covariant.\" The newer proves the travel's part on the grid for every link field, not only links made of site phases: \"the step of the transformed field in the transformed links is the transformed step\". The older's read and spectrum are outside the newer, and its finite index set and the grid are not joined in Lean. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
+}

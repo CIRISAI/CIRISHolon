@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.words_hands_derived",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.hands.derived"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "The hands of the corners, by which G8's two sets of charges, four states and twelve, are chosen. The tier uses them as lists of charges and prepares no hand. Taken as generated, not re-checked."
+}

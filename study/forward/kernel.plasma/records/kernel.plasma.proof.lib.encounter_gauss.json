@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.encounter_gauss",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "With the links' own field in the amplitude and a charge on each walker's word, the beat of two walkers under ENCOUNTER-1's rule, its meeting and its reads included, commutes with the multiplication by every number read off the pair's Gauss function, the projector on a sector of the constraint among them.",
+ "about": {
+  "what": "model",
+  "name": "LinkMeet.encounter_commutes_gauss"
+ },
+ "when": "Exact, on the infinite grid Z^3, for any list of hops, charges in any additive group and every strength of the meeting and of the reads. The words are left as they are. On a torus of every side it is LinkMeet.torusFlux_commutes_gauss, and on a finite torus the constraint generates the transformation, for charges and a links' field in whole numbers (LinkMeet.twave_gauge). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 67, row L23"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkMeet.lean",
+     "at": "encounter_commutes_gauss, line 484"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkMeet.encounter_commutes_gauss"
+ }
+}

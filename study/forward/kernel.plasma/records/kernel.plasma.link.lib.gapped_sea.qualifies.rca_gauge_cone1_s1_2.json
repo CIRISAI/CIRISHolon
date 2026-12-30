@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.gapped_sea.qualifies.rca_gauge_cone1_s1_2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.gapped_sea"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "conformance.unify.rca_gauge_cone1.s1_2"
+ },
+ "because": "The older: \"K_xx(0,0) was -136.23 against 1e-11\". The newer is a sea with a gap whose curvature is \"-N^5 cos m / |sin m| in the twist at twist zero\" and \"integrates to zero over one period of the twist\", so a curvature at twist zero that is not zero is no failure of an identity. It is another beat, does not give the number's size, and leaves the red per-k gate (\"worst 0.561 against 1e-7\") as it stands. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.links_still.related.independent_stiffness",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.choice.links_still"
+ },
+ "relation": "related",
+ "to": {
+  "record": "steelman.l59.independent_stiffness"
+ },
+ "because": "The older: \"whether the walk's link carries such terms or only what matter induces is B7b's question\". The newer puts no such term in, \"The links stand still\", so it reads neither stiffness and says nothing of light's speed. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

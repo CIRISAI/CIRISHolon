@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.s2_s1.led_to.refuse_at_step",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "engine.kernel.s2.s1"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.refuse_at_step"
+ },
+ "because": "The older: \"A state of four open charges (Casimir 2) was refused all eight times it was handed up\". The newer takes that form, \"may be laid, and is refused\", with one difference: S2's open state \"kept stepping\", and here the step itself is what is refused. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

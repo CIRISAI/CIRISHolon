@@ -1,0 +1,51 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.step_bijection",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "A step of the walk in any link field is a bijection of the fields, and its inverse is the step back in the same link field.",
+ "about": {
+  "what": "model",
+  "name": "LinkField.linkHopPerm"
+ },
+ "when": "Exact, on the infinite grid Z^3, for any spin rule and any charge action that commutes with it. In the library: the root file imports it, and its .olean was built on this machine on 2026-12-29. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 63, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "lean/CIRISHolon/LinkField.lean",
+     "at": "linkHopPerm, line 192"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_3"
+   },
+   "how": "the step of the walk, which the link-field step is with every link 0. Taken as generated, not re-checked."
+  }
+ ],
+ "native": {
+  "id": "LinkField.linkHopPerm"
+ }
+}

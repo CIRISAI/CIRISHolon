@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.twist_conjugate",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "On the torus of side L, where L times the angle theta_0 turns no value, the walk in the uniform link angle theta + theta_0 is the walk in theta dressed by a site phase that is a bijection of the torus's fields.",
+ "about": {
+  "what": "model",
+  "name": "LinkField.twist_period"
+ },
+ "when": "For any charge action and any list of steps. The hypothesis is on what the angle does: L times theta_0 turns no value. For the phase that is every angle with L theta_0 a whole number of turns (LinkField.phase_whole_turns; for a value that is not zero only those, LinkField.phase_turns_nothing_only), and for quarter turns every k with 4 dividing L k (LinkKernel.kernel_twist_period). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 73, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkField.lean",
+     "at": "twist_period, line 897"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkField.twist_period"
+ }
+}

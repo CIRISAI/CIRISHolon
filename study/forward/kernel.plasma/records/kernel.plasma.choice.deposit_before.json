@@ -1,0 +1,47 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.deposit_before",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The deposit is formed from the field as it stood before the sub-step, from the two sums the sub-step moves, and taken off the link it crossed after the ledger has been multiplied by 4.",
+ "about": {
+  "what": "method",
+  "name": "the order of the deposit"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 130, part 3, choice 3"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 215, part 4, Q3"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept_scaled"
+   },
+   "how": "the order, times 4 and then the deposit at the new scale, is its 4 (E - J). Taken as generated, not re-checked."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.ramp_dress_period.qualifies.rca_gauge_cone1_s1_2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.ramp_dress_period"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "conformance.unify.rca_gauge_cone1.s1_2"
+ },
+ "because": "The older: \"K_xx(0,0) was -136.23 against 1e-11\", at a uniform link angle on one grid. The newer: a uniform angle's ramp keeps the torus's fields \"exactly when L times theta_a turns no value, on every axis\", so near angle 0 a uniform angle is no transformation of one torus and that number alone shows no broken invariance. It leaves the red per-k gate (\"worst 0.561 against 1e-7\") as it stands, does not explain the number's size, and does not settle the comparison, which is disputed and waits for a person. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.s1_s2_3.led_to.fq1_bar",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "engine.kernel.s1.s2_3"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.fq1_bar"
+ },
+ "because": "The older: \"A fine frame took 12 ms in Node\", at 262 144 sites and before the cut. The newer's estimate, \"9.8 ms\", scales that time by the sites and the operations a site. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

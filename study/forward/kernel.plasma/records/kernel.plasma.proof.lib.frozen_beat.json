@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.frozen_beat",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "With no field on the links, the walk of LinkMeet.lean on the torus of side 3 along the fifteen hops of the beat is the frozen matrix Encounter.pairBeat on each word's state.",
+ "about": {
+  "what": "model",
+  "name": "LinkMeet.frozen_beat"
+ },
+ "when": "Exact, for every strength of the meeting and of the reads. Encounter.lean is ENCOUNTER-1's frozen file, unmodified; LinkMeet.lean imports it, and so it is in the library's build. With the two meeting where they share a site of the box, the grid's own walk on the pair's fields of period 3 is the same beat (LinkMeet.frozen_on_grid). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 61, row L17"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkMeet.lean",
+     "at": "frozen_beat, line 1555"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkMeet.frozen_beat"
+ }
+}

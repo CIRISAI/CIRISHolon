@@ -1,0 +1,61 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.question",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "question",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "Can the walk in quarter-turn links be built as tier Q1 of the kernel, carrying up to sixteen fields with word charges and one ledger of charge in whole numbers, equal by bits to its Rust referee, with a Gauss residual that reads 0 at every site after every sub-step taken?",
+ "about": {
+  "what": "instrument",
+  "name": "kernel tier Q1, charge on the links of the walk (GANTT B7a with B17a, B11 and B20)"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. It asks for a carrier only: sides 6 to 32, links that stand still, at most 28 halving sub-steps. It serves B7b, A7b and B11, which need links whose charge is accounted for by tests that can fail. It does not ask for any response of many charges, and it does not close B7a, B17a, B11 or B20.",
+ "strength": "open",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 14, part 1, What it does"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 323, part 5, Done when: Q1 kernel gates 9/9, run twice"
+    }
+   }
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "GANTT.md",
+     "at": "line 163, B7a, and lines 160, 165 and 177 for B17a, B11 and B20"
+    }
+   },
+   "how": "the task wording, read"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "engine.kernel.s1.s1_2"
+   },
+   "how": "S1's whole-number walk, which the tier extends. Taken as generated, not re-checked."
+  }
+ ],
+ "decided_by": "The gate gateq1.mjs, run twice with every line equal but the cost's, and plantsq1.mjs, on the built module: all nine gates green and every planted fault caught, or not."
+}

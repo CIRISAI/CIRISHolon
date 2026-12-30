@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.s1_s1_2.led_to.instrument",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "engine.kernel.s1.s1_2"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.instrument"
+ },
+ "because": "The older: \"Every float cell times 2^28 equals the integer walk at frame 7.\" The newer builds on that whole-number walk: \"a module of its own with S1's whole-number walk beside it unchanged\". The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

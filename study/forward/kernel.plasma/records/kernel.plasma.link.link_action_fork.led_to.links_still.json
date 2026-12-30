@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.link_action_fork.led_to.links_still",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "paid.theorems.thm.paid1.link_action_fork"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.links_still"
+ },
+ "because": "The older: \"With positive terms of its own the ratio can be any positive speed squared\", and with none it is matter's alone. The newer takes neither branch: \"What moves the links is B7b's question.\" The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

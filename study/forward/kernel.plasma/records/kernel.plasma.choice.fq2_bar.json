@@ -1,0 +1,46 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.choice.fq2_bar",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "choice",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "The time of a frame with the sixteen states over that with a neutral pair, side 32, is held under 8. If it is not, the links' sums are formed once a sub-step for all fields.",
+ "about": {
+  "what": "method",
+  "name": "FQ2 and its bar"
+ },
+ "when": "Written 2026-12-29 by the forward study from its own plan, brief 47, engine/kernel/briefs/CHARGE.md at commit fe5c9f2b (proposed; local, not pushed). Four agents attacked the draft before it and each said fix first; the mended text has been read by nobody but its author, no person has reviewed it or this record, and the research lead has not ruled on it. Nothing of the tier is built or run: no referee, pin, kernel or gate exists. A choice no proof forces, open to the research lead. Expected before any run: 7.3, and under the bar with chance 0.75. 8 is what sixteen fields cost over two if nothing is shared.",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 406, part 6, FQ2"
+    }
+   }
+  }
+ ],
+ "numbers": [
+  {
+   "name": "bar",
+   "value": "8",
+   "unit": "1"
+  },
+  {
+   "name": "expected",
+   "value": "7.3",
+   "unit": "1"
+  },
+  {
+   "name": "chance of under",
+   "value": "0.75",
+   "unit": "1"
+  }
+ ]
+}

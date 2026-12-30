@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.each_hand_neutral.supports.words_hands_which_allow",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.each_hand_neutral"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "words.hands.which_allow"
+ },
+ "because": "The older: \"The beat's list passes\", where passing asks that the hand-weighted sum of the charge and of its cube vanish. The newer is stronger for that list: the charges \"of the four states of hand plus sum to zero, and so do those of the twelve states of hand minus; the sums of their cubes vanish too\". It uses the same hands and charges, so it is no independent evidence. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
+}

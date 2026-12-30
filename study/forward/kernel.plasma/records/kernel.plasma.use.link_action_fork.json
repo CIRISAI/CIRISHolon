@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.link_action_fork",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "paid.theorems.thm.paid1.link_action_fork"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "Whether the link has an action of its own or only what matter induces is B7b's question. The tier leaves both branches open by holding the links still. Taken as generated, not re-checked."
+}

@@ -1,0 +1,4 @@
+N=96  VP = 0.0659984474827  the three axes within 4.1e-15  the record prints 0.065998447: off by 4.8e-10
+N=192  VP = 0.0659894947290  the three axes within 7.6e-15  the record prints 0.065989495: off by 2.7e-10; the pin 0.0659894947195571: off by 9.4e-12
+GREEN
+exit 0

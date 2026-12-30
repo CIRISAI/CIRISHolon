@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.links_needed_both",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "If the site phases alone, without the links, pass through one step for every field, then the phases at the step's two ends act alike on every value.",
+ "about": {
+  "what": "model",
+  "name": "LinkJoin.links_needed_both"
+ },
+ "when": "Exact, on the infinite grid Z^3, for any spin rule and any charge action that commutes with it, and a step of any number of half-cells. It is on every value: the part that moves up and the part that moves down together. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 62, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkJoin.lean",
+     "at": "links_needed_both, line 2726"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkJoin.links_needed_both"
+ }
+}

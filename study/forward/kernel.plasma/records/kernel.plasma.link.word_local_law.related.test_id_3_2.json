@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.word_local_law.related.test_id_3_2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.word_local_law"
+ },
+ "relation": "related",
+ "to": {
+  "record": "paper.clean.test.id_3_2"
+ },
+ "because": "The older owes \"a local current conserved by the interacting walk whose charge on each of the sixteen words is the word's charge in thirds, and a pole of the walk that carries it\". The newer has a current weighted by the charges, but \"The charge is a label on a field\" that is put in, and there is no contact and no pole. It does not read the test, which stays open. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
+}

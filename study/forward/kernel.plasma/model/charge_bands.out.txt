@@ -1,0 +1,6 @@
+flux 0 quarter turns a cell, charge 3 thirds, grid 8 by 32 by 32: 0.157947 0.157947 0.157947   largest off-diagonal of U in the eigenvectors 1.1e-12
+flux 1 quarter turns a cell, charge 3 thirds, grid 8 by 32 by 32: 0.018917 0.018917 0.455690   largest off-diagonal of U in the eigenvectors 2.7e-12
+flux 1 quarter turns a cell, charge -3 thirds, grid 8 by 32 by 32: 0.018917 0.018917 0.455690   largest off-diagonal of U in the eigenvectors 2.0e-12
+flux 0 quarter turns a cell, charge 3 thirds, grid 12 by 48 by 48: 0.157947 0.157947 0.157947   largest off-diagonal of U in the eigenvectors 7.0e-12
+flux 1 quarter turns a cell, charge 3 thirds, grid 12 by 48 by 48: 0.019030 0.019030 0.454205   largest off-diagonal of U in the eigenvectors 1.3e-11
+flux 1 quarter turns a cell, charge -3 thirds, grid 12 by 48 by 48: 0.019030 0.019030 0.454205   largest off-diagonal of U in the eigenvectors 4.6e-11

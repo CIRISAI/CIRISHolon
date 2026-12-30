@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.paper_clean_def_1_5",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "paper.clean.def.1_5"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "The frame's five steps and their turning by one place, which q_frame(0), (1) and (2) run. Taken as generated, not re-checked."
+}

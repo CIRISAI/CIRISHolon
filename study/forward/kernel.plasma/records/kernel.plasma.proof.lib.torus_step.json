@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.torus_step",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "In links of period L along every axis, a step takes a field of period L to a field of period L.",
+ "about": {
+  "what": "model",
+  "name": "LinkKernel.onTorus_linkHop_links"
+ },
+ "when": "For any spin rule, any charge action and any periodic links. The brief uses it to read the infinite grid's theorems at the torus's own sites. With a ledger of period L the sub-step with its deposit keeps the ledger's period (LinkKernel.ledger_onTorus). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 72, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkKernel.lean",
+     "at": "onTorus_linkHop_links, line 602"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkKernel.onTorus_linkHop_links"
+ }
+}

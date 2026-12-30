@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.rca_gauge_cone1_s1_2.led_to.gates_and_plants",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "conformance.unify.rca_gauge_cone1.s1_2"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.gates_and_plants"
+ },
+ "because": "The older's own condition: \"K_xx(0,0) on one L^3 grid is the twist curvature\". So the newer's \"G6 the twist\" tests a uniform angle only against its period and on a side the walk goes round, and no gate claims a Ward zero. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.sea_period.qualifies.rca_gauge_cone1_s1_2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.sea_period"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "conformance.unify.rca_gauge_cone1.s1_2"
+ },
+ "because": "The older's amendment calls K_xx(0,0) \"the twist curvature: zero in the twist average\". The newer proves that for the run's own beat and for \"the second differences in the twist\"; for the second derivative it holds where the energy is smooth. It says nothing of the value -136.23 on one grid. The twist-averaged run is owed, and the comparison is disputed and waits for a person. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
+}

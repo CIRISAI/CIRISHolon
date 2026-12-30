@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.thm_4_5.led_to.coupled_local_law",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "paper.clean.thm.4_5"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.proof.coupled_local_law"
+ },
+ "because": "The older has, for the free step, the current on the link and that the density after the step obeys it \"at every site and exactly\". The newer carries it to a field on the links: the change is \"minus the divergence of the free walk's own current\". It is built from the older, so it is no second proof of it. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older one is taken as generated, not re-checked."
+}

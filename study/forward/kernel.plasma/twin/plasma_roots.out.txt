@@ -1,0 +1,9 @@
+green  B2 Landau root, k = 0.3            1.159846480592 - 0.01262036842112 i      size of D 1.1e-15; with Z by its equation 4.5e-13; off the table 3.2e-8
+green  B2 Landau root, k = 0.4            1.285056969654 - 0.06612795869075 i      size of D 2.0e-15; with Z by its equation 1.6e-13; off the table 4.1e-8
+green  B2 Landau root, k = 0.5            1.415661888605 - 0.1533594669096 i       size of D 0.0e+0; with Z by its equation 7.7e-14; off the table 3.3e-8
+green  B3 two streams, largest growth     0.353553390593274 at k v = 0.612372435695794 1/(2 sqrt 2) = 0.353553390593274; size of the relation 1.1e-16; a search gives k v = 0.61237242
+green  B4 Weibel growth                   0.02783711903008 (real part 0.0e+0)      size of the relation 3.6e-15; with Z by its equation 1.2e-14; off the table 1.9e-8
+green  C1 Schwinger boson, M / g          0.5641895835477563                       pi x^2 - 1 = 1.1e-16; off the table 1.6e-8
+green  Z, series against its equation     1.5e-14                                  the largest difference at the three Landau arguments
+GREEN: every root solves its relation and agrees with the table to its printed digits
+exit 0

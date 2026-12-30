@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.most_four.supports.a9a_occ3",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.most_four"
+ },
+ "relation": "supports",
+ "to": {
+  "record": "found.a9a.local_state_2.read.occ3"
+ },
+ "because": "The older counts three walkers of one word on one fine cell: \"at the fine cell under exclusion none 0, site 0, walker (a) 4 and walker (b) 0\". The newer, for any number of walkers: with the bit at the site a state is zero \"where more than two do\", so three give 0, and with a bit of each walker's own it is zero only \"where more than four walkers of one word stand on one site\", so three are allowed. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
+}

@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "kernel.plasma.use.rca_contact_tier_s0_3",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "conformance.unify.rca_contact_tier.s0_3"
+ },
+ "task": "B7a with B17a, B11 and B20: charge, the links and Gauss's law on the walk, with the corners' hands, as the basis of a plasma tier of the kernel",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "premise",
+ "why": "Dropping the links was seen there as 0.03932, far over the bar. It is the pattern of G4's plant, q_gauge with the links left as they are. The number is of the binary before the amendment; the brief cites 0.03968 on the amended one. Taken as generated, not re-checked."
+}

@@ -1,0 +1,51 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.gauss_kept_scaled",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "If the values after a step are scaled so that the density is multiplied by a whole number k, and the ledger after its deposit is multiplied by k, the Gauss residual is k times what it was. So a residual of zero stays zero in whole numbers.",
+ "about": {
+  "what": "model",
+  "name": "LinkLedger.gauss_kept_scaled"
+ },
+ "when": "Exact, on the infinite grid Z^3, for any spin rule and any charge action that commutes with it. The density must split over the spin rule and be kept by the charge's action. The kernel is on a torus. The tier uses k = 4 on the two axes that halve; that its step scales the density so is a hypothesis of the theorem. UNCHECKED BY CI: LinkLedger.lean is a draft that was checked alone on one machine with no error; it is not in the root's list of imports at this commit, so CI's build does not reach it. Taken as generated, not re-checked: the theorem was seen where named and read as text, and not rebuilt for this record. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 68, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "fe5c9f2bd4c220d60dd9371ad19c8106fb7f3147",
+     "path": "lean/CIRISHolon/LinkLedger.lean",
+     "at": "gauss_kept_scaled, line 138"
+    }
+   }
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "kernel.plasma.proof.gauss_kept"
+   },
+   "how": "the step before the scaling"
+  }
+ ],
+ "native": {
+  "id": "LinkLedger.gauss_kept_scaled"
+ }
+}

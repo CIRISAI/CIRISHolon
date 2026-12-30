@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.gate_round",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "On the torus of side 6, for two fields of charges 3 and -3 with the kernel's spin rule and one quarter turn on every link along the first axis, three steps of two half-cells along that axis take both fields to minus themselves, at every site and from every start.",
+ "about": {
+  "what": "model",
+  "name": "LinkKernel.gate_round_one"
+ },
+ "when": "Exact. With no link and with two quarter turns the same three steps bring both fields back (LinkKernel.gate_round_none, gate_round_two), and with three quarter turns they give minus again (LinkKernel.gate_round_three). Three steps of two are one step of six (LinkField.linkHop_linkHop), once round the side. The steps, the fields and the link are those of the brief's script round. The module's stored numbers carry a factor 8 from the three doublings, and the brief's model returns 8, -8, 8 and -8 times the start. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "engine/kernel/briefs/CHARGE.md",
+     "at": "line 74, the brief stands on it here"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkKernel.lean",
+     "at": "gate_round_one, line 1274"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkKernel.gate_round_one"
+ }
+}

@@ -1,0 +1,58 @@
+clean module: every test green
+  beat: links with field at the end 648, sites moved 4041, EMAX 2.95 units of 4^W
+  gauge: links with field at the end 648, sites moved 0, EMAX 2.95 units of 4^W
+  plus: links with field at the end 486, sites moved 0, EMAX 0.50 units of 4^W
+  minus: links with field at the end 486, sites moved 6306, EMAX 0.50 units of 4^W
+  sixteen: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  odd: links with field at the end 1029, sites moved 7037, EMAX 2.00 units of 4^W
+  twist 6 0: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  twist 6 2: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  twist 6 1: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 0: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 1: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 2: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  round 3: links with field at the end 0, sites moved 0, EMAX 0.00 units of 4^W
+  twist side 6, k = 1: sites whose density differs from k = 0, frames 1 to 7: 0 8 18 18 18 18 18
+  round side 6, k = 0 1 2 3: both fields after three sub-steps of two along axis 0, as a multiple of the start: 8 -8 8 -8
+  refuse: 176 calls, codes unlike the table: none
+  RES after each laying call of beat: 1 2 0 1 0 0
+  beat taken back 25 sub-steps: every division exact true start by bits true
+  links where the joint ledger is not the sum of the four single ones: 0
+  plant nolinks   G1 G4   records: gauge
+  plant bsign     G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, twist 6 1, refuse
+  plant kbm       G1 G4   records: beat, gauge, plus, minus, sixteen, odd, refuse
+  plant kfx       G1 G4   records: beat, gauge, plus, minus, sixteen, odd, refuse
+  plant kf1       G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, round 1, round 2, round 3, refuse
+  plant sixths    G1 G4 G6   records: beat, gauge, plus, minus, sixteen, odd, twist 6 1, round 1, round 3, refuse
+  plant nodep2    G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
+  plant no4       G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
+  plant x4field   G1 G2 G3 G3:links G6 G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, round 0, round 1, round 2, round 3, refuse
+  plant late      G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
+  plant dep1      G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, odd, refuse
+  plant strsign   G1 G2 G3 G3:links G7   records: beat, gauge, odd, refuse
+  plant strwrap   G1 G2 G3 G3:links G7   records: beat, gauge, odd, refuse
+  plant sig2      G1 G2 G3 G3:links G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, refuse
+  plant mask      G1 G2 G3 G3:links G6 G7   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, round 0, round 1, round 2, round 3, refuse
+  plant first     G1 G2   records: beat, gauge, odd, refuse
+  plant loop      G1 G3:links   records: beat, gauge, plus, minus, sixteen, odd, twist 6 0, twist 6 2, twist 6 1, round 0, round 1, round 2, round 3, refuse
+  plant seam      G1 G6   records: twist 6 2, twist 6 1, round 1, round 2, round 3
+  plant linkaxis  G1   records: odd
+  plant strstride G1 G2 G3 G3:links   records: odd
+  plant strabs    G1 G2 G3 G3:links   records: odd
+  plant c2        G1   records: odd
+  plant noemax    G1 G2 G7   records: beat, gauge, plus, minus, odd, refuse
+  plant half      G1   records: refuse
+  plant no3       G1 G7   records: refuse
+  plant no1       G1 G7   records: refuse
+  plant no2       G1 G7   records: refuse
+  plant no4c      G1 G7   records: refuse
+  plant noodd     G1 G7   records: refuse
+  plant no5       G1 G7   records: refuse
+  plant no5s      G1 G7   records: refuse
+  plant no6       G1 G7   records: refuse
+  plant beatH     G1 G7   records: refuse
+  plant beatc     G1 G7   records: refuse
+free: digests of S1 for both fields, frames 1 to 7: true links with field 0
+twist side 32 k 1 the dressed k 0: true ; side 30 k 2: true
+flux: codes 00000000000 links with field 0 ; the two fields' densities equal at every site of frame 7: true
+demo: codes 0000000000000 W 27 residual 0 links with field 66734 EMAX units 3.05

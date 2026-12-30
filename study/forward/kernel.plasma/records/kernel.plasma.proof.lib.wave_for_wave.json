@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.wave_for_wave",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "At every wave number of a torus and every frequency, a wave on the links of size 2 s sin(q/2) along each axis, q its angle a site there, does to every read that the transformation leaves as it is what a wave of size 2 s sin(W/2) on the links in time does, W its angle a sub-step, at every amplitude s.",
+ "about": {
+  "what": "model",
+  "name": "LinkTime.wave_for_wave"
+ },
+ "when": "Exact, for any number of walkers that meet and moves that the transformation passes. The wave on the links is the change of a wave of the sites, and the start on that side is the one that this wave, as it starts, transforms; on the other side it is the start as it is. With the links held through each beat it is LinkTime.wave_by_beats, W the angle a beat. An angle in time the same at every site moves no such read (LinkTime.uniform_time); in the walk's equation, at a unit charge, its sum over the walk is minus the A_0 of RCA-GAUGE-CONE-1's stake (LinkTime.walk_equation). In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 69, row L25"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkTime.lean",
+     "at": "wave_for_wave, line 408"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkTime.wave_for_wave"
+ }
+}

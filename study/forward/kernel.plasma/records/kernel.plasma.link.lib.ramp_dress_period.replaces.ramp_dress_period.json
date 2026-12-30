@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.ramp_dress_period.replaces.ramp_dress_period",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.ramp_dress_period"
+ },
+ "relation": "replaces",
+ "to": {
+  "record": "kernel.plasma.proof.ramp_dress_period"
+ },
+ "because": "The same statement, word for word: \"exactly when L times theta_a turns no value, on every axis\". The older stood on \"a scratch draft in study/forward/kernel.plasma/lean_holes/\"; the newer is a theorem of LinkField.lean, which the root imports. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
+}

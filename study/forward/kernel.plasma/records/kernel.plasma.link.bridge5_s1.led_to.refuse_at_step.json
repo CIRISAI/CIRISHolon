@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.bridge5_s1.led_to.refuse_at_step",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "conformance.gravity.bridge5.s1"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.refuse_at_step"
+ },
+ "because": "The older: \"Gauss failed at vertex 1\" after a step built on bare indices. The brief answers that lesson (M-BARE-CHARGE) with the newer: a state that does not solve Gauss's law \"is refused at the first sub-step asked of it\". The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

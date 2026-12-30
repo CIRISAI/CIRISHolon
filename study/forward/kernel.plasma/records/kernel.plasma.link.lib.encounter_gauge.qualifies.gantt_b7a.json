@@ -1,0 +1,19 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.encounter_gauge.qualifies.gantt_b7a",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.encounter_gauge"
+ },
+ "relation": "qualifies",
+ "to": {
+  "place": {
+   "repo": "CIRISAI/CIRISHolon",
+   "commit": "b0723690f0576d9de0c4c1f0a2d82c28b28fb565",
+   "path": "GANTT.md",
+   "at": "line 163, B7a"
+  }
+ },
+ "because": "The older asks for \"the local gauge transformation on sites and links and the Gauss constraint the beat commutes with\" from \"the encounter rule, contact included\", and calls the row blocked. The newer has the transformation for ENCOUNTER-1's rule, \"at every strength of the meeting and of the reads\"; the constraint is LinkMeet.encounter_commutes_gauss. Which rule the walk takes at every occupancy stays open, so B7a is not closed. The line is the research lead's to change. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
+}

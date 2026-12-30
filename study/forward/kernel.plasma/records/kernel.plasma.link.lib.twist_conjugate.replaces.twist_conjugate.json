@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.lib.twist_conjugate.replaces.twist_conjugate",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "kernel.plasma.proof.lib.twist_conjugate"
+ },
+ "relation": "replaces",
+ "to": {
+  "record": "kernel.plasma.proof.twist_conjugate"
+ },
+ "because": "The same statement: \"the walk in the uniform link angle theta + theta_0 is the walk in theta dressed by a site phase that is a bijection of the torus's fields\". The older was \"a scratch draft\" with \"the hypothesis moved from the angle to what it does\"; the library's twist_period now has that hypothesis itself. The new theorem was checked on one machine and by CI's Lean job at 5b80800bc (run 52653209878, 2026-12-30); no person has reviewed it. The older record is left as it was written."
+}

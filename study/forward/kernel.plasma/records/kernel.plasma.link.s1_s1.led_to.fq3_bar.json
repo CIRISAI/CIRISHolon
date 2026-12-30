@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "kernel.plasma.link.s1_s1.led_to.fq3_bar",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "engine.kernel.s1.s1"
+ },
+ "relation": "led_to",
+ "to": {
+  "record": "kernel.plasma.choice.fq3_bar"
+ },
+ "because": "The older: \"The mean squared speed V is 0.157947420952808\". The newer divides \"One walker's second moment in a flux of a quarter turn a cell, over its moment with no flux\", and the band estimate behind its sides takes the older's V for no flux. The new record is of brief 47 at fe5c9f2b: proposed, nothing built or run, reviewed by no person. The older one is taken as generated, not re-checked."
+}

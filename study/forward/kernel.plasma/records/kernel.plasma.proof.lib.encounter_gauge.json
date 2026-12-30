@@ -1,0 +1,44 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "kernel.plasma.proof.lib.encounter_gauge",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "reported",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29",
+ "says": "Two walkers under ENCOUNTER-1's rule, each with a word that carries a whole-number charge, in one field of angles on the links of Z^3: the walk of the pair transformed at its sites, in the links transformed with them, is the transformed walk, at every strength of the meeting and of the reads.",
+ "about": {
+  "what": "model",
+  "name": "LinkMeet.encounter_gauge_words"
+ },
+ "when": "Exact, on the infinite grid Z^3, for any list of hops, every site function, every field of angles on the links and every relation that says where the two meet, with the charges acting by the numbers of a character, as the phase with real angles and the quarter turns do. ENCOUNTER-1 is of one word; here its meeting and its reads are put on words that they leave as they are. On the torus of every side it is LinkMeet.torusEncounter_gauge. Whether a meeting moves a charge is A10's question and is not answered here. In the library: the root file imports it, and the whole library was built with it on one machine on 2026-12-29, the axiom audit run after. CI's Lean job passed on it at 5b80800bc (run 52653209878, 2026-12-30). Taken as generated, not re-checked: the theorem was seen where named and read as text. No person has reviewed it.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "403d3ad8b9138b4af96ff6c5fe126b48e03a8ef6",
+     "path": "conformance/unify/LINK_FIELD_PAID.md",
+     "at": "line 67, row L23"
+    }
+   }
+  },
+  {
+   "role": "proof",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "ac84da2e25e1e1e365cb4b77e4a86e20b3025078",
+     "path": "lean/CIRISHolon/LinkMeet.lean",
+     "at": "encounter_gauge_words, line 455"
+    }
+   }
+  }
+ ],
+ "native": {
+  "id": "LinkMeet.encounter_gauge_words"
+ }
+}

@@ -3,6 +3,7 @@
  "realised": "For a realised certificate, bound is the consumer's budget, the bound the check tests, and realised is the exact value measured on the run cited, so the margin shows; for a floor the claim is that the realised value is at least the bound, for the other kinds at most. For a price, bound is the price. The budget is never a claim about the budget: it is the bound the check tests (the Constitution session, CC 2.6.1).",
  "names": {
   "01630de9f38096e27a5f8837db0dcc9302c8c6fe4e38579f46bf0e644d040f7f": "engine/kernel/kernel_s5h.wasm",
+  "02ab9bffc51b7e94085e685c44bb144131d227d0fbca53eb153c0e7a416c0e2f": "standard/registry/page.water_game.json",
   "0395a44718b541ad3421d59b3fb5953f7bac633c31afcf967bc0db65fc5704eb": "engine/kernel/S5X_RESULTS.md",
   "03acb46e95ad6cc8cd1a017521352ac09fa482d7d542b1e08e067e0fcbd5b6e0": "engine/kernel/kernel_s5w.wasm",
   "03e34bb347d318cd2760048b362c3b9cbad03c17392ac8eec241e9e2a5121929": "engine/kernel/kernel_s5k.wasm",
@@ -98,7 +99,6 @@
   "593f356352df27e63cf07a6696ed770c4c269b310282110b3fa0dcf7b538fdef": "standard/registry/ladder.horizon.json",
   "5a33a76de920be92faac1704ad618f93b1093ae3f426e356678be8a0171ea901": "standard/registry/kernel.water_law.json",
   "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
-  "5db0355265ae236c486ab0411fa58bcc0a735da5263cd3f9ecd5a20ecde12799": "standard/registry/page.water_game.json",
   "5eb42e0246dd29c872b2f71102da6f98d6de5920ec3b925f01c4e62c138a78a4": "standard/registry/sectors.order_parameter.json",
   "5fd819b9ebea5fc5a46e3a3d68e077f58b334ae366f5ac3e190ed1c6efd4c2c1": "standard/registry/twin.wm_power.json",
   "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d": "conformance/omega/FRAME_JOIN1_RUN.txt",
@@ -6591,9 +6591,9 @@
    "cut": "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
    "kind": "bound",
    "score": 1000000,
-   "declaration": "5db0355265ae236c486ab0411fa58bcc0a735da5263cd3f9ecd5a20ecde12799",
+   "declaration": "02ab9bffc51b7e94085e685c44bb144131d227d0fbca53eb153c0e7a416c0e2f",
    "evidence_refs": [
-    "5db0355265ae236c486ab0411fa58bcc0a735da5263cd3f9ecd5a20ecde12799",
+    "02ab9bffc51b7e94085e685c44bb144131d227d0fbca53eb153c0e7a416c0e2f",
     "0ec01042769d02a8cd1949934d4e3aff7e90b77c7d20c2a62f1579606681ef98",
     "0ff92145a4380c2c68da2965ed5298884184bb6f99e99974960a8dbddcd97f72",
     "31cc46bdf62a2402396dcbc4b7d8ed82a5505dc5a86d93eca2f8c1b3df25425a",

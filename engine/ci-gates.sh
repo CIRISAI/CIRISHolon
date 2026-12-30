@@ -1044,6 +1044,19 @@ cargo run -q --release -p holon-kernel-ref --example pin6a 2>/dev/null >/dev/nul
   && ok "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (pins6a.sha256; S6a 5 gates, the cost a quiet-machine run)" \
   || no "the kernel, S6a: the committed kernel_s6a.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin6a; cd kernel; sha256sum -c pins6a.sha256; node gate6a.mjs --no-cost)"
 
+# Q1 (2026-12-30, build mode; kernel/briefs/CHARGE.md): charge on the links. S1's walk in whole numbers with a quarter
+# turn on each link, and on each link a field that what crosses it is taken off, so that Gauss's law holds at every site to
+# the unit. A build, with no stake (kernel/Q1_RESULTS.md; standard/registry/kernel.charge.json). The referee's own tests are
+# in the holon-kernel-ref tests above. pinq1 writes pinsq1.json again; pinsq1.sha256 holds it, the four fragments and the
+# module, kernel_q1.wasm, which kernel/build_q1.sh builds: 9,000 bytes, 635 pages, no import, no float. gateq1.mjs reads
+# nine tests with sums of its own from the module's memory. It needs node alone.
+cargo run -q --release -p holon-kernel-ref --example pinq1 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pinsq1.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 \
+       || (cd kernel && node gateq1.mjs --no-cost 2>/dev/null | grep -q '^Q1 kernel gates: 9/9'); } \
+  && ok "the kernel, Q1: the committed kernel_q1.wasm meets the referee's pins (pinsq1.sha256; Q1 9 gates, the cost a quiet-machine run)" \
+  || no "the kernel, Q1: the committed kernel_q1.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pinq1; cd kernel; sha256sum -c pinsq1.sha256; node gateq1.mjs --no-cost)"
+
 # holon-splash-ref: the referee of kernel tier S8a (kernel/briefs/SPLASH.md). ZERO dependencies. RELEASE: the pins are the
 # release build's, and rough play throws worlds and calls by a die.
 n_hsr=$(cargo test -q --release -p holon-splash-ref -- --list 2>/dev/null | grep -c ': test$')
@@ -1901,6 +1914,18 @@ if command -v node >/dev/null 2>&1; then
          no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all twenty-seven dares met by scripted fingers"; }
 else
   no "water game page gate needs node, which is not on PATH (NOT skipped)"
+fi
+
+# THE CHARGE PAGE, PLAYED (docs/charge/smoke.mjs). Two opposite charges and the field between them on the kernel's charge
+# tier (kernel_q1.wasm, byte for byte). The check plays the page's script against the referee's pins and forms the
+# picture's sums again. It needs node alone.
+if command -v node >/dev/null 2>&1; then
+  node ../docs/charge/smoke.mjs >/dev/null 2>&1 \
+    && ok "charge page: the kernel byte for byte, the referee's records on the page's script, Gauss's law at every spot, the picture's sums" \
+    || { node ../docs/charge/smoke.mjs 2>&1 | sed 's/^/    /'; \
+         no "charge page: the kernel byte for byte, the referee's records on the page's script, Gauss's law at every spot, the picture's sums"; }
+else
+  no "charge page gate needs node, which is not on PATH (NOT skipped)"
 fi
 
 # The archive: root documents as they stood before a rewrite, never edited again.

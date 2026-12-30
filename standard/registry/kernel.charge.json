@@ -1,0 +1,395 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.charge",
+  "name": "charge on the links of the walk, with its books closed to the unit",
+  "plain": "The kernel's walk carries charge. Each link between two sites holds a number of quarter turns and a field. What crosses a link is turned by it, by its charge in thirds, and is taken off that link's field. So the field that leaves a site, less the field that enters it, is the charge on that site: Gauss's law, at every site, in whole numbers, for up to sixteen fields. With no turn on any link it is the kernel's plain walk by bits. In a steady flux of a quarter turn a cell a walker spreads less across the flux and further along it. The turns stay as they are laid, and no charge pulls on another. The page `docs/charge/` runs on this module.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to sixteen fields of two components on a torus of side 6 to 32, each with a charge of -3 to 3 thirds; a number of quarter turns on each link; the ledger, a whole number on each link; and the number of doublings the fields hold"
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_q1.wasm"
+  },
+  "below": [],
+  "source": [
+    {
+      "path": "engine/kernel/Q1_RESULTS.md",
+      "quote": "fragment more, `src_q1/q1_charge.wat`. With every link at 0 a field in it is S1's walk by bits."
+    },
+    {
+      "path": "engine/kernel/Q1_RESULTS.md",
+      "quote": "**The walk carries charge in a field on its links, and the books close to the unit.**"
+    },
+    {
+      "path": "engine/kernel/Q1_RESULTS.md",
+      "quote": "**It is a field and not a change of names.**"
+    },
+    {
+      "path": "engine/kernel/Q1_RESULTS.md",
+      "quote": "**A walker that goes once round the torus reads the twist.**"
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call returns, and the counts, the norms and the digests of the fields, the turns and the ledger after it"
+    },
+    {
+      "id": "residual",
+      "reads": "at each site the field that leaves less the field that enters less the charge there, summed by the gate from the kernel's memory"
+    },
+    {
+      "id": "crossing",
+      "reads": "every field's density at every site and the ledger on every link, before and after one sub-step"
+    },
+    {
+      "id": "turned",
+      "reads": "the fields and the ledger of a run whose sites and links were turned together, once the turn is taken off"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G1 bits | the module equals its pins at every record of every script, and the files are the bytes `pinsq1.sha256` lists |"
+          },
+          "budget": {
+            "quantity": "a call's return, the doublings, the count of open sites, the largest size on a link, the norms and the digests of the fields, the turns and the ledger, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pinsq1.json, by holon-kernel-ref's examples/pinq1.rs)",
+            "over": "every record of 21 scripts: 464 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "residual/gauss",
+      "readers": [
+        {
+          "id": "gauss",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G2 the residual | the gate forms `G` from memory in its own whole numbers after every call of every script but `refuse`. After a laying call its count of open sites is `RES`; after the last laying call and after every stepping call it is 0 at every site, and `q_gauss()` returns 0; each norm is `4^W`; its own largest `abs(E)` is `q_emax`. It prints the count of links with `E ≠ 0` at the end: over 0 for `beat`, `gauge`, `odd`, `plus`, `minus` and `demo` (648, 648, 1029, 486, 486 and 66,734 in the model), and exactly 0 for `sixteen`, `free`, `twist`, `round` and `flux`, whose sets keep the ledger at 0 by symmetry and test no deposit |"
+          },
+          "budget": {
+            "quantity": "the ledger's divergence less the charge at each site, summed by the gate from the kernel's memory in whole units, against 0",
+            "agrees_with": "0, what Gauss's law reads at a site",
+            "over": "every site after each call of 20 scripts once the set is laid whole, on sides 6, 7, 30 and 32"
+          },
+          "reads": [
+            "residual"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "crossing/own_law",
+      "readers": [
+        {
+          "id": "own_law",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G3 the law and the deposit | on `beat`, `odd` and the first beat of `minus`, from memory before and after each `q_sub(a, n)`, `h` 1 on axes 0 and 1 and 0 on axis 2, with `J_s` formed by the gate from the fields before the call. For each field, at every site: `|X'(y)|² − 4^h |X(y)|² + J(y) − J(y − e_a) = 0`. At every link: `E'[a](y) = 4^h E[a](y) − Σ_s N3[s] J_s(y)`, and `E'[b](y) = 4^h E[b](y)` on the other two axes. It prints the count of sites where a density moved, over 0. The second line is the only one that sees a deposit wrong by a closed loop: the residual does not |"
+          },
+          "budget": {
+            "quantity": "a site's density and a link's field after one sub-step, against the gate's own whole numbers from the state before it",
+            "agrees_with": "the gate's arithmetic of the current and of the deposit",
+            "over": "every site and every link of 55 sub-steps of three scripts, on sides 6 and 7"
+          },
+          "reads": [
+            "crossing"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "turned/untransformed",
+      "readers": [
+        {
+          "id": "untransformed",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G4 the transformation | after every call `gauge`'s fields, with `g` taken off by the gate, are `beat`'s by bits, and its ledger is `beat`'s by bits; before `g` is taken off, some value differs |"
+          },
+          "budget": {
+            "quantity": "the run whose sites and links were turned together, with the turn taken off by the gate, against the run that was not turned",
+            "agrees_with": "the same script with no turn, in the same module",
+            "over": "every stored number of four fields and the whole ledger, in 26 states on side 6"
+          },
+          "reads": [
+            "turned"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G1 bits | the module equals its pins at every record of every script, and the files are the bytes `pinsq1.sha256` lists |"
+          },
+          "budget": {
+            "quantity": "a call's return, the doublings, the count of open sites, the largest size on a link, the norms and the digests of the fields, the turns and the ledger, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pinsq1.json, by holon-kernel-ref's examples/pinq1.rs)",
+            "over": "every record of 21 scripts: 464 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "gauss",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G2 the residual | the gate forms `G` from memory in its own whole numbers after every call of every script but `refuse`. After a laying call its count of open sites is `RES`; after the last laying call and after every stepping call it is 0 at every site, and `q_gauss()` returns 0; each norm is `4^W`; its own largest `abs(E)` is `q_emax`. It prints the count of links with `E ≠ 0` at the end: over 0 for `beat`, `gauge`, `odd`, `plus`, `minus` and `demo` (648, 648, 1029, 486, 486 and 66,734 in the model), and exactly 0 for `sixteen`, `free`, `twist`, `round` and `flux`, whose sets keep the ledger at 0 by symmetry and test no deposit |"
+          },
+          "budget": {
+            "quantity": "the ledger's divergence less the charge at each site, summed by the gate from the kernel's memory in whole units, against 0",
+            "agrees_with": "0, what Gauss's law reads at a site",
+            "over": "every site after each call of 20 scripts once the set is laid whole, on sides 6, 7, 30 and 32"
+          },
+          "reads": [
+            "residual"
+          ]
+        },
+        {
+          "id": "own_law",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G3 the law and the deposit | on `beat`, `odd` and the first beat of `minus`, from memory before and after each `q_sub(a, n)`, `h` 1 on axes 0 and 1 and 0 on axis 2, with `J_s` formed by the gate from the fields before the call. For each field, at every site: `|X'(y)|² − 4^h |X(y)|² + J(y) − J(y − e_a) = 0`. At every link: `E'[a](y) = 4^h E[a](y) − Σ_s N3[s] J_s(y)`, and `E'[b](y) = 4^h E[b](y)` on the other two axes. It prints the count of sites where a density moved, over 0. The second line is the only one that sees a deposit wrong by a closed loop: the residual does not |"
+          },
+          "budget": {
+            "quantity": "a site's density and a link's field after one sub-step, against the gate's own whole numbers from the state before it",
+            "agrees_with": "the gate's arithmetic of the current and of the deposit",
+            "over": "every site and every link of 55 sub-steps of three scripts, on sides 6 and 7"
+          },
+          "reads": [
+            "crossing"
+          ]
+        },
+        {
+          "id": "untransformed",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/CHARGE.md",
+            "quote": "| G4 the transformation | after every call `gauge`'s fields, with `g` taken off by the gate, are `beat`'s by bits, and its ledger is `beat`'s by bits; before `g` is taken off, some value differs |"
+          },
+          "budget": {
+            "quantity": "the run whose sites and links were turned together, with the turn taken off by the gate, against the run that was not turned",
+            "agrees_with": "the same script with no turn, in the same module",
+            "over": "every stored number of four fields and the whole ledger, in 26 states on side 6"
+          },
+          "reads": [
+            "turned"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "Q1: one beat of three frames of five sub-steps on a torus of side 6 to 32, links of whole quarter turns that no step changes, charges of -3 to 3 thirds, up to 28 halving sub-steps from a start at single sites; whole numbers of 32 bits for the fields and 64 for the ledger, with no rounding; the runs of 2026-12-30 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/Q1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8824dcf84d405bf6a8a10c52d350c4f5e95c6eb2a6d5334894b12df6f1ae7777"
+          },
+          "quote": "pins at 464 records of 21 scripts"
+        },
+        {
+          "gate": "the kernel, Q1: the committed kernel_q1.wasm meets the referee's pins (pinsq1.sha256; Q1 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "residual/gauss",
+        "of": "reader",
+        "reader": "gauss"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/Q1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8824dcf84d405bf6a8a10c52d350c4f5e95c6eb2a6d5334894b12df6f1ae7777"
+          },
+          "quote": "the residual formed from memory after each of 288 calls"
+        },
+        {
+          "gate": "the kernel, Q1: the committed kernel_q1.wasm meets the referee's pins (pinsq1.sha256; Q1 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "crossing/own_law",
+        "of": "reader",
+        "reader": "own_law"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/Q1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8824dcf84d405bf6a8a10c52d350c4f5e95c6eb2a6d5334894b12df6f1ae7777"
+          },
+          "quote": "over 55 sub-steps of three scripts, every density at every site moved by what crossed its links, and every link's field is the gate's to the unit"
+        },
+        {
+          "gate": "the kernel, Q1: the committed kernel_q1.wasm meets the referee's pins (pinsq1.sha256; Q1 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "turned/untransformed",
+        "of": "reader",
+        "reader": "untransformed"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/Q1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8824dcf84d405bf6a8a10c52d350c4f5e95c6eb2a6d5334894b12df6f1ae7777"
+          },
+          "quote": "the turned run is the plain one by bits after each of 26 calls, fields and ledger, once the turn is taken off"
+        },
+        {
+          "gate": "the kernel, Q1: the committed kernel_q1.wasm meets the referee's pins (pinsq1.sha256; Q1 9 gates, the cost a quiet-machine run)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plantsq1.mjs, one edit each, in the walk, the links' sums, the turn, the deposit, the calls that lay a set, the refusals, the digests and the module's memory; a fault is caught when a test that is green with no fault is red",
+      "planted": 41,
+      "caught": 41,
+      "evidence": [
+        {
+          "path": "engine/kernel/Q1_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "8824dcf84d405bf6a8a10c52d350c4f5e95c6eb2a6d5334894b12df6f1ae7777"
+          },
+          "quote": "`node plantsq1.mjs`: 41 of 41 planted faults, each by a test the brief's table names, and the module with no fault is green."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "second_moment_across_the_flux_axis_0": {
+      "value": 0.1987,
+      "unit": "of the free walk",
+      "source": {
+        "path": "engine/kernel/Q1_RESULTS.md",
+        "quote": "It reads 0.198700, 0.253555 and 2.808657, by bits."
+      }
+    },
+    "second_moment_across_the_flux_axis_1": {
+      "value": 0.253555,
+      "unit": "of the free walk",
+      "source": {
+        "path": "engine/kernel/Q1_RESULTS.md",
+        "quote": "It reads 0.198700, 0.253555 and 2.808657, by bits."
+      }
+    },
+    "second_moment_along_the_flux": {
+      "value": 2.808657,
+      "unit": "of the free walk",
+      "source": {
+        "path": "engine/kernel/Q1_RESULTS.md",
+        "quote": "It reads 0.198700, 0.253555 and 2.808657, by bits."
+      }
+    },
+    "links_with_field_at_the_end_of_the_demo": {
+      "value": 66734,
+      "unit": "links",
+      "source": {
+        "path": "engine/kernel/Q1_RESULTS.md",
+        "quote": "66,734 links hold field at the end of"
+      }
+    }
+  },
+  "not_claimed": [
+    "That two charges pull on each other here. The links' turns stay as they are laid, and their field keeps count and pushes nothing.",
+    "That a word's charge is a corner of one field. Here it is a label on a field, and campaign 90 owes which.",
+    "That the ledger of the whole sixteen at 0 is a finding about matter. It is a symmetry of quarter-turn links and one starting site.",
+    "That a hand is prepared or read. It enters as a list of charges.",
+    "Any number of a plasma: its frequency, its screening length and its damping.",
+    "A run past 28 halving sub-steps. The kernel refuses the call that would pass it.",
+    "That the referee, the kernel and the brief's model are three readings of the brief. Each author had read the model, and their equality checks the arithmetic."
+  ],
+  "owed": [
+    "The tiers after this one, and what each is held to (study/forward/kernel.plasma/CERTIFY.md)."
+  ]
+}

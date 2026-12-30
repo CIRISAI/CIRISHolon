@@ -1,8 +1,9 @@
 # Brief 48: charge on the links of the walk
 
-Build mode, proposed. No code is written and the research lead has not ruled on this brief. It names the carrier the
-plasma tiers of the kernel are built on: the walk in a field on the links, with a ledger of charge kept in whole
-numbers. No response of many charges is held or read here. The theorems it stands on are in
+Build mode. The research lead ruled "build brief 48" on 2026-12-30, and it is built: the referee, the pins, the kernel
+`engine/kernel/kernel_q1.wasm`, its gate and its planted faults, with the numbers in `engine/kernel/Q1_RESULTS.md`. It
+names the carrier the plasma tiers of the kernel are built on: the walk in a field on the links, with a ledger of
+charge kept in whole numbers. No response of many charges is held or read here. The theorems it stands on are in
 `lean/CIRISHolon/LinkField.lean`, `LinkGauss.lean`, `WordCurrent.lean`, `LinkTurn.lean`, `LinkLedger.lean`,
 `LinkTwist.lean`, `LinkKernel.lean` and `LinkJoin.lean`, all eight in the root's list of imports;
 `conformance/unify/LINK_FIELD_PAID.md` says what was checked and where. `LinkKernel.lean` holds this module's own
@@ -153,7 +154,10 @@ Each is the research lead's to overrule.
 12. **The module is a new one, tier Q1,** with S1's whole-number walk beside the new fragment, unchanged.
 13. **A string is refused past 127 units on any link,** which is part 2's arithmetic, **and one call lays 24 at most,**
     which is the sixteen's own `C`. 24 is a choice.
-14. **The charge of a block against the flux through its faces is the referee's test and no gate.** It is the sum of
+14. **The links' sums are formed once a sub-step for all fields,** one byte a site on page 634. The first kernel formed
+    them for each field and missed FQ2's bar; this is the remedy part 6 named, and the page was given to it on
+    2026-12-30.
+15. **The charge of a block against the flux through its faces is the referee's test and no gate.** It is the sum of
     G2's residuals over the block (`LinkLedger.charge_of_region`), so with G2 green it cannot be red for any fault of
     the module.
 
@@ -176,7 +180,7 @@ v128, no bulk memory. `build_q1.sh` joins, in this order: `src_q1/00_memory.wat`
 | 0x2600000 | 0x80000 | `XS`, the scratch field |
 | 0x2680000 + a · 0x20000 | 3 × 0x20000 | `K[a]`, one i32 a site: the link from the site to its neighbour up axis `a` |
 | 0x26E0000 + a · 0x40000 | 3 × 0x40000 | `E[a]`, one i64 a site: the same link's field |
-| 0x27A0000 | | the end, page 634; one page is spare |
+| 0x27A0000 | 0x8000 | `T`, one byte a site, on page 634: a sub-step's two sums of the links' turns, `(kf & 3) + 4 · (kb & 3)` (Q2). It is no state: every sub-step forms it anew, no reset clears it and no digest reads it. The page's other half is spare |
 
 Site `(x, y, z)` has index `x + L (y + L z)`, and the arrays are packed at side `L`. `x ± n e_a` changes the one
 coordinate `c_a` and wraps it modulo `L`: add or take `n`, then take or add `L` once. S1's header word 172 stays S1's.
@@ -199,9 +203,12 @@ coordinate `c_a` and wraps it modulo `L`: add or take `n`, then take or add `L` 
 
 1. If `a < 2`: for `b` = 0, 1, 2 and each site in index order `E[b](y) ← 4 · E[b](y)`; then `W ← W + 1`. Once a
    sub-step.
-2. For each `s` from 0 to 15 with `ON[s] = 1`: Q3's deposit, then for each site `x` in index order, with
+2. Once a sub-step, for all fields: for each site `x` in index order, with `m = x − n e_a`,
+   `kf = Σ_{j<n} K[a](m + j e_a)` and `kb = Σ_{j<n} K[a](x + j e_a)`, and `T(x) ← (kf & 3) + 4 · (kb & 3)`. A turn is
+   read modulo 4 and a charge is a whole number of thirds, so `N3[s] · kf` and `N3[s] · (kf & 3)` are one turn.
+3. For each `s` from 0 to 15 with `ON[s] = 1`: Q3's deposit, then for each site `x` in index order, with
    `m = x − n e_a` and `p = x + n e_a`:
-   - `kf = Σ_{j<n} K[a](m + j e_a)`; `kb = Σ_{j<n} K[a](x + j e_a)`;
+   - `kf` and `kb` from `T(x)`, the arrival site's byte for both parts;
    - `ef = (N3[s] · kf) & 3`; `eb = (−N3[s] · kb) & 3`;
    - `A = i^ef · X[s](m)`, `B = i^eb · X[s](p)`, on `u` and on `d` alike. `i^e (re, im)` is `(re, im)`, `(−im, re)`,
      `(−re, −im)`, `(im, −re)` for `e` = 0, 1, 2, 3;
@@ -211,7 +218,10 @@ coordinate `c_a` and wraps it modulo `L`: add or take `n`, then take or add `L` 
      `u'_re = p_re + q_re`; `u'_im = p_im + q_im`; `d'_re = q_im − p_im`; `d'_im = p_re − q_re`;
    - axis 2: `u' = A.u`; `d' = B.d`;
    - write `(u', d')` to `XS(x)`. After the last site copy `XS` to `X[s]`.
-3. `EMAX ←` the largest `abs(E[b](y))` over the three `b` and all sites; `SUBS ← SUBS + 1`.
+4. `EMAX ←` the largest `abs(E[b](y))` over the three `b` and all sites; `SUBS ← SUBS + 1`.
+
+A turn is the same on `u` and on `d`, so the kernel takes it once a part, on the sum the axis makes of them, with the
+same bits.
 
 These are `SPEC_S1.md`'s lines without the factor 0.5, on the parts after the links have turned them. The signs are
 `LinkField.linkHop` 230: the forward part takes the links it crossed with `+`, the back part with `−`.
@@ -344,7 +354,9 @@ index; `;` separates calls. In the model every one of the 176 returned the code 
 **Planted faults,** `node plantsq1.mjs`: each is one edit of `q1_charge.wat` or `00_memory.wat` that matches once. A plant
 is caught when any test is red (`BUILD_MODE.md` rule 4); the table names a test that is not G1 wherever one turns red.
 Each was run in the model, on the scripts of sides 6 to 9 and 30 of `refuse`, and turned red the test named, but for
-the three marked `*`, which are of the module's text and have no form in a model.
+the three marked `*`, which are of the module's text and have no form in a model, and the four marked `†`, which came with
+the sums formed once and were laid on the built kernel alone. The built kernel has turned every row red as its row says:
+41 faults of 41.
 
 | the edit | caught by |
 |---|---|
@@ -353,6 +365,10 @@ the three marked `*`, which are of the module's text and have no form in a model
 | `kb` summed from `m` | G4 |
 | `kf` summed from `x` | G4 |
 | the second link left out of `kf` when `n = 2` | G4; G6, on `round` |
+| `†` the links' sums formed after the fields, so that a sub-step reads the last one's | G4 |
+| `†` the links' sums formed at the first sub-step alone, whatever the axis and `n` after it | G4 |
+| `†` the shared `kb` summed from `p`, the site its part comes from, in place of the arrival site | G4 |
+| `†` the shared `kb` laid on `kf`'s two bits | G4 |
 | the hop's phase taken with the charge in sixths | G4 |
 | the deposit left off axis 2 (`gauss_without_deposit`) | G2 |
 | the factor 4 left off the ledger | G2 |
@@ -363,7 +379,7 @@ the three marked `*`, which are of the module's text and have no form in a model
 | the wrap left off the string's sites | G2 |
 | axis 1's block of the sub-step written for `−σ_2`, the deposit left as it is | G2, G3 |
 | the wrap by the mask `L − 1` in place of the modulus | G2, G3, G6 |
-| the deposit takes 1 more off every link of its axis, a closed loop the residual does not see | G3, and not G2 |
+| the deposit takes 1 more off every link of its axis, a closed loop the residual does not see | G3. No site is open, so G2's sums stay green, and G2 is red by its count alone: `free` ends with field on 98,304 links, where it asks 0 |
 | `q_even` leaves the links at `c_a = L − 1` as they are | G6, on `twist` and on `round` |
 | `q_link` writes the next axis | G1, on `odd` |
 | the string's stride along axis 2 taken as axis 1's | G2, on `odd` |
@@ -420,11 +436,21 @@ mean of the seven; the reset and the laying are outside the clock. Each cost is 
 rule 7). The referee's time for the same seven frames is printed beside the kernel's, and the kernel's is the smaller
 (`CLAUDE.md`, "Kernel and referee").
 
+**FQ2 was missed once, and the remedy is built.** The kernel as first built formed `kf` and `kb` for each field. On
+2026-12-30, on a quiet machine (load 0.17 to 0.71), three runs of the gate read FQ2 = 8.052, 8.512 and 8.591 against the
+bar of 8. The bar was missed. The third column's remedy was built: the links' sums formed once a sub-step for all
+fields (Q2). The kernel now built reads 7.126, 6.903 and 7.840 with no other job running (load 0.93 to 1.44), then
+7.710, 5.002 and 8.313 (load 0.19 to 0.80): five reads of six under 8. Over 25 processes a set it reads 7.071, and the
+bar is met by this clock. Beside a Lean build it read 5.046 to 11.710 over four runs, which decide nothing. With the
+first two frames of each process left out it reads 8.022: the reading under 8 is carried by the pair's first frame.
+The bar stands as written, under 8. FQ1 was met by both kernels, and FQ3 is met. The readings are in
+`engine/kernel/Q1_RESULTS.md`.
+
 **A bar the record refuses.** The draft asked FQ3 to stand within 2 % of the band average at frame 7. The free walk
 itself stands 1.8 %, 3.8 % and 8.2 % over its own band average at that frame (`pins3.json`, `straight3`), so that bar
 would have graded the frame count. The band estimate above was formed before any run of the referee or the kernel. The
-model has run `flux` to frame 7 and read its codes, its links and the equality of its two fields' densities; the
-second moment has been formed by nobody.
+model had run `flux` to frame 7 and read its codes, its links and the equality of its two fields' densities; the
+second moment had been formed by nobody until the referee's run of 2026-12-30.
 
 **For the research lead, underived:** that frame 7 is late enough for FQ3's sides; the screen's rate behind FQ1; the
 demo's quarter of a second; 24 units a string.
@@ -438,8 +464,10 @@ number of a plasma: its frequency, its screening length and its damping are firs
 
 ## 7. Tasks
 
-Task 1, done: CI's Lean job on the eight files, which the root imports (`LinkField`, `LinkGauss`, `WordCurrent`,
-`LinkTurn`, `LinkLedger`, `LinkTwist`, `LinkKernel`, `LinkJoin`); it passed at `5b80800bc`. 2: the referee, its scripts and its test file. 3:
-the pins, their shape file and their digests. 4: the memory fragment, the charge fragment and the build script. 5:
-the gate and the planted faults. 6: FQ1 to FQ3. 7: the demo. 8: the results, the register's statement
-`kernel.charge`, `CAMPAIGNS.md` and the CI block.
+Done: 1, CI's Lean job on the eight files, which the root imports (`LinkField`, `LinkGauss`, `WordCurrent`,
+`LinkTurn`, `LinkLedger`, `LinkTwist`, `LinkKernel`, `LinkJoin`); it passed at `5b80800bc`. 2: the referee, its scripts
+and its test file. 3: the pins, their shape file and their digests. 4: the memory fragment, the charge fragment and
+the build script. 5: the gate and the planted faults. 6: FQ1 to FQ3, and FQ2's remedy. 7: the demo, `docs/charge/`. 8:
+the results, the register's statement `kernel.charge`, `CAMPAIGNS.md` and the CI blocks.
+
+Left, the research lead's: the link to the page from the site.

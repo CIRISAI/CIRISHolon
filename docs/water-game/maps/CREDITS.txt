@@ -1,0 +1,20 @@
+The maps of the large worlds. Each is cut from pictures that NASA and the USGS made and gave to everyone (public domain),
+made small, and laid out the way draw.js reads them.
+
+earth.webp       The Earth by day: "Blue Marble", NASA Earth Observatory, Reto Stockli.
+earth-more.webp  Three grey pictures, one above the other: how high the land is and where the coast runs, the lights at
+                 night, and the clouds. NASA Earth Observatory and NASA Visible Earth.
+moons.webp       Three pictures, one above the other: the Moon's surface and its heights, from the CGI Moon Kit, NASA's
+                 Scientific Visualization Studio, out of the pictures and heights that the Lunar Reconnaissance Orbiter
+                 took (NASA/GSFC/Arizona State University); and Europa, from Voyager and Galileo, USGS Astrogeology.
+mars.webp        Mars, from the colour pictures of the Viking orbiters (MDIM 2.1), NASA/JPL/USGS.
+mars-more.webp   Three grey pictures, one above the other: the fine ground of Mars, out of the light and dark of the same pictures,
+                 with its great canyon and its basins drawn in by hand where they really are; a black one; and the clouds
+                 of the Earth, NASA Visible Earth, turned.
+icemoon.webp     Enceladus, from Cassini, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute (PIA18435),
+                 made paler and turned so that its south pole is on top.
+rings.webp       The rings of Saturn along one line, from Cassini, NASA/JPL/Space Science Institute (PIA07874): their colour
+                 above, and below how much of the light they stop.
+
+The pictures were taken from the npm packages three-globe and globe.gl (Vasco Asturiano, MIT), earth-visualization (MIT) and
+@johnmorrisdotca/wakusei-planets (MIT), which carry them.

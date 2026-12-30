@@ -42,6 +42,9 @@ export const MATERIALS = {
   cork: { name: 'Cork', top: 190, why: 'breaks down at 200', rho: 0.2, c: 1500, shine: 0.9, bounce: 0.55, drag: 0.6, look: { colour: [0.79, 0.58, 0.37], metal: 0, rough: 0.9, grain: 3 } },
   rubber: { name: 'Rubber', top: 290, why: 'breaks down at 300', rho: 0.92, c: 1880, shine: 0.95, bounce: 0.85, drag: 0.9, look: { colour: [0.93, 0.24, 0.2], metal: 0, rough: 0.45, grain: 4 } },
   foam: { name: 'Foam', top: 80, why: 'goes soft above 80', rho: 0.05, c: 1470, shine: 0.6, bounce: 0.5, drag: 0.7, look: { colour: [0.96, 0.96, 0.93], metal: 0, rough: 0.95, grain: 3 } },
+  moonrock: { name: 'Moon rock', top: 1100, why: 'melts above 1,100', rho: 3.34, c: 790, shine: 0.96, bounce: 0.1, drag: 0.8, look: { colour: [0.62, 0.6, 0.57], metal: 0, rough: 0.9, grain: 12 } },
+  ice: { name: 'Ice', top: -8, why: 'melts at 0', rho: 0.98, c: 1900, shine: 0.97, bounce: 0.1, drag: 0.2, look: { colour: [0.86, 0.93, 0.98], metal: 0, rough: 0.35, grain: 13 } },
+  dark: { name: 'Black hole', top: 20, why: 'It is always thrown at 20 °C.', rho: 1, c: 1000, shine: 1, bounce: 0, drag: 0, look: { colour: [0, 0, 0], metal: 0, rough: 1, grain: 14 } },
   plastic: { name: 'Plastic', top: 90, why: 'goes soft above 90', rho: 0.35, c: 1700, shine: 0.9, bounce: 0.45, drag: 0.6, look: { colour: [1.0, 0.8, 0.14], metal: 0, rough: 0.3, grain: 0 } },
 };
 
@@ -62,14 +65,26 @@ export const TRAY = [
   { id: 'raft', name: 'Oak raft', shape: 'raft', of: 'oak', size: 4.6 },
   { id: 'anvil', name: 'Iron anvil', shape: 'anvil', of: 'iron', size: 2.8 },
 ];
+// What a world as large as a planet has in its tray before all that. A cell is 400 km there, so the large moon is the size of
+// the real one, 3,470 km across. `breaks`: it goes to pieces where it hits hard. `might`: how heavy it is, over the planet, at
+// its middle size; the others weigh what their stuff weighs. `eats`: it takes in what comes near.
+export const MOONS = [
+  { id: 'moon', name: 'Moon', shape: 'ball', of: 'moonrock', size: 3.1, breaks: true },
+  { id: 'icemoon', name: 'Ice moon', shape: 'ball', of: 'ice', size: 2.7, breaks: true },
+  { id: 'ironmoon', name: 'Iron moon', shape: 'ball', of: 'iron', size: 2.2, breaks: true, look: { colour: [0.56, 0.52, 0.48], metal: 0.75, rough: 0.42, grain: 15 } },
+  { id: 'hole', name: 'Black hole', shape: 'ball', of: 'dark', size: 1.1, might: 0.25, eats: true, from: 27, speeds: [4, 9], icon: [{ a: [0, 0, 0], r: 0.56 }, ...Array.from({ length: 44 }, (_, i) => { const a = i / 44 * 2 * Math.PI, k = 0.5 + 0.5 * Math.sin(a); return { a: [0.88 * Math.cos(a), 0.88 * Math.sin(a), 0], r: 0.1, grain: 0, heat: 1300 + 500 * k, colour: [0.9, 0.5, 0.2] }; })] },
+];
 // What stands in a world at the start and is not in the tray. The boat is hollow: large, so that its walls keep water out. `room`
 // is half the length and half the breadth of its hold, and how high its rim is.
 export const PROPS = [
   { id: 'boat', name: 'Boat', shape: 'boat', of: 'plastic', size: 6.6, room: [0.76, 0.31, 0.4], paints: [[0.93, 0.93, 0.9], [0.12, 0.36, 0.66]] },
+  { id: 'crumb', name: 'Piece of a moon', shape: 'ball', of: 'moonrock', size: 1, breaks: true, crumb: true },
+  { id: 'shard', name: 'Piece of an ice moon', shape: 'ball', of: 'ice', size: 1, breaks: true, crumb: true },
+  { id: 'scar', name: 'Hot ground', shape: 'ball', of: 'moonrock', size: 1, fixed: true, look: { colour: [0.17, 0.14, 0.13], metal: 0, rough: 0.95, grain: 16 } },
   { id: 'coal', name: 'Coal', shape: 'ball', of: 'granite', size: 0.62, paints: [[0.1, 0.1, 0.12]] },
   { id: 'carrot', name: 'Carrot', shape: 'carrot', of: 'oak', size: 1.3, paints: [[0.98, 0.45, 0.1]] },
 ];
-export const KINDS = [...TRAY, ...PROPS];
+export const KINDS = [...TRAY, ...PROPS, ...MOONS];
 export const SIZES = [0.72, 1, 1.4];
 
 // The numbers of water at 1 atmosphere, read off the two sheets of the water cube by its own reader; the page's test reads

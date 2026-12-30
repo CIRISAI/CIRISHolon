@@ -152,12 +152,14 @@ criterion, a bar changed after a look, a ruling on a sealed stake, a DOI, or any
   tree with changes not committed. Appendices or records made while the tree holds changes name a commit at which the
   paper's text is not the text they were made from: on 2026-12-19 the appendices said so in the paper and 168
   citations in the records named lines that did not resolve.
-- **The tag.** The paper cites an archived snapshot: the git tag (`one-walk` for `papers/one_walk/one_walk.tex`). The
+- **The tag.** The paper cites an archived snapshot: the git tag (for `papers/one_walk/one_walk.tex`, `one-walk` for
+  the version of 19 December 2026 and `one-walk-2026-12-30` for its revision of 30 December 2026). The
   branch is merged with a merge commit, never a squash, and the tag sits on the merge. Between the commit the
   appendices name and the tag only the papers differ, so its Lean, code and records are the tag's;
-  `paper_land.mjs --check PAPER... --rev one-walk` checks it.
+  `paper_land.mjs --check PAPER... --rev one-walk-2026-12-30` checks the revision.
 - **The archive.** The research lead registered the paper at Zenodo on 2026-12-19: 10.5281/zenodo.25430729 names
-  this version, and 10.5281/zenodo.25430562 names the paper across its versions. The record holds the tag's
-  `one_walk.pdf` and `one_walk.tex`, byte for byte. A tag that is archived never moves: a later version of the paper
+  that version, and 10.5281/zenodo.25430562 names the paper across its versions. On 2026-12-30 the research lead added
+  the revision as a new version, 10.5281/zenodo.25807179. Each version of the record holds its tag's `one_walk.pdf`
+  and `one_walk.tex`, byte for byte. A tag that is archived never moves: a later version of the paper
   takes a new tag, and the research lead adds it to the record as a new version.
 - **Owed tests** sit beside the results that owe them.

@@ -41,13 +41,15 @@ const SOURCES = [
   "CAMPAIGNS.md", "conformance/omega/FRAME_JOIN1_STAKE.md", "engine/crates/holon-closure/src/frame.rs", "conformance/unify/LORENTZ2_RESULTS.md", "conformance/unify/LORENTZ3C_ROUTE_R.md", "conformance/BENCHMARKS.md", "conformance/rank/WITNESS_EQUIVALENCE.md",
   "papers/one_walk/one_walk.tex", "conformance/omega/NU_GAPS1_STAKE.md", "conformance/sources/SOURCES3.md",
 ];
-// The paper's archive, the only links off the repository besides the stabrank board: its two DOIs, its
-// Zenodo record, the author's ORCID iD as the record gives it, and the archived tag. The identifiers in
+// The paper's archive, the only links off the repository besides the stabrank board: its three DOIs, its
+// two Zenodo records, the author's ORCID iD as the record gives it, and the two archived tags. The identifiers in
 // these links are numbers the scientists page shows.
 const ARCHIVE = [
   "https://doi.org/10.5281/zenodo.25430562", "https://doi.org/10.5281/zenodo.25430729",
   "https://zenodo.org/records/25430729", "https://orcid.org/0009-0005-2860-3676",
   "https://github.com/CIRISAI/CIRISHolon/tree/one-walk",
+  "https://doi.org/10.5281/zenodo.25807179", "https://zenodo.org/records/25807179",
+  "https://github.com/CIRISAI/CIRISHolon/tree/one-walk-2026-12-30",
 ];
 const NUM = /(?<![A-Za-z_\d])\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![A-Za-z_])/g;
 const norm = t => t.replace(/,/g, "");

@@ -1,0 +1,2 @@
+G-RESET: hops off, plane held, 1 beat: largest word difference 3.886e-16 against 1.421e-13; plant (the average after every hop) 8.304e-3
+G-RESET GREEN; plant CONVICTED

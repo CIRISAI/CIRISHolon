@@ -1,0 +1,2 @@
+G-ROW-FORK: fork.wasm 371 function bodies, 371 of them byte for byte in rows.wasm, which has 376; plant (plant_read.wasm's body) 370
+G-ROW-FORK GREEN; plant CONVICTED

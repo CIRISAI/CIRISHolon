@@ -34,14 +34,23 @@ one core, at rest, against 16.7 ms that the step stands for. Half a second after
 same pool takes 4.32 ms. The referee compiled to WebAssembly takes 13.8 ms at rest. Each time is the median of five
 processes.
 
-**A phone game runs on it.** `docs/water-game/` has four worlds: a planet of water, an ice garden, a pool and a breaking
-wave. The page's copy of the module is the pinned one, byte for byte. Scripted fingers meet all fifteen of its dares on
-that module, and after each of them the heat's books read 0. A die that plays for ten minutes in each world breaks nothing,
-and no heat is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this machine, the page was opened at
-the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a
-frame. The water runs and is drawn in every world, no error comes, every button is whole on the screen, 44 points or more
-and none on another, a finger throws, and two fingers that spread on the buttons leave the page as large as it was
-(`node docs/water-game/chromium.cjs`).
+**A phone game runs on it.** `docs/water-game/` has seven worlds: a planet of water, the Earth, Mars, an ice moon, an ice
+garden, a pool and a breaking wave. The page's copy of the module is the pinned one, byte for byte. Scripted fingers meet all
+twenty-seven of its dares on that module, and after each of them the heat's books read 0. A die that plays for ten minutes in
+each world breaks nothing, and no heat is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this
+machine, the page was opened at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and
+sideways, and a desk, and in a frame. The water runs and is drawn in every world, no error comes, every button is whole on the
+screen, 44 points or more and none on another, a finger throws, and two fingers that spread on the buttons leave the page as
+large as it was (`node docs/water-game/chromium.cjs`).
+
+**The same module carries an Earth.** With a cell of 400 km and a second of ten minutes the grid's sea lies on a globe of the
+Earth's size, mass and pull. A moon let go 3,760 km over it goes round in 2.8 hours, as Newton's law says. Two large moons
+4,000 km apart pull each other 125 km out of their way in a quarter of an hour, and the world differs from the law by 11 km. A
+heavy thing held over the sea raises it by 46% under it and by 33% on the far side. A middle moon at 15 km a second opens a
+hole 7,106 km wide, within 1% of the law of craters. A black hole falls through the Earth and back and drinks 15% of the sea
+in twelve seconds, with every parcel counted. Mars and the ice moon Enceladus stand beside it at their own sizes, masses and
+pulls. The pull of the moons, the holes, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel
+(`engine/kernel/briefs/SPLASH.md`, B12).
 
 ## The tests
 
@@ -61,13 +70,13 @@ and none on another, a finger throws, and two fingers that spread on the buttons
 | P7 begun again | 150 worlds begun one after another on one instance give the pins' records, the first of them after 44 calls with no world, and the largest grid begins as new before them and after them |
 | P8 refusals | 187 answers are the ones due, and what is refused leaves all as it was |
 | P9 the cost | 2.67 ms a step for the pool at rest, the median of five processes, against 6 |
-| P10 the page | every line is green, 43 of them |
+| P10 the page | every line is green, 81 of them |
 
 ## The planted faults
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 151 of 151 on the page.
+`node docs/water-game/smoke.mjs --plants`: 285 of 285 on the page.
 
 ## The first measurements
 
@@ -77,7 +86,9 @@ and none on another, a finger throws, and two fingers that spread on the buttons
 | the same pool half a second after fifteen red-hot balls fall into it | none | 4.32 ms |
 | the module against the referee, over all scripts and 80 worlds of rough play | equal to the bit | equal |
 | the module's size | none | 107,911 bytes |
-| the dares | each met by scripted fingers | fifteen of fifteen |
+| the dares | each met by scripted fingers | twenty-seven of twenty-seven |
+| a step of Mars with its sea and of the ice moon, against the water planet's 1.59 ms at rest and 3.25 ms in play | 1.25 of it | Mars 1.01 and 0.75, the ice moon 1.06 and 0.72 |
+| a step of the Earth, against the same | 1.25 of it | 1.21 in play, and 1.79 at rest: missed. At rest it is 1.01 of the step of the pool, the dearest small world, and it stays |
 | a step on a phone | 16.7 ms | nobody has read it; the research lead's own phone is the first |
 
 ## What the build changed after a run

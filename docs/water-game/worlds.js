@@ -2,10 +2,26 @@
 // `soft` is the share of its spin that a thing keeps in a step for each spot where it touches the ground: sand, snow and
 // grass give way.
 // `shut` says which sides are closed: 1 -x, 2 +x, 4 -y, 8 +y, 16 the floor. Water that leaves by an open side is gone.
+// `deck` is how far out a hand lays things on the ground round a pool, whose wall is `rim` high.
 // `refill` is where the sea gets back what it lost: so far ahead of the wall, in the middle of the tank, near its floor.
 // A still solid is a ball, a box, or a slope: a point of its skin and the `way` out of it. The kernel holds sixteen.
 // Lengths in cells of 10 cm. `lay(b)` builds a world with the builder of side.js. A dare's `test(s)` is asked on every sixth step how
 // much of it is done, 0 to 1, and `why` says what the player has just seen.
+// A world as large as a planet has laws of its own in `rules` (moons.js, mars.js, icemoon.js) and pictures in `maps` (draw.js). `cell`
+// says how many km a cell is there, `second` how many seconds a second of play, and `sunshine` how much light the Sun sends it in a
+// year, in joules. `speeds` are those of the softest throw and how much the hardest adds, `from` how far out a throw begins, and `hail`
+// how far out five at once begin and how fast they come. With `moons` a moon in the hand is slow, one thrown past the ball clears its
+// ground, and the water tap is a gentle one. `tray` is what it has to throw beside the usual things, and `hints` are its own words for
+// a tool. `hit` says how hot a hit makes the ground, `thin` the share of the usual heat that its air takes, `dry` that it has no sea at
+// first, `room` how many cells of water it holds before the rest sinks away, and `globe` the middle and the size of the ball that its
+// map lies on, where that is not the ball that pulls. `twice`: the kernel makes one step for two of the page's. `grip`: ice of more
+// parcels than this no finger moves. In its `pull`, `mass` is that of the ball in what things weigh, `few` the share of it from which
+// on a thing pulls too, and `land` how far up its high ground goes. In its `view`, `sway` is how far to each side, in radians, a world turns
+// by itself that is not to turn all the way round.
+
+import { MOON_RULES } from './moons.js';
+import { MARS_RULES, lying, moat } from './mars.js';
+import { ICE_RULES, ICY, lay_shell } from './icemoon.js';
 
 const ball = (x, y, z, r) => ({ a: [x, y, z], r }), box = (x, y, z, i, j, k, r = 0.3) => ({ a: [x, y, z], b: [i, j, k], r });
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -24,6 +40,67 @@ const planet = {
     { id: 'spill', name: 'Splash 1,000 drops into space', how: 'Big and fast does it. Pick the large size, and hold your finger down longer for a harder throw.', why: 'The faster a drop flies off, the farther it gets before the planet pulls it back.', test: s => s.lost / 1000 },
     { id: 'cap', name: 'Freeze an ice cap', how: 'Hold the freezing wand on the sea and draw circles.', why: 'Ice is lighter than water, so the cap stays on top.', test: s => s.largest() / (312 * s.parcels) },
     { id: 'isle', name: 'Land the duck on the island', how: 'Drag the duck up out of the sea and let go of it over the grass.', why: 'On a planet, down points to the middle from every side.', test: s => s.best(t => t.kind.id === 'duck' && t.wet < 0.02 && !t.grabbed && far(t.p, [28, 28, TOP + 1.5]) < 4.5 && t.speed < 3 ? s.held(t, 'isle') / 2 : 0) },
+  ],
+};
+
+// ---- the Earth. A cell is 400 km and a second is ten minutes, so 9.8 m/s² is 8.8 cells/s², a moon at the sea's skin goes round
+// in 84 minutes, and 11.2 km/s is the speed that never comes back: all as they are. The sea is 1,100 km deep, a hundred times
+// too deep, so that it has cells enough to make waves. A land is a ball that looks out of the sea by `up`, `wide` degrees from its
+// middle to its coast.
+const E = [28, 28, 28], EARTH = 16, rad = Math.PI / 180;
+const at_ = (north, east, r) => [E[0] + r * Math.cos(north * rad) * Math.cos(east * rad), E[1] + r * Math.cos(north * rad) * Math.sin(east * rad), E[2] + r * Math.sin(north * rad)];
+const land = (north, east, wide, up = 0.8) => { const t = EARTH + up, d = (t * t - EARTH * EARTH) / (2 * t - 2 * EARTH * Math.cos(wide * rad)); return { ...ball(...at_(north, east, d), t - d), look: 'land' }; };
+const LANDS = [[65, -127, 10], [48, -98, 21], [-3, -67, 14], [-13, -56, 17], [20, 1, 16], [17, 8, 9], [54, 37, 17], [27, 47, 12], [12, 27, 20], [-14, 26, 14], [41, 83, 22], [37, 98, 20], [-85, 90, 19], [55, 106, 22], [-26, 134, 14]].map(l => land(...l));
+const earth = {
+  id: 'earth', name: 'Earth', planet: 'the Earth', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: E, radius: EARTH, strength: 8.8, mass: 94500 }, air: 275, soft: 0.85, moons: true, rules: MOON_RULES, cell: 400, second: 600, hit: 220,
+  view: { at: E, wide: 23, tall: 25, turn: [0.96, 0.96], tilt: 0.3, near: 30, most: 260, free: true }, sky: 'orbit', from: 44, speeds: [17, 26], hail: [42, 18], sunshine: 5.48e24, tray: ['moon', 'icemoon', 'ironmoon', 'hole'],
+  maps: { colour: 'maps/earth.webp', more: 'maps/earth-more.webp', lift: [EARTH, 0.45, 1.1, 13.2], bed: [0.066, 0.056, 0.048], shell: 17.1, veil: [1, 0.8] },
+  still: [{ ...ball(...E, 13.2), look: 'seabed' }, ...LANDS], first: 'moon',
+  // a moon goes round it from the start, at a height where a turn takes 17 seconds, that is not quite three hours. It comes in from the left
+  lay(b) { b.water(277, ball(...E, EARTH)); const r = 25.4, v = Math.sqrt(8.8 * EARTH * EARTH / r), a = -1.75, t = 0.42; b.thing('moon', [E[0] + r * Math.cos(a), E[1] + r * Math.sin(a) * Math.cos(t), E[2] + r * Math.sin(a) * Math.sin(t)], { size: 0.8, v: [-v * Math.sin(a), v * Math.cos(a) * Math.cos(t), v * Math.cos(a) * Math.sin(t)] }); },
+  dares: [
+    { id: 'smash', name: 'Hit the Earth with a moon', how: 'Tap the Earth. Hold your finger down longer for a faster moon.', why: 'At 15 km a second it brings as much energy as the Sun sends us in half a million years.', test: s => s.hit && s.hit.moon ? 1 : 0 },
+    { id: 'round', name: 'Send a moon round the Earth', how: 'Tap beside the Earth, not on it. One full turn without touching the sea counts.', why: 'It falls all the time, and it keeps missing the Earth.', test: s => s.best(t => t.own || t.kind.crumb || t.kind.eats ? 0 : t.turned / 6.2832) },
+    { id: 'crash', name: 'Crash two moons into each other', how: 'Tap a moon that flies past, and another one goes to meet it.', why: 'Moons break where they meet this fast, and gravity pulls the pieces down again.', test: s => s.crashed ? 1 : 0 },
+    { id: 'drink', name: 'Let a black hole drink the sea', how: 'Throw one at the Earth, not too hard. It falls right through, and comes back. Or drag it over the sea with your finger. A tenth of the sea is enough.', why: 'A black hole as heavy as a quarter of the Earth is smaller than a pea. This one is drawn larger.', test: s => 10 * s.eaten / s.begun },
+  ],
+};
+
+// ---- Mars. A cell is 226 km and a second is ten minutes, so 3.71 m/s² is 5.9 cells/s², a moon at the ground goes round in 100
+// minutes, and 5.03 km/s never comes back: all as they are. The heights are stretched, as on a relief globe. Its ground is
+// lower in the north than in the south, and its middle of weight lies off the middle of its shape: `C` is the middle of the shape
+// and of the map, `HEART` is what everything falls to, and so all water runs to the north. `top` is a ball whose highest place is at `high`.
+const C = [28, 28, 28], mars_at = (north, east, d) => { const l = d * Math.cos(north * rad); return [C[0] + l * Math.cos(east * rad), C[1] + l * Math.sin(east * rad), C[2] + d * Math.sin(north * rad)]; }, HEART = mars_at(66, 204, 3), OLYMPUS = mars_at(18.65, 226.2, 1).map((v, i) => v - C[i]);
+const top = ([north, east, high, r], look) => ({ ...ball(...mars_at(north, east, high - r), r), look });
+const HIGHLANDS = [[16.8, 36.2, 16.2, 12.35], [2.8, 83.1, 16.3, 11.1], [-14.9, 162.3, 16.25, 13.05], [4.5, 331.2, 15.85, 13.35], [-8.7, 122.1, 16.35, 11.6], [-46.4, 237.4, 15.85, 12.75], [-3, 259, 15.95, 8.2], [41.1, 249.3, 15.4, 6]]; // Arabia, Syrtis, Cimmeria, Meridiani, Hesperia, Sirenum, the Tharsis rise, Alba. Hellas is the low place between them.
+const VOLCANOES = [[18.65, 226.2, 16.7, 4.6], [18.65, 226.2, 18.2, 2.5], [11.9, 255.9, 17.7, 2.2], [1.5, 247, 17.6, 2], [-8.3, 239.9, 17.6, 2.2], [25, 147.2, 17, 3.2]]; // Olympus Mons, foot and peak, Ascraeus, Pavonis, Arsia, Elysium
+const mars = {
+  id: 'mars', name: 'Mars', planet: 'Mars', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: HEART, radius: 14, land: 17.9, strength: 5.9 * 225 / 196, mass: 55600 }, air: 213, thin: 0.4, room: 1500, dry: true, soft: 0.85, moons: true, rules: MARS_RULES, cell: 226, second: 600, hit: 90, globe: { middle: C, radius: 15 },
+  view: { at: C, wide: 20, tall: 22, turn: [5.27, 5.27], sway: 0.6, tilt: 0.9, near: 30, most: 260, free: true }, sky: 'dust', maps: { colour: 'maps/mars.webp', plain: [176, 104, 62, 255], more: 'maps/mars-more.webp', flat: [128, 0, 0, 255], lift: [15, -1, 1.3, 0], bed: [0.1, 0.05, 0.03], round: 14.3, soft: 1.1, shell: 16.7, veil: [0.22, 0.2], wet: { from: 5000, veil: [0.85, 0.5], rim: [0.3, 0.5, 0.8, 0.34] } }, speeds: [14, 24], hail: [40, 13], sunshine: 6.68e23, tray: ['icemoon', 'moon', 'ironmoon', 'hole'],
+  still: [...HIGHLANDS.map(p => top(p, 'core')), ...VOLCANOES.map(p => top(p, 'rock'))], first: 'icemoon',
+  lay(b) { b.ice(200, true, ball(...mars_at(88, 0, 10.9), 3.7)); b.ice(200, true, ball(...mars_at(-88, 0, 12.6), 3.7)); },
+  dares: [
+    { id: 'sea', name: 'Give Mars a sea', how: 'Tap on Mars to throw ice moons. Five of them make a sea. Water from the water tap does not count.', why: 'More than three billion years ago Mars had rivers and lakes. NASA scientists worked out that it had more water then than our Arctic Ocean holds today.', test: s => Math.min(lying(s) / (250 * s.parcels), s.brought / (300 * s.parcels)) },
+    { id: 'rain', name: 'Make it rain on Mars', how: 'Make a sea first. Then pick the Moon in the tray and throw it into the sea. The water boils there, the steam goes up, and it comes down as rain.', why: 'More than three billion years ago rain or snow fed rivers on Mars, and their dry valleys are still there.', test: s => s.rain / (24 * s.parcels) },
+    { id: 'island', name: 'Make Olympus Mons an island', how: 'Bring more and more ice moons, the large ones best, until the sea goes all the way round the great volcano. Water from the water tap does not count.', why: 'Olympus Mons is 22 kilometres high, two and a half times as high as Mount Everest.', test: s => { const w = moat(s, OLYMPUS, 16 * rad); return Math.min(s.brought / (1200 * s.parcels), w < 0.95 ? 0.7 * w : 0.7 + 0.1 * s.held({ b: 0 }, 'island')); } },
+    { id: 'duck', name: 'Float a duck on Mars', how: 'Make a sea first. Then throw a duck into the middle of it. A large duck needs a deeper sea.', why: 'Everything weighs less on Mars, the duck and the water alike, so it floats just as deep as at home.', test: s => s.best(t => t.kind.id === 'duck' && t.wet > 0.08 && t.wet < 0.8 && t.speed < 4 && !t.grabbed && t.root === t.b && (t.wet > 0.25 || !s.met_ground.has(t.b)) ? s.held(t, 'duck') / 4 : 0) },
+  ],
+};
+
+// ---- the ice moon, Enceladus: a shell of ice on a hidden sea round a warm core. Its laws are in icemoon.js. A cell is 16.8 km and a second twenty minutes.
+// The pull is weak and all is slow, so the kernel makes one step for `twice` the page's time. A finger takes hold of a piece of ice up to `grip` parcels and
+// no larger one. The tap stops at `room` cells of water, before the moon swells. With `few` at 1 the pull of a thing on the sea is not reckoned: under the shell nobody sees it.
+// The south pole, where the jets are, points up, so that they stand over the moon like fountains.
+const icemoon = {
+  id: 'icemoon', name: 'Ice moon', planet: 'the ice moon', grid: [56, 56, 60], open: true, shut: 0, parcels: 4, pull: { middle: ICY.middle, radius: ICY.skin, strength: 9.7, mass: 22800, few: 1 }, air: 73, soft: 0.85, rules: ICE_RULES, cell: 16.8, second: 1200, twice: true, hail: [26, 18], grip: 500, room: 10500,
+  view: { at: [28, 28, 27], wide: 23, tall: 25, turn: [3.82, 3.82], tilt: 0.42, near: 30, most: 260, free: true }, sky: 'rings', maps: { plain: [74, 62, 54, 255], flat: [128, 0, 0, 255], lift: [15, -1, 0, 0], bed: [0.05, 0.04, 0.035], crust: 'maps/icemoon.webp', round: 15 }, speeds: [15, 26], sunshine: 9.34e19,
+  still: [{ ...ball(...ICY.middle, ICY.core), look: 'core' }], first: 'nickel', hints: { wand: 'Hold it where the sea blows out. It freezes shut.', sponge: 'Hold it on the moon. It drinks the sea under the ice.' },
+  lay(b) { lay_shell(b, 4); },
+  dares: [
+    { id: 'geyser', name: 'Shoot the sea 200 km high', how: 'Tap the ice. A nickel ball goes right through it, and there is a sea underneath.', why: 'Enceladus, a moon of Saturn, does this too: the Webb telescope has seen its water 9,600 km out in space.', test: s => s.ice.tall / 300 },
+    { id: 'ring', name: 'Feed a ring of Saturn', how: 'Blow 3,000 drops so high that they never come back. Big, hard throws at whole ice do it best.', why: 'One of the rings of Saturn, the E ring, is made of ice that this moon blows into space.', test: s => s.ice.fed / 3000 },
+    { id: 'plug', name: 'Stop the jets at the south pole', how: 'Take the freezing wand and draw along the four cracks at the top, until hardly any jet is left.', why: "On the real moon Saturn's pull closes these cracks and opens them again on every round, once in 33 hours.", test: s => s.ice.plugged / 34 },
+    { id: 'probe', name: 'Melt a way down to the core', how: 'Take a small granite ball, turn its heat all the way up, and tap where the ice is whole.', why: 'NASA works on a probe that melts its way down like this, to look for life in seas under the ice.', test: s => s.best(t => t.whole && t.peak > 700 && !t.grabbed ? (ICY.skin + t.scale - far(t.p, ICY.middle)) / 4.15 : 0) },
   ],
 };
 
@@ -47,7 +124,7 @@ const garden = {
 
 // ---- the pool
 const pool = {
-  id: 'pool', name: 'Pool', grid: [48, 40, 34], parcels: 4, air: 296, view: { at: [25, 20, 8], wide: 19, tall: 15, turn: [0.42, 1.18], tilt: 0.52, near: 22, most: 130 }, sky: 'day', ground: 'tile', shut: 16, inside: [3.5, 3.5, 44.5, 36.5], still: [[box(2.25, 20, 8, 1.25, 18, 6.6), 1, 0], [box(45.75, 20, 8, 1.25, 18, 6.6), -1, 0], [box(24, 2.25, 8, 22, 1.25, 6.6), 0, 1], [box(24, 37.75, 8, 22, 1.25, 6.6), 0, -1]].map(([p, x, y]) => ({ ...p, look: 'wall', in: [x, y, 0] })), first: 'duck', wall: { thick: 1.2, tall: 10.6, colour: [0.93, 0.42, 0.3] },
+  id: 'pool', name: 'Pool', grid: [48, 40, 34], parcels: 4, air: 296, view: { at: [25, 20, 8], wide: 19, tall: 15, turn: [0.42, 1.18], tilt: 0.52, near: 22, most: 130 }, sky: 'day', ground: 'tile', shut: 16, inside: [3.5, 3.5, 44.5, 36.5], rim: 14.6, deck: 40, still: [[box(2.25, 20, 8, 1.25, 18, 6.6), 1, 0], [box(45.75, 20, 8, 1.25, 18, 6.6), -1, 0], [box(24, 2.25, 8, 22, 1.25, 6.6), 0, 1], [box(24, 37.75, 8, 22, 1.25, 6.6), 0, -1]].map(([p, x, y]) => ({ ...p, look: 'wall', in: [x, y, 0] })), first: 'duck', wall: { thick: 1.2, tall: 10.6, colour: [0.93, 0.42, 0.3] },
   lay(b) { b.water(293, box(24, 20, 6.5, 20.5, 16.5, 4.5, 0)); b.thing('raft', [31, 26, 13], {}); b.thing('ring', [14, 27, 13], {}); b.thing('duck', [18, 12, 14], {}); b.thing('boat', [32, 12, 13.4], {}); },
   wave: { stroke: [3.5, 7], time: [0.55, 0.7] },
   dares: [
@@ -74,4 +151,4 @@ const breaker = {
   ],
 };
 
-export const WORLDS = [planet, garden, pool, breaker];
+export const WORLDS = [planet, earth, mars, icemoon, garden, pool, breaker];

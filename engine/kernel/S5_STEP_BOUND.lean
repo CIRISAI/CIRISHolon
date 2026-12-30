@@ -1,7 +1,7 @@
 /-
 S5a's step: what the lanes can and cannot buy (SPEC_S5 Amendment 12 item 5).
 
-Standalone: no import, checked by `lean S5_STEP_BOUND.lean` on leanprover/lean4:v4.14.0, the project's toolchain.
+Standalone: no import, checked by `lean S5_STEP_BOUND.lean` on leanprover/lean4:v4.37.1, the project's toolchain.
 It is not part of `lean/CIRISHolon` and proves nothing about floating point.
 
 The cost model, stated so that it can be wrong: a UNIT is one issue of a division or a square root, scalar or
@@ -22,7 +22,7 @@ theorem total_le (w : Nat) (bs : List (List Nat)) (h : ∀ b ∈ bs, b.length �
   induction bs with
   | nil => simp [total]
   | cons b bs ih =>
-    have hb : b.length ≤ w := h b (List.mem_cons_self _ _)
+    have hb : b.length ≤ w := h b List.mem_cons_self
     have ht : total bs ≤ w * bs.length := ih (fun c hc => h c (List.mem_cons_of_mem _ hc))
     have hs : w * (bs.length + 1) = w * bs.length + w := Nat.mul_succ w bs.length
     simp only [total, List.length_cons]

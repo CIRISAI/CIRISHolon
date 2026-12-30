@@ -54,7 +54,13 @@ elab "assert_standard_axioms " n:ident : command => do
 elab "assert_namespace_clean " root:ident : command => do
   let env ← getEnv
   let rootName := root.getId
-  let mut st : CollectAxioms.State := {}
+  -- One walk for the whole sweep: what an earlier declaration reached is not walked again, and its axioms stay in the
+  -- list. The `collectAxioms` below is this one, in place of the one that starts afresh for each declaration.
+  -- So the sweep must stop at its first refusal, as `throwError` makes it: going on, it would blame every later one.
+  let walk ← IO.mkRef ({} : CollectAxioms.State)
+  let collectAxioms (n : Name) : CoreM (Array Name) := do
+    walk.modify fun s => (((CollectAxioms.collect n).run env).run s).2
+    return (← walk.get).axioms
   let mut checked := 0
   for (n, _) in env.constants.toList do
     unless rootName.isPrefixOf n do continue
@@ -64,10 +70,10 @@ elab "assert_namespace_clean " root:ident : command => do
     -- content, and an extracted subproof carrying a gap puts `sorryAx` into its
     -- PARENT's closure, which this sweep checks under the parent's own name.
     if n.isInternal then continue
-    st := (((CollectAxioms.collect n).run env).run st).2
-    if st.axioms.contains ``sorryAx then
+    let axs ← liftCoreM <| collectAxioms n
+    if axs.contains ``sorryAx then
       throwError "AUDIT FAILURE: {n} transitively depends on sorryAx"
-    for a in st.axioms do
+    for a in axs do
       unless a == ``propext || a == ``Classical.choice || a == ``Quot.sound do
         throwError "AUDIT FAILURE: {n} depends on non-standard axiom {a}"
     checked := checked + 1
@@ -2223,6 +2229,46 @@ end CIRISHolon.AuditSelfTest
 /-- error: AUDIT FAILURE: CIRISHolon.AuditSelfTest.species_card_planted depends on non-standard axiom CIRISHolon.AuditSelfTest.planted -/
 #guard_msgs in
 assert_standard_axioms CIRISHolon.AuditSelfTest.species_card_planted
+
+/-! ### The sweep, demonstrated FIRING
+
+The sweep keeps one walk for its whole namespace, a walk of its own, so the refusals above do not cover it. In `Gap` and
+`Ax` the clean declarations come first in the sweep's order and share a theorem with the planted one. That order goes by
+the names' hashes, so renaming one of them can undo it. The three asks do not show that the sweep reads the whole
+library: the count it prints does. Each ask stands on the line of its `#guard_msgs`, because
+`tools/evidence/appendix.mjs` takes every line that begins with the sweep's command for a swept namespace and prints it
+in the papers. Declared after the sweep of the library, as `planted_gap` is. -/
+
+namespace CIRISHolon.AuditSweepTest
+
+theorem Gap.base (n : Nat) : n + 0 = n := rfl
+theorem Gap.clean : (5 : Nat) + 0 = 5 := Gap.base 5
+/-- warning: declaration uses 'sorry' -/
+#guard_msgs in
+theorem Gap.gap : (2 : Nat) + 0 = 3 := (Gap.base 2).trans (by sorry)
+
+theorem Ax.shared (n : Nat) : n + 0 = n := rfl
+theorem Ax.clean : (5 : Nat) + 0 = 5 := Ax.shared 5
+theorem Ax.uses : (2 : Nat) + 0 = 3 := (Ax.shared 2).trans CIRISHolon.AuditSelfTest.planted.elim
+
+theorem Clean.choice (p : Prop) : p ∨ ¬p := Classical.em p
+theorem Clean.quot {α β : Type} (f g : α → β) (h : ∀ x, f x = g x) : f = g := funext h
+theorem Clean.ext (p q : Prop) (h : p ↔ q) : p = q := propext h
+
+end CIRISHolon.AuditSweepTest
+
+/-- error: AUDIT FAILURE: CIRISHolon.AuditSweepTest.Gap.gap transitively depends on sorryAx -/
+#guard_msgs in assert_namespace_clean CIRISHolon.AuditSweepTest.Gap
+
+/--
+error: AUDIT FAILURE: CIRISHolon.AuditSweepTest.Ax.uses depends on non-standard axiom CIRISHolon.AuditSelfTest.planted
+-/
+#guard_msgs in assert_namespace_clean CIRISHolon.AuditSweepTest.Ax
+
+/--
+info: AUDIT: 3 declarations under CIRISHolon.AuditSweepTest.Clean are sorry-free and use only propext / Classical.choice / Quot.sound
+-/
+#guard_msgs in assert_namespace_clean CIRISHolon.AuditSweepTest.Clean
 
 /-! ### The dependency walk, demonstrated FIRING (B16a CONE-WITHIN, gate G4b)
 

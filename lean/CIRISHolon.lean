@@ -241,6 +241,7 @@ import CIRISHolon.LinkMeet
 import CIRISHolon.EncounterCurrent
 import CIRISHolon.FreshEncounter
 import CIRISHolon.EncounterOwed
+import CIRISHolon.FusionBooks
 import CIRISHolon.LinkCrew
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead

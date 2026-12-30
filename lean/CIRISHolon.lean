@@ -239,6 +239,7 @@ import CIRISHolon.LinkJoin
 import CIRISHolon.LinkSea
 import CIRISHolon.LinkMeet
 import CIRISHolon.EncounterCurrent
+import CIRISHolon.FreshEncounter
 import CIRISHolon.LinkCrew
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead

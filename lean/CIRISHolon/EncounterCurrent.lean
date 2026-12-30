@@ -39,7 +39,8 @@ WHAT THIS DOES NOT GIVE. The law is on the grid `Z^3`, for pair fields of finite
 the torus of side 3 (`LinkMeet.frozen_beat`); the law on a torus is not stated here. That MEET-READ is the walk's
 encounter is not claimed by ENCOUNTER-1 and not here (`LinkMeet`, "What this does not give"). The pole of the current's
 correlator is a run. The charges act by numbers of unit size. The density is the sum of squares over the pair's spins
-and reader bits, weighted by each walker's word charge.
+and reader bits, weighted by each walker's word charge. Each walker's reader is kept here: the reads taken as a
+channel, a fresh reader after every hop, are `FreshEncounter`'s.
 -/
 import CIRISHolon.InteractingCurrent
 import CIRISHolon.LinkMeet

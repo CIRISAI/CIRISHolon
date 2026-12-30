@@ -48,10 +48,12 @@ PROVED (no sorry, no new axiom, no native_decide):
 WHAT THIS DOES NOT GIVE. The contact is any on-site map of the pair's value that keeps the densities, or their sum where
 the two meet. The walk's own encounter, linear and keeping the inner product, is such a map for a charge's density
 exactly when it commutes with the total charge, which `LinkField.KeepsPair` and `LinkMeet` state for the transformation and this
-file does not prove of any one encounter. The pole of the current's correlator is a run. Totals are for fields of finite
-support on `Z^3`, and so is the pair's local law, whose densities are sums over the other walker's sites. In part D the
-reads are on-site maps of the pair's value: a reader that a walker carries is in that value. The match of the read's two
-branches with `Antiparticle.dilatedRead_eq_kraus` is said in words, not proved here.
+file does not prove of any one encounter: `EncounterCurrent` proves it of the recorded one. The pole of the current's
+correlator is a run. Totals are for fields of finite support on `Z^3`, and so is the pair's local law, whose densities
+are sums over the other walker's sites. In part D the reads are on-site maps of the pair's value: a reader that a walker
+carries is in that value. The pair's law with each read taken as a channel, and the match of the read's two branches
+with `Antiparticle.dilatedRead_eq_kraus`, are in `FreshEncounter` (`fresh_encounter_local_law`,
+`readBranches_dilatedRead`).
 -/
 import CIRISHolon.WordCurrent
 

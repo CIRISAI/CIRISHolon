@@ -1,0 +1,65 @@
+1. one frame's phase, at 20000 drawn momenta
+   each frame's cosine against cos k0 cos k1 cos k2: off by at most 4.4e-16
+   each frame at -k against the frame at k run backward: 4.4e-16; the beat at -k against frames 2, 1, 0 at k run backward: 8.9e-16
+   Re B(k) - Re B(-k) against 2 sin k0 sin k1 sin k2 (1 - cos k0 cos k1 cos k2)^2: 1.6e-15
+   the beat's cosine at (pi/2, pi/2, pi/2): +1.000000; at the opposite momentum: -1.000000
+   the frame's phase and the beat's sign differ in parity at 7931 of 20000; the beat's sign differs between k and -k at 10310 of 20000
+
+2. beside the eight corners, along colour's axis
+   the read against the frame's phase and the read against the beat's sign differ at 0 of 80 (steps -0.2, -0.1, -0.03, -0.01, -0.001, 0.001, 0.01, 0.03, 0.1, 0.2)
+   corner 000: the two parities first differ at a step of -0.3075
+   corner 001: the two parities first differ at a step of -0.46
+   corner 010: the two parities first differ at a step of -0.46
+   corner 011: the two parities first differ at a step of -0.865
+   corner 100: the two parities first differ at a step of -0.46
+   corner 101: the two parities first differ at a step of -0.865
+   corner 110: the two parities first differ at a step of -0.865
+   corner 111: the two parities first differ at a step of -0.6485
+
+3. the rule's rows
+   fastWith      kept term +13.8581929877  frame's cosine +0.9239  beat's cosine +0.3827  one frame's part off  beat's sign off  frame's phase off
+   fastAgainst   kept term -13.8581929877  frame's cosine +0.9239  beat's cosine +0.3827  one frame's part on   beat's sign on   frame's phase on 
+   rest          kept term -3.0000000000  frame's cosine +0.0000  beat's cosine +0.0000  one frame's part on   beat's sign on   frame's phase on 
+   thirdWith     kept term -0.7500000000  frame's cosine +0.5000  beat's cosine -0.9571  one frame's part on   beat's sign off  frame's phase on 
+   thirdAgainst  kept term +0.1286796564  frame's cosine +0.5000  beat's cosine -0.9571  one frame's part off  beat's sign on   frame's phase off
+
+4. the three directions alike, at 20000 drawn momenta
+   the kept term against the beat's fifteen rotations: 2.1e-14 (5000 momenta); with the directions turned the beat's cosine moves 7.8e-16, the kept term 2.5e-14, the frame's cosine 1.1e-16
+   the read against the frame's phase differs between k and k turned at 0 of 20000; the one-frame read at 10152 of 20000
+
+5. the read at a row's momentum with the directions and the signs turned (first order)
+   third pair: on at 3 of 12
+      (pi/4, pi/4, 0)        -0.750000  on 
+      (pi/4, -pi/4, 0)       +0.128680  off
+      (-pi/4, pi/4, 0)       +0.371320  off
+      (-pi/4, -pi/4, 0)      +0.250000  off
+      (0, pi/4, pi/4)        -0.750000  on 
+      (0, pi/4, -pi/4)       +0.128680  off
+      (0, -pi/4, pi/4)       +0.371320  off
+      (0, -pi/4, -pi/4)      +0.250000  off
+      (pi/4, 0, pi/4)        -0.750000  on 
+      (-pi/4, 0, pi/4)       +0.128680  off
+      (pi/4, 0, -pi/4)       +0.371320  off
+      (-pi/4, 0, -pi/4)      +0.250000  off
+   rest row: on at 6 of 12
+      (pi/2, 0, pi/2)        -3.000000  on 
+      (pi/2, 0, -pi/2)       +3.000000  off
+      (-pi/2, 0, pi/2)       +1.000000  off
+      (-pi/2, 0, -pi/2)      -1.000000  on 
+      (pi/2, pi/2, 0)        -3.000000  on 
+      (-pi/2, pi/2, 0)       +3.000000  off
+      (pi/2, -pi/2, 0)       +1.000000  off
+      (-pi/2, -pi/2, 0)      -1.000000  on 
+      (0, pi/2, pi/2)        -3.000000  on 
+      (0, -pi/2, pi/2)       +3.000000  off
+      (0, pi/2, -pi/2)       +1.000000  off
+      (0, -pi/2, -pi/2)      -1.000000  on 
+   fast pair: on at 3 of 6
+      (pi/8, 0, 0)           +13.858193  off
+      (0, pi/8, 0)           +13.858193  off
+      (0, 0, pi/8)           +13.858193  off
+      (-pi/8, 0, 0)          -13.858193  on 
+      (0, -pi/8, 0)          -13.858193  on 
+      (0, 0, -pi/8)          -13.858193  on 
+
+every number the Lean file states comes out

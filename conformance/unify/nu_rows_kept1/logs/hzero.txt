@@ -1,0 +1,2 @@
+G-ZERO: 10 members, 171 beats, largest |F - 1| at theta_h = 0 3.642e-14 against 7.294e-11; plant (pi/120 about (1, 0, 1)/sqrt 2) 8.781e-2
+G-ZERO GREEN; plant CONVICTED

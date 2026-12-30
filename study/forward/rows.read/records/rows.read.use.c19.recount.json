@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "rows.read.use.c19.recount",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "rows.read.recount"
+ },
+ "task": "C19",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "The theorems' numbers by a second way, and the read at a row's momentum with the directions and the signs turned."
+}

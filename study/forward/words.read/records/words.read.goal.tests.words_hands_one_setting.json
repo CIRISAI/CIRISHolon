@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.goal.tests.words_hands_one_setting",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.goal"
+ },
+ "relation": "tests",
+ "to": {
+  "record": "words.hands.one_setting"
+ },
+ "because": "The hands say which rule the sixteen need. This asks whether the engine's reader gives it, in a form fixed before the proof."
+}

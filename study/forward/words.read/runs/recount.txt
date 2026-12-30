@@ -1,0 +1,33 @@
+corner pis hand  kept axis      rate by axis      along colour  against the beat's sign  once a frame  hand rule below to  mirror above to
+000    0   +    15,15,15       45,45,45             135           135                   27          0.3074              0.3076
+001    1   -    3,3,15         3,-3,-45             -45            45                   -9          0.4595              0.6162
+010    1   -    3,15,3         -3,-45,3             -45            45                   -9          0.4595              0.6162
+100    1   -    15,3,3         -45,3,-3             -45            45                   -9          0.4595              0.6162
+011    2   -    -1,3,3         -1,3,-3               -1            -1                    3          0.6974              1.5707
+101    2   -    3,-1,3         -3,-1,3               -1            -1                    3          0.6974              1.5707
+110    2   -    3,3,-1         3,-3,-1               -1            -1                    3          0.6974              1.5707
+111    3   +    -1,-1,-1       1,1,1                  3            -3                   -9          0.2486              0.6662
+
+the rates added, by axis: origin and the three corners with one pi 0,0,0; far corner and the three with two 0,0,0
+
+the kept reader's whole turn in one beat at pi/60, a walker 0.001 from its corner along colour's axis (first order beside it):
+corner   up, above its level     up, below              down, above            down, below
+000       +1.0000 (+1.5708)      -1.0000 (-1.5708)      -1.0000 (-1.5708)      +1.0000 (+1.5708)
+001       +0.7063 (+0.8201)      -0.7063 (-0.8201)      -0.7065 (-0.8205)      +0.7065 (+0.8205)
+010       +0.6809 (+0.8201)      -0.6809 (-0.8201)      -0.6813 (-0.8205)      +0.6813 (+0.8205)
+100       +0.6727 (+0.8201)      -0.6727 (-0.8201)      -0.6729 (-0.8205)      +0.6729 (+0.8205)
+011       -0.0368 (-0.0349)      +0.0368 (+0.0349)      +0.0368 (+0.0349)      -0.0368 (-0.0349)
+101       -0.0241 (-0.0349)      +0.0241 (+0.0349)      +0.0241 (+0.0349)      -0.0241 (-0.0349)
+110       -0.0259 (-0.0349)      +0.0259 (+0.0349)      +0.0259 (+0.0349)      -0.0259 (-0.0349)
+111       -0.1043 (-0.1050)      +0.1043 (+0.1050)      +0.1037 (+0.1044)      -0.1037 (-0.1044)
+the whole turn has first order's sign: 32 of 32
+
+the neutrino rule's rows:
+row            beat's re   one frame's part  kept term   once a frame  weak read  with the kept reader
+fastWith       +0.382683    +0.382683       +13.8582     +2.7716     false      false
+fastAgainst    +0.382683    -0.382683       -13.8582     -2.7716     true       true
+thirdWith      -0.957107    +0.707107        -0.7500     +0.1036     true       false
+thirdAgainst   -0.957107    -0.707107        +0.1287     -0.0178     false      true
+rest           +0.000000    +0.000000        -3.0000     -1.0000     true       true
+
+every number the Lean file states comes out

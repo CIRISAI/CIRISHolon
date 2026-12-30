@@ -7,12 +7,12 @@
  "kind": "conclusion",
  "field": "nature",
  "found": "2026-12-19",
- "says": "Number: $16/3 = 5.333$ \\\\ Freedom: none \\\\ Measured: $5.364 \\pm 0.065$ \\\\ As registered or reported: pull $-0.47$ (computed on the walk, $5.3333$)",
+ "says": "Number: $16/3 = 5.333$ \\\\ Freedom: none \\\\ Measured: $5.364 \\pm 0.065$ \\\\ As registered or reported: three readings were registered together (WORD-COST-1 to 3): the upkeep, $4.619$ (pull $-11.46$); the squared charge by each word's own share, $5.520$ ($+2.40$); and the squared charge with each closed set read as one group, $5.333$ ($-0.47$), which is Theorem 2.12's. Held over each corner's part of the zone (WORD-COST-4): $5.261$ ($-1.58$)",
  "about": {
   "what": "world",
   "name": "Prediction 5.17 (Dark matter over baryons)"
  },
- "when": "Stated in papers/one_walk/one_walk.tex on main at 17d86674, line 1443, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
+ "when": "Stated in papers/one_walk/one_walk.tex on main at b65f3e26, line 1702, draft for the research lead of 2026-12-19, not posted. Written from the paper's own words and marker, 2026-12-19, by code (make_records.mjs).",
  "strength": "open",
  "grounds": [
   {
@@ -20,9 +20,9 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "papers/one_walk/one_walk.tex",
-     "at": "line 1443, {#pred:5.17}"
+     "at": "line 1702, {#pred:5.17}"
     }
    },
    "how": "the paper states it (Prediction 5.17, mark ◇)"
@@ -32,7 +32,7 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "conformance/unify/WORD_COST_RESULTS.md",
      "at": "the results document"
     }
@@ -44,8 +44,20 @@
    "ref": {
     "place": {
      "repo": "CIRISAI/CIRISHolon",
-     "commit": "17d86674e275154c25b68159e4a7102fda3f6720",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
      "path": "STEELMAN.md",
+     "at": "the document"
+    }
+   },
+   "how": "the paper reads the result from it"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "place": {
+     "repo": "CIRISAI/CIRISHolon",
+     "commit": "b65f3e26b8038fef91306b500cb70e20c3f3dd1e",
+     "path": "conformance/unify/WORD_COST4_RESULTS.md",
      "at": "the document"
     }
    },

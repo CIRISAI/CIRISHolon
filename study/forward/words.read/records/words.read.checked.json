@@ -1,0 +1,53 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.checked",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "Lean 4.14.0 checks the file whole with no open proof. Each of its 29 registered statements is word for word the one written at f03f907b2e81 before its proof: between that commit and 2bb86310a7a0 the file loses 29 lines, each of them the word sorry, and gains 310. The axiom audit's own commands hold the 29 theorems it names for the file, and every one of the 118 declarations of the file's namespace, to propext, Classical.choice and Quot.sound.",
+ "about": {
+  "what": "record",
+  "name": "lean/CIRISHolon/CornerRead.lean at CIRISAI/CIRISHolon 2bb86310a7a08ca86f091c8e1dd6448344a7d44f"
+ },
+ "when": "The module was built alone (lake build CIRISHolon.CornerRead), and the audit's commands were run in a file of their own that imports it (study/forward/words.read/check_lean.sh). The whole library and the whole of lean/Audit/AxiomAudit.lean were not built in that run. The statements are compared by code, each from its name to the start of its proof. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "b4af020627daf54b9b5359049825a7d4d37b308fca83e3c47523c9bf5c5e0d4c"
+    },
+    "at": "study/forward/words.read/runs/check_lean.out"
+   },
+   "how": "study/forward/words.read/check_lean.sh, its output kept"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "54c689f0ea49110b2b440af2b61d2b3ee1ba4cd115156d8a277fd1c548d6214c"
+    },
+    "at": "CIRISAI/CIRISHolon f03f907b2e810f7f1700c3684c56dc9038f7fecd lean/CIRISHolon/CornerRead.lean"
+   },
+   "how": "the statements, each proof open, 2026-12-29T01:15:52+00:00"
+  },
+  {
+   "role": "source",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7356e6565b73fc44a068e2b40f53c607fdebea215304168391f7d412c6b77fd9"
+    },
+    "at": "CIRISAI/CIRISHolon 2bb86310a7a08ca86f091c8e1dd6448344a7d44f lean/CIRISHolon/CornerRead.lean"
+   },
+   "how": "the statements with their proofs, 2026-12-29T01:34:34+00:00"
+  }
+ ],
+ "wrong_if": "Lean refuses the file at that commit, the audit's commands name another axiom, or a statement differs between the two commits."
+}

@@ -1,0 +1,56 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.sixteen",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "Read by that term just below its own corner along colour's axis, each of the sixteen states takes the second weak bit of the hand rule, and the sixteen with the hands of their corners are a family of the Standard Model, colours included. Read just above its corner each takes the other bit, and they are the family's mirror image. Read at the corner itself, where the term is zero, each takes the bit of the paper's rule, and they are neither.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerRead.lean weak_below, weak_above, weak_at, sixteen_below, sixteen_above, sixteen_at"
+ },
+ "when": "Just below and just above are every small enough step along colour's axis from the corner, to the one side and to the other; the theorems do not say how small. A state's second weak bit is its beat bit, turned where the weak read is on, and the weak read is the beat's sign against the sign of the term, which is the library's form. The hands are the corners' own (words.hands.derived): the reader does not read them. Nothing here says on which side of its corner a state is, or what clears the other side, and nothing is said of the beat's other 28 nodes. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "7356e6565b73fc44a068e2b40f53c607fdebea215304168391f7d412c6b77fd9"
+    },
+    "at": "CIRISAI/CIRISHolon 2bb86310a7a08ca86f091c8e1dd6448344a7d44f lean/CIRISHolon/CornerRead.lean"
+   },
+   "how": "withKept_above, withKept_below, beatEven_beside, weak_below, weak_above, weak_at, bit_below, bit_above, bit_at, sixteen_below, sixteen_above and sixteen_at, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the sign of the term on each side of a corner"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.hands.one_setting"
+   },
+   "how": "the hand rule, and that its complement is the mirror image"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.thm.4_13"
+   },
+   "how": "the paper's rule, which is the read at the corner"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "sixteen_below",
+  "label": "CIRISHolon.CornerRead"
+ }
+}

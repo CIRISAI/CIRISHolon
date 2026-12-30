@@ -1,0 +1,7 @@
+file: lean/CIRISHolon/CornerRead.lean sha-256 7356e6565b73fc44a068e2b40f53c607fdebea215304168391f7d412c6b77fd9
+lean: Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+open proofs in the file: 0
+build: Build completed successfully.
+AUDIT: 118 declarations under CIRISHolon.CornerRead are sorry-free and use only propext / Classical.choice / Quot.sound
+theorems the audit names for this file: 29
+of them, printed on propext, Classical.choice and Quot.sound and no other axiom: 29

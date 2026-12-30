@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.side_owed.tests.paper_clean_id_3_4",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.side_owed"
+ },
+ "relation": "tests",
+ "to": {
+  "record": "paper.clean.id.3_4"
+ },
+ "because": "Sixteen is a generation only if the side that reads as its mirror image is not light as well."
+}

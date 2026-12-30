@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.sixteen.qualifies.paper_clean_thm_4_13",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.sixteen"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "paper.clean.thm.4_13"
+ },
+ "because": "The paper's rule is the read at the corner momenta, where the kept reader's term is zero. Beside the corner the kept reader gives the hand rule or its mirror image."
+}

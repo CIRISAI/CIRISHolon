@@ -142,6 +142,10 @@ const REPLAY = {
     ["conformance/m1/PASS_EQUALITY.tsv", null, "replay: M1's two passes on this Mac, line by line (27 byte-equal, 11 equal apart from elapsed times)"],
     ["conformance/m1/iii_rate/CI_RUN_50491004804.log", "line 11", "replay: the III-rate replay on Linux CI, REPRODUCED (byte-equal to the record)"],
   ],
+  "comp:C.8": [
+    ["conformance/unify/nu_rows_kept1/logs/read_1.txt", null, "replay: the staked read, read 1"],
+    ["conformance/unify/nu_rows_kept1/logs/read_2.txt", null, "replay: the staked read, read 2 (the stake compares the two logs byte for byte)"],
+  ],
 };
 const stakeOf = new Map(X.P.map((p) => [p.stake, p]));
 const out = [];

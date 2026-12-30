@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "rows.read.beside.qualifies.words_read_sixteen",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "rows.read.beside"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "words.read.sixteen"
+ },
+ "because": "The family beside the corners does not depend on which of the two parities is read: beside every corner they are one."
+}

@@ -426,3 +426,10 @@ series; each keeps its path from the repository root under this folder.
 | file | what it was | where its subject is stated now |
 |---|---|---|
 | [GANTT.md](2026-12-18/GANTT.md) | The milestones and 112-task graph before the M4 tasks were read against the record of `fd430a56` | [M4 parts, prerequisites and first runs](../GANTT.md) |
+
+## 2026-12-29
+
+| file | what it was | where its subject is stated now |
+|---|---|---|
+| [FRAME.md](2026-12-29/FRAME.md) | The plain account of the frame, with item 3 of "What to look for" as the proton's lifetime and a table row of `2.31e35` years | ["What to look for", item 3, and the table's row for proton decay](../FRAME.md) |
+| [PREDICTIONS.md](2026-12-29/PREDICTIONS.md) | The predictions list with item 7 as the proton's lifetime, `2.31e35` to `9.05e35` years | [Item 7, the proton stable at tree level](../PREDICTIONS.md) |

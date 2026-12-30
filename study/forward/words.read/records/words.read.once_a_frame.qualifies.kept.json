@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.once_a_frame.qualifies.kept",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.once_a_frame"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "words.read.kept"
+ },
+ "because": "The hand is read only by a reader turned at every hop. Turned once a frame the same reader reads the beat's sign."
+}

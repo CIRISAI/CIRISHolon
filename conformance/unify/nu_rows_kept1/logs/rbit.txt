@@ -1,0 +1,2 @@
+G-ROW-BIT: 32 drawn sets, both words of the fragment against nrk1ref: bit-equal, largest difference 0.000e+0; plant (the - branch's sign turned) differs at 32 of 32
+G-ROW-BIT GREEN; plant CONVICTED

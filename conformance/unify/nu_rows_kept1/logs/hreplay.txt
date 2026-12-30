@@ -1,0 +1,2 @@
+G-REPLAY-H: axis (1, 0, 1)/sqrt 2: D3 [3f526e7b485532ea] against [3f526e7b485532ea], D1 [3f7f8a21bd0f5041] against [3f7f8a21bd0f5041]; plant (theta_h = pi/120): D3 differs, D1 differs
+G-REPLAY-H GREEN; plant CONVICTED

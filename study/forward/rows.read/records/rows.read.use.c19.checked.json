@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "rows.read.use.c19.checked",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "rows.read.checked"
+ },
+ "task": "C19",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "test",
+ "why": "The goal's own test, read: the statements stand as they were written."
+}

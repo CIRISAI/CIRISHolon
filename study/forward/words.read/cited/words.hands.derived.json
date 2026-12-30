@@ -1,0 +1,49 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.hands.derived",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "proof",
+ "field": "nature",
+ "found": "2026-12-28T22:54:07+00:00",
+ "says": "Beside a corner of the zone the beat is its own sign there times a small turn, and the turn's rates have the determinants 27, −3, −1 and 1 at the corners with no, one, two and three π. So the origin and the far corner have hand plus and the six coloured corners hand minus. One frame alone gives a corner the sign of one axis, which is another list.",
+ "about": {
+  "what": "model",
+  "name": "lean/CIRISHolon/CornerHands.lean frame_leaves, beat_leaves, velocity_det, hand_is_the_beats, corners_derived, frame_det"
+ },
+ "when": "The walk's beat of three frames, each of five steps, at the eight corners of the zone. A corner's hand is the sign of the determinant of the matrix that turns a small momentum into the beat's three parts there, over the beat's own sign. The rates are read at the corner itself, along any step in momentum. The theorem says nothing of the beat's other 28 nodes. Unreviewed: no review of this statement is on record.",
+ "strength": "proved",
+ "grounds": [
+  {
+   "role": "proof",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "bc7b8c7b833303293cd47acdd41178ea4b57730bfa0f8cf7957a82ab4a655822"
+    },
+    "at": "CIRISAI/CIRISHolon cf9ac4f84ad271df84765cbeb9f6411cdacc91ca lean/CIRISHolon/CornerHands.lean"
+   },
+   "how": "frame_leaves, beat_leaves, velocity_det, hand_is_the_beats, corners_derived and frame_det, with no sorry; the axioms are propext, Classical.choice and Quot.sound"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_5"
+   },
+   "how": "the frame's five steps"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "paper.clean.def.1_7"
+   },
+   "how": "the beat's three frames"
+  }
+ ],
+ "wrong_if": "The Lean compiler refuses the file, or #print axioms names one past the standard three.",
+ "native": {
+  "id": "hand_is_the_beats",
+  "label": "CIRISHolon.CornerHands"
+ }
+}

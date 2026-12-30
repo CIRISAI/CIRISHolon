@@ -38,16 +38,18 @@
 
 \title{One walk: the object, its constants, and what they are named}
 \author{Eric Moore, Independent researcher}
-\date{19 December 2026}
+\date{19 December 2026; revised 30 December 2026}
 
 \begin{document}
 \maketitle
 
-\noindent\emph{Archived snapshot: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. The appendices name the commit they were generated at; its Lean, code and records are those of the tag.}
+\noindent\emph{The version of 19 December 2026 is archived: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. This is the revision of 30 December 2026. It adds Theorems 4.16 to 4.20, on the hands of the corners, the reader beside a corner and the reader at the neutrino rule's rows, the passages that cite them and a line of keywords; it adds Computation C.8, the registered read of the engine's reader at those rows at its own angle; Identification 3.4 names Theorems 4.17 and 4.19 in its object and its test; Computation C.5, the remark on the sign of $1/\sqrt 3$ after Proposition 2.17 and the summary of Identification 3.7 name the third pair's members by momentum and give the reader's axis, and Computation C.5 is named by that axis; Prediction 5.15 quotes the measured ratio as NuFIT 6.1's, by the record's erratum of 20 December 2026; after a review of 29 December 2026, Predictions 5.17, 5.19, 5.21, 5.22 and 5.23 print what their records say, three phrases of the abstract carry a condition, a date and a credit, and Conjecture 2.33 says where its registered computation stands; and no other numbered result is changed. The appendices name the commit they were generated at; the Lean, code and records are those of that commit.}
 
 \begin{abstract}
-We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame, three directions alike on the beat, sixteen allowed words with no anomaly, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, registered before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
+We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame (a convergent finding with Cedzich, Joye, Werner and Werner, 2025), three directions alike on the beat, sixteen allowed words with every anomaly sum zero when all sixteen have one hand, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. Four further theorems, added in revision and checked in Lean 4, take the hand of each of the zone's eight corners from the beat: with those hands exactly one setting in 65,536 of the sixteen's last bit gives a family of the Standard Model, and the engine's reader, turned at every step, reads the hand beside a corner, where the sixteen it reads are a family on one side and the family's mirror image on the other. A fifth reads the neutrino rule's five rows with that reader against the frame's parity: at first order in the reader's angle the read is on at exactly the rule's three rows, and the same with the three directions turned. Computed at the reader's own angle, as registered beforehand, the reader's record and the read's take both name those three rows. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, by a rule found after the gaps then measured and registered on 6 December 2026 before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
 \end{abstract}
+
+\noindent\textbf{Keywords, in standard terms:} discrete-time quantum walk; split-step quantum walk; quantum cellular automaton; Floquet period; fermion doubling; Weyl nodes at the corners of the Brillouin zone; chirality of lattice doublers; Nielsen--Ninomiya theorem; threefold rotation about the body diagonal; chiral lattice gauge theory; mirror fermions; symmetric mass generation; Standard Model generation; SO(10) spinor; hypercharge assignment; anomaly cancellation; ancilla qubit; neutrino mass-squared difference ratio; Lean 4; machine-checked proof.
 
 \section*{How to read this paper}
 
@@ -106,7 +108,7 @@ W & the words: what each meant before and what it names here \\
 \section*{What is new here}
 \addcontentsline{toc}{section}{What is new here}
 
-Six groups of results are distinctive to the walk. They are set apart here from the arithmetic lemmas and from the results this paper credits as convergent with the literature; each is proved and checked in Lean 4.
+Eight groups of results are distinctive to the walk. They are set apart here from the arithmetic lemmas and from the results this paper credits as convergent with the literature; each is proved and checked in Lean 4.
 
 \begin{enumerate}
 \item \emph{The beat's nodes, classified} (Theorem 2.13, Identification 3.8). The beat of fifteen turned steps equals $\pm 1$ at exactly 36 momenta of the zone, in ten orbits of sizes $1, 6, 6, 3, 3, 1, 4, 4, 4, 4$, with half-trace $+1$ at 14 and $-1$ at 22, and nowhere else. The classification is complete and specific to this walk, and it is the one identification of Section 3 that is fully proved.
@@ -115,6 +117,8 @@ Six groups of results are distinctive to the walk. They are set apart here from 
 \item \emph{Antimatter's step order} (Theorems 2.9, 4.7 and 4.8). The walk's own CPT map sends the frame run backward to the frame read first, $(R_\theta T)^{-1} \mapsto T R_\theta$, and the antiparticle's frame takes the shares in the opposite step order: Stueckelberg's and Feynman's antiparticle made an operation on a discrete walk.
 \item \emph{The exact SO(10) boundary} (Theorems 4.12, 4.13 and 4.14). The one parity is the sign of the frame's cosine product at the corners; the charges leave exactly 2,592 matchings of the sixteen to the code, the stabiliser of the charge levels, $1!\,3!\,3!\,2!\,3!\,3!\,1!$; and the walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 \item \emph{The cone within residuals} (Theorem 4.1). Five residual bounds, each necessary and four of them tight, put every species' matrix within $f_s$ of one $c^2 I$, $c^2 = Z_B/Z_E$.
+\item \emph{The hands of the corners, and the reader that reads them} (Theorems 4.16 to 4.19, added in revision). The beat gives the eight corners of the zone their hands: plus at the origin and at the far corner, minus at the six between. With those hands exactly one setting of the second weak bit in 65,536 makes the sixteen a family of the Standard Model, colours included, and it is the hand rule: the product of a word's five signs is the hand of its corner. For the engine's reader, turned at every step, colour's axis carried back through the beat's fifteen reads gives a term that leaves a corner at the rates $135$, $-45$, $-1$, $3$ along colour's axis, and their sign is the hand; the sixteen it reads on one side of their corners are a family and on the other its mirror image, and the one parity is its read at the corners themselves. A reader turned once a frame reads no hand.
+\item \emph{The neutrino rule's rows on the engine's reader} (Theorem 4.20, added in revision). The one parity is the frame's, and the frame's phase is the same at a momentum and at its opposite, where the beat's sign is not. Read against the frame's parity, the engine's reader's first-order term is on at exactly three of the rule's five rows, $v = -1$, $0$ and $1/\sqrt 3$, and the same with the three directions turned; with the beat's sign in the parity's place it is on at $-1/\sqrt 3$ in the place of $1/\sqrt 3$. The term is the beat's own turn along the reader's axis, added over the fifteen places at which the beat can be started. At the reader's own angle, $\pi/60$ a step about colour's axis, the computed record and the computed take name the same three rows (Computation C.8, registered beforehand).
 \end{enumerate}
 
 \section{Define: the object}
@@ -556,14 +560,18 @@ is (P2) on the walk at first order. Taken as premises: (P1), (P3) and (P4). Iden
 neutrinos' (Identification 3.7). The dose of one pass gives both members of the third orbit a mass (iv) and does not
 choose between them.
 
-\emph{The sign of $1/\sqrt 3$.} That the third light state is the member moving with the read, and not the member at
-$v = -1/\sqrt 3$ (which would give $12 - 6\sqrt 3$ and a gap ratio between $0.10$ and $0.11$, part (iv)), is computed on
-the kernel three ways, not chosen. With a fresh reader each frame on one frame repeated (Computation C.2), and with one
-reader kept across the beat, turned once a frame or turned at every step (Computation C.5), the walk takes more from the
-member moving with the read, each time against a bar at least seven orders of magnitude below the difference. On the
-stacked beat with a fresh reader each frame it takes more from the other member, by \mbox{$9.0 \times 10^{-5}$} a beat; with
-the reader kept, as Theorem 2.6 requires, it takes the member moving with the read. That the masses so selected are the
-neutrinos' is Identification 3.7.
+\emph{The sign of $1/\sqrt 3$.} That the third light state is the member at $v = +1/\sqrt 3$, and not the member at
+$v = -1/\sqrt 3$ (which would give $12 - 6\sqrt 3$ and a gap ratio between $0.10$ and $0.11$, part (iv)), is the weak
+read's, proved in two forms and not chosen: one frame's motion along the read against the beat's parity (part (v)), and
+the engine's reader against the frame's parity at first order in its angle, the same with the three directions turned
+(Theorem 4.20, added in revision). The take is a different quantity, computed on the kernel. With a fresh reader each
+frame the walk takes more from $(\pi/4, \pi/4, 0)$, on one frame repeated (Computation C.2) and on the stacked beat,
+there by \mbox{$9.0 \times 10^{-5}$} a beat. With one reader kept across the beat, as Theorem 2.6 requires, turned about
+$(1, 0, 1)/\sqrt 2$ once a frame or at every step, it takes more from $(\pi/4, -\pi/4, 0)$ (Computation C.5), the member
+that on the beat moves with the read, at $0.119$; each against a bar at least seven orders of magnitude below the
+difference. With the engine's reader, turned about colour's axis $(1, 1, 1)/\sqrt 3$ at every step, it takes more from
+$(\pi/4, \pi/4, 0)$, and the reader's record at its own angle is on at the rule's three rows (Computation C.8). That the
+masses so selected are the neutrinos' is Identification 3.7.
 
 \begin{lemma}[2.18 (The cell and its two portions)] \mkproved{}
 % {#lemma:2.18} lean: StraightLine.step11_cell_and_two_portions
@@ -771,8 +779,9 @@ The problem, a lattice with interactions slowing a particle against light by an 
 The price of Computation C.3 is
 \[\frac{16\ln 3 - 3}{72\pi^2} = 0.0205144,\]
 the coefficient $32/9$ of Lemma 2.15 with $\ln 3$. The computed \mbox{$0.0205139$} lies within the sixth resolution's error of
-it. A registered computation decides it at $10^{-6}$; it fails if the coefficient read there lies more than twice its
-error from $32/9$.
+it. A registered computation, PRICE-FORM-2, decides it at $10^{-6}$ and is unread: its ladder's law is a step ratio of
+$1/8$, the record it starts from approaches at $0.758$, and the amendment that takes that setting of the point rule to
+its limit comes before its read. It fails if the coefficient read there lies more than twice its error from $32/9$.
 \end{conjecture}
 
 \begin{remark}[2.34 (Registered checks of the instrument)]
@@ -945,10 +954,10 @@ Each reading names a mathematical object of sections 1 and 2 as a physical one. 
 \end{identification}
 
 \begin{identification}[3.4 (Sixteen is a generation)] \mkopen{}
-% {#id:3.4} uses: thm:2.11, thm:2.14; test: the map of observables
-\emph{The mathematical object:} the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14 \\
+% {#id:3.4} uses: thm:2.11, thm:2.14, thm:4.17, thm:4.19; test: the map of observables
+\emph{The mathematical object:} the sixteen allowed words, Theorem 2.11; the 4 of 132, Theorem 2.14; with the corners' hands, the hand rule, Theorem 4.17 \\
 \emph{Named as:} one generation; the unified group (Wilczek and Zee 1982; Georgi 1975; Fritzsch and Minkowski 1975: a convergent finding) \\
-\emph{The test that would confirm it:} the interacting rule's sectors, and the map from physical observables to the sixteen \\
+\emph{The test that would confirm it:} the interacting rule's sectors, and the map from physical observables to the sixteen; which of the engine's reader's two readings the light states take (Theorem 4.19) \\
 \emph{Killed by:} a sector of the interacting rule outside the sixteen, or an observable of one generation that no word carries
 \end{identification}
 
@@ -1025,7 +1034,8 @@ taken as named hypotheses returns them beside Corollary 2.26 and uses none of th
 
 \section{Prove: what is proved toward each reading, and the test that decides it}
 
-Each reading of Section 3 in turn: what is proved toward it, then the test that decides it. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.9) and antimatter's step order (Theorems 4.7 and 4.8). Identification 3.8 is proved.
+Each reading of Section 3 in turn: what is proved toward it, then the test that decides it; the two subsections added in
+revision, on the hands of the corners and on the reader at the rule's rows, follow the twelve. For three readings every mathematical object they name is a checked theorem: top speed is light (Theorems 2.1 and 2.5), one generation (Theorem 4.9) and antimatter's step order (Theorems 4.7 and 4.8). Identification 3.8 is proved.
 
 \subsection{Top speed is light (Identification 3.1)}
 
@@ -1218,6 +1228,10 @@ The walk's labels keep 6 of the 1,920 symmetries of SO(10)'s Weyl group.
 
 \emph{Proof:} formally verified (F.66).
 
+These theorems count the sixteen with one hand for all. Theorems 4.16 to 4.19, in the last subsection of this section,
+take the hands of the eight corners from the beat. With them the one setting that gives a generation is the hand rule,
+and the one parity of Theorem 4.13 is the engine's reader's read at the corner momenta themselves.
+
 Test: the interacting rule's sectors, and the map from physical observables to the sixteen, which these theorems leave open.
 
 \subsection{Corners are the price's coefficient (Identification 3.5)}
@@ -1241,7 +1255,7 @@ Test: what breaks rank one, and the second light scale (Prediction 5.13).
 
 \subsection{The rule is the neutrino masses (Identification 3.7)}
 
-Proved: the rule's values and the gap ratio (Lemma 2.16), and the rule's form as the square of one pass's dwell, its line across the middle axis and the third orbit's two values (Proposition 2.17). Computed: one pass of the read takes its dwell as its dose (Proposition 2.17); the walk takes the third pattern that moves with the read with a fresh reader each frame (Computation C.2), and with one kept reader turned once a frame and at every step (Computation C.5). Test: the rule's rows read on the beat, where the three patterns move at $1$, $0.119$ and $1/3$ along the read, and the link $m_1 = \rho_\Lambda^{1/4}$.
+Proved: the rule's values and the gap ratio (Lemma 2.16), and the rule's form as the square of one pass's dwell, its line across the middle axis and the third orbit's two values (Proposition 2.17); and, added in revision, that the engine's reader read against the frame's parity is on at exactly the rule's three rows at first order in its angle, the same with the three directions turned (Theorem 4.20). Computed: one pass of the read takes its dwell as its dose (Proposition 2.17); with a fresh reader each frame the walk takes more from the third pair's member at $(\pi/4, \pi/4, 0)$ (Computation C.2), with one kept reader turned about $(1, 0, 1)/\sqrt 2$, once a frame and at every step, from the member at $(\pi/4, -\pi/4, 0)$, which on the beat moves with the read (Computation C.5); and with the engine's reader, turned about colour's axis, the record at its own angle and the take both name the rule's three rows at the five momenta (Computation C.8). Test: the rule's rows read on the beat, where the three patterns move at $1$, $0.119$ and $1/3$ along the read, which of the record and the take the rule's pass uses at the rows' images among it (the last subsection of this section), and the link $m_1 = \rho_\Lambda^{1/4}$.
 
 \subsection{Orbits are nodes (Identification 3.8)}
 
@@ -1255,12 +1269,13 @@ Derived from the adopted principle: $4\pi/g^2 = 8\pi$ at the cell, carried to th
 
 Proved: thirds make the whole only on one kept reader (Theorem 2.6), and the kept reader is needed per walker and per site at every class (Theorem 2.28). With one read a frame the seven other corners stay massless at a third of light's speed; with the read inside the frame light is the only massless thing (Lemma 2.8 and Theorem 2.24). Computed:
 
-\begin{computation}[C.5 (The take on the engine's reader)] \mkcomputed{}
+\begin{computation}[C.5 (The take on one kept reader about (1, 0, 1)/√2)] \mkcomputed{}
 % {#comp:C.5} run: conformance/unify/HOP_READ1_RESULTS.md, conformance/unify/KEPT_READ1_RESULTS.md; uses: def:1.11, thm:2.6, prop:2.17
-On the engine's reader the walk takes the third pattern that
-moves with the read by \mbox{$1.12 \times 10^{-3}$} a beat, against a bar of \mbox{$2.9 \times 10^{-12}$}, as registered beforehand;
-read twice, byte for byte equal. With one reader kept across the beat and turned once a frame, by $\pi/12$, it takes the
-same member, by \mbox{$1.59 \times 10^{-4}$} a beat against a bar of \mbox{$7.9 \times 10^{-13}$}, against the side that
+With one reader kept across the beat and turned at every step by $\pi/60$ about $(1, 0, 1)/\sqrt 2$, the walk takes
+more from the third pair's member at $(\pi/4, -\pi/4, 0)$, which on the beat moves with the read, by
+\mbox{$1.12 \times 10^{-3}$} a beat, against a bar of \mbox{$2.9 \times 10^{-12}$}, as registered beforehand;
+read twice, byte for byte equal. With one reader kept across the beat and turned once a frame, by $\pi/12$, about the
+same axis, it takes the same member, by \mbox{$1.59 \times 10^{-4}$} a beat against a bar of \mbox{$7.9 \times 10^{-13}$}, against the side that
 computation's registration forecast; read twice, byte for byte equal, and replayed bit for bit in the run above.
 \end{computation}
 
@@ -1282,11 +1297,255 @@ Test: the difference of light's price and the electron's on this reader's carrie
 
 \subsection{Origin words are leptons (Identification 3.11)}
 
-Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.6). Test: the carriers' reads at the origin.
+Proved: the origin does not turn, and the compounded leak vanishes there alone (Proposition 4.6); the hand rule and the one parity agree at the origin, whose two words are the lepton doublet's under both (Theorem 4.17). Test: the carriers' reads at the origin.
 
 \subsection{Light is in the first band (Identification 3.12)}
 
 Proved: the three directions are alike on the beat (Theorem 2.3). Test: the gapless transverse pole of the beat's first band.
+
+\subsection{The hands of the corners, and the reader beside a corner (Identifications 3.4 and 3.11)}
+
+\emph{Added in the revision of 30 December 2026.} A thing at a corner of the zone has a hand, as a glove does: the sign of
+the determinant of the three velocities with which the walk leaves the corner (Nielsen and Ninomiya 1981; Karsten and Smit
+1981). Theorems 4.9 to 4.14 count the sixteen with one hand for all. The four theorems of this subsection take the hands
+from the beat, give the one rule under which the sixteen with those hands are a family of the Standard Model, and put
+the engine's reader (Definition 1.11) beside a corner, where it reads the hand.
+
+For a corner $b$ write $u_a = \cos k_a(b) = (-1)^{b_a}$, $c = u_1 u_2 u_3$ for the frame's cosine product there, and
+$|b|$ for the number of its momenta at $\pi$; an index past $3$ is read from $1$ again. The six corners with $|b| = 1$ or
+$2$ are the \emph{coloured} corners.
+
+\begin{theorem}[4.16 (The hands of the corners)] \mkproved{}
+% {#thm:4.16} lean: CornerHands.frame_leaves, CornerHands.beat_leaves, CornerHands.velocity_det, CornerHands.hand_is_the_beats, CornerHands.rate_det_neg, CornerHands.frame_det; uses: def:1.14, def:1.5, thm:2.10
+At a corner $b$ each frame and the beat are the number $c$. At the momentum $k(b) + t\,d$ their real parts stand still at
+$t = 0$ and their three parts leave zero at rates proportional to $d_1, d_2, d_3$. For the beat the rates are
+$r_a d_a$ with
+\[r_a = c + u_a + u_a u_{a+1},\]
+the three frames' rates added. The determinant of the beat's velocities, $c\,r_1 r_2 r_3$, is $27$, $-3$, $-1$ and $1$
+at the corners with no, one, two and three momenta at $\pi$. So the \emph{hand} of a corner, the sign of that
+determinant, is plus at the origin and at the far corner and minus at the six coloured corners. The product
+$r_1 r_2 r_3$ alone is negative exactly where $|b| \ge 2$. One frame alone has the determinant $u_a$ of a single
+direction: $u_2$ for frame $0$, $u_3$ for frame $1$ and $u_1$ for frame $2$.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.68).
+
+\begin{theorem}[4.17 (The hand rule)] \mkproved{}
+% {#thm:4.17} lean: CornerHands.hand_reading, CornerHands.hand_reading_mirror, CornerHands.product_is_the_hand, CornerHands.written_once, CornerHands.rules_agree, CornerHands.hand_weak, CornerHands.paper_rule_sums, CornerHands.hand_rule_sums, CornerHands.paper_rule_no_family, CornerHands.charge_free, CornerHands.hands_allow_iff, CornerHands.one_setting, CornerHands.hands_40, CornerHands.beat_passes, CornerHands.frame_no_family, CornerHands.parity_no_family; uses: thm:4.16, thm:4.13, thm:4.10, def:1.13
+Put the sixteen states at the corner momenta, as in Theorem 4.13, give each the hand of its corner, and write a state of
+hand minus as its antiparticle, its weak isospin, hypercharge and colour reversed.
+(i) Of the 65,536 settings of the second weak bit exactly one makes the sixteen one family of the Standard Model,
+colours included. It is the \emph{hand rule}: the product of the word's five signs is the hand of its corner,
+$s_1 s_2 s_3 w_1 w_2 = \operatorname{hand}(b)$. Exactly one setting makes them the family's mirror image: the hand rule
+with every bit turned.
+(ii) Under the hand rule the sixteen states, so written, are the sixteen allowed words of Definition 1.13, each once.
+The rule is the one parity at the origin and at the far corner and its opposite at the six coloured corners, and under
+it the weak isospin is nonzero exactly at the corners with $|b| \le 1$.
+(iii) The one parity kept at all eight corners is, with the corners' hands, no family: over the sixteen
+$\sum (12Y)^3 = 2592$ and $\sum_{T_3 \neq 0} 12Y = -24$. The hand rule gives zero for both.
+(iv) The second weak bit does not enter the electric charge. A list of eight hands has a setting that gives a family
+exactly when $\sum Q = 0$ and $\sum Q^3 = 0$ over the sixteen, each state counted with the hand of its corner, and it
+never has two. Of the 256 lists of hands 40 have one, and the beat's is among them. The hands one frame alone gives the
+corners have none, and neither has the corner's parity taken for its hand; for no setting do they give the mirror image.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.69).
+
+Written with their own hands and with hand plus named left, the sixteen of the hand rule are: the left-handed lepton
+doublet at the origin; the right-handed antiquark doublet, which is the left-handed quark doublet written as its
+antiparticle, at the three corners with one momentum at $\pi$; the right-handed up and down quarks at the three corners
+with two; and the left-handed positron and antineutrino at the far corner. The weak force acts on the left-handed quark
+doublet, as in nature. The four lepton states sit where the hand rule and the one parity agree, so the origin's two
+words are the lepton doublet's under both (Identification 3.11), and every state has one electric charge under both.
+Theorem 4.17 is a finite instance of the anomaly uniqueness of Geng and Marshak (1989) and Minahan, Ramond and Warner
+(1990), as Theorem 4.10 is: a convergent finding.
+
+\begin{theorem}[4.18 (The kept reader beside a corner)] \mkproved{}
+% {#thm:4.18} lean: CornerRead.toMat_tmul, CornerRead.toMat_tconj, CornerRead.carried_is_heisenberg, CornerRead.axisAt_values, CornerRead.keptAxis_corner, CornerRead.keptTerm_corner, CornerRead.kept_leaves, CornerRead.keptRate_colour, CornerRead.keptRate_closed, CornerRead.rate_is_the_hand, CornerRead.above_level_values, CornerRead.above_level, CornerRead.balance_near, CornerRead.balance_far, CornerRead.no_one_sign, CornerRead.frameAxis_corner, CornerRead.once_a_frame; uses: thm:4.16, def:1.11
+Let $P_j(k)$ be the first $j$ steps of the beat at momentum $k$, a unit quaternion, and $B = P_{15}$ the beat. Let
+\[C(k) = \sum_{j=1}^{15} P_j^{-1}\,(e_1 + e_2 + e_3)\,P_j, \qquad \tau(k) = \sum_a C_a(k)\,B_a(k),\]
+colour's axis carried back through the steps made before each of the beat's fifteen reads, the fifteen added, and the
+beat's three parts $B_a$ along that sum.
+(i) For a unit quaternion $P$, written also for its matrix on the spin, and a vector $x$,
+$P^\dagger\,(\sigma \cdot x)\,P = \sigma \cdot (P^{-1} x P)$: a read along $x$ made after the steps $P$ is the read along
+the carried axis made before them.
+(ii) At a corner $C_a = 5 + 4\,(u_{a+1} + u_{a+2}) + 2\,u_{a+1} u_{a+2}$, which is $15$, $3$ or $-1$ as none, one or both
+of the other two momenta are at $\pi$, and $\tau = 0$.
+(iii) At $k(b) + t\,d$, $\tau$ leaves zero at the rate $\sum_a C_a r_a d_a$. Along colour's axis, $d = (1, 1, 1)$, the
+rate is
+\[33\,c + 23\,(u_1 u_2 + u_2 u_3 + u_3 u_1) + 11\,(u_1 + u_2 + u_3) = 135,\ -45,\ -1,\ 3\]
+at the corners with no, one, two and three momenta at $\pi$. Its sign is the hand of the corner. Times the beat's own
+sign $c$ it is $135$, $45$, $-1$, $-3$: positive exactly where $|b| \le 1$.
+(iv) For every $d$ the rates at the origin and at the three corners with one momentum at $\pi$ add to zero, and so do
+the rates at the far corner and at the three corners with two. For no $d$ do the eight rates have one sign.
+(v) For a reader turned once a frame the sum runs over $j = 5, 10, 15$ alone. At a corner it is $3$ along each axis, and
+$3\,(r_1 + r_2 + r_3)$ is $27$, $-9$, $3$, $-9$: positive exactly where $|b|$ is even. That is the sign $c$ of the beat,
+and no hand.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.70).
+
+\emph{Why $\tau$ is the reader's turn.} An argument on paper and a recount; neither is part of the checked statement.
+Move each of the fifteen reads of Definition 1.11 to the right of the steps made before it. By (i) the beat with its
+reads is
+\[B\,\Big(1 - i\theta\,\tfrac{1}{\sqrt 3}\,(\sigma \cdot C) \otimes \sigma_x\Big) + O(\theta^2),\]
+fifteen turns of the one kept reader, each by the spin along a carried axis. On a wave whose spin lies along the beat's
+own axis the reader is turned by $2\theta\,\tau/(\sqrt 3\,\sin\omega_B)$ at first order, $\omega_B$ the beat's angle,
+and by the opposite on the wave of the other spin. Beside a corner along colour's axis, with the rates of (iii) and the
+$r_a$ of Theorem 4.16, that is in size $30\,\theta$ at the origin, $(90/\sqrt{33})\,\theta$ at the corners with one
+momentum at $\pi$, $(2/3)\,\theta$ at those with two and $2\,\theta$ at the far corner: large where the hand rule puts
+the two doublets, and small where it puts the states the weak force leaves alone. Recounted in floating point by one
+program, with no registration: at the read's own $\theta = \pi/60$, over the whole beat and $0.001$ from each corner
+along colour's axis, the reader's record $-\langle\sigma_y\rangle$, which is $1$ at a quarter turn, has first order's
+sign in 32 cases of 32, and its size is $1.000$ at the origin, $0.67$ to $0.71$ at the corners with one momentum at
+$\pi$, $0.024$ to $0.037$ at those with two and $0.104$ at the far corner.
+
+\begin{theorem}[4.19 (The sixteen, read beside their corners)] \mkproved{}
+% {#thm:4.19} lean: CornerRead.withKept_above, CornerRead.withKept_below, CornerRead.beatEven_beside, CornerRead.weak_below, CornerRead.weak_above, CornerRead.weak_at, CornerRead.bit_below, CornerRead.bit_above, CornerRead.bit_at, CornerRead.sixteen_below, CornerRead.sixteen_above, CornerRead.sixteen_at; uses: thm:4.17, thm:4.18, prop:2.17, thm:4.13
+Take the weak read of Proposition 2.17 (v) with the kept reader deciding whether a pattern moves with the read: the read
+is on when exactly one of $\operatorname{Re} B \ge 0$ and $\tau > 0$ holds, and a state's second weak bit is its beat
+bit, turned where the read is on. Read each of the sixteen states at $k(b) + t\,(1, 1, 1)$, beside its own corner along
+colour's axis, and give it the hand of its corner. For every small enough $t < 0$ each state takes the bit of the hand
+rule, and the sixteen are one family of the Standard Model, colours included. For every small enough $t > 0$ each takes
+the other bit, and the sixteen are the family's mirror image. At $t = 0$, where $\tau = 0$, each takes the bit of the one
+parity (Theorem 4.13), and the sixteen are neither.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.71).
+
+The one parity of Theorem 4.13 is thus the read at the corner momenta themselves, where the kept reader does not turn.
+Beside a corner the reader turned at every step reads the hand: on one side of their corners $\tau$ is positive at the
+two corners of hand plus and negative at the six of hand minus, where for the reader turned once a frame the sign is the
+beat's.
+With the beat's own sign that divides the corners into the two classes of the hand rule, $|b| \le 1$ and $|b| \ge 2$,
+where the one parity divides them into even and odd. On the side $t < 0$ the weak read is on at the hand rule's class,
+and the sixteen are a generation; on the side $t > 0$ it is on at the other, and they are the generation's mirror image.
+$\tau$ changes sign through a corner because a wave's spin beside a corner turns over with the side it is on, so the free
+walk with its reader holds both readings, one on each side of every corner.
+
+A lattice that holds a family together with its mirror image, a field that pairs sixteen states, keeps every charge and
+clears the mirror image, and the third of a turn about the cube's body diagonal as what tells a theory from its
+reflection: these are N. Craig's Hamiltonian formulation of chiral lattice gauge theories (2026, arXiv:2612.33953),
+which starts from Wen's proposal (2013) and the pairing of sixteen of Fidkowski and Kitaev (2010), in the line of
+Eichten and Preskill (1986). The walk meets it in form, a convergent finding: on the walk the third of a turn about the
+body diagonal is the step from one frame to the next, the diagonal is the read's own axis (Definition 1.11), and the
+reader turned about it at every step is what reads the hand. The walk has no pairing field, and his is the construction
+to run on it.
+
+Test: the walk with its read and a pairing that keeps every charge, its form fixed before it is run: which of the two
+readings its light states take, and whether they are the sixteen, each once, with the beat's other 28 nodes cleared;
+and the registered read on the engine of the reader's record beside each of the eight corners at $\pi/60$. The rows of
+Identification 3.7 read with this reader are the next subsection's.
+
+\subsection{The reader at the rule's rows (Identification 3.7)}
+
+\emph{Added in the revision of 30 December 2026.} The one parity is the sign of the frame's cosine product $c(k)$
+(Theorem 4.13). Proposition 2.17 (v) and Theorem 4.19 write the parity off the corners as the sign of the beat's cosine,
+$\operatorname{Re} B$; at a corner the two are one, since the beat there is the number $c$ (Theorem 4.16). This
+subsection carries the frame's parity off the corners and reads the neutrino rule's five rows with the engine's reader
+(Definition 1.11). The rows are those of Proposition 2.17 (v): the momenta $(0, \pm\pi/8, 0)$, $(\pi/2, 0, \pi/2)$ and
+$(\pi/4, \pm\pi/4, 0)$, which on one frame move along the middle axis at $v = \pm 1$, $0$ and $\pm 1/\sqrt 3$. $B$ and
+$\tau$ are those of Theorem 4.18.
+
+\begin{theorem}[4.20 (The rule's rows, read against the frame's parity)] \mkproved{}
+% {#thm:4.20} lean: RowRead.weakFrame_table, RowRead.keptTerm_rows, RowRead.frameEven_rows, RowRead.beat_sign_other_member, RowRead.frame_phase_one, RowRead.frameEven_opposite, RowRead.frameEven_turned, RowRead.frame_backward, RowRead.beat_backward, RowRead.beat_hand, RowRead.beat_sign_opposite, RowRead.frameEven_corner, RowRead.frameEven_beside, RowRead.weakFrame_beside, RowRead.weakFrame_at, RowRead.frameL_beside, RowRead.frame_sixteen_below, RowRead.frame_sixteen_above, RowRead.keptTerm_rotations, RowRead.beat_re_turned, RowRead.keptTerm_turned, RowRead.weakFrame_turned, RowRead.weakRead_names_an_axis, NuWeakRead.beat_fast, NuWeakRead.beat_rest, NuWeakRead.beat_third, NuWeakRead.beat_turn_form; uses: thm:4.13, thm:4.18, thm:4.19, prop:2.17, def:1.11
+Take the read of Theorem 4.19 with the frame's parity in the place of the beat's sign: the read is on when exactly one
+of $c(k) \ge 0$ and $\tau(k) > 0$ holds.
+(i) Each of the beat's three frames has the real part $c(k)$: the three frames have one phase. Its parity is the same at
+$k$, at $-k$ and at $(k_2, k_3, k_1)$. At $-k$ each frame is the frame at $k$ run backward, and the beat is the frames
+$2$, $1$, $0$ at $k$ run backward, so that
+\[\operatorname{Re} B(k) - \operatorname{Re} B(-k) = 2\,\sin k_1 \sin k_2 \sin k_3\,\big(1 - c(k)\big)^2 .\]
+At $(\pi/2, \pi/2, \pi/2)$ the beat's cosine is not negative, and at the opposite momentum it is negative.
+(ii) At a corner $c \ge 0$ exactly when the state there is even. At $k(b) + t\,d$, for every corner $b$, every $d$ and
+every small enough $t$, $c \ge 0$ exactly when $\operatorname{Re} B \ge 0$. So beside the corners this read is the read
+of Theorem 4.19, and that theorem holds for it as stated: the sixteen are a family for $t < 0$ and the family's mirror
+image for $t > 0$, and at $t = 0$ each state takes the bit of the one parity.
+(iii) At the five rows, in the order $(0, \pi/8, 0)$, $(0, -\pi/8, 0)$, $(\pi/2, 0, \pi/2)$, $(\pi/4, \pi/4, 0)$,
+$(\pi/4, -\pi/4, 0)$,
+\[\tau = 15\sin\tfrac{3\pi}{8},\quad -15\sin\tfrac{3\pi}{8},\quad -3,\quad -\tfrac34,\quad \tfrac{9 - 6\sqrt 2}{4},\]
+and $c \ge 0$ at all five. The read is on at exactly three of them: $(0, -\pi/8, 0)$, $(\pi/2, 0, \pi/2)$ and
+$(\pi/4, \pi/4, 0)$, the rows $v = -1$, $0$ and $1/\sqrt 3$ of Lemma 2.16.
+(iv) With the beat's sign in the parity's place, as Theorem 4.19 is written, the read is off at $(\pi/4, \pi/4, 0)$ and
+on at $(\pi/4, -\pi/4, 0)$.
+(v) $\tau(k)$ is the sum, over the fifteen places at which the beat can be started, of the three parts of the beat
+started there. $\operatorname{Re} B$, $\tau$ and the read are the same at $k$ and at $(k_2, k_3, k_1)$. The read of
+Proposition 2.17 (v), which takes one frame's motion along the middle axis, is on at $(\pi/4, \pi/4, 0)$ and off at
+$(\pi/4, 0, \pi/4)$.
+(vi) The beat's part along the middle axis, $B_2$, is
+$\pm\sin\tfrac{\pi}{8}\,\big(4\cos^2\tfrac{\pi}{8} - 1\big) = \pm\sin\tfrac{3\pi}{8}$ at $(0, \pm\pi/8, 0)$, zero at
+$(\pi/2, 0, \pi/2)$, and $\mp(2 - \sqrt 2)/4$ at $(\pi/4, \pm\pi/4, 0)$, where the beat's cosine is
+$-(1 + 2\sqrt 2)/4$. On the five rows the read of Proposition 2.17 (v) is on exactly when $B_2 < 0$, or $B_2 = 0$ and
+$\operatorname{Re} B \ge 0$.
+\end{theorem}
+
+\emph{Proof:} formally verified (F.72).
+
+\emph{What the theorem reads.} The paper holds two parities. The frame's is the one parity at the corners. The beat's
+is the parity that Proposition 2.17 (v) reads against one frame's motion. Beside a corner they are one (ii). Away from
+the corners they part: the frame's is the same at a momentum and at its opposite and the beat's is not (i), and at the
+third pair the frame's phase is $\pi/3$, even, where the beat's cosine is negative (vi). Each parity reads the rule's
+three rows with its own reader. With one frame's motion along the middle axis the beat's parity reads $v = -1$, $0$ and
+$1/\sqrt 3$ (Proposition 2.17 (v)); the frame's parity, even at all five rows, reads the rows that do not move with the
+read, $v = -1$, $0$ and $-1/\sqrt 3$. With the engine's reader the frame's parity reads the rule's three (iii), and the
+beat's reads $-1/\sqrt 3$ in the place of $1/\sqrt 3$ (iv). The two reads of the rule's rows are one statement. By (iii)
+and (vi), on the four moving rows $\tau$ has the sign of the beat's own part along the middle axis, which at the third
+pair is opposite to one frame's motion. So at a moving row each of the two is on exactly when the beat turns against
+the read. By (v) the engine's reader takes that turn along its own axis, from the beat started at each of its fifteen
+steps, and so it reads the same rows with the three directions turned, where a read of one frame's motion along the
+middle axis does not. The first order of a run of turns as the sum of their axes, each carried back through the steps
+made before it, is the toggling frame of Haeberlen and Waugh (1968), after Magnus (1954), and the beat started at each
+of its steps is a time frame of Asbóth and Obuse (2013); that a palindromic step at the opposite momentum is the step
+run backward is the time symmetry of symmetric compositions (Hairer, Lubich and Wanner 2006). The values at the rows,
+the frame's parity off the corners and the rows the read takes are the walk's.
+
+\emph{What it leaves.} The theorem is first order in the reader's angle, and it says which rows are read. It says
+nothing of the dwell that prices the masses: the rule's dwell is one frame's (Proposition 2.17), and on the beat the
+three patterns move at $1$, $0.119$ and $1/3$ along the read. At the row at rest $c = \operatorname{Re} B = 0$, and the
+read is on there by the tie taken as even, as in Proposition 2.17 (v). The read's form, the frame's parity with the
+engine's reader, was registered with its statements before their proofs, and after the values of $\tau$ at the rows had
+been recounted in floating point.
+
+\emph{The takes beside it.} Computations C.2 and C.5 compute a different quantity, how much the read takes from a
+pattern, with the read's plane across the middle axis and its reader turned about $(1, 0, 1)/\sqrt 2$. By momentum: with
+a fresh reader each frame on one frame repeated the walk takes more from $(\pi/4, \pi/4, 0)$ (Computation C.2); with one
+reader kept across the beat it takes more from $(\pi/4, -\pi/4, 0)$ (Computation C.5), the member that moves against the
+read at $1/\sqrt 3$ on one frame and with it at $0.119$ on the beat. The engine's reader of Definition 1.11 turns about
+colour's axis $(1, 1, 1)/\sqrt 3$. About that axis the walk takes more from $(\pi/4, \pi/4, 0)$ (Computation C.8), so the
+side of Computation C.5 on the third pair belongs to the axis $(1, 0, 1)/\sqrt 2$.
+
+\emph{The read at the engine's angle.} On the reader's two branches the beat with its reads is the beat with fifteen turns of the
+spin by $-\theta$ and by $+\theta$, and the record is minus the imaginary part of the overlap of the two. The overlap is
+the mean of a product of thirty turns by $\theta$, and the record is odd in $\theta$, so the record differs from its first
+order $2\theta\,\tau/(\sqrt 3\,\sin\omega_B)$ by at most $\sinh 30\theta - 30\theta$, which is $0.73$ at $\pi/60$. First
+order there is $\pm 0.907$ on the pair
+$(0, \pm\pi/8, 0)$, whose signs the bound fixes, and $-0.157$, $0.027$ and $-0.181$ at $(\pi/4, \pi/4, 0)$,
+$(\pi/4, -\pi/4, 0)$ and $(\pi/2, 0, \pi/2)$, whose signs it does not fix. The record at the engine's own angle $\pi/60$, on the
+five rows and at each row's images, and the take with the reader turned about colour's axis were registered and then read.
+
+\begin{computation}[C.8 (The engine's reader at the rule's rows)] \mkcomputed{}
+% {#comp:C.8} run: conformance/unify/NU_ROWS_KEPT1_RESULTS.md; stake: conformance/unify/NU_ROWS_KEPT1_STAKE.md; uses: def:1.11, thm:4.20, prop:2.17
+With the engine's reader of Definition 1.11, one reader kept across the beat and turned at every step by $\pi/60$ about
+colour's axis $(1, 1, 1)/\sqrt 3$, as registered beforehand.
+(i) The reader's record at every site is $-0.637$ at $(0, -\pi/8, 0)$, $-0.178$ at $(\pi/2, 0, \pi/2)$ and $-0.073$ at
+$(\pi/4, \pi/4, 0)$, where the read is on, and $+0.637$ at $(0, \pi/8, 0)$ and $+0.054$ at $(\pi/4, -\pi/4, 0)$, where it
+is off, against a bar of \mbox{$6.7 \times 10^{-13}$}: the table of Theorem 4.20 (iii), at the engine's own angle.
+(ii) With the read's plane across the middle axis the walk takes more from $(0, -\pi/8, 0)$, by
+\mbox{$6.48 \times 10^{-3}$} a beat, and more from the third pair's member at $(\pi/4, \pi/4, 0)$, by
+\mbox{$2.50 \times 10^{-3}$} a beat, each against a bar under \mbox{$3 \times 10^{-12}$}. The registration forecast the
+third pair's other member, the side of Computation C.5.
+So at the five rows the record and the take both name the rule's three rows: the engine's reader takes the rule's own
+table.
+(iii) An image of a row is a momentum got from it by turning the signs of its two components off the read's line, or by
+exchanging them; it has the row's speed along the read. By the record the row at $12 - 6\sqrt 3$ is weak-read at none of
+its four images. The record is on at two of the four images of $(\pi/4, \pi/4, 0)$, itself and $(0, \pi/4, \pi/4)$, and
+at two of the four of $(\pi/2, 0, \pi/2)$, itself and $(-\pi/2, 0, -\pi/2)$. On the third pair's four blocks the take
+goes to $(\pi/4, \pi/4, 0)$, $(-\pi/4, -\pi/4, 0)$, $(0, \pi/4, \pi/4)$ and $(0, -\pi/4, -\pi/4)$: on two of the four it
+goes to a member at which the record is off.
+Read twice, byte for byte equal.
+\end{computation}
+
+Test: at a row's images, which of the record and the take the rule's pass uses; and the record at the momenta of a row's
+speed that are no image of it.
 
 \subsection{Reproduction of the series' computations}
 
@@ -1425,10 +1684,10 @@ the ladder under the doubling history the walk can carry.
 \subsection{Compared with a measurement}
 
 \begin{prediction}[5.15 (Ratio of the neutrino gaps)] \mkcomputed{}
-% {#pred:5.15} stake: conformance/omega/NU_GAPS1_STAKE.md; source: conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md; uses: lemma:2.16
+% {#pred:5.15} stake: conformance/omega/NU_GAPS1_STAKE.md; source: conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md, conformance/ERRATA_2026-12-20.md; uses: lemma:2.16
 \emph{Number:} $33.3610$ \\
 \emph{Freedom:} none \\
-\emph{Measured:} $33.45 \pm 0.64$ (JUNO; earlier, NuFIT 6.1 $33.32 \pm 0.90$) \\
+\emph{Measured:} $33.32 \pm 0.90$ (NuFIT 6.1) \\
 \emph{As registered or reported:} consistent; the registration scores no hit below 0.5 \% precision
 \end{prediction}
 
@@ -1441,11 +1700,11 @@ the ladder under the doubling history the walk can carry.
 \end{prediction}
 
 \begin{prediction}[5.17 (Dark matter over baryons)] \mkcomputed{}
-% {#pred:5.17} run: conformance/unify/WORD_COST_RESULTS.md; source: STEELMAN.md; uses: thm:2.12
+% {#pred:5.17} run: conformance/unify/WORD_COST_RESULTS.md; source: STEELMAN.md, conformance/unify/WORD_COST4_RESULTS.md; uses: thm:2.12
 \emph{Number:} $16/3 = 5.333$ \\
 \emph{Freedom:} none \\
 \emph{Measured:} $5.364 \pm 0.065$ \\
-\emph{As registered or reported:} pull $-0.47$ (computed on the walk, $5.3333$)
+\emph{As registered or reported:} three readings were registered together (WORD-COST-1 to 3): the upkeep, $4.619$ (pull $-11.46$); the squared charge by each word's own share, $5.520$ ($+2.40$); and the squared charge with each closed set read as one group, $5.333$ ($-0.47$), which is Theorem 2.12's. Held over each corner's part of the zone (WORD-COST-4): $5.261$ ($-1.58$)
 \end{prediction}
 
 \begin{prediction}[5.18 (The background universe from eta alone)] \mkcomputed{}
@@ -1459,9 +1718,9 @@ the ladder under the doubling history the walk can carry.
 \begin{prediction}[5.19 (The frame's cosmology as one point)] \mkcomputed{}
 % {#pred:5.19} run: conformance/unify/COSMO_POINT1_RESULTS.md
 \emph{Number:} 13 survey distances \\
-\emph{Freedom:} none \\
+\emph{Freedom:} nothing fitted to the distances; the point takes two measured numbers, the baryon count and the horizon \\
 \emph{Measured:} the survey's distances \\
-\emph{As registered or reported:} $p = 0.153$
+\emph{As registered or reported:} outcome FITS: $p = 0.153$ with the errors of those two numbers carried, as staked; $p = 2.35 \times 10^{-4}$ with the survey's covariance alone
 \end{prediction}
 
 \begin{prediction}[5.20 (One coupling)] \mkcomputed{}
@@ -1474,26 +1733,26 @@ the ladder under the doubling history the walk can carry.
 
 \begin{prediction}[5.21 (The Higgs)] \mkcomputed{}
 % {#pred:5.21} run: conformance/unify/HIGGS2_RESULTS.md
-\emph{Number:} $111.6$ to $128.5$ GeV over 3,851 spectra; 772 within error \\
+\emph{Number:} $111.6$ to $128.5$ GeV over 3,851 spectra, 772 within error; $110.0 \pm 2.1$ GeV on the finite boundary's own spectrum \\
 \emph{Freedom:} given the partner spectrum \\
 \emph{Measured:} $125.25$ GeV \\
-\emph{As registered or reported:} inside the range
+\emph{As registered or reported:} inside the range over the 3,851 (N-SOME); the finite boundary's root is $15$ GeV under (H-BELOW)
 \end{prediction}
 
 \begin{prediction}[5.22 (The ripples' tilt)] \mkproved{}
-% {#pred:5.22} lean: RipplesTilt.window_ns; source: papers/VI.md
+% {#pred:5.22} lean: RipplesTilt.window_ns; source: papers/VI.md, conformance/omega/FIRST_RIPPLES_NOTE.md
 \emph{Number:} $n_s = 0.9688$ ($0.9680$ bare) \\
-\emph{Freedom:} none \\
+\emph{Freedom:} given today's temperature, which with the pivot sets the count of scales $\ln K_1 = 62.411$ \\
 \emph{Measured:} $0.9649 \pm 0.0042$ \\
 \emph{As registered or reported:} inside the measured range
 \end{prediction}
 
 \begin{prediction}[5.23 (The cell)] \mkproved{}
-% {#pred:5.23} lean: ClosedGroup.cell_of_sixteen; source: conformance/unify/CLOSED_GROUP.md; uses: lemma:2.18
+% {#pred:5.23} lean: ClosedGroup.cell_of_sixteen; source: conformance/unify/CLOSED_GROUP.md, conformance/unify/CELL1_RESULTS.md; uses: lemma:2.18
 \emph{Number:} $4\sqrt{\ln 2}/3 = 1.110$ Planck lengths \\
 \emph{Freedom:} none \\
-\emph{Measured:} $1.08$ to $1.24$ \\
-\emph{As registered or reported:} inside the measured range (proved)
+\emph{Measured:} none; computed on the engine, $1.08$ to $1.24$ (CELL-1: the entropy per boundary cell under its staked species rule) \\
+\emph{As registered or reported:} inside the computed range (proved)
 \end{prediction}
 
 \begin{prediction}[5.24 (Dark energy's share today)] \mkcomputed{}
@@ -1532,7 +1791,7 @@ The neutrino ratio is the one prediction registered before the measurement that 
 \section*{Appendix F. Formal verification}
 \addcontentsline{toc}{section}{Appendix F. Formal verification}
 
-\textit{Appendices F, C, P and D are generated at repository commit \texttt{001d459fcadb}, the archived snapshot this paper cites. They are pasted unedited.}
+\textit{Appendices F, C, P and D are generated at repository commit \texttt{18adec857b20}, the archived snapshot this paper cites. They are pasted unedited.}
 
 Each row is a result of the body checked in Lean 4. Status is read from the tree: proved means the declaration stands with no \texttt{sorry} in its code and its module is in the root import list that CI builds. Axioms are those the audit \path{lean/Audit/AxiomAudit.lean} pins by name, those a printed table records, or the audit's namespace sweep (CIRISHolon), which fails the build on any axiom outside \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}.
 
@@ -1802,8 +2061,86 @@ F.65 & Theorem 4.13 & Parity is the frame's cosine sign & \texttt{Forced.\allowb
 F.66 & Theorem 4.14 & Six symmetries & \texttt{SO10Forced.\allowbreak{}walk\_\allowbreak{}compatible\_\allowbreak{}six} & \texttt{CIRISHolon.\allowbreak{}SO10Forced} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
 F.67 & Theorem 4.15 & A contact applied once does not turn & \texttt{Contact\allowbreak{}Turn.\allowbreak{}meet\_\allowbreak{}frame\_\allowbreak{}turn\_\allowbreak{}iff} & \texttt{CIRISHolon.\allowbreak{}Contact\allowbreak{}Turn} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
  &  &  & \texttt{Contact\allowbreak{}Turn.\allowbreak{}constant\_\allowbreak{}kick\_\allowbreak{}iff} & \texttt{CIRISHolon.\allowbreak{}Contact\allowbreak{}Turn} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
-F.68 & Prediction 5.22 & The ripples' tilt & \texttt{Ripples\allowbreak{}Tilt.\allowbreak{}window\_\allowbreak{}ns} & \texttt{CIRISHolon.\allowbreak{}Ripples\allowbreak{}Tilt} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
-F.69 & Prediction 5.23 & The cell & \texttt{Closed\allowbreak{}Group.\allowbreak{}cell\_\allowbreak{}of\_\allowbreak{}sixteen} & \texttt{CIRISHolon.\allowbreak{}Closed\allowbreak{}Group} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.68 & Theorem 4.16 & The hands of the corners & \texttt{Corner\allowbreak{}Hands.\allowbreak{}frame\_\allowbreak{}leaves} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}beat\_\allowbreak{}leaves} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}velocity\_\allowbreak{}det} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hand\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}beats} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}rate\_\allowbreak{}det\_\allowbreak{}neg} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}frame\_\allowbreak{}det} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+F.69 & Theorem 4.17 & The hand rule & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hand\_\allowbreak{}reading} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hand\_\allowbreak{}reading\_\allowbreak{}mirror} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}product\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}hand} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}written\_\allowbreak{}once} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}rules\_\allowbreak{}agree} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hand\_\allowbreak{}weak} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}paper\_\allowbreak{}rule\_\allowbreak{}sums} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hand\_\allowbreak{}rule\_\allowbreak{}sums} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}paper\_\allowbreak{}rule\_\allowbreak{}no\_\allowbreak{}family} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}charge\_\allowbreak{}free} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hands\_\allowbreak{}allow\_\allowbreak{}iff} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}one\_\allowbreak{}setting} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}hands\_\allowbreak{}40} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}beat\_\allowbreak{}passes} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}frame\_\allowbreak{}no\_\allowbreak{}family} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Hands.\allowbreak{}parity\_\allowbreak{}no\_\allowbreak{}family} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Hands} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+F.70 & Theorem 4.18 & The kept reader beside a corner & \texttt{Corner\allowbreak{}Read.\allowbreak{}to\allowbreak{}Mat\_\allowbreak{}tmul} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}to\allowbreak{}Mat\_\allowbreak{}tconj} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}carried\_\allowbreak{}is\_\allowbreak{}heisenberg} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}axis\allowbreak{}At\_\allowbreak{}values} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Axis\_\allowbreak{}corner} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}corner} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}kept\_\allowbreak{}leaves} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Rate\_\allowbreak{}colour} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Rate\_\allowbreak{}closed} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}rate\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}hand} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}above\_\allowbreak{}level\_\allowbreak{}values} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}above\_\allowbreak{}level} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}balance\_\allowbreak{}near} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}balance\_\allowbreak{}far} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}no\_\allowbreak{}one\_\allowbreak{}sign} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Axis\_\allowbreak{}corner} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}once\_\allowbreak{}a\_\allowbreak{}frame} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+F.71 & Theorem 4.19 & The sixteen, read beside their corners & \texttt{Corner\allowbreak{}Read.\allowbreak{}with\allowbreak{}Kept\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}with\allowbreak{}Kept\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}beat\allowbreak{}Even\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}weak\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}weak\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}weak\_\allowbreak{}at} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}bit\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}bit\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}bit\_\allowbreak{}at} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}sixteen\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}sixteen\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Corner\allowbreak{}Read.\allowbreak{}sixteen\_\allowbreak{}at} & \texttt{CIRISHolon.\allowbreak{}Corner\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+F.72 & Theorem 4.20 & The rule's rows, read against the frame's parity & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}table} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}rows} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}rows} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}sign\_\allowbreak{}other\_\allowbreak{}member} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}phase\_\allowbreak{}one} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}opposite} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}backward} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}backward} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}hand} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}sign\_\allowbreak{}opposite} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}corner} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}Even\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}at} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\allowbreak{}L\_\allowbreak{}beside} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}sixteen\_\allowbreak{}below} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}frame\_\allowbreak{}sixteen\_\allowbreak{}above} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}rotations} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}re\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}kept\allowbreak{}Term\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Frame\_\allowbreak{}turned} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Row\allowbreak{}Read.\allowbreak{}weak\allowbreak{}Read\_\allowbreak{}names\_\allowbreak{}an\_\allowbreak{}axis} & \texttt{CIRISHolon.\allowbreak{}Row\allowbreak{}Read} & proved, no sorry & propext, Classical.choice, Quot.sound (pinned by name in the audit) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}fast} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}rest} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}third} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+ &  &  & \texttt{Nu\allowbreak{}Weak\allowbreak{}Read.\allowbreak{}beat\_\allowbreak{}turn\_\allowbreak{}form} & \texttt{CIRISHolon.\allowbreak{}Nu\allowbreak{}Weak\allowbreak{}Read} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.73 & Prediction 5.22 & The ripples' tilt & \texttt{Ripples\allowbreak{}Tilt.\allowbreak{}window\_\allowbreak{}ns} & \texttt{CIRISHolon.\allowbreak{}Ripples\allowbreak{}Tilt} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
+F.74 & Prediction 5.23 & The cell & \texttt{Closed\allowbreak{}Group.\allowbreak{}cell\_\allowbreak{}of\_\allowbreak{}sixteen} & \texttt{CIRISHolon.\allowbreak{}Closed\allowbreak{}Group} & proved, no sorry & at most the standard three (the audit's namespace sweep) \\ \addlinespace[6pt]
 \bottomrule
 \end{longtable}}
 
@@ -1820,12 +2157,12 @@ Theorem 2.30 & CIRISOntology & \texttt{Core.\allowbreak{}Third.\allowbreak{}thir
 \bottomrule
 \end{longtable}}
 
-69 results, 262 declarations; 69 proved, 0 owed.
+74 results, 340 declarations; 74 proved, 0 owed.
 
 \section*{Appendix C. Computations}
 \addcontentsline{toc}{section}{Appendix C. Computations}
 
-Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{001d459fcadb}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
+Each row is a computation of the body: the registration it was run under (Appendix P), the commit at which the registration was frozen, and the results file with its SHA-256 (first 12 hex digits). Every row is reproduced from the repository at the archived snapshot (commit \texttt{18adec857b20}): the results file names its instrument, its inputs and its logs, and the commands below are the ones the results files name, with their paths as the results file writes them (from its own directory, or from the place it names).
 
 {\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2503\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2782\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1468\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3247\linewidth-2\tabcolsep\relax}}
@@ -1840,9 +2177,10 @@ Theorem 4.1 (The cone within residuals) & \path{conformance/unify/B16A_CONE_THEO
 Proposition 4.2 (The species set) & \path{conformance/unify/B14A_SPECIES_STAKE.md} & \texttt{19c80c22} & \path{conformance/unify/B14A_SPECIES_RESULTS.md} (\texttt{98d0a05f3ad9}) \\ \addlinespace[6pt]
 Computation C.4 (The registered check of the sixteen) & \path{conformance/unify/SO10_FORCED_STAKE.md} & \texttt{7c4b7330} & \path{conformance/unify/SO10_FORCED1_RESULTS.md} (\texttt{ce8be168588a}) \\ \addlinespace[6pt]
 Theorem 4.15 (A contact applied once does not turn) & \path{conformance/unify/F3A_G6_STAKE.md} & \texttt{4036538e} & \path{conformance/unify/F3A_G6_CONTACT_TURN_RESULTS.md} (\texttt{8eb4a9cb4f45}) \\ \addlinespace[6pt]
-Computation C.5 (The take on the engine's reader) & \path{conformance/unify/HOP_READ1_STAKE.md} & \texttt{44a2e349} & \path{conformance/unify/HOP_READ1_RESULTS.md} (\texttt{70a1855a6370}) \\ \addlinespace[6pt]
-Computation C.5 (The take on the engine's reader) & \path{conformance/unify/KEPT_READ1_STAKE.md} & \texttt{f520bbae} & \path{conformance/unify/KEPT_READ1_RESULTS.md} (\texttt{01dfdfe6990e}) \\ \addlinespace[6pt]
+Computation C.5 (The take on one kept reader about (1, 0, 1)/√2) & \path{conformance/unify/HOP_READ1_STAKE.md} & \texttt{44a2e349} & \path{conformance/unify/HOP_READ1_RESULTS.md} (\texttt{70a1855a6370}) \\ \addlinespace[6pt]
+Computation C.5 (The take on one kept reader about (1, 0, 1)/√2) & \path{conformance/unify/KEPT_READ1_STAKE.md} & \texttt{f520bbae} & \path{conformance/unify/KEPT_READ1_RESULTS.md} (\texttt{01dfdfe6990e}) \\ \addlinespace[6pt]
 Computation C.6 (The meeting at the engine's cadence) & \path{conformance/unify/A9B_ENCOUNTER1_STAKE.md} & \texttt{0b819434} & \path{conformance/unify/A9B_ENCOUNTER1_RESULTS.md} (\texttt{1a6f017ec9f0}) \\ \addlinespace[6pt]
+Computation C.8 (The engine's reader at the rule's rows) & \path{conformance/unify/NU_ROWS_KEPT1_STAKE.md} & \texttt{701450b7} & \path{conformance/unify/NU_ROWS_KEPT1_RESULTS.md} (\texttt{564100f9b5fe}) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & none named & none recorded & \path{conformance/m1/REPLAY_RESULTS.md} (\texttt{e5ea510e86c6}) \\ \addlinespace[6pt]
 Prediction 5.17 (Dark matter over baryons) & \path{conformance/unify/WORD_COST1_STAKE.md} & \texttt{c4e9643c} & \path{conformance/unify/WORD_COST_RESULTS.md} (\texttt{b7369e69e39d}) \\ \addlinespace[6pt]
 Prediction 5.19 (The frame's cosmology as one point) & \path{conformance/unify/COSMO_POINT1_STAKE.md} & \texttt{85f375c5} & \path{conformance/unify/COSMO_POINT1_RESULTS.md} (\texttt{1bbcc24ed0a6}) \\ \addlinespace[6pt]
@@ -1901,7 +2239,7 @@ Remark 2.39 (Superpartners) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59
 Computation C.7 (Replay) & \path{conformance/m1/M1_STANDING.md} (\texttt{f34ef1ab6eda}) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & \path{conformance/m1/iii_rate/CI_RUN_50491004804.log} (\texttt{b1923dd9a673}) \\ \addlinespace[6pt]
 Prediction 5.4 (The three neutrino masses and their sum) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
-Prediction 5.4 (The three neutrino masses and their sum) & \path{papers/VI.md} (\texttt{860dca2c7a09}) \\ \addlinespace[6pt]
+Prediction 5.4 (The three neutrino masses and their sum) & \path{papers/VI.md} (\texttt{694da94fb019}) \\ \addlinespace[6pt]
 Prediction 5.5 (The neutrino is its own antiparticle) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 Prediction 5.6 (The proton) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 Prediction 5.7 (Primordial gravitational waves) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
@@ -1912,11 +2250,15 @@ Prediction 5.10 (Dark matter) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c
 Prediction 5.11 (The tau coupling at unification) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 Prediction 5.13 (The three families) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 Prediction 5.15 (Ratio of the neutrino gaps) & \path{conformance/unify/COSMOLOGY_THRESHOLDS_RULINGS.md} (\texttt{46f679cb3499}) \\ \addlinespace[6pt]
+Prediction 5.15 (Ratio of the neutrino gaps) & \path{conformance/ERRATA_2026-12-20.md} (\texttt{b10cf237eaa9}) \\ \addlinespace[6pt]
 Prediction 5.17 (Dark matter over baryons) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
+Prediction 5.17 (Dark matter over baryons) & \path{conformance/unify/WORD_COST4_RESULTS.md} (\texttt{fea3f71c312d}) \\ \addlinespace[6pt]
 Prediction 5.18 (The background universe from eta alone) & \path{conformance/unify/TABLE_ROWS1_NOTE.md} (\texttt{8aa8e24a871a}) \\ \addlinespace[6pt]
 Prediction 5.18 (The background universe from eta alone) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
-Prediction 5.22 (The ripples' tilt) & \path{papers/VI.md} (\texttt{860dca2c7a09}) \\ \addlinespace[6pt]
+Prediction 5.22 (The ripples' tilt) & \path{papers/VI.md} (\texttt{694da94fb019}) \\ \addlinespace[6pt]
+Prediction 5.22 (The ripples' tilt) & \path{conformance/omega/FIRST_RIPPLES_NOTE.md} (\texttt{ba88e67d00b6}) \\ \addlinespace[6pt]
 Prediction 5.23 (The cell) & \path{conformance/unify/CLOSED_GROUP.md} (\texttt{db82e9d5f5d1}) \\ \addlinespace[6pt]
+Prediction 5.23 (The cell) & \path{conformance/unify/CELL1_RESULTS.md} (\texttt{37bb8a7cb25b}) \\ \addlinespace[6pt]
 Prediction 5.25 (The join at rank one) & \texttt{STEELMAN.\allowbreak{}md} (\texttt{2035c59dc8a0}) \\ \addlinespace[6pt]
 \bottomrule
 \end{longtable}}
@@ -1927,7 +2269,7 @@ Prediction 5.25 (The join at rank one) & \texttt{STEELMAN.\allowbreak{}md} (\tex
 Each registration the paper cites, with the date and commit at which it was frozen, and whether a results file reads it. A registration is a file written and committed alone, then frozen, before its run or its measurement. A sealed registration is listed by its question only; it is not opened.
 
 {\scriptsize\setlength{\tabcolsep}{2pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2461\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2234\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1495\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1378\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2434\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2420\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2350\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1474\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1366\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2390\linewidth-2\tabcolsep\relax}}
 \toprule
 registration & question & frozen & commit & read \\
 \midrule
@@ -1958,6 +2300,7 @@ registration & question & frozen & commit & read \\
 \path{conformance/unify/LORENTZ3D_STAKE.md} & How do the partners move on the beat, with light on the beat's first band? & 2026-12-03 & \texttt{2b771103} & unread \\ \addlinespace[6pt]
 \path{conformance/unify/NU_DOSE1_STAKE.md} & Which member of the third orbit does the moving read take more from, and how does the take grow with the dose? & 2026-12-14 & \texttt{e2b30e3e} & read (\texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A4.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A5.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A7.\allowbreak{}md}, \texttt{NU\_\allowbreak{}DOSE1\_\allowbreak{}RESULTS\_\allowbreak{}A8.\allowbreak{}md}) \\ \addlinespace[6pt]
 \path{conformance/unify/NU_PASS2_STAKE.md} & NU-PASS-2 stake: one pass of the moving read on an open line, at the derived width and the record's strength, and the dose law & 2026-12-14 & \texttt{2adec247} & read (\texttt{NU\_\allowbreak{}PASS2\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
+\path{conformance/unify/NU_ROWS_KEPT1_STAKE.md} & NU-ROWS-KEPT-1 stake: the neutrino rule's five rows under the engine's reader & 2026-12-29 & \texttt{701450b7} & read (\texttt{NU\_\allowbreak{}ROWS\_\allowbreak{}KEPT1\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
 \path{conformance/unify/PRICE_FORM2_STAKE.md} & Does the frame's own cut pay the coefficient 32/9 to one part in a million, with every setting of the computation taken to its limit? & 2026-12-07 & \texttt{78fc675b} & unread \\ \addlinespace[6pt]
 \path{conformance/unify/RANK_JOIN1_STAKE.md} & Does rank one close the join with one coupling and one crossing? & 2026-12-07 & \texttt{1d7329fc} & read (\texttt{RANK\_\allowbreak{}JOIN1\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
 \path{conformance/unify/SO10_FORCED_STAKE.md} & How much of one generation's Spin(10) sixteen does the walk force, and how much is chosen or inherited? & 2026-12-19 & \texttt{7c4b7330} & read (\texttt{SO10\_\allowbreak{}FORCED1\_\allowbreak{}RESULTS.\allowbreak{}md}) \\ \addlinespace[6pt]
@@ -1973,7 +2316,7 @@ registration & question & frozen & commit & read \\
 \bottomrule
 \end{longtable}}
 
-38 registrations: 37 frozen, 15 read, 16 frozen and unread, 7 sealed.
+39 registrations: 38 frozen, 16 read, 16 frozen and unread, 7 sealed.
 
 \section*{Appendix D. Dependencies}
 \addcontentsline{toc}{section}{Appendix D. Dependencies}
@@ -1988,91 +2331,97 @@ result & uses \\
 \endhead
 Definition 1.1 (Grid) & Definition 1.3 (Lean); Definition 1.5 (Lean); Definition 1.7 (Lean); Definition 1.8 (Lean); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
 Definition 1.2 (Spin rule) & Definition 1.1 (Lean); Definition 1.3 (Lean) \\ \addlinespace[6pt]
-Definition 1.3 (Step) & Definition 1.1 (Lean); Definition 1.2 (Lean) \\ \addlinespace[6pt]
-Proposition 1.4 (Steps add) & Definition 1.3 (stated, Lean); Definition 1.1 (Lean); Definition 1.2 (Lean) \\ \addlinespace[6pt]
+Definition 1.3 (Step) & Definition 1.1 (Lean); Definition 1.2 (Lean, graph) \\ \addlinespace[6pt]
+Proposition 1.4 (Steps add) & Definition 1.3 (stated, Lean, graph); Definition 1.1 (Lean); Definition 1.2 (Lean) \\ \addlinespace[6pt]
 Definition 1.5 (Frame) & Definition 1.1 (Lean) \\ \addlinespace[6pt]
-Proposition 1.6 (The frame's dispersion and its returns) & Definition 1.5 (stated, Lean); Definition 1.1 (Lean); Definition 1.14 (Lean) \\ \addlinespace[6pt]
+Proposition 1.6 (The frame's dispersion and its returns) & Definition 1.5 (stated, Lean, graph); Definition 1.1 (Lean); Definition 1.14 (Lean) \\ \addlinespace[6pt]
 Definition 1.7 (Beat) & Definition 1.5 (Lean); Definition 1.1 (Lean); Theorem 2.3 (Lean) \\ \addlinespace[6pt]
 Definition 1.8 (Read and reader) & none \\ \addlinespace[6pt]
-Proposition 1.9 (Reads stack) & Definition 1.8 (stated, Lean) \\ \addlinespace[6pt]
+Proposition 1.9 (Reads stack) & Definition 1.8 (stated, Lean, graph) \\ \addlinespace[6pt]
 Definition 1.10 (Kept and fresh reader) & none \\ \addlinespace[6pt]
-Definition 1.11 (The engine's reader) & Definition 1.10 (stated); Definition 1.8 (stated, Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
+Definition 1.11 (The engine's reader) & Definition 1.10 (stated, graph); Definition 1.8 (stated, Lean, graph); Definition 1.7 (Lean) \\ \addlinespace[6pt]
 Definition 1.12 (Words) & Definition 1.1 (Lean); Definition 1.7 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
 Definition 1.13 (The one parity and the charges) & Definition 1.12 (Lean) \\ \addlinespace[6pt]
 Definition 1.14 (Corners) & Definition 1.1 (Lean) \\ \addlinespace[6pt]
-Theorem 2.1 (Top speed) & Definition 1.5 (stated, Lean); Proposition 1.4 (stated); Definition 1.2 (Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
-Theorem 2.2 (A frame crosses its cell) & Definition 1.7 (stated, Lean); Definition 1.1 (stated, Lean) \\ \addlinespace[6pt]
-Theorem 2.3 (Three frames, one beat) & Definition 1.7 (stated, Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Theorem 2.1 (Top speed) & Definition 1.5 (stated, Lean, graph); Proposition 1.4 (stated, graph); Definition 1.2 (Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Theorem 2.2 (A frame crosses its cell) & Definition 1.7 (stated, Lean, graph); Definition 1.1 (stated, Lean, graph) \\ \addlinespace[6pt]
+Theorem 2.3 (Three frames, one beat) & Definition 1.7 (stated, Lean, graph); Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Lemma 2.4 (Three copies) & none \\ \addlinespace[6pt]
 Theorem 2.5 (Speed bound) & none \\ \addlinespace[6pt]
-Theorem 2.6 (Thirds make the whole only on one kept reader) & Proposition 1.9 (stated, Lean); Definition 1.11 (stated); Definition 1.8 (Lean) \\ \addlinespace[6pt]
-Theorem 2.7 (Thirds) & Theorem 2.3 (stated) \\ \addlinespace[6pt]
+Theorem 2.6 (Thirds make the whole only on one kept reader) & Proposition 1.9 (stated, Lean, graph); Definition 1.11 (stated, graph); Definition 1.8 (Lean) \\ \addlinespace[6pt]
+Theorem 2.7 (Thirds) & Theorem 2.3 (stated, graph) \\ \addlinespace[6pt]
 Lemma 2.8 (The kept reader's leak) & none \\ \addlinespace[6pt]
 Theorem 2.9 (Antimatter's order) & Theorem 4.7 (Lean); Theorem 4.8 (Lean) \\ \addlinespace[6pt]
-Theorem 2.10 (The corners are still) & Definition 1.14 (stated); Definition 1.5 (Lean) \\ \addlinespace[6pt]
-Theorem 2.11 (Sixteen) & Definition 1.13 (stated); Definition 1.12 (stated) \\ \addlinespace[6pt]
-Theorem 2.12 (Squared charge) & Definition 1.13 (stated, Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
-Theorem 2.13 (Thirty-six wells) & Definition 1.1 (Lean); Identification 3.8 (Lean) \\ \addlinespace[6pt]
+Theorem 2.10 (The corners are still) & Definition 1.14 (stated, graph); Definition 1.5 (Lean) \\ \addlinespace[6pt]
+Theorem 2.11 (Sixteen) & Definition 1.13 (stated, graph); Definition 1.12 (stated, graph) \\ \addlinespace[6pt]
+Theorem 2.12 (Squared charge) & Definition 1.13 (stated, Lean, graph); Definition 1.12 (Lean) \\ \addlinespace[6pt]
+Theorem 2.13 (Thirty-six wells) & Definition 1.1 (Lean); Identification 3.8 (Lean, graph) \\ \addlinespace[6pt]
 Theorem 2.14 (The gauge group) & Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
 Lemma 2.15 (The price's coefficient) & none \\ \addlinespace[6pt]
 Lemma 2.16 (The neutrino rule's values) & none \\ \addlinespace[6pt]
-Proposition 2.17 (The rule from one pass) & Lemma 2.16 (stated, Lean); Proposition 1.6 (stated); Theorem 2.9 (stated); Theorem 2.10 (Lean); Theorem 4.8 (witness) \\ \addlinespace[6pt]
+Proposition 2.17 (The rule from one pass) & Lemma 2.16 (stated, Lean, graph); Proposition 1.6 (stated, graph); Theorem 2.9 (stated, graph); Theorem 2.10 (Lean); Theorem 4.8 (witness) \\ \addlinespace[6pt]
 Lemma 2.18 (The cell and its two portions) & Definition 1.7 (Lean) \\ \addlinespace[6pt]
 Theorem 2.19 (Relational closure) & none \\ \addlinespace[6pt]
-Theorem 2.20 (Interior strata) & Theorem 2.2 (stated); Definition 1.1 (Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
+Theorem 2.20 (Interior strata) & Theorem 2.2 (stated, graph); Definition 1.1 (Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
 Lemma 2.21 (A kick proportional to the mode is a turn) & none \\ \addlinespace[6pt]
 Lemma 2.22 (The factor 27) & none \\ \addlinespace[6pt]
 Lemma 2.23 (One strength cannot serve both the ripples and charm over top) & none \\ \addlinespace[6pt]
 Theorem 2.24 (The compounded leak) & none \\ \addlinespace[6pt]
 Lemma 2.25 (A longitudinal link keeps the spectrum) & none \\ \addlinespace[6pt]
-Corollary 2.26 (The core) & Theorem 2.1 (stated, Lean); Theorem 2.2 (stated, Lean); Theorem 2.3 (stated, Lean); Lemma 2.4 (stated, Lean); Theorem 2.5 (stated, Lean); Theorem 2.6 (stated, Lean); Theorem 2.7 (stated, Lean); Lemma 2.8 (stated, Lean); Theorem 2.9 (stated, Lean); Theorem 2.10 (stated, Lean); Theorem 2.11 (stated, Lean); Theorem 2.12 (stated, Lean); Theorem 2.13 (stated, Lean); Theorem 2.14 (stated, Lean); Lemma 2.15 (stated, Lean); Lemma 2.16 (stated, Lean); Lemma 2.18 (stated, Lean); Theorem 2.19 (stated, Lean); Theorem 2.20 (stated, Lean); Lemma 2.21 (stated, Lean); Lemma 2.22 (stated, Lean); Lemma 2.23 (stated, Lean); Theorem 2.24 (stated, Lean); Lemma 2.25 (stated, Lean); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.7 (Lean); Definition 1.8 (Lean); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
+Corollary 2.26 (The core) & Theorem 2.1 (stated, Lean, graph); Theorem 2.2 (stated, Lean, graph); Theorem 2.3 (stated, Lean, graph); Lemma 2.4 (stated, Lean, graph); Theorem 2.5 (stated, Lean, graph); Theorem 2.6 (stated, Lean, graph); Theorem 2.7 (stated, Lean, graph); Lemma 2.8 (stated, Lean, graph); Theorem 2.9 (stated, Lean, graph); Theorem 2.10 (stated, Lean, graph); Theorem 2.11 (stated, Lean, graph); Theorem 2.12 (stated, Lean, graph); Theorem 2.13 (stated, Lean, graph); Theorem 2.14 (stated, Lean, graph); Lemma 2.15 (stated, Lean, graph); Lemma 2.16 (stated, Lean, graph); Lemma 2.18 (stated, Lean, graph); Theorem 2.19 (stated, Lean, graph); Theorem 2.20 (stated, Lean, graph); Lemma 2.21 (stated, Lean, graph); Lemma 2.22 (stated, Lean, graph); Lemma 2.23 (stated, Lean, graph); Theorem 2.24 (stated, Lean, graph); Lemma 2.25 (stated, Lean, graph); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.7 (Lean); Definition 1.8 (Lean); Definition 1.12 (Lean); Definition 1.13 (Lean); Identification 3.8 (graph) \\ \addlinespace[6pt]
 Proposition 2.27 (Counting a cell) & none \\ \addlinespace[6pt]
-Theorem 2.28 (The kept reader is needed) & Definition 1.10 (stated, Lean) \\ \addlinespace[6pt]
-Theorem 2.29 (Shared readers) & Definition 1.10 (stated, Lean) \\ \addlinespace[6pt]
-Theorem 2.30 (Three see what pairs do not) & Definition 1.10 (stated, Lean) \\ \addlinespace[6pt]
-Proposition 2.31 (The per-walker beat) & Definition 1.10 (stated, Lean) \\ \addlinespace[6pt]
-Theorem 2.32 (The minus sector) & Theorem 2.28 (stated); Definition 1.10 (Lean) \\ \addlinespace[6pt]
+Theorem 2.28 (The kept reader is needed) & Definition 1.10 (stated, Lean, graph) \\ \addlinespace[6pt]
+Theorem 2.29 (Shared readers) & Definition 1.10 (stated, Lean, graph) \\ \addlinespace[6pt]
+Theorem 2.30 (Three see what pairs do not) & Definition 1.10 (stated, Lean, graph) \\ \addlinespace[6pt]
+Proposition 2.31 (The per-walker beat) & Definition 1.10 (stated, Lean, graph) \\ \addlinespace[6pt]
+Theorem 2.32 (The minus sector) & Theorem 2.28 (stated, graph); Definition 1.10 (Lean) \\ \addlinespace[6pt]
 Computation C.1 (The local state) & Theorem 2.28 (stated); Theorem 2.29 (stated); Theorem 2.30 (stated); Proposition 2.31 (stated); Proposition 2.27 (stated); Proposition 1.9 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
-Computation C.2 (The third pattern takes with the read) & Theorem 2.6 (stated); Theorem 4.8 (witness) \\ \addlinespace[6pt]
+Computation C.2 (The third pattern takes with the read) & Theorem 2.6 (stated, graph); Theorem 4.8 (witness) \\ \addlinespace[6pt]
 Computation C.3 (The price) & Lemma 2.15 (stated) \\ \addlinespace[6pt]
 Conjecture 2.33 (The price's closed form) & Lemma 2.15 (stated); Computation C.3 (stated); Identification 3.12 (stated) \\ \addlinespace[6pt]
 Remark 2.34 (Registered checks of the instrument) & Proposition 4.6 (witness) \\ \addlinespace[6pt]
-Ruling 2.35 (The share of one act) & Definition 1.1 (Lean); Ruling 2.37 (Lean); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
-Ruling 2.36 (Light's coupling) & Definition 1.1 (Lean) \\ \addlinespace[6pt]
-Ruling 2.37 (The first frame's fill) & Theorem 2.7 (stated, Lean); Theorem 2.24 (stated, Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Ruling 2.35 (The share of one act) & Definition 1.1 (Lean); Ruling 2.37 (Lean); Definition 1.12 (Lean); Definition 1.13 (Lean); Theorem 2.24 (graph); Theorem 2.7 (graph) \\ \addlinespace[6pt]
+Ruling 2.36 (Light's coupling) & Definition 1.1 (Lean); Theorem 2.24 (graph); Theorem 2.7 (graph) \\ \addlinespace[6pt]
+Ruling 2.37 (The first frame's fill) & Theorem 2.7 (stated, Lean, graph); Theorem 2.24 (stated, Lean, graph); Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Remark 2.38 (Thermal gravitons from the first frame) & none \\ \addlinespace[6pt]
 Remark 2.39 (Superpartners) & none \\ \addlinespace[6pt]
 Identification 3.1 (Top speed is light) & Theorem 2.1 (stated); Theorem 2.5 (stated) \\ \addlinespace[6pt]
 Identification 3.2 (Thirds are charge) & Theorem 2.7 (stated) \\ \addlinespace[6pt]
 Identification 3.3 (Read first is antimatter) & Theorem 2.9 (stated) \\ \addlinespace[6pt]
-Identification 3.4 (Sixteen is a generation) & Theorem 2.11 (stated); Theorem 2.14 (stated) \\ \addlinespace[6pt]
+Identification 3.4 (Sixteen is a generation) & Theorem 2.11 (stated); Theorem 2.14 (stated); Theorem 4.17 (stated); Theorem 4.19 (stated) \\ \addlinespace[6pt]
 Identification 3.5 (Corners are the price's coefficient) & Lemma 2.15 (stated) \\ \addlinespace[6pt]
 Identification 3.6 (Copies are families) & Lemma 2.4 (stated) \\ \addlinespace[6pt]
 Identification 3.7 (The rule is the neutrino masses) & Lemma 2.16 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
-Identification 3.8 (Orbits are nodes) & Theorem 2.13 (stated, Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Identification 3.8 (Orbits are nodes) & Theorem 2.13 (stated, Lean, graph); Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Identification 3.9 (The share is the unified coupling) & Ruling 2.35 (stated) \\ \addlinespace[6pt]
 Identification 3.10 (The walk's reader) & Definition 1.11 (stated) \\ \addlinespace[6pt]
 Identification 3.11 (Origin words are leptons) & Theorem 2.11 (stated) \\ \addlinespace[6pt]
 Identification 3.12 (Light is in the first band) & Theorem 2.3 (stated) \\ \addlinespace[6pt]
-Proposition 3.13 (Readings beside the core) & Corollary 2.26 (stated, Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Proposition 3.13 (Readings beside the core) & Corollary 2.26 (stated, Lean, graph); Definition 1.1 (Lean) \\ \addlinespace[6pt]
 Theorem 4.1 (The cone within residuals) & Proposition 4.3 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
-Proposition 4.2 (The species set) & Theorem 4.1 (stated); Proposition 4.3 (witness); Theorem 2.6 (witness); Theorem 2.19 (witness) \\ \addlinespace[6pt]
-Proposition 4.3 (Independent stiffness) & Theorem 4.1 (stated) \\ \addlinespace[6pt]
-Theorem 4.4 (No lone third) & Theorem 2.7 (stated); Definition 1.1 (Lean) \\ \addlinespace[6pt]
-Theorem 4.5 (The walk's conserved current) & Definition 1.3 (stated, Lean); Definition 1.5 (stated, Lean); Definition 1.7 (stated, Lean); Definition 1.1 (Lean); Definition 1.2 (Lean) \\ \addlinespace[6pt]
-Proposition 4.6 (The origin does not turn) & Theorem 2.7 (stated); Theorem 2.24 (stated); Definition 1.14 (Lean) \\ \addlinespace[6pt]
-Theorem 4.7 (The adjoint order is antimatter's step order) & Theorem 2.9 (stated) \\ \addlinespace[6pt]
-Theorem 4.8 (Shares by step order) & Theorem 4.7 (stated) \\ \addlinespace[6pt]
-Theorem 4.9 (One generation) & Theorem 2.11 (stated); Definition 1.13 (stated) \\ \addlinespace[6pt]
-Theorem 4.10 (The reading is forced) & Theorem 4.9 (stated, Lean); Theorem 2.14 (stated) \\ \addlinespace[6pt]
+Proposition 4.2 (The species set) & Theorem 4.1 (stated, graph); Proposition 4.3 (witness); Theorem 2.6 (witness); Theorem 2.19 (witness) \\ \addlinespace[6pt]
+Proposition 4.3 (Independent stiffness) & Theorem 4.1 (stated, graph) \\ \addlinespace[6pt]
+Theorem 4.4 (No lone third) & Theorem 2.7 (stated, graph); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Theorem 4.5 (The walk's conserved current) & Definition 1.3 (stated, Lean, graph); Definition 1.5 (stated, Lean, graph); Definition 1.7 (stated, Lean, graph); Definition 1.1 (Lean); Definition 1.2 (Lean); Proposition 4.6 (graph); Theorem 4.4 (graph); Theorem 4.7 (graph); Theorem 4.8 (graph) \\ \addlinespace[6pt]
+Proposition 4.6 (The origin does not turn) & Theorem 2.7 (stated, graph); Theorem 2.24 (stated, graph); Definition 1.14 (Lean) \\ \addlinespace[6pt]
+Theorem 4.7 (The adjoint order is antimatter's step order) & Theorem 2.9 (stated, graph) \\ \addlinespace[6pt]
+Theorem 4.8 (Shares by step order) & Theorem 4.7 (stated, graph) \\ \addlinespace[6pt]
+Theorem 4.9 (One generation) & Theorem 2.11 (stated, graph); Definition 1.13 (stated, graph) \\ \addlinespace[6pt]
+Theorem 4.10 (The reading is forced) & Theorem 4.9 (stated, Lean, graph); Theorem 2.14 (stated, graph) \\ \addlinespace[6pt]
 Computation C.4 (The registered check of the sixteen) & Theorem 4.11 (stated); Theorem 4.12 (stated); Theorem 4.13 (stated, witness); Theorem 4.14 (stated) \\ \addlinespace[6pt]
-Theorem 4.11 (The sixteen is the known code) & Definition 1.13 (stated) \\ \addlinespace[6pt]
-Theorem 4.12 (2,592 matchings) & Theorem 4.11 (stated); Definition 1.13 (Lean) \\ \addlinespace[6pt]
-Theorem 4.13 (Parity is the frame's cosine sign) & Definition 1.13 (stated, Lean); Definition 1.14 (stated, Lean) \\ \addlinespace[6pt]
-Theorem 4.14 (Six symmetries) & Theorem 4.11 (stated); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
-Theorem 4.15 (A contact applied once does not turn) & Lemma 2.21 (stated, witness); Lemma 2.4 (witness); Theorem 2.19 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
-Computation C.5 (The take on the engine's reader) & Definition 1.11 (stated); Theorem 2.6 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
+Theorem 4.11 (The sixteen is the known code) & Definition 1.13 (stated, graph) \\ \addlinespace[6pt]
+Theorem 4.12 (2,592 matchings) & Theorem 4.11 (stated, graph); Definition 1.13 (Lean); Theorem 4.9 (graph) \\ \addlinespace[6pt]
+Theorem 4.13 (Parity is the frame's cosine sign) & Definition 1.13 (stated, Lean, graph); Definition 1.14 (stated, Lean, graph) \\ \addlinespace[6pt]
+Theorem 4.14 (Six symmetries) & Theorem 4.11 (stated, graph); Definition 1.12 (Lean); Definition 1.13 (Lean) \\ \addlinespace[6pt]
+Theorem 4.15 (A contact applied once does not turn) & Lemma 2.21 (stated, witness, graph); Lemma 2.4 (witness); Theorem 2.19 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
+Computation C.5 (The take on one kept reader about (1, 0, 1)/√2) & Definition 1.11 (stated); Theorem 2.6 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
 Computation C.6 (The meeting at the engine's cadence) & Definition 1.11 (stated); Theorem 2.28 (stated); Theorem 2.30 (stated); Theorem 2.6 (witness); Theorem 2.19 (witness) \\ \addlinespace[6pt]
+Theorem 4.16 (The hands of the corners) & Definition 1.14 (stated, graph); Definition 1.5 (stated, Lean, graph); Theorem 2.10 (stated, graph); Definition 1.1 (Lean); Definition 1.7 (Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
+Theorem 4.17 (The hand rule) & Theorem 4.16 (stated, graph); Theorem 4.13 (stated, graph); Theorem 4.10 (stated, graph); Definition 1.13 (stated, Lean, graph); Definition 1.12 (Lean); Definition 1.1 (Lean) \\ \addlinespace[6pt]
+Theorem 4.18 (The kept reader beside a corner) & Theorem 4.16 (stated, graph); Definition 1.11 (stated, graph); Definition 1.1 (Lean); Definition 1.14 (Lean); Definition 1.7 (Lean) \\ \addlinespace[6pt]
+Theorem 4.19 (The sixteen, read beside their corners) & Theorem 4.17 (stated, Lean, graph); Theorem 4.18 (stated, Lean, graph); Proposition 2.17 (stated, Lean, graph); Theorem 4.13 (stated, graph); Definition 1.1 (Lean); Definition 1.7 (Lean); Theorem 4.16 (Lean); Definition 1.13 (Lean); Theorem 2.10 (Lean) \\ \addlinespace[6pt]
+Theorem 4.20 (The rule's rows, read against the frame's parity) & Theorem 4.13 (stated, graph); Theorem 4.18 (stated, Lean, graph); Theorem 4.19 (stated, Lean, graph); Proposition 2.17 (stated, Lean, graph); Definition 1.11 (stated, graph); Definition 1.1 (Lean); Definition 1.5 (Lean); Definition 1.14 (Lean); Definition 1.7 (Lean); Definition 1.12 (Lean) \\ \addlinespace[6pt]
+Computation C.8 (The engine's reader at the rule's rows) & Definition 1.11 (stated, witness); Theorem 4.20 (stated); Proposition 2.17 (stated); Theorem 2.3 (witness); Theorem 2.6 (witness) \\ \addlinespace[6pt]
 Computation C.7 (Replay) & none \\ \addlinespace[6pt]
 Prediction 5.1 (Ratio of the two neutrino mass gaps, normal ordering) & Lemma 2.16 (stated); Proposition 2.17 (stated); Identification 3.7 (stated) \\ \addlinespace[6pt]
 Prediction 5.2 (The two gaps) & Lemma 2.16 (stated); Proposition 2.17 (stated) \\ \addlinespace[6pt]
@@ -2096,7 +2445,7 @@ Prediction 5.19 (The frame's cosmology as one point) & Lemma 2.18 (witness) \\ \
 Prediction 5.20 (One coupling) & none \\ \addlinespace[6pt]
 Prediction 5.21 (The Higgs) & none \\ \addlinespace[6pt]
 Prediction 5.22 (The ripples' tilt) & none \\ \addlinespace[6pt]
-Prediction 5.23 (The cell) & Lemma 2.18 (stated) \\ \addlinespace[6pt]
+Prediction 5.23 (The cell) & Lemma 2.18 (stated, graph) \\ \addlinespace[6pt]
 Prediction 5.24 (Dark energy's share today) & Lemma 2.18 (stated) \\ \addlinespace[6pt]
 Prediction 5.25 (The join at rank one) & none \\ \addlinespace[6pt]
 Prediction 5.26 (The top at the join) & none \\ \addlinespace[6pt]
@@ -2122,6 +2471,7 @@ hop & Old English \emph{hoppian}, to spring & one conditional shift of the walk 
 step & Old English \emph{stæpe}, a pace & a frame is five steps, a beat fifteen \\
 turn & Latin \emph{tornare}, to round off on a lathe & the three directions moved one place \\
 mirror & Latin \emph{mirari}, to look at & the frame's steps, 1, 2, 3, 2, 1, are their own mirror image \\
+hand & Old English \emph{hand}; a glove has one, and its mirror image the other & at a corner, the sign of the determinant of the three velocities with which the beat leaves it \\
 speed & Old English \emph{spēd}, success, getting on well & the top speed is one cell per frame \\
 bound & Old French \emph{bodne}, a boundary stone & nothing passes one cell per frame \\
 read & Old English \emph{r\={\ae}dan}, to counsel, to solve; Latin \emph{legere}, to gather & a meeting between a thing and what it sits in \\
@@ -2208,6 +2558,8 @@ A thing carries a word of five bits: three say which steps come before its read,
 
 The parity is the frame's own sign at its corners. Of 132 candidate groups only four are consistent, and each holds such a set. Read as the walk reads it, the sixteen are one generation of matter, and of every way to set its last bit only the walk's way gives one.
 
+Each corner has a hand, as a glove does, and the beat gives it: one hand to the origin and the far corner, the other to the six corners between. With those hands one way of setting the last bit gives a family, the weak force on the left-handed quarks as in nature, and the reader turned at every step about the cube's diagonal reads the hand beside a corner. Nielsen and Ninomiya counted a lattice's hands first. Craig's lattice tells a family from its mirror image by a third of a turn about the same diagonal, and clears the mirror image with a pairing field, which is the next thing to run on the walk. We meet them there.
+
 The frame repeats every 32 cells, so a step of three cells holds three copies of every word. We name them the three families.
 
 \subsection*{VII. The Wells and the Price}
@@ -2240,7 +2592,7 @@ CIRIS sets one goal before all its rules, Meta-Goal M-1: ``promote sustainable a
 
 The telling ends here.
 
-\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.26; II, Proposition 1.6 and Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.8, Proposition 1.9, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.7 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.9, 4.10 and 4.13 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.33; VIII, Theorems 2.28 to 2.30 and Computation C.6; IX, Lemma 2.18 and Predictions 5.23, 5.24 and 5.9; X is the afterword's own voice. The words are Appendix W.}
+\emph{Each movement's results are numbered in sections 1 to 5: I, Definitions 1.1 to 1.5, Proposition 1.4 and Corollary 2.26; II, Proposition 1.6 and Theorems 2.1, 2.2 and 2.5 with Identification 3.1; III, Theorem 2.3; IV, Definition 1.8, Proposition 1.9, Theorems 2.6, 2.7 and 4.4 with Identification 3.2; V, Theorems 2.9 and 4.7 with Identification 3.3; VI, Theorems 2.11, 2.14, 4.9, 4.10, 4.13 and 4.16 to 4.19 and Lemma 2.4 with Identifications 3.4 and 3.6; VII, Theorems 2.10 and 2.13, Lemma 2.15, Computation C.3, Identification 3.5 and Conjecture 2.33; VIII, Theorems 2.28 to 2.30 and Computation C.6; IX, Lemma 2.18 and Predictions 5.23, 5.24 and 5.9; X is the afterword's own voice. The words are Appendix W.}
 
 
 \section*{Acknowledgements}

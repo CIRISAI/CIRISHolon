@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.rows.related.paper_clean_comp_c_2",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.rows"
+ },
+ "relation": "related",
+ "to": {
+  "record": "paper.clean.comp.c_2"
+ },
+ "because": "The computation reads which member of the third pair the walk takes. The kept reader's term has the sign of the member at −π/4 on that pair, where one frame's part has the one at +π/4."
+}

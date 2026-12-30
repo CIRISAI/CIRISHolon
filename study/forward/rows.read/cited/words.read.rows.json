@@ -1,0 +1,38 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.rows",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "On the neutrino rule's five rows the term is +13.858 and −13.858 on the fast pair, −0.75 and +0.129 on the third pair, and −3 on the rest row. On the fast pair and the rest row it gives the weak read that one frame's middle part gives. On the third pair it gives the other: the member with the kept read is the one at −π/4 on the middle axis, where one frame's part has the one at +π/4.",
+ "about": {
+  "what": "model",
+  "name": "study/forward/words.read/recount.mjs, the neutrino rule's five rows"
+ },
+ "when": "The rows are the momenta of NuWeakRead.kRow, and the weak read is the library's form with the term in the place of one frame's part. Floating point, the same program. HOP-READ-1, a registered run on the kernel with a reader turned at every hop and kept across the beat, found that the walk takes more from the third pair's member at −π/4 (conformance/unify/HOP_READ1_RESULTS.md). Its read is on a plane across the middle axis and not about colour's axis, so the two are not one measurement. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f804550fa20b4e9e4c0909de27b3933cbe39315d3b9dff98acd5c19b19ca1a9"
+    },
+    "at": "study/forward/words.read/runs/recount.json"
+   },
+   "how": "node study/forward/words.read/recount.mjs --json, its rows"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the term"
+  }
+ ],
+ "wrong_if": "The program run again prints other numbers, or a second program finds another sign on a row."
+}

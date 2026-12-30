@@ -1,0 +1,38 @@
+{
+ "spec": "ciris/study/0",
+ "type": "statement",
+ "id": "words.read.recount",
+ "author": "CIRISHolon forward study, Claude",
+ "held": "asserted",
+ "kind": "fact",
+ "field": "nature",
+ "found": "2026-12-29T01:34:34+00:00",
+ "says": "Made again in floating point from the beat's fifteen hops, every number of the theorems comes out: the carried axis, the rates along each axis and along colour's, the two balances, and the rates of a reader turned once a frame. With the engine's own read angle of π/60, one beat turns the kept reader by 1.000 at the origin, which is its whole quarter turn, by 0.673 to 0.706 at the corners with one π, by 0.024 to 0.037 at those with two and by 0.104 at the far corner, in size, and the turn has first order's sign in 32 of 32 cases. Along colour's axis the weak read is the hand rule's below a corner out to a step of 0.24 or more, and the mirror image's above it out to 0.30 or more.",
+ "about": {
+  "what": "model",
+  "name": "study/forward/words.read/recount.mjs, its numbers in runs/recount.json"
+ },
+ "when": "A free walker 0.001 from its corner along colour's axis, in the state above or below its level, moving up or down the axis; the reader starts unturned; one beat. The turn is minus the reader's σ_y, which is 1 at a quarter turn. Floating point, one program, written by the author of the statements: no second program has made these numbers. The sides are stepped through in steps of 0.0001. Unreviewed: no review of this statement is on record.",
+ "strength": "measured",
+ "grounds": [
+  {
+   "role": "run",
+   "ref": {
+    "file": {
+     "alg": "sha-256",
+     "value": "4f804550fa20b4e9e4c0909de27b3933cbe39315d3b9dff98acd5c19b19ca1a9"
+    },
+    "at": "study/forward/words.read/runs/recount.json"
+   },
+   "how": "node study/forward/words.read/recount.mjs --json; it exits 0 only if every number the Lean file states comes out"
+  },
+  {
+   "role": "rests_on",
+   "ref": {
+    "record": "words.read.kept"
+   },
+   "how": "the numbers that are made again"
+  }
+ ],
+ "wrong_if": "The program run again prints other numbers, or a second program finds another sign."
+}

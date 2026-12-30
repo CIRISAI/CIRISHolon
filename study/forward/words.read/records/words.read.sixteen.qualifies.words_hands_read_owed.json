@@ -1,0 +1,14 @@
+{
+ "spec": "ciris/study/0",
+ "type": "link",
+ "id": "words.read.sixteen.qualifies.words_hands_read_owed",
+ "author": "CIRISHolon forward study, Claude",
+ "from": {
+  "record": "words.read.sixteen"
+ },
+ "relation": "qualifies",
+ "to": {
+  "record": "words.hands.read_owed"
+ },
+ "because": "The engine's reader, at first order and on the free walk, gives the hand of the corner on one side of it, the mirror image on the other, and +1 for every word only at the corner itself. The interacting walk's own read, which that question asks for, is not made."
+}

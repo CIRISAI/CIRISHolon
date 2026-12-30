@@ -256,9 +256,19 @@ The sources are opened in
   `0, 1/3, 2/3, 1, 1, 4/3, 5/3, 2`; five signs with even parity give one generation's weak isospin and hypercharge
   with every anomaly sum zero; double-beta mass `0.0618` to `5.3066` meV); `lean/CIRISHolon/CornerHands.lean` (the hand
   of each corner derived from the beat; with those hands one setting of the second weak bit in `65,536` gives a family,
-  and in it the product of a word's five signs is the hand of its corner, where even parity has `+1` for every word).
-  Owed: which of the two the walk's read takes at a coloured corner, or that a word is a label and not a corner
-  (issue #559).
+  and in it the product of a word's five signs is the hand of its corner, where even parity has `+1` for every word);
+  `lean/CIRISHolon/CornerRead.lean` (the engine's reader, kept across the beat and turned after every hop about
+  colour's axis: that axis carried back through the hops and added over the beat's fifteen reads is `15`, `3` or `-1`
+  along each axis at a corner; the term the reader turns by is zero at a corner and leaves it along colour's axis at
+  `135`, `-45`, `-1`, `3`, the sign of the corner's hand; read just below its own corner each of the sixteen states
+  takes the hand rule's second weak bit and the sixteen with the corners' hands are a family, read just above they are
+  its mirror image, and at the corner the read is even parity's and they are neither; the origin and the three corners
+  with one `pi` balance for every step, and so do the far corner and the three with two; a reader turned once a frame
+  reads `27`, `-9`, `3`, `-9`, the beat's sign and no hand; 29 theorems, the goal on record before its proof in
+  `study/forward/words.read/`, branch `claude/corner-read`).
+  Owed: what clears the side of each corner where the reader gives the mirror image, and the beat's other 28 nodes
+  (N. Craig's pairing field, arXiv:2612.33953, is the construction to run on the walk); the reader's record at the
+  engine's angle `pi/60` past first order; or that a word is a label and not a corner (issue #559).
 - **94. The sector offset from one rule; the record's energy as an identity.** Deliverable: the adjoint statement in
   the kernel walk. Padmanabhan's identity is opened in `conformance/sources/SOURCES2.md` (`E = 2 T S` on the Komar
   energy). Records so far:
@@ -1533,6 +1543,33 @@ about any sample of material.
   `Delta = +1.124974e-3` a beat against `2.9e-12` (forecast MINUS, met), read twice; the same side with the plane held
   (`+4.47e-5`), with shares by hop size (`+8.31e-4`) and once a frame (`+1.59e-4`, replayed bit for bit). The rule
   written in the reader's turn, `v = tan (pi/4 - theta)`, is a coincidence of the angles (`READ_TURN_RULE.md`).
+  The rows under the reader that reads the hand (2026-12-29, `lean/CIRISHolon/CornerRead.lean`, `keptTerm`;
+  `study/forward/words.read/recount.mjs`, floating point, one program): the term the reader turns by, with the read
+  about colour's axis after every hop, is `+13.858` and `-13.858` on the fast pair, `-0.75` and `+0.129` on the third
+  pair and `-3` on the rest row.
+  The rows read against the frame's phase (2026-12-29, `lean/CIRISHolon/RowRead.lean`, 23 theorems, zero errors, the
+  goal on record before its proof in `study/forward/rows.read/`, the paper One walk's Theorem 4.20, branch
+  `claude/corner-read`): the corners' parity is
+  the frame's phase (`Forced.corner_phase`). The three frames of the beat have one phase, the same at a momentum, at its
+  opposite and with the directions turned, where the beat's cosine at a momentum and at its opposite differ by
+  `2 sin k0 sin k1 sin k2 (1 - cos k0 cos k1 cos k2)^2` (`beat_hand`). Beside every corner the frame's parity is the
+  beat's sign, so the sixteen read against it are `CornerRead`'s: the family below their corners, its mirror image
+  above. At the rule's rows the kept term is `15 sin(3 pi/8)`, `-15 sin(3 pi/8)`, `-3`, `-3/4` and `(9 - 6 sqrt 2)/4`,
+  the frame's phase is even at all five, and the engine's reader read against it takes exactly `fastAgainst`, `rest`
+  and `thirdWith` (`weakFrame_table`, the form of `Owed.weak_light`): the rows at `1`, `4` and `12 + 6 sqrt 3`. On the
+  four moving rows the kept term has the sign of the beat's odd part along the middle axis, the quantity of
+  `NuWeakRead.beat_turn_form`: the weak force reads a row whose beat turns against the reader. With the beat's sign in
+  the parity's place the same reader takes `thirdAgainst` (`beat_sign_other_member`), the member at `k1 = -pi/4` from
+  which HOP-READ-1 found the walk to take more about `(1, 0, 1)/sqrt 2`. The kept term is the beat started after each
+  of its fifteen hops, each one's three parts added (`keptTerm_rotations`), so the read is the same with the directions
+  turned (`weakFrame_turned`), where one frame's part names an axis (`weakRead_names_an_axis`). First order in the
+  reader's angle. Owed: the reader's record at its own angle `pi/60`, on the rows and at every momentum of a row's
+  speed, and the take about colour's axis, where every take on record is about `(1, 0, 1)/sqrt 2` (NU-ROWS-KEPT-1,
+  frozen on 2026-12-29 on the research lead's word, `conformance/unify/NU_ROWS_KEPT1_STAKE.md` on branch
+  `claude/nu-rows-kept-stake`; it reads the rows and each row's four images, and the other momenta of a row's speed
+  stay owed after it; the reads are taken on `87649a227`, twice, byte for byte equal, every gate green: S-RULE, T-RULE,
+  CA WHOLE-OFF, CW PARTS, CR PARTS, CT MIXED, M ROW-SPLIT, V RULE-TABLE,
+  `conformance/unify/NU_ROWS_KEPT1_RESULTS.md`); the rest row's edge, where the frame's cosine is `0` as the beat's is.
   **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** a
   three-frame Floquet clock lift alone cannot recover the `33.361` ratio from beat-carried speeds (`clock_cube`,
   `lift_velocity`). One-body beat-velocity searches are retired. **Owed (relational only):** interacting neutrino

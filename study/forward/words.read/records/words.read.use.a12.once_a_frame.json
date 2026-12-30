@@ -1,0 +1,15 @@
+{
+ "spec": "ciris/study/0",
+ "type": "use",
+ "id": "words.read.use.a12.once_a_frame",
+ "author": "CIRISHolon forward study, Claude",
+ "statement": {
+  "record": "words.read.once_a_frame"
+ },
+ "task": "A12",
+ "method": {
+  "missing": "no signed method yet"
+ },
+ "role": "limit",
+ "why": "Only a reader turned at every hop reads the hand. Turned once a frame it reads the beat's sign, which the paper's rule already holds."
+}

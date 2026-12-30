@@ -650,6 +650,47 @@ breaks; the brakes on a swing, 0.3 a second for a whole planet and 0.16 for a he
 which a black hole is drawn. Rock has no strength, no springiness and no friction here, so a moon stretches more than a cold
 one does, and comes apart farther out.
 
+### B14. A black hole that comes to rock
+
+On 2026-12-30 the research lead threw a black hole at B12's Mars: it "seems to warp without destroying". B12's planets are
+still solids of the kernel, laid once by `w_world`, and no call takes one away, so a hole drank the sea, bent the picture
+and left the ball whole. The research lead asked for the fix "after making sure the approach is kernel native". It is: the
+only stuff of the kernel that a call takes away is a parcel (`w_drain`), and B13 already holds a planet as parcels that the
+kernel's own step moves. So a planet that a black hole reaches is handed over to B13's rules. No law of the kernel changes
+and the module is the pinned one.
+
+- **Two worlds more, in no list.** `marsrock` is `of` Mars and `earthrock` is `of` the Earth with its sea. Both have B13's
+  cell of 670.6 km and its second of ten minutes. The Earth is B13's own, 17,130 parcels. Mars is the body that B13 throws,
+  now in the middle: 5.055 cells, 1,840 parcels, 0.24 of them iron, a pull of 1.992 cells/s² at its ground, which is 3.71
+  m/s², and a day of 148 s. Each has three things in its tray (the Moon, an iron moon, a black hole), B13's four tools and
+  one dare, to feed the planet to a black hole.
+- **When.** In `moons.js` a hole whose middle is inside a still ball of its world has come to rock. A hole over the sea, in
+  the hand or free, has not, and drinks as before.
+- **What goes over** (`gives`). The hole: its place from the middle of the planet's shape and its speed, both times the
+  share of one world's cell in the other's (0.337 for Mars, 0.597 for the Earth), and the width it was drawn at. Every
+  moon that the new world knows, that no finger holds and that is clear of the ground by its own size and a cell: its
+  place, its speed and its real radius. The sea, the ice and every other thing stay behind.
+- **How.** The worker begins the same kernel again as the new world, with as many parcels as this phone was found to
+  carry, lays the hole and the moons (`comes`), and tells the page, which gets its buffer back. The page keeps the name,
+  the eye's turn and its distance in kilometres, puts the hole in the hand and shows the new world's tray and dare. What
+  is kept between visits still names the first world, and a start over leads back to it.
+- **A thing that touches a hole is gone.** A hole is a ball to the kernel, so a ball that lay against it never came nearer
+  to its middle than their two radii, and the old rule asked for less: balls of metal lay round a hole on the research
+  lead's phone on 2026-12-30. Now a thing is taken within 1.08 times the two radii and a tenth of a cell. A moon that
+  comes faster than 4 cells/s still breaks on the hole first, and its pieces go in.
+
+| read (`smoke.mjs`, lines 55 and 56) | |
+|---|---|
+| a hole thrown at the Earth with its sea, from 6 cells over the highest ground at 5 cells/s | hands the planet over after 0.9 s; the Earth of parcels is eaten 11 s later |
+| the same at Mars | after 1.2 s; eaten 9 s later |
+| a hole held 4 cells over the highest ground for two seconds | the planet stays a hard ball |
+| 28 balls, ducks, crates and slow moons sent at a held hole, four at a time | none is left after ten seconds; a ball 0.6 cell clear of it stays |
+| on the page, a hole thrown at the middle of the picture | Mars is parcels after 2.8 s and the Earth after 2.1 s, each under its first name, and the dare is met within forty seconds |
+
+**Chosen, and nobody's law:** that the sea and the things stay behind; the 1.08 and the tenth of a cell; the 4 cells/s.
+Beginning the kernel again takes 0.6 to 0.9 s on this machine, and the first time 1.4 s: the picture stands still for that
+long. Nobody has read it on a phone.
+
 ## 5. Done when
 
 P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 is `step_time8a.mjs` with its bar, and P10 is

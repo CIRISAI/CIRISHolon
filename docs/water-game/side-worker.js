@@ -19,11 +19,15 @@ function build(id) {
   if (soft && fine && rock) { let best = 1e9; for (let i = 0; i < 5; i++) { const t = performance.now(); side.step(STEP); side.step(STEP); best = Math.min(best, performance.now() - t); } if (best > 2 * HALF) { rock = 0; side.begin(id, 0, water); } }
   spent = counted = 0; begun = false; tell({ world: id, parcels: side.parcels });
 }
+/// A black hole has come to the rock of a planet that is a hard ball (moons.js, `gives`). The same kernel is begun again as the world where that planet is parcels, with as many of
+/// them as this phone was found to carry, and the hole and the moons go along. The page is told which world it shows now, and gets its buffer back.
+function over(m) { const o = side.handed, from = side.world.id; side = made.soft ||= new Soft(made.kernel); side.begin(o.world, fine && rock, water); side.comes(o); spent = counted = 0; begun = true; tell({ world: o.world, parcels: side.parcels, from, buffer: m.buffer }, [m.buffer]); }
 const does = {
   async start(m) { const got = await fetch(m.kernel); if (!got.ok) throw new Error('The kernel did not load (' + got.status + ').'); const { instance } = await WebAssembly.instantiate(await got.arrayBuffer(), {}); made = { kernel: instance.exports, hard: side = new Side(instance.exports) }; fine = m.fine ?? 1; water = m.water || 'real'; build(m.world); },
   world(m) { water = m.water || water; build(m.id); },
   go(m) {
     const t = performance.now(), noises = []; for (let i = 0; i < m.steps; i++) { side.step(m.slow ? STEP / 4 : STEP); noises.push(...side.noises); }
+    if (side.handed) return over(m);
     const ms = (performance.now() - t) / m.steps; spent += ms; counted++; const n = side.parcels_into(new Uint16Array(m.buffer)), things = side.things_list().slice(), news = side.news(); news.noises = noises.slice(0, 32); news.ms = ms; news.steps = m.steps;
     tell({ state: { n, things, news, of: m.of }, buffer: m.buffer }, [m.buffer, things.buffer]);
     // a phone that cannot keep up gets half the parcels, unless the player has begun

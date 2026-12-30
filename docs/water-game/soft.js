@@ -131,6 +131,8 @@ export class Soft {
   see() { const k = this.k, b = k.memory.buffer; if (this.buffer === b) return; this.buffer = b; const at = i => k.w_at(i) >>> 0, nc = N ** 3; this.px = new Float32Array(b, at(0), 4 * MOST); this.pv = new Float32Array(b, at(1), 4 * MOST); this.ph = new Int32Array(b, at(2), MOST); this.cc = new Float32Array(b, at(9), 4 * nc); this.gu = new Float32Array(b, at(14), nc); this.gv = new Float32Array(b, at(15), nc); this.gw = new Float32Array(b, at(16), nc); this.rows = new Uint32Array(b, at(64), 2 * 16384); }
 
   // ---- a world
+  /// What comes over from the world of hard ground (moons.js, `gives`): the hole as large as it was drawn there, and the moons, each `x` from the middle of the planet and as fast as it was.
+  comes({ hole, moons = [] }) { const kind = id => KINDS.find(k => k.id === id), c = this.home; this.send({ kind: kind('hole'), ...hole, c }); const h = this.holes[this.holes.length - 1]; h.r = h.r0 = hole.r; for (const m of moons) this.send({ kind: kind(m.id), ...m, c }); this.thrown = 1; }
   begin(id, fine = 1) { const w = WORLDS.find(w => w.id === id); if (!this.fair) { this.fair = 400; this.rehearse(w); this.fair = 4000; } this.set(w, w.body, fine); }
   /// A browser makes a rule quick once it has gone through all of its cases, and for each new case it begins again. So before the first world a small planet meets a moon, Mars, every tool and a black hole, and beside a third one moons meet far out, where nobody sees it. Without this the first blow stands still for up to a twentieth of a second.
   /// The very first steps have only a hundred parcels: what comes after a long loop has to be seen before that loop is made quick.

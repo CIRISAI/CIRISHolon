@@ -168,4 +168,17 @@ const breaker = {
   ],
 };
 
-export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker];
+// ---- the same two planets as rock and iron in parcels (soft.js). A black hole that reaches the rock of Mars or of the Earth with its sea
+// finds a hard ball there that nothing can take away, so the game goes on in the world that is `of` that one, at the cells of the soft Earth, with
+// the hole and the moons where they were (moons.js, `gives`). Such a world is in no list of worlds, and a start over leads back to the first.
+const hints = called => ({ grab: `Catch what flies by, and hold it close to ${called}.`, wand: 'Hold it on lava until it is rock.', cold: 'Melt some ground with the blow torch first.', torch: 'Hold it on the ground until it melts.', tap: 'Hold to pour.', sponge: 'Hold it on the ground to dig.' });
+const eat = (called, part) => ({ id: 'eat', name: `Feed ${called} to a black hole`, how: `Throw one at ${called}, not too hard, and wait.`, why: `A black hole as heavy as a quarter of ${part} is smaller than a pea.`, test: real.dares.find(d => d.id === 'eat').test });
+const earth_rock = { ...real, id: 'earthrock', of: 'earth', name: earth.name, first: 'hole', tray: ['moon', 'ironmoon', 'hole'], dares: [eat('the Earth', 'the Earth')] };
+const mars_rock = {
+  id: 'marsrock', of: 'mars', name: 'Mars', planet: 'Mars', kind: 'soft', grid: real.grid, open: true, cell: real.cell, twice: true, second: 600, room: real.room, speeds: [3, 8], sunshine: mars.sunshine, sky: 'dust', first: 'hole', tray: ['moon', 'ironmoon', 'hole'],
+  body: { name: 'Mars', strength: 1.992, day: 148, soft: { R: 5.055, iron: 0.24, air: 1.78, warm: [0.7, 1500, 150, 2300], tone: 2, skin: 'mars', called: 'Mars' } },
+  view: { at: [28, 28, 28], wide: 9.5, tall: 10.5, turn: [5.27, 5.27], tilt: 0.9, near: 14, most: 260, free: true, sway: 0.6 },
+  hints: hints('Mars'), names: real.names, does: real.does, dares: [eat('Mars', 'Mars')],
+};
+
+export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker, earth_rock, mars_rock];

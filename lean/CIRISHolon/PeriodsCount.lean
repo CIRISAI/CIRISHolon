@@ -13,7 +13,11 @@ PROVED (every `L ≥ 1`):
                           `8 + 12 (L - 2)`, and `L³ - (L-2)³ - 24` more when `4 ∣ L`, and 96 more when `8 ∣ L`.
   * `dyadic_census`, `dyadic_census_small`  `L = 2^e`, `e ≥ 3`: `3 · 2^(f+1)` modes at frame `2^f`, `3 ≤ f ≤ e`; 4, 4,
                           `L³ - (L-2)³`, 48 and 48 at frames 1, 2, 4, 3 and 6.
-  * `rest_count`          two of the three cosines are 0 at `12 L - 16` modes when `4 ∣ L`, and at none otherwise.
+  * `rest_count`          two of the three cosines are 0 at `12 L - 16` modes when `4 ∣ L`, and at none otherwise;
+                          368 at `L = 32` (`rest_count_32`); there the frame's phase is `π / 2` (`rest_phase`).
+  * `returning_eight`, `dyadic_never`  where `8 ∣ L` the returning modes number `6 L² + 64`; on `L = 2^e`, `e ≥ 3`,
+                          `(L - 2)³ - 12 L - 56` modes never return.
+  * `dyadic_returns_iff`  on `L = 2^e` the returning modes are exactly those of kinds (a), (b), (c) and (d)(ii).
 
 One momentum is counted by the order of its root of unity: `φ(r)` momenta have order `r` when `r ∣ L`, and none
 otherwise (`cnt_order`). On an even grid a shift by `L/2` changes the root's sign, so a sign in front does not change
@@ -735,5 +739,120 @@ theorem rest_count (L : ℕ) (hL : 0 < L) : restModes L = if 4 ∣ L then 12 * L
   split_ifs at hN ⊢ with h4
   · have := Nat.le_of_dvd hL h4; omega
   · simp
+
+/-- The grid's size at 32: 368 modes have two vanishing cosines. -/
+theorem rest_count_32 : restModes 32 = 368 := by
+  rw [rest_count 32 (by norm_num), ite_eq_left (by norm_num)]
+
+/-- At a mode with two vanishing cosines the frame turns the wave by a quarter turn: `ω = π / 2`
+    (paper 2, t:rest). -/
+theorem rest_phase (k0 k1 k2 : ℝ)
+    (h : (cos k0 = 0 ∧ cos k1 = 0) ∨ (cos k0 = 0 ∧ cos k2 = 0) ∨ (cos k1 = 0 ∧ cos k2 = 0)) :
+    phase k0 k1 k2 = π / 2 := by
+  have h0 : frameCos k0 k1 k2 = 0 := by
+    rcases h with ⟨a, -⟩ | ⟨a, -⟩ | ⟨a, -⟩ <;> simp [frameCos, a]
+  rw [phase, h0, Real.arccos_zero]
+
+/-! ## Grids of a multiple of 8, and the modes that never return -/
+
+/-- Where 8 divides `L` the returning modes number `6 L² + 64`. -/
+theorem returning_eight (L : ℕ) (hL : 0 < L) (h8 : 8 ∣ L) : returning L = 6 * L ^ 2 + 64 := by
+  obtain ⟨m, rfl⟩ := h8
+  obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+  have heven : Even (8 * (k + 1)) := ⟨4 * (k + 1), by ring⟩
+  rw [returning_even (8 * (k + 1)) hL heven, ite_eq_left ⟨2 * (k + 1), by ring⟩, ite_eq_left ⟨k + 1, rfl⟩]
+  have e1 : 8 * (k + 1) - 2 = 8 * k + 6 := by omega
+  have e2 : (8 * (k + 1)) ^ 3 - (8 * k + 6) ^ 3 = 384 * k ^ 2 + 672 * k + 296 := by
+    apply Nat.sub_eq_of_eq_add; ring
+  have e3 : 384 * k ^ 2 + 672 * k + 296 - 24 = 384 * k ^ 2 + 672 * k + 272 := by omega
+  rw [e1, e2, e3]; ring
+
+/-- **Dyadic grids, the modes that never return** (paper 2, t:dyadic): of the `L³` modes of the grid `L = 2^e`,
+    `e ≥ 3`, exactly `(L - 2)³ - 12 L - 56` never return. -/
+theorem dyadic_never (e : ℕ) (he : 3 ≤ e) :
+    (2 ^ e) ^ 3 - returning (2 ^ e) = (2 ^ e - 2) ^ 3 - 12 * 2 ^ e - 56 := by
+  obtain ⟨d, rfl⟩ : ∃ d, e = d + 3 := ⟨e - 3, by omega⟩
+  have hpow : (2 : ℕ) ^ (d + 3) = 8 * 2 ^ d := by ring
+  have h8 : (8 : ℕ) ∣ 2 ^ (d + 3) := ⟨2 ^ d, hpow⟩
+  rw [returning_eight _ (by positivity) h8]
+  obtain ⟨k, hk⟩ : ∃ k, (2 : ℕ) ^ (d + 3) = 8 * k + 8 := by
+    have hd : 0 < (2 : ℕ) ^ d := by positivity
+    exact ⟨2 ^ d - 1, by omega⟩
+  rw [hk]
+  have e1 : 8 * k + 8 - 2 = 8 * k + 6 := by omega
+  have lhs : (8 * k + 8) ^ 3 - (6 * (8 * k + 8) ^ 2 + 64) = 512 * k ^ 3 + 1152 * k ^ 2 + 768 * k + 64 := by
+    apply Nat.sub_eq_of_eq_add; ring
+  have rhs : (8 * k + 6) ^ 3 - 12 * (8 * k + 8) - 56 = 512 * k ^ 3 + 1152 * k ^ 2 + 768 * k + 64 := by
+    have h : (8 * k + 6) ^ 3 = 512 * k ^ 3 + 1152 * k ^ 2 + 768 * k + 64 + 56 + 12 * (8 * k + 8) := by ring
+    rw [h]; omega
+  rw [e1, lhs, rhs]
+
+/-! ## Dyadic grids: the returning modes by kind -/
+
+/-- On a dyadic grid a momentum is `0` or `π`, or a quarter turn, or `2 π a / 2^f` with `a` odd and
+    `3 ≤ f ≤ e`. -/
+theorem dyadic_momentum (e n : ℕ) :
+    OnAxis (2 ^ e) n ∨ Quarter (2 ^ e) n ∨ ∃ f, 3 ≤ f ∧ f ≤ e ∧ OddOver (2 ^ e) f n := by
+  classical
+  have hex : ∃ f, 2 ^ e ∣ 2 ^ f * n := ⟨e, Dvd.intro _ rfl⟩
+  obtain ⟨f, hfs, hmin⟩ : ∃ f, 2 ^ e ∣ 2 ^ f * n ∧ ∀ g, g < f → ¬2 ^ e ∣ 2 ^ g * n :=
+    ⟨Nat.find hex, Nat.find_spec hex, fun g hg => Nat.find_min hex hg⟩
+  have hfe : f ≤ e := by
+    by_contra hlt
+    exact hmin e (by omega) (Dvd.intro _ rfl)
+  rcases (by omega : f = 0 ∨ f = 1 ∨ f = 2 ∨ 3 ≤ f) with rfl | rfl | rfl | h3
+  · left
+    have h : 2 ^ e ∣ n := by simpa using hfs
+    exact Dvd.dvd.mul_left h 2
+  · left
+    have h : 2 ^ e ∣ 2 * n := by simpa using hfs
+    exact h
+  · right; left
+    have h4 : 2 ^ e ∣ 4 * n := by simpa using hfs
+    have h2 : ¬2 ^ e ∣ 2 * n := by simpa using hmin 1 (by norm_num)
+    exact And.intro h4 h2
+  · right; right
+    exact ⟨f, h3, hfe, And.intro hfs (hmin (f - 1) (by omega))⟩
+
+/-- **Dyadic grids, the returning modes** (paper 2, t:dyadic): on `L = 2^e` a mode returns exactly when it is of
+    kind (a), (b), (c) or (d)(ii) of t:modes: every momentum `0` or `π`; some momentum a quarter turn; two momenta
+    `0` or `π` and the third `2 π a / 2^f` with `a` odd, `3 ≤ f ≤ e`; one momentum `0` or `π` and two odd eighths. -/
+theorem dyadic_returns_iff (e : ℕ) (n₀ n₁ n₂ : ℕ) :
+    (∃ r, HasPeriod (phase (latL (2 ^ e) n₀) (latL (2 ^ e) n₁) (latL (2 ^ e) n₂)) r) ↔
+      (OnAxis (2 ^ e) n₀ ∧ OnAxis (2 ^ e) n₁ ∧ OnAxis (2 ^ e) n₂) ∨
+      (Quarter (2 ^ e) n₀ ∨ Quarter (2 ^ e) n₁ ∨ Quarter (2 ^ e) n₂) ∨
+      (∃ f, 3 ≤ f ∧ f ≤ e ∧ ((OnAxis (2 ^ e) n₀ ∧ OnAxis (2 ^ e) n₁ ∧ OddOver (2 ^ e) f n₂) ∨
+        (OnAxis (2 ^ e) n₀ ∧ OnAxis (2 ^ e) n₂ ∧ OddOver (2 ^ e) f n₁) ∨
+        (OnAxis (2 ^ e) n₁ ∧ OnAxis (2 ^ e) n₂ ∧ OddOver (2 ^ e) f n₀))) ∨
+      ((OnAxis (2 ^ e) n₀ ∧ Eighth (2 ^ e) n₁ ∧ Eighth (2 ^ e) n₂) ∨
+        (OnAxis (2 ^ e) n₁ ∧ Eighth (2 ^ e) n₀ ∧ Eighth (2 ^ e) n₂) ∨
+        (OnAxis (2 ^ e) n₂ ∧ Eighth (2 ^ e) n₀ ∧ Eighth (2 ^ e) n₁)) := by
+  rw [returns_iff (2 ^ e) (by positivity)]
+  unfold ReturnKind
+  constructor
+  · rintro (hq | ht | he)
+    · exact Or.inr (Or.inl hq)
+    · rcases ht with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩
+      · rcases dyadic_momentum e n₂ with c | c | ⟨f, h3, hfe, c⟩
+        · exact Or.inl ⟨a, b, c⟩
+        · exact Or.inr (Or.inl (Or.inr (Or.inr c)))
+        · exact Or.inr (Or.inr (Or.inl ⟨f, h3, hfe, Or.inl ⟨a, b, c⟩⟩))
+      · rcases dyadic_momentum e n₁ with c | c | ⟨f, h3, hfe, c⟩
+        · exact Or.inl ⟨a, c, b⟩
+        · exact Or.inr (Or.inl (Or.inr (Or.inl c)))
+        · exact Or.inr (Or.inr (Or.inl ⟨f, h3, hfe, Or.inr (Or.inl ⟨a, b, c⟩)⟩))
+      · rcases dyadic_momentum e n₀ with c | c | ⟨f, h3, hfe, c⟩
+        · exact Or.inl ⟨c, a, b⟩
+        · exact Or.inr (Or.inl (Or.inl c))
+        · exact Or.inr (Or.inr (Or.inl ⟨f, h3, hfe, Or.inr (Or.inr ⟨a, b, c⟩)⟩))
+    · exact Or.inr (Or.inr (Or.inr he))
+  · rintro (⟨a, b, -⟩ | hq | ⟨f, -, -, h⟩ | he)
+    · exact Or.inr (Or.inl (Or.inl ⟨a, b⟩))
+    · exact Or.inl hq
+    · rcases h with ⟨a, b, -⟩ | ⟨a, b, -⟩ | ⟨a, b, -⟩
+      · exact Or.inr (Or.inl (Or.inl ⟨a, b⟩))
+      · exact Or.inr (Or.inl (Or.inr (Or.inl ⟨a, b⟩)))
+      · exact Or.inr (Or.inl (Or.inr (Or.inr ⟨a, b⟩)))
+    · exact Or.inr (Or.inr he)
 
 end CIRISHolon.PeriodsCount

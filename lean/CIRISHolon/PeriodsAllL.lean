@@ -21,7 +21,7 @@ PROVED, at `L = 32` (the finite part of the all-`L` statement):
 
 That no other period occurs on a general grid (paper I: outside 1, 2, 3, 4, 6 two momenta lie in `{0, π}`, the
 valuation argument and the referee's axis proof) is `PeriodsEveryL.exclusion` and `PeriodsEveryL.on_axis_of_period`.
-The multiplicity table is checked here at `L = 32`.
+The multiplicity table is checked here at `L = 32`, and holds on every grid by `PeriodsCount.table_every_L`.
 -/
 import CIRISHolon.Periods
 

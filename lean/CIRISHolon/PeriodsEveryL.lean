@@ -39,8 +39,8 @@ Speeds (paper 2, Proposition p:speeds (a) and Theorem t:rest):
   * `rest_iff`            where the phase has a slope, the velocity vanishes exactly when two cosines vanish;
                           `rest_period_four`: such a mode returns at frame 4.
 
-By hand, not checked here: the number of modes at each period on a general grid (the multiplicity table,
-`PeriodsAllL.tableCount`, proved at `L = 32`), and the number of modes at rest.
+Counted in `PeriodsCount`: the number of modes at each period on every grid (the multiplicity table,
+`PeriodsAllL.tableCount`), and the number of modes at rest.
 
 The proof is a count at the prime 2, in the ring of algebraic integers. Write `c = (ρ + ρ⁻¹) / 2` with `ρ` an `L`-th
 root of unity. `weight`: `(ρ + ρ⁻¹)⁶` divides `2^e` times an odd number, where `e = 6` only when `c = ±1`, `e = 3`

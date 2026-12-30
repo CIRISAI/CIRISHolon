@@ -74,18 +74,22 @@ The walk at $d=0$, its band and the unit bound are [Cedzich, Joye, Werner and We
 
 Proof: formally verified (F.8).
 
-**Theorem 3.2 (DISC-02 · Periods on every grid).** △ Every divisor of $L$ occurs. The only extra periods are 3 and 6 when $8\mid L$. They occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$ respectively, even if $3\nmid L$.
-<!-- {#thm:3.2} uses: thm:3.1; source: archive/2026-12-15f/papers/2/returning_modes.tex -->
-
-*Proof sketch.* The periods 1, 2, 3, 4 and 6 are the orders the crystallographic restriction allows. The arithmetic step is to show that outside them two momenta must lie in $\{0,\pi\}$, by the valuation argument and the referee's axis proof of the archived paper 2. Cohn applies the 2-adic valuation to products of cosines (Electron. J. Combin. 6, R14 (1999)), and a MathOverflow answer (question 458827) applies it to a product of two cosines equal to a third. The equation $c_1c_2c_3=\pm\tfrac12$ is the subject of Myerson's tables of rational products of sines of rational angles (Aequationes Math. 45, 70 (1993)). ∎
-
-**Proposition 3.3 (The periods that occur on every grid).** ✓ On every $L$-grid every divisor of $L$ is the first return time of a mode (the axis mode $n=(L/r,0,0)$), and when $8\mid L$ periods 3 and 6 occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$, whether or not $3\mid L$; period 3 also holds at $(\pi/4,3\pi/4,0)$, which has the same cosine product. On every grid the cyclotomic step holds: if three cosines of the $L$-grid multiply to $\cos(2\pi a/P)$ with $a$ prime to $P$, then every $b$ prime to $LP$ with $b\equiv1 \pmod L$ has $b\equiv\pm1\pmod P$. On the 32-grid, and on every grid $L=2^m$, the first return times are exactly the divisors of $L$ together with 3 and 6 when $8\mid L$. That nothing else occurs on a general grid is the analytic part of Theorem 3.2: after the cyclotomic step, the 2-adic valuation argument.
-<!-- {#prop:3.3} lean: PeriodsAllL.divisor_occurs, PeriodsAllL.three_six_occur, PeriodsAllL.period_set_32, PeriodsExclusion.galois, PeriodsExclusion.exclusion_two_pow, PeriodsExclusion.period_set_two_pow, StraightLine.period_three, StraightLine.period_six; uses: thm:3.1 -->
+**Theorem 3.2 (DISC-02 · Periods on every grid).** ✓ Every divisor of $L$ occurs. The only extra periods are 3 and 6 when $8\mid L$. They occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$ respectively, even if $3\nmid L$. A mode returns exactly when one momentum is a quarter turn, or two momenta are $0$ or $\pi$, or one is $0$ or $\pi$ and the other two are odd multiples of $\pi/4$.
+<!-- {#thm:3.2} lean: PeriodsEveryL.period_set, PeriodsEveryL.exclusion, PeriodsEveryL.returns_iff, PeriodsEveryL.on_axis_of_period; uses: thm:3.1; source: archive/2026-12-15f/papers/2/returning_modes.tex -->
 
 Proof: formally verified (F.9).
 
-**Theorem 3.4 (DISC-02 · Multiplicities).** △ Counting primitive residues on the remaining axis gives the following multiplicities, where $\varphi$ is Euler's totient.
-<!-- {#thm:3.4} uses: thm:3.2; source: archive/2026-12-15f/papers/2/returning_modes.tex -->
+The proof is a count at the prime 2. Write each cosine as $c=(\rho+\rho^{-1})/2$ with $\rho$ an $L$-th root of unity. Among the algebraic integers $(\rho+\rho^{-1})^6$ divides $2^e$ times an odd number, with $e=6$ when $c=\pm1$, $e=3$ when $c=\pm1/\sqrt2$ and $e\le2$ at every other nonzero cosine. A return makes $8c_1c_2c_3$ four times an algebraic integer, so the three exponents add to at least 12. Two cases are left. Two momenta lie in $\{0,\pi\}$: the frame turns as a mode of the grid, and its period divides $L$. Or one momentum lies in $\{0,\pi\}$ and two are odd multiples of $\pi/4$: then $8\mid L$ and the period is 3 or 6. A vanishing cosine gives period 4, with $4\mid L$. The periods 1, 2, 3, 4 and 6 are the orders the crystallographic restriction allows. The valuation argument and the referee's axis proof are the archived paper 2's. Cohn applies the 2-adic valuation to products of cosines (Electron. J. Combin. 6, R14 (1999)), and a MathOverflow answer (question 458827) applies it to a product of two cosines equal to a third. The equation $c_1c_2c_3=\pm\tfrac12$ is the subject of Myerson's tables of rational products of sines of rational angles (Aequationes Math. 45, 70 (1993)).
+
+**Proposition 3.3 (The periods that occur on every grid).** ✓ On every $L$-grid every divisor of $L$ is the first return time of a mode (the axis mode $n=(L/r,0,0)$), and when $8\mid L$ periods 3 and 6 occur at $(\pi/4,\pi/4,\pi)$ and $(\pi/4,\pi/4,0)$, whether or not $3\mid L$; period 3 also holds at $(\pi/4,3\pi/4,0)$, which has the same cosine product. On every grid the cyclotomic step holds: if three cosines of the $L$-grid multiply to $\cos(2\pi a/P)$ with $a$ prime to $P$, then every $b$ prime to $LP$ with $b\equiv1 \pmod L$ has $b\equiv\pm1\pmod P$. On the 32-grid, and on every grid $L=2^m$, the first return times are exactly the divisors of $L$ together with 3 and 6 when $8\mid L$, by the cyclotomic step and a check by value. That nothing else occurs on a general grid is Theorem 3.2.
+<!-- {#prop:3.3} lean: PeriodsAllL.divisor_occurs, PeriodsAllL.three_six_occur, PeriodsAllL.period_set_32, PeriodsExclusion.galois, PeriodsExclusion.exclusion_two_pow, PeriodsExclusion.period_set_two_pow, StraightLine.period_three, StraightLine.period_six; uses: thm:3.1 -->
+
+Proof: formally verified (F.10).
+
+**Theorem 3.4 (DISC-02 · Multiplicities).** ✓ Counting primitive residues on the remaining axis gives the following multiplicities, where $\varphi$ is Euler's totient.
+<!-- {#thm:3.4} lean: PeriodsCount.table_every_L, PeriodsCount.returning_odd, PeriodsCount.returning_even, PeriodsCount.dyadic_census, PeriodsCount.dyadic_never, PeriodsCount.rest_count; uses: thm:3.2; source: archive/2026-12-15f/papers/2/returning_modes.tex -->
+
+Proof: formally verified (F.11).
 
 | Grid | First return | Number of modes |
 |---|---|---:|
@@ -102,20 +106,20 @@ Thus the grid itself changes the list. At $L=15$ it is 1, 3, 5, 15. This is an a
 **Theorem 4.1 (The census at $L=32$).** ✓ On the 32-grid, 6,208 of 32,768 modes return. Their periods are 1, 2, 3, 4, 6, 8, 16 and 32. At $L=32$ the multiplicity table of Theorem 3.4 equals the census for every $r$. The grid size belongs with this list: the general census of section 3 and this finite census have different scopes.
 <!-- {#thm:4.1} lean: Periods.periods_32, PeriodsAllL.table_32; uses: thm:3.1, thm:3.4 -->
 
-Proof: formally verified (F.10).
+Proof: formally verified (F.12).
 
 **Theorem 4.2 (Speeds of periods three and six).** ✓ The off-axis period-three and period-six speeds are $\sqrt{2/3}$: where two cosines squared are $1/2$ and the third cosine squared is one, the speed is $\sqrt{2/3}$.
 <!-- {#thm:4.2} lean: StraightLine.speed_three_six; uses: prop:3.3, thm:1.3 -->
 
-Proof: formally verified (F.11).
+Proof: formally verified (F.13).
 
 **Computation C.2 (PERIOD-SPEEDS-1).** ◇ PERIOD-SPEEDS-1 reads $0.816497$ on every off-axis period-three and period-six mode of the 32-grid. Its three-frame read gives the slowest speed $0.255122$, which motivates II.
 <!-- {#comp:C.2} run: conformance/omega/PERIOD_SPEEDS1_RESULTS.md; uses: thm:4.2 -->
 
-**Proposition 4.3 (Degeneracies and rest).** ✓ Where one cosine vanishes the speed is $|c_ac_b|$ along that axis, and where two vanish the wave is at rest.
-<!-- {#prop:4.3} lean: StraightLine.period_four_speed; uses: thm:1.3 -->
+**Proposition 4.3 (Degeneracies and rest).** ✓ Where one cosine vanishes the speed is $|c_ac_b|$ along that axis, and where two vanish the wave is at rest. Where the phase has a slope, a wave is at rest only there.
+<!-- {#prop:4.3} lean: StraightLine.period_four_speed, PeriodsEveryL.rest_iff; uses: thm:1.3 -->
 
-Proof: formally verified (F.12).
+Proof: formally verified (F.14).
 
 **Computation C.3 (MASS-PERIOD-1).** ◇ The 368 rest modes at $L=32$ are read by MASS-PERIOD-1.
 <!-- {#comp:C.3} run: conformance/omega/MASS_PERIOD1_RESULTS.md; uses: prop:4.3 -->
@@ -124,7 +128,7 @@ Proof: formally verified (F.12).
 
 1. Define the cell, frame, momentum domain and the two shift units. Give the fixed spin rotation and axis relabelling relating the walk to Cedzich, Joye, Werner and Werner. Credit Strang splitting and the palindromic construction of Fillion-Gourdeau, MacLean and Laflamme.
 2. State the one-cell support bound along each axis (Theorem 1.4, link 1) and the Euclidean group-speed bound (Theorems 1.3 and 2.4, link 5) as two distinct proved statements. Use the inner offset family to show why the symmetric member is special (Theorems 2.1 and 2.3). Keep the nonperiodic offset domain explicit.
-3. On $k_j=2\pi n_j/L$, exact return is a root-of-unity question at every momentum (Theorem 3.1). Carry over the cyclotomic argument and the exceptional periods from the original proof (Theorems 3.2 and 3.4).
+3. On $k_j=2\pi n_j/L$, exact return is a root-of-unity question at every momentum (Theorem 3.1). Carry over the count at the prime 2 and the exceptional periods from the original proof (Theorems 3.2 and 3.4).
 4. Count periods and speeds, including degeneracies and rest (Proposition 4.3, Computation C.3). Separate these single-frame results from the three-frame read (Computation C.2) that motivates II.
 
 **Handoff.** Paper II receives the unitary frame, its translation convention, the dispersion and the definition of return. No encounter model enters these results.

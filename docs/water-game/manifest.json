@@ -1,7 +1,7 @@
 {
   "name": "Throw it in",
   "short_name": "Throw it in",
-  "description": "A phone game about water: throw red-hot balls at ice, freeze a pool with a wand, float a duck round a planet of water.",
+  "description": "A phone game about water: throw a moon at the Earth, red-hot balls at ice, or a duck round a planet of water.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Throw it in</title>
-<meta name="description" content="Throw red-hot balls at ice, freeze a pool with a wand, float a duck round a planet of water.">
+<meta name="description" content="Throw a moon at the Earth, red-hot balls at ice, or a duck round a planet of water.">
 <link rel="canonical" href="https://cirisai.github.io/CIRISHolon/water-game/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Throw it in">
-<meta property="og:description" content="Throw red-hot balls at ice, freeze a pool with a wand, float a duck round a planet of water.">
+<meta property="og:description" content="Throw a moon at the Earth, red-hot balls at ice, or a duck round a planet of water.">
 <meta property="og:url" content="https://cirisai.github.io/CIRISHolon/water-game/">
 <meta property="og:image" content="https://cirisai.github.io/CIRISHolon/water-game/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A planet of blue water with a tiny island and a palm tree. A gold ball bursts out of its side in a cloud of drops, beside a yellow duck and a red boat.">
+<meta property="og:image:alt" content="The Earth in space, hit by a moon: a fire on the coast of South America, a white ring in the clouds, and the sea and glowing rocks thrown far out. A second moon flies beside it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cirisai.github.io/CIRISHolon/water-game/share.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -63,7 +63,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; }
 #slow[aria-pressed=true] { background: var(--lane); color: #fff; box-shadow: inset 0 0 0 5px var(--lane), inset 0 0 0 7px #ffffff70, 0 2px 4px #0b1e2455; }
 
 #tray { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 0 calc(8px + var(--safe)); background: var(--edge); box-shadow: 0 -1px 0 #fff, 0 -3px 0 var(--grout), 0 -6px 18px #0b1e2430; }
-#tray > * { max-width: 920px; margin-inline: auto; }
+#tray > * { max-width: 920px; margin-inline: auto; } #tray > #tiles { width: fit-content; max-width: min(100%, 1180px); }
 #dial, #job { min-height: 101px; padding: 0 calc(16px + env(safe-area-inset-right, 0px)) 0 calc(16px + env(safe-area-inset-left, 0px)); }
 #dial { display: grid; grid-template: minmax(57px, auto) 44px / 1fr auto; column-gap: 12px; align-items: center; } /* room for two lines of words, so that nothing moves while the heat is turned */
 #dial h2, #job h2 { font-size: 17px; font-weight: 700; line-height: 1.2; }
@@ -122,13 +122,18 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 /* a small screen: the tools in one row, so that they stay off the name and the dare */
 @media (max-height: 540px) and (max-width: 559px) { #tools { grid-auto-flow: column; gap: 4px; } #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } #acts { gap: 6px; } .float { width: 52px; height: 52px; font-size: 14px; } #hint { bottom: calc(var(--tray, 178px) + 68px); } }
 
+/* a desk: four worlds in a row, so that all are seen at once */
+@media (min-width: 860px) and (min-height: 600px) { #worlds { width: 860px; } #worldList { grid-template-columns: repeat(4, 1fr); } }
+
 /* a phone on its side: everything in one row at the bottom */
 @media (max-height: 520px) and (min-width: 560px) {
   #worlds { width: min(720px, calc(100vw - 32px)); } #worldList { grid-template-columns: repeat(4, 1fr); }
   #tray { display: grid; grid-template-columns: calc(330px + env(safe-area-inset-left, 0px)) 1fr; column-gap: 12px; align-items: center; padding-top: 4px; } #tiles { padding-left: 4px; } #tray > * { margin: 0; max-width: none; } #dial, #job { padding-right: 0; } #sizes { padding: 2px; }
   #acts { grid-auto-flow: column; } #hint { left: calc(50% - 40px); max-width: calc(100vw - 420px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
-  #dare { left: auto; right: calc(120px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); max-width: 300px; } #tools { grid-template-columns: 1fr 1fr; } #toast { top: calc(62px + env(safe-area-inset-top, 0px)); }
+  #dare { left: auto; right: calc(120px + env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); max-width: 300px; } #tools { grid-template-columns: 1fr 1fr; }
+  #toast { left: calc(100vw - 151px - env(safe-area-inset-right, 0px)); top: calc(62px + env(safe-area-inset-top, 0px)); max-width: 270px; padding: 9px 14px; } #toast i, #toast span { font-size: 14px; } #toast b { font-size: 17px; }
 }
+@media (max-height: 700px) and (max-width: 559px) { #toast { top: calc(62px + env(safe-area-inset-top, 0px)); } }
 @media (max-height: 300px) and (min-width: 560px) { #tools .tile { width: 44px; height: 44px; } #tools .tile canvas { width: 38px; height: 38px; } }
 </style>
 </head>
@@ -173,6 +178,8 @@ dialog h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
     <p>The water is tens of thousands of small drops on a grid of cells 10 cm wide. Sixty times a second a small program, the kernel, works out how the water pushes on itself and on everything you throw in. A thing floats when it is lighter than the water that would fit in its place.</p>
     <p>Ice is frozen drops that hold on to each other. It breaks when it is hit hard enough. A red-hot ball hisses as it boils the water next to it. A skin of steam forms round it and keeps much of its heat in, so it goes dark slowly. When the steam lets go, the water cools it fast.</p>
     <p>Where water freezes and boils is read from a table of real water. Above you can pick the kernel's own water instead. It is worked out from first steps and not measured, and it freezes at −5 °C and boils at 101 °C.</p>
+    <p>The Earth, Mars and the ice moon have their real size, mass and gravity. A cell of the grid is 400 km wide on the Earth, 226 km on Mars and 17 km on the ice moon, and a second of play is ten or twenty minutes there. Mountains are drawn far too high, so that you can see them.</p>
+    <p>A moon that hits leaves a hole as wide as the law of craters says, the one that scientists use. Holes, flashes, flying rocks and the jets of the ice moon follow simple rules of this page, beside the kernel. The maps are cut from pictures by NASA and the U.S. Geological Survey.</p>
     <p>A red-hot ball cools about thirty times faster here than in a real pool, so nobody has to wait. How the water flows is a model we chose. It is not a result of the walk, the steps that the kernel's own water comes from.</p>
     <p id="pace"></p>
   </section>

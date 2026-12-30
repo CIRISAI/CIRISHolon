@@ -29,11 +29,13 @@ cube's water cannot do. Each line has its answer here, read on the referee:
 
 Beyond the list: ice that breaks where it is struck, melts through, comes apart and freezes together; hot things that
 boil the water at their skin along the boiling curve, with a film of steam when they are red; a pull to a middle, so the
-water closes round a core and is a planet.
+water closes round a core and is a planet. With a cell of 400 km and a second of ten minutes the same step carries the
+Earth's sea under the Earth's own pull, and B12 has three worlds of that size.
 
-- **The demo.** `docs/water-game/`, "Throw it in": four worlds (a water planet, an ice garden, a pool, a breaker), fourteen
-  things from a gold ball to a plastic duck at any temperature their stuff bears, four tools (a freezing wand, a blow torch,
-  a tap, a sponge) and fifteen dares.
+- **The demo.** `docs/water-game/`, "Throw it in": seven worlds (a water planet, the Earth, Mars, an ice moon, an ice garden,
+  a pool, a breaker), fourteen things from a gold ball to a plastic duck at any temperature their stuff bears, on the large
+  worlds three moons and a black hole beside them, four tools (a freezing wand, a blow torch, a tap, a sponge) and
+  twenty-seven dares.
 - **Exports.** `w_begin`, `w_law`, `w_pull`, `w_world`, `w_part`, `w_lay`, `w_fill`, `w_put`, `w_anchor`, `w_thing`,
   `w_heat`, `w_turn`, `w_drive`, `w_shove`, `w_lose`, `w_tool`, `w_pour`, `w_drain`, `w_step`, `w_call`; the readings
   `w_free`, `w_owed`, `w_look`, `w_at`, `w_num`.
@@ -58,20 +60,21 @@ kernel's own water lends it the temperatures and the heats of melting and boilin
 | The kernel's own water, the same way | melts at 268.563 K with 314,048 J/kg, boils at 374.304 K with 2,241,358 J/kg; 2,191, 3,910 and 1,910 J/kg/K; ice at 0.89503 | the same module on `sheet5v.bin` |
 | The boiling curve: bubbles, a peak, a fall, a film | the peak carries 1.11 MW/m² (Zuber) to 1.26 (a wide plate) at about 25 K over the boil; the film carries 0.23 MW/m² at a wall of 1,200 K | the sources of `PRIOR_ART.md` C126 |
 | What things are made of: weight, heat, glow, bounce | §4, B11 | handbooks named there |
+| The large worlds: size, mass, the pull at the ground, a year's sunshine | §4, B12 | NASA's planetary fact sheets |
 | `TIERS.md` fences the cube's dynamics until the rungs beneath certify | none | `TIERS.md`; `BUILD_MODE.md` §10 |
 
 No theorem of the spine speaks of a pool's motion, and this brief claims none.
 
-**What is whose.** Parcels over a fixed grid are Harlow's (1957, 1964), and the staggered grid is Harlow and Welch's
-(1965). The change of speed handed to the parcel is Brackbill and Ruppel's FLIP (1986), used for water in pictures by Zhu
-and Bridson (2005). The projection is Chorin's (1968). The surface inside a cell is Gibou, Fedkiw, Cheng and Kang's
-(2002), after the ghost fluid of Fedkiw and coauthors (1999). Conjugate gradients are Hestenes and Stiefel's (1952).
-Solids in the pressure's equation are Batty, Bertails and Bridson's (2007), and the open share of a face is Ng, Min and
-Gibou's (2009). The second solve for the volume follows Kugelstadt and coauthors (2019). Ice as parcels that move as one
-is Koshizuka, Nobe and Oka's passively moving solid (1998). Contacts by impulses are Mirtich and Canny's (1995) and Catto's
-(2005). Pieces about the nearest seed are Voronoi's cells (1908), laid at the blow as in Müller, Chentanez and Kim (2013).
-The boiling curve is Nukiyama's (1934), and the film is Leidenfrost's (1756). The full rows are `PRIOR_ART.md` C117 to C128.
-None of it is called new here.
+**What is whose.** Parcels over a fixed grid are Harlow's (1957, 1964), and the staggered grid is Harlow and Welch's (1965).
+The change of speed handed to the parcel is Brackbill and Ruppel's FLIP (1986), used for water in pictures by Zhu and Bridson
+(2005). The projection is Chorin's (1968). The surface inside a cell is Gibou, Fedkiw, Cheng and Kang's (2002), after the
+ghost fluid of Fedkiw and coauthors (1999). Conjugate gradients are Hestenes and Stiefel's (1952). Solids in the pressure's
+equation are Batty, Bertails and Bridson's (2007), and the open share of a face is Ng, Min and Gibou's (2009). The second
+solve for the volume follows Kugelstadt and coauthors (2019). Ice as parcels that move as one is Koshizuka, Nobe and Oka's
+passively moving solid (1998). Contacts by impulses are Mirtich and Canny's (1995) and Catto's (2005). Pieces about the
+nearest seed are Voronoi's cells (1908), laid at the blow as in Müller, Chentanez and Kim (2013). The boiling curve is
+Nukiyama's (1934), and the film is Leidenfrost's (1756). The width of a moon's hole is the law of Collins, Melosh and Marcus
+(2005). The full rows are `PRIOR_ART.md` C117 to C131. None of it is called new here.
 
 **The arithmetic that sizes it.** A cell is 0.1 m, so a cell of water weighs 1 kg, the Earth's pull is 98 cells/s², and
 a unit of work, a cell of water times a cell a second squared, is 0.01 J. A step is 1/60 s, a frame of a phone's screen.
@@ -145,6 +148,10 @@ cell. So a ball of red-hot nickel cools in seconds and not in minutes: one of ra
     the numbers of water that it uses off the two sheets with `kernel_s6a.wasm`.
 18. **An address stands as a number in the load or the store that uses it**, in its offset or as its constant. `map8a.mjs`
     and the comments of `00_memory.wat` hold the one list of them, and test P2 holds the two to each other and to the module.
+19. **A world as large as a planet needs no new kernel.** The kernel counts in cells and seconds, and what a cell and a second
+    stand for is the page's to say. What the kernel does not know, such as the pull of a moon, a page's rule writes into the
+    speeds before a step (B12). The sea of the Earth is 1,100 km deep there, a hundred times too deep, so that it has cells
+    enough to make waves, and mountains stand far too high, so that they are seen.
 
 What is the research lead's: the name "Throw it in" and the folder; which water the page starts with, real water here with
 the kernel's own as a choice; whether and when the page is published; every word in a root document.
@@ -339,11 +346,13 @@ referee.
 
 ### B9. The page
 
-`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the four worlds and the fifteen dares), `stuff.js`
+`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the seven worlds and the twenty-seven dares), `stuff.js`
 (shapes, materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what
-fingers ask, steps, and judges the dares), `side-worker.js` (runs it beside the page), `draw.js` (WebGL2), `game.js` (fingers,
-menus, clock), `sound.js` (every sound made from numbers), a font and a hash with their licences, four pictures of the worlds
-made by the page's own drawing, a manifest with two icons, a picture for a link that is sent, `kernel_s8a.wasm`, and the
+fingers ask, steps, and judges the dares), `moons.js`, `mars.js` and `icemoon.js` (the laws of the large worlds, B12),
+`side-worker.js` (runs it beside the page), `draw.js` and `globe.js` (WebGL2), `game.js` (fingers, menus, clock), `sound.js`
+(every sound made from numbers), a font and a hash with their licences, seven pictures of the worlds made by the page's own
+drawing, seven maps with their credits in `maps/`, a manifest with two icons, a picture for a link that is sent,
+`kernel_s8a.wasm`, and the
 tests: `smoke.mjs` with `players.mjs` (a hand for each dare, and a die that plays for ten minutes) and `browser.mjs` (a
 stand-in for a browser, in which `game.js` itself is played), and `chromium.cjs`, which opens the page in a real Chromium. It
 loads nothing from elsewhere.
@@ -354,10 +363,12 @@ loads nothing from elsewhere.
 - **The hand.** A press goes along the finger's ray to the nearest of a thing, ice, a still solid and the ground. Water in
   front of them hides all but things, and a drop in the air hides nothing. A thing or a loose piece of ice follows the finger
   as if on a spring. Its place is looked up when the finger has moved by about four points, so a hand that trembles holds
-  still; over the boat it is the boat's hold; and what is frozen into something that stands fast comes out of it. A throw
-  flies from the edge of the world to the spot, and one from beside the pool comes in from that side. Past the planet it is
-  let go where the ray is nearest, at the speeds of an orbit there: 1.01 of a round one's for a tap, 1.45 for the longest
-  hold, and 1.41 never comes back.
+  still; over the boat it is the boat's hold; and what is frozen into something that stands fast comes out of it. In the pool
+  the hand goes over the wall, up to 40 cells out over the tiles, and lays a thing down there or brings it back. Ice stays in,
+  and so does what is frozen into it. The tiles slow what rolls on them by 3% a step, and what gets 75 cells out is gone. A
+  throw flies from the edge of the world to the spot, and one from beside the pool comes in from that side. Past the planet it
+  is let go where the ray is nearest, at the speeds of an orbit there: 1.01 of a round one's for a tap, 1.45 for the longest
+  hold, and 1.41 never comes back. At a moon that flies past the throw goes where the moon will be when it comes.
 - **The tools.** The wand stays with a ball that it freezes in. A torch that is held still burns on into what lies behind, and
   warms a thing as far as its stuff bears (B11). The tap and the sponge move the same water in a second at any speed of play.
 - **The waves.** The wall makes one stroke and goes home. One more wave can wait for it. What runs off the beach comes back
@@ -369,8 +380,8 @@ loads nothing from elsewhere.
   where it touches, and comes to rest. That rule is the page's and not the kernel's.
 - **The dares** are read from the state on every sixth step: a turn round the planet without touching water, a piece of ice
   that spans the pool, a wave with water over air over water. The upper water of such a wave runs to the beach, and a
-  splash flies every way, so a splash is no such wave, and a toy in the sea hides none. What the water has to do counts
-  only after a wave.
+  splash flies every way, so a splash is no such wave, and a toy in the sea hides none. A large raft breaks the wave itself:
+  with it 8 to 39 columns of the sea curl over, and without it 61 to 80. What the water has to do counts only after a wave.
 - **The phones.** A swipe on the page is no way back and no reload. On the smallest screens the tools stand in one row, so
   that no button lies on another. A browser that is too old, a phone with no memory left, graphics that refuse and a file
   that does not come are each named in words.
@@ -382,6 +393,14 @@ does not run into the far water, its slope gives the light, and the water darken
 parcels the same way with a clear edge and a milky depth. A thing over 760 K glows in the colour of a black body at its
 temperature. A screen that cannot keep up gets fewer dots, down to half as many each way, and gets them back while it keeps
 up; where fewer do not help it gets them all. The methods are `PRIOR_ART.md` C127's.
+
+A large world is a globe of points that reach as far out as the still solids do, with a map on it: the ground's colour, its
+height for the light, the coast, the clouds and the lights at night. The maps are cut from public-domain pictures of NASA and
+the USGS (`maps/CREDITS.txt`). The hole that a hit opens is burnt into the clouds. Mars's dusty air turns blue and its
+ground dark while it has a sea. Saturn hangs in the ice moon's sky at its real width, 28 degrees, with its rings seen from
+their edge and their shadow on its clouds. A black hole bends the light that passes it, and a disc of fire goes round it. The
+globe turns by itself until a finger turns it, and the player sees its night side too. Mars sways 34 degrees to each side, so
+that its highest volcano stays in sight while the sea climbs round it. The methods are C131's.
 
 ### B11. What things are made of
 
@@ -406,6 +425,56 @@ NIST-JANAF tables (1998), the ASHRAE Handbook (2013), EN 12524 (2000) and tables
 packages and search on 2026-12-29 and not from the printed page. The hottest is under the melting point of a metal and under
 the charring or softening of the rest.
 
+### B12. Worlds as large as a planet
+
+Two players wished for a world as large as the Earth, to throw moons at, and on 2026-12-29 the research lead asked for it.
+The same module carries three. A cell and a second stand for more there, and the globe, its mass and its pull are the
+real ones' in those units:
+
+| | the Earth | Mars | the ice moon, Enceladus |
+|---|---|---|---|
+| a cell; a second of play | 400 km; 10 minutes | 226 km; 10 minutes | 16.8 km; 20 minutes |
+| the globe's radius, and the real one's | 6,400 km, 6,371 | 3,390 km, 3,390 | 252 km, 252 |
+| its mass, and the real one's | 6.00·10²⁴ kg, 5.97 | 6.38·10²³ kg, 6.42 | 1.08·10²⁰ kg, 1.08 |
+| the pull at its ground, and the real one's | 9.78 m/s², 9.80 | 3.70 m/s², 3.71 | 0.113 m/s², 0.113 |
+| the speed that never comes back, and the real one's | 11.19 km/s, 11.19 | 5.01 km/s, 5.03 | 0.239 km/s, 0.239 |
+| a year's sunshine | 5.48·10²⁴ J | 6.68·10²³ J | 9.34·10¹⁹ J |
+
+What the kernel does not know, the page's own rules add before and after each step. They write speeds, heats and pieces into
+the kernel's memory, and no law of the kernel changes.
+
+- **Moons** (`moons.js`). Every body pulls every other by its mass over the square of the distance. What a moon does to the
+  sea is its pull there less its pull on the planet's middle, which falls towards the moon as well, so the sea stands high on
+  two sides. A body inside the planet pulls that middle by less, the nearer it is to it, as in an even ball. A pull on the sea
+  under 0.008 of the planet's own is left out.
+- **A hit.** What comes down at 8 cells/s or faster goes off like a bomb. Its hole is as wide as the law of craters in rock
+  says, `1.161 (ρ_i/ρ_t)^(1/3) L^0.78 v^0.44 g^−0.22`, taken here for the sea and to a radius of 9.5 cells at most. Ring after
+  ring the water leaves it, the inner first and fastest, by the power −1.5 of the distance from its middle. The energy of the
+  hit is heat after it: the ground glows, the sea boils over it, and six pieces fly. An ice moon leaves icebergs. What floats
+  on the sea or lies on the ground is a part of the ground for a moon that comes down on it. Two moons that meet at 5.6
+  cells/s or faster break each other, and in space a moon goes on past a thing ten times as light.
+- **The edge.** Water that is slower than the speed that never comes back turns round at the edge of the grid.
+- **A black hole** as heavy as a quarter of the Earth goes where the pulls send it, through rock as well, or with the finger
+  that holds it, and takes in the water and the things that come near.
+- **Mars** (`mars.js`) is dry. Its middle of weight lies off the middle of its shape, as the real one's does, so all water
+  runs to the north. An ice moon leaves the water that it was made of. A film of water runs downhill. A moon of rock turns the
+  sea where it falls into steam, and the steam goes cold and rains. A sea that is nearly full takes in only a part of an ice
+  moon, and water over 12,000 parcels sinks into the ground under it: the page says then that the sea is full. A world without
+  a sea does not show how fast a phone is, so ten steps of the water planet show it before.
+- **The ice moon** (`icemoon.js`) is a shell of ice 22 km thick on a sea 50 km deep round a core of 180 km. At its south pole,
+  where the real shell has 5 km or less, it has 17. A blow breaks the shell into plates about the nearest of a few points (§3,
+  item 9), the sea blows out where the ice is gone and dies down in seconds, and plates that lie still freeze together again,
+  but never one that a finger holds. What a thing fills is stopped up. The spray flies by the pull alone, up to 8,000 drops
+  that the page keeps for itself beside the kernel's parcels. Four cracks at the south pole lie as the real ones do and blow
+  all the time; the wand shuts them. The kernel makes one step for two of the page's, and the picture goes on between them.
+- **Throws.** A throw looks past what the last tap threw and flies beside it, so that a finger that taps fast throws no ball
+  into the last one. Five of a thing come down on the side that the player sees, fast enough to go off. The water tap pours at
+  14 cells/s on the Earth and on Mars. At the 30 of the small worlds a fifth of its water flew off into space.
+
+Chosen, and nobody's law: how many pieces fly and how fast; the 9.5 cells; how hard the jets blow and how soon they die; how
+fast plates heal; how fast water runs off a slope; the 42 cells/s that no water, steam or ice on Mars goes beyond; the share
+of a hit's energy that stays in the ground.
+
 ## 5. Done when
 
 P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 is `step_time8a.mjs` with its bar, and P10 is
@@ -423,11 +492,11 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 | P7 begun again | the scripts one after another on one instance, last first, after every call was made once with no world: the same records |
 | P8 refusals | what B5 refuses gives its number or stops the call, and leaves the state as it was; what B5 and B6 say does nothing, does nothing |
 | P9 the cost | a pool of 45,000 parcels with a boat, a raft, a ring and a duck in it takes 6 ms a step or less, on one core of this machine with nothing beside it |
-| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the fifteen dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it, a browser that is too old and a phone with no memory left among them; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console, and on the smallest screens no button lies on another. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame that is shut off from its own address |
+| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the twenty-seven dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The large worlds: their size, mass, pull and sunshine are the real ones', and a moon goes round in the time that the pull says; two moons pull each other and the planet as Newton's law does; the sea stands high under a heavy thing and on the far side; a hole is as wide as the law of craters says; a black hole falls through the Earth and back, with every parcel counted, and one in the hand goes where the finger goes; two moons that meet break, and one that comes down on a duck has hit the Earth; Mars stays dry by itself, takes the water of an ice moon, lets it run north and rains; the ice moon's shell breaks, blows, snows and heals, and its spray flies by the pull alone; ten seconds of "Five" with the largest ice moons bring Mars no more than twice what it has room for, and 21 seconds after the largest gold ball the ice moon's shell is whole again; the drawn globe lies round the ball once, and its ground is where the solids end. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it, a browser that is too old and a phone with no memory left among them; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console, the large worlds look like the real ones from over places that everybody knows, and on the smallest screens no button lies on another. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame that is shut off from its own address |
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
 test). They stand in `plants8a.json` with the test that convicts each. `plants8a_ref.mjs` puts twenty into the referee, and
-the page has 151 of its own, `smoke.mjs --plants`.
+the page has 285 of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 
@@ -437,10 +506,12 @@ the page has 151 of its own, `smoke.mjs --plants`.
 | the module against the referee over all scripts and eighty worlds of rough play | equal | equal to the bit | equal | the fragment is mended |
 | the module's size | 60 to 90 kB | none | 107,911 bytes | reported |
 | a step on a phone | nobody has read it. The research lead's own phone is the first | 16.7 ms | nobody has read it | the page runs slower than the clock and says at what share; the worlds with 8 parcels a cell are laid with 4 |
-| the dares | each met by the script on the referee | each met on the module | fifteen of fifteen | the dare's bar or its words are changed |
+| the dares | each met by the script on the referee | each met on the module | twenty-seven of twenty-seven | the dare's bar or its words are changed |
+| a step of each large world, on one core of this machine, against the water planet's, at rest and in play | nobody has read it | 1.25 of the water planet's | Mars with its sea 1.01 and 0.75, the ice moon 1.06 and 0.72, the Earth 1.21 in play. The Earth at rest 1.79, missed | fewer parcels, or one step for two of the page's. The Earth keeps its parcels: its step is 1.01 of the pool's, the dearest of the small worlds, and a phone that is too slow gets half the parcels |
 
 **What is not claimed.** That the pool's motion is real water's to a number not named in §2; that heat runs at its real pace;
-that the flow follows from the walk.
+that the flow follows from the walk; that a hole in a sea is as wide as one in rock; that Mars or Enceladus would do in a hit
+what the rules of B12 do.
 
 ## 7. Tasks
 
@@ -450,8 +521,8 @@ that the flow follows from the walk.
 4. The scripts, the pins, the gate, the step's timer. Done.
 5. The whole module: bits on every script and on eighty worlds of rough play; the cost. Done.
 6. The planted faults. Done.
-7. The page: four worlds, tray, tools, dares, picture, sound. Done, on the module.
+7. The page: seven worlds, tray, tools, dares, picture, sound. Done, on the module.
 8. The page's smoke test with its own planted faults. Done.
 9. The page on a phone, in the research lead's hand.
-10. The results, the register's two statements, `CAMPAIGNS.md`, `BUILD_MODE.md` §10, `PRIOR_ART.md` C117 to C128, the CI
+10. The results, the register's two statements, `CAMPAIGNS.md`, `BUILD_MODE.md` §10, `PRIOR_ART.md` C117 to C131, the CI
     blocks, in one batch; then a pull request on the research lead's word.

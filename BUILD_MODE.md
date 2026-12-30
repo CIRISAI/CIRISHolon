@@ -295,8 +295,8 @@ the water feels its froth, and a die lays each parcel a little off its place. Th
 432 records of 46 scripts and after every call of 420 steps, on two runs with every line equal; all heat and every
 parcel are counted, and 150 of 150 planted faults are caught. A pool of 45,000 parcels takes 2.67 ms a step on one
 core at rest, the median of five processes, against a bar of 6 ms, and 4.32 ms with fifteen red-hot balls in it. Its
-page is a phone game, `docs/water-game/`, with four worlds and fifteen dares that scripted fingers meet in the
-page's test. The flow is a declared model and no result of a walk. The register carries the two as
+page is a phone game, `docs/water-game/`, with seven worlds, the Earth, Mars and an ice moon among them, and
+twenty-seven dares that scripted fingers meet in the page's test. The flow is a declared model and no result of a walk. The register carries the two as
 `kernel.water_parcels` and `page.water_game`.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a

@@ -1,0 +1,2 @@
+G-TABLE: S 27 of 27, T 9 of 9, CA 81 of 81, CW 81 of 81, CR 81 of 81, CT 81 of 81, M 64 of 64, V 16 of 16; plants: the third pair's members exchanged (S true, T true), one sign turned under a WHOLE row (CA, CW, CR true; CT true), D1 within its bar under ROW-KILL gives ROW-CONTROL (true)
+G-TABLE GREEN; plant CONVICTED

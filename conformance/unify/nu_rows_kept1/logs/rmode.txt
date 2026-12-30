@@ -1,0 +1,2 @@
+G-MODE-S: 14 starts, largest eigen residual 2.483e-16 against 1.421e-14; plant (the frame's band at thirdWith) 2.041e-1
+G-MODE-S GREEN; plant CONVICTED

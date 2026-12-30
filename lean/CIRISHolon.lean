@@ -193,6 +193,9 @@ import CIRISHolon.PeriodsExclusion
 import CIRISHolon.PeriodsEveryL
 import CIRISHolon.PeriodsCount
 import CIRISHolon.GaloisDrive
+import CIRISHolon.SpeedEveryList
+import CIRISHolon.PalindromeCJWW
+import CIRISHolon.ShearedCone
 import CIRISHolon.WalkCurrent
 import CIRISHolon.Bodies
 import CIRISHolon.Third

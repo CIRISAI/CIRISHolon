@@ -1,3 +1,4 @@
+import CIRISHolon.MatrixProduct
 import CIRISHolon.Object
 import CIRISHolon.Carrier
 import CIRISHolon.Tiers

@@ -192,6 +192,7 @@ import CIRISHolon.BeatNodesComplete
 import CIRISHolon.PeriodsExclusion
 import CIRISHolon.PeriodsEveryL
 import CIRISHolon.PeriodsCount
+import CIRISHolon.GaloisDrive
 import CIRISHolon.WalkCurrent
 import CIRISHolon.Bodies
 import CIRISHolon.Third

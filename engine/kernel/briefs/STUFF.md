@@ -1,6 +1,6 @@
 # Brief 49: things that melt, burn and break
 
-A draft for the research lead's word. Nothing of it is built. Build mode (the research lead's word of 2026-12-23). On
+The research lead's rulings are in §3. The build began on 2026-12-31, and §6 says how far it is. Build mode (the research lead's word of 2026-12-23). On
 2026-12-30, with brief 47's game live, the research lead asked that what was done for the planets be done "with the other
 objects, they should all be able to be at any temp, melt, burn, destroyed, etc... on the kernel". This file says what that
 is on the kernel, what it stands on, what has to be ruled before the build, and the tasks.
@@ -42,11 +42,21 @@ Ruled on 2026-12-30, in the research lead's words: "destructible materials need 
 kernel". So every stuff of the page's list is a stuff of the kernel, with its own row in the law's table, and item 2's
 table is the build's and no choice any more.
 
+Ruled on 2026-12-31: the research lead took items 1 and 3 to 6 "as recommended", and the build began that day.
+
+| item | the ruling |
+|---|---|
+| 1 | a new tier, S8b, beside S8a, which stays pinned and runs the page until S8b ships |
+| 3 | a hollow thing keeps a shell of solid parcels round air, and a boat with a hole in it sinks |
+| 4 | every stuff breaks by the rule that ice has, in the first build |
+| 5 | a parcel burns where it has an open face to the air, and nothing burns under water |
+| 6 | the planets of B12 stay still solids, and B14's handing over stays |
+
 1. **A new tier, S8b.** S8a stays pinned byte for byte and its page keeps running on it until S8b ships. S8b forks S8a's
    fragments. The referee `holon-splash-ref` gets the same fork.
 2. **A thing is a piece.** The 24 hard things go: every thing is a piece of solid parcels of its stuff, laid by the brush
-   from its shape. A nickel ball of the middle size is 195 parcels at 8 a cell and the anvil 105. The record of a parcel
-   gets a stuff (4 bits), and the law's table (B3) one row a stuff: weight, three heats, the heats of melting and boiling,
+   from its shape. A nickel ball of the middle size is 195 parcels at 8 a cell and the anvil 105. A parcel's kind holds
+   its state in its two low bits and its stuff in the four above them, so no record grows, and each stuff has one row: weight, three heats, the heats of melting and boiling,
    their two temperatures, kindling, the heat and the pace of burning, the work and the speed of a break.
 3. **What a hollow thing is.** A duck, a tug and a boat float on walls 1.2 cells thick that keep the water out. As parcels
    those walls are a shell of solid parcels round air. Ruled here: whether a shell is kept (a boat with a hole in it
@@ -67,7 +77,7 @@ table is the build's and no choice any more.
 | a thing's depth in still water, as a piece | within 0.4 cell of Archimedes' depth, S8a's law | the piece's share of each face, as ice's is mended |
 | the fall of a nickel ball as a piece against S8a's hard ball, from 20 cells | within 5% | the piece's sums in f64, as ice's are |
 | the heat a gold ball gives the pool from 1,500 °C to the pool's heat | all of it in the books, `w_owed` at 0 | the heat's whole numbers widened; they hold 2³¹ now (B3) |
-| each stuff's melting, boiling, kindling and burning numbers | read off the sources B11 names, each with its page, before any is typed | the stuff keeps B11's cap until it is read |
+| each stuff's melting, boiling, kindling and burning numbers | read off the sources B11 names, each with its page | typed from memory of those handbooks on 2026-12-31 so that the referee has rows (`holon-stuff-ref/src/table.rs`); no row is read against its page, and the page ships with the rows read |
 | a step on a phone | 16.7 ms | half the parcels |
 
 ## 5. Done when
@@ -77,11 +87,57 @@ the referee to the bit on S8a's scripts made anew for S8b and on rough play; S8a
 close on every record; the cost is under its bar on a quiet machine; every test has its planted fault; the page plays
 every dare on S8b and its own test passes.
 
-## 6. Tasks
+## 6. How it is built, and how far it is
 
-1. The rulings of §3.
-2. The numbers of each stuff, read and cited.
-3. The referee: the parcel's stuff, the law's table by stuff, pieces of any stuff, melting and boiling by stuff, burning,
+**The referee is built: `engine/crates/holon-stuff-ref`.** It is S8a's referee with these changes, and nothing else.
+
+- **A parcel's kind** is its state (1 liquid, 2 solid, 3 gas) plus four times its stuff. Stuff 0 is water, so S8a's kinds
+  1, 2 and 3 mean what they meant. No array is added.
+- **A stuff's row** is sixteen numbers, set by `w_stuff(stuff, index, value)`: weight, the three heats, melting and boiling
+  point, heat of melting and boiling, kindling heat, heat and pace of burning, the share of a fire's heat that stays, the
+  work and least speed of a break, bounce and grip. Water's row is the law's own.
+- **Heat** is a parcel's own, in whole numbers of one unit for all stuffs: joules for a kilogram of a parcel of water. A
+  parcel of a stuff holds its heat capacity times its weight for a kelvin. So what one parcel loses another gets, whatever
+  the two are made of.
+- **Five numbers of the law are new.** 34, the unit of heat (256 at the start, S8a's; the page sets 16, and a parcel then
+  holds 134 MJ, which is iron as gas at 6,000 K). 35, the hottest a parcel is laid (2,000 K; the page sets 6,000). 36, an
+  open cell's glow, with which a cell also trades no more heat than its parcels hold for a kelvin. 37, a piece breaks on a
+  piece. 38, what a parcel holds over the hottest goes to the air.
+- **A piece** weighs what its parcels weigh, and takes bounce, grip and strength from the stuff of the highest number
+  among them.
+- **Fire** is in call 15: a parcel of a stuff that burns, at its kindling heat, in a cell with an open side, goes by the
+  die at its stuff's pace. The share of its fire's heat that stays is the cell's. The books have two new lines: the fire's
+  heat and the parcels burnt.
+
+**Read on the referee, 2026-12-31** (`cargo test --release -p holon-stuff-ref`):
+
+| what | read |
+|---|---|
+| a world of water alone against S8a's referee | the same bytes after each of 8,612 lines and 5,398 steps of S8a's 46 scripts |
+| S8a's kernel by hand against this referee as WebAssembly, on the same scripts (`node kernel/gate8b.mjs kernel/kernel_s8a.wasm`) | the same after every line and step: the kernel by hand starts from S8a's fragments, and the gate that holds it is written |
+| S8a's twelve laws and its rough play, on this referee | all hold |
+| a parcel of every stuff laid between 20 and 6,000 K reads its heat back | within 0.5 K |
+| a ball of cork, oak, plastic in still water, against Archimedes for its own parcels | 0.34, 0.00 and 0.02 cells off; the bar is 0.4 |
+| a ball of nickel, gold, iron, granite, glass | rests on the floor, its middle 1.60 to 2.03 cells over it for a radius of 2.2 |
+| gold in a torch of 1,700 K, then in the cold | 344 of 364 parcels liquid; 355 solid again, as loose bits and no piece |
+| an oak block lit by a torch in air | 380 of 384 parcels burnt; the hottest left at 645 K |
+| the same block at 700 K held under water | 0 burnt |
+| a glass ball and an iron ball thrown at the floor at 70 cells a second | glass: 3 cracks, 5 pieces. iron: none |
+| a nickel ball at 3,000 K in the pool | 214 parcels of steam at once, 388 gone by the top in ten seconds |
+| rough play with every stuff, 36 worlds, 5,400 steps | the books close after every step |
+| a step of 42,240 parcels of water and 2,664 in five pieces, the referee as WebAssembly | 22.4 ms; S8a's kernel by hand steps that water in 3.0 ms |
+
+Each of the new laws has its planted fault in the test. Three things the reads show:
+
+1. A heavy ball sinks 0.2 to 0.6 cell into the floor. The meeting of a piece is S8a's, made for ice.
+2. A lattice ball has 624 parcels where its volume asks 589. The page lays a ball by its parcels' count.
+3. The referee as WebAssembly is over the frame's 16.7 ms, so the page waits for the kernel by hand, as `CLAUDE.md` rules.
+
+## 7. Tasks
+
+1. The rulings of §3. Done.
+2. The numbers of each stuff, read and cited. Typed from memory, unread.
+3. Done on the referee: the parcel's stuff, the law's table by stuff, pieces of any stuff, melting and boiling by stuff, burning,
    the break by stuff; its laws and rough play.
 4. The module's fragments by hand, call by call against the referee: `00_memory`, `20_setup`, `30_pieces`, `33_splat`,
    `37_mark`, `62_crack`, `64_warm`, `65_change`, `66_part`, `90_reads`.

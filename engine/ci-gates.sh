@@ -1054,6 +1054,16 @@ cargo test -q --release -p holon-splash-ref 2>/dev/null >/dev/null \
   && ok "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted" \
   || no "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted"
 
+# holon-stuff-ref: the referee of kernel tier S8b (kernel/briefs/STUFF.md), S8a with a stuff under every parcel. ZERO
+# dependencies; its tests read S8a's referee beside it. RELEASE: a world of water alone is held to S8a's bytes.
+n_htr=$(cargo test -q --release -p holon-stuff-ref -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_htr:-0}" -gt 0 ] \
+  && ok "holon-stuff-ref reaches $n_htr tests" \
+  || no "holon-stuff-ref reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q --release -p holon-stuff-ref 2>/dev/null >/dev/null \
+  && ok "holon-stuff-ref: water alone gives S8a's bytes on its 46 scripts, and a piece of any stuff floats or sinks by its weight, melts and sets, burns in air and not under water, breaks, and leaves no heat owed" \
+  || no "holon-stuff-ref: water alone gives S8a's bytes on its 46 scripts, and a piece of any stuff floats or sinks by its weight, melts and sets, burns in air and not under water, breaks, and leaves no heat owed"
+
 # S8a (2026-12-29, build mode; kernel/briefs/SPLASH.md): the splash. Water at the size of a pool, as parcels on a grid of
 # cells 10 cm wide, with things that float, ice that breaks and melts, heat at one spot, a spout and a drain, and waves
 # that curl over. A build, with no stake (kernel/S8A_RESULTS.md; standard/registry/kernel.water_parcels.json). pin8a

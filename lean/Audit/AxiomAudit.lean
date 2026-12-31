@@ -1007,6 +1007,12 @@ assert_no_sorry CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
 assert_standard_axioms CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
 assert_no_sorry CIRISHolon.ReaderBit.reader_bit_in_mode
 assert_standard_axioms CIRISHolon.ReaderBit.reader_bit_in_mode
+assert_no_sorry CIRISHolon.ReaderBit.theHops_weights
+assert_standard_axioms CIRISHolon.ReaderBit.theHops_weights
+assert_no_sorry CIRISHolon.ReaderBit.hop_leaves_site
+assert_standard_axioms CIRISHolon.ReaderBit.hop_leaves_site
+assert_no_sorry CIRISHolon.ReaderBit.beat_hop_leaves_site
+assert_standard_axioms CIRISHolon.ReaderBit.beat_hop_leaves_site
 -- Colour's axis and its reverse (conformance/unify/A9B_ENCOUNTER1_STAKE.md section 12, QC): one walker, the pair and
 -- the pairs' reading at three are the same on the line reversed; the set's reading is its own angle reversed.
 assert_no_sorry CIRISHolon.AxisSign.blind_is_count_and_pairs

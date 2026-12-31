@@ -21,15 +21,21 @@ answers it for two walkers of the kind that an exchange multiplies by its sign, 
 4. `capWithoutBit_kept_at_zero`: at the angle of no read the state stays as it is and the cap of reading (b) stands, so
    3 asks for the angle's sine.
 5. `reader_bit_in_mode`: at ENCOUNTER-1's angle `π/60`, all of it at once.
+6. `beat_hop_leaves_site`: EVERY HOP OF THE BEAT MOVES THE WALKER OFF ITS SITE (`hop_leaves_site`; `theHops_weights`:
+   no hop's weight is a multiple of three). So a reader bit that stays at a site takes no two of a walker's reads in a
+   row. The read's reader is one reader, kept across the beat and turned at every hop (`ReadStack.lean`): it takes all
+   fifteen.
 
 So with a reader bit of each walker's own, the cap of reading (b) is no sector of the walk: a read leaves it. Reading
 (b)'s count, at most two of one word on a site, is what the kind gives with the reader bit at the site
-(`LinkCrew.most_two_on_a_site`). Q1 is the question of the reader's place, and no choice beside it.
+(`LinkCrew.most_two_on_a_site`). Q1 is the question of the reader's place, and no choice beside it. By 6, of the two
+places `LinkCrew` counts, the walker's own and the site's, a reader turned at every hop has the walker's own.
 
 ## WHAT THIS DOES NOT GIVE
 
-* The reader's place. With one bit at every site the count is reading (b)'s. That each walker has its own is
-  ENCOUNTER-1's model; whether it is the walk's is that stake's QA, the research lead's.
+* That ENCOUNTER-1's read is the read's forced reader. 6 places a reader turned at every hop with the walker; whether
+  the stake's read is that reader is its QA, the research lead's. With one bit at every site the count is reading
+  (b)'s.
 * The kind. Nothing here chooses between the sign and no sign.
 * A whole step of the beat. 3 is one read at one site; that the hop, the meeting and the read together leave reading
   (b)'s cap is not stated.
@@ -248,6 +254,40 @@ theorem reader_bit_in_mode :
     (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hlt⟩).ne'
   exact ⟨upDown_signKind, upDown_capWithoutBit, hk, signKind_capWithBit _ hk, capWithoutBit_not_kept _ hs hc⟩
 
+/-! ## 6. The walker leaves its site at every hop -/
+
+/-- No hop of the beat has a weight that is a multiple of three. -/
+theorem theHops_weights : ∀ s ∈ theHops, ((s.2 : ℕ) : ZMod 3) ≠ 0 := by
+  decide
+
+/-- **A hop moves the walker off its site**: between a mode and a mode at the same site the hop has no entry. -/
+theorem hop_leaves_site (a : Fin 3) (w : ℕ) (hw : (w : ZMod 3) ≠ 0) (p q : Mode) (h : p.1 = q.1) :
+    hop a w p q = 0 := by
+  simp only [hop]
+  refine Finset.sum_eq_zero (fun b _ => ?_)
+  rw [ite_eq_right_iff]
+  intro hp
+  exfalso
+  rw [h, shiftBy] at hp
+  have h0 : q.1 + 0 = q.1 + Pi.single a (if b then (w : ZMod 3) else -(w : ZMod 3)) := by
+    rw [add_zero]; exact hp
+  have hd := congrFun (add_left_cancel h0) a
+  rw [Pi.single_eq_same] at hd
+  cases b
+  · exact hw (neg_eq_zero.mp (by simpa using hd.symm))
+  · exact hw (by simpa using hd.symm)
+
+/-- **Every hop of the beat moves the walker off its site.** A reader bit that stays at a site takes no two of a
+    walker's reads in a row. -/
+theorem beat_hop_leaves_site (s : Fin 3 × ℕ) (hs : s ∈ theHops) (p q : Mode) (h : p.1 = q.1) :
+    hop s.1 s.2 p q = 0 :=
+  hop_leaves_site s.1 s.2 (theHops_weights s hs) p q h
+
+/- PLANTED FALSE (must fail): a hop of weight three claimed to move the walker off its site.
+theorem hop_leaves_site_planted (a : Fin 3) (p q : Mode) (h : p.1 = q.1) : hop a 3 p q = 0 :=
+  hop_leaves_site a 3 (by decide) p q h
+-/
+
 end
 
 end CIRISHolon.ReaderBit
@@ -257,3 +297,4 @@ end CIRISHolon.ReaderBit
 #print axioms CIRISHolon.ReaderBit.both_signKind
 #print axioms CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
 #print axioms CIRISHolon.ReaderBit.signKind_capWithBit
+#print axioms CIRISHolon.ReaderBit.beat_hop_leaves_site

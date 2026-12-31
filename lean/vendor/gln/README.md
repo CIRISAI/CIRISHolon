@@ -52,3 +52,10 @@ They keep gln's module names and namespaces, so none of them is in the `CIRISHol
 what it imports, so a `CIRISHolon` theorem that uses `reachable_eq_of_rank` is audited through these files.
 On Lean 4.37.1, `#print axioms Science.QuantumControl.reachable_eq_of_rank` gives `propext`, `Classical.choice`
 and `Quot.sound`.
+
+## What uses it
+
+`CIRISHolon/ReachGroups.lean` applies `reachable_eq_of_rank` to the special unitary group on every finite, nonempty
+index type (`reachable_eq_SU`). `CIRISHolon/Reach.lean` draws from it what the walk's frames reach: `reach_one`, all of
+`SU(2)` for one thing, and `reach_two`, all of `SU(4)` for two in contact. The audit pins `reachable_eq_of_rank` by
+name beside them.

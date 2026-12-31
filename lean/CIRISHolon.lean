@@ -242,6 +242,13 @@ import CIRISHolon.EncounterCurrent
 import CIRISHolon.FreshEncounter
 import CIRISHolon.EncounterOwed
 import CIRISHolon.FusionBooks
+import CIRISHolon.ReachFrames
+import CIRISHolon.ReachPrograms
+import CIRISHolon.ReachOrder
+import CIRISHolon.ReachClosure
+import CIRISHolon.ReachBrackets
+import CIRISHolon.ReachGroups
+import CIRISHolon.Reach
 import CIRISHolon.LinkCrew
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead

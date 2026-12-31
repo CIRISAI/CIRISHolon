@@ -71,7 +71,7 @@ export const STUFF_NAMES = Object.keys(STUFFS);
 // to 6,000 K; an open cell glows; pieces break on pieces; and no parcel is hotter than it is laid. Numbers 34 to 38 of the law.
 export const STUFF_LAW = [[34, 16], [35, 6000], [36, 8e-9], [37, 1], [38, 1]];
 /// Whether a thing can change in a world: the world has the stuffs' rows (one with a floor has, one as large as a planet has not), and the thing is of one of them.
-export const alive = (world, kind) => !world.pull && !kind.fixed && !kind.eats && !kind.crumb && kind.of in STUFFS;
+export const stuffed = world => !!world.stuffs || !world.pull, alive = (world, kind) => stuffed(world) && !kind.fixed && !kind.eats && !kind.crumb && kind.of in STUFFS;
 /// The heat (K) at which a thing of this stuff is no hard thing any more: it melts, or it takes fire.
 export const changes = of => { const r = STUFFS[of]; return r ? Math.min(r[4], r[8] || Infinity) : Infinity; };
 // the hottest a thing is thrown where the kernel has its stuff's row, in Celsius

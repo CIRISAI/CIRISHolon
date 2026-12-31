@@ -19,6 +19,7 @@
 //         63 glass breaks at a blow and nothing of it is lost; no piece of it counts as ice.
 //         64 the picture: no parcel of another stuff is a drop; each is a bit at its place or part of a thing drawn whole.
 //         65 a finger takes a whole glass ball through the water.
+//         67 the water planet's core, island and grass are parcels that stand fast, are drawn whole, and burn, break and melt.
 // planet, earth, mars, icemoon, garden, pool, breaker
 //          4 the world is laid whole, with real water and with the kernel's own, for a quick phone and for a slow one; it
 //            stands for a second: nothing lost, broken or adrift, and no heat owed.
@@ -61,6 +62,7 @@
 //            eye that steps back, and a finger that catches a moon in its flight.
 // glass   16 a real browser, where there is one, draws every world and has nothing to say on its console.
 //         66 bits in the picture: liquid gold glows, cold gold is yellow, and the water without them is blue.
+//         68 the water planet's ground in the picture: whole it is the solid it was, broken it is its parcels, and gone it is not drawn.
 //         17 on the smallest screens no button lies on another, and large letters stay in their button.
 //         26 the land that the sea meets lies where the map of the Earth shows land.
 //         27 the large worlds look like the real ones from over places that everybody knows.
@@ -212,6 +214,28 @@ async function things() {
     else { const eye = [24, 20, 60], d = (() => { const v = x.map((c, a) => c - eye[a]), l = Math.hypot(...v); return v.map(c => c / l); })(), h = s.pick(eye, d, 0.75), did = s.press(eye, d, 'throw'); if (h.what !== 'thing' || h.b !== b || did !== 'grab') off.push(`a finger on it meets ${h.what} and does ${did}`);
       const to = [14, 12, 9], e = (() => { const v = to.map((c, a) => c - eye[a]), l = Math.hypot(...v); return v.map(c => c / l); })(); s.move(eye, e); go(180); const p = s.things.get(b)?.p; s.release(); if (!p || Math.hypot(p[0] - 14, p[1] - 12) > 3 || !s.things.get(b)?.piece) off.push(`the hand takes it to ${p?.map(c => c.toFixed(1))}`); }
     line(!off.length, `65 a whole glass ball on the floor of the pool is met by a finger as a thing, through the water, is taken, and follows the hand across the pool${and(off)}`);
+  }
+  if (asks(67)) {
+    // the water planet's ground: its core, its island and its grass are parcels of granite and of cork that stand fast, and they melt, burn and break
+    const off = [], eye = [28, -40, 60], way = p => { const d = p.map((c, a) => c - eye[a]), l = Math.hypot(...d); return d.map(c => c / l); }, on = g => s.I[96 * g.label + 56] ? s.I[96 * g.label + 60] : 0, says = () => s.grounds.map(g => `${g.gone ? 'broken' : 'whole'}${g.loose ? ' and loose' : ''} with ${on(g)} of ${g.n}`).join(', ');
+    const deep = r => { let n = 0; for (let i = 0; i < k.w_num(0); i++) if (s.pk[i] < 4 && Math.hypot(s.px[4 * i] - 28, s.px[4 * i + 1] - 28, s.px[4 * i + 2] - 28) < r) n++; return n; }, strays = g => { let far = 0; const at = s.world.still[g.at]; for (let i = 0; i < k.w_num(0); i++) if (s.pl[i] === g.label && s.pk[i] > 3) far = Math.max(far, Math.hypot(s.px[4 * i] - at.a[0], s.px[4 * i + 1] - at.a[1], s.px[4 * i + 2] - at.a[2]) - (at.b ? Math.hypot(...at.b) + at.r : at.r)); return far; };
+    s.begin('planet'); const [core, isle, grass] = s.grounds, laid = s.grounds.length === 3 && s.unit === 16 && core.n > 1400 && isle.n > 1300 && grass.n > 400 && count('granite')[3] === core.n + isle.n && count('cork')[3] === grass.n; if (!laid) off.push(`the ground is laid as ${says() || 'no parcels'}`);
+    if (laid) {
+      s.bits(); const out = new Uint16Array(4 * 98304), drops = s.parcels_into(out); if (s.nbits || s.bits_list().length || s.news().gone.length || drops !== k.w_num(0) - core.n - isle.n - grass.n) off.push(`whole ground is drawn as ${s.nbits} bits, and ${drops} drops are told`);
+      go(300); const moved = Math.max(...s.grounds.map(strays)); if (s.grounds.some(g => g.gone || g.loose || on(g) !== g.n) || moved > 0.05 || Number(s.books[9]) || deep(1.5) > 60 || owed()) off.push(`after 5 s the ground is ${says()}, a parcel of it ${moved.toFixed(2)} cells outside its shape, ${deep(1.5)} parcels of water at the core's middle, heat owed ${owed()}`);
+      { s.back = 0.01; const m = s.parcels_into(out); let astray = 0, j = 0; for (let i = 0; i < k.w_num(0) && j < m; i++) { if (s.pk[i] > 3) continue; for (let a = 0; a < 3; a++) if (out[4 * j + a] !== ((s.eyes[4 * i + a] - s.pv[4 * i + a] * 5.12) & 0xffff)) astray++; j++; } s.back = 0; if (astray) off.push(`${astray} places of drops are not set back by their own speed`); }
+      const h = s.pick(eye, way([28, 28, 41])); if (h.what !== 'ice' || h.b !== grass.label) off.push(`a finger on the grass meets ${h.what} ${h.b}`);
+      // the torch on the grass: cork burns
+      s.press(eye, way([28, 28, 41.4]), 'torch'); go(300); s.release(); const burnt = Number(s.books[11]), list = s.bits_list().length / PER_BIT; if (!(burnt > 60) || !grass.gone || core.gone || !s.news().gone.includes(2) || s.news().gone.includes(0) || list < all('cork') || all('granite') !== core.n + isle.n) off.push(`5 s of the torch on the grass: ${burnt} parcels of cork burnt, the ground is ${says()}, ${list} bits are drawn`);
+      // three large balls of nickel at 3,000 °C at the island: what is left of the island is loose
+      s.begin('planet'); go(60); for (let i = 0; i < 3; i++) { s.throw(eye, way([28, 28, 39]), 'nickel', { size: 2, heat: 3273, power: 0.3 }); go(240); } const [, i2] = s.grounds, left = on(i2); if (!i2.gone || !i2.loose || !(left < 0.5 * i2.n) || s.grounds[0].gone || s.grounds[0].loose) off.push(`three hot balls at the island leave the ground ${says()}`);
+      if (s.grounds.some(g => !g.loose && on(g) < 0.5 * g.n)) off.push(`ground of which less than half is there stands fast: ${says()}`);
+      // three large cold balls, as hard as a finger throws: the island breaks
+      s.begin('planet'); go(60); for (let i = 0; i < 3; i++) { s.throw(eye, way([28, 28, 38]), 'nickel', { size: 2, power: 1 }); go(180); } const cracks = Number(s.books[9]), hit = s.pick(eye, way([28, 28, 39])); if (!cracks || on(s.grounds[1]) > 0.2 * isle.n || !s.grounds[1].gone || s.grounds[0].gone) off.push(`three hard throws at the island: ${cracks} cracks, the ground is ${says()}`); if (hit.what === 'still') off.push('a finger meets the island where no island is');
+      // five at the core: it is gone
+      s.begin('planet'); go(60); for (let i = 0; i < 5; i++) { s.throw(eye, way([28, 28, 28]), 'nickel', { size: 2, heat: 3273, power: 0.6 }); go(300); } go(300); const c = s.grounds[0]; if (!c.gone || !c.loose || on(c) > 0.2 * c.n || owed()) off.push(`five hot balls at the middle leave the core ${says()}, heat owed ${owed()}`);
+      line(!off.length, `67 the water planet's core, island and grass are ${core.n}, ${isle.n} and ${grass.n} parcels of granite and of cork that stand fast and are drawn whole; the torch burns ${burnt} parcels of the grass in 5 s, three hard throws break the island with ${cracks} cracks, and five balls at 3,000 °C leave ${on(c)} parcels of the core${and(off)}`);
+    } else line(false, `67 the water planet's ground${and(off)}`);
   }
 }
 
@@ -530,6 +554,14 @@ async function glass() {
       begin(); s.lay(KINDS.find(t => t.id === 'gold'), 0.8, [24, 20, 18], [0, 0, 98 / 60], 293); s.step(); got.cold = shot(); got.loose = s.nbits; return got; }); await p.close();
       const [R, G, B] = [0, 1, 2].map(l => name => got[name][l]), rules = { 'water is blue from above': B('water') > 1.2 * R('water'), 'liquid gold glows': R('gold') > 235 && G('gold') > 150 && B('gold') < 0.8 * R('gold') && got.bits > 50, 'loose bits of cold gold are yellow, and do not glow': got.loose > 5 && R('cold') > 1.5 * B('cold') && R('cold') > G('cold') && G('cold') > 1.2 * B('cold') && G('cold') < 0.9 * G('gold') }, not = Object.keys(rules).filter(k => !rules[k]);
       line(!not.length, `66 bits in the picture: ${Object.keys(rules).join('; ')}${and(not.map(k => `it is not so that ${k}: ${JSON.stringify(got)}`))}`); }
+    if (asks(68)) { const p = await b.newPage(); await p.goto(`http://127.0.0.1:${server.address().port}/maps/CREDITS.txt`); const got = await p.evaluate(async () => {
+      const [{ Side }, { Draw, look_at, lens }] = await Promise.all(['/side.js', '/draw.js'].map(f => import(f))), c = document.createElement('canvas'), W = c.width = c.height = 240, TAN = 0.42, s = new Side((await WebAssembly.instantiateStreaming(fetch('/kernel_s8b.wasm'), {})).instance.exports), d = new Draw(c), out = new Uint16Array(4 * 98304), got = {};
+      const eye = [30.2, 26, 62], V = look_at(eye, [30.2, 26, 40], [0, 1, 0]), view = { eye, V, P: lens(TAN, 1, 3, 300), iV: new Float32Array([V[0], V[4], V[8], 0, V[1], V[5], V[9], 0, V[2], V[6], V[10], 0, ...eye, 1]), tan: TAN, near: 3, far: 300 };
+      const shot = () => { s.bits(); const n = s.parcels_into(out), g = d.gl, q = new Uint8Array(4 * 25); d.frame(view, { drops: out, n, things: s.things_list().slice(), bits: s.nbits ? s.bits_list() : null, news: s.news(), fresh: true }, 0.02); g.readPixels(118, 118, 5, 5, g.RGBA, g.UNSIGNED_BYTE, q); return [0, 1, 2].map(l => q.reduce((m, v, i) => m + (i % 4 === l ? v : 0), 0) / 25); };
+      s.begin('planet'); s.world.now = s.parcels; d.world(s.world); for (let i = 0; i < 3; i++) s.step(); got.whole = shot(); got.none = s.nbits;
+      s.grounds[2].gone = true; got.cork = shot(); got.bits = s.nbits; for (let i = 0; i < s.k.w_num(0); i++) if (s.pl[i] === s.grounds[2].label) s.px[4 * i + 2] = 3; s.look(); got.bare = shot(); return got; }); await p.close();
+      const [R, G, B] = [0, 1, 2].map(l => name => got[name][l]), rules = { 'whole grass is drawn green, as the solid it was': G('whole') > 1.2 * R('whole') && G('whole') > 1.5 * B('whole') && got.none === 0, 'grass that has lost a parcel is drawn bit by bit, as cork': got.bits > 400 && R('cork') > G('cork') && G('cork') > B('cork'), 'where its parcels are gone no grass is drawn': !(G('bare') > 1.1 * R('bare')) }, not = Object.keys(rules).filter(k => !rules[k]);
+      line(!not.length, `68 the water planet's ground in the picture: ${Object.keys(rules).join('; ')}${and(not.map(k => `it is not so that ${k}: ${JSON.stringify(got)}`))}`); }
     // the soft planets as the camera sees them: at rest, drawn out by a tide, after a hit, and a black hole
     if (asks(40)) { const p = await b.newPage(); await p.goto(`http://127.0.0.1:${server.address().port}/maps/CREDITS.txt`); const got = await p.evaluate(async () => {
       const [{ Soft }, { Draw, look_at, lens }, { KINDS }] = await Promise.all(['/soft.js', '/draw.js', '/stuff.js'].map(f => import(f))), c = document.createElement('canvas'), W = c.width = c.height = 240, TAN = 0.42, s = new Soft((await WebAssembly.instantiateStreaming(fetch('/kernel_s8b.wasm'), {})).instance.exports), d = new Draw(c), out = new Uint16Array(4 * 98304), dots = new Uint8Array(4 * W * W), got = {}, add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), kind = id => KINDS.find(k => k.id === id), run = n => { for (let i = 0; i < n; i++) s.step(); };
@@ -587,7 +619,7 @@ async function world(id) {
     stand(); const was = see(); for (let i = 0; i < 1200; i++) side.step(); const now = see(), moved = now.high - was.high; line(now.n === was.n && Math.abs(moved) < 0.1 && now.most <= 2.5 * side.parcels, `13 ${id}: nobody touches it for twenty seconds: ${now.n - was.n} parcels more or less, the water's middle ${moved.toFixed(2)} cells from where it was, at most ${now.most} parcels in a cell where ${side.parcels} belong`);
   }
   if (asks(7)) { // with a wave under way, where places are crowded
-    wet(); side.wave(1); for (let i = 0; i < 40; i++) side.step(); const out = new Uint16Array(4 * 98304), all = side.parcels_into(out), n = Math.min(all, side.k.w_num(0)), raw = side.eyes, [nx, ny] = side.grid, there = new Map(), odd = []; let deep = 0, crowded = 0;
+    wet(); side.wave(1); for (let i = 0; i < 40; i++) side.step(); const out = new Uint16Array(4 * 98304), all = side.parcels_into(out), drops = [...Array(side.k.w_num(0)).keys()].filter(i => side.pk[i] < 4), n = Math.min(all, drops.length), raw = Uint16Array.from(drops.flatMap(i => [...side.eyes.subarray(4 * i, 4 * i + 4)])), [nx, ny] = side.grid, there = new Map(), odd = []; let deep = 0, crowded = 0;
     const cell = i => [0, 1, 2].map(a => raw[4 * i + a] >> 9), key = (c, ice) => (c[0] + nx * (c[1] + ny * c[2])) * 2 + ice, ice = i => raw[4 * i + 3] & 1, steam = i => (raw[4 * i + 3] & 3) === 2; for (let i = 0; i < n; i++) if (!steam(i)) { const q = key(cell(i), ice(i)); there.set(q, (there.get(q) || 0) + 1); }
     const full = (c, kind) => (!w.open && c[2] < 2) || (there.get(key(c, kind)) || 0) >= side.parcels / 2, near = [[0, 0, 0], ...[0, 1, 2].flatMap(a => [-2, -1, 1, 2].map(d => [0, 1, 2].map(b => a === b ? d : 0)))];
     for (let i = 0; i < n && odd.length < 3; i++) { const b = raw[4 * i + 3], c = cell(i), due = !steam(i) && near.every(d => full(c.map((v, a) => v + d[a]), ice(i))), want = due ? b | 0xf000 : b >= 0xf000 ? b - 0x1000 : b; deep += due; crowded += !due && b >= 0xf000; if (out[4 * i + 3] !== want || [0, 1, 2].some(a => out[4 * i + a] !== raw[4 * i + a])) odd.push(`parcel ${i} at ${c} is told as ${out[4 * i + 3] >> 12}, and ${want >> 12} is due`); }
@@ -716,7 +748,7 @@ async function world(id) {
     // five at once come from all sides of the little planet, and only from the side that is seen on a large one
     if (w.open) { const behind = i => { side.begin(id); for (let k = 0; k < i; k++) side.step(); side.hail('nickel', { d: way(at) }); return side.flying.filter(f => f.x.reduce((s, v, a) => s + (v - at[a]) * way(at)[a], 0) > 1).length; }, n = [0, 7, 14, 21].reduce((s, i) => s + behind(i), 0); is(w.rules ? n === 0 : n > 3, `of twenty balls ${n} come from behind`); }
     // what a world holds when it is laid
-    const holds = { planet: ['duck tug', 32510], earth: ['moon', 27637], mars: ['', 357], icemoon: ['', 35165], garden: ['carrot coal coal', 25513], pool: ['boat duck raft ring', 45632], breaker: ['duck ring', 37143] }[id]; side.begin(id); const has = [...side.things.values()].map(t => t.kind.id).sort().join(' '), n0 = side.k.w_num(0); is(has === holds[0] && n0 === holds[1], `it holds ${has} and ${n0} parcels, and not ${holds}`); is(!!w.wave === (id === 'pool' || id === 'breaker'), 'a wall that makes no wave');
+    const holds = { planet: ['duck tug', 35172], earth: ['moon', 27637], mars: ['', 357], icemoon: ['', 35165], garden: ['carrot coal coal', 25513], pool: ['boat duck raft ring', 45632], breaker: ['duck ring', 37143] }[id]; side.begin(id); const has = [...side.things.values()].map(t => t.kind.id).sort().join(' '), n0 = side.k.w_num(0); is(has === holds[0] && n0 === holds[1], `it holds ${has} and ${n0} parcels, and not ${holds}`); is(!!w.wave === (id === 'pool' || id === 'breaker'), 'a wall that makes no wave');
     try { if (id === 'planet') { const m = 96 * of('tug').b, up = of('tug').p.map((v, a) => v - w.pull.middle[a]), l = Math.hypot(...up); is([18, 22, 26].reduce((q, k, a) => q + side.F[m + k] * up[a] / l, 0) > 0.9, 'the tug does not float upright');
       stand(); const d = of('duck'), put = x => { for (let a = 0; a < 3; a++) { side.F[96 * d.b + a] = x[a]; side.F[96 * d.b + 4 + a] = 0; } go(100); }, top = [28, 28, w.pull.middle[2] + w.pull.radius + 4]; put(top); put([28, 60, 60]); put(top); is(side.now.isle > 0.5 && !side.done.has('isle'), `a duck that is twice on the island for a second and a half has ${side.now.isle.toFixed(2)} of the dare`); }
     // a throw is seen while it flies in, as hot as it was thrown, it is heard when it comes down, and what has left the world is gone
@@ -1144,6 +1176,16 @@ async function real() {
 
 // ---- the faults put in to see a line turn red
 const PLANTS = [
+  { name: 'the water planet keeps its ground as solids that nothing changes', file: 'worlds.js', from: "stuffs: true, still: [", to: "still: [", part: 'stuff', line: '67' },
+  { name: 'ground of a stuff is not kept fast', file: 'side.js', from: 'this.refill(); this.hold_ground();', to: 'this.refill();', part: 'stuff', line: '67' },
+  { name: 'ground stands fast when less than half of it is left', file: 'side.js', from: 'if (!this.I[m + 56] || this.I[m + 60] < 0.5 * g.n) {', to: 'if (!this.I[m + 56]) {', part: 'stuff', line: '67' },
+  { name: 'a finger meets ground that is parcels as the solid it was', file: 'side.js', from: ' || (p.of && this.grounds.length)) continue;', to: ') continue;', part: 'stuff', line: '67' },
+  { name: 'whole ground is drawn bit by bit as well', file: 'side.js', from: " || this.ground_of.get(pl[i])?.gone === false)) continue;", to: ")) continue;", part: 'stuff', line: '67' },
+  { name: 'ground that has lost a parcel is still told whole', file: 'side.js', from: 'if (sum[2 * g.label + 1] < g.n) g.gone = true; else whole++;', to: 'whole++;', part: 'stuff', line: '67' },
+  { name: 'beside other parcels a drop is not set back by its speed', file: 'side.js', from: 'out[o] = e[q] - pv[q] * b; out[o + 1] = e[q + 1] - pv[q + 1] * b; out[o + 2] = e[q + 2] - pv[q + 2] * b;', to: 'out[o] = e[q]; out[o + 1] = e[q + 1]; out[o + 2] = e[q + 2];', part: 'stuff', line: '67' },
+  { name: 'the grass is of granite', file: 'worlds.js', from: "look: 'grass', of: 'cork' }", to: "look: 'grass', of: 'granite' }", part: 'stuff', line: '67' },
+  { name: 'ground that is broken is still drawn as the solid it was', file: 'draw.js', from: 'if (gone.includes(at)) l.splice(from, to - from);', to: '', part: 'glass', line: '68' },
+  { name: 'whole ground is not drawn', file: 'draw.js', from: "const gone = state.news?.gone, list = gone?.length ?", to: "const gone = [0, 1, 2], list = gone?.length ?", part: 'glass', line: '68' },
   { name: 'on a planet a ball is thrown as hot as the slider says', file: 'game.js', from: 'alive(world, t) ? heat : Math.min(heat, top_of(t))', to: 'heat', part: 'page', line: '14' },
   { name: 'in the pool a ball is thrown no hotter than it stays hard', file: 'game.js', from: 'alive(world, t) ? heat : Math.min(heat, top_of(t))', to: 'Math.min(heat, top_of(t))', part: 'page', line: '14' },
   { name: 'the slider ends at 1,500 degrees', file: 'game.js', from: '[100, HOTTEST]', to: '[100, 1500]', part: 'page', line: '14' },

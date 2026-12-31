@@ -1,6 +1,6 @@
 // The game's side of the water: it holds the kernel, builds a world, does what fingers ask, steps, and says what there is
 // to see and hear. No page and no clock in here, so that a test can play it too. side-worker.js runs it beside the page.
-import { SHAPES, MEASURED, MATERIALS, KINDS, SIZES, WATERS, STUFFS, STUFF_NAMES, STUFF_LAW, changes, alive, figures } from './stuff.js';
+import { SHAPES, MEASURED, MATERIALS, KINDS, SIZES, WATERS, STUFFS, STUFF_NAMES, STUFF_LAW, changes, alive, stuffed, figures } from './stuff.js';
 import { WORLDS } from './worlds.js';
 
 export const STEP = 1 / 60, ICE0 = 25, LAST = 64;
@@ -27,13 +27,15 @@ export class Side {
     const w = this.world = WORLDS.find(w => w.id === id) || WORLDS[0], k = this.k; this.g = 1; this.rock = WORLDS.find(q => q.of === w.id) || null; this.handed = null; const [nx, ny, nz] = this.grid = w.grid; this.parcels = fine ? w.parcels : 4; this.count = (this.count || 0) + 1;
     if (!k.w_begin(nx, ny, nz, w.shut, this.parcels)) throw new Error('This world does not fit the kernel.'); this.water_is(water);
     // a world with a floor has the stuffs' rows: there a thing can melt, burn and break. A world as large as a planet keeps the law of water alone
-    this.unit = 256; this.stuffy = false; this.nbits = 0; this.ashes = 0; this.fire = null; this.lattices ??= new Map(); if (!w.pull) { this.unit = STUFF_LAW[0][1]; for (const [i, v] of STUFF_LAW) k.w_law(i, v); STUFF_NAMES.forEach((n, st) => STUFFS[n].forEach((v, i) => k.w_stuff(st + 1, i, v))); }
+    this.unit = 256; this.stuffy = false; this.nbits = 0; this.ashes = 0; this.fire = null; this.lattices ??= new Map(); if (stuffed(w)) { this.unit = STUFF_LAW[0][1]; for (const [i, v] of STUFF_LAW) k.w_law(i, v); STUFF_NAMES.forEach((n, st) => STUFFS[n].forEach((v, i) => k.w_stuff(st + 1, i, v))); }
     NAMES.forEach((n, s) => SHAPES[n].parts.forEach((p, i) => { const c = MEASURED[n].middle; k.w_part(s, i, p.b ? 1 : 0, p.a[0] - c[0], p.a[1] - c[1], p.a[2] - c[2], ...(p.b || [0, 0, 0]), p.r); }));
     if (w.pull) { this.down = null; k.w_pull(...w.pull.middle, w.pull.radius, w.pull.strength); } else { this.down = [0, 0, -98]; k.w_pull(0, 0, -98, 0, 0); }
-    this.air(w.air); for (const p of w.still) if (k.w_world(p.way ? 2 : p.b ? 1 : 0, ...p.a, ...(p.way || p.b || [0, 0, 0]), p.r || 0) < 0) throw new Error('This world has too many still solids.'); k.w_lay();
+    this.air(w.air); this.grounds = []; this.ground_of = new Map(); for (const p of w.still) if (!(p.of && this.unit !== 256) && k.w_world(p.way ? 2 : p.b ? 1 : 0, ...p.a, ...(p.way || p.b || [0, 0, 0]), p.r || 0) < 0) throw new Error('This world has too many still solids.'); k.w_lay();
     this.things = new Map(); this.order = []; this.label = ICE0 + 14; this.tool = null; this.grab = null; this.flying = []; this.back = 0; this.noises = []; this.wall = 0; this.waves = []; this.frame = 0; this.age = 0; this.dt = STEP; this.met = new Map();
     this.lost = 0; this.steam = 0; this.liquid = 0; this.quenched = 0; this.poured = 0; this.blows = 0; this.thrown = 0; this.done = new Set(); this.now = {}; this.marks = new Map(); this.tops = []; this.surge = -99; this.met_ground = new Set(); this.met_each = []; w.rules?.begin(this);
     if (w.wall) { const [x0, y0, , y1] = w.inside, at = this.home = x0 === 2 ? 2 : x0 + w.wall.thick + 0.1, high = w.shut === 16 ? w.wall.tall / 2 : nz; const b = k.w_thing(13, 1, 200, 1e4, 1e6, 1e6, 1e6, 1e6, 0.2, 0.2, at, (y0 + y1) / 2, w.shut === 16 ? 2 + high : nz / 2, 0, 0, 0); k.w_part(13, 0, 1, 0, 0, 0, w.wall.thick, w.shut === 16 ? (y1 - y0) / 2 - 0.1 : ny, high, 0.1); k.w_drive(b, 1, 0, 0, 0, 0, 0, 0); this.wall = b; }
+    // ground of a stuff: a still solid that is laid as a piece of solid parcels and stands fast. It is drawn as the solid it was until it has lost a parcel
+    w.still.forEach((p, at) => { if (!p.of || this.unit === 256) return; k.w_part(15, 0, p.b ? 1 : 0, ...p.a, ...(p.b || [0, 0, 0]), p.r); const label = k.w_free(), n = k.w_fill(ICE | (STUFF_NAMES.indexOf(p.of) + 1) << 2, label, w.air, 0); k.w_anchor(label, 1); const g = { label, n, at, gone: false }; this.grounds.push(g); this.ground_of.set(label, g); this.stuffy = true; });
     w.lay(this.builder()); this.begun = k.w_num(0); this.see(); this.look();
   }
   builder() {
@@ -103,8 +105,9 @@ export class Side {
     const n = this.k.w_num(0), { pk, pl, pt, px } = this, sum = this.sums ??= new Float64Array(2 * LAST); sum.fill(0); let list = this.bitsI ??= new Int32Array(4096), m = 0, hard = 0, hot = 0; const at = [0, 0, 0];
     for (let i = 0; i < n; i++) { const kd = pk[i]; if (kd < 4) continue; const l = pl[i], T = pt[i], row = ROWS[kd >> 2]; if ((kd & 3) === ICE && l) { hard++; sum[2 * l] += T; sum[2 * l + 1]++; } if (row && row[8] > 0 && T >= row[8] && (kd & 3) !== STEAM) { hot++; at[0] += px[4 * i]; at[1] += px[4 * i + 1]; at[2] += px[4 * i + 2]; }
       if (m === list.length) { const more = new Int32Array(2 * m); more.set(list); list = this.bitsI = more; } list[m++] = i; }
-    let whole = 0; for (const t of [...this.things.values()]) if (t.piece) { if (sum[2 * t.b + 1] < t.piece.n) this.lose(t.b); else { t.T = sum[2 * t.b] / t.piece.n; whole++; } }
-    if (whole) { let q = 0; for (let j = 0; j < m; j++) { const i = list[j]; if ((pk[i] & 3) === ICE && this.things.get(pl[i])?.piece) continue; list[q++] = i; } m = q; }
+    let whole = 0; for (const g of this.grounds) if (!g.gone) { if (sum[2 * g.label + 1] < g.n) g.gone = true; else whole++; }
+    for (const t of [...this.things.values()]) if (t.piece) { if (sum[2 * t.b + 1] < t.piece.n) this.lose(t.b); else { t.T = sum[2 * t.b] / t.piece.n; whole++; } }
+    if (whole) { let q = 0; for (let j = 0; j < m; j++) { const i = list[j]; if ((pk[i] & 3) === ICE && (this.things.get(pl[i])?.piece || this.ground_of.get(pl[i])?.gone === false)) continue; list[q++] = i; } m = q; }
     this.nbits = m; this.hard = hard; const burnt = Number(this.books[11]), now = burnt - this.ashes; this.ashes = burnt; this.fire = hot ? { n: hot, x: at.map(c => c / hot), now } : null; if (!m && !hard) this.stuffy = false;
   }
   /// The bits as plain numbers, PER_BIT each: place, heat (K), and stuff + 16 * state (1 liquid, 2 solid, 3 gas). What burns is told as hot as a flame.
@@ -124,7 +127,7 @@ export class Side {
     const n = this.k.w_num(0), { px, pk, pl, cc } = this, r2 = reach * reach, [nx, ny] = this.grid, lone = i => { const c = 4 * ((px[4 * i] | 0) + nx * ((px[4 * i + 1] | 0) + ny * (px[4 * i + 2] | 0))); return cc[c] < 0.3 * cc[c + 2]; };
     for (let i = 0; i < n; i++) { const kind = pk[i] & 3; if (kind === STEAM || (kind === ICE && pl[i] === not)) continue; const x = px[4 * i] - o[0], y = px[4 * i + 1] - o[1], z = px[4 * i + 2] - o[2], t = x * d[0] + y * d[1] + z * d[2]; if (t <= 0 || t - reach > best.t) continue; const e = x * x + y * y + z * z - t * t; if (e > r2) continue; const h = t - Math.sqrt(r2 - e); if (kind === ICE && pl[i]) { if (h < best.t) { const o = this.things.get(pl[i]); if (!o || typeof not !== 'function' || !not(o)) best = { t: h, what: o ? 'thing' : 'ice', b: pl[i] }; } } else if (h < wet.t && !lone(i)) wet.t = h; }
     // the near walls of a pool are not drawn, so a finger reaches past them
-    for (const p of this.world.still) { if (p.in && dot(d, p.in) > 0) continue; const h = ray_part(p, o, d); if (h < best.t) best = { t: h, what: 'still', b: 0 }; }
+    for (const p of this.world.still) { if (p.in && dot(d, p.in) > 0 || (p.of && this.grounds.length)) continue; const h = ray_part(p, o, d); if (h < best.t) best = { t: h, what: 'still', b: 0 }; }
     if (!this.world.open) { const io = this.inside(o, d); if (io && d[2] < 0) { const h = (2 - o[2]) / d[2]; if (h > 0 && h < best.t && h <= io[1] + 0.1) best = { t: h, what: 'ground', b: 0 }; } }
     if (wet.t < best.t && best.what !== 'thing' && !(deep && best.what === 'ice')) best = wet; if (best.what !== 'none') best.x = add(o, d, best.t); return best;
   }
@@ -207,8 +210,11 @@ export class Side {
     const at = this.world.refill, k = this.k; if (!at || this.tool?.name === 'sponge' || !(k.w_num(0) < this.begun - 40)) return;
     k.w_pour(Math.round(46 * this.dt / STEP), this.F[96 * this.wall] + at[0], at[1], at[2], 3, 0, 0, 0, Math.max(this.outside, 280));
   }
+  /// Ground of a stuff stands fast for as long as half of it is there. The kernel keeps a piece fast only on a floor, so the page says it at every step,
+  /// as it does for the ice of Mars. What is left of ground that has lost half its parcels is a loose piece like any other.
+  hold_ground() { for (const g of this.grounds) if (!g.loose) { const m = 96 * g.label; if (!this.I[m + 56] || this.I[m + 60] < 0.5 * g.n) { g.loose = true; this.k.w_anchor(g.label, 0); } else this.k.w_anchor(g.label, 1); } }
   part(dt) {
-    const k = this.k; this.dt = dt; this.pull_hand(); this.use_tool(); this.push_wall(); this.refill(); const own = this.world.rules; if (own) { this.see(); own.before(this, dt); } k.w_step(dt); this.frame++; this.age += dt; this.see(); this.read(); own?.after(this, dt); if (this.world.deck) this.joints(dt);
+    const k = this.k; this.dt = dt; this.pull_hand(); this.use_tool(); this.push_wall(); this.refill(); this.hold_ground(); const own = this.world.rules; if (own) { this.see(); own.before(this, dt); } k.w_step(dt); this.frame++; this.age += dt; this.see(); this.read(); own?.after(this, dt); if (this.world.deck) this.joints(dt);
   }
   // A hand holds a spot of a thing as a spring would, with the strength of a giant and no more. What it carries hangs over
   // the place the finger points at, and falls there when it is let go; over water it hangs low enough to swim. The place is
@@ -319,8 +325,8 @@ export class Side {
   /// is never a skin: it is marked, 15 for how full its place is, and the drawing leaves it out where it looks for skins. The
   /// kernel says 15 of a crowded place too, and that is made 14, so that the mark is this one's alone.
   parcels_into(out) {
-    let n = Math.min(this.look(), out.length >> 2); const [nx, ny, nz] = this.grid, row = 2 * nx, floor = row * ny, most = floor * nz, many = this.many?.length === most ? this.many.fill(0) : this.many = new Uint8Array(most), full = this.parcels >> 1; if (!this.stuffy) out.set(this.eyes.subarray(0, 4 * n)); else n = this.water_into(out, n);
-    if (this.back) for (let i = 0, { pv } = this, b = 512 * this.back; i < 4 * n; i += 4) { out[i] -= pv[i] * b; out[i + 1] -= pv[i + 1] * b; out[i + 2] -= pv[i + 2] * b; }
+    let n = Math.min(this.look(), out.length >> 2); const [nx, ny, nz] = this.grid, row = 2 * nx, floor = row * ny, most = floor * nz, many = this.many?.length === most ? this.many.fill(0) : this.many = new Uint8Array(most), full = this.parcels >> 1; const mixed = this.stuffy; if (!mixed) out.set(this.eyes.subarray(0, 4 * n)); else n = this.water_into(out, n);
+    if (this.back && !mixed) for (let i = 0, { pv } = this, b = 512 * this.back; i < 4 * n; i += 4) { out[i] -= pv[i] * b; out[i + 1] -= pv[i + 1] * b; out[i + 2] -= pv[i + 2] * b; }
     const place = i => 2 * ((out[i] >> 9) + nx * ((out[i + 1] >> 9) + ny * (out[i + 2] >> 9))) + (out[i + 3] & 1); if (!this.world.open) many.fill(99, 0, 2 * floor);
     for (let i = 0; i < 4 * n; i += 4) if ((out[i + 3] & 3) !== 2) many[place(i)]++;
     for (let i = 0, last = -1, deep = false; i < 4 * n; i += 4) {
@@ -330,7 +336,7 @@ export class Side {
     this.spray = this.world.rules?.picture ? n : undefined; return this.world.rules?.picture?.(this, out, n) ?? n; // what the rules add comes after the kernel's own
   }
   /// Where a world has parcels of other stuffs, the drops are the parcels of water alone: the picture draws the others one by one (`bits_list`).
-  water_into(out, n) { const e = this.eyes, pk = this.pk; let m = 0; for (let i = 0; i < n; i++) { if (pk[i] > 3) continue; const q = 4 * i, o = 4 * m++; out[o] = e[q]; out[o + 1] = e[q + 1]; out[o + 2] = e[q + 2]; out[o + 3] = e[q + 3]; } return m; }
+  water_into(out, n) { const e = this.eyes, { pk, pv } = this, b = 512 * this.back; let m = 0; for (let i = 0; i < n; i++) { if (pk[i] > 3) continue; const q = 4 * i, o = 4 * m++; out[o] = e[q] - pv[q] * b; out[o + 1] = e[q + 1] - pv[q + 1] * b; out[o + 2] = e[q + 2] - pv[q + 2] * b; out[o + 3] = e[q + 3]; } return m; }
   /// The things as plain numbers, FLOATS each: mover, kind, scale, place, turn, heat, wet, root, held.
   things_list() {
     const list = [...this.things.values()], out = new Float32Array(FLOATS * (list.length + this.flying.length)); let q = 0; const F = this.F;
@@ -338,7 +344,7 @@ export class Side {
     for (const f of this.flying) { if (!f.lead) continue; const u = 1 - Math.max(0, f.wait) / f.lead, x = f.from.map((v, a) => v + (f.x[a] - v) * u), i = KINDS.findIndex(t => t.id === f.id); out[q] = 0; out[q + 1] = i; out[q + 2] = f.scale; out.set(x, q + 3); out[q + 6] = 1; out[q + 10] = f.o.heat; q += FLOATS; }
     return out.subarray(0, q);
   }
-  news() { return { spray: this.spray, frame: this.frame, n: this.k.w_num(0), ice: this.k.w_num(8) - (this.stuffy ? this.hard : 0), bits: this.nbits, burnt: this.ashes, steam: this.steam, pieces: this.pieces(), white: this.white, water: this.liquid, thrown: this.thrown, fastest: this.k.w_num(15), rounds: this.k.w_num(12), things: this.things.size, dares: { ...this.now }, done: [...this.done], wall: this.wall ? this.F[96 * this.wall] : 0, tool: this.tool ? { name: this.tool.name, x: this.tool.x, spout: this.tool.spout, full: this.tool.full } : null, grab: this.grab ? this.grab.x : null, noises: this.noises.slice(0, 24), ...this.world.rules?.tell?.(this) }; }
+  news() { return { spray: this.spray, frame: this.frame, n: this.k.w_num(0), ice: this.k.w_num(8) - (this.stuffy ? this.hard : 0), bits: this.nbits, gone: this.grounds.filter(g => g.gone).map(g => g.at), burnt: this.ashes, steam: this.steam, pieces: this.pieces(), white: this.white, water: this.liquid, thrown: this.thrown, fastest: this.k.w_num(15), rounds: this.k.w_num(12), things: this.things.size, dares: { ...this.now }, done: [...this.done], wall: this.wall ? this.F[96 * this.wall] : 0, tool: this.tool ? { name: this.tool.name, x: this.tool.x, spout: this.tool.spout, full: this.tool.full } : null, grab: this.grab ? this.grab.x : null, noises: this.noises.slice(0, 24), ...this.world.rules?.tell?.(this) }; }
 }
 export const PER_THING = FLOATS; export { PER_BIT };
 const ROWS = [null, ...STUFF_NAMES.map(n => STUFFS[n])];

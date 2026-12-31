@@ -32,7 +32,7 @@ const MID = [28, 28, 28], SEA = 10.2, TOP = 40.6;
 const planet = {
   id: 'planet', name: 'Water planet', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: MID, radius: SEA, strength: 62 }, air: 293, soft: 0.85,
   view: { at: MID, wide: 14.5, tall: 15.5, turn: [0.35, 0.35], tilt: 0.42, near: 26, most: 120, free: true }, sky: 'space',
-  still: [{ ...ball(...MID, 3.6), look: 'core' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass' }],
+  stuffs: true, still: [{ ...ball(...MID, 3.6), look: 'core', of: 'granite' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle', of: 'granite' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass', of: 'cork' }], // the three are ground of a stuff: parcels that stand fast until they melt, burn or break
   first: 'nickel',
   lay(b) { b.water(290, ball(...MID, SEA)); b.thing('tug', [37.6, 20.4, 30.4], { size: 0.85, up: [0.76, -0.61, 0.2] }); b.thing('duck', [18.8, 20.6, 31.4], { size: 0.8, up: [-0.76, -0.6, 0.26] }); },
   dares: [

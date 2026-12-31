@@ -1,10 +1,10 @@
 // The page's side of the game: fingers, camera, tray, dares. The water runs in side-worker.js and is drawn by draw.js.
 import { WORLDS } from './worlds.js';
-import { TRAY, MOONS, KINDS, TOOLS, SIZES, MATERIALS } from './stuff.js';
+import { TRAY, MOONS, KINDS, TOOLS, SIZES, MATERIALS, HOTTEST, alive } from './stuff.js';
 import { Draw, look_at, lens } from './draw.js';
 import { Sound } from './sound.js';
 
-const $ = id => document.getElementById(id), KERNEL = new URL('./kernel_s8a.wasm', import.meta.url).href, TAN = 0.42, KELVIN = 273.15, still = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = id => document.getElementById(id), KERNEL = new URL('./kernel_s8b.wasm', import.meta.url).href, TAN = 0.42, KELVIN = 273.15, still = matchMedia('(prefers-reduced-motion: reduce)');
 const el = (tag, set = {}, ...inside) => { const e = Object.assign(document.createElement(tag), set); e.append(...inside); return e; };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -70,7 +70,7 @@ canvas.addEventListener('keydown', e => { const k = e.key; if (e.ctrlKey || e.me
 let bar = 0; const middle = () => { const r = canvas.getBoundingClientRect(); return ray(r.left + r.width / 2, r.top + (room.top + r.height - room.bottom) / 2); };
 canvas.addEventListener('keyup', e => { if (bar && (e.key === ' ' || e.key === 'Enter')) { if (tool === 'throw') fling(middle(), power_of(e.timeStamp - bar)); else tell({ do: 'release' }); bar = 0; } }); canvas.addEventListener('blur', () => { if (bar && tool !== 'throw') tell({ do: 'release' }); bar = 0; });
 
-const item = () => KINDS.find(t => t.id === hand), top_of = t => MATERIALS[t.of].top, hot_of = t => Math.min(heat, top_of(t));
+const item = () => KINDS.find(t => t.id === hand), top_of = t => MATERIALS[t.of].top, hot_of = t => alive(world, t) ? heat : Math.min(heat, top_of(t)); // where a thing can melt or burn, it is thrown as hot as the slider says
 function fling(r, power) { tell({ do: 'throw', ...r, id: hand, size, heat: hot_of(item()) + KELVIN, power: 0.2 + 0.8 * power }); sound.whoosh(power); learn('throw'); }
 
 // ---- the loop: the page keeps the time and asks for the steps that are due
@@ -118,7 +118,7 @@ function choose(kind) { if (kind.parts) tool = kind.id; else { tool = 'throw'; h
 for (const g of ['tools', 'tiles']) along_keys($(g), () => [...$('tools').children, ...$('tiles').children]);
 $('tiles').addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { $('tiles').scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 // the dial: from liquid nitrogen to white hot, with more room where people play
-const DIAL = [[0, -196], [16, -40], [30, 20], [42, 100], [60, 500], [80, 1000], [100, 1500]], along = (v, a, b) => { for (let i = 1; i < DIAL.length; i++) if (v <= DIAL[i][a] || i === DIAL.length - 1) { const p = DIAL[i - 1], q = DIAL[i]; return p[b] + (q[b] - p[b]) * (v - p[a]) / (q[a] - p[a]); } };
+const DIAL = [[0, -196], [16, -40], [30, 20], [42, 100], [58, 500], [74, 1000], [86, 1500], [100, HOTTEST]], along = (v, a, b) => { for (let i = 1; i < DIAL.length; i++) if (v <= DIAL[i][a] || i === DIAL.length - 1) { const p = DIAL[i - 1], q = DIAL[i]; return p[b] + (q[b] - p[b]) * (v - p[a]) / (q[a] - p[a]); } };
 const words = t => t < -180 ? 'like liquid nitrogen' : t < -60 ? 'bitterly cold' : t < 1 ? 'ice cold' : t < 12 ? 'cold as a fridge' : t < 30 ? 'as warm as a room' : t < 45 ? 'warm as a bath' : t < 95 ? 'hot' : t < 480 ? 'sizzling' : t < 700 ? 'dull red' : t < 950 ? 'red hot' : t < 1150 ? 'orange hot' : t < 1330 ? 'yellow hot' : 'white hot', degrees = t => (t >= 95 ? Math.round(t / 10) * 10 : Math.round(t)).toLocaleString('en-US').replace('-', '\u2212') + ' \u00b0C';
 function show() {
   const t = item(), using = TOOLS.find(k => k.id === tool), soft = world.kind === 'soft'; for (const [id, q] of tiles) { const on = id === (using ? tool : hand); q.b.setAttribute('aria-checked', on); q.b.tabIndex = on ? 0 : -1; } $('dial').hidden = !!using; $('job').hidden = !using;

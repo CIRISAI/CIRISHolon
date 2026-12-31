@@ -125,6 +125,9 @@ members = [
   # holon-splash-ref: the Rust referee of kernel tier S8a (kernel/briefs/SPLASH.md): water as parcels, with things
   # that float, ice that breaks and heat in whole numbers. Zero dependencies, std only.
   "crates/holon-splash-ref",
+  # holon-stuff-ref: the Rust referee of kernel tier S8b (kernel/briefs/STUFF.md): S8a with a stuff under every
+  # parcel, so that things melt, boil, burn and break. Zero dependencies, std only.
+  "crates/holon-stuff-ref",
   # holon-kernel-cmp: the referee as a wasm cdylib, measured beside the hand-written kernel (K8).
   "crates/holon-kernel-cmp",
   # holon-matter: the molecular-dynamics core and the committed property table. std and

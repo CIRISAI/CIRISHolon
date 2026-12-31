@@ -32,7 +32,7 @@ const MID = [28, 28, 28], SEA = 10.2, TOP = 40.6;
 const planet = {
   id: 'planet', name: 'Water planet', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: MID, radius: SEA, strength: 62 }, air: 293, soft: 0.85,
   view: { at: MID, wide: 14.5, tall: 15.5, turn: [0.35, 0.35], tilt: 0.42, near: 26, most: 120, free: true }, sky: 'space',
-  still: [{ ...ball(...MID, 3.6), look: 'core' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass' }],
+  stuffs: true, still: [{ ...ball(...MID, 3.6), look: 'core', of: 'granite' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle', of: 'granite' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass', of: 'cork' }], // the three are ground of a stuff: parcels that stand fast until they melt, burn or break
   first: 'nickel',
   lay(b) { b.water(290, ball(...MID, SEA)); b.thing('tug', [37.6, 20.4, 30.4], { size: 0.85, up: [0.76, -0.61, 0.2] }); b.thing('duck', [18.8, 20.6, 31.4], { size: 0.8, up: [-0.76, -0.6, 0.26] }); },
   dares: [
@@ -111,7 +111,7 @@ const mars = {
 const icemoon = {
   id: 'icemoon', name: 'Ice moon', planet: 'the ice moon', grid: [56, 56, 60], open: true, shut: 0, parcels: 4, pull: { middle: ICY.middle, radius: ICY.skin, strength: 9.7, mass: 22800, few: 1 }, air: 73, soft: 0.85, rules: ICE_RULES, cell: 16.8, second: 1200, twice: true, hail: [26, 18], grip: 500, room: 10500,
   view: { at: [28, 28, 27], wide: 23, tall: 25, turn: [3.82, 3.82], tilt: 0.42, near: 30, most: 260, free: true }, sky: 'rings', maps: { plain: [74, 62, 54, 255], flat: [128, 0, 0, 255], lift: [15, -1, 0, 0], bed: [0.05, 0.04, 0.035], crust: 'maps/icemoon.webp', round: 15 }, speeds: [15, 26], sunshine: 9.34e19,
-  still: [{ ...ball(...ICY.middle, ICY.core), look: 'core' }], first: 'nickel', hints: { wand: 'Hold it where the sea blows out. It freezes shut.', sponge: 'Hold it on the moon. It drinks the sea under the ice.' },
+  still: [{ ...ball(...ICY.middle, ICY.core), look: 'core' }], first: 'nickel', tray: ['hole'], hints: { wand: 'Hold it where the sea blows out. It freezes shut.', sponge: 'Hold it on the moon. It drinks the sea under the ice.' },
   lay(b) { lay_shell(b, 4); },
   dares: [
     { id: 'geyser', name: 'Shoot the sea 200 km high', how: 'Tap the ice. A nickel ball goes right through it, and there is a sea underneath.', why: 'Enceladus, a moon of Saturn, does this too: the Webb telescope has seen its water 9,600 km out in space.', test: s => s.ice.tall / 300 },
@@ -181,4 +181,12 @@ const mars_rock = {
   hints: hints('Mars'), names: real.names, does: real.does, dares: [eat('Mars', 'Mars')],
 };
 
-export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker, earth_rock, mars_rock];
+// The ice moon's heart of rock is 180 km in radius. As a ball of 2,400 kg/m³ it pulls with 0.1206 m/s² at its own ground. A cell there is 36 km and a second
+// is twenty minutes, as on the ice moon, so the heart is 5 cells in radius and its pull 4.83 cells/s². The sea and the ice stay behind, as the Earth's sea does.
+const icy_rock = {
+  id: 'icyrock', of: 'icemoon', name: icemoon.name, planet: 'the ice moon', kind: 'soft', grid: real.grid, open: true, cell: icemoon.cell * icemoon.still[0].r / 5, twice: true, second: icemoon.second, room: real.room, speeds: [3, 8], sunshine: icemoon.sunshine, sky: icemoon.sky, first: 'hole', tray: ['moon', 'ironmoon', 'hole'],
+  body: { name: 'Ice moon', strength: 4.83, day: 0, soft: { R: 5, iron: 0, air: 1.77, warm: [1.1, 900, 250, 0], tone: 1, skin: 'moon', called: 'the ice moon' } },
+  view: { at: [28, 28, 28], wide: 9.5, tall: 10.5, turn: [3.82, 3.82], tilt: 0.42, near: 14, most: 260, free: true, sway: 0.6 },
+  hints: hints('the ice moon'), names: real.names, does: real.does, dares: [eat('the ice moon', 'the ice moon')],
+};
+export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker, earth_rock, mars_rock, icy_rock];

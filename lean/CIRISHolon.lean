@@ -252,6 +252,7 @@ import CIRISHolon.Reach
 import CIRISHolon.LinkCrew
 import CIRISHolon.ReaderBit
 import CIRISHolon.AxisSign
+import CIRISHolon.CrewMeet
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

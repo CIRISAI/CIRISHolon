@@ -1,0 +1,10 @@
+start 2026-12-31T01:04:56Z
+P1 direction 19595 dropped (rule 9,5,0.5,5,9,5,6,0): coverage false, absent 1; volume differs at 19595; points 11399810 of 11400000: G-AUDIT red, G-COUNT red, reads as stated
+P2 the referee wg[0] of n = 10 up one ulp: 254 of 402 sampled directions of (C, 12) differ in bits from the referee unplanted, which equals the kernel at 2 of 2 sampled on a slice (0 differ): the bit gate red, G-TIER red, reads as stated
+P3 (B, 18) at ng_w 6: 678 radial points a direction against 716, header ng_w 6: G-COUNT red, reads as stated
+P4 (C, 21) at fac 1/2 on a slice: header fac_k 1 against 2; read-back spoofed (2), sampled directions differing from the kernel/the referee 6/6 of 6; unplanted 0/0 of 6: G-COUNT red, G-AUDIT red, reads as stated
+P12 rmin 1e-5 built with ln(1e-6): npan 56, 414 radial points against 360: G-COUNT red, reads as stated
+P14 level 3 at ng_w 8 on a slice: 440 radial points against 414, direction words equal false: G-OLD red on bits and on counts, reads as stated
+P11 the calibrator without its subtraction term: G-CAL2 C1: L_C 20.713043923837 exact 13.808739477685 |dev| 6.904e0 E^cal 2.050e-8 c1^cal -0.4598 RED: G-CAL2 red, reads as stated
+exit 0
+end 2026-12-31T02:00:56Z

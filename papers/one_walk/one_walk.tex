@@ -38,12 +38,12 @@
 
 \title{One walk: the object, its constants, and what they are named}
 \author{Eric Moore, Independent researcher}
-\date{19 December 2026; revised 30 December 2026}
+\date{19 December 2026; revised 31 December 2026}
 
 \begin{document}
 \maketitle
 
-\noindent\emph{The version of 19 December 2026 is archived: repository github.com/CIRISAI/CIRISHolon at tag \texttt{one-walk}. This is the revision of 30 December 2026. It adds Theorems 4.16 to 4.20, on the hands of the corners, the reader beside a corner and the reader at the neutrino rule's rows, the passages that cite them, a line of keywords and a list of references; it adds Computation C.8, the registered read of the engine's reader at those rows at its own angle; Identification 3.4 names Theorems 4.17 and 4.19 in its object and its test; Computation C.5, the remark on the sign of $1/\sqrt 3$ after Proposition 2.17 and the summary of Identification 3.7 name the third pair's members by momentum and give the reader's axis, and Computation C.5 is named by that axis; Prediction 5.15 quotes the measured ratio as NuFIT 6.1's, by the record's erratum of 20 December 2026; after a review of 29 December 2026, Predictions 5.17, 5.19, 5.21, 5.22 and 5.23 print what their records say, three phrases of the abstract carry a condition, a date and a credit, and Conjecture 2.33 says where its registered computation stands; and no other numbered result is changed. The appendices name the commit they were generated at; the Lean, code and records are those of that commit.}
+\noindent\emph{The versions of 19 and 30 December 2026 are archived: repository github.com/CIRISAI/CIRISHolon at tags \texttt{one-walk} and \texttt{one-walk-2026-12-30}. This is the revision of 31 December 2026. It records one read. The registered computation PRICE-FORM-3 read the coefficient of Conjecture 2.33 on 31 December 2026, and by the conjecture's stated test the conjecture fails on the frame's own cut. Computation C.3 gives the price that computation reads; Conjecture 2.33, Identification 3.5 and the passages that cite them carry the read; Lemma 2.15 is named for what it proves; and no other numbered result is changed. The appendices name the commit they were generated at; the Lean, code and records are those of that commit.}
 
 \begin{abstract}
 We define one object: a reversible walk on a grid of cells, built from steps of half a cell, five steps to a frame and three frames to a beat, with a two-state reader turned by each frame's read and kept across the beat, and words of five bits under one parity. Three results are distinctive to the walk: the fifteen-step beat has exactly 36 nodes in its zone, in ten orbits, and no others; a closed group of three holds the exact shares $0, 1/3, 2/3, 1$ of the beat while no lone held pattern holds a third (0 of 108); and only a reader kept across the beat stacks three thirds into one whole bit, the kept reader is needed at every class of read for one, two and three walkers, and it tells apart three walkers whose every pair looks the same. Twenty-four results are proved and checked in Lean 4 and hold together as one checked statement with no hypothesis: twelve follow from the definitions (among them a top speed of one cell a frame (a convergent finding with Cedzich, Joye, Werner and Werner, 2025), three directions alike on the beat, sixteen allowed words with every anomaly sum zero when all sixteen have one hand, and 4 consistent gauge groups of 132), and twelve are standalone lemmas and theorems, each stated beside the object of the walk it bears on. Four further theorems, added in revision and checked in Lean 4, take the hand of each of the zone's eight corners from the beat: with those hands exactly one setting in 65,536 of the sixteen's last bit gives a family of the Standard Model, and the engine's reader, turned at every step, reads the hand beside a corner, where the sixteen it reads are a family on one side and the family's mirror image on the other. A fifth reads the neutrino rule's five rows with that reader against the frame's parity: at first order in the reader's angle the read is on at exactly the rule's three rows, and the same with the three directions turned. Computed at the reader's own angle, as registered beforehand, the reader's record and the read's take both name those three rows. One further principle, adopted and stated as a named hypothesis, that a record is written whole into its cell, gives three values: $4\pi/g^2 = 8\pi$, light's coupling $3/16$ and the first frame's fill $1, 2/3, 1/3$; no number in the paper is set by hand. Twelve physical readings name these objects; one is proved, and each other has the test that decides it. The walk predicts: the ratio of the two neutrino mass gaps is $33.3610$ with no free parameter, by a rule found after the gaps then measured and registered on 6 December 2026 before the measurement that decides it; the ordering is normal; the proton is stable at tree level; no primordial B-modes are seen; charge off the thirds is carried only in motion; $w = -1$. Section ``What is new here'' gives the distinctive results in full; an afterword tells the story.
@@ -479,7 +479,7 @@ rank at most 8, each listed once.
 
 That SO(10) and $E_6$ are the anomaly-free groups with complex representations holding a generation is Georgi and Glashow's (1972), Georgi's (1975), Fritzsch and Minkowski's (1975) and Gürsey, Ramond and Sikivie's (1976); the search returns them, a convergent finding.
 
-\begin{lemma}[2.15 (The price's coefficient)] \mkproved{}
+\begin{lemma}[2.15 (The corners' weight and the form's arithmetic)] \mkproved{}
 % {#lemma:2.15} lean: KeptLeak.kept_W_one, EndToEndShort.coefficient, EndToEndShort.price_form
 $-4 + 4/9 = -32/9$; $-80/9 + 8 - 8/3 = -32/9$; $\tfrac32 \cdot \tfrac{32}{9} =
 \tfrac{16}{3}$ and $\tfrac{16/3}{24\pi^2} = \tfrac{2}{9\pi^2}$; and
@@ -490,7 +490,7 @@ $-4 + 4/9 = -32/9$; $-80/9 + 8 - 8/3 = -32/9$; $\tfrac32 \cdot \tfrac{32}{9} =
 Arithmetic over $\mathbb Q(\pi, \ln 3)$.
 \end{proof}
 
-What the arithmetic computes. Light's speed runs with scale through the massless cones of a \emph{carrier} (the walk with its read placed in the frame, on which light and the charged particles are computed) with one read a frame: the zone's origin and its seven other corners (Theorem 2.10). A cone of sign $s$ (the frame's sign there) and velocity matrix $V$, with $G = V^{\mathsf T} V$, has weights $e = \langle G_{jj} \rangle / |\det V|$ and $b = \langle G_{jj} G_{aa} - G_{ja}^2 \rangle / |\det V|$, averages over the six ordered pairs of distinct axes $(j, a)$, and with light at speed $c$ it weighs $s\,(c\,e - b/c)$. The cones' values are computed from their velocity matrices: the origin $s = +1$, $e = b = 1$; the three corners $\pi e_a$, $s = -1$, $e = 11/3$, $b = 19/27$; the three corners $(\pi, \pi, 0)$ and their turns, $s = +1$, $e = 3$, $b = 1/3$; the corner $(\pi, \pi, \pi)$, $s = -1$, $e = 3$, $b = 1/3$. So $\sum s e = -4$ and $\sum s b = -4/9$, and at light's speed $c = 1$ the total weight is $-4 + 4/9 = -32/9$. The origin weighs $1 - 1 = 0$, so the seven corners carry all of it: $3 \cdot (-1)(11/3 - 19/27) + 3 \cdot (3 - 1/3) - (3 - 1/3) = -80/9 + 8 - 8/3$. With the supersymmetric partners the running is $3/2$ of it, and over $24\pi^2$ that is the coefficient $2/(9\pi^2)$; the closed form proposed for the price is Conjecture 2.33.
+What the arithmetic computes. Light's speed runs with scale through the massless cones of a \emph{carrier} (the walk with its read placed in the frame, on which light and the charged particles are computed) with one read a frame: the zone's origin and its seven other corners (Theorem 2.10). A cone of sign $s$ (the frame's sign there) and velocity matrix $V$, with $G = V^{\mathsf T} V$, has weights $e = \langle G_{jj} \rangle / |\det V|$ and $b = \langle G_{jj} G_{aa} - G_{ja}^2 \rangle / |\det V|$, averages over the six ordered pairs of distinct axes $(j, a)$, and with light at speed $c$ it weighs $s\,(c\,e - b/c)$. The cones' values are computed from their velocity matrices: the origin $s = +1$, $e = b = 1$; the three corners $\pi e_a$, $s = -1$, $e = 11/3$, $b = 19/27$; the three corners $(\pi, \pi, 0)$ and their turns, $s = +1$, $e = 3$, $b = 1/3$; the corner $(\pi, \pi, \pi)$, $s = -1$, $e = 3$, $b = 1/3$. So $\sum s e = -4$ and $\sum s b = -4/9$, and at light's speed $c = 1$ the total weight is $-4 + 4/9 = -32/9$. The origin weighs $1 - 1 = 0$, so the seven corners carry all of it: $3 \cdot (-1)(11/3 - 19/27) + 3 \cdot (3 - 1/3) - (3 - 1/3) = -80/9 + 8 - 8/3$. With the supersymmetric partners the running is $3/2$ of it, and over $24\pi^2$ that is the coefficient $2/(9\pi^2)$; the closed form proposed for the price is Conjecture 2.33, which its registered computation reads as not met.
 
 \begin{lemma}[2.16 (The neutrino rule's values)] \mkproved{}
 % {#lemma:2.16} lean: Locks.ruleMass, Locks.rule_lightest, Locks.rule_second, Locks.rule_third, Locks.gapRatio_bounds
@@ -767,26 +767,35 @@ longer form carries these rows as computed numbers; no theorem grounds them beyo
 \end{computation}
 
 \begin{computation}[C.3 (The price)] \mkcomputed{}
-% {#comp:C.3} source: conformance/unify/LORENTZ3C_ROUTE_R.md, conformance/unify/END_TO_END_SHORT_2.md; uses: lemma:2.15
-An interacting particle on the beat slows by \mbox{$0.0205139$} per unit of coupling, alike
-on the three directions to seven figures, converged over six resolutions. It enters no conjunct of the core.
+% {#comp:C.3} run: conformance/unify/PRICE_FORM3_RESULTS.md; stake: conformance/unify/PRICE_FORM3_STAKE.md; source: conformance/unify/LORENTZ3C_ROUTE_R.md, conformance/unify/END_TO_END_SHORT_2.md; uses: lemma:2.15
+An interacting particle on the beat slows by \mbox{$0.0205143$} per unit of coupling, alike
+on the three directions to seven figures: \mbox{$0.0205139$} at the sixth of six resolutions, and \mbox{$0.0205143$} in the
+registered computation PRICE-FORM-3, which takes the stencil's step and the node count to their limits and reads the
+coefficient of $\ln 3$ at $3.5555357 \pm 0.00000002$. It enters no conjunct of the core.
 \end{computation}
 
 The problem, a lattice with interactions slowing a particle against light by an amount that does not shrink with the cell, is Collins, Perez, Sudarsky, Urrutia and Vucetich's (2004); the value on this walk is a new evaluation.
 
-\begin{conjecture}[2.33 (The price's closed form)] \mkopen{}
-% {#conj:2.33} stake: conformance/unify/PRICE_FORM2_STAKE.md; uses: lemma:2.15, comp:C.3, id:3.12; test: the registered computation of the price at 1e-6
+\begin{conjecture}[2.33 (The price's closed form)] \mkcomputed{}
+% {#conj:2.33} stake: conformance/unify/PRICE_FORM2_STAKE.md, conformance/unify/PRICE_FORM3_STAKE.md; uses: lemma:2.15, comp:C.3, id:3.12
 The price of Computation C.3 is
 \[\frac{16\ln 3 - 3}{72\pi^2} = 0.0205144,\]
-the coefficient $32/9$ of Lemma 2.15 with $\ln 3$. The computed \mbox{$0.0205139$} lies within the sixth resolution's error of
-it. A registered computation, PRICE-FORM-2, decides it at $10^{-6}$ and is unread: its ladder's law is a step ratio of
-$1/8$, the record it starts from approaches at $0.758$, and the amendment that takes that setting of the point rule to
-its limit comes before its read. It fails if the coefficient read there lies more than twice its error from $32/9$.
+the coefficient $32/9$ of Lemma 2.15 with $\ln 3$. It fails if the coefficient read by a registered computation at
+$10^{-6}$ lies more than twice its error from $32/9$.
+
+\emph{Read on 31 December 2026: not met.} The registered computation PRICE-FORM-3 reads the coefficient on the frame's
+own cut, on light's first band, with the stencil's step and the node count each taken to its limit:
+$3.5555357 \pm 0.00000002$. That is \mbox{$1.98 \times 10^{-5}$} below $32/9 = 3.5555556$, 848 times its error.
+By its stated test the conjecture fails on the frame's own cut. The price is \mbox{$0.0205143$}, alike on the three
+directions, and its closed form is owed. The stake of PRICE-FORM-3 was frozen before its run, and it records what had
+been seen beforehand: an evaluation of the same integral outside any registration, at \mbox{$3.5555357$}. The registration
+this conjecture named in the versions of 19 and 30 December 2026, PRICE-FORM-2, stays frozen with its read owed;
+PRICE-FORM-3 reads the same integral on the same kernel, and its read is taken as the test's.
 \end{conjecture}
 
 \begin{remark}[2.34 (Registered checks of the instrument)]
 % {#rem:2.34} stake: conformance/omega/HELD_READS2_STAKE.md, conformance/omega/READ1_STAKE.md, conformance/unify/BANDPRICE_DIAL1_STAKE.md, conformance/unify/CELL1B_STAKE.md, conformance/unify/CELL_BEAT3_STAKE.md, conformance/unify/HAND3_STAKE.md, conformance/unify/JOIN_RATE2_STAKE.md, conformance/unify/LORENTZ3D_STAKE.md, conformance/unify/WEAK1_STAKE.md, conformance/unify/WEAK1B_STAKE.md, conformance/unify/WORLDS_CENSUS1_STAKE.md, engine/kernel/KBENCH1_STAKE.md, conformance/omega/BELL1_STAKE.md, conformance/unify/WORD_COST1_STAKE.md, conformance/unify/WORD_COST2_STAKE.md, conformance/unify/WORD_COST3_STAKE.md
-Beside the conjecture, twelve registered checks of the walk and
+Beside the conjecture's two registrations, twelve registered checks of the walk and
 its engine wait to be read, each with its own outcomes written before the run: a held state on the spinor and the
 momentum the read exchanges with it; which traced rule yields the read; the band price under a drive along one
 direction; the boson weights of the species total; the wall held by a pump equal to the turn; light's response on the
@@ -927,7 +936,7 @@ a close relative.
 
 \section{Identify: the twelve readings}
 
-Each reading names a mathematical object of sections 1 and 2 as a physical one. The core neither proves nor assumes it. Each names the test that would confirm it and the result that would kill it; Section 4 gives, for each, what is proved toward it.
+Each reading names a mathematical object of sections 1 and 2 as a physical one. The core neither proves nor assumes it. Each names the test that would confirm it and the result that would kill it; Section 4 gives, for each, what is proved toward it. One has been read: Identification 3.5 is killed on the frame's own cut (Conjecture 2.33).
 
 \begin{identification}[3.1 (Top speed is light)] \mkopen{}
 % {#id:3.1} uses: thm:2.1, thm:2.5; test: common cone on every species
@@ -961,12 +970,13 @@ Each reading names a mathematical object of sections 1 and 2 as a physical one. 
 \emph{Killed by:} a sector of the interacting rule outside the sixteen, or an observable of one generation that no word carries
 \end{identification}
 
-\begin{identification}[3.5 (Corners are the price's coefficient)] \mkopen{}
-% {#id:3.5} uses: lemma:2.15; test: the price at 1e-6
+\begin{identification}[3.5 (Corners are the price's coefficient)] \mkcomputed{}
+% {#id:3.5} stake: conformance/unify/PRICE_FORM3_STAKE.md; uses: lemma:2.15, comp:C.3, conj:2.33
 \emph{The mathematical object:} $-32/9$ with $3/2$, Lemma 2.15 \\
 \emph{Named as:} the coefficient of the electron's price (the problem: Collins, Perez, Sudarsky, Urrutia and Vucetich 2004) \\
 \emph{The test that would confirm it:} the registered computation of the price at $10^{-6}$ (Conjecture 2.33) \\
-\emph{Killed by:} the coefficient read at $10^{-6}$ lies more than twice its error from $32/9$ (Conjecture 2.33)
+\emph{Killed by:} the coefficient read at $10^{-6}$ lies more than twice its error from $32/9$ (Conjecture 2.33) \\
+\emph{Read on 31 December 2026:} killed on the frame's own cut. The coefficient reads $3.5555357 \pm 0.00000002$, 848 times its error from $32/9$ (Computation C.3)
 \end{identification}
 
 \begin{identification}[3.6 (Copies are families)] \mkopen{}
@@ -1236,7 +1246,7 @@ Test: the interacting rule's sectors, and the map from physical observables to t
 
 \subsection{Corners are the price's coefficient (Identification 3.5)}
 
-Proved: the seven corners' weight $-32/9$ and its arithmetic to the closed form (Lemma 2.15). Computed: the price \mbox{$0.0205139$} (Computation C.3). Test: the registered computation of the price at $10^{-6}$ (Conjecture 2.33).
+Proved: the seven corners' weight $-32/9$ and its arithmetic to the closed form (Lemma 2.15). Computed: the price \mbox{$0.0205143$}, the coefficient of $\ln 3$ at $3.5555357 \pm 0.00000002$ (Computation C.3). Read: the registered computation puts the coefficient 848 times its error from $32/9$, and the identification is killed on the frame's own cut (Conjecture 2.33). Owed: the closed form of the coefficient.
 
 \subsection{Copies are families (Identification 3.6)}
 

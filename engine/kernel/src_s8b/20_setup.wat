@@ -121,7 +121,7 @@
   (i64.store (i32.const 0x588) (i64.add (i64.load (i32.const 0x588)) (i64.load32_s offset=0x514280 (local.get $d))))
   (v128.store offset=0x214000 (local.get $q) (v128.load offset=0x214000 (local.get $ql))) (v128.store offset=0x394140 (local.get $q) (v128.load offset=0x394140 (local.get $ql)))
   (i32.store offset=0x514280 (local.get $d) (i32.load offset=0x514280 (local.get $dl))) (i32.store offset=0x5743c0 (local.get $d) (i32.load offset=0x5743c0 (local.get $dl)))
-  (i32.store8 offset=0x5d4500 (local.get $i) (i32.and (i32.load8_u offset=0x5d4500 (local.get $l)) (i32.const 3))) (i32.store8 offset=0x5ec640 (local.get $i) (i32.load8_u offset=0x5ec640 (local.get $l))))
+  (i32.store8 offset=0x5d4500 (local.get $i) (i32.load8_u offset=0x5d4500 (local.get $l))) (i32.store8 offset=0x5ec640 (local.get $i) (i32.load8_u offset=0x5ec640 (local.get $l))))
 
 ;; ---- a new world
 ;; zero over $bytes bytes from $at on. Before the first world all of it is zero already ($used is zero): then it is read, and written only

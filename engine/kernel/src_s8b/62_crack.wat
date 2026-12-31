@@ -77,7 +77,9 @@
   (local.set $b (call $free_label)) (if (i32.eqz (local.get $b)) (then (return (i32.const 0))))
   (local.set $m (call $mover (local.get $b))) (call $crack_blank (local.get $m)) (local.set $w (call $xyz (v128.load offset=32 (call $mover (local.get $from)))))
   (i32.store offset=224 (local.get $m) (i32.const 1)) (i32.store offset=236 (local.get $m) (local.get $b)) (i32.store offset=240 (local.get $m) (local.get $np))
-  (f32.store offset=192 (local.get $m) (f32.load (i32.const 0x540))) (f32.store offset=196 (local.get $m) (f32.load (i32.const 0x53c)))
+  ;; S8b: it is of the stuff of the piece it comes from, and has that stuff's bounce and grip
+  (if (i32.ge_u (local.get $from) (i32.const 25)) (then (i32.store offset=232 (local.get $m) (i32.load offset=232 (call $mover (local.get $from))))))
+  (f32.store offset=192 (local.get $m) (f32.load offset=0x1438 (i32.shl (i32.load offset=232 (local.get $m)) (i32.const 7)))) (f32.store offset=196 (local.get $m) (f32.load offset=0x143c (i32.shl (i32.load offset=232 (local.get $m)) (i32.const 7))))
   (if (i32.ge_u (local.get $from) (i32.const 25)) (then (local.set $from (i32.load offset=244 (call $mover (local.get $from)))) (i32.store offset=244 (local.get $m) (local.get $from)) (i32.store offset=228 (local.get $m) (local.get $from))))
   (if (i32.eqz (i32.load offset=228 (local.get $m))) (then (v128.store offset=32 (local.get $m) (local.get $w))))
   (local.get $b))

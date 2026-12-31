@@ -140,8 +140,9 @@
 
 ;; parcel $i of water freezes: on to the ice in its cell, or in a cell beside; else to what is held near; else to a cold thing
 ;; at whose skin it is, and the first of it is a piece that holds the thing; else it is slush
-(func $change_freeze (param $i i32) (local $x v128) (local $d v128) (local $c i32) (local $l i32) (local $nx i32) (local $sz i32) (local $t i32) (local $b i32) (local $two i32) (local $m i32)
+(func $change_freeze (param $i i32) (local $st i32) (local $x v128) (local $d v128) (local $c i32) (local $l i32) (local $nx i32) (local $sz i32) (local $t i32) (local $b i32) (local $two i32) (local $m i32)
   (local.set $x (call $xyz (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4))))) (local.set $c (call $cell (local.get $x))) (local.set $nx (i32.load (i32.const 0x450))) (local.set $sz (i32.load (i32.const 0x45c)))
+  (local.set $st (i32.shr_u (i32.load8_u offset=0x5d4500 (local.get $i)) (i32.const 2)))
   (block $named
     (br_if $named (local.tee $l (i32.load8_u offset=0xb152c0 (local.get $c))))
     (br_if $named (local.tee $l (i32.load8_u offset=0xb152bf (local.get $c)))) (br_if $named (local.tee $l (i32.load8_u offset=0xb152c1 (local.get $c))))
@@ -158,7 +159,7 @@
       (if (local.tee $b (i32.and (local.get $two) (i32.const 255))) (then
         (local.set $m (call $mover (local.get $b)))
         (if (i32.and (i32.and (i32.ne (i32.load offset=224 (local.get $m)) (i32.const 0)) (i32.eqz (i32.load offset=228 (local.get $m)))) (f32.gt (f32.load offset=200 (local.get $m)) (f32.const 0))) (then
-          (if (f32.lt (f32.demote_f64 (f64.div (f64.convert_i64_s (i64.load offset=208 (local.get $m))) (f64.promote_f32 (f32.load offset=200 (local.get $m))))) (f32.load (i32.const 0x4d4))) (then
+          (if (f32.lt (f32.demote_f64 (f64.div (f64.convert_i64_s (i64.load offset=208 (local.get $m))) (f64.promote_f32 (f32.load offset=200 (local.get $m))))) (f32.load offset=20 (call $row (local.get $st)))) (then
             (if (f32.le (call $gap (local.get $b) (local.get $x)) (f32.const 0.8)) (then
               (local.set $l (i32.load offset=236 (local.get $m)))
               (if (i32.lt_u (local.get $l) (i32.const 25)) (then (local.set $l (call $name (i32.const 0) (i32.const 0))) (if (local.get $l) (then (i32.store offset=236 (local.get $m) (local.get $l))))))
@@ -167,9 +168,9 @@
   (if (local.get $l) (then
     (local.set $m (call $mover (local.get $l)))
     (if (i32.eqz (i32.load offset=224 (local.get $m))) (then
-      (call $crack_blank (local.get $m)) (i32.store offset=224 (local.get $m) (i32.const 1)) (i32.store offset=236 (local.get $m) (local.get $l)) (f32.store offset=192 (local.get $m) (f32.load (i32.const 0x540))) (f32.store offset=196 (local.get $m) (f32.load (i32.const 0x53c)))))
+      (call $crack_blank (local.get $m)) (i32.store offset=224 (local.get $m) (i32.const 1)) (i32.store offset=236 (local.get $m) (local.get $l)) (i32.store offset=232 (local.get $m) (local.get $st)) (f32.store offset=192 (local.get $m) (f32.load offset=56 (call $row (local.get $st)))) (f32.store offset=196 (local.get $m) (f32.load offset=60 (call $row (local.get $st))))))
     (i32.store offset=240 (local.get $m) (i32.add (i32.load offset=240 (local.get $m)) (i32.const 1)))))
-  (i32.store8 offset=0x5d4500 (local.get $i) (i32.const 2)) (i32.store8 offset=0x5ec640 (local.get $i) (local.get $l)) (f32.store offset=0x21400c (i32.shl (local.get $i) (i32.const 4)) (f32.const 0)))
+  (i32.store8 offset=0x5d4500 (local.get $i) (i32.or (i32.const 2) (i32.shl (local.get $st) (i32.const 2)))) (i32.store8 offset=0x5ec640 (local.get $i) (local.get $l)) (f32.store offset=0x21400c (i32.shl (local.get $i) (i32.const 4)) (f32.const 0)))
 
 ;; parcel $i of water that is near the things $two, the first in the low byte, goes as steam if it is at the skin of one that
 ;; has gathered enough for it
@@ -183,12 +184,92 @@
         (i32.store offset=0x514280 (i32.shl (local.get $i) (i32.const 2)) (i32.add (i32.load (i32.const 0x488)) (i32.load (i32.const 0x484)))) (call $change_steam (local.get $i)) (return)))))
     (br_if $things (local.tee $two (i32.shr_u (local.get $two) (i32.const 8))))))
 
+;; ---- S8b: the same call for a world with another stuff than water (0x4a0 or 0x4a4 is set): each parcel by its own stuff's row, one
+;; at a time, in the order of holon-stuff-ref/src/heat.rs, `change`; and the fire.
+;; the row of parcel $i's stuff if it is no gas and holds more than its liquid can, else 0
+(func $any_over (param $i i32) (result i32) (local $k i32) (local $d i32)
+  (local.set $k (i32.load8_u offset=0x5d4500 (local.get $i))) (local.set $d (call $row (i32.shr_u (local.get $k) (i32.const 2))))
+  (select (local.get $d) (i32.const 0) (i32.and (i32.ne (i32.and (local.get $k) (i32.const 3)) (i32.const 3)) (i32.gt_s (i32.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))) (i32.load offset=32 (local.get $d))))))
+;; parcel $i goes as gas of its stuff, loose, with the volume of a bubble
+(func $any_gas (param $i i32)
+  (i32.store8 offset=0x5d4500 (local.get $i) (i32.or (i32.load8_u offset=0x5d4500 (local.get $i)) (i32.const 3))) (i32.store8 offset=0x5ec640 (local.get $i) (i32.const 0)) (f32.store offset=0x21400c (i32.shl (local.get $i) (i32.const 4)) (f32.load (i32.const 0x520))))
+(func $any_boil (local $i i32) (local $n i32) (local $r i32) (local $nr i32) (local $nx i32) (local $c i32) (local $e i32) (local $d i32) (local $o i32) (local $own i32) (local $hb i32) (local $lv i32) (local $q i64) (local $g i64)
+  (local.set $nx (i32.load (i32.const 0x450))) (local.set $nr (i32.mul (i32.load (i32.const 0x454)) (i32.load (i32.const 0x458)))) (local.set $n (i32.load (i32.const 0x400)))
+  (loop $rows
+    (if (i32.load8_u offset=0x40000 (local.get $r)) (then
+      (local.set $c (i32.add (i32.mul (local.get $nx) (local.get $r)) (i32.load8_u offset=0x3c000 (local.get $r)))) (local.set $e (i32.add (i32.mul (local.get $nx) (local.get $r)) (i32.load8_u offset=0x40000 (local.get $r))))
+      (block $done (loop $cells (br_if $done (i32.ge_u (local.get $c) (local.get $e))) (i64.store offset=0x14d5cc0 (i32.shl (local.get $c) (i32.const 3)) (i64.const 0)) (local.set $c (i32.add (local.get $c) (i32.const 1))) (br $cells)))))
+    (br_if $rows (i32.lt_u (local.tee $r (i32.add (local.get $r) (i32.const 1))) (local.get $nr))))
+  ;; one that holds enough goes by itself; the others lay what they hold over the boil in their cell
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+    (if (local.tee $d (call $any_over (local.get $i))) (then
+      (local.set $own (i32.sub (i32.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))) (i32.load offset=32 (local.get $d))))
+      (if (i32.ge_s (local.get $own) (i32.load offset=28 (local.get $d))) (then (call $any_gas (local.get $i)))
+        (else (local.set $c (i32.shl (call $cell (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4)))) (i32.const 3))) (i64.store offset=0x14d5cc0 (local.get $c) (i64.add (i64.load offset=0x14d5cc0 (local.get $c)) (i64.extend_i32_s (local.get $own))))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next)))
+  ;; a cell that holds a whole parcel of gas: its first goes, and what that one lacked is owed
+  (local.set $i (i32.const 0))
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+    (if (local.tee $d (call $any_over (local.get $i))) (then
+      (local.set $o (i32.shl (local.get $i) (i32.const 2))) (local.set $hb (i32.load offset=32 (local.get $d))) (local.set $lv (i32.load offset=28 (local.get $d)))
+      (local.set $c (i32.shl (call $cell (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4)))) (i32.const 3)))
+      (if (i64.ge_s (i64.load offset=0x14d5cc0 (local.get $c)) (i64.extend_i32_s (local.get $lv))) (then
+        (i64.store offset=0x14d5cc0 (local.get $c) (i64.sub (i64.const 0) (i64.extend_i32_s (i32.sub (local.get $lv) (i32.sub (i32.load offset=0x514280 (local.get $o)) (local.get $hb))))))
+        (i32.store offset=0x514280 (local.get $o) (i32.add (local.get $hb) (local.get $lv))) (call $any_gas (local.get $i))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next)))
+  ;; the others of that cell pay it, each after the other
+  (local.set $i (i32.const 0))
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+    (if (local.tee $d (call $any_over (local.get $i))) (then
+      (local.set $o (i32.shl (local.get $i) (i32.const 2))) (local.set $c (i32.shl (call $cell (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4)))) (i32.const 3)))
+      (if (i64.lt_s (local.tee $q (i64.load offset=0x14d5cc0 (local.get $c))) (i64.const 0)) (then
+        (local.set $g (i64.extend_i32_s (i32.sub (i32.load offset=0x514280 (local.get $o)) (i32.load offset=32 (local.get $d)))))
+        (local.set $g (select (local.get $g) (i64.sub (i64.const 0) (local.get $q)) (i64.lt_s (local.get $g) (i64.sub (i64.const 0) (local.get $q)))))
+        (i32.store offset=0x514280 (local.get $o) (i32.sub (i32.load offset=0x514280 (local.get $o)) (i32.wrap_i64 (local.get $g)))) (i64.store offset=0x14d5cc0 (local.get $c) (i64.add (local.get $q) (local.get $g)))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next))))
+;; every parcel: gas that drops, liquid that sets or, of water, goes as steam at a hot skin, solid that melts
+(func $any_each (local $i i32) (local $n i32) (local $k i32) (local $d i32) (local $h i32) (local $thaw i32) (local $two i32)
+  (local.set $n (i32.load (i32.const 0x400)))
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+    (local.set $k (i32.load8_u offset=0x5d4500 (local.get $i))) (local.set $d (call $row (i32.shr_u (local.get $k) (i32.const 2)))) (local.set $h (i32.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))))
+    (local.set $thaw (i32.sub (i32.const 0) (i32.div_s (i32.load offset=24 (local.get $d)) (i32.const 10))))
+    (block $parcel
+      (if (i32.eq (i32.and (local.get $k) (i32.const 3)) (i32.const 3)) (then
+        (if (i32.lt_s (local.get $h) (i32.add (i32.load offset=32 (local.get $d)) (i32.div_s (i32.load offset=28 (local.get $d)) (i32.const 3)))) (then
+          (i32.store8 offset=0x5d4500 (local.get $i) (i32.or (i32.and (local.get $k) (i32.const 0xfc)) (i32.const 1))) (f32.store offset=0x21400c (i32.shl (local.get $i) (i32.const 4)) (f32.const 0))))
+        (br $parcel)))
+      (if (i32.eq (i32.and (local.get $k) (i32.const 3)) (i32.const 1)) (then
+        (if (i32.lt_s (local.get $h) (i32.mul (local.get $thaw) (i32.const 9))) (then (call $change_freeze (local.get $i)) (br $parcel)))
+        (br_if $parcel (i32.ne (local.get $k) (i32.const 1)))
+        (if (local.tee $two (i32.load16_u offset=0xb75540 (i32.shl (call $cell (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4)))) (i32.const 1)))) (then (call $change_bubble (local.get $i) (local.get $two))))
+        (br $parcel)))
+      (if (i32.gt_s (local.get $h) (local.get $thaw)) (then
+        (i32.store8 offset=0x5d4500 (local.get $i) (i32.or (i32.and (local.get $k) (i32.const 0xfc)) (i32.const 1))) (i32.store8 offset=0x5ec640 (local.get $i) (i32.const 0)) (f32.store offset=0x21400c (i32.shl (local.get $i) (i32.const 4)) (f32.const 0)))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next))))
+;; fire: a parcel of a stuff that burns, at its kindling heat or over it, in a cell with an open side, goes at its stuff's pace by
+;; the die. The share of its fire's heat that stays is the cell's (hq), and the books count it (0x5d0) and the parcel (0x5d8)
+(func $any_fire (param $dt f32) (local $i i32) (local $k i32) (local $d i32) (local $c i32) (local $some i32)
+  (loop $stuffs (local.set $some (i32.or (local.get $some) (i32.eqz (f32.le (f32.load offset=36 (call $row (local.get $i))) (f32.const 0))))) (br_if $stuffs (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 1))) (i32.const 16))))
+  (if (i32.eqz (local.get $some)) (then (return))) (local.set $dt (f32.add (local.get $dt) (local.get $dt))) (local.set $i (i32.const 0))
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (i32.load (i32.const 0x400))))
+    (block $stays
+      (local.set $k (i32.load8_u offset=0x5d4500 (local.get $i))) (local.set $d (call $row (i32.shr_u (local.get $k) (i32.const 2))))
+      (br_if $stays (f32.le (f32.load offset=36 (local.get $d)) (f32.const 0))) (br_if $stays (i32.eq (i32.and (local.get $k) (i32.const 3)) (i32.const 3)))
+      (br_if $stays (f32.lt (f32.load offset=0x5743c0 (i32.shl (local.get $i) (i32.const 2))) (f32.load offset=36 (local.get $d))))
+      (local.set $c (call $cell (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4))))) (br_if $stays (i32.eqz (i32.load offset=0x3a60140 (i32.shl (local.get $c) (i32.const 2)))))
+      (br_if $stays (f32.ge (call $rnd) (f32.mul (f32.load offset=44 (local.get $d)) (local.get $dt))))
+      (i64.store offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3)) (i64.add (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (i64.extend_i32_s (i32.load offset=40 (local.get $d)))))
+      (i64.store (i32.const 0x5d0) (i64.add (i64.load (i32.const 0x5d0)) (i64.extend_i32_s (i32.load offset=40 (local.get $d))))) (i64.store (i32.const 0x5d8) (i64.add (i64.load (i32.const 0x5d8)) (i64.const 1)))
+      (call $take (local.get $i)) (br $next))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next))))
+
 ;; call 15, on the steps of call 14: first the cells that boil, then every parcel. Sixteen are looked at together, and
 ;; the ones with something to do are taken one by one: water that freezes or boils, steam that drops, ice that melts
-(func $c_change
+(func $c_change (param $dt f32)
   (local $n i32) (local $i i32) (local $j i32) (local $o i32) (local $k i32) (local $two i32) (local $froze i32)
   (local $a v128) (local $b v128) (local $c v128) (local $d v128) (local $kind v128) (local $cold v128) (local $thaw v128) (local $drop v128) (local $full v128) (local $gathered v128) (local $water v128) (local $steam v128)
   (if (i32.and (i32.load (i32.const 0x448)) (i32.const 1)) (then (return)))
+  (if (i32.or (i32.load (i32.const 0x4a0)) (i32.load (i32.const 0x4a4))) (then (if (i32.load (i32.const 0x428)) (then (call $any_boil))) (call $any_each) (call $any_fire (local.get $dt)) (return)))
   (if (i32.load (i32.const 0x428)) (then (call $change_boil)))
   (local.set $n (i32.load (i32.const 0x400))) (if (i32.eqz (local.get $n)) (then (return)))
   (local.set $j (i32.sub (i32.const 0) (i32.div_s (i32.load (i32.const 0x480)) (i32.const 10)))) (local.set $thaw (i32x4.splat (local.get $j))) (local.set $froze (i32.mul (local.get $j) (i32.const 9))) (local.set $cold (i32x4.splat (local.get $froze)))

@@ -52,7 +52,7 @@
     (br_table $0 $1 $2 $3 $4 $5 $6 $7 $8 $9 $10 $11 $12 $13 $14 $15 $16 $17 $end (local.get $k)))
     (call $c_pieces (local.get $dt)) (br $end)) (call $c_meet) (br $end)) (call $c_settle (local.get $dt)) (br $end)) (call $c_splat) (br $end)) (call $c_solids) (br $end)) (call $c_mark) (br $end))
     (call $c_press (local.get $dt)) (br $end)) (call $c_volume) (br $end)) (call $c_reach (local.get $dt)) (br $end)) (call $c_settle (local.get $dt)) (br $end)) (call $c_carry (local.get $dt)) (br $end)) (call $c_go (local.get $dt)) (br $end))
-    (call $c_crack) (br $end)) (call $c_puffs (local.get $dt)) (br $end)) (call $c_warm (local.get $dt)) (br $end)) (call $c_change) (br $end)) (call $c_part) (br $end)) (call $c_tidy (local.get $dt))))
+    (call $c_crack) (br $end)) (call $c_puffs (local.get $dt)) (br $end)) (call $c_warm (local.get $dt)) (br $end)) (call $c_change (local.get $dt)) (br $end)) (call $c_part) (br $end)) (call $c_tidy (local.get $dt))))
 ;; call $k of a step of $dt seconds and no other: the gate compares what it has changed
 (func (export "w_call") (param $k i32) (param $dt f32) (call $call (local.get $k) (local.get $dt)))
 ;; a whole step of $dt seconds: calls 0 to 17 in their order

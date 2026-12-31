@@ -133,7 +133,7 @@ Each of the new laws has its planted fault in the test. Three things the reads s
 2. A lattice ball has 624 parcels where its volume asks 589. The page lays a ball by its parcels' count.
 3. The referee as WebAssembly is over the frame's 16.7 ms, so the page takes the kernel by hand, as `CLAUDE.md` rules.
 
-**The kernel by hand is built: `engine/kernel/src_s8b/`, `kernel_s8b.wasm`** (114,598 bytes, 948 pages; `build_s8b.sh`). It
+**The kernel by hand is built: `engine/kernel/src_s8b/`, `kernel_s8b.wasm`** (114,605 bytes, 948 pages; `build_s8b.sh`). It
 is S8a's fragments with these changes.
 
 - **A parcel's state** is read from the two low bits of its kind wherever S8a read the kind.
@@ -152,7 +152,7 @@ is S8a's fragments with these changes.
 | the kernel against the referee on S8a's 46 scripts (`node gate8b.mjs kernel_s8b.wasm`) | the same after each of 8,612 lines and 5,394 steps |
 | the kernel against the referee on the 34 scripts of `scripts8b.txt` | the same after each of 6,053 lines and 6,029 steps |
 | the kernel alone against the referee's pins (`node gate8b.mjs kernel_s8b.wasm --pins`, what CI runs) | ends on the pin of each of 34 scripts |
-| planted faults in the fragments (`node plants8b.mjs`) | 43 of 43 caught |
+| planted faults in the fragments (`node plants8b.mjs`) | 44 of 44 caught |
 | what the 34 scripts do | every stuff laid in every state; pieces float, sink, melt, set, boil and break; 1,199 parcels burn; 17 cracks; hard things trade heat with every stuff |
 | a step of 46,080 parcels of water, S8a's kernel and this one | 2.20 ms and 2.23 ms |
 | a step of that water with three pieces of 1,032 parcels under the page's law | 3.33 ms; the bar is 6 ms |

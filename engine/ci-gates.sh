@@ -1068,7 +1068,7 @@ cargo test -q --release -p holon-stuff-ref 2>/dev/null >/dev/null \
 # kernel/build_s8b.sh builds from src_s8b/ alone. pins8b.json is written by the referee (node gate8b.mjs x --write-pins, after
 # cargo build --release -p holon-stuff-ref --target wasm32-unknown-unknown): for each of the 34 scripts of scripts8b.txt, what
 # is held after every line and every step, chained. pins8b.sha256 holds the pins, the scripts, the fragments and the module.
-# The kernel alone is played here and held to the pins; plants8b.mjs plants 43 faults in the fragments (by hand).
+# The kernel alone is played here and held to the pins; plants8b.mjs plants 44 faults in the fragments (by hand).
 (cd kernel && sha256sum -c --quiet pins8b.sha256 >/dev/null 2>&1) \
   && (cd kernel && node gate8b.mjs kernel_s8b.wasm --pins 2>/dev/null | grep -q '^S8b pins: the kernel ends on the pin of each of 34 scripts') \
   && ok "the kernel, S8b: the committed kernel_s8b.wasm ends on the referee's pin of each of 34 scripts, after every line and step (pins8b.sha256)" \

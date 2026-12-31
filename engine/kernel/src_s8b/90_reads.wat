@@ -75,7 +75,7 @@
     (v128.store offset=0x604780 (local.get $q) (v128.or (local.get $a) (i64x2.shl (i64x2.extend_low_i32x4_u (local.get $w)) (i32.const 48)))) (v128.store offset=0x604790 (local.get $q) (v128.or (local.get $c) (i64x2.shl (i64x2.extend_high_i32x4_u (local.get $w)) (i32.const 48))))
     (local.set $i (i32.add (local.get $i) (i32.const 4))) (br $next)))
   (local.get $n))
-;; all the heat there is, in the parcels, waiting in the cells and in the things, less all that came: zero. Whole numbers may be added in any order
+;; all the heat there is, in the parcels, waiting in the cells and in the things, less all that came, a fire's too (S8b): zero. Whole numbers may be added in any order
 (func (export "w_owed") (result i64) (local $s v128) (local $u v128) (local $i i32) (local $n i32) (local $m i32) (local $h i64)
   (local.set $n (i32.shl (i32.load (i32.const 0x400)) (i32.const 2))) (local.set $m (i32.and (local.get $n) (i32.const -32)))
   (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $m)))
@@ -88,7 +88,7 @@
   (local.set $s (i64x2.add (local.get $s) (local.get $u))) (local.set $m (call $mover (i32.const 1)))
   (loop $things (if (i32.load offset=224 (local.get $m)) (then (local.set $h (i64.add (local.get $h) (i64.add (i64.load offset=208 (local.get $m)) (i64.load offset=216 (local.get $m))))))) (br_if $things (i32.lt_u (local.tee $m (i32.add (local.get $m) (i32.const 384))) (i32.const 0xa580))))
   (i64.sub (i64.add (local.get $h) (i64.add (i64x2.extract_lane 0 (local.get $s)) (i64x2.extract_lane 1 (local.get $s))))
-    (i64.sub (i64.sub (i64.add (i64.add (i64.load (i32.const 0x580)) (i64.load (i32.const 0x5a0))) (i64.load (i32.const 0x598))) (i64.load (i32.const 0x590))) (i64.load (i32.const 0x588)))))
+    (i64.sub (i64.sub (i64.add (i64.add (i64.add (i64.load (i32.const 0x580)) (i64.load (i32.const 0x5a0))) (i64.load (i32.const 0x598))) (i64.load (i32.const 0x5d0))) (i64.load (i32.const 0x590))) (i64.load (i32.const 0x588)))))
 ;; a name no piece of ice has, or 0
 (func (export "w_free") (result i32) (call $free_label))
 ;; a number of the state, in the referee's order: v0 comes before sz. Another $k: 0

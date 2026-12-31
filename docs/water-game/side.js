@@ -27,7 +27,7 @@ export class Side {
     const w = this.world = WORLDS.find(w => w.id === id) || WORLDS[0], k = this.k; this.g = 1; this.rock = WORLDS.find(q => q.of === w.id) || null; this.handed = null; const [nx, ny, nz] = this.grid = w.grid; this.parcels = fine ? w.parcels : 4; this.count = (this.count || 0) + 1;
     if (!k.w_begin(nx, ny, nz, w.shut, this.parcels)) throw new Error('This world does not fit the kernel.'); this.water_is(water);
     // a world with a floor has the stuffs' rows: there a thing can melt, burn and break. A world as large as a planet keeps the law of water alone
-    this.unit = 256; this.stuffy = false; this.nbits = 0; this.burnt = 0; this.fire = null; this.lattices ??= new Map(); if (!w.pull) { this.unit = STUFF_LAW[0][1]; for (const [i, v] of STUFF_LAW) k.w_law(i, v); STUFF_NAMES.forEach((n, st) => STUFFS[n].forEach((v, i) => k.w_stuff(st + 1, i, v))); }
+    this.unit = 256; this.stuffy = false; this.nbits = 0; this.ashes = 0; this.fire = null; this.lattices ??= new Map(); if (!w.pull) { this.unit = STUFF_LAW[0][1]; for (const [i, v] of STUFF_LAW) k.w_law(i, v); STUFF_NAMES.forEach((n, st) => STUFFS[n].forEach((v, i) => k.w_stuff(st + 1, i, v))); }
     NAMES.forEach((n, s) => SHAPES[n].parts.forEach((p, i) => { const c = MEASURED[n].middle; k.w_part(s, i, p.b ? 1 : 0, p.a[0] - c[0], p.a[1] - c[1], p.a[2] - c[2], ...(p.b || [0, 0, 0]), p.r); }));
     if (w.pull) { this.down = null; k.w_pull(...w.pull.middle, w.pull.radius, w.pull.strength); } else { this.down = [0, 0, -98]; k.w_pull(0, 0, -98, 0, 0); }
     this.air(w.air); for (const p of w.still) if (k.w_world(p.way ? 2 : p.b ? 1 : 0, ...p.a, ...(p.way || p.b || [0, 0, 0]), p.r || 0) < 0) throw new Error('This world has too many still solids.'); k.w_lay();
@@ -57,7 +57,7 @@ export class Side {
     const k = this.k, kind = KINDS.find(t => t.id === id) || KINDS[0], s = kind.size * size, f = figures(kind.shape, kind.of, s, this.parcels, this.unit), mass = kind.fixed ? 0 : f.mass;
     if (this.stuff_of(kind)) { const row = STUFFS[kind.of], fast = len(v); if (heat >= changes(kind.of) || kind.brittle || MATERIALS[kind.of].brittle || (fast >= row[13] && 0.5 * f.mass * fast * fast > row[12])) { const b = this.lay(kind, s, x, v, heat, up ? from_up(unit(up)) : [1, 0, 0, 0], [0, 0, 0], own); if (b >= 0) return b; heat = Math.min(heat, changes(kind.of) - 1); } }
     let b = k.w_thing(NAMES.indexOf(kind.shape), s, f.hold, mass, ...f.turning, f.skin, f.bounce, f.drag, ...x, ...v);
-    if (b < 0) { const old = this.order.find(b => this.things.get(b).kind.crumb && this.grab?.b !== b) ?? this.order.find(b => !this.things.get(b).own && this.grab?.b !== b) ?? this.order.find(b => this.grab?.b !== b); if (old === undefined) return -1; this.lose(old); b = k.w_thing(NAMES.indexOf(kind.shape), s, f.hold, mass, ...f.turning, f.skin, f.bounce, f.drag, ...x, ...v); }
+    if (b < 0) { const hard = this.order.filter(b => !this.things.get(b).piece), old = hard.find(b => this.things.get(b).kind.crumb && this.grab?.b !== b) ?? hard.find(b => !this.things.get(b).own && this.grab?.b !== b) ?? hard.find(b => this.grab?.b !== b); if (old === undefined) return -1; this.lose(old); b = k.w_thing(NAMES.indexOf(kind.shape), s, f.hold, mass, ...f.turning, f.skin, f.bounce, f.drag, ...x, ...v); }
     if (kind.fixed) k.w_drive(b, 1, 0, 0, 0, 0, 0, 0); k.w_heat(b, f.perKelvin, heat, f.toAir); if (up) k.w_turn(b, ...from_up(unit(up))); this.things.set(b, { b, kind, scale: s, mass: f.mass, f, own, p: x, v, wet: 0, T: heat, peak: heat, turned: 0, speed: len(v), root: b, grabbed: false, born: this.frame }); this.order.push(b); return b;
   }
   // ---- a thing as parcels (kernel tier S8b). A thing is a hard shape while nothing can change it. From the moment its stuff melts
@@ -105,7 +105,7 @@ export class Side {
       if (m === list.length) { const more = new Int32Array(2 * m); more.set(list); list = this.bitsI = more; } list[m++] = i; }
     let whole = 0; for (const t of [...this.things.values()]) if (t.piece) { if (sum[2 * t.b + 1] < t.piece.n) this.lose(t.b); else { t.T = sum[2 * t.b] / t.piece.n; whole++; } }
     if (whole) { let q = 0; for (let j = 0; j < m; j++) { const i = list[j]; if ((pk[i] & 3) === ICE && this.things.get(pl[i])?.piece) continue; list[q++] = i; } m = q; }
-    this.nbits = m; this.hard = hard; const burnt = Number(this.books[11]), now = burnt - this.burnt; this.burnt = burnt; this.fire = hot ? { n: hot, x: at.map(c => c / hot), now } : null; if (!m && !hard) this.stuffy = false;
+    this.nbits = m; this.hard = hard; const burnt = Number(this.books[11]), now = burnt - this.ashes; this.ashes = burnt; this.fire = hot ? { n: hot, x: at.map(c => c / hot), now } : null; if (!m && !hard) this.stuffy = false;
   }
   /// The bits as plain numbers, PER_BIT each: place, heat (K), and stuff + 16 * state (1 liquid, 2 solid, 3 gas). What burns is told as hot as a flame.
   bits_list() {
@@ -254,7 +254,7 @@ export class Side {
   // the wand goes on with the piece it touches, or starts one
   name_ice(t) { if (t.label && (this.I[96 * t.label + 56] || t.age < 40)) return t.label; let best = 0, near = 9; const { px, pk, pl } = this, n = this.k.w_num(0); for (let i = 0; i < n; i++) if (pk[i] === ICE && pl[i]) { const a = px[4 * i] - t.x[0], b = px[4 * i + 1] - t.x[1], c = px[4 * i + 2] - t.x[2], e = a * a + b * b + c * c; if (e < near) { near = e; best = pl[i]; } } t.label = best || this.k.w_free(); return t.label; }
   // a wand cools and a torch heats the things in its reach, as far as their stuff stands it: `rate` kelvin a second for one kilogram of nickel's heat, less for heavier things
-  warm_things(x, r, rate) { for (const t of this.things.values()) { if (t.piece) continue; const gap = len(sub(t.p, x)) - t.scale; if (gap > r) continue; const to = rate < 0 ? 80 : this.stuff_of(t.kind) ? TORCH : MATERIALS[t.kind.of].top + 273, dT = rate * this.dt * 60 / (60 + t.mass * t.f.perKelvin / t.f.mass / 1.1e6), T = rate < 0 ? Math.max(to, t.T + dT) : Math.min(to, t.T + dT); if (rate < 0 ? t.T > to : t.T < to) { this.k.w_heat(t.b, t.f.perKelvin, T, t.f.toAir); t.T = T; } } }
+  warm_things(x, r, rate) { for (const t of this.things.values()) { if (t.piece) continue; const gap = len(sub(t.p, x)) - t.scale; if (gap > r) continue; const to = rate < 0 ? 80 : this.stuff_of(t.kind) ? TORCH : MATERIALS[t.kind.of].top + 273, dT = rate * this.dt * 60 / (60 + t.mass * t.f.perKelvin / t.f.mass / (1.1e6 * this.unit / 256)), T = rate < 0 ? Math.max(to, t.T + dT) : Math.min(to, t.T + dT); if (rate < 0 ? t.T > to : t.T < to) { this.k.w_heat(t.b, t.f.perKelvin, T, t.f.toAir); t.T = T; } } }
   push_wall() { if (!this.wall) return; const b = this.wall, x = this.F[96 * b], dt = this.dt, w = this.waves[0]?.t > 0 || x < this.home + 0.5 ? this.waves[0] : null; let v = 0; if (w) { this.surge = this.age; const u = (w.t + 0.5 * dt) / w.time; if (u < 1) v = w.stroke / w.time * 2 * Math.sin(Math.PI * u) ** 2; if (x > this.home + 19) v = 0; w.t += dt; if (w.t >= w.time) { this.waves.shift(); this.rest = 1.2; } } else if (this.rest > 0) this.rest -= dt; else if (x > this.home + 0.02) v = -Math.min(5, (x - this.home) / dt); this.k.w_drive(b, 1, v, 0, 0, 0, 0, 0); }
 
   // ---- what is there after a step
@@ -264,7 +264,7 @@ export class Side {
     for (const t of [...this.things.values()]) {
       // a piece: the kernel has its place from the first step on
       if (t.piece) { const m = 96 * t.b, v = [F[m + 4], F[m + 5], F[m + 6]]; t.piece.new = false; t.p = this.pose(t).p; t.was = t.v; t.v = v; t.speed = len(v); t.peak = Math.max(t.peak, t.T); continue; }
-      if (this.stuff_of(t.kind) && t.T >= changes(t.kind.of) && this.hand_over(t)) continue;
+      if (this.stuff_of(t.kind) && t.T >= changes(t.kind.of)) { if (this.hand_over(t)) continue; k.w_heat(t.b, t.f.perKelvin, changes(t.kind.of) - 1, t.f.toAir); } // where there is no room for its parcels it stays as hot as a hard thing can be
       const m = 96 * t.b, p = [F[m], F[m + 1], F[m + 2]], v = [F[m + 4], F[m + 5], F[m + 6]], was = t.p, wet = F[m + 62], T = Number(this.B[48 * t.b + 26]) / F[m + 50]; t.speed = len(v); t.root = I[m + 59]; fizz += F[m + 63]; if (t.grabbed) t.rode = false; else if (wet > 0.1 && this.age - this.surge < 5) t.rode = true;
       if (mid) { const a = sub(was, mid), b = sub(p, mid), la = len(a), lb = len(b); if (wet > 0.05 || t.grabbed || lb < SEA_UNDER(this.world) || t.root !== t.b) t.turned = 0; else if (la > 1 && lb > 1) t.turned += Math.acos(Math.min(1, dot(a, b) / la / lb)); }
       if (wet > t.wet + 0.04 && t.speed > 9) { const big = t.speed * t.scale * t.scale * (wet - t.wet) * 0.02; if (big > 0.05) this.noises.push({ what: 'splash', loud: Math.min(1, big), size: t.scale, x: p }); if (t.kind.id === 'duck') this.noises.push({ what: 'quack', loud: Math.min(1, 0.4 + t.speed / 120), size: t.scale, x: p }); }
@@ -338,7 +338,7 @@ export class Side {
     for (const f of this.flying) { if (!f.lead) continue; const u = 1 - Math.max(0, f.wait) / f.lead, x = f.from.map((v, a) => v + (f.x[a] - v) * u), i = KINDS.findIndex(t => t.id === f.id); out[q] = 0; out[q + 1] = i; out[q + 2] = f.scale; out.set(x, q + 3); out[q + 6] = 1; out[q + 10] = f.o.heat; q += FLOATS; }
     return out.subarray(0, q);
   }
-  news() { return { spray: this.spray, frame: this.frame, n: this.k.w_num(0), ice: this.k.w_num(8) - (this.stuffy ? this.hard : 0), bits: this.nbits, burnt: this.burnt, steam: this.steam, pieces: this.pieces(), white: this.white, water: this.liquid, thrown: this.thrown, fastest: this.k.w_num(15), rounds: this.k.w_num(12), things: this.things.size, dares: { ...this.now }, done: [...this.done], wall: this.wall ? this.F[96 * this.wall] : 0, tool: this.tool ? { name: this.tool.name, x: this.tool.x, spout: this.tool.spout, full: this.tool.full } : null, grab: this.grab ? this.grab.x : null, noises: this.noises.slice(0, 24), ...this.world.rules?.tell?.(this) }; }
+  news() { return { spray: this.spray, frame: this.frame, n: this.k.w_num(0), ice: this.k.w_num(8) - (this.stuffy ? this.hard : 0), bits: this.nbits, burnt: this.ashes, steam: this.steam, pieces: this.pieces(), white: this.white, water: this.liquid, thrown: this.thrown, fastest: this.k.w_num(15), rounds: this.k.w_num(12), things: this.things.size, dares: { ...this.now }, done: [...this.done], wall: this.wall ? this.F[96 * this.wall] : 0, tool: this.tool ? { name: this.tool.name, x: this.tool.x, spout: this.tool.spout, full: this.tool.full } : null, grab: this.grab ? this.grab.x : null, noises: this.noises.slice(0, 24), ...this.world.rules?.tell?.(this) }; }
 }
 export const PER_THING = FLOATS; export { PER_BIT };
 const ROWS = [null, ...STUFF_NAMES.map(n => STUFFS[n])];

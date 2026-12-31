@@ -3,8 +3,9 @@
 // Green and Sainz 2009; the smoothing keeps edges as Truong and Yuksel 2018 do). Things are round-cornered boxes and balls.
 // The hash behind the noise is from "Hash without Sine", copyright 2014 David Hoskins, MIT License (hash-LICENSE.txt). The curve that folds
 // the light into what a screen shows is Krzysztof Narkowicz's, "ACES Filmic Tone Mapping Curve" (2016).
-import { SHAPES, MEASURED, MATERIALS, KINDS, TOOLS } from './stuff.js';
-import { PER_THING } from './side.js';
+import { SHAPES, MEASURED, MATERIALS, KINDS, TOOLS, STUFF_NAMES } from './stuff.js';
+import { PER_THING, PER_BIT } from './side.js';
+const BIT_LOOKS = [null, ...STUFF_NAMES.map(n => MATERIALS[n].look)]; // how a parcel of each of the kernel's stuffs is drawn
 import { SKYWARD, GLOBE_V, GLOBE_F, SHELL_V, SHELL_F, FIRE_F, HOLE_F, FOLD_F, globe_mesh, SATURN } from './globe.js';
 import { Melt } from './melt.js';
 
@@ -301,18 +302,29 @@ export class Draw {
   ball(coarse) { const gl = this.gl, [a, b] = this.globeFrom.slice(coarse, coarse + 2); gl.bindVertexArray(this.globeVao); gl.drawElements(gl.TRIANGLES, b - a, gl.UNSIGNED_INT, 4 * a); }
 
   // ---- one block that can be any box or ball: eight eighths of a ball, pulled apart in the shader
-  block() {
-    const gl = this.gl, m = 7, v = [], ix = []; const sides = [[0, 1, 2], [1, 2, 0], [2, 0, 1]];
+  block() { [this.blockVao, this.blockCount, this.copies] = this.mesh(7); [this.beadVao, this.beadCount, this.beadCopies] = this.mesh(2); }
+  /// The block with `m` steps to an eighth of each side, and a buffer for its copies. The coarse one is for the bits: parcels of a stuff, drawn one by one.
+  mesh(m) {
+    const gl = this.gl, v = [], ix = []; const sides = [[0, 1, 2], [1, 2, 0], [2, 0, 1]];
     for (const [a, b, c] of sides) for (const s of [-1, 1]) { const row = []; for (let h = 0; h < 2; h++) for (let j = 0; j <= m; j++) for (let q = 0; q < 2; q++) for (let i = 0; i <= m; i++) { const u = q ? i / m : i / m - 1, w = h ? j / m : j / m - 1; const n = [0, 0, 0]; n[a] = s; n[b] = Math.tan(u * Math.PI / 4); n[c] = Math.tan(w * Math.PI / 4); const k = [0, 0, 0]; k[a] = s; k[b] = q ? 1 : -1; k[c] = h ? 1 : -1; row.push([...k, ...unit(n)]); }
       const at = v.length / 6, wide = 2 * (m + 1); row.forEach(r => v.push(...r)); for (let j = 0; j < wide - 1; j++) for (let i = 0; i < wide - 1; i++) { const p = at + j * wide + i; s > 0 ? ix.push(p, p + 1, p + wide, p + 1, p + wide + 1, p + wide) : ix.push(p, p + wide, p + 1, p + 1, p + wide, p + wide + 1); } }
-    this.blockVao = gl.createVertexArray(); gl.bindVertexArray(this.blockVao); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
-    const i = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); this.blockCount = ix.length; this.copies = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.copies); for (let k = 0; k < 7; k++) { gl.enableVertexAttribArray(2 + k); gl.vertexAttribPointer(2 + k, 4, gl.FLOAT, false, 112, 16 * k); gl.vertexAttribDivisor(2 + k, 1); }
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    const i = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); const copies = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, copies); for (let k = 0; k < 7; k++) { gl.enableVertexAttribArray(2 + k); gl.vertexAttribPointer(2 + k, 4, gl.FLOAT, false, 112, 16 * k); gl.vertexAttribDivisor(2 + k, 1); } return [vao, ix.length, copies];
   }
   /// Adds the parts of a thing to a list of copies: its place, its turn (1, i, j, k), its colours.
   static parts(list, parts, middle, scale, p, q, paints, look, heat = 0, wet = 0) {
     const [w, x, y, z] = q, r = [[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]];
     for (const t of parts) { const c = paints ? paints[t.paint || 0] : t.colour || look.colour, b = t.b || [t.r, t.r, t.r]; list.push(...r[0], p[0], ...r[1], p[1], ...r[2], p[2], ...b, t.r, t.a[0] - middle[0], t.a[1] - middle[1], t.a[2] - middle[2], scale, ...c, t.grain ?? look.grain, t.metal ?? look.metal, t.rough ?? look.rough, t.heat ? t.heat + 273 : heat, wet); }
   }
+  /// The bits of this moment as copies of the coarse block: each a ball of its stuff's colour, smooth where it is liquid, small where it is gas, glowing by its heat. Says how many.
+  beads_of(bits, per) {
+    const n = bits ? bits.length / PER_BIT : 0; if (!n) return 0; const out = this.beadList?.length >= 28 * n ? this.beadList : this.beadList = new Float32Array(28 * Math.max(256, 2 * n)), r = Math.cbrt(1 / per) * 0.72;
+    for (let j = 0; j < n; j++) { const q = PER_BIT * j, o = 28 * j, code = bits[q + 4], look = BIT_LOOKS[code & 15] || BIT_LOOKS[1], state = code >> 4, c = look.colour; out.fill(0, o, o + 28); out[o] = out[o + 5] = out[o + 10] = 1; out[o + 3] = bits[q]; out[o + 7] = bits[q + 1]; out[o + 11] = bits[q + 2]; out[o + 12] = out[o + 13] = out[o + 14] = out[o + 15] = 1;
+      out[o + 19] = state === 3 ? r * 0.5 : state === 1 ? r * 1.12 : r; out[o + 20] = c[0]; out[o + 21] = c[1]; out[o + 22] = c[2]; out[o + 23] = state === 1 ? 0 : look.grain; out[o + 24] = look.metal; out[o + 25] = state === 1 ? Math.min(look.rough, 0.16) : look.rough; out[o + 26] = bits[q + 3]; }
+    const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, this.beadCopies); gl.bufferData(gl.ARRAY_BUFFER, out.subarray(0, 28 * n), gl.DYNAMIC_DRAW); return n;
+  }
+  /// Draws the bits with the program that is in use: after the things, wherever they are drawn.
+  beads(n) { if (!n) return; const gl = this.gl; gl.bindVertexArray(this.beadVao); gl.drawElementsInstanced(gl.TRIANGLES, this.beadCount, gl.UNSIGNED_SHORT, 0, n); }
   /// Draws a list of copies of the block.
   blocks(list, lit, maps) { const gl = this.gl, count = this.copies_of(list); this.use('part', PART_V, PART_F); this.light_up(lit); this.bind(maps); gl.bindVertexArray(this.blockVao); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); }
   copies_of(list) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, this.copies); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.DYNAMIC_DRAW); return list.length / 28; }
@@ -358,17 +370,17 @@ export class Draw {
     const list = this.stillList.slice(); this.wallNow ??= this.walls.map(([d, part]) => dot(d, sub(view.eye, part.a)) > 0 ? 0 : 1); this.walls.forEach(([d, part, look], i) => { const near = dot(d, sub(view.eye, part.a)) > 0; this.wallNow[i] += ((near ? 0 : 1) - this.wallNow[i]) * Math.min(1, dt * 9); const u = this.wallNow[i]; if (u < 0.02) return; const low = part.a[2] - part.b[2], tall = part.b[2] * u; Draw.parts(list, [part.lip ? { ...part, a: [part.a[0], part.a[1], -0.2 + (part.a[2] + 0.2) * u] } : { ...part, a: [part.a[0], part.a[1], low + tall], b: [part.b[0], part.b[1], Math.max(tall, part.r)] }], [0, 0, 0], 1, [0, 0, 0], [1, 0, 0, 0], null, look); });
     this.away = 0; // how far out of the pool the farthest thing lies, so that its shadow is drawn too
     const T = state.things; const holes = []; for (let q = 0; q < T.length; q += PER_THING) { const kind = KINDS[T[q + 1]], m = MATERIALS[kind.of]; if (this.big && kind.eats) { holes.push([T[q + 3], T[q + 4], T[q + 5], T[q + 2]]); continue; } if (w.deck) this.away = Math.max(this.away, Math.hypot(T[q + 3] - w.grid[0] / 2, T[q + 4] - w.grid[1] / 2)); Draw.parts(list, SHAPES[kind.shape].parts, MEASURED[kind.shape].middle, T[q + 2], [T[q + 3], T[q + 4], T[q + 5]], [T[q + 6], T[q + 7], T[q + 8], T[q + 9]], kind.paints, kind.look || m.look, T[q + 10], T[q + 11]); }
-    if (this.big) this.wind(state.news); this.hottest(T, state.news); this.helpers(list, state.news); this.paddle(list, state.news.wall); const count = this.copies_of(list);
+    if (this.big) this.wind(state.news); this.hottest(T, state.news); this.helpers(list, state.news); this.paddle(list, state.news.wall); const count = this.copies_of(list), beads = this.beads_of(state.bits, w.now || 8);
 
     // the sun's view: what casts a shadow, and the first skin of water on its way
     const mid = w.pull ? hub(w) : [w.grid[0] / 2, w.grid[1] / 2, 8], reach = w.pull ? 26 : [Math.hypot(w.grid[0], w.grid[1]) / 2 + 3, 50, 75, 105].find((v, i) => v > this.away + 4 || i === 3), up = Math.abs(this.sky.sun[2]) > 0.95 ? [1, 0, 0] : [0, 0, 1]; const sv = look_at(mid.map((v, a) => v + this.sky.sun[a] * 100), mid, up), sp = flat(reach, 20, 180), toSun = times(sp, sv); const S = this.picture('shade', 1024, 1024, 'shade'), Z = this.picture('top', 256, 256, 'top'); const water = n > state.news.ice;
-    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true); this.into(S); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4); this.use('partSun', PART_V, HEAD + 'void main(){}'); this.set({ V: sv, P: sp }); gl.bindVertexArray(this.blockVao); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); const globe = [...mid, w.pull?.radius || 1], lift = w.maps?.lift; if (this.big) { this.use('globeSun', HEAD + GLOBE_V, HEAD + 'void main(){}'); this.set({ V: sv, P: sp, globe, lift }); this.bind({ tMore: this.charted.tMore }); this.ball(1); } gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true); this.into(S); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4); this.use('partSun', PART_V, HEAD + 'void main(){}'); this.set({ V: sv, P: sp }); gl.bindVertexArray(this.blockVao); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); this.beads(beads); const globe = [...mid, w.pull?.radius || 1], lift = w.maps?.lift; if (this.big) { this.use('globeSun', HEAD + GLOBE_V, HEAD + 'void main(){}'); this.set({ V: sv, P: sp, globe, lift }); this.bind({ tMore: this.charted.tMore }); this.ball(1); } gl.disable(gl.POLYGON_OFFSET_FILL);
     const size = Math.cbrt(1 / (w.now || 8)) * 1.28; const drops = (name, f, P, V, tall, want, big, more) => { this.use(name, DROP_V, f); this.set({ V, P, tall, size: big, ...more }); this.whole({ want }); gl.bindVertexArray(this.dropsVao); gl.drawArrays(gl.POINTS, 0, n); }; if (ice) drops('dropSun', DROP_SUN, sp, sv, 1024, 1, size * 0.8); this.into(Z); gl.clear(gl.DEPTH_BUFFER_BIT); if (water) drops('dropSun', DROP_SUN, sp, sv, 256, 0, size);
     const sunny = { toSun, sunBox: [reach, 160, 1 / 1024, water ? 1 : 0] }, sunT = this.big ? { tShade: S, tTop: Z, tMore: this.charted.tMore, tMoon: this.moons() } : { tShade: S, tTop: Z };
 
     // what is solid
     const A = this.picture('scene', W, H, 'hdr+depth'); this.into(A); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.ALWAYS); this.use('sky', QUAD, SKY_F); const g0 = w.grid; this.light_up({ iV, tan_: tan2, clip, land: this.sky.land, earth: this.sky.earth, foot: w.ground === 'snow' ? [2, 2, g0[0] - 2, g0[1] - 2] : w.ground === 'sand' ? [2, 2, g0[0] + 6, g0[1] - 2] : [1, 1, g0[0] - 1, g0[1] - 1], ...sunny }); this.bind(this.big ? { ...sunT, tRing: this.charted.tRing } : sunT); this.fill(); gl.depthFunc(gl.LEQUAL); gl.enable(gl.CULL_FACE);
-    this.use('part', PART_V, PART_F); this.light_up({ V: view.V, P: view.P, eye: view.eye, portrait: 0, ...sunny }); this.bind(sunT); gl.bindVertexArray(this.blockVao); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count);
+    this.use('part', PART_V, PART_F); this.light_up({ V: view.V, P: view.P, eye: view.eye, portrait: 0, ...sunny }); this.bind(sunT); gl.bindVertexArray(this.blockVao); gl.drawElementsInstanced(gl.TRIANGLES, this.blockCount, gl.UNSIGNED_SHORT, 0, count); this.beads(beads);
     if (this.big) { this.use('globe', HEAD + GLOBE_V, HEAD + LIGHT + GLOBE_F); this.light_up({ V: view.V, P: view.P, eye: view.eye, lift, bed: w.maps.bed, ...sunny }); this.bind({ ...sunT, tMap: this.charted.tMap }); this.ball(0); } gl.disable(gl.CULL_FACE);
     if (this.slopeCount) { this.use('ground', GROUND_V, PART_F); this.light_up({ V: view.V, P: view.P, eye: view.eye, portrait: 0, uPaint: [0.93, 0.78, 0.54, 9], uStuff: [0, 0.85, 0, 0], ...sunny }); this.bind(sunT); gl.bindVertexArray(this.slopeVao); gl.drawElements(gl.TRIANGLES, this.slopeCount, gl.UNSIGNED_SHORT, 0); }
 

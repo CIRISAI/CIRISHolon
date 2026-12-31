@@ -85,16 +85,18 @@
   (local.get $b))
 
 ;; the meeting at $h came with the speed $v: if that is enough to break the piece $l on $o, a thing or the world, the blow is noted
-(func $crack_blow (param $h i32) (param $l i32) (param $o i32) (param $v f32) (local $m i32) (local $n i32) (local $w i32) (local $end i32) (local $give f32) (local $e f32)
+(func $crack_blow (param $h i32) (param $l i32) (param $o i32) (param $v f32) (local $d i32) (local $m i32) (local $n i32) (local $w i32) (local $end i32) (local $give f32) (local $e f32)
   (local.set $n (i32.load (i32.const 0x418)))
-  (if (i32.or (i32.or (i32.lt_u (local.get $l) (i32.const 25)) (i32.ge_u (local.get $o) (i32.const 25))) (i32.ge_s (local.get $n) (i32.const 8))) (then (return)))
-  (local.set $m (call $mover (local.get $l))) (if (i32.or (i32.lt_s (i32.load offset=240 (local.get $m)) (i32.const 64)) (f32.gt (f32.load offset=252 (local.get $m)) (f32.const 0))) (then (return)))
-  (local.set $give (f32.add (if (result f32) (i32.load offset=228 (local.get $m)) (then (f32.div (f32.const 1) (f32.mul (f32.convert_i32_s (i32.load offset=240 (local.get $m))) (f32.load (i32.const 0x46c))))) (else (f32.load offset=28 (local.get $m)))) (f32.load offset=28 (call $mover (local.get $o)))))
-  (local.set $e (f32.div (f32.mul (f32.mul (f32.const 0.5) (local.get $v)) (local.get $v)) (local.get $give))) (if (f32.le (local.get $e) (f32.load (i32.const 0x50c))) (then (return)))
+  (if (i32.or (i32.or (i32.lt_u (local.get $l) (i32.const 25)) (i32.and (i32.ge_u (local.get $o) (i32.const 25)) (i32.eqz (f32.gt (f32.load (i32.const 0x554)) (f32.const 0))))) (i32.ge_s (local.get $n) (i32.const 8))) (then (return)))
+  ;; S8b: how fast and how hard a blow must be is the stuff's of the piece; law 37 lets a piece break on a piece
+  (local.set $m (call $mover (local.get $l))) (local.set $d (call $row (i32.load offset=232 (local.get $m)))) (if (f32.lt (local.get $v) (f32.load offset=52 (local.get $d))) (then (return)))
+  (if (i32.or (i32.lt_s (i32.load offset=240 (local.get $m)) (i32.const 64)) (f32.gt (f32.load offset=252 (local.get $m)) (f32.const 0))) (then (return)))
+  (local.set $give (f32.add (if (result f32) (i32.load offset=228 (local.get $m)) (then (f32.div (f32.const 1) (f32.mul (f32.mul (f32.convert_i32_s (i32.load offset=240 (local.get $m))) (f32.load (i32.const 0x46c))) (f32.load (local.get $d))))) (else (f32.load offset=28 (local.get $m)))) (f32.load offset=28 (call $mover (local.get $o)))))
+  (local.set $e (f32.div (f32.mul (f32.mul (f32.const 0.5) (local.get $v)) (local.get $v)) (local.get $give))) (if (f32.le (local.get $e) (f32.load offset=48 (local.get $d))) (then (return)))
   (local.set $w (i32.const 0xc00)) (local.set $end (i32.add (local.get $w) (i32.shl (local.get $n) (i32.const 5))))
   (block $new (loop $known (br_if $new (i32.ge_u (local.get $w) (local.get $end))) (if (i32.eq (i32.load offset=16 (local.get $w)) (local.get $l)) (then (return))) (local.set $w (i32.add (local.get $w) (i32.const 32))) (br $known)))
   (v128.store (local.get $w) (f32x4.replace_lane 3 (v128.load (local.get $h)) (local.get $e))) (i32.store offset=16 (local.get $w) (local.get $l)) (i32.store offset=20 (local.get $w) (local.get $o))
-  (f32.store offset=24 (local.get $w) (f32.mul (f32.const 1.6) (call $mn (f32.sqrt (f32.sqrt (f32.div (local.get $e) (f32.load (i32.const 0x50c))))) (f32.const 3))))
+  (f32.store offset=24 (local.get $w) (f32.mul (f32.const 1.6) (call $mn (f32.sqrt (f32.sqrt (f32.div (local.get $e) (f32.load offset=48 (local.get $d))))) (f32.const 3))))
   (i32.store (i32.const 0x418) (i32.add (local.get $n) (i32.const 1))))
 
 ;; the blow at $w breaks its piece. The new pieces' starts stand by fours at 0x1d000: x (12), y (12), z (12), and their names (12)
@@ -149,7 +151,7 @@
   (local.set $h (i32.const 0x10000)) (local.set $end (i32.add (local.get $h) (i32.mul (i32.load (i32.const 0x410)) (i32.const 80))))
   (block $all (loop $hits (br_if $all (i32.ge_u (local.get $h) (local.get $end)))
     (local.set $v (f32.neg (f32.load offset=52 (local.get $h))))
-    (if (i32.eqz (f32.lt (local.get $v) (f32.load (i32.const 0x538)))) (then
+    (if (i32.const 1) (then
       (call $crack_blow (local.get $h) (i32.load offset=64 (local.get $h)) (i32.load offset=68 (local.get $h)) (local.get $v)) (call $crack_blow (local.get $h) (i32.load offset=68 (local.get $h)) (i32.load offset=64 (local.get $h)) (local.get $v))))
     (local.set $h (i32.add (local.get $h) (i32.const 80))) (br $hits)))
   (local.set $n (i32.load (i32.const 0x418))) (if (i32.eqz (local.get $n)) (then (return)))

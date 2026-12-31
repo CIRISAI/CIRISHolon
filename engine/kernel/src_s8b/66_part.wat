@@ -159,7 +159,7 @@
       ;; its cell: whole numbers under 2^23 are exact in f32, and 2^23 more puts them in the last bits
       (local.set $x (f32x4.mul (f32x4.floor (v128.load offset=0x214000 (i32.shl (local.get $j) (i32.const 4)))) (v128.load (i32.const 0x1d370))))
       (local.set $c (i32.sub (i32.reinterpret_f32 (f32.add (f32.add (f32.add (f32x4.extract_lane 0 (local.get $x)) (f32x4.extract_lane 1 (local.get $x))) (f32x4.extract_lane 2 (local.get $x))) (f32.const 0x1p23))) (i32.const 0x4b000000)))
-      (if (i32.eqz (local.tee $l (i32.load8_u offset=0x5ec640 (local.get $j)))) (then (if (i32.lt_s (i32.load offset=0x514280 (i32.shl (local.get $j) (i32.const 2))) (local.get $still)) (then
+      (if (i32.eqz (local.tee $l (i32.load8_u offset=0x5ec640 (local.get $j)))) (then (if (i32.lt_s (i32.load offset=0x514280 (i32.shl (local.get $j) (i32.const 2))) (i32.mul (i32.sub (i32.const 0) (i32.div_s (i32.load offset=0x1418 (i32.shl (i32.shr_u (i32.load8_u offset=0x5d4500 (local.get $j)) (i32.const 2)) (i32.const 7))) (i32.const 10))) (i32.const 9))) (then
         (local.set $x (v128.load offset=0x394140 (i32.shl (local.get $j) (i32.const 4)))) (local.set $x (f32x4.mul (local.get $x) (local.get $x)))
         (if (f32.lt (f32.add (f32.add (f32x4.extract_lane 0 (local.get $x)) (f32x4.extract_lane 1 (local.get $x))) (f32x4.extract_lane 2 (local.get $x))) (f32.const 100)) (then
           (local.set $a (i32.shl (local.get $c) (i32.const 2))) (i32.store offset=0x38d9780 (local.get $a) (i32.add (i32.load offset=0x38d9780 (local.get $a)) (i32.const 1))) (local.set $loose (i32.add (local.get $loose) (i32.const 1)))))))))

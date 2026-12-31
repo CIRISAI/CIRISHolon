@@ -298,7 +298,10 @@ core at rest, the median of five processes, against a bar of 6 ms, and 4.32 ms w
 page is a phone game, `docs/water-game/`, with eight worlds, the Earth, Mars and an ice moon among them, and
 thirty-six dares that scripted fingers meet in the page's test. In one of the worlds planets are parcels of rock and iron that
 only their own pull holds together: they stretch, tear, and melt into one. The flow is a declared model and no result of a walk. The register carries the two as
-`kernel.water_parcels` and `page.water_game`.
+`kernel.water_parcels` and `page.water_game`. Since 2026-12-31 the page plays on S8b (`engine/kernel/S8B_RESULTS.md`;
+`engine/kernel/briefs/STUFF.md`), S8a with a stuff under every parcel, in the register as `kernel.stuff_parcels`: in the
+garden, the pool and the breaking wave a thing that gets hot enough, or is hit hard enough, melts, burns or breaks as
+parcels of its own stuff.
 
 `TIERS.md` fences the cube's dynamics until the rungs beneath certify. The clock stands inside that fence as a
 declared model: real water's values in a declared row, the arithmetic exact, and nothing claimed about the derived

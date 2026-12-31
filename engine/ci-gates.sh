@@ -1910,7 +1910,7 @@ else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi
 
-# THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8a.wasm, byte for
+# THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8b.wasm, byte for
 # byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all thirty-six
 # dares by rays and messages as a finger does, and then plays at random. It needs node alone. Where Playwright has a
 # browser it opens each world there too, and says so where there is none.

@@ -159,6 +159,31 @@ is S8a's fragments with these changes.
 
 The step's time is read in Node on the build's machine. Nobody has read it on a phone.
 
+**The page plays on it: `docs/water-game/kernel_s8b.wasm`**, the pinned module byte for byte. It departs from §3 in two ways, and
+the research lead has not ruled on either. Item 2: a thing is not a piece from the start. Ruling 3: a hollow thing is a
+shell only once it is parcels, and no test reads whether a boat with a hole in it sinks.
+
+- **Where.** The garden, the pool and the breaking wave get the ten rows and the page's law. The planets keep S8a's law,
+  and a thing there stays hard and is thrown no hotter than its stuff stays hard.
+- **Hard until it can change.** A thing is the hard shape it was while nothing can change it. It floats, rolls and is
+  carried as before, and every dare plays as before.
+- **Parcels when it can.** It is laid as parcels of its stuff when it is thrown hotter than its stuff melts or kindles,
+  when it is of glass, or when the throw is hard enough to break it (the stuff's least speed and strength). A hard thing
+  that the torch brings to that heat is handed over to parcels where it lies. The torch is at 1,700 K.
+- **A whole piece is a thing still.** While a piece has all its parcels it is drawn as the thing and a finger takes it.
+  Once it has lost one, its parcels are bits, each drawn as a small ball of its stuff, glowing by its heat; what burns is
+  drawn as hot as a flame.
+- **A hollow thing** is a shell: it gets the parcels its weight asks, the outermost ones.
+- **The tools' heat** for a hard thing is scaled to the law's unit. Without that the wand cooled a boat sixteen times too
+  fast.
+
+**The cost.** Under the page's law the pool's step takes 1.67 times what it takes under S8a's law, about 3.7 ms where it
+was 2.2 ms on the build's machine, because heat then goes one parcel at a time. Nobody has read it on a phone.
+
+Read by the page's test on 2026-12-31 (`S8B_RESULTS.md`, "The page"): gold runs under the torch and sets again, oak burns
+in the air and not under water, glass breaks and none of its parcels is lost, and the torch turns the pool's duck into
+parcels of plastic in 0.6 s.
+
 ## 7. Tasks
 
 1. The rulings of §3. Done.
@@ -167,5 +192,6 @@ The step's time is read in Node on the build's machine. Nobody has read it on a 
    the break by stuff; its laws and rough play.
 4. Done: the module's fragments by hand, held to the referee after every line and step.
 5. Done: scripts, pins, gate, the step's timer, the planted faults, the CI block.
-6. The page on S8b: things laid as pieces, the slider freed, the picture of a stuff's liquid and of fire, the dares.
-7. Results, the register's statement, `CAMPAIGNS.md`, the CI block.
+6. Done, as a first stage: the page on S8b. Things are laid as pieces where they can change, the slider goes to 3,000 °C,
+   and the picture draws a stuff's bits and what burns. No dare is new.
+7. Done: results (`S8B_RESULTS.md`), the register's statements, `CAMPAIGNS.md`, the CI block.

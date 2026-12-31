@@ -222,7 +222,7 @@ boundary. The [channel controls](conformance/unify/RCA_CAUSAL_RESULTS.md) define
 
 | Tasks | Requires | Deliverable |
 |---|---|---|
-| F1, F2 | — | Decide PRICE-FORM-2 at `1e-6`; complete the 2,048-cut census. |
+| F1, F2 | — | F1 is read: PRICE-FORM-3, NOT-32/9, the coefficient `3.5555357` to `2e-8` (`conformance/unify/PRICE_FORM3_RESULTS.md`); owed, its closed form. F2: complete the 2,048-cut census. |
 | F3 | G6 (as F3a) | Derive the local speed-turning contact: F3a and F3b in section B. |
 | F4 | F3, B19 | Calculate the next-order closed-set mass. |
 | F5, F6 | B24, C15 | Establish one sixteen per baryon; derive the proton-decay rate. |

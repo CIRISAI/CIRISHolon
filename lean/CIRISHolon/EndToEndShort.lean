@@ -90,7 +90,7 @@ theorem short_chain (rows : NuThirdRead.Rows) (ruled : EndToEnd.Ruled) :
     Whole.sumOver (fun q _ => q * q) = 16 / 3 ∧
     ∑ i : Fin 10, ConeCount.count i = 36 ∧
     -- 5. the price is a read; beside it, the match: the corners' exact weight, the coefficient and the price's form
-    --    (one number on two sets of cones; the closed form owed to PRICE-FORM-2, 128)
+    --    (the corners' weight and the form's arithmetic; the price's closed form is owed, 128)
     (-4 * 1 + 4 / (9 * 1) : ℚ) = -32 / 9 ∧
     ((3 / 2 : ℝ) * (32 / 9) = 16 / 3 ∧ (16 / 3 : ℝ) / (24 * Real.pi ^ 2) = 2 / (9 * Real.pi ^ 2)) ∧
     2 / (9 * Real.pi ^ 2) * Real.log 3 - 1 / (24 * Real.pi ^ 2) = (16 * Real.log 3 - 3) / (72 * Real.pi ^ 2) ∧

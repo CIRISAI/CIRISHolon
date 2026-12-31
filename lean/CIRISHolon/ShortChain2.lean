@@ -273,7 +273,7 @@ structure Identifications where
       (GANTT A10, A12; SIXTEEN-FORCED-1 holds the reading). -/
   sixteenIsGeneration : Prop
   /-- The corners' exact weight `-32/9` with the partners' `3/2` is the coefficient of the electron's price. Tested by
-      PRICE-FORM-2 at `1e-6` (GANTT F1; campaign 128). -/
+      PRICE-FORM-3, which reads NOT-32/9 on the frame's own cut (`conformance/unify/PRICE_FORM3_RESULTS.md`; campaign 128). -/
   cornersArePriceCoefficient : Prop
   /-- The three copies of every word (`ForcedThree.three_copies`) are the three families. Tested by what breaks rank
       one and the second light scale (GANTT C-lane; campaign 131). -/

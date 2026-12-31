@@ -76,7 +76,7 @@
           "path": "engine/kernel/S8B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e2ed4bffde2f6d7e81c82b18c1edbb1619c22843ca2d12eb7b2427cfa2481c1f"
+            "value": "e8807e2047d4e4f14bf02b4cd9c06382756ff6408a537848d102c7b2f5d8df30"
           },
           "quote": "The kernel ends on the pin of each of 34 scripts, chained over every line and step."
         },
@@ -96,7 +96,7 @@
           "path": "engine/kernel/S8B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "e2ed4bffde2f6d7e81c82b18c1edbb1619c22843ca2d12eb7b2427cfa2481c1f"
+            "value": "e8807e2047d4e4f14bf02b4cd9c06382756ff6408a537848d102c7b2f5d8df30"
           },
           "quote": "`node plants8b.mjs`: 44 of 44 planted faults caught, and the module with no fault is green."
         }

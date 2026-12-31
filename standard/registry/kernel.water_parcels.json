@@ -243,7 +243,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "5ad0dac24c5b0a424575c8246d4996af46ac2795c9e0eed81d637cfc8e087d7d"
+            "value": "6154610bc170f632ab8bf6e24a8410ff46ed36fa2a3cd992e6a558965ecf41cf"
           },
           "quote": "The 46 scripts of the pins, 432 records and 420 steps made call by call agree to the bit"
         },
@@ -269,7 +269,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "5ad0dac24c5b0a424575c8246d4996af46ac2795c9e0eed81d637cfc8e087d7d"
+            "value": "6154610bc170f632ab8bf6e24a8410ff46ed36fa2a3cd992e6a558965ecf41cf"
           },
           "quote": "`node gate8a.mjs --no-cost` reads 8 of 8: 432 records of 46 scripts."
         },
@@ -295,7 +295,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "5ad0dac24c5b0a424575c8246d4996af46ac2795c9e0eed81d637cfc8e087d7d"
+            "value": "6154610bc170f632ab8bf6e24a8410ff46ed36fa2a3cd992e6a558965ecf41cf"
           },
           "quote": "balls and crates of 0.24 to 0.917 of water's weight lie within 0.27 cell of Archimedes' depth"
         },
@@ -321,7 +321,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "5ad0dac24c5b0a424575c8246d4996af46ac2795c9e0eed81d637cfc8e087d7d"
+            "value": "6154610bc170f632ab8bf6e24a8410ff46ed36fa2a3cd992e6a558965ecf41cf"
           },
           "quote": "A pool of 45,000 parcels with a boat, a raft, a ring and a duck takes 2.67 ms a step on one core"
         }
@@ -338,7 +338,7 @@
           "path": "engine/kernel/S8A_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "5ad0dac24c5b0a424575c8246d4996af46ac2795c9e0eed81d637cfc8e087d7d"
+            "value": "6154610bc170f632ab8bf6e24a8410ff46ed36fa2a3cd992e6a558965ecf41cf"
           },
           "quote": "`node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green."
         }

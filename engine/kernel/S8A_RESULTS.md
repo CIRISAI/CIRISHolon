@@ -36,7 +36,7 @@ processes.
 
 **A phone game runs on it.** `docs/water-game/` has eight worlds: a planet of water, the Earth as rock round iron, the Earth
 with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave. Since 2026-12-31 the page plays on S8b's module
-(`S8B_RESULTS.md`), which is S8a to the bit for a world of water alone under S8a's law. Scripted fingers meet all thirty-six of its dares on that module, and in the worlds of water the heat's books
+(`S8B_RESULTS.md`), which is S8a to the bit for a world of water alone under S8a's law. Scripted fingers meet all thirty-seven of its dares on that module, and in the worlds of water the heat's books
 read 0 after each of them. A die that plays for ten minutes in each world breaks nothing, and in the worlds of water no heat
 is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this machine, the page was opened at the sizes of a
 phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame. Every world
@@ -110,7 +110,7 @@ The page's planted faults are counted in `S8B_RESULTS.md`, since the page plays 
 | the same pool half a second after fifteen red-hot balls fall into it | none | 4.32 ms |
 | the module against the referee, over all scripts and 80 worlds of rough play | equal to the bit | equal |
 | the module's size | none | 107,911 bytes |
-| the dares | each met by scripted fingers | thirty-six of thirty-six |
+| the dares | each met by scripted fingers | thirty-seven of thirty-seven |
 | a step of Mars with its sea and of the ice moon, against the water planet's 1.59 ms at rest and 3.25 ms in play | 1.25 of it | Mars 1.01 and 0.75, the ice moon 1.06 and 0.72 |
 | a step of the Earth, against the same | 1.25 of it | 1.21 in play, and 1.79 at rest: missed. At rest it is 1.01 of the step of the pool, the dearest small world, and it stays |
 | a step of the page in the world of rock, with the Moon coming down and with a second Earth | the pool's 6 ms | 2.92 and 5.06 ms, the means of 20 s; one in a hundred takes over 9.7 and 17.9 |

@@ -67,7 +67,8 @@ a phone, and no fast path for water under the page's law is built.
 the ten rows. A thing there is the hard shape it was for as long as nothing can change it. It is laid as parcels of its
 stuff when it is thrown hotter than its stuff melts or kindles, when it is of glass, or when the throw is hard enough to
 break it, and a hard thing that a torch brings to that heat is handed over to parcels where it lies. On the planets a
-thing stays hard and is thrown no hotter than its stuff stays hard. Read by the page's own test, `node
+thing stays hard and is thrown no hotter than its stuff stays hard, but for the water planet: it has the ten rows too, and its
+core, island and grass are parcels of granite and cork that stand fast. Read by the page's own test, `node
 docs/water-game/smoke.mjs`:
 
 | what | read |
@@ -79,9 +80,14 @@ docs/water-game/smoke.mjs`:
 | a glass ball thrown at the floor at 80 cells a second | 3 pieces after 8 steps, none of its 196 parcels lost |
 | the torch on the plastic duck in the pool | the duck is parcels of plastic after 0.6 s |
 | a whole glass ball and 26 nickel balls thrown after it | 24 hard things, and the glass ball keeps its place |
+| the water planet's core, island and grass | 1,568, 1,452 and 432 parcels of granite and cork that stand fast; after 5 s no parcel is 0.05 cell outside its shape |
+| the torch on the grass for 5 s | 127 parcels of cork burnt |
+| three large nickel balls thrown at the island as hard as a finger throws | 3 cracks, and less than a fifth of the island is left |
+| five large nickel balls at 3,000 °C thrown at the planet's middle | 0 parcels of the core are left |
+| a black hole thrown at the ice moon | the moon's heart of rock is handed over as parcels after 0.7 s and eaten 5 s later |
 
-Every line of the page's test is green, 122 of them.
-`node docs/water-game/smoke.mjs --plants`: 609 of 609 on the page.
+Every line of the page's test is green, 124 of them.
+`node docs/water-game/smoke.mjs --plants`: 622 of 622 on the page.
 
 ## What it is not
 
@@ -91,6 +97,9 @@ Every line of the page's test is green, 122 of them.
 4. A hollow thing is a shell by its weight alone. Water does not fill a boat with a hole.
 5. Thirty-nine pieces have a name at once, ice among them.
 6. A broken piece is drawn as small balls, one for each parcel.
+7. The rock of the Earth and of Mars goes only into a black hole. The garden's floor, the pool's basin and the beach stay as they are.
+8. On the Earth, on Mars and on the ice moon a thing stays hard.
+9. Water gets into the rim of the water planet's core: 26 parcels lie within 1.5 cells of its middle after 5 s.
 
 ## Owed
 

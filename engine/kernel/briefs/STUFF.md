@@ -184,6 +184,31 @@ Read by the page's test on 2026-12-31 (`S8B_RESULTS.md`, "The page"): gold runs 
 in the air and not under water, glass breaks and none of its parcels is lost, and the torch turns the pool's duck into
 parcels of plastic in 0.6 s.
 
+**The ground, ruled on 2026-12-31.** The research lead ruled that every object of the game can be destroyed, the water
+planet's core among them. That takes ruling 5 back where the parcels fit, and is built so far:
+
+- **The water planet.** Its core, its island and its grass are ground of a stuff: 1,568 and 1,452 parcels of granite and
+  432 of cork, laid as pieces that stand fast (`w_anchor`, said at every step, as Mars says it for its ice). The world has
+  the ten rows and the page's law, so a thing there is thrown at any heat. Ground is drawn as the solid it was until it
+  has lost a parcel, and bit by bit after that. It stands fast while half of it is there. What is left is a loose piece.
+- **The ice moon.** A black hole is on its tray. One that reaches the heart of rock hands the moon over to a world of
+  parcels (`icyrock`), as the Earth and Mars are handed over: a ball of rock of 180 km, 5 cells of 36 km, that pulls with
+  4.83 cells/s². That is a ball of 2,400 kg/m³; the density is typed from memory and nobody has read it. The sea and the
+  ice stay behind.
+
+**What nothing changes, and why.**
+
+1. The rock of the Earth and of Mars under anything but a black hole. As parcels the hard Earth is 68,600 at the coarsest
+   beside a sea of 46,000, and the kernel holds 98,304.
+2. The garden's floor, the pool's basin and the beach. They stand on the floor of the kernel's box, and the box has no
+   parcels under it.
+3. A thing on the Earth, on Mars and on the ice moon. Those worlds keep S8a's law, and their own rules are written for
+   its unit of heat. Nobody has tried them under the page's law.
+4. The black hole, and the hot ground a blow leaves on a planet.
+
+**The cost on the water planet.** Its step takes 1.65 times what it took with the ground as solids (10.5 ms and 6.4 ms
+on the build's machine while the page's test ran beside it). Nobody has read it on a phone.
+
 ## 7. Tasks
 
 1. The rulings of §3. Done.

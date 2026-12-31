@@ -2,7 +2,7 @@
 CIRISHolon.ReachOrder: a word in the walk's frames that never returns.
 
 The word is the record's, `w = y x y⁻¹ x` (`conformance/omega/BARRINGTON2_STAKE.md`, the row for Brylinski and
-Brylinski, view V4): an eighth-turn about axis 1 and then an eighth-turn about axis 3.
+Brylinski, view V4): the product of an eighth-turn about axis 1 and an eighth-turn about axis 3.
 
 PROVED.
 
@@ -31,7 +31,7 @@ open Matrix Complex CIRISHolon.PalindromeCJWW
 
 noncomputable section
 
-/-- The record's word: an eighth-turn about axis 1, then one about axis 3. -/
+/-- The record's word: the product of an eighth-turn about axis 1 and one about axis 3. -/
 def w : Matrix (Fin 2) (Fin 2) ℂ := y * x * y⁻¹ * x
 
 theorem w_mem_SU : w ∈ specialUnitaryGroup (Fin 2) ℂ := by

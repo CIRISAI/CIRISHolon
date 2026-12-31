@@ -424,10 +424,158 @@
     (br_if $next (i32.lt_u (local.tee $b (i32.add (local.get $b) (i32.const 1))) (i32.const 25))))
   (i64.store (i32.const 0x590) (i64.add (i64.load (i32.const 0x590)) (local.get $sum))))
 
+;; ---- S8b: the same call for a world that holds another stuff than water, or whose law asks for the glow, the bounds or another
+;; unit of heat (0x4a0 or 0x4a4 is set). One parcel and one cell at a time, in the order of holon-stuff-ref/src/heat.rs, `warm`.
+;; hz (0x39a0000) is the heat for a kelvin of a cell's parcels and ho (0x3a60140) how many of its sides are open to the air.
+(func $any_tools (param $hdt f32) (local $t i32) (local $k i32) (local $i i32) (local $n i32) (local $q i32) (local $h i32) (local $lo i32) (local $hi i32) (local $new i32) (local $p i32) (local $r f32) (local $r2 f32) (local $e f32) (local $d v128) (local $sum i64)
+  (local.set $n (i32.load (i32.const 0x400)))
+  (loop $tools
+    (local.set $t (i32.add (i32.const 0x600) (i32.shl (local.get $k) (i32.const 5))))
+    (if (i32.eqz (f32.le (local.tee $r (f32.load offset=12 (local.get $t))) (f32.const 0))) (then
+      (local.set $r2 (f32.mul (local.get $r) (local.get $r))) (local.set $i (i32.const 0))
+      (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+        (local.set $d (f32x4.sub (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4))) (v128.load (local.get $t)))) (local.set $e (call $dot3 (local.get $d) (local.get $d)))
+        (if (i32.eqz (f32.gt (local.get $e) (local.get $r2))) (then
+          (local.set $q (i32.trunc_sat_f32_s (f32.mul (f32.mul (f32.load offset=16 (local.get $t)) (f32.sub (f32.const 1) (f32.mul (f32.const 0.6) (f32.div (local.get $e) (local.get $r2))))) (local.get $hdt))))
+          (local.set $h (i32.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))))
+          (local.set $p (i32.add (i32.shl (local.get $k) (i32.const 7)) (i32.shl (i32.shr_u (i32.load8_u offset=0x5d4500 (local.get $i)) (i32.const 2)) (i32.const 3))))
+          (local.set $lo (i32.load offset=0x1c00 (local.get $p))) (local.set $hi (i32.load offset=0x1c04 (local.get $p))) (local.set $new (i32.add (local.get $h) (local.get $q)))
+          (if (i32.lt_s (local.get $q) (i32.const 0))
+            (then (local.set $lo (select (local.get $lo) (local.get $h) (i32.lt_s (local.get $lo) (local.get $h)))) (local.set $new (select (local.get $new) (local.get $lo) (i32.gt_s (local.get $new) (local.get $lo)))))
+            (else (local.set $hi (select (local.get $hi) (local.get $h) (i32.gt_s (local.get $hi) (local.get $h)))) (local.set $new (select (local.get $new) (local.get $hi) (i32.lt_s (local.get $new) (local.get $hi))))))
+          (i32.store offset=0x514280 (i32.shl (local.get $i) (i32.const 2)) (local.get $new)) (local.set $sum (i64.add (local.get $sum) (i64.extend_i32_s (i32.sub (local.get $new) (local.get $h)))))))
+        (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next)))))
+    (br_if $tools (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (i32.const 4))))
+  (i64.store (i32.const 0x598) (i64.add (i64.load (i32.const 0x598)) (local.get $sum))))
+;; the cells of the last time are emptied; each parcel's temperature, and what water and solid lay in their cells
+(func $any_lay (param $flare f32) (local $r i32) (local $nr i32) (local $nx i32) (local $ny i32) (local $c i32) (local $e i32) (local $i i32) (local $n i32) (local $k i32) (local $x i32) (local $t f32) (local $pos v128)
+  (local.set $nx (i32.load (i32.const 0x450))) (local.set $ny (i32.load (i32.const 0x454))) (local.set $nr (i32.mul (local.get $ny) (i32.load (i32.const 0x458))))
+  (loop $rows
+    (if (i32.load8_u offset=0x40000 (local.get $r)) (then
+      (local.set $c (i32.add (i32.mul (local.get $nx) (local.get $r)) (i32.load8_u offset=0x3c000 (local.get $r)))) (local.set $e (i32.add (i32.mul (local.get $nx) (local.get $r)) (i32.load8_u offset=0x40000 (local.get $r))))
+      (block $done (loop $cells (br_if $done (i32.ge_u (local.get $c) (local.get $e)))
+        (i32.store offset=0x3759500 (i32.shl (local.get $c) (i32.const 2)) (i32.const 0)) (f32.store offset=0x35d9280 (i32.shl (local.get $c) (i32.const 2)) (f32.const 0)) (f32.store offset=0x39a0000 (i32.shl (local.get $c) (i32.const 2)) (f32.const 0))
+        (local.set $c (i32.add (local.get $c) (i32.const 1))) (br $cells)))))
+    (i32.store8 offset=0x3c000 (local.get $r) (i32.const 255)) (i32.store8 offset=0x40000 (local.get $r) (i32.const 0))
+    (br_if $rows (i32.lt_u (local.tee $r (i32.add (local.get $r) (i32.const 1))) (local.get $nr))))
+  (local.set $n (i32.load (i32.const 0x400)))
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+    (local.set $k (i32.load8_u offset=0x5d4500 (local.get $i)))
+    (local.set $t (call $temp (i32.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))) (i32.shr_u (local.get $k) (i32.const 2)))) (f32.store offset=0x5743c0 (i32.shl (local.get $i) (i32.const 2)) (local.get $t))
+    (if (i32.ne (i32.and (local.get $k) (i32.const 3)) (i32.const 3)) (then
+      (local.set $pos (i32x4.trunc_sat_f32x4_s (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4))))) (local.set $x (i32x4.extract_lane 0 (local.get $pos)))
+      (local.set $r (i32.add (i32x4.extract_lane 1 (local.get $pos)) (i32.mul (local.get $ny) (i32x4.extract_lane 2 (local.get $pos))))) (local.set $c (i32.shl (i32.add (local.get $x) (i32.mul (local.get $nx) (local.get $r))) (i32.const 2)))
+      (i32.store offset=0x3759500 (local.get $c) (i32.add (i32.load offset=0x3759500 (local.get $c)) (i32.const 1))) (f32.store offset=0x35d9280 (local.get $c) (f32.add (f32.load offset=0x35d9280 (local.get $c)) (local.get $t)))
+      (if (f32.gt (local.get $flare) (f32.const 0)) (then
+        (f32.store offset=0x39a0000 (local.get $c) (f32.add (f32.load offset=0x39a0000 (local.get $c)) (f32.load offset=72 (i32.add (call $row (i32.shr_u (local.get $k) (i32.const 2))) (i32.shl (i32.and (local.get $k) (i32.const 3)) (i32.const 2))))))))
+      (local.set $x (i32.and (local.get $x) (i32.const 255))) (local.set $e (i32.and (local.get $x) (i32.const 252))) (local.set $x (i32.add (i32.or (local.get $x) (i32.const 3)) (i32.const 1)))
+      (if (i32.lt_u (local.get $e) (i32.load8_u offset=0x3c000 (local.get $r))) (then (i32.store8 offset=0x3c000 (local.get $r) (local.get $e))))
+      (if (i32.gt_u (local.get $x) (i32.load8_u offset=0x40000 (local.get $r))) (then (i32.store8 offset=0x40000 (local.get $r) (local.get $x))))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next))))
+;; one side of cell $c, the cell $d: an empty one is open unless it is solid; with a full one the upper of the two works out their trade
+(func $any_side (param $c i32) (param $d i32) (param $s i32) (param $t f32) (param $uc f32) (param $flare f32) (result i32) (local $k f32) (local $q i64)
+  (if (i32.eqz (i32.load offset=0x3759500 (i32.shl (local.get $d) (i32.const 2)))) (then (return (i32.ne (i32.load8_u offset=0xae5180 (local.get $d)) (i32.const 2)))))
+  (if (i32.eqz (local.get $s)) (then (return (i32.const 0)))) (local.set $k (local.get $uc))
+  (if (f32.gt (local.get $flare) (f32.const 0)) (then (local.set $k (f32.div (local.get $uc) (f32.add (f32.const 1)
+    (f32.div (f32.mul (f32.const 6) (local.get $uc)) (call $mn (f32.load offset=0x39a0000 (i32.shl (local.get $c) (i32.const 2))) (f32.load offset=0x39a0000 (i32.shl (local.get $d) (i32.const 2))))))))))
+  (local.set $q (i64.extend_i32_s (i32.trunc_sat_f32_s (f32.mul (f32.sub (f32.load offset=0x35d9280 (i32.shl (local.get $d) (i32.const 2))) (local.get $t)) (local.get $k)))))
+  (i64.store offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3)) (i64.add (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (local.get $q)))
+  (i64.store offset=0x1355b80 (i32.shl (local.get $d) (i32.const 3)) (i64.sub (i64.load offset=0x1355b80 (i32.shl (local.get $d) (i32.const 3))) (local.get $q))) (i32.const 0))
+;; $pass 0: a cell's mean. 1: its trades with the cells beside it and with the air. 2: what each of its parcels gets, the rest waits
+(func $any_cells (param $pass i32) (param $hdt f32) (param $flare f32) (param $most i64)
+  (local $r i32) (local $nr i32) (local $nx i32) (local $sz i32) (local $c i32) (local $e i32) (local $c4 i32) (local $open i32) (local $n i32) (local $t f32) (local $uc f32) (local $ua f32) (local $ta f32) (local $w f32) (local $q i64) (local $air i64) (local $n8 i64)
+  (local.set $nx (i32.load (i32.const 0x450))) (local.set $sz (i32.load (i32.const 0x45c))) (local.set $nr (i32.mul (i32.load (i32.const 0x454)) (i32.load (i32.const 0x458))))
+  (local.set $uc (f32.mul (f32.load (i32.const 0x4f4)) (local.get $hdt))) (local.set $ua (f32.mul (f32.load (i32.const 0x4fc)) (local.get $hdt))) (local.set $ta (f32.load (i32.const 0x500)))
+  (loop $rows
+    (if (i32.load8_u offset=0x40000 (local.get $r)) (then
+      (local.set $c (i32.add (i32.mul (local.get $nx) (local.get $r)) (i32.load8_u offset=0x3c000 (local.get $r)))) (local.set $e (i32.add (i32.mul (local.get $nx) (local.get $r)) (i32.load8_u offset=0x40000 (local.get $r))))
+      (block $done (loop $cells (br_if $done (i32.ge_u (local.get $c) (local.get $e))) (local.set $c4 (i32.shl (local.get $c) (i32.const 2)))
+        (if (local.tee $n (i32.load offset=0x3759500 (local.get $c4))) (then
+          (if (i32.eqz (local.get $pass)) (then (f32.store offset=0x35d9280 (local.get $c4) (f32.div (f32.load offset=0x35d9280 (local.get $c4)) (f32.convert_i32_s (local.get $n))))))
+          (if (i32.eq (local.get $pass) (i32.const 1)) (then
+            (local.set $t (f32.load offset=0x35d9280 (local.get $c4)))
+            (local.set $open (call $any_side (local.get $c) (i32.sub (local.get $c) (i32.const 1)) (i32.const 0) (local.get $t) (local.get $uc) (local.get $flare)))
+            (local.set $open (i32.add (local.get $open) (call $any_side (local.get $c) (i32.add (local.get $c) (i32.const 1)) (i32.const 1) (local.get $t) (local.get $uc) (local.get $flare))))
+            (local.set $open (i32.add (local.get $open) (call $any_side (local.get $c) (i32.sub (local.get $c) (local.get $nx)) (i32.const 0) (local.get $t) (local.get $uc) (local.get $flare))))
+            (local.set $open (i32.add (local.get $open) (call $any_side (local.get $c) (i32.add (local.get $c) (local.get $nx)) (i32.const 1) (local.get $t) (local.get $uc) (local.get $flare))))
+            (local.set $open (i32.add (local.get $open) (call $any_side (local.get $c) (i32.sub (local.get $c) (local.get $sz)) (i32.const 0) (local.get $t) (local.get $uc) (local.get $flare))))
+            (local.set $open (i32.add (local.get $open) (call $any_side (local.get $c) (i32.add (local.get $c) (local.get $sz)) (i32.const 1) (local.get $t) (local.get $uc) (local.get $flare))))
+            (i32.store offset=0x3a60140 (local.get $c4) (local.get $open))
+            (if (local.get $open) (then
+              (if (f32.gt (local.get $flare) (f32.const 0))
+                (then (local.set $w (f32.mul (f32.mul (local.get $ua) (f32.add (f32.const 1) (f32.mul (local.get $flare) (f32.mul (f32.mul (local.get $t) (local.get $t)) (local.get $t))))) (f32.convert_i32_s (local.get $open))))
+                  (local.set $q (i64.extend_i32_s (i32.trunc_sat_f32_s (f32.mul (f32.sub (local.get $ta) (local.get $t)) (f32.div (local.get $w) (f32.add (f32.const 1) (f32.div (local.get $w) (f32.load offset=0x39a0000 (local.get $c4))))))))))
+                (else (local.set $q (i64.extend_i32_s (i32.trunc_sat_f32_s (f32.mul (f32.mul (f32.sub (local.get $ta) (local.get $t)) (local.get $ua)) (f32.convert_i32_s (local.get $open))))))))
+              (i64.store offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3)) (i64.add (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (local.get $q))) (local.set $air (i64.add (local.get $air) (local.get $q)))))))
+          (if (i32.eq (local.get $pass) (i32.const 2)) (then
+            (local.set $n8 (i64.extend_i32_s (local.get $n))) (local.set $q (i64.div_s (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (local.get $n8)))
+            (if (i64.lt_s (local.get $q) (i64.sub (i64.const 0) (local.get $most))) (then (local.set $q (i64.sub (i64.const 0) (local.get $most))))) (if (i64.gt_s (local.get $q) (local.get $most)) (then (local.set $q (local.get $most))))
+            (i32.store offset=0x36993c0 (local.get $c4) (i32.wrap_i64 (local.get $q)))
+            (i64.store offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3)) (i64.sub (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (i64.mul (local.get $q) (local.get $n8))))))))
+        (local.set $c (i32.add (local.get $c) (i32.const 1))) (br $cells)))))
+    (br_if $rows (i32.lt_u (local.tee $r (i32.add (local.get $r) (i32.const 1))) (local.get $nr))))
+  (i64.store (i32.const 0x590) (i64.sub (i64.load (i32.const 0x590)) (local.get $air))))
+;; a thing's temperature of this moment: its heat over its capacity, in f64
+(func $any_thing (param $m i32) (result f32) (f32.demote_f64 (f64.div (f64.convert_i64_s (i64.load offset=208 (local.get $m))) (f64.promote_f32 (f32.load offset=200 (local.get $m))))))
+;; parcel $i at the skin of thing $b: the skin's votes, and the heat they trade. What the parcel gets of it
+(func $any_skin (param $i i32) (param $b i32) (param $t f32) (param $solid i32) (param $ice i32) (param $ut f32) (result i32) (local $m i32) (local $l i32) (local $q i32) (local $k i32) (local $s f32) (local $w f32) (local $cap f32)
+  (if (i32.eqz (local.get $b)) (then (return (i32.const 0)))) (local.set $m (call $mover (local.get $b))) (if (i32.eqz (i32.load offset=224 (local.get $m))) (then (return (i32.const 0))))
+  (if (f32.gt (call $gap (local.get $b) (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4)))) (f32.const 0.8)) (then (return (i32.const 0))))
+  (if (local.get $solid)
+    (then (i32.store offset=288 (local.get $m) (i32.add (i32.load offset=288 (local.get $m)) (i32.const 1)))
+      (if (local.tee $l (i32.load8_u offset=0x5ec640 (local.get $i))) (then
+        (if (i32.eqz (i32.load offset=300 (local.get $m))) (then (i32.store offset=296 (local.get $m) (local.get $l)) (i32.store offset=300 (local.get $m) (i32.const 1)))
+          (else (i32.store offset=300 (local.get $m) (i32.add (i32.load offset=300 (local.get $m)) (select (i32.const 1) (i32.const -1) (i32.eq (i32.load offset=296 (local.get $m)) (local.get $l))))))))))
+    (else (i32.store offset=292 (local.get $m) (i32.add (i32.load offset=292 (local.get $m)) (i32.const 1)))))
+  (local.set $cap (f32.load offset=200 (local.get $m))) (if (f32.le (local.get $cap) (f32.const 0)) (then (return (i32.const 0))))
+  (local.set $s (f32.sub (f32.load offset=0x23404 (i32.shl (local.get $b) (i32.const 6))) (f32.load (i32.const 0x4d8))))
+  (local.set $w (f32.mul (local.get $ut) (if (result f32) (local.get $ice) (then (f32.load (i32.const 0x508))) (else (call $warm_boil (local.get $s))))))
+  (local.set $q (i32.trunc_sat_f32_s (f32.mul (f32.sub (call $any_thing (local.get $m)) (local.get $t)) (f32.div (local.get $w) (f32.add (f32.const 1) (f32.div (local.get $w) (local.get $cap)))))))
+  (if (i32.eqz (i32.or (local.get $ice) (f32.le (local.get $s) (f32.const 60)))) (then (local.set $k (i32.trunc_sat_f32_s (f32.mul (f32.convert_i32_s (local.get $q)) (call $warm_film (local.get $s)))))))
+  (i64.store offset=208 (local.get $m) (i64.sub (i64.load offset=208 (local.get $m)) (i64.extend_i32_s (local.get $q)))) (i64.store offset=216 (local.get $m) (i64.add (i64.load offset=216 (local.get $m)) (i64.extend_i32_s (local.get $k))))
+  (i32.sub (local.get $q) (local.get $k)))
+;; each parcel: steam gives to what it is in, the others take their cell's share and mean, trade at a thing's skin, and stay in their bounds
+(func $any_parcels (param $hdt f32) (param $ceil i32)
+  (local $i i32) (local $n i32) (local $b i32) (local $m i32) (local $c i32) (local $c4 i32) (local $k i32) (local $q i32) (local $h i32) (local $d i32) (local $hot i32) (local $usa i32) (local $t f32) (local $mix f32) (local $ut f32) (local $usw f32) (local $air i64)
+  (local.set $mix (f32.mul (f32.load (i32.const 0x4f8)) (local.get $hdt))) (local.set $ut (f32.mul (f32.load (i32.const 0x504)) (local.get $hdt))) (local.set $usw (f32.mul (f32.load (i32.const 0x52c)) (local.get $hdt)))
+  (local.set $usa (i32.trunc_sat_f32_s (f32.mul (f32.load (i32.const 0x530)) (local.get $hdt)))) (local.set $b (i32.const 1))
+  (loop $things (local.set $m (call $mover (local.get $b)))
+    (v128.store offset=288 (local.get $m) (v128.const i64x2 0 0)) (f32.store offset=252 (local.get $m) (f32.const 0)) (f32.store offset=0x23404 (i32.shl (local.get $b) (i32.const 6)) (f32.const 0))
+    (if (i32.and (i32.ne (i32.load offset=224 (local.get $m)) (i32.const 0)) (f32.gt (f32.load offset=200 (local.get $m)) (f32.const 0))) (then (f32.store offset=0x23404 (i32.shl (local.get $b) (i32.const 6)) (call $any_thing (local.get $m)))))
+    (br_if $things (i32.lt_u (local.tee $b (i32.add (local.get $b) (i32.const 1))) (i32.const 25))))
+  (local.set $n (i32.load (i32.const 0x400)))
+  (block $done (loop $next (br_if $done (i32.ge_u (local.get $i) (local.get $n)))
+    (block $parcel
+      (local.set $c (call $cell (v128.load offset=0x214000 (i32.shl (local.get $i) (i32.const 4))))) (local.set $c4 (i32.shl (local.get $c) (i32.const 2)))
+      (local.set $t (f32.load offset=0x5743c0 (i32.shl (local.get $i) (i32.const 2)))) (local.set $k (i32.load8_u offset=0x5d4500 (local.get $i))) (local.set $h (i32.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))))
+      (if (i32.eq (i32.and (local.get $k) (i32.const 3)) (i32.const 3)) (then
+        (if (i32.gt_s (i32.load offset=0x3759500 (local.get $c4)) (i32.const 0))
+          (then (local.set $q (i32.trunc_sat_f32_s (f32.mul (f32.sub (local.get $t) (f32.load offset=0x35d9280 (local.get $c4))) (local.get $usw)))) (local.set $q (select (local.get $q) (i32.const 0) (i32.gt_s (local.get $q) (i32.const 0))))
+            (i64.store offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3)) (i64.add (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (i64.extend_i32_s (local.get $q)))))
+          (else (local.set $q (local.get $usa)) (local.set $air (i64.add (local.get $air) (i64.extend_i32_s (local.get $q))))))
+        (i32.store offset=0x514280 (i32.shl (local.get $i) (i32.const 2)) (i32.sub (local.get $h) (local.get $q))) (br $parcel)))
+      (local.set $q (i32.trunc_sat_f32_s (f32.mul (f32.sub (f32.load offset=0x35d9280 (local.get $c4)) (local.get $t)) (local.get $mix))))
+      (i64.store offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3)) (i64.sub (i64.load offset=0x1355b80 (i32.shl (local.get $c) (i32.const 3))) (i64.extend_i32_s (local.get $q))))
+      (local.set $h (i32.add (local.get $h) (i32.add (i32.load offset=0x36993c0 (local.get $c4)) (local.get $q))))
+      (local.set $h (i32.add (local.get $h) (call $any_skin (local.get $i) (i32.load8_u offset=0xb75540 (i32.shl (local.get $c) (i32.const 1))) (local.get $t) (i32.eq (i32.and (local.get $k) (i32.const 3)) (i32.const 2)) (i32.ne (local.get $k) (i32.const 1)) (local.get $ut))))
+      (local.set $h (i32.add (local.get $h) (call $any_skin (local.get $i) (i32.load8_u offset=0xb75541 (i32.shl (local.get $c) (i32.const 1))) (local.get $t) (i32.eq (i32.and (local.get $k) (i32.const 3)) (i32.const 2)) (i32.ne (local.get $k) (i32.const 1)) (local.get $ut))))
+      (local.set $d (call $row (i32.shr_u (local.get $k) (i32.const 2))))
+      (if (local.get $ceil) (then
+        (if (i32.gt_s (local.get $h) (i32.load offset=64 (local.get $d))) (then (local.set $air (i64.add (local.get $air) (i64.extend_i32_s (i32.sub (local.get $h) (i32.load offset=64 (local.get $d)))))) (local.set $h (i32.load offset=64 (local.get $d))))
+          (else (if (i32.lt_s (local.get $h) (i32.load offset=68 (local.get $d))) (then (local.set $air (i64.sub (local.get $air) (i64.extend_i32_s (i32.sub (i32.load offset=68 (local.get $d)) (local.get $h))))) (local.set $h (i32.load offset=68 (local.get $d)))))))))
+      (i32.store offset=0x514280 (i32.shl (local.get $i) (i32.const 2)) (local.get $h)) (if (i32.gt_s (local.get $h) (i32.load offset=32 (local.get $d))) (then (local.set $hot (i32.const 1)))))
+    (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $next)))
+  (i32.store (i32.const 0x428) (local.get $hot)) (i64.store (i32.const 0x590) (i64.add (i64.load (i32.const 0x590)) (local.get $air))))
+(func $warm_any (param $dt f32) (local $hu f32) (local $hdt f32) (local $flare f32) (local $most i64)
+  (local.set $hu (f32.load (i32.const 0x548))) (local.set $hdt (f32.mul (local.get $dt) (local.get $hu))) (local.set $flare (f32.load (i32.const 0x550))) (local.set $most (i64.trunc_sat_f32_s (f32.mul (f32.const 976562.5) (local.get $hu))))
+  (call $any_tools (local.get $hdt)) (call $any_lay (local.get $flare)) (call $any_cells (i32.const 0) (local.get $hdt) (local.get $flare) (local.get $most)) (call $any_cells (i32.const 1) (local.get $hdt) (local.get $flare) (local.get $most))
+  (call $any_cells (i32.const 2) (local.get $hdt) (local.get $flare) (local.get $most)) (call $any_parcels (local.get $hdt) (f32.gt (f32.load (i32.const 0x558)) (f32.const 0))) (call $warm_air (local.get $dt)))
+
 ;; call 14, on every second step and for two steps of $dt seconds: the tools; the cells and the air; the parcels, with
 ;; the things that have some at their skin; and last what the things give the air
 (func $c_warm (param $dt f32) (local $hdt f32) (local $some i32)
   (if (i32.and (i32.load (i32.const 0x448)) (i32.const 1)) (then (return)))
   (local.set $dt (f32.add (local.get $dt) (local.get $dt))) (local.set $hdt (f32.mul (local.get $dt) (f32.const 256)))
+  (if (i32.or (i32.load (i32.const 0x4a0)) (i32.load (i32.const 0x4a4))) (then (call $warm_any (local.get $dt)) (return)))
   (call $warm_tools (local.get $hdt)) (call $warm_lay) (call $warm_rows) (call $warm_cells (local.get $hdt))
   (local.set $some (call $warm_things (local.get $hdt))) (call $warm_parcels (local.get $hdt) (local.get $some)) (if (local.get $some) (then (call $warm_air (local.get $dt)))))

@@ -84,10 +84,10 @@
 
 ;; one parcel of four that have no way of their own: number $i, and $j is four times its place among the four
 (func $splat_one (param $i i32) (param $j i32)
-  (local $kind i32) (local $hard i32) (local $r i32) (local $d i32) (local $m i32) (local $c i32) (local $cu i32) (local $cv i32) (local $cw i32) (local $l i32) (local $k f32) (local $a f32) (local $v0 f32)
+  (local $kind i32) (local $st i32) (local $hard i32) (local $r i32) (local $d i32) (local $m i32) (local $c i32) (local $cu i32) (local $cv i32) (local $cw i32) (local $l i32) (local $k f32) (local $a f32) (local $v0 f32)
   (local $f v128) (local $au v128) (local $av v128) (local $aw v128) (local $w v128) (local $q v128) (local $t v128)
   (local.set $c (i32.load offset=0x1d170 (local.get $j))) (v128.store16_lane 0 (local.get $c) (i8x16.min_u (v128.load16_splat (local.get $c)) (v128.load32_zero offset=0x1d160 (local.get $j))))
-  (local.set $kind (i32.and (i32.load8_u offset=0x5d4500 (local.get $i)) (i32.const 3))) (local.set $a (f32.load offset=0x21400c (i32.shl (local.get $i) (i32.const 4)))) (local.set $v0 (f32.load (i32.const 0x46c)))
+  (local.set $st (i32.load8_u offset=0x5d4500 (local.get $i))) (local.set $kind (i32.and (local.get $st) (i32.const 3))) (local.set $st (i32.add (i32.const 0x1400) (i32.shl (i32.shr_u (local.get $st) (i32.const 2)) (i32.const 7)))) (local.set $a (f32.load offset=0x21400c (i32.shl (local.get $i) (i32.const 4)))) (local.set $v0 (f32.load (i32.const 0x46c)))
   (local.set $hard (i32.and (i32.eq (local.get $kind) (i32.const 2)) (i32.ne (i32.load8_u offset=0x5ec640 (local.get $i)) (i32.const 0))))
   (local.set $c (i32.load offset=0x1d0c0 (local.get $j))) (local.set $cu (i32.load offset=0x1d0d0 (local.get $j))) (local.set $cv (i32.load offset=0x1d0e0 (local.get $j))) (local.set $cw (i32.load offset=0x1d0f0 (local.get $j)))
   (local.set $f (v128.load64_splat offset=0x1d100 (i32.shl (local.get $j) (i32.const 1)))) (local.set $t (v128.load64_splat offset=0x1d120 (i32.shl (local.get $j) (i32.const 1))))
@@ -109,7 +109,7 @@
       (if (i32.eq (local.get $kind) (i32.const 3))
         ;; steam goes with the flow and adds no speed; with no air in it it adds nothing
         (then (if (f32.le (local.get $a) (f32.const 0)) (then (return)))
-          (local.set $q (f32x4.replace_lane 1 (f32x4.splat (f32.mul (local.get $v0) (local.get $a))) (f32.mul (local.get $v0) (f32.const 0.02)))))
+          (local.set $q (f32x4.replace_lane 1 (f32x4.splat (f32.mul (local.get $v0) (local.get $a))) (f32.mul (f32.mul (local.get $v0) (f32.const 0.02)) (f32.load (local.get $st))))))
         (else
           (local.set $q (v128.load offset=0x394140 (i32.shl (local.get $i) (i32.const 4))))
           (local.set $au (i8x16.shuffle 0 1 2 3 16 17 18 19 4 5 6 7 20 21 22 23 (f32x4.mul (local.get $t) (i32x4.splat (i32x4.extract_lane 0 (local.get $q)))) (local.get $t)))
@@ -117,8 +117,9 @@
           (local.set $aw (i8x16.shuffle 0 1 2 3 16 17 18 19 4 5 6 7 20 21 22 23 (f32x4.mul (local.get $f) (i32x4.splat (i32x4.extract_lane 2 (local.get $q)))) (local.get $f)))
           ;; loose ice takes the room of ice; water, that of its air and its warmth besides its own
           (local.set $k (f32.sub (f32.mul (f32.convert_i32_s (i32x4.extract_lane 0 (i32x4.min_s (i32x4.max_s (v128.load32_zero offset=0x514280 (i32.shl (local.get $i) (i32.const 2))) (v128.const i32x4 0 0 0 0)) (v128.load32_zero (i32.const 0x488))))) (f32.load (i32.const 0x478))) (f32.const 4)))
-          (local.set $q (f32x4.replace_lane 1 (f32x4.splat (f32.mul (local.get $v0) (if (result f32) (i32.eq (local.get $kind) (i32.const 2)) (then (f32.load (i32.const 0x4f0)))
-            (else (f32.add (f32.add (f32.const 1) (local.get $a)) (f32.mul (f32.mul (f32.load (i32.const 0x51c)) (local.get $k)) (local.get $k))))))) (local.get $v0)))))
+          (local.set $q (f32x4.replace_lane 1 (f32x4.splat (f32.mul (local.get $v0) ;; S8b: a solid takes its stuff's room, another liquid than water one and its air; and each weighs what its stuff weighs
+            (if (result f32) (i32.eq (local.get $kind) (i32.const 2)) (then (f32.load offset=4 (local.get $st)))
+            (else (if (result f32) (i32.eq (local.get $st) (i32.const 0x1400)) (then (f32.add (f32.add (f32.const 1) (local.get $a)) (f32.mul (f32.mul (f32.load (i32.const 0x51c)) (local.get $k)) (local.get $k)))) (else (f32.add (f32.const 1) (local.get $a)))))))) (f32.mul (local.get $v0) (f32.load (local.get $st)))))))
       (local.set $q (i8x16.shuffle 0 1 2 3 4 5 6 7 0 1 2 3 4 5 6 7 (local.get $q) (local.get $q))) (local.set $f (i8x16.shuffle 0 1 2 3 0 1 2 3 4 5 6 7 4 5 6 7 (local.get $f) (local.get $f)))
       (loop $row
         (local.set $d (i32.load offset=0x1d1d0 (local.get $r))) (local.set $m (i32.add (local.get $j) (i32.shl (local.get $r) (i32.const 2)))) (local.set $w (v128.load32_splat offset=0x1d000 (local.get $m)))
@@ -202,7 +203,7 @@
 ;; its stretch. Four of water, and four of ice with a name, have a way of their own, written out parcel by parcel. All
 ;; others, and the last one to three, go to $splat_one
 (func $c_splat
-  (local $i i32) (local $n i32) (local $p i32) (local $j i32) (local $kinds i32) (local $c i32) (local $c1 i32) (local $c2 i32) (local $c3 i32) (local $l i32) (local $m i32)
+  (local $i i32) (local $n i32) (local $p i32) (local $j i32) (local $kinds i32) (local $raw i32) (local $c i32) (local $c1 i32) (local $c2 i32) (local $c3 i32) (local $l i32) (local $m i32)
   (local $nx4 i32) (local $nx8 i32) (local $nx16 i32) (local $sz4 i32) (local $sz8 i32) (local $sz16 i32)
   (local $x v128) (local $y v128) (local $z v128) (local $hx v128) (local $hy v128) (local $hz v128) (local $ix v128) (local $iy v128) (local $iz v128)
   (local $fx v128) (local $fy v128) (local $fz v128) (local $gx v128) (local $gy v128) (local $gz v128) (local $e v128) (local $d v128) (local $k v128)
@@ -221,8 +222,8 @@
     (local.set $t0 (v128.load offset=0x214000 (local.get $p))) (local.set $t1 (v128.load offset=0x214010 (local.get $p))) (local.set $t2 (v128.load offset=0x214020 (local.get $p))) (local.set $t3 (v128.load offset=0x214030 (local.get $p)))
     (local.set $x (i8x16.shuffle 0 1 2 3 16 17 18 19 4 5 6 7 20 21 22 23 (local.get $t0) (local.get $t1))) (local.set $y (i8x16.shuffle 0 1 2 3 16 17 18 19 4 5 6 7 20 21 22 23 (local.get $t2) (local.get $t3)))
     (local.set $z (i8x16.shuffle 8 9 10 11 24 25 26 27 12 13 14 15 28 29 30 31 (local.get $t0) (local.get $t1))) (local.set $k (i8x16.shuffle 8 9 10 11 24 25 26 27 12 13 14 15 28 29 30 31 (local.get $t2) (local.get $t3)))
-    (local.set $kinds (i32.and (i32.load offset=0x5d4500 (local.get $i)) (i32.const 0x03030303)))
-    (if (i32.eq (local.get $kinds) (i32.const 0x01010101)) (then
+    (local.set $raw (i32.load offset=0x5d4500 (local.get $i))) (local.set $kinds (i32.and (local.get $raw) (i32.const 0x03030303)))
+    (if (i32.eq (local.get $raw) (i32.const 0x01010101)) (then
       ;; the volume of water: one, its air, and what its warmth swells it by
       (local.set $t0 (i8x16.shuffle 8 9 10 11 12 13 14 15 24 25 26 27 28 29 30 31 (local.get $z) (local.get $k)))
       (local.set $t1 (f32x4.sub (f32x4.mul (f32x4.convert_i32x4_s (i32x4.min_s (i32x4.max_s (v128.load offset=0x514280 (i32.shl (local.get $i) (i32.const 2))) (v128.const i32x4 0 0 0 0)) (local.get $hb))) (local.get $icw)) (v128.const f32x4 4 4 4 4)))
@@ -257,7 +258,7 @@
     (block $laid
       (block $mixed
         (br_if $mixed (i32.gt_u (i32.add (local.get $i) (i32.const 4)) (local.get $n)))
-        (if (i32.eq (local.get $kinds) (i32.const 0x01010101)) (then
+        (if (i32.eq (local.get $raw) (i32.const 0x01010101)) (then
           ;; four of water, one after the other, all in the same words: its stretch; the faces of z, of y, of x, four rows each; the middles
             ;; the first
             (local.set $c (i32.load (i32.const 0x1d170))) (v128.store16_lane 0 (local.get $c) (i8x16.min_u (v128.load16_splat (local.get $c)) (v128.load32_zero (i32.const 0x1d160))))

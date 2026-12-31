@@ -99,6 +99,8 @@
 ;;   0x494 f32 pull1
 ;;   0x498 f32 pull2
 ;;   0x49c f32 pull3
+;;   0x4a0 i32 stuffs   S8b: 1 once a parcel of another stuff than water was laid
+;;   0x4a4 i32 laws     S8b: 1 where the law asks for the glow, the bounds, or another unit of heat than 256
 ;; the arrays: address, bytes of an entry, name
 ;;   0x00004c0   4 law
 ;;   0x0000580  80 books
@@ -192,6 +194,8 @@
 ;;   0x3759500   4 cn [nc]
 ;;   0x3819640   4 up [nc]
 ;;   0x38d9780   4 un [nc]
+;;   0x39a0000   4 hz [nc]   S8b: the heat for a kelvin of a cell's parcels
+;;   0x3a60140   4 ho [nc]   S8b: how many sides of a cell are open to the air
 ;; a mover (384 bytes): 0 place and hold, 16 speed and one over its mass, 32 spin and mass, 48 turn, 64 the turn as rows,
 ;;   112 one over its inertia, 160 inertia of its own axes and scale, 176 skin (0), soft skin (8), one over scale (12), 192 bounce,
 ;;   196 friction, 200 heat for a kelvin, 204 to still air, 208 heat (i64), 216 heat for steam (i64), 224 on, 228 held, 232 shape,
@@ -204,7 +208,7 @@
 ;; the law's numbers from 0x4c0, four bytes each, in the order of the referee's `state::law`
 ;; 0x1d000 to 0x24000 is working room: nothing there outlives a call
 
-(memory (export "memory") 922)
+(memory (export "memory") 948)
 ;; the boil's table: over the boil, times still water
 (data (i32.const 0x700) "\28\6b\6e\ce\00\00\c0\40\00\00\02\c3\00\00\c0\40\00\00\c8\c2\00\00\80\3f\00\00\00\00\00\00\80\3f\00\00\20\41\00\00\20\40\00\00\f0\41\00\00\00\41\00\00\a0\42\00\00\40\40\00\00\20\43\66\66\e6\3e\00\00\c8\43\cd\cc\cc\3e\00\00\61\44\00\00\00\3f\00\00\c8\44\cd\cc\4c\3f\28\6b\6e\4e\cd\cc\4c\3f")
 ;; the places of parcels in a cell: eight, then four

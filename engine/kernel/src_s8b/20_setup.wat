@@ -86,7 +86,7 @@
   (local.set $q (i32.shl (local.get $n) (i32.const 4))) (local.set $d (i32.shl (local.get $n) (i32.const 2)))
   (v128.store offset=0x214000 (local.get $q) (local.get $x)) (v128.store offset=0x394140 (local.get $q) (local.get $v))
   (i32.store offset=0x514280 (local.get $d) (local.get $h)) (f32.store offset=0x5743c0 (local.get $d) (local.get $t))
-  (i32.store8 offset=0x5d4500 (local.get $n) (local.get $kind)) (i32.store8 offset=0x5ec640 (local.get $n) (local.get $label)))
+  (i32.store8 offset=0x5d4500 (local.get $n) (local.get $kind)) (if (i32.shr_u (local.get $kind) (i32.const 2)) (then (i32.store (i32.const 0x4a0) (i32.const 1)))) (i32.store8 offset=0x5ec640 (local.get $n) (local.get $label)))
 ;; whether a place, its last lane zero, is inside: 2.01 from the ends
 (func $put_in (param $x v128) (result i32)
   (i32x4.all_true (v128.and (f32x4.ge (local.get $x) (v128.const f32x4 2.01 2.01 2.01 0)) (f32x4.le (local.get $x) (f32x4.sub (f32x4.convert_i32x4_s (v128.load (i32.const 0x450))) (v128.const f32x4 2.01 2.01 2.01 0))))))
@@ -161,7 +161,7 @@
   (call $law_line) (local.set $k (i32.const 0x1040))
   (loop $stuffs (v128.store (local.get $k) (v128.load (i32.const 0x1000))) (v128.store offset=16 (local.get $k) (v128.load (i32.const 0x1010))) (v128.store offset=32 (local.get $k) (v128.load (i32.const 0x1020))) (v128.store offset=48 (local.get $k) (v128.load (i32.const 0x1030)))
     (br_if $stuffs (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 64))) (i32.const 0x1400))))
-  (call $law_line) (local.set $k (i32.const 0)) (call $begin_wipe (i32.const 0x1c00) (i32.const 512) (v128.const i64x2 0 0))
+  (call $law_line) (local.set $k (i32.const 0)) (call $begin_wipe (i32.const 0x1c00) (i32.const 512) (v128.const i64x2 0 0)) (i32.store (i32.const 0x4a0) (i32.const 0))
   ;; the books, the tools and the still solids; the movers, and the first of them, the world, is there and held
   (call $begin_wipe (i32.const 0x580) (i32.const 96) (v128.const i64x2 0 0)) (call $begin_wipe (i32.const 0x600) (i32.const 128) (v128.const i64x2 0 0)) (call $begin_wipe (i32.const 0x900) (i32.const 512) (v128.const i64x2 0 0))
   (loop $movers (call $begin_empty (call $mover (local.get $k))) (br_if $movers (i32.lt_u (local.tee $k (i32.add (local.get $k) (i32.const 1))) (i32.const 64))))
@@ -178,6 +178,8 @@
   (call $begin_clear (i32.const 0xb75540) (i32.shl (local.get $nc) (i32.const 1)) (local.get $used)) (call $begin_clear (i32.const 0xbd5680) (i32.shl (local.get $nc) (i32.const 4)) (local.get $used))
   (local.set $at (i32.const 0xed57c0)) (loop $eights (call $begin_clear (local.get $at) (i32.shl (local.get $nc) (i32.const 3)) (local.get $used)) (br_if $eights (i32.lt_u (local.tee $at (i32.add (local.get $at) (i32.const 0x180140))) (i32.const 0x1655e00))))
   (loop $fours (call $begin_clear (local.get $at) (i32.shl (local.get $nc) (i32.const 2)) (local.get $used)) (br_if $fours (i32.le_u (local.tee $at (i32.add (local.get $at) (i32.const 0xc0140))) (i32.const 0x38d9780))))
+  ;; S8b: the two arrays of call 14 for stuffs
+  (call $begin_clear (i32.const 0x39a0000) (i32.shl (local.get $nc) (i32.const 2)) (local.get $used)) (call $begin_clear (i32.const 0x3a60140) (i32.shl (local.get $nc) (i32.const 2)) (local.get $used))
   (i32.const 1))
 ;; the caloric lines, from the law's numbers and the stuffs' rows. Water's row, at 0x1000, is the law's own; then each stuff's row of
 ;; sixteen numbers makes what a step reads of it, at 0x1400 and 128 bytes each:
@@ -204,6 +206,7 @@
     (f32.store offset=92 (local.get $d) (local.get $ci)) (f32.store offset=96 (local.get $d) (local.get $cw)) (f32.store offset=100 (local.get $d) (local.get $cs))
     (i32.store offset=64 (local.get $d) (call $enth (f32.load (i32.const 0x54c)) (local.get $s))) (i32.store offset=68 (local.get $d) (call $enth (f32.const 20) (local.get $s)))
     (br_if $stuffs (i32.lt_u (local.tee $s (i32.add (local.get $s) (i32.const 1))) (i32.const 16))))
+  (i32.store (i32.const 0x4a4) (i32.or (i32.or (f32.ne (local.get $hu) (f32.const 256)) (f32.gt (f32.load (i32.const 0x550)) (f32.const 0))) (f32.gt (f32.load (i32.const 0x558)) (f32.const 0))))
   ;; water's line where S8a's calls read it
   (v128.store (i32.const 0x474) (v128.load (i32.const 0x1408))) (i32.store (i32.const 0x480) (i32.load (i32.const 0x1418))) (i32.store (i32.const 0x484) (i32.load (i32.const 0x141c))) (i32.store (i32.const 0x488) (i32.load (i32.const 0x1420))))
 ;; number $k of stuff $s, 1 to 15: water's are the law's

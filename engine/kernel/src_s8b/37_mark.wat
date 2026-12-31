@@ -206,7 +206,8 @@
         (if (local.get $own) (then (f32.store offset=0x1d000 (i32.shl (local.get $own) (i32.const 2)) (f32.add (f32.load offset=0x1d000 (i32.shl (local.get $own) (i32.const 2))) (local.get $s)))))
         (if (i32.and (i32.or (local.get $x) (local.get $w)) (i32.const 2)) (then (local.set $s (f32.const 1))))
         (local.set $h (i32.or (i32.and (local.get $h) (i32.const 3)) (i32.shl (f32.ge (local.get $s) (f32.const 0.999)) (i32.const 2))))
-        (if (i32.eqz (local.get $own)) (then (local.set $s (f32.mul (local.get $s) (local.get $icev)))))
+        ;; S8b: a piece takes the room of its stuff's solid
+        (if (i32.eqz (local.get $own)) (then (local.set $s (f32.mul (local.get $s) (f32.load offset=0x1404 (i32.shl (i32.load offset=232 (i32.add (i32.const 0x8000) (i32.mul (i32.load offset=8 (local.get $j)) (i32.const 384)))) (i32.const 7)))))))
         (local.set $c (select (local.get $c) (i32.const 0) (i32.and (local.get $x) (i32.const 1)))) (local.set $e (select (local.get $e) (i32.const 0) (i32.and (local.get $w) (i32.const 1))))
         (local.set $s4 (f32x4.splat (local.get $s))) (local.set $t0 (v128.and (f32x4.mul (local.get $t0) (local.get $s4)) (v128.const i32x4 -1 -1 -1 0))) (local.set $t1 (v128.and (f32x4.mul (local.get $t1) (local.get $s4)) (v128.const i32x4 -1 -1 -1 0)))
         (local.set $x (i32.load offset=8 (local.get $j))) (local.set $b (i32.add (i32.const 0x114000) (i32.shl (i32.sub (local.get $m) (i32.const 0x94000)) (i32.const 1))))

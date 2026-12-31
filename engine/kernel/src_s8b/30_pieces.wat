@@ -92,9 +92,12 @@
 (func $pieces_piece (param $name i32) (param $m i32) (param $s i32) (param $g i32) (param $dt f32)
   (local $n f64) (local $k f64) (local $v0 f64) (local $o f64) (local $x f64) (local $y f64) (local $z f64) (local $u f64) (local $v f64) (local $w f64) (local $kx f64) (local $ky f64) (local $kz f64)
   (local $a f64) (local $b f64) (local $c f64) (local $d f64) (local $e f64) (local $f f64) (local $p f64) (local $q f64) (local $r f64) (local $t f32) (local $turn v128)
-  (local.set $n (f64.convert_i32_s (i32.load offset=120 (local.get $s)))) (local.set $k (f64.add (local.get $n) (f64.promote_f32 (f32.load offset=268 (local.get $m))))) (f32.store offset=268 (local.get $m) (f32.const 0))
+  (local.set $n (f64.load offset=72 (local.get $g))) (local.set $k (f64.add (local.get $n) (f64.promote_f32 (f32.load offset=268 (local.get $m))))) (f32.store offset=268 (local.get $m) (f32.const 0))
   (local.set $v0 (f64.promote_f32 (f32.load (i32.const 0x46c)))) (local.set $t (f32.demote_f64 (f64.mul (local.get $k) (local.get $v0))))
   (i32.store offset=224 (local.get $m) (i32.const 1)) (i32.store offset=236 (local.get $m) (local.get $name)) (i32.store offset=240 (local.get $m) (i32.load offset=120 (local.get $s)))
+  ;; it takes bounce and grip from the stuff of the highest number among its parcels, when that is another than it had
+  (if (i32.ne (i32.load offset=232 (local.get $m)) (i32.load offset=124 (local.get $s))) (then (i32.store offset=232 (local.get $m) (i32.load offset=124 (local.get $s)))
+    (f32.store offset=192 (local.get $m) (f32.load offset=0x1438 (i32.shl (i32.load offset=124 (local.get $s)) (i32.const 7)))) (f32.store offset=196 (local.get $m) (f32.load offset=0x143c (i32.shl (i32.load offset=124 (local.get $s)) (i32.const 7))))))
   (f32.store offset=252 (local.get $m) (call $mx (f32.sub (f32.load offset=252 (local.get $m)) (local.get $dt)) (f32.const 0)))
   (local.set $x (f64.div (f64.load (local.get $s)) (local.get $k))) (local.set $y (f64.div (f64.load offset=8 (local.get $s)) (local.get $k))) (local.set $z (f64.div (f64.load offset=16 (local.get $s)) (local.get $k)))
   (f32.store (local.get $m) (f32.demote_f64 (local.get $x))) (f32.store offset=4 (local.get $m) (f32.demote_f64 (local.get $y))) (f32.store offset=8 (local.get $m) (f32.demote_f64 (local.get $z)))
@@ -143,7 +146,7 @@
 ;; the pieces, the pull, and last the things in ice, which take their motion from their piece
 (func $c_pieces (param $dt f32)
   (local $i i32) (local $n i32) (local $j i32) (local $a i32) (local $b i32) (local $l i32) (local $m i32) (local $s i32) (local $bits i32) (local $ice i32) (local $own i32) (local $many i32) (local $fast i32) (local $nice i32) (local $nsteam i32) (local $end i32)
-  (local $kind v128) (local $xy v128) (local $yz v128) (local $uv v128) (local $vw v128) (local $z v128) (local $s0 v128) (local $s1 v128) (local $s2 v128) (local $s3 v128) (local $s4 v128) (local $s5 v128) (local $s6 v128) (local $s7 f64) (local $k i32) (local $heavy f64)
+  (local $kind v128) (local $xy v128) (local $yz v128) (local $uv v128) (local $vw v128) (local $z v128) (local $s0 v128) (local $s1 v128) (local $s2 v128) (local $s3 v128) (local $s4 v128) (local $s5 v128) (local $s6 v128) (local $s7 f64) (local $k i32) (local $heavy f64) (local $st i32) (local $top i32) (local $wt f64) (local $w2 v128) (local $sw f64)
   (local.set $i (i32.const 0x1d000))
   (loop $clean (v128.store (local.get $i) (v128.const i64x2 0 0)) (v128.store offset=16 (local.get $i) (v128.const i64x2 0 0)) (br_if $clean (i32.lt_u (local.tee $i (i32.add (local.get $i) (i32.const 32))) (i32.const 0x20400))))
   ;; the sixteen places after the last parcel are marked empty, so that a scan by sixteen needs no last step of its own
@@ -159,10 +162,10 @@
         ;; the sums at hand are one piece's: at a parcel of another they are put back and the other's come
         (local.set $j (i32.ctz (local.get $bits)))
         (if (i32.ne (local.tee $l (i32.load8_u offset=0x5ec640 (i32.add (local.get $i) (local.get $j)))) (local.get $own)) (then
-          (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (f64.store offset=112 (local.get $s) (local.get $s7)) (i32.store offset=120 (local.get $s) (local.get $many))
+          (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (f64.store offset=112 (local.get $s) (local.get $s7)) (i32.store offset=120 (local.get $s) (local.get $many)) (i32.store offset=124 (local.get $s) (local.get $top)) (f64.store offset=0x1f048 (i32.mul (local.get $own) (i32.const 80)) (local.get $sw))
           (v128.store (local.get $s) (local.get $s0)) (v128.store offset=16 (local.get $s) (local.get $s1)) (v128.store offset=32 (local.get $s) (local.get $s2)) (v128.store offset=48 (local.get $s) (local.get $s3)) (v128.store offset=64 (local.get $s) (local.get $s4)) (v128.store offset=80 (local.get $s) (local.get $s5)) (v128.store offset=96 (local.get $s) (local.get $s6))
           (local.set $own (local.get $l)) (local.set $fast (i32.load offset=0x80e4 (i32.mul (local.get $l) (i32.const 384))))
-          (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (local.set $s7 (f64.load offset=112 (local.get $s))) (local.set $many (i32.load offset=120 (local.get $s)))
+          (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (local.set $s7 (f64.load offset=112 (local.get $s))) (local.set $many (i32.load offset=120 (local.get $s))) (local.set $top (i32.load offset=124 (local.get $s))) (local.set $sw (f64.load offset=0x1f048 (i32.mul (local.get $own) (i32.const 80))))
           (local.set $s0 (v128.load (local.get $s))) (local.set $s1 (v128.load offset=16 (local.get $s))) (local.set $s2 (v128.load offset=32 (local.get $s))) (local.set $s3 (v128.load offset=48 (local.get $s))) (local.set $s4 (v128.load offset=64 (local.get $s))) (local.set $s5 (v128.load offset=80 (local.get $s))) (local.set $s6 (v128.load offset=96 (local.get $s)))))
         ;; its parcels that follow one another here
         (local.set $k (i32.ctz (i32.xor (i32.shr_u (i32.and (local.get $ice) (i8x16.bitmask (i8x16.eq (local.get $kind) (i8x16.splat (local.get $own))))) (local.get $j)) (i32.const -1))))
@@ -171,20 +174,24 @@
         ;; of a piece that stands fast only the middle is asked for
         (if (local.get $fast) (then
           (loop $parcel
-            (local.set $s0 (f64x2.add (local.get $s0) (f64x2.promote_low_f32x4 (v128.load64_zero (local.get $a))))) (local.set $s1 (f64x2.add (local.get $s1) (f64x2.promote_low_f32x4 (v128.load64_zero offset=8 (local.get $a)))))
+            (local.set $st (i32.shr_u (i32.load8_u offset=0x5d4500 (i32.shr_u (i32.sub (local.get $a) (i32.const 0x214000)) (i32.const 4))) (i32.const 2))) (local.set $top (select (local.get $st) (local.get $top) (i32.gt_u (local.get $st) (local.get $top))))
+            (local.set $wt (f64.promote_f32 (f32.load offset=0x1400 (i32.shl (local.get $st) (i32.const 7))))) (local.set $w2 (f64x2.splat (local.get $wt))) (local.set $sw (f64.add (local.get $sw) (local.get $wt)))
+            (local.set $s0 (f64x2.add (local.get $s0) (f64x2.mul (local.get $w2) (f64x2.promote_low_f32x4 (v128.load64_zero (local.get $a)))))) (local.set $s1 (f64x2.add (local.get $s1) (f64x2.mul (local.get $w2) (f64x2.promote_low_f32x4 (v128.load64_zero offset=8 (local.get $a))))))
             (br_if $parcel (i32.lt_u (local.tee $a (i32.add (local.get $a) (i32.const 16))) (local.get $end)))) (br $stretch)))
         ;; the places are at 0x214000, the speeds 0x180140 farther on
         (loop $parcel
+          (local.set $st (i32.shr_u (i32.load8_u offset=0x5d4500 (i32.shr_u (i32.sub (local.get $a) (i32.const 0x214000)) (i32.const 4))) (i32.const 2))) (local.set $top (select (local.get $st) (local.get $top) (i32.gt_u (local.get $st) (local.get $top))))
+          (local.set $wt (f64.promote_f32 (f32.load offset=0x1400 (i32.shl (local.get $st) (i32.const 7))))) (local.set $w2 (f64x2.splat (local.get $wt))) (local.set $sw (f64.add (local.get $sw) (local.get $wt)))
           (local.set $xy (f64x2.promote_low_f32x4 (v128.load64_zero (local.get $a)))) (local.set $yz (f64x2.promote_low_f32x4 (v128.load64_zero offset=4 (local.get $a))))
           (local.set $uv (f64x2.promote_low_f32x4 (v128.load64_zero offset=0x180140 (local.get $a)))) (local.set $vw (f64x2.promote_low_f32x4 (v128.load64_zero offset=0x180144 (local.get $a)))) (local.set $z (i8x16.shuffle 8 9 10 11 12 13 14 15 8 9 10 11 12 13 14 15 (local.get $yz) (local.get $yz)))
-          (local.set $s0 (f64x2.add (local.get $s0) (local.get $xy))) (local.set $s1 (f64x2.add (local.get $s1) (i8x16.shuffle 8 9 10 11 12 13 14 15 24 25 26 27 28 29 30 31 (local.get $yz) (local.get $vw)))) (local.set $s2 (f64x2.add (local.get $s2) (local.get $uv)))
-          (local.set $s3 (f64x2.add (local.get $s3) (f64x2.mul (local.get $xy) (local.get $xy)))) (local.set $s4 (f64x2.add (local.get $s4) (f64x2.mul (local.get $xy) (local.get $yz))))
-          (local.set $s5 (f64x2.add (local.get $s5) (f64x2.mul (i8x16.shuffle 0 1 2 3 4 5 6 7 16 17 18 19 20 21 22 23 (local.get $xy) (local.get $z)) (local.get $z))))
-          (local.set $s6 (f64x2.add (local.get $s6) (f64x2.sub (f64x2.mul (local.get $xy) (local.get $vw)) (f64x2.mul (local.get $yz) (local.get $uv)))))
-          (local.set $s7 (f64.add (local.get $s7) (f64.sub (f64.mul (f64x2.extract_lane 0 (local.get $z)) (f64x2.extract_lane 0 (local.get $uv))) (f64.mul (f64x2.extract_lane 0 (local.get $xy)) (f64x2.extract_lane 1 (local.get $vw))))))
+          (local.set $s0 (f64x2.add (local.get $s0) (f64x2.mul (local.get $w2) (local.get $xy)))) (local.set $s1 (f64x2.add (local.get $s1) (f64x2.mul (local.get $w2) (i8x16.shuffle 8 9 10 11 12 13 14 15 24 25 26 27 28 29 30 31 (local.get $yz) (local.get $vw))))) (local.set $s2 (f64x2.add (local.get $s2) (f64x2.mul (local.get $w2) (local.get $uv))))
+          (local.set $s3 (f64x2.add (local.get $s3) (f64x2.mul (local.get $w2) (f64x2.mul (local.get $xy) (local.get $xy))))) (local.set $s4 (f64x2.add (local.get $s4) (f64x2.mul (local.get $w2) (f64x2.mul (local.get $xy) (local.get $yz)))))
+          (local.set $s5 (f64x2.add (local.get $s5) (f64x2.mul (local.get $w2) (f64x2.mul (i8x16.shuffle 0 1 2 3 4 5 6 7 16 17 18 19 20 21 22 23 (local.get $xy) (local.get $z)) (local.get $z)))))
+          (local.set $s6 (f64x2.add (local.get $s6) (f64x2.mul (local.get $w2) (f64x2.sub (f64x2.mul (local.get $xy) (local.get $vw)) (f64x2.mul (local.get $yz) (local.get $uv))))))
+          (local.set $s7 (f64.add (local.get $s7) (f64.mul (local.get $wt) (f64.sub (f64.mul (f64x2.extract_lane 0 (local.get $z)) (f64x2.extract_lane 0 (local.get $uv))) (f64.mul (f64x2.extract_lane 0 (local.get $xy)) (f64x2.extract_lane 1 (local.get $vw)))))))
           (br_if $parcel (i32.lt_u (local.tee $a (i32.add (local.get $a) (i32.const 16))) (local.get $end)))) (br $stretch)))))
     (local.set $i (i32.add (local.get $i) (i32.const 16))) (br $sixteen)))
-  (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (f64.store offset=112 (local.get $s) (local.get $s7)) (i32.store offset=120 (local.get $s) (local.get $many))
+  (local.set $s (i32.add (i32.const 0x1d000) (i32.shl (local.get $own) (i32.const 7)))) (f64.store offset=112 (local.get $s) (local.get $s7)) (i32.store offset=120 (local.get $s) (local.get $many)) (i32.store offset=124 (local.get $s) (local.get $top)) (f64.store offset=0x1f048 (i32.mul (local.get $own) (i32.const 80)) (local.get $sw))
   (v128.store (local.get $s) (local.get $s0)) (v128.store offset=16 (local.get $s) (local.get $s1)) (v128.store offset=32 (local.get $s) (local.get $s2)) (v128.store offset=48 (local.get $s) (local.get $s3)) (v128.store offset=64 (local.get $s) (local.get $s4)) (v128.store offset=80 (local.get $s) (local.get $s5)) (v128.store offset=96 (local.get $s) (local.get $s6))
   (i32.store (i32.const 0x420) (local.get $nice)) (i32.store (i32.const 0x424) (local.get $nsteam))
   ;; the things frozen in; one whose piece is gone is by itself again

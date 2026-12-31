@@ -986,6 +986,27 @@ assert_no_sorry CIRISHolon.Reach.reach_two_armE
 assert_standard_axioms CIRISHolon.Reach.reach_two_armE
 assert_no_sorry Science.QuantumControl.reachable_eq_of_rank
 assert_standard_axioms Science.QuantumControl.reachable_eq_of_rank
+
+-- The reader bit in the mode (conformance/unify/A9A_LOCAL_STATE_STAKE_2.md, Q1; A9B_ENCOUNTER1_STAKE.md's walkers): the kind gives the cap with the bit counted and keeps it,
+-- and one read by each walker's own reader leaves the cap with the bit left out.
+assert_no_sorry CIRISHolon.ReaderBit.signKind_capWithBit
+assert_standard_axioms CIRISHolon.ReaderBit.signKind_capWithBit
+assert_no_sorry CIRISHolon.ReaderBit.upDown_signKind
+assert_standard_axioms CIRISHolon.ReaderBit.upDown_signKind
+assert_no_sorry CIRISHolon.ReaderBit.upDown_capWithoutBit
+assert_standard_axioms CIRISHolon.ReaderBit.upDown_capWithoutBit
+assert_no_sorry CIRISHolon.ReaderBit.both_signKind
+assert_standard_axioms CIRISHolon.ReaderBit.both_signKind
+assert_no_sorry CIRISHolon.ReaderBit.shared_amplitude
+assert_standard_axioms CIRISHolon.ReaderBit.shared_amplitude
+assert_no_sorry CIRISHolon.ReaderBit.colour_01
+assert_standard_axioms CIRISHolon.ReaderBit.colour_01
+assert_no_sorry CIRISHolon.ReaderBit.capWithoutBit_not_kept
+assert_standard_axioms CIRISHolon.ReaderBit.capWithoutBit_not_kept
+assert_no_sorry CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
+assert_standard_axioms CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
+assert_no_sorry CIRISHolon.ReaderBit.reader_bit_in_mode
+assert_standard_axioms CIRISHolon.ReaderBit.reader_bit_in_mode
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated

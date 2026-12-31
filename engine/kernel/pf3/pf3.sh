@@ -46,10 +46,13 @@ allgreen() { # file where
 
 # what the run is made with: taken before anything is written, so the count of changes is the worktree's own
 provenance() {
+  local head changes
+  head=$(git -C "$root" rev-parse HEAD)
+  changes=$(git -C "$root" status --porcelain | wc -l) # counted before this record is written
   { echo '{'
     echo '"what": "PRICE-FORM-3 provenance: what the run is made with",'
-    echo "\"commit\": \"$(git -C "$root" rev-parse HEAD)\","
-    echo "\"uncommitted_changes\": $(git -C "$root" status --porcelain | wc -l),"
+    echo "\"commit\": \"$head\","
+    echo "\"uncommitted_changes\": $changes,"
     echo "\"pf3_ref_sha256\": \"$(sha "$ref")\","
     echo "\"pinl2_sha256\": \"$(sha "${PF3_PINL2:?the pin writer binary}")\","
     echo "\"host_sha256\": \"$(sha "$host")\","
@@ -270,7 +273,8 @@ case "${1:-}" in
   plants) plants ;;
   read) readit ;;
   all)
+    provenance # before any other file of the run is written
     : > "$recroot/TIMES.txt"
-    step provenance; step pins; step lists; step pregate; step cells; step plants; step readit ;;
+    step pins; step lists; step pregate; step cells; step plants; step readit ;;
   *) echo "usage: pf3.sh provenance|pins|lists|pregate|cells|plants|read|all" >&2; exit 2 ;;
 esac

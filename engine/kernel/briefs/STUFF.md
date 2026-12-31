@@ -131,7 +131,33 @@ Each of the new laws has its planted fault in the test. Three things the reads s
 
 1. A heavy ball sinks 0.2 to 0.6 cell into the floor. The meeting of a piece is S8a's, made for ice.
 2. A lattice ball has 624 parcels where its volume asks 589. The page lays a ball by its parcels' count.
-3. The referee as WebAssembly is over the frame's 16.7 ms, so the page waits for the kernel by hand, as `CLAUDE.md` rules.
+3. The referee as WebAssembly is over the frame's 16.7 ms, so the page takes the kernel by hand, as `CLAUDE.md` rules.
+
+**The kernel by hand is built: `engine/kernel/src_s8b/`, `kernel_s8b.wasm`** (114,598 bytes, 948 pages; `build_s8b.sh`). It
+is S8a's fragments with these changes.
+
+- **A parcel's state** is read from the two low bits of its kind wherever S8a read the kind.
+- **`20_setup`** lays the stuffs' rows (`w_stuff`), the heat's line by stuff and a tool's two heats for every stuff.
+- **`30_pieces`, `33_splat`, `37_mark`** weigh a parcel by its stuff and give a solid its stuff's room.
+- **`64_warm` and `65_change`** keep S8a's code, four and sixteen parcels at once, for a world of water alone under S8a's
+  law. Any other world takes a second path, one parcel at a time, in the referee's order; `65_change` ends with the fire.
+- **`62_crack` and `66_part`** take the strength, the least speed and the still heat from the stuff.
+- **Call 14 has two arrays of its own** in the referee and the kernel, a cell's heat for a kelvin and its open sides. The
+  solve and the part keep theirs.
+
+**Read on the kernel, 2026-12-31** (from `engine/kernel`):
+
+| what | read |
+|---|---|
+| the kernel against the referee on S8a's 46 scripts (`node gate8b.mjs kernel_s8b.wasm`) | the same after each of 8,612 lines and 5,394 steps |
+| the kernel against the referee on the 34 scripts of `scripts8b.txt` | the same after each of 6,053 lines and 6,029 steps |
+| the kernel alone against the referee's pins (`node gate8b.mjs kernel_s8b.wasm --pins`, what CI runs) | ends on the pin of each of 34 scripts |
+| planted faults in the fragments (`node plants8b.mjs`) | 43 of 43 caught |
+| what the 34 scripts do | every stuff laid in every state; pieces float, sink, melt, set, boil and break; 1,199 parcels burn; 17 cracks; hard things trade heat with every stuff |
+| a step of 46,080 parcels of water, S8a's kernel and this one | 2.20 ms and 2.23 ms |
+| a step of that water with three pieces of 1,032 parcels under the page's law | 3.33 ms; the bar is 6 ms |
+
+The step's time is read in Node on the build's machine. Nobody has read it on a phone.
 
 ## 7. Tasks
 
@@ -139,8 +165,7 @@ Each of the new laws has its planted fault in the test. Three things the reads s
 2. The numbers of each stuff, read and cited. Typed from memory, unread.
 3. Done on the referee: the parcel's stuff, the law's table by stuff, pieces of any stuff, melting and boiling by stuff, burning,
    the break by stuff; its laws and rough play.
-4. The module's fragments by hand, call by call against the referee: `00_memory`, `20_setup`, `30_pieces`, `33_splat`,
-   `37_mark`, `62_crack`, `64_warm`, `65_change`, `66_part`, `90_reads`.
-5. Scripts, pins, gate, the step's timer, the planted faults.
+4. Done: the module's fragments by hand, held to the referee after every line and step.
+5. Done: scripts, pins, gate, the step's timer, the planted faults, the CI block.
 6. The page on S8b: things laid as pieces, the slider freed, the picture of a stuff's liquid and of fire, the dares.
 7. Results, the register's statement, `CAMPAIGNS.md`, the CI block.

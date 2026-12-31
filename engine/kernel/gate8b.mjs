@@ -16,7 +16,23 @@ const state = k => { const n = k.w_num(0), nc = k.w_num(24), h = createHash('sha
 const CALLS = process.argv.includes('--calls'); let call8 = 0, where = '';
 const NAMES = { 0: 'px', 1: 'pv', 2: 'ph', 3: 'pt', 4: 'pk', 5: 'pl', 71: 'mv', 53: 'hq', 75: 'books' };
 const differ = (a, b) => { const n = a.w_num(0), nc = a.w_num(24), x = new Uint8Array(a.memory.buffer), y = new Uint8Array(b.memory.buffer), out = []; if (n !== b.w_num(0)) return `${n} parcels and ${b.w_num(0)}`; for (const [k, size] of HELD) { const p = a.w_at(k) >>> 0, q = b.w_at(k) >>> 0, len = size(n, nc); for (let i = 0; i < len; i++) if (x[p + i] !== y[q + i]) { const per = len / ({ 71: 64, 53: nc, 75: 12 }[k] ?? n); const at = i - i % 4, word = (m, o) => new DataView(m.buffer).getInt32(o + at, true), e = Math.floor(i / per), kind = k < 6 ? `, kind ${x[(a.w_at(4) >>> 0) + e]}` : ''; out.push(`${NAMES[k]}[${e}] byte ${i % per} (the referee's ${word(x, p)}, the kernel's ${word(y, q)}${kind})`); break; } } if (a.w_num(18) !== b.w_num(18)) out.push('the die'); return out.join(', '); };
-const [kernel, ...files] = process.argv.slice(2).filter(a => a !== '--calls');
+const FLAGS = ['--calls', '--pins', '--write-pins'], [kernel, ...files] = process.argv.slice(2).filter(a => !FLAGS.includes(a));
+// --write-pins: the referee plays scripts8b.txt and what it holds at each script's end goes to pins8b.json.
+// --pins: the kernel alone plays it and is held to those pins; no referee is needed, so this is what CI runs.
+if (process.argv.includes('--write-pins') || process.argv.includes('--pins')) {
+  const write = process.argv.includes('--write-pins'), k = await load(write ? REF : kernel), text = fs.readFileSync(here + 'scripts8b.txt'), sha = b => createHash('sha256').update(b).digest('hex');
+  // a script's pin is made of what is held after each of its lines and each of its steps, one after the other
+  const ends = {}; let name = '', steps = 0, chain = null, begun = false;
+  for (const raw of text.toString().split('\n')) { const [call, ...rest] = raw.trim().split(/\s+/); if (!call) continue;
+    if (call === 'script') { name = rest[0]; chain = createHash('sha256'); begun = false; continue; } if (call === 'say') { ends[name] = chain.digest('hex'); continue; }
+    if (call === 'go') { for (let i = 0; i < +rest[0]; i++) { k.w_step(1 / 60); steps++; chain.update(state(k)); } continue; }
+    const got = Number(k['w_' + call](...rest.map(Number)) ?? 0); if (call === 'begin') begun = got === 1; chain.update(String(got)); if (begun) chain.update(state(k)); }
+  if (write) { fs.writeFileSync(here + 'pins8b.json', JSON.stringify({ tier: 'S8b', brief: 'engine/kernel/briefs/STUFF.md', text: { file: 'scripts8b.txt', bytes: text.length, sha256: sha(text) }, held: 'px pv ph pt pk pl mv hq books and the die, after each line and each step of a script, chained', steps, ends }, null, 1) + '\n'); console.log(`pins8b.json: ${Object.keys(ends).length} scripts, ${steps} steps, from the referee`); process.exit(0); }
+  const pins = JSON.parse(fs.readFileSync(here + 'pins8b.json', 'utf8')); let bad = 0;
+  if (pins.text.sha256 !== sha(text)) { console.log('FAIL  scripts8b.txt is not the text the pins were made from'); bad++; }
+  for (const n of Object.keys(pins.ends)) if (ends[n] !== pins.ends[n]) { console.log(`FAIL  ${n}: the kernel does not end on its pin`); bad++; }
+  console.log(bad ? `S8b pins: ${bad} red` : `S8b pins: the kernel ends on the pin of each of ${Object.keys(pins.ends).length} scripts, ${steps} steps`); process.exit(bad ? 1 : 0);
+}
 if (!kernel) { console.error('usage: node gate8b.mjs <kernel.wasm> [scripts.txt ...]'); process.exit(2); }
 const a = await load(REF), b = await load(kernel); let scripts = 0, lines = 0, steps = 0, name = '', begun = false, bad = 0;
 for (const file of files.length ? files : [here + 'scripts8a.txt']) for (const raw of fs.readFileSync(file, 'utf8').split('\n')) {

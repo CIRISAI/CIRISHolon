@@ -1064,6 +1064,16 @@ cargo test -q --release -p holon-stuff-ref 2>/dev/null >/dev/null \
   && ok "holon-stuff-ref: water alone gives S8a's bytes on its 46 scripts, and a piece of any stuff floats or sinks by its weight, melts and sets, burns in air and not under water, breaks, and leaves no heat owed" \
   || no "holon-stuff-ref: water alone gives S8a's bytes on its 46 scripts, and a piece of any stuff floats or sinks by its weight, melts and sets, burns in air and not under water, breaks, and leaves no heat owed"
 
+# S8b (2026-12-31, build mode; kernel/briefs/STUFF.md): a stuff under every parcel. The kernel by hand, kernel_s8b.wasm, which
+# kernel/build_s8b.sh builds from src_s8b/ alone. pins8b.json is written by the referee (node gate8b.mjs x --write-pins, after
+# cargo build --release -p holon-stuff-ref --target wasm32-unknown-unknown): for each of the 34 scripts of scripts8b.txt, what
+# is held after every line and every step, chained. pins8b.sha256 holds the pins, the scripts, the fragments and the module.
+# The kernel alone is played here and held to the pins; plants8b.mjs plants 43 faults in the fragments (by hand).
+(cd kernel && sha256sum -c --quiet pins8b.sha256 >/dev/null 2>&1) \
+  && (cd kernel && node gate8b.mjs kernel_s8b.wasm --pins 2>/dev/null | grep -q '^S8b pins: the kernel ends on the pin of each of 34 scripts') \
+  && ok "the kernel, S8b: the committed kernel_s8b.wasm ends on the referee's pin of each of 34 scripts, after every line and step (pins8b.sha256)" \
+  || no "the kernel, S8b: the committed kernel_s8b.wasm ends on the referee's pin of each of 34 scripts (cd engine/kernel; sha256sum -c pins8b.sha256; node gate8b.mjs kernel_s8b.wasm --pins)"
+
 # S8a (2026-12-29, build mode; kernel/briefs/SPLASH.md): the splash. Water at the size of a pool, as parcels on a grid of
 # cells 10 cm wide, with things that float, ice that breaks and melts, heat at one spot, a spout and a drain, and waves
 # that curl over. A build, with no stake (kernel/S8A_RESULTS.md; standard/registry/kernel.water_parcels.json). pin8a

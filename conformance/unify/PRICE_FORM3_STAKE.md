@@ -1,8 +1,10 @@
-# PRICE-FORM-3 stake (reviewed 2026-12-31, the fixes applied in one pass; not frozen): does the frame's own cut pay 32/9 to `1e-6`, read on the certified kernel's own point function with the face points mapped away
+# PRICE-FORM-3 stake (FROZEN 2026-12-31): does the frame's own cut pay 32/9 to `1e-6`, read on the certified kernel's own point function with the face points mapped away
 
-Campaign 128. Committed alone (`5d5612d2`) on branch `claude/price-form3`, from main at `9ec900d1`, before any code of
-its instrument. Reviewed once by a fresh reader (`price_form3_prefreeze/REVIEW.md`, verdict FREEZE AFTER FIXES); the
-decisions on its findings are in `price_form3_prefreeze/REVIEW_RESPONSE.md`, and this is the text with them applied.
+**FROZEN 2026-12-31.** Campaign 128. Committed alone (`5d5612d2`) on branch `claude/price-form3`, from main at `9ec900d1`,
+before any code of its instrument. Reviewed once by a fresh reader (`price_form3_prefreeze/REVIEW.md`, verdict FREEZE
+AFTER FIXES); the decisions on its findings are in `price_form3_prefreeze/REVIEW_RESPONSE.md`, and the fixes were applied
+in one pass (`bc810dd8`). The text below is the reviewed text of `bc810dd8` unchanged except this header. The prereg
+audit passed at this commit.
 
 `CAMPAIGNS.md` entry 128 says that deciding `32/9` at `1e-6` "takes a new staked design: the split cells first, then
 the leading term subtracted at the face points". This stake takes the other route that

@@ -1,0 +1,2 @@
+PLANT byte (rule2_L2) CAUGHT: byte.json run 9,5,0.5,5,9,5,6,0 points 11400000 409.5s DIFFERS: tot
+PLANT setting (rule2_L2) CAUGHT: setting.json run 9,5,0.25,5,9,5,6,0 points 19800000 1065.5s DIFFERS: nrad,header_rule,points,tot,lane_digest

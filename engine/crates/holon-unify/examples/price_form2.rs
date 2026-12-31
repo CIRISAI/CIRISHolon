@@ -111,7 +111,9 @@ fn load(path: &str, rule: &str, pts: u64, cal: bool, gates: &mut Vec<(String, bo
     let cnt_ok = points == pts as f64 && ndir == 6.0 * l * l && nrad == want_nrad && num(&j, "dirs_with_wrong_count") == Some(0.0);
     let kd = strf(&j, "kernel_digest").unwrap_or_default();
     let gd = strf(&j, "gpu_digest").unwrap_or_default();
-    let tier = (kd == KERNEL && gd == GPU) || (kd == KERNEL_PF1 && gd == GPU_PF1);
+    // amendment 3: a band cell computed on the certified WASM kernel itself, its audit made against the named referee
+    let cpu = !cal && kd == KERNEL && gd.is_empty() && strf(&j, "tier").as_deref() == Some("wasm-cpu") && strf(&j, "referee_digest").map_or(false, |d| d.len() == 64);
+    let tier = (kd == KERNEL && gd == GPU) || (kd == KERNEL_PF1 && gd == GPU_PF1) || cpu;
     if cal {
         let ok = cnt_ok && boolf(&j, "void") == Some(false);
         gates.push((format!("cal {name}"), ok && tier, format!("points {points} void {:?} tier {tier}", boolf(&j, "void"))));
@@ -132,7 +134,7 @@ fn load(path: &str, rule: &str, pts: u64, cal: bool, gates: &mut Vec<(String, bo
     gates.push((format!("G-COUNT {name}"), cnt_ok && hdr_ok, format!("points {points} ndir {ndir} nrad {nrad} header {hdr_ok}")));
     gates.push((format!("G-AUDIT {name}"), audit_ok, String::new()));
     gates.push((format!("G-VOL {name}"), vol_ok, format!("{vol:.10}")));
-    gates.push((format!("G-TIER {name}"), tier, format!("{} {}", &kd[..8.min(kd.len())], &gd[..8.min(gd.len())])));
+    gates.push((format!("G-TIER {name}"), tier, format!("{} {}", &kd[..8.min(kd.len())], if cpu { "wasm-cpu" } else { &gd[..8.min(gd.len())] })));
     let pv = arr(&j, "pv")?;
     Some(Rec { pv: [pv[0], pv[1], pv[2]], cal: vec![] })
 }

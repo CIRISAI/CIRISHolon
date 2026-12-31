@@ -1,0 +1,1 @@
+arm_FP_coarse.json run 9,5,0.25,6,15,6,6,0 points 25920000 827.7s BIT-EQUAL

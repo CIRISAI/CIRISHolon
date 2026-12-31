@@ -1,0 +1,11 @@
+instrument: engine/crates/holon-kernel-ref/pf1_instrument/lorentz3c_formula.rs (sha256 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6; db68ef3e's blob 08336cb0acd1023bccda03dd770240fbf09ee413156b214d2d4f6449610349b6: equal)
+PLANT CalC1First installed in the referee
+LJ7 J = 0.6395103518703097 (64 and 128 panels agree to 4.4e-16); 48 J = 30.696496889775
+LJ7 T(15) channels 0..3: 20.713038578845 +7.337227e-10 30.696492286558 20.739123767022  (volume 4.9596831808)
+LJ7 T(18) channels 0..3: 20.713043255713 +1.187875e-10 30.696496313529 20.739139229796  (volume 4.9596831808)
+LJ7 channel 0: R = 20.713043923837, exact 48 ln(4/3) = 13.808739477685, |R - exact| / exact = 5.000e-1 (bar 1e-8)  FAIL
+LJ7 channel 1: R = +3.094e-11 (bar 1e-8 from zero)  PASS
+LJ7 channel 2: R = 30.696496888810, exact 48 J = 30.696496889775, |R - exact| / exact = 3.143e-11 (bar 1e-8)  PASS
+LJ7 channel 3 (reported): R = 20.739141438763, exact 13.834841350776, relative 4.991e-1
+GATE LJ7 (referee, kernel mode) FAIL
+rc 1

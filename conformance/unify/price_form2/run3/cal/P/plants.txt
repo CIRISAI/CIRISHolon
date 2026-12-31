@@ -1,0 +1,2 @@
+PLANT byte (A9) CAUGHT: byte.json cal 9,6,0.25,6,9,6,6,0 points 34214400 3.5s DIFFERS: cal_hex
+PLANT setting (A9) CAUGHT: setting.json cal 9,6,0.5,6,9,6,6,0 points 19699200 3.4s DIFFERS: nrad,points,cal_hex,cal

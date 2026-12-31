@@ -1,0 +1,3 @@
+60000 directions, 24 partials and the count each: 0 differ from the referee
+plant (one bit of the referee's value for direction 100):
+60000 directions, 24 partials and the count each: 1 differ from the referee (first 100)

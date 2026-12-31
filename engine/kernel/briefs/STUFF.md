@@ -38,6 +38,10 @@ What it does not stand on: no result of the walk. The flow stays the declared mo
 
 ## 3. To be ruled before the build
 
+Ruled on 2026-12-30, in the research lead's words: "destructible materials need the remainder of material types on the
+kernel". So every stuff of the page's list is a stuff of the kernel, with its own row in the law's table, and item 2's
+table is the build's and no choice any more.
+
 1. **A new tier, S8b.** S8a stays pinned byte for byte and its page keeps running on it until S8b ships. S8b forks S8a's
    fragments. The referee `holon-splash-ref` gets the same fork.
 2. **A thing is a piece.** The 24 hard things go: every thing is a piece of solid parcels of its stuff, laid by the brush

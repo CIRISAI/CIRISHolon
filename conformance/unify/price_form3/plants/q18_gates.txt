@@ -1,0 +1,15 @@
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii absent 
+G1iii absent 
+G2digest green referee 1cd460038f26205d775457126cc036cc6e1a7686728092227b3b390f45eb0c05 host 1cd460038f26205d775457126cc036cc6e1a7686728092227b3b390f45eb0c05
+G2count green 1344000 points, 1344000 expected
+G2finite absent 
+G2header absent 
+G2refusals absent 
+G3 green max |s| 7.382983113757291e-15 at direction 18303, NaN radii 0, photon within 0e0 of pi/3
+G6 red C1 off 9.088207179270373e-1, C2 -9.590061752787489e-2, C3 off 2.4081414276403272e0
+Q6 red C1 with the slow mode off 9.09187293871538e-1
+G4 green volume 4.959683180807, off 8.070770718404674e-10
+G5 green PV [3.187499875905016e-17, -7.336122164077137e-17, 1.40085328026152e-17]
+ARITH absent 
+CHECK C1-is-further-than-1e-8-from-exact met

@@ -1,0 +1,201 @@
+PRICE-FORM-3 read: THE STAKED CELLS
+ladder [20, 24, 28, 32] at fac 1/4 and 1/8, arm 24 at fac 1 and 1/2
+--- cell n = 20 fac = 1/4
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 1344000 of 1344000, 0 points differ, the same list and outputs: true
+G2digest green referee f21a899744761391b0c14e6960aba5c34522bf453e0b10564acedd8229a47ee9 host f21a899744761391b0c14e6960aba5c34522bf453e0b10564acedd8229a47ee9
+G2count green 1344000 points, 1344000 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 2, read back ["2", "2", "2", "2"] with fac ["3fd0000000000000", "3fd0000000000000", "3fd0000000000000", "3fd0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.382983113757291e-15 at direction 18303, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 4.156675004196586e-13, C2 9.082136687141587e-15, C3 off 4.792610752701876e-12
+Q6 red C1 with the slow mode off -4.703658121130161e-4
+G4 green volume 4.959683180807, off 8.070770718404674e-10
+G5 green PV [3.187499875905016e-17, -7.336122164077137e-17, 1.40085328026152e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357743406028 -6.1357743396730 -6.1357743401772   mean -6.1357743401510
+--- cell n = 20 fac = 1/8
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 1344000 of 1344000, 0 points differ, the same list and outputs: true
+G2digest green referee f21a899744761391b0c14e6960aba5c34522bf453e0b10564acedd8229a47ee9 host f21a899744761391b0c14e6960aba5c34522bf453e0b10564acedd8229a47ee9
+G2count green 1344000 points, 1344000 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 3, read back ["3", "3", "3", "3"] with fac ["3fc0000000000000", "3fc0000000000000", "3fc0000000000000", "3fc0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.382983113757291e-15 at direction 18303, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 4.156675004196586e-13, C2 9.082136687141587e-15, C3 off 4.792610752701876e-12
+Q6 red C1 with the slow mode off -4.703658121130161e-4
+G4 green volume 4.959683180807, off 8.070770718404674e-10
+G5 green PV [3.187499875905016e-17, -7.336122164077137e-17, 1.40085328026152e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357743421671 -6.1357743421119 -6.1357743421414   mean -6.1357743421401
+--- cell n = 24 fac = 1/1
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 2322432 of 2322432, 0 points differ, the same list and outputs: true
+G2digest green referee d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d host d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d
+G2count green 2322432 points, 2322432 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 0, read back ["0", "0", "0", "0"] with fac ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.528266204870349e-15 at direction 287627, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 3.979039320256561e-13, C2 1.976812141939625e-14, C3 off 4.760636329592671e-12
+Q6 red C1 with the slow mode off -3.9356648174582176e-4
+G4 green volume 4.959683180807, off 8.070708545915295e-10
+G5 green PV [4.3847980281286185e-17, -8.811422774803226e-18, -3.6807926324366785e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357738720035 -6.1357736330151 -6.1357737628135   mean -6.1357737559440
+--- cell n = 24 fac = 1/2
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 2322432 of 2322432, 0 points differ, the same list and outputs: true
+G2digest green referee d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d host d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d
+G2count green 2322432 points, 2322432 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 1, read back ["1", "1", "1", "1"] with fac ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fe0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.528266204870349e-15 at direction 287627, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 3.979039320256561e-13, C2 1.976812141939625e-14, C3 off 4.760636329592671e-12
+Q6 red C1 with the slow mode off -3.9356648174582176e-4
+G4 green volume 4.959683180807, off 8.070708545915295e-10
+G5 green PV [4.3847980281286185e-17, -8.811422774803226e-18, -3.6807926324366785e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357742632618 -6.1357742483107 -6.1357742564669   mean -6.1357742560131
+--- cell n = 24 fac = 1/4
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 2322432 of 2322432, 0 points differ, the same list and outputs: true
+G2digest green referee d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d host d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d
+G2count green 2322432 points, 2322432 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 2, read back ["2", "2", "2", "2"] with fac ["3fd0000000000000", "3fd0000000000000", "3fd0000000000000", "3fd0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.528266204870349e-15 at direction 287627, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 3.979039320256561e-13, C2 1.976812141939625e-14, C3 off 4.760636329592671e-12
+Q6 red C1 with the slow mode off -3.9356648174582176e-4
+G4 green volume 4.959683180807, off 8.070708545915295e-10
+G5 green PV [4.3847980281286185e-17, -8.811422774803226e-18, -3.6807926324366785e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357742881430 -6.1357742871932 -6.1357742877465   mean -6.1357742876942
+--- cell n = 24 fac = 1/8
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 2322432 of 2322432, 0 points differ, the same list and outputs: true
+G2digest green referee d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d host d1a32659ae903ddac1b7dd3c665a4c15333a71d9ef5c686f946394e380b5db4d
+G2count green 2322432 points, 2322432 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 3, read back ["3", "3", "3", "3"] with fac ["3fc0000000000000", "3fc0000000000000", "3fc0000000000000", "3fc0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.528266204870349e-15 at direction 287627, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 3.979039320256561e-13, C2 1.976812141939625e-14, C3 off 4.760636329592671e-12
+Q6 red C1 with the slow mode off -3.9356648174582176e-4
+G4 green volume 4.959683180807, off 8.070708545915295e-10
+G5 green PV [4.3847980281286185e-17, -8.811422774803226e-18, -3.6807926324366785e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357742897016 -6.1357742896261 -6.1357742897056   mean -6.1357742896778
+--- cell n = 28 fac = 1/4
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 3687936 of 3687936, 0 points differ, the same list and outputs: true
+G2digest green referee e4ebaf17dc2ace8c433a5b5189ebdd97eb542301b8ece4db986d7d51b9ab0770 host e4ebaf17dc2ace8c433a5b5189ebdd97eb542301b8ece4db986d7d51b9ab0770
+G2count green 3687936 points, 3687936 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 2, read back ["2", "2", "2", "2"] with fac ["3fd0000000000000", "3fd0000000000000", "3fd0000000000000", "3fd0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.438494264988549e-15 at direction 12918, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 4.192202140984591e-13, C2 1.062550856180106e-14, C3 off 4.796163466380676e-12
+Q6 red C1 with the slow mode off -3.3832650904841444e-4
+G4 green volume 4.959683180807, off 8.070770718404674e-10
+G5 green PV [6.975886827107641e-17, 1.9898128247164212e-17, -9.434540080909014e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357743056291 -6.1357743047172 -6.1357743051689   mean -6.1357743051717
+--- cell n = 28 fac = 1/8
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 3687936 of 3687936, 0 points differ, the same list and outputs: true
+G2digest green referee e4ebaf17dc2ace8c433a5b5189ebdd97eb542301b8ece4db986d7d51b9ab0770 host e4ebaf17dc2ace8c433a5b5189ebdd97eb542301b8ece4db986d7d51b9ab0770
+G2count green 3687936 points, 3687936 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 3, read back ["3", "3", "3", "3"] with fac ["3fc0000000000000", "3fc0000000000000", "3fc0000000000000", "3fc0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.438494264988549e-15 at direction 12918, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 4.192202140984591e-13, C2 1.062550856180106e-14, C3 off 4.796163466380676e-12
+Q6 red C1 with the slow mode off -3.3832650904841444e-4
+G4 green volume 4.959683180807, off 8.070770718404674e-10
+G5 green PV [6.975886827107641e-17, 1.9898128247164212e-17, -9.434540080909014e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357743071841 -6.1357743071478 -6.1357743071245   mean -6.1357743071521
+--- cell n = 32 fac = 1/4
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 5505024 of 5505024, 0 points differ, the same list and outputs: true
+G2digest green referee 56fea2344b5ccd9757301ab5a3524420c81f4bfb9c3830792f764d8ef57e2087 host 56fea2344b5ccd9757301ab5a3524420c81f4bfb9c3830792f764d8ef57e2087
+G2count green 5505024 points, 5505024 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 2, read back ["2", "2", "2", "2"] with fac ["3fd0000000000000", "3fd0000000000000", "3fd0000000000000", "3fd0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.577272143066693e-15 at direction 17756, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 4.4586556668946287e-13, C2 2.592823370565209e-15, C3 off 4.849454171562684e-12
+Q6 red C1 with the slow mode off -2.9668484874711964e-4
+G4 green volume 4.959683180807, off 8.070868418030841e-10
+G5 green PV [-3.752336889823431e-17, -3.901776662776241e-17, 8.139942162155902e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357742986545 -6.1357742978939 -6.1357742981904   mean -6.1357742982463
+--- cell n = 32 fac = 1/8
+G1i green kernel f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+G1ii green pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii green compared 5505024 of 5505024, 0 points differ, the same list and outputs: true
+G2digest green referee 56fea2344b5ccd9757301ab5a3524420c81f4bfb9c3830792f764d8ef57e2087 host 56fea2344b5ccd9757301ab5a3524420c81f4bfb9c3830792f764d8ef57e2087
+G2count green 5505024 points, 5505024 expected
+G2finite green 0 outputs not finite
+G2header green the cell's fac_k 3, read back ["3", "3", "3", "3"] with fac ["3fc0000000000000", "3fc0000000000000", "3fc0000000000000", "3fc0000000000000"]
+G2refusals green refusals ["0", "0", "0", "0"]
+G3 green max |s| 7.577272143066693e-15 at direction 17756, NaN radii 0, photon within 0e0 of pi/3
+G6 green C1 off 4.4586556668946287e-13, C2 2.592823370565209e-15, C3 off 4.849454171562684e-12
+Q6 red C1 with the slow mode off -2.9668484874711964e-4
+G4 green volume 4.959683180807, off 8.070868418030841e-10
+G5 green PV [-3.752336889823431e-17, -3.901776662776241e-17, 8.139942162155902e-17]
+ARITH green the host's sums and the referee's sums of the same outputs
+I_j = -6.1357743002073 -6.1357743003220 -6.1357743001433   mean -6.1357743002242
+--- G7 PLANTS
+Q1 reads as stated
+Q2 reads as stated
+Q3 reads as stated
+Q4 reads as stated
+Q5 reads as stated
+Q6 reads as stated
+Q7 reads as stated
+Q8 reads as stated
+Q9 reads as stated
+Q10 reads as stated
+Q11 reads as stated
+Q12 reads as stated
+Q13 reads as stated
+Q14 reads as stated
+Q15 reads as stated
+Q16 reads as stated
+Q17 reads as stated
+Q18 reads as stated
+Q19 reads as stated
+G7 green
+--- the estimator
+S(20) = -6.1357743422727  [c0188b086ddeca19]   I(20, 1/4) = -6.1357743401510   I(20, 1/8) = -6.1357743421401
+S(24) = -6.1357742898100  [c0188b086a597c7d]   I(24, 1/4) = -6.1357742876942   I(24, 1/8) = -6.1357742896778
+S(28) = -6.1357743072842  [c0188b086b85b0b7]   I(28, 1/4) = -6.1357743051717   I(28, 1/8) = -6.1357743071521
+S(32) = -6.1357743003560  [c0188b086b0eaa72]   I(32, 1/4) = -6.1357742982463   I(32, 1/8) = -6.1357743002242
+the three axes' S(32) = -6.1357743003108 -6.1357743004839 -6.1357743002735
+I_hat = S(32) = -6.1357743003560  [c0188b086b0eaa72]
+A_hat = 3.555535723278   delta = |A_hat - 32/9| = 1.9832277693865308e-5
+E_n = 2e-8   E_st = 1.3185956030762705e-10   s_ax = 2.1041568487589757e-10   nu = 2e-8
+E_I = 4.034227524518353e-8   E_A = 2.3377391960998197e-8   E_dec = 1e-6   delta / E_A = 848.353
+M1 [I(1/2) - I(1/4)] / [I(1) - I(1/2)] = 0.06335 (steps 3.1681094192492765e-8, 5.000690919132467e-7): in [1/24, 1/12]
+M1 [I(1/4) - I(1/8)] / [I(1/2) - I(1/4)]: waived, the later step 1.9835377784716e-9 is at or below nu
+M1 ST: green (1 of 2 ratios formed)
+M2 |S(28) - S(24)| = 1.7474173219511613e-8 against |S(24) - S(20)| / 2 = 2.6231374405938368e-8: met by the floor
+M2 |S(32) - S(28)| = 6.92813717506624e-9 against |S(28) - S(24)| / 2 = 8.737086609755806e-9: met by the floor
+M2 NODE: green
+instrument gates: all green
+BRANCH: NOT-32/9

@@ -1,0 +1,15 @@
+G1i absent 
+G1ii absent 
+G1iii absent 
+G2digest absent 
+G2count absent 
+G2finite absent 
+G2header absent 
+G2refusals absent 
+G3 red max |s| 1.5093584849329433e-6 at direction 0, NaN radii 0, photon within 1.0062422164391904e-6 of pi/3
+G6 green C1 off 4.156675004196586e-13, C2 9.082136547399712e-15, C3 off 4.792610752701876e-12
+Q6 red C1 with the slow mode off -4.703658121130161e-4
+G4 absent 
+G5 absent 
+ARITH absent 
+CHECK s-is-above-1e-6-at-direction-0 met

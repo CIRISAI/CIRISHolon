@@ -1,0 +1,18 @@
+{
+"what": "PRICE-FORM-3 twin: the referee's point in kernel mode against the kernel's outputs",
+"n": 20,
+"fac_k": 3,
+"plant": "none",
+"list_plant": 0,
+"points": 1344000,
+"compared": 1344000,
+"points_differing": 0,
+"outputs_differing": 0,
+"first_differing": -1,
+"list_sha256": "f21a899744761391b0c14e6960aba5c34522bf453e0b10564acedd8229a47ee9",
+"outputs_sha256": "19a21516883463c77e9a56e8f35dc783a1e00ac0d1f6b12fdaefde3ca4d48191",
+"sum_hex": ["c0188b086ddcf9a5", "c0188b086ddc0686", "c0188b086ddc8876"],
+"vol_hex": "4013d6b7301059c1",
+"threads": 4,
+"secs": 56.8
+}

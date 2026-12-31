@@ -1,0 +1,18 @@
+{
+"what": "PRICE-FORM-3 provenance: what the run is made with",
+"commit": "8e457698944040376d72671ba925d0c11c8859d3",
+"uncommitted_changes": 0,
+"pf3_ref_sha256": "861210281ab70fd9d3873ed3d0a75080eff077a3ccd48a89d63d914b3ec0fd2f",
+"pinl2_sha256": "490c765bf37c0684b2f0f8ad26b5cc24eca1227b1ad1d9ecac4c281da485b3be",
+"host_sha256": "65e8c936ce76b9083c5395caa8a54c9afa001713b87692b9a1890b74de2a9635",
+"driver_sha256": "dcc755b58abde013af0d253b747ad9fbfcb9c9b2463064c788f7acc4c94d1e57",
+"kernel_sha256": "f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac",
+"rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+"node": "v22.24.0",
+"wasm_tools": "wasm-tools 1.263.0 (7a2fa422c 2026-10-30)",
+"cores": 4,
+"threads": 4,
+"ladder": "20 24 28 32",
+"arm": 24,
+"started_utc": "2026-12-31T06:27:31Z"
+}

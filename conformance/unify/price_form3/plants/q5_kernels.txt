@@ -1,0 +1,5 @@
+the build unplanted: f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac
+the build planted:   1d9a50bd3714b04f66adcef9effed83fc24b3607a58e1ecb523805446bba1b64
+lines of c0_beat2.wat changed: 1
+< (f64.div (f64.mul (f64.const 0.25) (f64.sub (local.get $r2) (f64.mul (f64.mul (f64.const 3.0) (local.get $lj)) (local.get $lj))))
+> (f64.div (f64.mul (f64.const 0x1.0000000000001p-2) (f64.sub (local.get $r2) (f64.mul (f64.mul (f64.const 3.0) (local.get $lj)) (local.get $lj))))

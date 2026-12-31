@@ -1,0 +1,6 @@
+pins: 198 s of wall time; the driver's children so far, user and system: 12m21.240s 0m0.300s
+lists: 14 s of wall time; the driver's children so far, user and system: 12m59.647s 0m1.352s
+pregate: 1 s of wall time; the driver's children so far, user and system: 13m0.712s 0m1.593s
+cells: 2073 s of wall time; the driver's children so far, user and system: 148m48.942s 0m9.819s
+plants: 1490 s of wall time; the driver's children so far, user and system: 247m9.406s 0m12.274s
+readit: 0 s of wall time; the driver's children so far, user and system: 247m9.411s 0m12.276s

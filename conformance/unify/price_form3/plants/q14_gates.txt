@@ -1,0 +1,15 @@
+G1i absent 
+G1ii red pinsl2 450218a7bdabf66de13519aad7d0baf8cfe93cd726f582d478d200a6a5bca694 pinsl2j e3477620b85ea711725772d7849bdaf93355c9ff445bb7977c21aef541836f0e
+G1iii absent 
+G2digest absent 
+G2count absent 
+G2finite absent 
+G2header absent 
+G2refusals absent 
+G3 absent 
+G6 absent 
+Q6 absent 
+G4 absent 
+G5 absent 
+ARITH absent 
+bytes differing between the committed pinsl2.json and the copy: 1

@@ -1,0 +1,18 @@
+{
+"what": "PRICE-FORM-3 cell: the certified kernel's l2_point at every point of the referee's list",
+"n": 20,
+"fac_k": 2,
+"plant": "none",
+"list_plant": 1,
+"points": 1336000,
+"directions": 249600,
+"kernel_sha256": "f48c20f79387a8f1edc15fb8a053f8d79d3e6f7ff939ccc35165be4cd21c74ac",
+"list_sha256": "0f8f278686bc608f153258c777fe4bc4f1bd1ca018a6871f30e31589269e7acd",
+"vol_hex": "4013c51700f0047e",
+"vol": "4.9424705645080",
+"vol_plain_hex": "4013c51700f00618",
+"pv_hex": ["3c825feb68000000","bc95251a4c000000","3c702696d0000000"],
+"pv": ["3.187e-17","-7.336e-17","1.401e-17"],
+"evaluated": false,
+"secs": 0.1
+}

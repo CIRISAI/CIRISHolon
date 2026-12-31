@@ -9,3 +9,11 @@ rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 
 [[lean_lib]]
 name = "CIRISHolon"
+
+# Twenty-two files of constantterm/gln (Apache 2.0), with gln's own options: vendor/gln/README.md.
+[[lean_lib]]
+name = "ForMathlib"
+srcDir = "vendor/gln"
+roots = ["ForMathlib"]
+globs = ["ForMathlib.+"]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]

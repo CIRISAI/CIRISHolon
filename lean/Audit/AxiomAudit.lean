@@ -1007,6 +1007,30 @@ assert_no_sorry CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
 assert_standard_axioms CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero
 assert_no_sorry CIRISHolon.ReaderBit.reader_bit_in_mode
 assert_standard_axioms CIRISHolon.ReaderBit.reader_bit_in_mode
+-- Colour's axis and its reverse (conformance/unify/A9B_ENCOUNTER1_STAKE.md section 12, QC): one walker, the pair and
+-- the pairs' reading at three are the same on the line reversed; the set's reading is its own angle reversed.
+assert_no_sorry CIRISHolon.AxisSign.blind_is_count_and_pairs
+assert_standard_axioms CIRISHolon.AxisSign.blind_is_count_and_pairs
+assert_no_sorry CIRISHolon.AxisSign.setOf_not_blind
+assert_standard_axioms CIRISHolon.AxisSign.setOf_not_blind
+assert_no_sorry CIRISHolon.AxisSign.readOn_neg
+assert_standard_axioms CIRISHolon.AxisSign.readOn_neg
+assert_no_sorry CIRISHolon.AxisSign.loneBeatOn_neg
+assert_standard_axioms CIRISHolon.AxisSign.loneBeatOn_neg
+assert_no_sorry CIRISHolon.AxisSign.chan_reversed
+assert_standard_axioms CIRISHolon.AxisSign.chan_reversed
+assert_no_sorry CIRISHolon.AxisSign.meetOn_neg
+assert_standard_axioms CIRISHolon.AxisSign.meetOn_neg
+assert_no_sorry CIRISHolon.AxisSign.pairBeatOn_neg
+assert_standard_axioms CIRISHolon.AxisSign.pairBeatOn_neg
+assert_no_sorry CIRISHolon.AxisSign.out_reversed
+assert_standard_axioms CIRISHolon.AxisSign.out_reversed
+assert_no_sorry CIRISHolon.AxisSign.pairsAt_neg
+assert_standard_axioms CIRISHolon.AxisSign.pairsAt_neg
+assert_no_sorry CIRISHolon.AxisSign.setAt_neg
+assert_standard_axioms CIRISHolon.AxisSign.setAt_neg
+assert_no_sorry CIRISHolon.AxisSign.setAt_reversed_ne
+assert_standard_axioms CIRISHolon.AxisSign.setAt_reversed_ne
 assert_no_sorry CIRISHolon.Antiparticle.cpt_readUnitary_iff
 assert_no_sorry CIRISHolon.Antiparticle.dilatedRead_bloch
 assert_no_sorry CIRISHolon.Antiparticle.antiparticle_frame_dilated

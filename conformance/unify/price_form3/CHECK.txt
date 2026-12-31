@@ -1,0 +1,19 @@
+S(20) = -6.1357743422727 [c0188b086ddeca19]  I(1/4) = -6.1357743401510  I(1/8) = -6.1357743421401
+S(24) = -6.1357742898100 [c0188b086a597c7d]  I(1/4) = -6.1357742876942  I(1/8) = -6.1357742896778
+S(28) = -6.1357743072842 [c0188b086b85b0b7]  I(1/4) = -6.1357743051717  I(1/8) = -6.1357743071521
+S(32) = -6.1357743003560 [c0188b086b0eaa72]  I(1/4) = -6.1357742982463  I(1/8) = -6.1357743002242
+axes S(32) = -6.1357743003108 -6.1357743004839 -6.1357743002735
+I_hat = -6.1357743003560 [c0188b086b0eaa72]
+A_hat = 3.555535723278  delta = 0.00001983227769297713
+E_n = 2e-8  E_st = 1.3185956030762705e-10  s_ax = 2.1041568487589757e-10  nu = 2e-8
+E_I = 4.034227524518353e-8  E_A = 2.3377391960998197e-8  delta / E_A = 848.353
+M1 [I(1/2) - I(1/4)] / [I(1) - I(1/2)] = 0.06335 (steps 3.1681094192492765e-8, 5.000690919132467e-7): in [1/24, 1/12]
+M1 [I(1/4) - I(1/8)] / [I(1/2) - I(1/4)]: waived, the later step 1.9835377784716e-9 is at or below nu
+M1 green (1 of 2 ratios formed)
+M2 |S(28) - S(24)| = 1.7474173219511613e-8 against |S(24) - S(20)| / 2 = 2.6231374405938368e-8: the inequality holds; the left side is at or below nu
+M2 |S(32) - S(28)| = 6.92813717506624e-9 against |S(28) - S(24)| / 2 = 8.737086609755806e-9: the inequality holds; the left side is at or below nu
+M2 green
+branch, the instrument gates being green: NOT-32/9
+bits equal to the read's on 5 of 5 lines
+E_I and E_A equal to the read's: true; delta against the read's 0.000019832277693865308: 8.881784197001252e-16 apart
+the read's line: BRANCH: NOT-32/9

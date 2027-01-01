@@ -153,6 +153,13 @@ impl H5e {
         h
     }
 
+    /// The same point on another list of fifteen hops (HAND-9's G-K3: the beat started one frame later). The kernel has the
+    /// record's list alone.
+    pub fn with_list(trig: Trig, list: Vec<(usize, f64)>) -> H5e {
+        assert_eq!(list.len(), 15);
+        H5e { list, ..H5e::new(trig) }
+    }
+
     fn set_ml(&mut self) {
         let ord: [usize; 15] = if self.plants & MIRORD != 0 {
             [9, 8, 7, 6, 5, 14, 13, 12, 11, 10, 4, 3, 2, 1, 0]

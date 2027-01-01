@@ -3,28 +3,31 @@
 // worker threads) or on the device server (gpu/hand6_points, --rules); the host forms every sum in the binding order.
 // usage: node hand6_drive.mjs <lam> <N> <plants> <threads> [--nr n --nc n --np n] [--hscale 0.5] [--plant-onesided]
 //        [--plant-hball] [--rules path] [--slice s] [--dev-threads T] [--wasm path]
+// amendment 6: the exterior on a tree of boxes, --layout path --order n [--mirror] [--points]; N is then the layout's count of boxes
 import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { spawn, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { PI, TWO_PI, psi, ballLayout } from './hand6_num.mjs';
+import { PI, TWO_PI, psi, ballLayout, gaussLegendre } from './hand6_num.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const NL = 16; // the twelve combinations T[f][x] (3 f + x), then Z[f] = I(f, 0)
 const NC = 52;
 const TWO_PI_3 = (TWO_PI * TWO_PI) * TWO_PI;
-const HMAX = 0.0009765625; // 2^-10
+const HMAX = 0.0009765625; // 2^-10 on the forms 0, 3, 5
+const HMAX9 = 0.00048828125; // 2^-11 on the forms 9, 10, 11 (amendment 5)
 
 const bb = new BigUint64Array(1);
 const ff = new Float64Array(bb.buffer);
 const hex = (x) => { ff[0] = x; return '0x' + bb[0].toString(16).padStart(16, '0'); };
 
-// the step (section 1)
-function stepOf(r, hscale, hball) {
+// the step (section 1; amendment 5's cap; amendment 6: a box's least side)
+function stepOf(r, hscale, hball, hmax, smin = Infinity) {
   let h;
   if (hball) h = r / 2.0;
-  else { h = r / 64.0; if (!(h < HMAX)) h = HMAX; }
+  else { h = r / 64.0; if (smin / 64.0 < h) h = smin / 64.0; if (!(h < hmax)) h = hmax; }
   if (hscale !== 1.0) h = h * hscale;
   return h;
 }
@@ -61,11 +64,57 @@ function linesOf(I, o, h, onesided, L) {
   }
 }
 
-// the modes of a unit: an exterior slab (u < N) or a radial node of the ball (u - N)
+// amendment 6: a layout's boxes in the file's order, six numbers a box (the centre, then the sides), and its shift
+function readLayout(text) {
+  const L = text.split('\n').filter((l) => l !== '' && l[0] !== '#');
+  const m = /^shift ([01])$/.exec(L[0]);
+  if (!m || L.length !== 65) throw new Error('not a layout');
+  const s0 = PI * 0.5, org = -PI + Number(m[1]) * (s0 / 3.0);
+  const out = [];
+  for (let c = 0; c < 64; c++) {
+    const t = L[1 + c];
+    let p = 0;
+    const go = (l, i) => {
+      const a = 'xyz'.indexOf(t[p]);
+      if (t[p] === '.' || t[p] === '-') {
+        if (t[p++] === '-') return;
+        const s = l.map((x) => s0 / 2 ** x);
+        for (let b = 0; b < 3; b++) out.push(org + (i[b] + 0.5) * s[b]);
+        out.push(s[0], s[1], s[2]);
+        return;
+      }
+      if (a < 0 || p >= t.length) throw new Error(`the layout's cell ${c} ends badly at ${p}`);
+      p++;
+      for (let u = 0; u < 2; u++) { const l2 = [...l], i2 = [...i]; l2[a] += 1; i2[a] = 2 * i[a] + u; go(l2, i2); }
+    };
+    go([0, 0, 0], [c >> 4, (c >> 2) & 3, c & 3]);
+    if (p !== t.length) throw new Error(`the layout's cell ${c} has text left over`);
+  }
+  return Float64Array.from(out);
+}
+
+// the modes of a unit: an exterior slab (u < N), or with a layout a box, or a radial node of the ball (u - N)
 function unitModes(u, cfg) {
-  const { N, H, lay } = cfg;
+  const { N, H, lay, hmax } = cfg;
   const ks = [], ws = [];
-  if (u < N) {
+  if (u < N && cfg.boxes) {
+    const b = cfg.boxes.subarray(6 * u, 6 * u + 6), { nodes: x, weights: w } = cfg.rule, n = x.length;
+    const smin = Math.min(b[3], b[4], b[5]);
+    const h0 = b[3] * 0.5, h1 = b[4] * 0.5, h2 = b[5] * 0.5, vol = (h0 * h1) * h2;
+    const at = (c, d) => { let k = c + d; if (k >= PI) k = k - TWO_PI; return cfg.mirror ? -k : k; };
+    for (let i0 = 0; i0 < n; i0++) {
+      const k0 = at(b[0], h0 * x[i0]);
+      for (let i1 = 0; i1 < n; i1++) {
+        const k1 = at(b[1], h1 * x[i1]);
+        for (let i2 = 0; i2 < n; i2++) {
+          const k2 = at(b[2], h2 * x[i2]);
+          const r = Math.sqrt((k0 * k0 + k1 * k1) + k2 * k2);
+          ks.push(k0, k1, k2, stepOf(r, cfg.hscale, false, hmax, smin));
+          ws.push((vol * ((w[i0] * w[i1]) * w[i2])) * (1.0 - psi(r)));
+        }
+      }
+    }
+  } else if (u < N) {
     const k0 = -PI + (u + 0.5) * H;
     const w3 = (H * H) * H;
     for (let i1 = 0; i1 < N; i1++) {
@@ -73,14 +122,14 @@ function unitModes(u, cfg) {
       for (let i2 = 0; i2 < N; i2++) {
         const k2 = -PI + (i2 + 0.5) * H;
         const r = Math.sqrt((k0 * k0 + k1 * k1) + k2 * k2);
-        ks.push(k0, k1, k2, stepOf(r, cfg.hscale, false));
+        ks.push(k0, k1, k2, stepOf(r, cfg.hscale, false, hmax));
         ws.push(w3 * (1.0 - psi(r)));
       }
     }
   } else {
     const p = u - N;
     const r = lay.rn[p];
-    const h = stepOf(r, cfg.hscale, cfg.hball);
+    const h = stepOf(r, cfg.hscale, cfg.hball, hmax);
     for (let t = 0; t < lay.cn.length; t++) {
       const c = lay.cn[t];
       const s = Math.sqrt(1.0 - c * c);
@@ -115,7 +164,7 @@ if (!isMainThread) {
   if (form) { if (X.h5_form(form) !== 1) throw new Error(`the kernel refused form ${form}`); }
   const dv = new DataView(X.memory.buffer);
   const OUT = X.h5_out_ptr();
-  const cfg = { ...cfgBase, lay: ballLayout(cfgBase.nr, cfgBase.nc, cfgBase.np) };
+  const cfg = { ...cfgBase, lay: ballLayout(cfgBase.nr, cfgBase.nc, cfgBase.np), rule: cfgBase.boxes ? gaussLegendre(cfgBase.order, -1.0, 1.0) : null };
   for (const u of units) {
     const { ks, ws } = unitModes(u, cfg);
     const n = ws.length;
@@ -154,14 +203,41 @@ if (!isMainThread) {
     else if (a === '--wasm') { o.wasm = raw[++i]; o.wasmSet = true; }
     else if (a === '--form') o.form = Number(raw[++i]);
     else if (a === '--checkpoint') o.checkpoint = raw[++i];
+    else if (a === '--layout') o.layout = raw[++i];
+    else if (a === '--order') o.order = Number(raw[++i]);
+    else if (a === '--mirror') o.mirror = true;
+    else if (a === '--points') o.points = true;
     else if (a.startsWith('--')) { console.error(`unknown option ${a}`); process.exit(2); }
     else pos.push(a);
   }
   if (pos.length !== 4) { console.error('usage: node hand6_drive.mjs <lam> <N> <plants> <threads> [options]'); process.exit(2); }
   const lam = Number(pos[0]), N = Number(pos[1]), plants = Number(pos[2]), threads = Number(pos[3]);
-  if (!(N > 0 && N % 4 === 0)) throw new Error('N must be a positive multiple of 4');
-  const cfgBase = { N, H: TWO_PI / N, nr: o.nr, nc: o.nc, np: o.np, hscale: o.hscale, hball: o.hball, onesided: o.onesided };
-  const cfg = { ...cfgBase, lay: ballLayout(o.nr, o.nc, o.np) };
+  // amendment 6: the layout, its digest and its count, which N must name
+  let boxes = null, lstr = '';
+  if (o.layout) {
+    if (!(o.order >= 1 && o.order <= 16) || o.rules) throw new Error('--layout needs --order 1 to 16 and runs on the processor path');
+    const body = readFileSync(o.layout, 'utf8').split('\n').filter((l) => l !== '' && l[0] !== '#').join('\n') + '\n';
+    boxes = readLayout(body);
+    if (boxes.length !== 6 * N) throw new Error(`N must be the layout's count of boxes, ${boxes.length / 6}`);
+    lstr = ` layout=${createHash('sha256').update(body).digest('hex').slice(0, 16)} order=${o.order}${o.mirror ? ' mirror=1' : ''}`;
+  } else if (o.order || o.mirror || o.points) throw new Error('--order, --mirror and --points need --layout');
+  else if (!(N > 0 && N % 4 === 0)) throw new Error('N must be a positive multiple of 4');
+  const cfgBase = { N, H: TWO_PI / N, nr: o.nr, nc: o.nc, np: o.np, hscale: o.hscale, hball: o.hball, onesided: o.onesided, hmax: ((o.form ?? 0) & 0xff) >= 9 ? HMAX9 : HMAX, boxes, order: o.order, mirror: !!o.mirror };
+  const cfg = { ...cfgBase, lay: ballLayout(o.nr, o.nc, o.np), rule: boxes ? gaussLegendre(o.order, -1.0, 1.0) : null };
+  if (o.points) {
+    // every mode's k, step and weight, in order: their digest, their count and the weights' sum; no call of the kernel
+    const H = createHash('sha256');
+    let cnt = 0, vol = 0.0;
+    for (let u = 0; u < N; u++) {
+      const { ks, ws } = unitModes(u, cfg);
+      const v = new Float64Array(5 * ws.length);
+      for (let i = 0; i < ws.length; i++) { v[5 * i] = ks[4 * i]; v[5 * i + 1] = ks[4 * i + 1]; v[5 * i + 2] = ks[4 * i + 2]; v[5 * i + 3] = ks[4 * i + 3]; v[5 * i + 4] = ws[i]; vol = vol + ws[i]; }
+      H.update(new Uint8Array(v.buffer));
+      cnt += ws.length;
+    }
+    console.log(`POINTS N=${N}${lstr} form=${o.form ?? 0} hscale=${o.hscale} points_ext=${cnt} weight_bits=${hex(vol)} weight=${vol} sha256=${H.digest('hex')}`);
+    process.exit(0);
+  }
   const nUnits = N + 2 * o.nr;
   const sums = new Array(nUnits);
   const counts = new Array(nUnits);
@@ -177,7 +253,7 @@ if (!isMainThread) {
   if (form >= 9 && o.rules) throw new Error('--form 9, 10, 11 run on the processor path only (SPEC_HAND6_DRIVE_AMEND4): no --rules');
   if (form && !o.wasmSet) o.wasm = join(here, form >= 9 ? 'kernel_h9.wasm' : 'kernel_h8.wasm');
   const fstr = form ? ` form=${form}` : '';
-  const key = `key lam=${pos[0]} N=${N} plants=${plants}${fstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale} onesided=${+o.onesided} hball=${+o.hball} no_ext=${+o.noExt} no_ball=${+o.noBall}`;
+  const key = `key lam=${pos[0]} N=${N} plants=${plants}${fstr}${lstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale} onesided=${+o.onesided} hball=${+o.hball} no_ext=${+o.noExt} no_ball=${+o.noBall}`;
   if (o.checkpoint) {
     if (existsSync(o.checkpoint)) {
       const lines = readFileSync(o.checkpoint, 'utf8').split('\n');
@@ -227,7 +303,7 @@ if (!isMainThread) {
   const E = Array.from({ length: NL }, (_, l) => (ext[l] + ball[l]) / TWO_PI_3);
   const secs = Number(process.hrtime.bigint() - t0) / 1e9;
   const a0 = sums[N], a1 = sums[N + 1];
-  console.log(`OK lam=${pos[0]} N=${N} plants=${plants}${fstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale}` +
+  console.log(`OK lam=${pos[0]} N=${N} plants=${plants}${fstr}${lstr} nr=${o.nr} nc=${o.nc} np=${o.np} hscale=${o.hscale}` +
     `${o.onesided ? ' plant=onesided' : ''}${o.hball ? ' plant=hball' : ''}${o.noExt ? ' no_ext=1' : ''}${o.noBall ? ' no_ball=1' : ''} points_ext=${pext} points_ball=${pball} kcalls=${NC * (pext + pball)} ` +
     E.map((v, l) => `E${l}_bits=${hex(v)}`).join(' ') + ' ' +
     Array.from({ length: NL }, (_, l) => `EXT${l}_bits=${hex(ext[l] / TWO_PI_3)} BALL${l}_bits=${hex(ball[l] / TWO_PI_3)}`).join(' ') + ' ' +

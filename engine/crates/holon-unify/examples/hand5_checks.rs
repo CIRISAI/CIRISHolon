@@ -36,7 +36,7 @@ pub fn parse_args() -> (String, i32, Vec<f64>) {
     let mut form = 0i32;
     if let Some(i) = a.iter().position(|x| x == "--form") {
         form = a.get(i + 1).expect("--form w").parse().expect("form word");
-        assert!([0, 3, 5].contains(&form), "form {form}: the read forms are 0, 3, 5");
+        assert!([0, 3, 5, 9, 10, 11].contains(&form), "form {form}: the read forms are 0, 3, 5 and HAND-9's 9, 10, 11");
         a.drain(i..i + 2);
     }
     let dir = a.first().expect("points directory").clone();
@@ -112,7 +112,8 @@ pub fn run(dir: &str, lams: &[f64], form: i32, mk: &dyn Fn(f64, Plant5, bool, bo
             if qstar >= 8.0 * q_max { "q* clause met" } else { "q* clause NOT met" },
             if ok { "green" } else { "RED" }
         );
-        if !ok || (lam == 1.0 && qstar < 8.0 * q_max) {
+        // HAND9_AMEND3 section 4 item 12: the kept forms have no finite window of q, and the clause is printed beside
+        if !ok || (form < 9 && lam == 1.0 && qstar < 8.0 * q_max) {
             red.push(format!("G-W0 lambda {lam}"));
         }
     }
@@ -150,13 +151,18 @@ pub fn run(dir: &str, lams: &[f64], form: i32, mk: &dyn Fn(f64, Plant5, bool, bo
             }
         }
         let ok = e_thing <= 1e-12 && e_mirror <= 1e-12;
-        println!("G-W1 light (lambda = 0, 20 points x 4 fields): thing block {e_thing:.2e}, partner block {e_mirror:.2e} against 1e-12: {}", if ok { "green" } else { "RED" });
-        println!("P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): {e_plant:.2e}: {}", if e_plant > 1e-6 { "convicted" } else { "NOT CONVICTED" });
-        if !ok {
-            red.push("G-W1 light".into());
-        }
-        if e_plant <= 1e-6 {
-            red.push("P-W4".into());
+        if form >= 9 {
+            // HAND9_AMEND3 section 4 item 12: a kept mass at lambda = 0 is not zero off the nodes, so these forms have no massless limit
+            println!("G-W1 light: no case on a kept form (its mass at lambda = 0 is not zero off the nodes); beside, thing block {e_thing:.2e}, partner block {e_mirror:.2e}");
+        } else {
+            println!("G-W1 light (lambda = 0, 20 points x 4 fields): thing block {e_thing:.2e}, partner block {e_mirror:.2e} against 1e-12: {}", if ok { "green" } else { "RED" });
+            println!("P-W4 (partner's integrand taken as pol_integrand_l(beat_list(), q, k)): {e_plant:.2e}: {}", if e_plant > 1e-6 { "convicted" } else { "NOT CONVICTED" });
+            if !ok {
+                red.push("G-W1 light".into());
+            }
+            if e_plant <= 1e-6 {
+                red.push("P-W4".into());
+            }
         }
     }
 

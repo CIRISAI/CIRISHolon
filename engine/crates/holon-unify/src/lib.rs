@@ -28,6 +28,7 @@ pub mod hand5;
 pub mod hand5e;
 pub mod hand6;
 pub mod hand6_jet;
+pub mod hand9_box;
 pub mod kept9;
 pub mod lorentz3d;
 pub mod lorentz3_ref;

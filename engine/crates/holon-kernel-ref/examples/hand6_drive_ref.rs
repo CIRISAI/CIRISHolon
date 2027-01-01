@@ -3,7 +3,12 @@
 //! `holon-kernel-ref` because `holon-unify` does not depend on the kernel's referee. Gate G-ZT compares its line with the
 //! driver's in every bit pattern and count.
 //! usage: hand6_drive_ref <lam> <N> <plants> <threads> [--nr n --nc n --np n] [--hscale 0.5] [--plant-onesided] [--plant-hball]
-use holon_kernel_ref::hand5::eval5f;
+//!        [--layout path --order n [--mirror] [--points]]   amendment 6: the exterior on a tree of boxes, N its count; --points
+//!        writes each mode's k, step and weight as raw little-endian doubles to stdout, the count and the weights' sum to stderr
+//!        [--mass-rev]   amendment 6, the twin's alone: on forms 9, 10, 11 with bit 0x10, the reversed carrier whole, its mass on
+//!        the reversed beat (HAND9_AMEND3 section 4 item 10; the kernel's bit leaves the mass on the forward beat)
+use holon_kernel_ref::hand5::{eval5f, pol_integrand5f_g, CARRIER_REV};
+use holon_kernel_ref::kept9::KeptPlants;
 
 const PI: f64 = std::f64::consts::PI;
 const TWO_PI: f64 = 2.0 * PI;
@@ -14,6 +19,8 @@ const LN2_LO: f64 = 1.9082149292705877e-10;
 const NL: usize = 16;
 const NC: usize = 52;
 const HMAX: f64 = 0.0009765625;
+/// amendment 5: the cap on the forms 9, 10, 11
+const HMAX9: f64 = 0.00048828125;
 
 fn sincos6(x: f64) -> (f64, f64) {
     let two_over_pi = 2.0 / PI;
@@ -160,12 +167,46 @@ struct Cfg {
     onesided: bool,
     /// SPEC_HAND6_DRIVE_AMEND3: HAND-8's mass form
     form: i32,
+    /// SPEC_HAND6_DRIVE_AMEND6: the exterior's boxes (centre, side), the rule a side, the modes negated
+    boxes: Option<Vec<([f64; 3], [f64; 3])>>,
+    rule: (Vec<f64>, Vec<f64>),
+    mirror: bool,
+    mass_rev: bool,
 }
 
-fn step_of(r: f64, hscale: f64, hball: bool) -> f64 {
+/// amendment 6: the modes of box `u` in order, each its `k`, step and weight
+fn box_modes(cfg: &Cfg, u: usize) -> Vec<([f64; 3], f64, f64)> {
+    let (c, s) = cfg.boxes.as_ref().unwrap()[u];
+    let (x, w) = &cfg.rule;
+    let smin = s[0].min(s[1]).min(s[2]);
+    let half = [s[0] * 0.5, s[1] * 0.5, s[2] * 0.5];
+    let vol = (half[0] * half[1]) * half[2];
+    let at = |a: usize, i: usize| {
+        let mut k = c[a] + half[a] * x[i];
+        if k >= PI { k = k - TWO_PI; }
+        if cfg.mirror { -k } else { k }
+    };
+    let n = x.len();
+    let mut out = Vec::with_capacity(n * n * n);
+    for i in 0..n { for j in 0..n { for l in 0..n {
+        let k = [at(0, i), at(1, j), at(2, l)];
+        let r = ((k[0] * k[0] + k[1] * k[1]) + k[2] * k[2]).sqrt();
+        out.push((k, step_of(r, cfg.hscale, false, cfg.hmax(), smin), (vol * ((w[i] * w[j]) * w[l])) * (1.0 - psi(r))));
+    } } }
+    out
+}
+
+impl Cfg {
+    fn hmax(&self) -> f64 { if self.form & 0xff >= 9 { HMAX9 } else { HMAX } }
+}
+
+fn step_of(r: f64, hscale: f64, hball: bool, hmax: f64, smin: f64) -> f64 {
     let mut h = if hball { r / 2.0 } else { r / 64.0 };
-    if !hball && !(h < HMAX) {
-        h = HMAX;
+    if !hball && smin / 64.0 < h {
+        h = smin / 64.0;
+    }
+    if !hball && !(h < hmax) {
+        h = hmax;
     }
     if hscale != 1.0 {
         h = h * hscale;
@@ -188,7 +229,11 @@ fn lines_of(cfg: &Cfg, k: [f64; 3], h: f64) -> [f64; NL] {
                 _ => -h2,
             };
         }
-        let v = eval5f(cfg.form, f as i32, cfg.plants, cfg.lam, q, k).expect("the point refused");
+        let v = if cfg.mass_rev {
+            pol_integrand5f_g(cfg.form, f, cfg.plants as u32, cfg.lam, q, k, [0, 1, 2], KeptPlants { rev: true, ..Default::default() })
+        } else {
+            eval5f(cfg.form, f as i32, cfg.plants, cfg.lam, q, k).expect("the point refused")
+        };
         assert!(v[0].is_finite(), "the point is not finite");
         iv[j] = v[0];
     }
@@ -214,7 +259,15 @@ fn unit_sums(cfg: &Cfg, lay: &Lay, u: usize) -> ([f64; NL], usize) {
     let mut acc = [0.0f64; NL];
     let mut cnt = 0usize;
     let n = cfg.n;
-    if u < n {
+    if u < n && cfg.boxes.is_some() {
+        for (k, h, w) in box_modes(cfg, u) {
+            let l = lines_of(cfg, k, h);
+            for i in 0..NL {
+                acc[i] = acc[i] + w * l[i];
+            }
+            cnt += 1;
+        }
+    } else if u < n {
         let hh = cfg.h;
         let k0 = -PI + ((u as f64) + 0.5) * hh;
         let w3 = (hh * hh) * hh;
@@ -224,7 +277,7 @@ fn unit_sums(cfg: &Cfg, lay: &Lay, u: usize) -> ([f64; NL], usize) {
                 let k2 = -PI + ((i2 as f64) + 0.5) * hh;
                 let r = ((k0 * k0 + k1 * k1) + k2 * k2).sqrt();
                 let w = w3 * (1.0 - psi(r));
-                let l = lines_of(cfg, [k0, k1, k2], step_of(r, cfg.hscale, false));
+                let l = lines_of(cfg, [k0, k1, k2], step_of(r, cfg.hscale, false, cfg.hmax(), f64::INFINITY));
                 for i in 0..NL {
                     acc[i] = acc[i] + w * l[i];
                 }
@@ -234,7 +287,7 @@ fn unit_sums(cfg: &Cfg, lay: &Lay, u: usize) -> ([f64; NL], usize) {
     } else {
         let p = u - n;
         let r = lay.rn[p];
-        let h = step_of(r, cfg.hscale, cfg.hball);
+        let h = step_of(r, cfg.hscale, cfg.hball, cfg.hmax(), f64::INFINITY);
         for t in 0..lay.cn.len() {
             let c = lay.cn[t];
             let s = (1.0 - c * c).sqrt();
@@ -260,6 +313,7 @@ fn main() {
     let (mut nr, mut nc, mut np, mut hscale, mut onesided, mut hball) = (48usize, 48usize, 96usize, 1.0f64, false, false);
     let (mut no_ext, mut no_ball) = (false, false);
     let mut form = 0i32;
+    let (mut layout, mut order, mut mirror, mut points, mut mass_rev) = (None::<String>, 0usize, false, false, false);
     let mut pos = Vec::new();
     let mut i = 0;
     while i < args.len() {
@@ -273,6 +327,11 @@ fn main() {
             "--no-ext" => no_ext = true,
             "--no-ball" => no_ball = true,
             "--form" => { i += 1; form = args[i].parse().unwrap(); }
+            "--layout" => { i += 1; layout = Some(args[i].clone()); }
+            "--order" => { i += 1; order = args[i].parse().unwrap(); }
+            "--mirror" => mirror = true,
+            "--points" => points = true,
+            "--mass-rev" => mass_rev = true,
             a => pos.push(a.to_string()),
         }
         i += 1;
@@ -281,7 +340,28 @@ fn main() {
     let n: usize = pos[1].parse().unwrap();
     let plants: i32 = pos[2].parse().unwrap();
     let threads: usize = pos[3].parse().unwrap();
-    let cfg = Cfg { lam, plants, n, h: TWO_PI / (n as f64), hscale, hball, onesided, form };
+    assert!(!mass_rev || (form >= 9 && plants == CARRIER_REV as i32), "--mass-rev is the reversed carrier's, on forms 9, 10, 11 with bit 0x10 alone");
+    let boxes = layout.as_ref().map(|p| holon_unify::hand9_box::read_layout(&std::fs::read_to_string(p).expect("the layout")).0);
+    if let Some(b) = &boxes {
+        assert_eq!(b.len(), n, "N must be the layout's count of boxes");
+    }
+    let rule = if boxes.is_some() { gauss_legendre(order, -1.0, 1.0) } else { (Vec::new(), Vec::new()) };
+    let cfg = Cfg { lam, plants, n, h: TWO_PI / (n as f64), hscale, hball, onesided, form, boxes, rule, mirror, mass_rev };
+    if points {
+        use std::io::Write;
+        let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+        let (mut cnt, mut vol) = (0usize, 0.0f64);
+        for u in 0..n {
+            for (k, h, w) in box_modes(&cfg, u) {
+                for v in [k[0], k[1], k[2], h, w] { out.write_all(&v.to_le_bytes()).unwrap(); }
+                vol = vol + w;
+                cnt += 1;
+            }
+        }
+        out.flush().unwrap();
+        eprintln!("POINTS N={n} points_ext={cnt} weight_bits={}", hex(vol));
+        return;
+    }
     let lay = ball_layout(nr, nc, np);
     let units = n + 2 * nr;
     let results: Vec<([f64; NL], usize)> = {
@@ -320,14 +400,15 @@ fn main() {
     let two_pi_3 = (TWO_PI * TWO_PI) * TWO_PI;
     let e: Vec<f64> = (0..NL).map(|l| (ext[l] + ball[l]) / two_pi_3).collect();
     let (a0, a1) = (results[n].0, results[n + 1].0);
-    let mut line = format!(
+    let line = format!(
         "OK lam={} N={} plants={} nr={} nc={} np={} hscale={}{}{} points_ext={} points_ball={} kcalls={} ",
         pos[0], n, plants, nr, nc, np, if hscale == 1.0 { "1".to_string() } else { format!("{}", hscale) },
         if onesided { " plant=onesided" } else { "" }, if hball { " plant=hball" } else { "" }, pext, pball, NC * (pext + pball)
     );
     let line = line.replace(" points_ext=", &format!("{}{} points_ext=", if no_ext { " no_ext=1" } else { "" }, if no_ball { " no_ball=1" } else { "" }));
     let line = if form != 0 { line.replacen(" nr=", &format!(" form={} nr=", form), 1) } else { line };
-    let mut line = line;
+    let line = match &cfg.boxes { Some(_) => line.replacen(" nr=", &format!(" order={order}{} nr=", if mirror { " mirror=1" } else { "" }), 1), None => line };
+    let mut line = if mass_rev { line.replacen(" nr=", " massrev=1 nr=", 1) } else { line };
     line += &(0..NL).map(|l| format!("E{}_bits={}", l, hex(e[l]))).collect::<Vec<_>>().join(" ");
     line += " ";
     line += &(0..NL).map(|l| format!("EXT{}_bits={} BALL{}_bits={}", l, hex(ext[l] / two_pi_3), l, hex(ball[l] / two_pi_3))).collect::<Vec<_>>().join(" ");

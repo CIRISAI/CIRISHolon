@@ -20,6 +20,10 @@ pub struct KeptPlants {
     pub k2: bool,
     /// P-K4: the read `pi/12` after the fifth hop of each frame in time, none between.
     pub k4: bool,
+    /// Not a plant: the reversed carrier's own mass, with the hop list reversed by the caller: every read before its hop, the
+    /// antiparticle's step order. Conjugating the forward product gives `m_rev(p) = m(-p)` on every kept form (HAND9_AMEND3
+    /// section 4 item 10). The point's bit `0x10` leaves the mass on the forward beat.
+    pub rev: bool,
 }
 
 type Q = [f64; 4];
@@ -111,7 +115,7 @@ impl<'a> Kept9<'a> {
             r[0] = c;
             r[1 + ax] = s;
         }
-        qmul(*e, r)
+        if self.plants.rev { qmul(r, *e) } else { qmul(*e, r) }
     }
     /// The product over a routing: `mom[t]` the momentum vector of hop `t`, `ins[t]` whether it carries the insertion.
     fn product(&self, sg: f64, mom: &[[f64; 3]; 15], ins: &[bool; 15]) -> Q {
@@ -203,6 +207,25 @@ impl<'a> Kept9<'a> {
         }
         0.25 * acc
     }
+    /// `m1_kept` with each hop's term weighted by its Ward momentum `Delta_t(l) = (2 / alpha_t) sin(alpha_t l_a / 2)`: summed over the
+    /// axes it telescopes to `L(p) - L(p + l)` (HAND-5's G-W3). The gates' function; the instrument does not call it.
+    fn m1_kept_ward(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        let (pl, nl) = (add(p, l), neg(l));
+        let mut acc = 0.0f64;
+        for sg in [1.0f64, -1.0] {
+            let (w0, w1) = (self.w(sg, p), self.w(sg, pl));
+            for x in 0..2 {
+                let mut v = 0.0f64;
+                for t in self.on_axis(a) {
+                    let al = self.list[t].1;
+                    let d = (2.0 / al) * (self.sincos)(al * (0.5 * l[a])).0;
+                    v = v + ((d * self.tw(t)) * (self.part(&self.t1(sg, t, l, p), x) + self.part(&self.t1(sg, t, nl, pl), x)));
+                }
+                acc = acc + ((self.part(&w0, x) + self.part(&w1, x)) * v);
+            }
+        }
+        0.25 * acc
+    }
     fn m2_kept(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
         let hops = self.on_axis(a);
         let mut acc = 0.0f64;
@@ -261,6 +284,17 @@ impl<'a> Kept9<'a> {
             FORM_K11 => {
                 let b = self.kept_base();
                 g1(b.leak(p), b.leak(add(p, l))) * b.m1_kept(a, l, p)
+            }
+            f => panic!("kept9: form {f}"),
+        }
+    }
+    /// `m1_a(l, p)` with each hop's term weighted by its Ward momentum (HAND-5's G-W3 on the kept forms); the gates' alone.
+    pub fn m1_ward(&self, a: usize, l: [f64; 3], p: [f64; 3]) -> f64 {
+        match self.form {
+            FORM_K9 | FORM_K10 => self.m1_kept_ward(a, l, p),
+            FORM_K11 => {
+                let b = self.kept_base();
+                g1(b.leak(p), b.leak(add(p, l))) * b.m1_kept_ward(a, l, p)
             }
             f => panic!("kept9: form {f}"),
         }
@@ -389,5 +423,38 @@ mod tests {
         let kk = [0.4, -1.3, 2.2];
         let tk = [kk[1], kk[2], kk[0]];
         assert!((k.m(tk) - k1.m(kk)).abs() < 1e-14, "{} {}", k.m(tk), k1.m(kk));
+    }
+
+    /// HAND9_AMEND3 section 4 item 10: the reversed carrier whole (the point's bit `0x10` and the mass on the reversed beat) at
+    /// `(q, k)` is the forward carrier at `(-q, -k)`; the bit alone leaves the mass on the forward beat and is another carrier.
+    #[test]
+    fn reversed_carrier_takes_the_reversed_mass() {
+        use crate::hand5::{pol_integrand5f_g, CARRIER_REV};
+        let mut u: u64 = 0x4839_2027;
+        let mut next = || {
+            u = u.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((u >> 11) as f64 / (1u64 << 53) as f64 * 2.0 - 1.0) * std::f64::consts::PI
+        };
+        for form in [FORM_K9, FORM_K10, FORM_K11] {
+            let (mut whole, mut bit) = (0.0f64, 0.0f64);
+            for i in 0..12 {
+                let k = [next(), next(), next()];
+                let mut q = [0.0; 3];
+                q[i % 3] = 0.05;
+                for field in 0..4 {
+                    let at = |pl: u32, q: [f64; 3], k: [f64; 3], rev: bool| {
+                        pol_integrand5f_g(form, field, pl, 0.5, q, k, [0, 1, 2], KeptPlants { rev, ..Default::default() })
+                    };
+                    let f = at(0, neg(q), neg(k), false);
+                    let sc = 1.0 + f[0].abs().max(f[1].abs());
+                    let d = |v: [f64; 2]| (v[0] - f[0]).abs().max((v[1] - f[1]).abs()) / sc;
+                    whole = whole.max(d(at(CARRIER_REV, q, k, true)));
+                    bit = bit.max(d(at(CARRIER_REV, q, k, false)));
+                }
+            }
+            println!("form {form}: whole {whole:.2e}, the bit alone {bit:.2e}");
+            assert!(whole < 1e-11, "form {form}: {whole:e}");
+            assert!(bit > 1e-3, "form {form}: {bit:e}");
+        }
     }
 }

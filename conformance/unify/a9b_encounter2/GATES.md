@@ -4,8 +4,9 @@ Stake `conformance/unify/A9B_ENCOUNTER2_STAKE.md`, frozen at `5d22fcac`, unchang
 session that wrote the stake and the primary instrument. Lean 4.37.1 with the Mathlib its manifest pins, Node
 v22.24.0, Linux x64, four cores; local commits, not pushed, CI not run.
 
-"Empty" in the plants' column is the count's own plant: the gate put to an empty list must read red. It stands beside
-the plants the stake names.
+"Empty" in the plants' column is P-EMPTY, which the stake's section 7 runs on each of G4 to G10: the function that gives
+the gate's verdict is handed an empty list and must return red. It is convicted on 7 of 7. The runs' own lines count it
+with the gate's other plants, so G6's "8 of 8" is the stake's seven and P-EMPTY.
 
 | gate | verdict | count | plants | evidence |
 |---|---|---|---|---|

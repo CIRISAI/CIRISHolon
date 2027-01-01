@@ -3,8 +3,8 @@
 A proposal for the research lead, at the lead's direction "Derive all of those numbers from the lean". It edits no
 stake and no amendment; each section says what in each stake would change, and the lead rules. Branch
 `lean/derived-bars` from 1fff8951 (HAND-CARRIER-1 frozen with its amendment 1). The Lean is
-`lean/CIRISHolon/DerivedBars.lean`, unchecked here (Lean is not installed on this machine); owed:
-`lake env lean CIRISHolon/DerivedBars.lean` from `lean/` on a machine with Lean.
+`lean/CIRISHolon/DerivedBars.lean`, checked: it is in the library on main, and its theorems stand on the three standard
+axioms (Lean 4.37.1, 2027-01-01).
 
 ## Summary
 

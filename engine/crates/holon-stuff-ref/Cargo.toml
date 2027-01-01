@@ -1,0 +1,17 @@
+[package]
+name = "holon-stuff-ref"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "The Rust referee of kernel tier S8b (kernel/briefs/STUFF.md): S8a with a stuff under every parcel, so that things melt, boil, burn and break"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+# ZERO dependencies, std only (the isolation profile of q-seam): the hand-written kernel gives the same bits.
+[dependencies]
+
+# The tests hold a world of water alone to S8a's own referee, byte for byte.
+[dev-dependencies]
+holon-splash-ref = { path = "../holon-splash-ref" }

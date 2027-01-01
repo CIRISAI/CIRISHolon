@@ -1,0 +1,6121 @@
+script lay.1
+begin 16 16 16 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+put 5 0 3 3 4 0 0 0 25
+put 5 0 3 3.3 5 0 0 0 293
+put 5 0 3 3.6 6 0 0 0 900
+put 5 0 3 3.9 7 0 0 0 1800
+put 5 0 3 4.2 8 0 0 0 3300
+put 5 0 3 4.5 9 0 0 0 5900
+put 5 0 3 4.8 10 0 0 0 9000
+put 6 0 3 6 4 0 0 0 25
+put 6 0 3 6.3 5 0 0 0 293
+put 6 0 3 6.6 6 0 0 0 900
+put 6 0 3 6.9 7 0 0 0 1800
+put 6 0 3 7.2 8 0 0 0 3300
+put 6 0 3 7.5 9 0 0 0 5900
+put 6 0 3 7.8 10 0 0 0 9000
+put 7 0 3 9 4 0 0 0 25
+put 7 0 3 9.3 5 0 0 0 293
+put 7 0 3 9.6 6 0 0 0 900
+put 7 0 3 9.9 7 0 0 0 1800
+put 7 0 3 10.2 8 0 0 0 3300
+put 7 0 3 10.5 9 0 0 0 5900
+put 7 0 3 10.8 10 0 0 0 9000
+put 9 0 4 3 4 0 0 0 25
+put 9 0 4 3.3 5 0 0 0 293
+put 9 0 4 3.6 6 0 0 0 900
+put 9 0 4 3.9 7 0 0 0 1800
+put 9 0 4 4.2 8 0 0 0 3300
+put 9 0 4 4.5 9 0 0 0 5900
+put 9 0 4 4.8 10 0 0 0 9000
+put 10 0 4 6 4 0 0 0 25
+put 10 0 4 6.3 5 0 0 0 293
+put 10 0 4 6.6 6 0 0 0 900
+put 10 0 4 6.9 7 0 0 0 1800
+put 10 0 4 7.2 8 0 0 0 3300
+put 10 0 4 7.5 9 0 0 0 5900
+put 10 0 4 7.8 10 0 0 0 9000
+put 11 0 4 9 4 0 0 0 25
+put 11 0 4 9.3 5 0 0 0 293
+put 11 0 4 9.6 6 0 0 0 900
+put 11 0 4 9.9 7 0 0 0 1800
+put 11 0 4 10.2 8 0 0 0 3300
+put 11 0 4 10.5 9 0 0 0 5900
+put 11 0 4 10.8 10 0 0 0 9000
+put 13 0 5 3 4 0 0 0 25
+put 13 0 5 3.3 5 0 0 0 293
+put 13 0 5 3.6 6 0 0 0 900
+put 13 0 5 3.9 7 0 0 0 1800
+put 13 0 5 4.2 8 0 0 0 3300
+put 13 0 5 4.5 9 0 0 0 5900
+put 13 0 5 4.8 10 0 0 0 9000
+put 14 0 5 6 4 0 0 0 25
+put 14 0 5 6.3 5 0 0 0 293
+put 14 0 5 6.6 6 0 0 0 900
+put 14 0 5 6.9 7 0 0 0 1800
+put 14 0 5 7.2 8 0 0 0 3300
+put 14 0 5 7.5 9 0 0 0 5900
+put 14 0 5 7.8 10 0 0 0 9000
+put 15 0 5 9 4 0 0 0 25
+put 15 0 5 9.3 5 0 0 0 293
+put 15 0 5 9.6 6 0 0 0 900
+put 15 0 5 9.9 7 0 0 0 1800
+put 15 0 5 10.2 8 0 0 0 3300
+put 15 0 5 10.5 9 0 0 0 5900
+put 15 0 5 10.8 10 0 0 0 9000
+put 17 0 6 3 4 0 0 0 25
+put 17 0 6 3.3 5 0 0 0 293
+put 17 0 6 3.6 6 0 0 0 900
+put 17 0 6 3.9 7 0 0 0 1800
+put 17 0 6 4.2 8 0 0 0 3300
+put 17 0 6 4.5 9 0 0 0 5900
+put 17 0 6 4.8 10 0 0 0 9000
+put 18 0 6 6 4 0 0 0 25
+put 18 0 6 6.3 5 0 0 0 293
+put 18 0 6 6.6 6 0 0 0 900
+put 18 0 6 6.9 7 0 0 0 1800
+put 18 0 6 7.2 8 0 0 0 3300
+put 18 0 6 7.5 9 0 0 0 5900
+put 18 0 6 7.8 10 0 0 0 9000
+put 19 0 6 9 4 0 0 0 25
+put 19 0 6 9.3 5 0 0 0 293
+put 19 0 6 9.6 6 0 0 0 900
+put 19 0 6 9.9 7 0 0 0 1800
+put 19 0 6 10.2 8 0 0 0 3300
+put 19 0 6 10.5 9 0 0 0 5900
+put 19 0 6 10.8 10 0 0 0 9000
+put 21 0 7 3 4 0 0 0 25
+put 21 0 7 3.3 5 0 0 0 293
+put 21 0 7 3.6 6 0 0 0 900
+put 21 0 7 3.9 7 0 0 0 1800
+put 21 0 7 4.2 8 0 0 0 3300
+put 21 0 7 4.5 9 0 0 0 5900
+put 21 0 7 4.8 10 0 0 0 9000
+put 22 0 7 6 4 0 0 0 25
+put 22 0 7 6.3 5 0 0 0 293
+put 22 0 7 6.6 6 0 0 0 900
+put 22 0 7 6.9 7 0 0 0 1800
+put 22 0 7 7.2 8 0 0 0 3300
+put 22 0 7 7.5 9 0 0 0 5900
+put 22 0 7 7.8 10 0 0 0 9000
+put 23 0 7 9 4 0 0 0 25
+put 23 0 7 9.3 5 0 0 0 293
+put 23 0 7 9.6 6 0 0 0 900
+put 23 0 7 9.9 7 0 0 0 1800
+put 23 0 7 10.2 8 0 0 0 3300
+put 23 0 7 10.5 9 0 0 0 5900
+put 23 0 7 10.8 10 0 0 0 9000
+put 25 0 8 3 4 0 0 0 25
+put 25 0 8 3.3 5 0 0 0 293
+put 25 0 8 3.6 6 0 0 0 900
+put 25 0 8 3.9 7 0 0 0 1800
+put 25 0 8 4.2 8 0 0 0 3300
+put 25 0 8 4.5 9 0 0 0 5900
+put 25 0 8 4.8 10 0 0 0 9000
+put 26 0 8 6 4 0 0 0 25
+put 26 0 8 6.3 5 0 0 0 293
+put 26 0 8 6.6 6 0 0 0 900
+put 26 0 8 6.9 7 0 0 0 1800
+put 26 0 8 7.2 8 0 0 0 3300
+put 26 0 8 7.5 9 0 0 0 5900
+put 26 0 8 7.8 10 0 0 0 9000
+put 27 0 8 9 4 0 0 0 25
+put 27 0 8 9.3 5 0 0 0 293
+put 27 0 8 9.6 6 0 0 0 900
+put 27 0 8 9.9 7 0 0 0 1800
+put 27 0 8 10.2 8 0 0 0 3300
+put 27 0 8 10.5 9 0 0 0 5900
+put 27 0 8 10.8 10 0 0 0 9000
+put 29 0 9 3 4 0 0 0 25
+put 29 0 9 3.3 5 0 0 0 293
+put 29 0 9 3.6 6 0 0 0 900
+put 29 0 9 3.9 7 0 0 0 1800
+put 29 0 9 4.2 8 0 0 0 3300
+put 29 0 9 4.5 9 0 0 0 5900
+put 29 0 9 4.8 10 0 0 0 9000
+put 30 0 9 6 4 0 0 0 25
+put 30 0 9 6.3 5 0 0 0 293
+put 30 0 9 6.6 6 0 0 0 900
+put 30 0 9 6.9 7 0 0 0 1800
+put 30 0 9 7.2 8 0 0 0 3300
+put 30 0 9 7.5 9 0 0 0 5900
+put 30 0 9 7.8 10 0 0 0 9000
+put 31 0 9 9 4 0 0 0 25
+put 31 0 9 9.3 5 0 0 0 293
+put 31 0 9 9.6 6 0 0 0 900
+put 31 0 9 9.9 7 0 0 0 1800
+put 31 0 9 10.2 8 0 0 0 3300
+put 31 0 9 10.5 9 0 0 0 5900
+put 31 0 9 10.8 10 0 0 0 9000
+put 33 0 10 3 4 0 0 0 25
+put 33 0 10 3.3 5 0 0 0 293
+put 33 0 10 3.6 6 0 0 0 900
+put 33 0 10 3.9 7 0 0 0 1800
+put 33 0 10 4.2 8 0 0 0 3300
+put 33 0 10 4.5 9 0 0 0 5900
+put 33 0 10 4.8 10 0 0 0 9000
+put 34 0 10 6 4 0 0 0 25
+put 34 0 10 6.3 5 0 0 0 293
+put 34 0 10 6.6 6 0 0 0 900
+put 34 0 10 6.9 7 0 0 0 1800
+put 34 0 10 7.2 8 0 0 0 3300
+put 34 0 10 7.5 9 0 0 0 5900
+put 34 0 10 7.8 10 0 0 0 9000
+put 35 0 10 9 4 0 0 0 25
+put 35 0 10 9.3 5 0 0 0 293
+put 35 0 10 9.6 6 0 0 0 900
+put 35 0 10 9.9 7 0 0 0 1800
+put 35 0 10 10.2 8 0 0 0 3300
+put 35 0 10 10.5 9 0 0 0 5900
+put 35 0 10 10.8 10 0 0 0 9000
+put 37 0 11 3 4 0 0 0 25
+put 37 0 11 3.3 5 0 0 0 293
+put 37 0 11 3.6 6 0 0 0 900
+put 37 0 11 3.9 7 0 0 0 1800
+put 37 0 11 4.2 8 0 0 0 3300
+put 37 0 11 4.5 9 0 0 0 5900
+put 37 0 11 4.8 10 0 0 0 9000
+put 38 0 11 6 4 0 0 0 25
+put 38 0 11 6.3 5 0 0 0 293
+put 38 0 11 6.6 6 0 0 0 900
+put 38 0 11 6.9 7 0 0 0 1800
+put 38 0 11 7.2 8 0 0 0 3300
+put 38 0 11 7.5 9 0 0 0 5900
+put 38 0 11 7.8 10 0 0 0 9000
+put 39 0 11 9 4 0 0 0 25
+put 39 0 11 9.3 5 0 0 0 293
+put 39 0 11 9.6 6 0 0 0 900
+put 39 0 11 9.9 7 0 0 0 1800
+put 39 0 11 10.2 8 0 0 0 3300
+put 39 0 11 10.5 9 0 0 0 5900
+put 39 0 11 10.8 10 0 0 0 9000
+put 41 0 12 3 4 0 0 0 25
+put 41 0 12 3.3 5 0 0 0 293
+put 41 0 12 3.6 6 0 0 0 900
+put 41 0 12 3.9 7 0 0 0 1800
+put 41 0 12 4.2 8 0 0 0 3300
+put 41 0 12 4.5 9 0 0 0 5900
+put 41 0 12 4.8 10 0 0 0 9000
+put 42 0 12 6 4 0 0 0 25
+put 42 0 12 6.3 5 0 0 0 293
+put 42 0 12 6.6 6 0 0 0 900
+put 42 0 12 6.9 7 0 0 0 1800
+put 42 0 12 7.2 8 0 0 0 3300
+put 42 0 12 7.5 9 0 0 0 5900
+put 42 0 12 7.8 10 0 0 0 9000
+put 43 0 12 9 4 0 0 0 25
+put 43 0 12 9.3 5 0 0 0 293
+put 43 0 12 9.6 6 0 0 0 900
+put 43 0 12 9.9 7 0 0 0 1800
+put 43 0 12 10.2 8 0 0 0 3300
+put 43 0 12 10.5 9 0 0 0 5900
+put 43 0 12 10.8 10 0 0 0 9000
+put 1 0 8 8 8 0 0 0 293
+put 2 0 8 8 9 0 0 0 250
+put 3 0 8 8 10 0 0 0 400
+tool 0 8 8 8 3 2e6 20 1700 0
+tool 1 4 4 4 2 -2e6 250 6000 0
+say
+script fall.1
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 0 12 12 12 0 0 0 2.2
+fill 6 25 293 0
+part 15 0 0 7 8 9 0 0 0 1.8
+fill 22 26 293 0
+go 120
+say
+script float.1
+begin 28 28 32 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 7 64 64 5 0
+fill 1 0 293 0.3
+part 15 0 0 9 14 16 0 0 0 2.4
+fill 30 25 293 0
+part 15 0 0 19 14 16 0 0 0 2.2
+fill 26 26 293 0
+part 15 0 1 14 21 16 2 1.5 1 0
+fill 42 27 293 0
+go 180
+say
+script sink.1
+begin 28 28 32 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 7 64 64 5 0
+fill 1 0 293 0.3
+part 15 0 0 9 14 16 0 0 0 1.8
+fill 10 25 293 0
+part 15 0 0 19 14 16 0 0 0 2.2
+fill 14 26 293 0
+part 15 0 1 14 21 16 2 1.5 1 0
+fill 18 27 293 0
+go 180
+say
+script melt.1
+begin 24 24 20 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 0 12 12 4.3 0 0 0 2.2
+fill 10 25 293 0
+go 20
+tool 0 12 12 4 6 3e6 20 1700 0
+go 200
+tool 0 12 12 4 0 0 20 1700 0
+tool 1 12 12 3 12 -3e6 250 6000 0
+go 240
+say
+script burn.1
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 12 12 3.6 2 2 1.5 0
+fill 26 25 293 0
+part 15 0 0 6 6 4 0 0 0 1.6
+fill 38 26 293 0
+tool 0 12 12 3.6 4 2e6 20 700 0
+tool 1 6 6 4 3 2e6 20 800 0
+go 100
+tool 0 12 12 3.6 0 0 20 700 0
+go 400
+say
+script burn.2
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 5 64 64 3 0
+fill 1 0 293 0.3
+part 15 0 1 12 12 12 3 3 1 0
+fill 26 25 700 0
+part 15 0 1 6 6 12 2 2 1 0
+fill 30 26 650 0
+part 15 0 0 18 18 12 0 0 0 1.6
+fill 34 27 700 0
+go 360
+say
+script break.1
+begin 28 28 28 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+pull 0 0 -2500 0 0
+part 15 0 0 14 14 16 0 0 0 2.4
+fill 22 25 293 0
+part 15 0 0 7 7 16 0 0 0 2
+fill 14 26 293 0
+part 15 0 1 21 21 16 2 2 1.2 0
+fill 18 27 293 0
+go 30
+pull 0 0 -98 0 0
+go 90
+say
+script break.2
+begin 28 28 28 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+pull 0 0 -2500 0 0
+part 15 0 1 14 14 3.2 5 5 1 0
+fill 14 25 293 0
+part 15 0 0 14 14 14 0 0 0 2.2
+fill 22 26 293 0
+part 15 0 0 14 14 20 0 0 0 2
+fill 38 27 293 0
+go 40
+pull 0 0 -98 0 0
+go 80
+say
+script boil.1
+begin 28 28 32 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 7 64 64 5 0
+fill 1 0 293 0.3
+part 15 0 0 14 14 17 0 0 0 2.2
+fill 6 25 3000 0
+go 240
+say
+script boil.2
+begin 28 28 32 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 6 64 64 4 0
+fill 1 0 293 0.3
+part 15 0 0 9 14 15 0 0 0 1.8
+fill 14 25 5900 0
+part 15 0 0 19 14 15 0 0 0 2
+fill 42 26 600 0
+part 15 0 0 14 20 15 0 0 0 1.5
+fill 10 27 1500 0
+go 240
+say
+script freeze.1
+begin 24 24 20 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 4.5 64 64 2.5 0
+fill 1 0 293 0.3
+part 15 0 0 12 12 10 0 0 0 1.8
+fill 10 25 1600 0
+tool 0 12 12 4 5 -3e6 200 6000 40
+go 300
+say
+script thing.1
+begin 28 28 32 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 7 64 64 5 0
+fill 1 0 293 0.3
+part 15 0 0 9 14 14 0 0 0 2
+fill 30 25 293 0
+part 15 0 1 19 14 14 2 1.5 1 0
+fill 42 26 293 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 14 14 9 0 0 0
+heat 1 1.2e6 1300 3000
+go 240
+say
+script thing.2
+begin 24 24 20 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 0 12 12 5.5 0 0 0 3.4
+fill 9 0 1500 0.2
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 12 12 12 0 0 0
+heat 1 4e6 80 100
+go 300
+say
+script thing.3
+begin 28 28 28 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 0 14 14 5 0 0 0 2.4
+fill 22 25 293 0
+part 15 0 1 7 7 3.2 2 2 1 0
+fill 26 26 700 0
+part 15 0 1 21 21 3.2 3 3 1 0
+fill 14 27 293 0
+anchor 27 1
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 14 14 16 0 0 0
+heat 1 1e6 900 2000
+drive 1 1 0 0 -40 0 0 0
+go 14
+drive 1 0 0 0 -40 0 0 0
+shove 26 7 7 4 30 0 60
+shove 27 21 21 4 0 0 900
+go 120
+anchor 27 0
+lose 1
+go 60
+say
+script plain.1
+begin 24 24 24 63 8
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+lay
+part 15 0 1 64 64 5 64 64 3 0
+fill 1 0 293 0.3
+part 15 0 0 12 12 10 0 0 0 2
+fill 30 25 360 0
+tool 0 12 12 8 4 1e6 20 500 0
+go 90
+say
+script slow.1
+begin 20 20 16 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+stuff 5 12 1
+pull 0 0 -60 0 0
+part 15 0 0 10 10 5.4 0 0 0 2.4
+fill 22 25 293 0
+go 60
+say
+script join.1
+begin 20 20 16 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 10 10 3.5 3 3 1.5 0
+fill 38 0 293 0
+go 60
+say
+script rough.1
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 5.076499999999999 64 64 3.0765 0
+fill 1 0 293 0.3
+part 15 0 1 17.946 12.496 6.009 0.924 1.786 1.466 0
+fill 42 25 293 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 7.807 16.869 19.191 0 0 0
+heat 1 1306593.073 172.696 2653.196
+tool 0 8.848 12.416 7.248 4.205 15593401.282 20 548.801 0
+pull -18.257 -18.809 -368.166 0 0
+go 163
+say
+script rough.2
+begin 24 24 24 11 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 3.629 64 64 1.629 0
+fill 1 0 293 0.3
+part 15 0 0 16.327 13.729 8.957 0 0 0 2.486
+fill 38 25 293 0
+part 15 0 1 11.063 13.757 8.027 1.007 2.345 0.947 0
+fill 14 26 293 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 9.881 15.086 11.2 0 0 0
+heat 1 1932398.899 1140.203 136.905
+pull -38.762 48.122 -167.923 0 0
+go 67
+pour 200 12 12 18 2 0 0 -5 310.24
+drain 300 12 12 4 6
+go 40
+say
+script rough.3
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 4.0120000000000005 64 64 2.012 0
+fill 1 0 293 0.3
+part 15 0 0 17.349 15.772 6.081 0 0 0 1.569
+fill 38 25 293 0
+part 15 0 1 9.45 14.675 16.267 1.451 1.935 1.934 0
+fill 30 26 3757.102 0
+part 15 0 1 9.375 15.752 18.194 1.378 2.365 1.638 0
+fill 18 27 2710.056 0
+part 15 0 0 15.077 14.39 5.559 0 0 0 1.924
+fill 42 28 293 0
+tool 0 8.262 13.853 6.056 3.048 22484206.205 20 2887.691 0
+tool 1 17.882 14.586 4.09 5.829 -23517942.645 56.926 6000 0
+go 149
+say
+script rough.4
+begin 24 24 24 38 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 3.841 64 64 1.841 0
+fill 1 0 293 0.3
+part 15 0 1 8.404 17.762 7.225 1.306 2.163 1.663 0
+fill 14 25 2535.894 0
+part 15 0 1 10.939 16.16 16.16 1.431 1.454 1.462 0
+fill 42 26 3243.387 0
+part 15 0 0 8.205 8.889 18.55 0 0 0 2.336
+fill 10 27 293 0
+part 15 0 0 16.319 15.832 8.76 0 0 0 1.644
+fill 34 28 4533.433 0
+go 78
+pour 200 12 12 18 2 0 0 -5 314.774
+drain 300 12 12 4 6
+go 40
+say
+script rough.5
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 4.2225 64 64 2.2225 0
+fill 1 0 293 0.3
+part 15 0 0 17.956 16.278 15.527 0 0 0 1.614
+fill 42 25 3597.343 0
+part 15 0 1 7.515 14.17 18.08 2.303 0.976 1.684 0
+fill 30 26 1668.34 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 17.591 12.258 8.246 0 0 0
+heat 1 3665184.642 628.574 2229.111
+go 157
+pour 200 12 12 18 2 0 0 -5 285.278
+drain 300 12 12 4 6
+go 40
+say
+script rough.6
+begin 24 24 24 55 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 6.654 64 64 4.654 0
+fill 1 0 293 0.3
+part 15 0 1 8.141 13.642 10.75 1.371 1.789 1.857 0
+fill 42 25 1079.391 0
+tool 0 8.721 16.742 11.371 2.057 12389934.861 20 5715.241 0
+go 178
+pour 200 12 12 18 2 0 0 -5 283.421
+drain 300 12 12 4 6
+go 40
+say
+script rough.7
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 5.349 64 64 3.349 0
+fill 1 0 293 0.3
+part 15 0 0 9.725 17.755 9.101 0 0 0 1.305
+fill 26 25 3554.69 0
+part 15 0 0 10.054 10.156 5.938 0 0 0 2.217
+fill 10 26 5325.701 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 7.519 9.039 16.841 0 0 0
+heat 1 3474449.349 887.708 285.393
+tool 0 7.897 10.179 8.201 3.276 7160374.219 20 4766.004 0
+tool 1 7.259 17.914 8.934 2.349 -23826791.453 128.285 6000 0
+pull -2.926 -21.275 -244.715 0 0
+go 66
+pour 200 12 12 18 2 0 0 -5 295.784
+drain 300 12 12 4 6
+go 40
+say
+script rough.8
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 7.3545 64 64 5.3545 0
+fill 1 0 293 0.3
+part 15 0 0 11.561 14.13 8.65 0 0 0 1.908
+fill 30 25 5714.287 0
+part 15 0 1 16.614 17.19 18.806 1.898 1.798 0.971 0
+fill 38 26 293 0
+go 99
+pour 200 12 12 18 2 0 0 -5 295.919
+drain 300 12 12 4 6
+go 40
+say
+script rough.9
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 5.4795 64 64 3.4795 0
+fill 1 0 293 0.3
+part 15 0 1 14.135 13.85 13.795 1.541 1.698 1.565 0
+fill 26 25 293 0
+part 15 0 0 13.317 11.363 15.381 0 0 0 1.855
+fill 6 26 293 0
+part 15 0 1 13.995 13.337 14.519 1.258 1.346 0.832 0
+fill 22 27 5022.625 0
+part 15 0 0 6.334 11.968 9.005 0 0 0 1.457
+fill 42 28 293 0
+tool 0 12.41 9.828 9.665 5.379 3234238.53 20 776.456 0
+pull -6.043 -28.096 -128.43 0 0
+go 87
+say
+script rough.10
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 5.1925 64 64 3.1925 0
+fill 1 0 293 0.3
+part 15 0 1 16.083 16.339 15.025 1.988 1.73 1.291 0
+fill 6 25 4396.256 0
+tool 0 10.287 16.632 5.714 2.075 32177282.726 20 1043.658 0
+go 95
+say
+script rough.11
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 0 7.33 16.185 9.928 0 0 0 1.635
+fill 10 25 293 0
+part 15 0 0 10.319 10.254 15.09 0 0 0 2.21
+fill 18 26 550.717 0
+go 98
+pour 200 12 12 18 2 0 0 -5 323.493
+drain 300 12 12 4 6
+go 40
+say
+script rough.12
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 13.175 10.946 5.42 1.533 1.527 0.945 0
+fill 42 25 1347.986 0
+part 15 0 1 7.913 10.195 15.316 0.84 1.18 1.315 0
+fill 18 26 4873.393 0
+pull 24.408 -29.243 -145.249 0 0
+go 72
+say
+script rough.13
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 0 11.17 7.671 17.39 0 0 0 2.309
+fill 10 25 615.098 0
+part 15 0 1 15.552 9.279 7.248 2.249 1.077 0.936 0
+fill 38 26 1882.016 0
+part 15 0 1 17.421 6.847 16.59 2.187 1.844 1.285 0
+fill 18 27 5797.879 0
+part 15 0 1 13.915 16.889 14.067 1.307 1.401 1.072 0
+fill 26 28 293 0
+pull 38.558 -51.502 -88.745 0 0
+go 105
+pour 200 12 12 18 2 0 0 -5 369.301
+drain 300 12 12 4 6
+go 40
+say
+script rough.14
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 5.2245 64 64 3.2245 0
+fill 1 0 293 0.3
+part 15 0 0 9.368 11.466 13.096 0 0 0 1.705
+fill 22 25 293 0
+part 15 0 1 15.605 9.642 17.327 0.935 1.293 1.266 0
+fill 34 26 293 0
+tool 1 17.994 16.207 4.211 3.542 -26691594.751 38.681 6000 0
+pull -51.956 23.318 -386.434 0 0
+go 167
+pour 200 12 12 18 2 0 0 -5 288.486
+drain 300 12 12 4 6
+go 40
+say
+script rough.15
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 7.08 17.431 12.03 2.335 1.168 1.897 0
+fill 30 25 1848.934 0
+part 15 0 1 12.334 6.075 5.832 1.421 1.48 1.406 0
+fill 14 26 293 0
+part 15 0 1 10.495 8.075 8.713 2.302 1.155 1.98 0
+fill 22 27 293 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 7.878 10.061 16.571 0 0 0
+heat 1 1877586.847 171.579 2192.641
+go 133
+say
+script rough.16
+begin 24 24 24 63 8
+law 34 16
+law 35 6000
+law 36 8e-9
+law 37 1
+law 38 1
+stuff 1 0 8.9
+stuff 1 1 541
+stuff 1 2 620
+stuff 1 3 400
+stuff 1 4 1728
+stuff 1 5 3186
+stuff 1 6 297800
+stuff 1 7 6310000
+stuff 1 8 0
+stuff 1 9 0
+stuff 1 10 0
+stuff 1 11 0
+stuff 1 12 4000000
+stuff 1 13 60
+stuff 1 14 0.5
+stuff 1 15 0.4
+stuff 2 0 19.3
+stuff 2 1 142
+stuff 2 2 149
+stuff 2 3 100
+stuff 2 4 1337.33
+stuff 2 5 3129
+stuff 2 6 63700
+stuff 2 7 1645000
+stuff 2 8 0
+stuff 2 9 0
+stuff 2 10 0
+stuff 2 11 0
+stuff 2 12 2000000
+stuff 2 13 60
+stuff 2 14 0.3
+stuff 2 15 0.4
+stuff 3 0 7.87
+stuff 3 1 620
+stuff 3 2 824
+stuff 3 3 450
+stuff 3 4 1811
+stuff 3 5 3134
+stuff 3 6 247300
+stuff 3 7 6090000
+stuff 3 8 0
+stuff 3 9 0
+stuff 3 10 0
+stuff 3 11 0
+stuff 3 12 6000000
+stuff 3 13 60
+stuff 3 14 0.6
+stuff 3 15 0.4
+stuff 4 0 2.65
+stuff 4 1 790
+stuff 4 2 1400
+stuff 4 3 1000
+stuff 4 4 1533
+stuff 4 5 3500
+stuff 4 6 400000
+stuff 4 7 6000000
+stuff 4 8 0
+stuff 4 9 0
+stuff 4 10 0
+stuff 4 11 0
+stuff 4 12 400000
+stuff 4 13 30
+stuff 4 14 0.83
+stuff 4 15 0.6
+stuff 5 0 2.5
+stuff 5 1 840
+stuff 5 2 1300
+stuff 5 3 1000
+stuff 5 4 1273
+stuff 5 5 2500
+stuff 5 6 100000
+stuff 5 7 6000000
+stuff 5 8 0
+stuff 5 9 0
+stuff 5 10 0
+stuff 5 11 0
+stuff 5 12 60000
+stuff 5 13 20
+stuff 5 14 0.66
+stuff 5 15 0.4
+stuff 6 0 0.705
+stuff 6 1 1630
+stuff 6 2 1630
+stuff 6 3 1630
+stuff 6 4 50000
+stuff 6 5 60000
+stuff 6 6 100000
+stuff 6 7 1000000
+stuff 6 8 573
+stuff 6 9 18000000
+stuff 6 10 0.25
+stuff 6 11 0.03
+stuff 6 12 300000
+stuff 6 13 30
+stuff 6 14 0.6
+stuff 6 15 0.5
+stuff 7 0 0.2
+stuff 7 1 1500
+stuff 7 2 1500
+stuff 7 3 1500
+stuff 7 4 50000
+stuff 7 5 60000
+stuff 7 6 100000
+stuff 7 7 1000000
+stuff 7 8 573
+stuff 7 9 26000000
+stuff 7 10 0.35
+stuff 7 11 0.03
+stuff 7 12 100000
+stuff 7 13 30
+stuff 7 14 0.55
+stuff 7 15 0.6
+stuff 8 0 0.92
+stuff 8 1 1880
+stuff 8 2 1880
+stuff 8 3 1880
+stuff 8 4 50000
+stuff 8 5 60000
+stuff 8 6 100000
+stuff 8 7 1000000
+stuff 8 8 623
+stuff 8 9 44000000
+stuff 8 10 0.15
+stuff 8 11 0.03
+stuff 8 12 10000000
+stuff 8 13 60
+stuff 8 14 0.85
+stuff 8 15 0.9
+stuff 9 0 0.05
+stuff 9 1 1470
+stuff 9 2 2000
+stuff 9 3 1500
+stuff 9 4 513
+stuff 9 5 700
+stuff 9 6 100000
+stuff 9 7 900000
+stuff 9 8 623
+stuff 9 9 40000000
+stuff 9 10 0.5
+stuff 9 11 0.03
+stuff 9 12 20000
+stuff 9 13 20
+stuff 9 14 0.5
+stuff 9 15 0.5
+stuff 10 0 0.95
+stuff 10 1 1700
+stuff 10 2 2300
+stuff 10 3 1700
+stuff 10 4 403
+stuff 10 5 720
+stuff 10 6 200000
+stuff 10 7 800000
+stuff 10 8 613
+stuff 10 9 43000000
+stuff 10 10 0.3
+stuff 10 11 0.03
+stuff 10 12 200000
+stuff 10 13 30
+stuff 10 14 0.45
+stuff 10 15 0.3
+lay
+part 15 0 1 64 64 3.799 64 64 1.799 0
+fill 1 0 293 0.3
+part 15 0 1 11.855 14.96 11.871 0.955 1.391 1.953 0
+fill 34 25 2960.361 0
+part 15 0 1 13.765 14.879 11.957 1.46 2.384 1.298 0
+fill 34 26 5700.991 0
+thing 0 1.5 1 14.137 12.723 12.723 12.723 90.478 0.3 0.4 10.98 10.713 19.423 0 0 0
+heat 1 3237072.735 582.047 65.994
+go 151
+pour 200 12 12 18 2 0 0 -5 333.924
+drain 300 12 12 4 6
+go 40
+say

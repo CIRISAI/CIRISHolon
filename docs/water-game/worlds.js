@@ -32,7 +32,7 @@ const MID = [28, 28, 28], SEA = 10.2, TOP = 40.6;
 const planet = {
   id: 'planet', name: 'Water planet', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: MID, radius: SEA, strength: 62 }, air: 293, soft: 0.85,
   view: { at: MID, wide: 14.5, tall: 15.5, turn: [0.35, 0.35], tilt: 0.42, near: 26, most: 120, free: true }, sky: 'space',
-  still: [{ ...ball(...MID, 3.6), look: 'core' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass' }],
+  stuffs: true, still: [{ ...ball(...MID, 3.6), look: 'core', of: 'granite' }, { ...ball(28, 28, 36.6, 3.5), look: 'isle', of: 'granite' }, { ...box(28, 28, TOP - 0.8, 3.1, 3.1, 0.8, 0.6), look: 'grass', of: 'cork' }], // the three are ground of a stuff: parcels that stand fast until they melt, burn or break
   first: 'nickel',
   lay(b) { b.water(290, ball(...MID, SEA)); b.thing('tug', [37.6, 20.4, 30.4], { size: 0.85, up: [0.76, -0.61, 0.2] }); b.thing('duck', [18.8, 20.6, 31.4], { size: 0.8, up: [-0.76, -0.6, 0.26] }); },
   dares: [
@@ -52,7 +52,7 @@ const at_ = (north, east, r) => [E[0] + r * Math.cos(north * rad) * Math.cos(eas
 const land = (north, east, wide, up = 0.8) => { const t = EARTH + up, d = (t * t - EARTH * EARTH) / (2 * t - 2 * EARTH * Math.cos(wide * rad)); return { ...ball(...at_(north, east, d), t - d), look: 'land' }; };
 const LANDS = [[65, -127, 10], [48, -98, 21], [-3, -67, 14], [-13, -56, 17], [20, 1, 16], [17, 8, 9], [54, 37, 17], [27, 47, 12], [12, 27, 20], [-14, 26, 14], [41, 83, 22], [37, 98, 20], [-85, 90, 19], [55, 106, 22], [-26, 134, 14]].map(l => land(...l));
 const earth = {
-  id: 'earth', name: 'Ocean Earth', planet: 'the Earth', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: E, radius: EARTH, strength: 8.8, mass: 94500 }, air: 275, soft: 0.85, moons: true, rules: MOON_RULES, cell: 400, second: 600, hit: 220,
+  id: 'earth', name: 'Ocean Earth', stuffs: true, planet: 'the Earth', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: E, radius: EARTH, strength: 8.8, mass: 94500 }, air: 275, soft: 0.85, moons: true, rules: MOON_RULES, cell: 400, second: 600, hit: 220,
   view: { at: E, wide: 23, tall: 25, turn: [0.96, 0.96], tilt: 0.3, near: 30, most: 260, free: true }, sky: 'orbit', from: 44, speeds: [17, 26], hail: [42, 18], sunshine: 5.48e24, tray: ['moon', 'icemoon', 'ironmoon', 'hole'],
   maps: { colour: 'maps/earth.webp', more: 'maps/earth-more.webp', lift: [EARTH, 0.45, 1.1, 13.2], bed: [0.066, 0.056, 0.048], shell: 17.1, veil: [1, 0.8] },
   still: [{ ...ball(...E, 13.2), look: 'seabed' }, ...LANDS], first: 'moon',
@@ -92,7 +92,7 @@ const top = ([north, east, high, r], look) => ({ ...ball(...mars_at(north, east,
 const HIGHLANDS = [[16.8, 36.2, 16.2, 12.35], [2.8, 83.1, 16.3, 11.1], [-14.9, 162.3, 16.25, 13.05], [4.5, 331.2, 15.85, 13.35], [-8.7, 122.1, 16.35, 11.6], [-46.4, 237.4, 15.85, 12.75], [-3, 259, 15.95, 8.2], [41.1, 249.3, 15.4, 6]]; // Arabia, Syrtis, Cimmeria, Meridiani, Hesperia, Sirenum, the Tharsis rise, Alba. Hellas is the low place between them.
 const VOLCANOES = [[18.65, 226.2, 16.7, 4.6], [18.65, 226.2, 18.2, 2.5], [11.9, 255.9, 17.7, 2.2], [1.5, 247, 17.6, 2], [-8.3, 239.9, 17.6, 2.2], [25, 147.2, 17, 3.2]]; // Olympus Mons, foot and peak, Ascraeus, Pavonis, Arsia, Elysium
 const mars = {
-  id: 'mars', name: 'Mars', planet: 'Mars', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: HEART, radius: 14, land: 17.9, strength: 5.9 * 225 / 196, mass: 55600 }, air: 213, thin: 0.4, room: 1500, dry: true, soft: 0.85, moons: true, rules: MARS_RULES, cell: 226, second: 600, hit: 90, globe: { middle: C, radius: 15 },
+  id: 'mars', name: 'Mars', stuffs: true, planet: 'Mars', grid: [56, 56, 56], open: true, shut: 0, parcels: 8, pull: { middle: HEART, radius: 14, land: 17.9, strength: 5.9 * 225 / 196, mass: 55600 }, air: 213, thin: 0.4, room: 1500, dry: true, soft: 0.85, moons: true, rules: MARS_RULES, cell: 226, second: 600, hit: 90, globe: { middle: C, radius: 15 },
   view: { at: C, wide: 20, tall: 22, turn: [5.27, 5.27], sway: 0.6, tilt: 0.9, near: 30, most: 260, free: true }, sky: 'dust', maps: { colour: 'maps/mars.webp', plain: [176, 104, 62, 255], more: 'maps/mars-more.webp', flat: [128, 0, 0, 255], lift: [15, -1, 1.3, 0], bed: [0.1, 0.05, 0.03], round: 14.3, soft: 1.1, shell: 16.7, veil: [0.22, 0.2], wet: { from: 5000, veil: [0.85, 0.5], rim: [0.3, 0.5, 0.8, 0.34] } }, speeds: [14, 24], hail: [40, 13], sunshine: 6.68e23, tray: ['icemoon', 'moon', 'ironmoon', 'hole'],
   still: [...HIGHLANDS.map(p => top(p, 'core')), ...VOLCANOES.map(p => top(p, 'rock'))], first: 'icemoon',
   lay(b) { b.ice(200, true, ball(...mars_at(88, 0, 10.9), 3.7)); b.ice(200, true, ball(...mars_at(-88, 0, 12.6), 3.7)); },
@@ -111,7 +111,7 @@ const mars = {
 const icemoon = {
   id: 'icemoon', name: 'Ice moon', planet: 'the ice moon', grid: [56, 56, 60], open: true, shut: 0, parcels: 4, pull: { middle: ICY.middle, radius: ICY.skin, strength: 9.7, mass: 22800, few: 1 }, air: 73, soft: 0.85, rules: ICE_RULES, cell: 16.8, second: 1200, twice: true, hail: [26, 18], grip: 500, room: 10500,
   view: { at: [28, 28, 27], wide: 23, tall: 25, turn: [3.82, 3.82], tilt: 0.42, near: 30, most: 260, free: true }, sky: 'rings', maps: { plain: [74, 62, 54, 255], flat: [128, 0, 0, 255], lift: [15, -1, 0, 0], bed: [0.05, 0.04, 0.035], crust: 'maps/icemoon.webp', round: 15 }, speeds: [15, 26], sunshine: 9.34e19,
-  still: [{ ...ball(...ICY.middle, ICY.core), look: 'core' }], first: 'nickel', hints: { wand: 'Hold it where the sea blows out. It freezes shut.', sponge: 'Hold it on the moon. It drinks the sea under the ice.' },
+  still: [{ ...ball(...ICY.middle, ICY.core), look: 'core' }], first: 'nickel', tray: ['hole'], hints: { wand: 'Hold it where the sea blows out. It freezes shut.', sponge: 'Hold it on the moon. It drinks the sea under the ice.' },
   lay(b) { lay_shell(b, 4); },
   dares: [
     { id: 'geyser', name: 'Shoot the sea 200 km high', how: 'Tap the ice. A nickel ball goes right through it, and there is a sea underneath.', why: 'Enceladus, a moon of Saturn, does this too: the Webb telescope has seen its water 9,600 km out in space.', test: s => s.ice.tall / 300 },
@@ -181,4 +181,12 @@ const mars_rock = {
   hints: hints('Mars'), names: real.names, does: real.does, dares: [eat('Mars', 'Mars')],
 };
 
-export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker, earth_rock, mars_rock];
+// The ice moon's heart of rock is 180 km in radius. As a ball of 2,400 kg/m³ it pulls with 0.1206 m/s² at its own ground. A cell there is 36 km and a second
+// is twenty minutes, as on the ice moon, so the heart is 5 cells in radius and its pull 4.83 cells/s². The sea and the ice stay behind, as the Earth's sea does.
+const icy_rock = {
+  id: 'icyrock', of: 'icemoon', name: icemoon.name, planet: 'the ice moon', kind: 'soft', grid: real.grid, open: true, cell: icemoon.cell * icemoon.still[0].r / 5, twice: true, second: icemoon.second, room: real.room, speeds: [3, 8], sunshine: icemoon.sunshine, sky: icemoon.sky, first: 'hole', tray: ['moon', 'ironmoon', 'hole'],
+  body: { name: 'Ice moon', strength: 4.83, day: 0, soft: { R: 5, iron: 0, air: 1.77, warm: [1.1, 900, 250, 0], tone: 1, skin: 'moon', called: 'the ice moon' } },
+  view: { at: [28, 28, 28], wide: 9.5, tall: 10.5, turn: [3.82, 3.82], tilt: 0.42, near: 14, most: 260, free: true, sway: 0.6 },
+  hints: hints('the ice moon'), names: real.names, does: real.does, dares: [eat('the ice moon', 'the ice moon')],
+};
+export const WORLDS = [planet, real, earth, mars, icemoon, garden, pool, breaker, earth_rock, mars_rock, icy_rock];

@@ -28,8 +28,8 @@ const does = {
   go(m) {
     const t = performance.now(), noises = []; for (let i = 0; i < m.steps; i++) { side.step(m.slow ? STEP / 4 : STEP); noises.push(...side.noises); }
     if (side.handed) return over(m);
-    const ms = (performance.now() - t) / m.steps; spent += ms; counted++; const n = side.parcels_into(new Uint16Array(m.buffer)), things = side.things_list().slice(), news = side.news(); news.noises = noises.slice(0, 32); news.ms = ms; news.steps = m.steps;
-    tell({ state: { n, things, news, of: m.of }, buffer: m.buffer }, [m.buffer, things.buffer]);
+    const ms = (performance.now() - t) / m.steps; spent += ms; counted++; const n = side.parcels_into(new Uint16Array(m.buffer)), things = side.things_list().slice(), bits = side.nbits ? side.bits_list() : null, news = side.news(); news.noises = noises.slice(0, 32); news.ms = ms; news.steps = m.steps;
+    tell({ state: { n, things, bits, news, of: m.of }, buffer: m.buffer }, bits ? [m.buffer, things.buffer, bits.buffer] : [m.buffer, things.buffer]);
     // a phone that cannot keep up gets half the parcels, unless the player has begun
     const soft = side.world.kind === 'soft'; if (counted === 45 && !side.world.dry && !soft) known = true; if (counted === 45 && spent / counted > (soft ? HALF : 15) && side.parcels === 8) { if (soft) rock = 0; else fine = 0; if (!begun) build(side.world.id); }
   },

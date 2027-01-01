@@ -1067,6 +1067,26 @@ cargo test -q --release -p holon-splash-ref 2>/dev/null >/dev/null \
   && ok "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted" \
   || no "holon-splash-ref: things lie as deep as Archimedes says, a wave curls over a reef, a globe swings at its period, ice floats and breaks, and all heat and every parcel are counted"
 
+# holon-stuff-ref: the referee of kernel tier S8b (kernel/briefs/STUFF.md), S8a with a stuff under every parcel. ZERO
+# dependencies; its tests read S8a's referee beside it. RELEASE: a world of water alone is held to S8a's bytes.
+n_htr=$(cargo test -q --release -p holon-stuff-ref -- --list 2>/dev/null | grep -c ': test$')
+[ "${n_htr:-0}" -gt 0 ] \
+  && ok "holon-stuff-ref reaches $n_htr tests" \
+  || no "holon-stuff-ref reaches 0 tests (gate 9's disease: passing without covering anything)"
+cargo test -q --release -p holon-stuff-ref 2>/dev/null >/dev/null \
+  && ok "holon-stuff-ref: water alone gives S8a's bytes on its 46 scripts, and a piece of any stuff floats or sinks by its weight, melts and sets, burns in air and not under water, breaks, and leaves no heat owed" \
+  || no "holon-stuff-ref: water alone gives S8a's bytes on its 46 scripts, and a piece of any stuff floats or sinks by its weight, melts and sets, burns in air and not under water, breaks, and leaves no heat owed"
+
+# S8b (2026-12-31, build mode; kernel/briefs/STUFF.md): a stuff under every parcel. The kernel by hand, kernel_s8b.wasm, which
+# kernel/build_s8b.sh builds from src_s8b/ alone. pins8b.json is written by the referee (node gate8b.mjs x --write-pins, after
+# cargo build --release -p holon-stuff-ref --target wasm32-unknown-unknown): for each of the 34 scripts of scripts8b.txt, what
+# is held after every line and every step, chained. pins8b.sha256 holds the pins, the scripts, the fragments and the module.
+# The kernel alone is played here and held to the pins; plants8b.mjs plants 44 faults in the fragments (by hand).
+(cd kernel && sha256sum -c --quiet pins8b.sha256 >/dev/null 2>&1) \
+  && (cd kernel && node gate8b.mjs kernel_s8b.wasm --pins 2>/dev/null | grep -q '^S8b pins: the kernel ends on the pin of each of 34 scripts') \
+  && ok "the kernel, S8b: the committed kernel_s8b.wasm ends on the referee's pin of each of 34 scripts, after every line and step (pins8b.sha256)" \
+  || no "the kernel, S8b: the committed kernel_s8b.wasm ends on the referee's pin of each of 34 scripts (cd engine/kernel; sha256sum -c pins8b.sha256; node gate8b.mjs kernel_s8b.wasm --pins)"
+
 # S8a (2026-12-29, build mode; kernel/briefs/SPLASH.md): the splash. Water at the size of a pool, as parcels on a grid of
 # cells 10 cm wide, with things that float, ice that breaks and melts, heat at one spot, a spout and a drain, and waves
 # that curl over. A build, with no stake (kernel/S8A_RESULTS.md; standard/registry/kernel.water_parcels.json). pin8a
@@ -1903,15 +1923,15 @@ else
   no "water cube page gate needs node, which is not on PATH (NOT skipped)"
 fi
 
-# THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8a.wasm, byte for
-# byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all thirty-six
+# THE WATER GAME PAGE, PLAYED (docs/water-game/smoke.mjs). The phone game on the kernel's splash (kernel_s8b.wasm, byte for
+# byte; standard/registry/page.water_game.json). The check lays every world, stands it for a second, plays all thirty-seven
 # dares by rays and messages as a finger does, and then plays at random. It needs node alone. Where Playwright has a
 # browser it opens each world there too, and says so where there is none.
 if command -v node >/dev/null 2>&1; then
   node ../docs/water-game/smoke.mjs >/dev/null 2>&1 \
-    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-six dares met by scripted fingers" \
+    && ok "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-seven dares met by scripted fingers" \
     || { node ../docs/water-game/smoke.mjs 2>&1 | sed 's/^/    /'; \
-         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-six dares met by scripted fingers"; }
+         no "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-seven dares met by scripted fingers"; }
 else
   no "water game page gate needs node, which is not on PATH (NOT skipped)"
 fi

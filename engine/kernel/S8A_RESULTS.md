@@ -35,8 +35,8 @@ same pool takes 4.32 ms. The referee compiled to WebAssembly takes 13.8 ms at re
 processes.
 
 **A phone game runs on it.** `docs/water-game/` has eight worlds: a planet of water, the Earth as rock round iron, the Earth
-with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave. The page's copy of the module is the pinned one,
-byte for byte. Scripted fingers meet all thirty-six of its dares on that module, and in the worlds of water the heat's books
+with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave. Since 2026-12-31 the page plays on S8b's module
+(`S8B_RESULTS.md`), which is S8a to the bit for a world of water alone under S8a's law. Scripted fingers meet all thirty-seven of its dares on that module, and in the worlds of water the heat's books
 read 0 after each of them. A die that plays for ten minutes in each world breaks nothing, and in the worlds of water no heat
 is owed (`node docs/water-game/players.mjs --stay WORLD`). In Chromium, on this machine, the page was opened at the sizes of a
 phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame. Every world
@@ -94,13 +94,13 @@ kernel.
 | P7 begun again | 150 worlds begun one after another on one instance give the pins' records, the first of them after 44 calls with no world, and the largest grid begins as new before them and after them |
 | P8 refusals | 187 answers are the ones due, and what is refused leaves all as it was |
 | P9 the cost | 2.67 ms a step for the pool at rest, the median of five processes, against 6 |
-| P10 the page | every line is green, 110 of them |
+| P10 the page | every line is green; `S8B_RESULTS.md` counts them |
 
 ## The planted faults
 
 `node plants8a.mjs --jobs 2`: 150 of 150 planted faults, and the module with no fault is green.
 `node plants8a_ref.mjs`: 20 of 20 in the referee, one or more for each law and two for the rough play.
-`node docs/water-game/smoke.mjs --plants`: 574 of 574 on the page.
+The page's planted faults are counted in `S8B_RESULTS.md`, since the page plays on S8b's module.
 
 ## The first measurements
 
@@ -110,7 +110,7 @@ kernel.
 | the same pool half a second after fifteen red-hot balls fall into it | none | 4.32 ms |
 | the module against the referee, over all scripts and 80 worlds of rough play | equal to the bit | equal |
 | the module's size | none | 107,911 bytes |
-| the dares | each met by scripted fingers | thirty-six of thirty-six |
+| the dares | each met by scripted fingers | thirty-seven of thirty-seven |
 | a step of Mars with its sea and of the ice moon, against the water planet's 1.59 ms at rest and 3.25 ms in play | 1.25 of it | Mars 1.01 and 0.75, the ice moon 1.06 and 0.72 |
 | a step of the Earth, against the same | 1.25 of it | 1.21 in play, and 1.79 at rest: missed. At rest it is 1.01 of the step of the pool, the dearest small world, and it stays |
 | a step of the page in the world of rock, with the Moon coming down and with a second Earth | the pool's 6 ms | 2.92 and 5.06 ms, the means of 20 s; one in a hundred takes over 9.7 and 17.9 |

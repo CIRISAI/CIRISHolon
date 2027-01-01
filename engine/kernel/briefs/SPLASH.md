@@ -36,7 +36,7 @@ parcels of rock and iron that only their own pull holds together.
 - **The demo.** `docs/water-game/`, "Throw it in": eight worlds (a water planet, the Earth as rock round iron, the Earth with
   its sea, Mars, an ice moon, an ice garden, a pool, a breaker), fourteen things from a gold ball to a plastic duck at any
   temperature their stuff bears, at the Earth's sea and on Mars moons and a black hole beside them, at the Earth of rock
-  moons, planets and a black hole in their place, four tools (a freezing wand, a blow torch, a tap, a sponge) and thirty-six
+  moons, planets and a black hole in their place, four tools (a freezing wand, a blow torch, a tap, a sponge) and thirty-seven
   dares.
 - **Exports.** `w_begin`, `w_law`, `w_pull`, `w_world`, `w_part`, `w_lay`, `w_fill`, `w_put`, `w_anchor`, `w_thing`,
   `w_heat`, `w_turn`, `w_drive`, `w_shove`, `w_lose`, `w_tool`, `w_pour`, `w_drain`, `w_step`, `w_call`; the readings
@@ -350,7 +350,7 @@ referee.
 
 ### B9. The page
 
-`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the eight worlds, B14's two and the thirty-six dares), `stuff.js`
+`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the eight worlds, the three that a black hole hands over to, and the thirty-seven dares), `stuff.js`
 (shapes, materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what
 fingers ask, steps, and judges the dares), `moons.js`, `mars.js` and `icemoon.js` (the laws of the large worlds, B12),
 `soft.js` and `melt.js` (the planets that only their own pull holds together, and their picture, B13), `side-worker.js` (runs
@@ -756,7 +756,7 @@ the page has 574 of its own, `smoke.mjs --plants`.
 | the module against the referee over all scripts and eighty worlds of rough play | equal | equal to the bit | equal | the fragment is mended |
 | the module's size | 60 to 90 kB | none | 107,911 bytes | reported |
 | a step on a phone | nobody has read it. The research lead's own phone is the first | 16.7 ms | nobody has read it | the page runs slower than the clock and says at what share; the worlds with 8 parcels a cell are laid with 4 |
-| the dares | each met by the script on the referee | each met on the module | thirty-six of thirty-six | the dare's bar or its words are changed |
+| the dares | each met by the script on the referee | each met on the module | thirty-seven of thirty-seven | the dare's bar or its words are changed |
 | a step of each large world, on one core of this machine, against the water planet's, at rest and in play | nobody has read it | 1.25 of the water planet's | Mars with its sea 1.01 and 0.75, the ice moon 1.06 and 0.72, the Earth 1.21 in play. The Earth at rest 1.79, missed | fewer parcels, or one step for two of the page's. The Earth keeps its parcels: its step is 1.01 of the pool's, the dearest of the small worlds, and a phone that is too slow gets half the parcels |
 | a step of the page in B13's world, on one core of this machine, with the Moon coming down and with a second Earth | nobody has read it | the pool's 6 ms | 2.92 and 5.06 ms, the means of 20 s; one in a hundred takes over 9.7 and 17.9 | half the parcels, which take 3.46 ms with a second Earth. A phone that is too slow gets them |
 

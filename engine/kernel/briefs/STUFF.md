@@ -163,8 +163,8 @@ The step's time is read in Node on the build's machine. Nobody has read it on a 
 the research lead has not ruled on either. Item 2: a thing is not a piece from the start. Ruling 3: a hollow thing is a
 shell only once it is parcels, and no test reads whether a boat with a hole in it sinks.
 
-- **Where.** The garden, the pool and the breaking wave get the ten rows and the page's law. The planets keep S8a's law,
-  and a thing there stays hard and is thrown no hotter than its stuff stays hard.
+- **Where.** The garden, the pool, the breaking wave, the water planet, the Earth with its sea and Mars get the ten rows and
+  the page's law. The ice moon keeps S8a's law, and a thing there stays hard and is thrown no hotter than its stuff stays hard.
 - **Hard until it can change.** A thing is the hard shape it was while nothing can change it. It floats, rolls and is
   carried as before, and every dare plays as before.
 - **Parcels when it can.** It is laid as parcels of its stuff when it is thrown hotter than its stuff melts or kindles,
@@ -202,8 +202,10 @@ planet's core among them. That takes ruling 5 back where the parcels fit, and is
    beside a sea of 46,000, and the kernel holds 98,304.
 2. The garden's floor, the pool's basin and the beach. They stand on the floor of the kernel's box, and the box has no
    parcels under it.
-3. A thing on the Earth, on Mars and on the ice moon. Those worlds keep S8a's law, and their own rules are written for
-   its unit of heat. Nobody has tried them under the page's law.
+3. A thing on the ice moon. Under the page's law a plate of its ice in the hand lost 57 of 167 parcels in a quarter of a
+   minute, so that world keeps S8a's law. The Earth and Mars took the page's law on 2026-12-31 with every line of their
+   tests green: a thing there melts, burns and breaks. Oak burns on Mars as on the Earth, and the real Mars has no air
+   that feeds a fire; the research lead has not ruled on that.
 4. The black hole, and the hot ground a blow leaves on a planet.
 
 **The cost on the water planet.** Its step takes 1.65 times what it took with the ground as solids (10.5 ms and 6.4 ms

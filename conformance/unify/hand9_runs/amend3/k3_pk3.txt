@@ -1,0 +1,2 @@
+G-K3 with P-K3 (frames 1 and 2 swapped): 1,000 modes, m(T k) at start 0 against m(k) at start 1: 7.580e-1 (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: 8.197e0 (bar 1e-13; largest |I| 2.082e1); the electron's point, form 9 at lam 1, at 100 loop points x 3 axes: 7.122e-2 of SA / hz + SB_j / (3 hp) (bar 1.5e-13; the largest |diff| 1.293e1, at point 61): RED
+GATE RED

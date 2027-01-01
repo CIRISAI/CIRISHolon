@@ -1,0 +1,2 @@
+1 of 17 pin files have the record's sha256 (hand9_runs/gk0_wasm.txt)
+GATE RED

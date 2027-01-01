@@ -1,0 +1,2 @@
+(form word 9)
+G-Z4: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 6.630e-7 (<= 3e-6); the sum over the nodes on each pair [-1.845477, -1.845476, -1.845476, -1.845476, -1.845476, -1.845477], largest |sum + 1.845477| 7.601e-7 (<= 1e-5): green

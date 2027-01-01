@@ -1,0 +1,1 @@
+points=1081944 weight_bits=0x4013d6b73007f35f

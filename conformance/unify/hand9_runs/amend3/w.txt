@@ -1,0 +1,13 @@
+form F9 (HAND-8's form word 9; 0 is HAND-5's mass lambda G / 3)
+bands: |W - sum lambda P| max 5.89e-15 over 1000 modes at lambda = 1; modes without two filled bands 0
+G-W0 lambda 1: nodes against s mix(m) 8.89e-16; smallest node gap 0.0001; origin speed 1.0000000000 .. 1.0000000000; q* 0.0000 at (3.142,3.142,3.142), 8 q_max(0.035) = 0.280: q* clause NOT met; green
+P-W5 (m = lambda (G + 1) / 3): origin speed off 1 by 1.295e3: convicted
+G-W1 light: no case on a kept form (its mass at lambda = 0 is not zero off the nodes); beside, thing block 4.70e0, partner block 4.71e0
+G-W3 beat_list (lambda = 1, 20 points): 1.11e-15 against 1e-12: green; P-W2 (mass undressed): 2.04e-1: convicted
+G-W3 beat_rev_list (lambda = 1, 20 points): 1.08e-15 against 1e-12: green; P-W2 (mass undressed): 1.13e-1: convicted
+G-W8 lambda 1: 8.08e-16 against 1e-12: green; P-W1 (partner copied): 1.927: convicted
+G-W9 lambda 1 (pointwise, 200 modes): max |shift| 1.31e-14 against 1e-12: green; P-W8 (adjoint's charge): max 6.326e1, mean 4.158e-1: convicted
+G-W6 identity (W_rev(k) = tau_x W(-k) tau_x, 4 lambdas x 200 modes): 4.74e-16; P-W10 (beat_rev_list's matrix in both blocks): 1.909: convicted
+G-W6 identity on the integrand (reversed at (q, k) against forward at (-q, -k), 4 lambdas x 20 points x 4 fields): 8.67e-14; P-W10: 5.769: convicted
+factored form against the chain (6 lambdas x 60 modes x 4 fields, q in 0.4, 0.05, 0.00625): 2.41e-14
+ALL GREEN: every gate above green and every plant above convicted

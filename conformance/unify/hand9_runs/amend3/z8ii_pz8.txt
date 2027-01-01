@@ -1,0 +1,2 @@
+(form word 9)
+G-Z8 (ii) lam 0, radii of the table at lam 1: 35 nodes x 6 pairs, 27 at g_n / (10 v) and g_n / (100 v); smallest fall 0.875 at (0.000, 0.000, -0.667) pi (>= 500): RED

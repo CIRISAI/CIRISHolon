@@ -1,0 +1,1 @@
+G-W1 electron, f = 0 at lam 0, plant bits 0, 1608 cells at order 5, 1972152 points: delta_f(0) less 0.0205139 -1.499e-6 (b/3 6.67e-6): green

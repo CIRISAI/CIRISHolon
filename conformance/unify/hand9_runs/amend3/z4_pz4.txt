@@ -1,0 +1,2 @@
+(form word 9)
+G-Z4 [P-Z4: N_f in place of 2 N_f]: 36 nodes; largest |node mean - (E - B) / (12 pi^2)| 2.026e-1 (<= 3e-6); the sum over the nodes on each pair [-3.690953, -3.690953, -3.690953, -3.690953, -3.690952, -3.690953], largest |sum + 1.845477| 1.845e0 (<= 1e-5): RED

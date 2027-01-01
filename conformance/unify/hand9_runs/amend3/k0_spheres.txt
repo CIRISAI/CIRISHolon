@@ -1,0 +1,28 @@
+507ee3a9491393dc961c5422c104f58853bc0af5e32a8bfcac7e5683bf69424a  spheres_9_0.txt
+b2c8d87b2f83a51069eb112679122876469f9c8aac63325c69e665eafe5a2ef4  spheres_9_0.25.txt
+b2974696ffb8569539ffec63adae2d73a885776fbfd1e17e098ff3b462b9616d  spheres_9_1.txt
+0da260720cac1b63eaae12f57c4812096b729b0514bd7468325393f94c50ab65  spheres_10_0.txt
+f471d8971d75480e1438b84605abc5877e7b47311c1db50bfa1d90b4269d8fd9  spheres_10_0.25.txt
+5a92f6910cf452ba1aa4b4fa9ddceff2340a3651ca97faa205c3a82f828ee216  spheres_10_1.txt
+d40dc2a5cdf9218a712d237f350725a0bd9d33f4bb9053d1069e2d52fff2487a  spheres_11_0.txt
+680b39516ae5979a13c80b4a5eebafc8791452698225d2b783e7a1c1005fa5c6  spheres_11_0.25.txt
+c8f2b5e0d7724db7710efa8bf2794e1129e53bd6b1d1debeaae0f3efc544cf4e  spheres_11_1.txt
+G-K0 spheres_9_0.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 2400 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 spheres_9_0.25.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 2400 of 2400 points differ (output at 2400, masses at 2400): CONVICTED
+G-K0 spheres_9_1.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 2400 of 2400 points differ (output at 2400, masses at 2400): CONVICTED
+G-K0 spheres_10_0.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 2400 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 spheres_10_0.25.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 2400 of 2400 points differ (output at 2400, masses at 2400): CONVICTED
+G-K0 spheres_10_1.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 2400 of 2400 points differ (output at 2400, masses at 2400): CONVICTED
+G-K0 spheres_11_0.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 0 of 2400 points differ (output at 0, masses at 0): equal, the turn is 0 at lam = 0
+G-K0 spheres_11_0.25.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 2400 of 2400 points differ (output at 2400, masses at 2400): CONVICTED
+G-K0 spheres_11_1.txt: 2400 points, output differs at 0, masses differ at 0, refused 0: PASS
+  P-K0 (kernel word | 0x100): 2400 of 2400 points differ (output at 2400, masses at 2400): CONVICTED
+GATE GREEN

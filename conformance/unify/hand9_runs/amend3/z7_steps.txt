@@ -1,0 +1,14 @@
+G-Z7's two lines on the test layout T at lambda = 1, every step scaled by s. 2027-01-01, on the code of 7f462d1f0. From engine/kernel, EX the built examples:
+  node hand6_drive.mjs 1 1593 0 4 --form 9 --wasm kernel_h9.wasm --layout ../../conformance/unify/hand9_layout/T.txt --order 2 --nr 24 --nc 24 --np 48 --hscale <s>
+  $EX/hand6_drive_ref 1 1593 16 4 --form 9 --layout ../../conformance/unify/hand9_layout/T.txt --order 2 --mirror --mass-rev --nr 24 --nc 24 --np 48 --hscale <s>
+  $EX/hand6_read gz7 <forward line> <reversed line>
+Only the difference of delta_gamma is kept.
+  s     cap     |delta_gamma difference|
+  4     2^-9    1.220e-11
+  2     2^-10   3.191e-11
+  1     2^-11   1.012e-10
+  0.5   2^-12   6.283e-10
+The layouts alone, node z7_scale.mjs:
+N = 64, step 2^-10 exterior S1 2.597e+8 ball S1 4.098e+5 | to delta: all one way 1.864e+6  at random 3.638e+3 of a point's error; 2.621e+5
+T, step 2^-11      exterior S1 1.039e+9 ball S1 1.632e+6 | to delta: all one way 7.456e+6  at random 2.172e+5 of a point's error; 1.274e+4 0.00009587 2.032e+6
+ratio: all one way 4.000  at random 59.710  -> the bar 1e-10 carried to T: 4.000e-10 or 5.971e-9

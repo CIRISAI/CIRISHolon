@@ -14,9 +14,9 @@ stake and no amendment; each section says what in each stake would change, and t
 | # | number | class | derived value or rule | what changes |
 |---|---|---|---|---|
 | 1 | `b = 2e-5` | REPLACED BY A DERIVED RULE, on the hand model | `B = (16/3) nu / (2 * 21480) = 6.367e-5`, `3.18 b`; four cells carried with the read's error `e`; the gate `e <= B/2 = 3.18e-5` | HAND-6/8/9, HAND-CARRIER-1 line B, B1b: ONE-SPEED loosened `3.18` times, the error gates `2.39` times; no seen branch moves; line R's `w` (frozen) needs an amendment |
-| 2 | `17.5` in `N' = 32 ceil(17.5/(32 delta))` | REPLACED BY A DERIVED RULE | `N'' = 32 ceil(x*/(32 delta))`, `N = N'' + 64`; `x*` from light's exterior budget after the balls and `e_f` (section 2) | HAND-6 at `1`: `288` at `b`, `256` at `B`; HAND-9: `640 -> 608` at `b`, `544` at `B` |
+| 2 | `17.5` in `N' = 32 ceil(17.5/(32 delta))` | REPLACED BY A DERIVED RULE | `N''` the least multiple of 32 with `law(N'') + law(N'' + 64) <= (2/3)` light's exterior budget, `N = N'' + 64`; `law` from the nodes' cones in closed form (section 13). Section 2's first form of it was `N'' = 32 ceil(x*/(32 delta))` | at `B`: HAND-6 at `1`, `288` to `224`; HAND-8 F3 `128`, F5 `224` to `192`; HAND-9 `640` to `480` with 22 balls |
 | 3 | `0.95`, the ridge bound | REPLACED BY A DERIVED RULE | the ridge points' axis lines in G-Z0's strip family at every form (HAND-8 amendment 2's F3 ruling, made general) | G-Z0's ridge clause; P-Z0b restated as a strip pre-check |
-| 4 | `0.1`, the ball cut; G-BALL's `b/(12 n_b)` | NO PHYSICAL CONTENT, ruled together with A1 | cost only, once one gate on the total error replaces the per-ball bar and the exterior's strip takes every unballed node; the cost optimum is `g_n / v_max < delta_ext` | G-BALL's per-ball bar dropped into the total budget, in the same ruling |
+| 4 | `0.1`, the ball cut; G-BALL's `b/(12 n_b)` | DERIVED, ruled together with A1 | the cut: the set of balls of fewest points at which item 2's rule holds; no bar a ball, one gate on the total error; P-BALL the shell from `g/v` to `2g/v` left out (section 13) | G-BALL's per-ball bar dropped into the total budget, in the same ruling; HAND-9's P-BALL does not reach the gate on the total |
 | 5 | `0.01`, the located bracket | REPLACED BY A DERIVED RULE | a check rung at the interpolate reading `0` (`|r| + e <= B`) locates the zero; the curvature estimate `(8 |d'| w / |d''|)^(1/2)` (`0.011` on F0) places it; one end a closing: `D <= 2 w` (`3.86e-4` on F0) | L-F0, L-F5, L-F3, B1b's halving end |
 | 6 | `0.02` from a weight-0 closing | REPLACED BY A DERIVED RULE | no band: the node ball holds any half-gap above zero; the rung stays off `lambda_c`; a sign change across the closing is its own cell, STRADDLE | L-F0, L-F5: PART IN REACH loses the band and gains STRADDLE; B1b's rung rule |
 | 7 | `0.001`, line C's halving | REPLACED BY A DERIVED RULE | `2 w`, `3.86e-4` on F0 | never fired: read 1's three F0 stages all MINUS |
@@ -28,7 +28,7 @@ stake and no amendment; each section says what in each stake would change, and t
 | A5 | multiples of a floor: G-K1 `10x`; G-M1 `3x` at second order and `42x`, `267x` at first; G-Z1 `1e-7`; G-Z4 `4x` | REPLACED BY A DERIVED RULE | the floor itself (rounding plus truncation) | none read; f965259e and B1b keep G-M1's frozen bars |
 | A6 | separators: G-Z8 (ii) `500`, G-Z2 (i) `3`, G-K4 `1e-6`, G-K5 `0.5` | NO PHYSICAL CONTENT | any value strictly between the derived value and its plant's | none |
 | A7 | HAND-CARRIER-1 read 6, rungs down to `0.05` | REPLACED BY A DERIVED RULE | no floor: halving in `(0, pi/8)` with node balls | read 6 |
-| A8 | `P = 0.4` in G-Z3's forecast, which sets `N` | DERIVED IN FORM, ITS SCALE UNDERIVED | `8 (8/3)/(12 pi^2) ln(s/g)`; `0.4` needs `ln(s/g) = 2.22`, and `s` is named nowhere | sets `N` with `x*`, and so whether G-Z3 can read green |
+| A8 | `P = 0.4` in G-Z3's forecast, which sets `N` | REPLACED | no weight is left: the nodes' cones carry their own (section 13) | sets `N`, and so whether G-Z3 can read green |
 | A10 | `h_max = 2^-10`, `2^-11` | DERIVED | no stencil straddles `phi1`'s `1e-3` branch: `0.5 max|d_j m| h_max < 1e-3` (section 11, B6) | none |
 | A11 | B1b (HAND_LADDER1, 0d72c8e4): its `0.99`, `17.5`, `0.95` rows | as items 8, 2, 3 | as there | B1b's section 6 table |
 | A12 | B1b's G-SIGN | DERIVED | the four closing weights' signs from the beat's `U(k)` and the 4 by 3 velocity matrix; an exact match | none |
@@ -187,7 +187,7 @@ strip the rest of the exterior sets. Ball exactly those nodes. On HAND-9's surve
 `g_n / v_max >= 0.1077` against `delta = 0.02888`, and 18 of the 27 balled nodes have `g_n / v_max` above
 `0.0289` (all of `(pi/3) e_a`, `(2 pi/3) e_a` and `pi e_a` that are balled, five of `(pi/2)^3`, three of `theta eps`,
 one of `(pi - theta) eps`, two of `(pi, pi, 0)`); and the exterior's least half-gap sits on the cores' own spheres, so the
-cut and the strip are one fixed point. Evaluating it is a survey on the referee, owed.
+cut and the strip are one fixed point. Section 13 evaluates it from the cones, with no survey.
 
 **`b/(12 n_b)`**: a split of one budget between balls; the derived gate is the total (A1). The `12` carries no physical
 content. **The two are ruled together:** the cut has no physical content only once A1's one gate on the total error
@@ -317,7 +317,7 @@ scale over their gap, `0.05` each, no cancellation counted (`SURVEY_HAND6.md` se
 weight over a log range); `0.05` a region needs `ln(s/g) = 2.22`, and the scale `s` is named nowhere: underived. `P`
 sets `N` through `x*` (section 2), and so whether G-Z3 can read green: a `P` too small gives a grid that G-Z3 reads
 red, NOT READ; G-Z3's third grid keeps an alias at a coincidence of phase from passing. It decides no cell of `d`.
-The derived replacement is section 11's trapezoid bound, whose `M` comes from the node cones.
+The replacement is section 13's law, which takes the cones whole and needs no weight.
 
 **A10. `h_max`.** `2^-10` (HAND-6) and `2^-11` (HAND-9 amendment 2 on forms 9 to 11): derived from the stencil's
 `|z| <= 0.5 max|d_j m| h_max < 1e-3`, `phi1`'s branch (section 11, B6).
@@ -710,3 +710,76 @@ Findings, with the evidence each rests on:
 - **B7:** `N = 4,392` was not on the grid rule's multiples of 32. The threshold-free quadrature has no balls, so
   `x* = 12.93` (section 2's "`B`, no balls" row, target `(2/3)(B/2 - e_f) = 2.08e-5`). It gives
   `N'' = 32 ceil(x*/(32 x 0.00299)) = 4,352` and `N = N'' + 64 = 4,416` a direction, `8.6e10` points.
+
+## 13. The grid and the balls, from the nodes' cones
+
+**What was owed.** Items 4 and A8: the weight `P` in the grid's rule, and the ball cut with G-BALL's bar and its plant.
+Both come from one object, the cone at each of the 35 gapped nodes. The programs and their outputs are in
+`hand_ladder1_runs/`: `cone_law.mjs` (the formulas), `grid_law.mjs`, `ball_law.mjs`, `outside_check.mjs`, each with its
+`.out`. They take the nodes' places, velocity matrices, masses and mass gradients, form no zone integral and read no
+price.
+
+**A node's cone.** Near a node `E^2 = g^2 + p^T G p`, `p = k - c`, `G = V^T V / 9` with `V = (J; grad m^T)` the beat's 4
+by 3 velocity matrix, `g` the least gap a frame, `c` its place, `s` the sign of the node. With `A = G_aa`, `J = G_jj`,
+`M = G_ja`, `u = (G p)_a` and `w = (G p)_j`, light's line `(j, a)` has there the static response
+
+`S = (s / E^5) ((A E^2 - u^2)/4 - J A E^2/2 + (3/4)(J u^2 + A w^2) - (5/2) u^2 w^2 / E^2 + (3/2) M u w)`
+
+and its transform is closed, with `y^2 = x^T G^-1 x` and `z = g y`:
+
+`S^(x) = (s / (12 pi^2 (det G)^(1/2))) ((A - A J + M^2) K_0(z) + (x_a^2 - A x_j^2 - J x_a^2 + 2 M x_j x_a)(g/2y) K_1(z) - x_a^2 x_j^2 (g/y)^2 K_2(z))`.
+
+Checked without it, on a cone with a full matrix: two grids a half step apart differ by twice the odd aliases, and the
+formula gives that difference to `6.7e-11` on values of `2.0e-3` (`grid_law.out`).
+
+**The law.** A grid of `N` points an axis reads a periodic function's mean with the error `sum_(m != 0) +- f^(N m)`. So
+
+`law(N) = sum_nodes sum_(m != 0) |S^(N m)| + the origin's edge`,
+
+every phase dropped, the largest of the six lines. The edge is the partition `1 - psi`, `psi = erfc((r - r_0)/sigma)/2`:
+its leading stationary phase at `x = N m` is `|r_0^3 S(r_0 x/|x|)| / (2 pi^2 x^2 r_0^2) e^(-(sigma x)^2/4)`. Nothing in the
+law is a weight to choose: `P` is gone. Near a slow corner, `v = 1/3` on every axis, the log's coefficient is
+`(A - A J) / (12 pi^2 (det G)^(1/2)) = (8/3) / (12 pi^2)`, A8's number; at a node of speed one on every axis it is zero.
+
+**Against the record.** Fourteen grid differences are on record (HAND-6 at five strengths, HAND-8 on F3 and F5). The law
+stands above all fourteen, by `2.17` to `145` times (`grid_law.out`).
+
+**The rule.** G-Z3 holds `N_gamma = (3/2)` of the largest grid difference, and that difference is at most
+`law(N'') + law(N)`. So `N''` is the least multiple of 32 with `law(N'') + law(N'' + 64) <= (2/3) X`, `X` the gate `B/2`
+less the electron's step and the balls' readings.
+
+**What the law does not hold.** It is the leading term at each node, not a bound on the integrand between them, and the
+ridges carry no cone. G-Z3 measures the whole error at every rung; a red G-Z3 takes the rung to `N'' + 32`, before the
+electron's read and so before any `d`.
+
+**The balls.** A ball takes its node's cone out of the grid's sum and leaves what lies outside it: the cones of gap
+`(g^2 + (v_min r)^2)^(1/2)` over the partition's radii `r`, and the partition's own edge at `R/2` with width `R/9`. Two
+grids a half step apart on that remainder, eight nodes at four grids each: the law over the sum is `0.74` to `4.36`
+(`outside_check.out`). So a ball's share is known before it is laid, and the cut is a count of cost: for each `N''` ball
+the nodes one after another, the largest share first, until the rule holds; the `N''` of fewest points stands. A ball is
+taken only where the shell from `g/v` to `2g/v` lies in its inner half, `4 g <= v R`, where the partition is one.
+
+| form, strength | `N''`, `N` | `law(N'') + law(N)` | balls | points, three grids and both rules |
+|---|---|---|---|---|
+| F3 `1`; `0.8` | 64, 128 | `1.10e-5`; `1.87e-5` | none | `3.24e6` |
+| F3 `0.6` | 96, 160 | `5.84e-7` | none | `7.08e6` |
+| F3 `0.4` | 128, 192 | `5.65e-7` | none | `1.33e7` |
+| F3 `0.2` | 192, 256 | `8.49e-6` | none | `3.51e7` |
+| F5 `1` | 128, 192 | `4.44e-6` | none | `1.33e7` |
+| F5 `0.9735` | 192, 256 | `1.37e-5` | `(pi, pi, pi)` | `4.09e7` |
+| F5 `0.9533` | 320, 384 | `1.03e-5` | the six `(2 pi/3) e_a` | `1.59e8` |
+| F5 `0.9` | 224, 288 | `1.98e-5` | four `(2 pi/3) e_a` | `6.75e7` |
+| F5 `0.75` | 96, 160 | `3.11e-6` | none | `7.08e6` |
+| F5 `0.5` | 128, 192 | `9.17e-7` | none | `1.33e7` |
+| the kept reader (HAND-9's form) `1` | 416, 480 | `1.64e-5` | 22 of the 35 | `3.84e8` |
+
+**G-BALL and its plant.** With one gate on the total (A1) no ball has a bar of its own: each ball's reading, `(3/2)` of
+the largest difference between its rule and its step-halved rule, goes into `e <= B/2`. HAND-9's P-BALL takes the core to
+`4 g/v`; on the cones that moves a ball by `7.9e-8` to `7.0e-5` and stays under `B/2` at 47 of 54 balls, so the gate on
+the total does not catch it. The plant that stands is the shell from `g/v` to `2g/v` left out of one ball's rule and kept
+in its halved rule: it moves a ball by at least `1.17e-3`, 37 times the gate, at all 54 (`ball_law.out`: F3 and F5 from
+`0.02` to `1`, the kept reader's form at `1`).
+
+**HAND-9, read beside, its frozen stake untouched.** At its own bar, `b / (12 x 27) = 6.17e-8` a ball, HAND-9's P-BALL
+convicts at every ball, and 26 of its 27 balls read under the bar on their cones; one `theta eps` ball reads `8.8e-8`,
+over it. The 27 together read `1.56e-7`, `0.005` of `B/2`.

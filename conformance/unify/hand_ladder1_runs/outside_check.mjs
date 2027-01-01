@@ -1,0 +1,9 @@
+// What a balled node leaves outside its ball (cone_law.mjs, balledAlias), against two grids a half step apart on the node's own
+// cone: they differ by twice the odd aliases. A far window closes the cone. No zone integral, no price.
+// From this directory: node outside_check.mjs <node> <form> <strength> <gap> ...   (four words a node)
+import { cones, cone6, PAIRS, pi, E, law } from './cone_law.mjs';
+const erfc = (x) => { const a = Math.abs(x), t = 1 / (1 + 0.5 * a), y = t * Math.exp(-a * a - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))); return x >= 0 ? y : 2 - y; };
+const A = process.argv.slice(2);
+for (let t = 0; t < A.length; t += 4) { const [name, form, lam, gap] = A.slice(t, t + 4), c = { ...cones(form, +lam).find((q) => q.name === name), c: [0, 0, 0], g: +gap }, o = new Float64Array(6);
+  for (const N of [96, 128, 160, 192]) { const h = 2 * pi / N, n = Math.ceil(2.1 / h), sum = (sh) => { const s = [0, 0, 0, 0, 0, 0]; for (let x = -n; x <= n; x++) for (let y = -n; y <= n; y++) for (let z = -n; z <= n; z++) { const p = (x + sh) * h, q = (y + sh) * h, r = (z + sh) * h, l = Math.hypot(p, q, r); if (l > 2.1 || l < 1e-12) continue; const f = (1 - erfc((l - c.R / 2) / (c.R / 9)) / 2) * erfc((l - 1.4) / 0.16) / 2; if (f < 1e-11) continue; cone6(c, p, q, r, o); for (let i = 0; i < 6; i++) s[i] += f * o[i]; } return s.map((v) => v * (h / (2 * pi)) ** 3); };
+    const a = sum(0), b = sum(0.5), d = Math.max(...a.map((v, i) => Math.abs(v - b[i]))), w = 2 * law([], [c], N, false); console.log(`${name.padEnd(11)} ${form} ${String(lam).padEnd(5)} g ${E(c.g, 0)}  R ${c.R.toFixed(3)}  N ${String(N).padStart(3)}  the two grids differ ${E(d)}  twice the law ${E(w)}  law over sum ${(w / d).toFixed(2)}`); } }

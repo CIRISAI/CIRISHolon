@@ -1,0 +1,32 @@
+(2pi/3)e    F5 1     g 1e-3  R 0.250  N  96  the two grids differ 2.907e-2  twice the law 6.890e-2  law over sum 2.37
+(2pi/3)e    F5 1     g 1e-3  R 0.250  N 128  the two grids differ 1.439e-2  twice the law 3.311e-2  law over sum 2.30
+(2pi/3)e    F5 1     g 1e-3  R 0.250  N 160  the two grids differ 7.335e-3  twice the law 1.698e-2  law over sum 2.31
+(2pi/3)e    F5 1     g 1e-3  R 0.250  N 192  the two grids differ 3.802e-3  twice the law 9.030e-3  law over sum 2.37
+pi e        F5 1     g 1e-3  R 0.250  N  96  the two grids differ 1.573e-2  twice the law 1.549e-2  law over sum 0.98
+pi e        F5 1     g 1e-3  R 0.250  N 128  the two grids differ 4.585e-3  twice the law 4.238e-3  law over sum 0.92
+pi e        F5 1     g 1e-3  R 0.250  N 160  the two grids differ 1.677e-3  twice the law 1.300e-3  law over sum 0.78
+pi e        F5 1     g 1e-3  R 0.250  N 192  the two grids differ 5.872e-4  twice the law 4.362e-4  law over sum 0.74
+theta       F5 1     g 1e-3  R 0.250  N  96  the two grids differ 3.315e-1  twice the law 4.217e-1  law over sum 1.27
+theta       F5 1     g 1e-3  R 0.250  N 128  the two grids differ 2.630e-1  twice the law 3.163e-1  law over sum 1.20
+theta       F5 1     g 1e-3  R 0.250  N 160  the two grids differ 1.983e-1  twice the law 2.231e-1  law over sum 1.13
+theta       F5 1     g 1e-3  R 0.250  N 192  the two grids differ 1.414e-1  twice the law 1.530e-1  law over sum 1.08
+pi-theta    F5 0.64  g 1e-3  R 0.250  N  96  the two grids differ 8.642e-5  twice the law 3.769e-4  law over sum 4.36
+pi-theta    F5 0.64  g 1e-3  R 0.250  N 128  the two grids differ 1.387e-5  twice the law 4.598e-5  law over sum 3.31
+pi-theta    F5 0.64  g 1e-3  R 0.250  N 160  the two grids differ 2.355e-6  twice the law 5.236e-6  law over sum 2.22
+pi-theta    F5 0.64  g 1e-3  R 0.250  N 192  the two grids differ 2.198e-7  twice the law 5.682e-7  law over sum 2.58
+(1pi/3)e    F5 1     g 1e-2  R 0.147  N  96  the two grids differ 2.990e+0  twice the law 4.274e+0  law over sum 1.43
+(1pi/3)e    F5 1     g 1e-2  R 0.147  N 128  the two grids differ 1.884e+0  twice the law 2.831e+0  law over sum 1.50
+(1pi/3)e    F5 1     g 1e-2  R 0.147  N 160  the two grids differ 1.346e+0  twice the law 1.973e+0  law over sum 1.47
+(1pi/3)e    F5 1     g 1e-2  R 0.147  N 192  the two grids differ 9.619e-1  twice the law 1.416e+0  law over sum 1.47
+(pi,pi,pi)  F5 1     g 1e-4  R 0.250  N  96  the two grids differ 1.142e-4  twice the law 4.233e-4  law over sum 3.71
+(pi,pi,pi)  F5 1     g 1e-4  R 0.250  N 128  the two grids differ 3.774e-5  twice the law 5.297e-5  law over sum 1.40
+(pi,pi,pi)  F5 1     g 1e-4  R 0.250  N 160  the two grids differ 4.356e-6  twice the law 5.563e-6  law over sum 1.28
+(pi,pi,pi)  F5 1     g 1e-4  R 0.250  N 192  the two grids differ 2.061e-7  twice the law 4.445e-7  law over sum 2.16
+pi/2 odd    F5 1     g 1e-3  R 0.250  N  96  the two grids differ 4.137e-3  twice the law 4.794e-3  law over sum 1.16
+pi/2 odd    F5 1     g 1e-3  R 0.250  N 128  the two grids differ 1.370e-3  twice the law 1.281e-3  law over sum 0.93
+pi/2 odd    F5 1     g 1e-3  R 0.250  N 160  the two grids differ 2.554e-4  twice the law 3.503e-4  law over sum 1.37
+pi/2 odd    F5 1     g 1e-3  R 0.250  N 192  the two grids differ 9.527e-5  twice the law 9.958e-5  law over sum 1.05
+(pi,pi,0)   F3 0.3   g 1e-3  R 0.250  N  96  the two grids differ 1.143e-4  twice the law 4.230e-4  law over sum 3.70
+(pi,pi,0)   F3 0.3   g 1e-3  R 0.250  N 128  the two grids differ 3.773e-5  twice the law 5.293e-5  law over sum 1.40
+(pi,pi,0)   F3 0.3   g 1e-3  R 0.250  N 160  the two grids differ 4.354e-6  twice the law 5.557e-6  law over sum 1.28
+(pi,pi,0)   F3 0.3   g 1e-3  R 0.250  N 192  the two grids differ 2.059e-7  twice the law 4.438e-7  law over sum 2.16

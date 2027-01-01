@@ -210,17 +210,19 @@ nonzero in the sector the plant acts on, the quantity its gate reads.
 **At every rung, before its integral** (each as its frozen stake states it, at the rung's `lambda`; the bars restated
 here are the ones this list names, and every other keeps its frozen value):
 
-- **Light's budget** `X = B/2 - e_f = 3.124e-5` where no node is balled, and `X = B/2 - B/12 - e_f = 2.593e-5` where
-  one is, `e_f = 6e-7` the electron's forecast (`HAND6_STAKE.md` lines 96 to 97). The gate on the total `e` of section
-  3 takes the place of G-Z3's `N_gamma <= b/3` and G-W5's `e_f <= b/3`. RUNS fires above `X`. G-Z2 (iii) and G-Z5 are
-  identities whose residual is one line's quadrature error, so each is held to `(2/3) X`: `2.082e-5` with no ball,
-  `1.729e-5` with balls (`DERIVED_BARS.md` sections 2, A1 and A3). Their plants convict: P-Z2b by `3.377e-3`, P-Z5c by
-  `3.3e-4`, P-Z9 by `0.072`.
-- **The grid** (`DERIVED_BARS.md` section 2). `N'' = 32 ceil(x* / (32 delta))`, `N' = N'' + 32`, `N = N'' + 64`,
-  `delta` the rung's strip and `x*` the root of `6 P x^(1/2) e^(-x) = (2/3) X`: G-Z3 holds `(3/2)` of the largest grid
-  difference, and the coarsest grid's error sets it. **`P`, the corner regions' weight, is a derivation owed**
-  (section 6). At the forecast's `P = 0.4` (`HAND6_STAKE.md` lines 176 to 178), `x* = 12.93` with no ball and `13.13`
-  with balls. G-Z3 measures the error at any `P`.
+- **Light's budget** `X = B/2 - e_f - (the balls' readings)`, `3.124e-5` where no node is balled, `e_f = 6e-7` the
+  electron's forecast (`HAND6_STAKE.md` lines 96 to 97). The gate on the total `e` of section 3 takes the place of
+  G-Z3's `N_gamma <= b/3`, G-W5's `e_f <= b/3` and G-BALL's `b / (12 n_b)`. RUNS fires above `X`. G-Z2 (iii) and G-Z5
+  are identities whose residual is one line's quadrature error, so each is held to `(2/3) X`, `2.082e-5` with no ball
+  (`DERIVED_BARS.md` sections 2, A1 and A3). Their plants convict: P-Z2b by `3.377e-3`, P-Z5c by `3.3e-4`, P-Z9 by
+  `0.072`.
+- **The grid** (`DERIVED_BARS.md` section 13). `N''` is the least multiple of 32 with
+  `law(N'') + law(N'' + 64) <= (2/3) X`, `N' = N'' + 32`, `N = N'' + 64`: G-Z3 holds `(3/2)` of the largest grid
+  difference, and the two grids' errors bound it. `law(N)` is the grid's error in closed form, the sum of the 35 node
+  cones' transforms at the reciprocal points `N m` and of the partitions' edges, every phase dropped. It stands above
+  each of the record's fourteen grid differences, by `2.17` to `145` times (`hand_ladder1_runs/grid_law.out`). The ridges
+  are no nodes and carry no cone: G-Z3 measures them with the rest. Where G-Z3 reads red, the rung takes `N'' + 32`
+  and is run again until it reads green, before the electron's read and so before any `d`.
 - **The ridges** (`DERIVED_BARS.md` section 3). The three axis lines through each of HAND-1's 20 ridge points, those
   in a ball's core left to the ball, join the strip family at every rung, so `delta` covers them whatever their gap.
   No bound is asked of the ridges, and G-Z0 keeps no clause of its own: it is the survey that gives `g_f`, `delta` and
@@ -232,9 +234,14 @@ here are the ones this list names, and every other keeps its frozen value):
   pre-checked to fail. **G-M2** at `lambda = 1` alone, where G-IN0 makes it HAND-8's.
 - **G-M0 (ii)** at the rung's `lambda`: the processor path's light lines equal the WebAssembly kernel's in every bit;
   plant: P-M0 set in the processor path alone; G-M0 (ii) fails when the bits stay equal.
-- HAND-9's **G-BALL** with **P-BALL**: a ball at every node whose half-gap at the rung is below `0.1`, each ball's
-  error held as HAND-9 freezes it, `b / (12 n_b)` with HAND-6's `b = 2e-5`. The cut and this bar are a derivation owed
-  together (section 6), and every rung with a ball waits on it.
+- **The balls** (`DERIVED_BARS.md` section 13), in HAND-9's layout. For each `N''` the nodes are balled one after another,
+  the largest share of the law first, until the grid's rule holds; the `N''` of fewest points stands. A node is balled
+  only where the shell from `g/v` to `2g/v` lies in the inner half of its ball, `4 g <= v R`. **G-BALL**: each ball is
+  read by its rule and by the step-halved rule, and `(3/2)` of the largest difference goes into the total `e` of section
+  3; no ball has a bar of its own. **P-BALL**: the shell from `g/v` to `2g/v` left out of one ball's rule and kept in its
+  halved rule; the total must fail. On the nodes' cones that moves a ball by at least `1.17e-3`, 37 times `B/2`
+  (`hand_ladder1_runs/ball_law.out`). HAND-9's P-BALL, the core taken to `4 g/v`, stays under `B/2` at 23 of the 24 balls
+  of F3 and F5, so it is not used here.
 - HAND-6's **G-ZT** and **G-Z1 to G-Z8** with their plants. The exterior's checks (the survey's minima and strips;
   G-Z8 (i) on the exterior) leave each ball's interior to its ball.
 - **P-Z0** on F5: the strength moved onto the closing nearest the rung, that node's ball removed so the node is left in
@@ -264,7 +271,10 @@ own bars.
 | the halving's end | a check rung at the interpolate reading `0`, placed at `D <= (8B / |d''|)^(1/2)` | `B`, the rungs | 5 |
 | the rungs about a weight-0 closing | no band; STRADDLE | the closings of section 3 | 6 |
 | line C's halving | `2w = 2B / |d'|` | `B`, the bracket's rungs | 7 |
-| each rung's grid | `N'' = 32 ceil(x* / (32 delta))` | `X`, the rung's `delta`, and `P` (owed) | 2 |
+| each rung's grid | `N''` least with `law(N'') + law(N'' + 64) <= (2/3) X` | `X`, the 35 nodes' cones | 13, A8 |
+| the balls | the set of fewest points at which the grid's rule holds | the same law, the balls' point counts | 13, 4 |
+| G-BALL's bar | none a ball: the balls' readings are in the total `e <= B/2` | `B` | 13, A1 |
+| P-BALL | the shell from `g/v` to `2g/v` left out | the node's cone | 13 |
 | the ridges | their axis lines in the strip family; no bound | HAND-1's 20 points | 3 |
 | G-M1 | the floors, `n u max |g| / eps^2` | `n = 64, 4096`; `max |g| = 13.2`, which stands at `lam <= 1` because every keep is at least its keep at `1`; `eps = 2.5e-3` | A5 |
 | G-IN1 | the rounding of both sides | `SPEC_HAND9_MASS_AMEND1.md` section 5 | |
@@ -278,10 +288,9 @@ own bars.
 |---|---|---|
 | the F3 rungs | a bound `K >= |d_lambda d|` on F3 over `(0, 1]`, by the least half-gap; or a theorem that `d` rises on F3 over `(0, 1]` (`DERIVED_BARS.md` section 8) | B-F3, L-F3 and every line C on F3 |
 | the F5 rungs in `(0.9736, 1)` | the bound `K` on that interval of F5 (section 8 there) | L-F5's branches 3 to 5 |
-| the ball cut `0.1`, with G-BALL's bar `b / (12 n_b)` | G-BALL's bar as a share of `B/2` at which P-BALL convicts, and with it the cut from a node's own strip against the exterior's | every rung with a ball |
-| `P`, the weight in the grid's rule | a bound on the integrand in its strip from the node cones, for the trapezoid rule's error in three directions (`DERIVED_BARS.md` sections A8 and 11, B7) | every rung's grid |
 
-Each is derived in an amendment committed alone before the first rung that waits on it. G-Z0's least half-gap `0.05` is
+Each is derived in an amendment committed alone before the first rung that waits on it. The ball cut and the weight `P`
+of the draft at 69876cc7 are derived above and leave this table. G-Z0's least half-gap `0.05` is
 ruled out by the research lead on HAND-9 and is not used here.
 
 **Left to the research lead:** with G-Z0's `0.05` gone, nothing caps a rung's price near a closing. What stops a rung

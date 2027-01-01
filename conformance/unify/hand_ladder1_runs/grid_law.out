@@ -1,0 +1,17 @@
+1. the transform against two shifted grids, a cone with a full matrix: largest difference 6.7e-11, values up to 2.03e-3
+2. form strength   N   N'   measured    law(N) + law(N')  law / measured
+   F0    1.00    288  256  1.643e-10     2.383e-8         145.06
+   F0    1.00    288  224   2.764e-9     2.135e-7          77.24
+   F0    0.82    160  128   1.060e-9     2.951e-9           2.78
+   F0    0.82    160   96   1.960e-7     4.245e-7           2.17
+   F0    0.86    128   96   6.424e-8     1.724e-7           2.68
+   F0    0.86    128   64   1.640e-6     1.001e-5           6.11
+   F0    0.90    160  128  5.185e-11     1.093e-9          21.08
+   F0    0.90    160   96   7.078e-8     1.714e-7           2.42
+   F0    0.95    160  128  5.378e-10     3.118e-9           5.80
+   F0    0.95    160   96   1.581e-7     5.125e-7           3.24
+   F3    1.00    128   96   5.696e-8     1.730e-7           3.04
+   F3    1.00    128   64   1.514e-6     1.099e-5           7.26
+   F5    1.00    224  192   2.622e-9     1.303e-8           4.97
+   F5    1.00    224  160   5.275e-8     2.356e-7           4.47
+   at or above all fourteen: 2.17 to 145.1 times the measured difference

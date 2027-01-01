@@ -1,0 +1,7 @@
+form 9: 1435 places at strengths 0.5 and 1, most 2.22e-15 from the kernel's mass, bar 1e-12: green; planted, form 10's in its place: 4.45e-2, caught
+form 10: 1435 places at strengths 0.5 and 1, most 2.00e-15 from the kernel's mass, bar 1e-12: green; planted, form 11's in its place: 3.79e+0, caught
+form 11: 1435 places at strengths 0.5 and 1, most 8.48e-14 from the kernel's mass, bar 1e-12: green; planted, form 9's in its place: 3.79e+0, caught
+form 9: largest mass 0.9861 over those places, at (pi, pi, pi) 3.604e-5
+form 10: largest mass 0.9875 over those places, at (pi, pi, pi) 1.188e-4
+form 11: largest mass 4.2755 over those places, at (pi, pi, pi) 3.604e-5
+GATE GREEN

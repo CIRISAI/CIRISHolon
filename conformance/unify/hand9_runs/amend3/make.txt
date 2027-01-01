@@ -16,4 +16,12 @@ RF0: the generator gives the file, byte for byte
 RF3: the generator gives the file, byte for byte
 RF5: the generator gives the file, byte for byte
 RZ: the generator gives the file, byte for byte
+f10/A: the generator gives the file, byte for byte
+f10/B: the generator gives the file, byte for byte
+f10/E: the generator gives the file, byte for byte
+f10/E1: the generator gives the file, byte for byte
+f11/A: the generator gives the file, byte for byte
+f11/B: the generator gives the file, byte for byte
+f11/E: the generator gives the file, byte for byte
+f11/E1: the generator gives the file, byte for byte
 GATE GREEN

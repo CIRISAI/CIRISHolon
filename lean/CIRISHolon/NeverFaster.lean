@@ -24,8 +24,9 @@ and finds what the thing's speed is made of.
    phase on every wave, and one speed, whatever that speed is (`tied`, `tied_speed`).
 8. ON THE RECORD'S BEAT. The record's hop on a wave is one of these hops (`record_hop`). Along every axis the fifteen
    sub-steps reach six cells from the lowest place to the highest: three cells a beat either way, one cell a frame
-   (`record_reach`). So, whatever stands between its hops, a level's price there is the sum of six squares over six
-   (`record_price`).
+   (`record_reach`). So, whatever stands between its hops, what a level lacks of the highest place is the sum of six
+   squares over six (`record_price`). Its speed is counted from the middle, so what it lacks of light's speed is twice
+   that: six squares over three (`LightLine.short_eq`).
 
 ## WHAT THIS DOES NOT GIVE
 
@@ -551,7 +552,9 @@ theorem beat_walks (l : List (Move E)) : IsWalk (l.map Move.weight).sum (beat l)
 
 /-! ## What slowness is made of -/
 
-/-- **The price of a thing**: one less its speed, as a share of the top place, for a state of length one. -/
+/-- **What a thing lacks of the top place**, as a share of it, for a state of length one. The places are counted from
+the lowest. A beat that reaches as far down as up has light's speed halfway up, and what the thing lacks of that speed
+is twice this. -/
 def price (N : ℕ) (C : ℕ → E →L[ℂ] E) (K : ℝ) (x : E) : ℝ := 1 - far N C K x / N
 
 /-- **A price is a sum of squares**: what lags at each place, over the number of places. -/
@@ -725,9 +728,9 @@ theorem record_reach (a : Axis) : ((StraightLine.beat.filter fun s => s.axis = a
   fin_cases a <;> decide
 
 /-- **Nothing on the record's beat outruns a hop, whatever it meets.** Along every axis, with a meeting of any form
-and any strength after every one of the fifteen sub-steps, the beat is a walk of reach six: so a level's price is the
-sum of six squares over six, no price is below zero, and a price is zero only where no part of the thing is left
-behind the highest place. -/
+and any strength after every one of the fifteen sub-steps, the beat is a walk of reach six. So what a level lacks of
+the highest place is the sum of six squares over six. It is never below zero, and it is zero only where no part of the
+thing is left behind. -/
 theorem record_price (a : Axis) (H : Halves E) (other : SubStep → Meeting E) (met : ℕ → Meeting E) :
     ∃ C : ℕ → E →L[ℂ] E, (∀ K x, NeverFaster.beat (along a H other met 0 StraightLine.beat) K x = step 6 C K x) ∧
       Walks 6 C ∧ ∀ (K : ℝ) (x : E), ‖x‖ = 1 →

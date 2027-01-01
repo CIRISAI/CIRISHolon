@@ -24,7 +24,7 @@ the mean of what is missing, and that is a sum over the places: how much of the 
 square each (`far_squares`, `price_squares`).
 
 It holds for every beat made of hops and meetings, with a meeting of any form and any strength after any hop
-(`beat_walks`), and on the record's fifteen hops it is six squares over six (`record_price`). So for a thing of any
+(`beat_walks`), and on the record's fifteen hops it is six squares over three (`record_price`, `short_eq`). So for a thing of any
 finite number of walkers:
 
 - no price is below zero, and a price is zero only where no part lags (`price_sign`);

@@ -51,3 +51,8 @@ referee's point `holon_kernel_ref::h5e::H5e::point`. **G-RT:** on a small layout
 threads and the twin equal in every bit pattern and count, no value printed; on each layout of the read the count, the sum of
 the weights and the sha256 of every point equal. Plants: `lam` moved by one unit in the last place; one letter of the
 layout's text changed. The fold against the instrument's own `Beat2::fold` on a kernel rule's directions within `1e-13`.
+
+**The halved steps, the twin's alone** (`HAND9_AMEND3.md` section 4 item 4). `--hscale s` multiplies the point's two steps, `hz`
+and `hp` of `SPEC_HAND5_ELECTRON.md` section 4, by `s` after their clamps, and the line carries ` hscale=s`. At `s = 1` no bit
+changes. The kernel forms its steps inside `h5e_point`, so the driver has no such option. The line's places and weights are
+the driver's: its `points`, `S3` and `I3` must equal the whole-step line's in every bit.

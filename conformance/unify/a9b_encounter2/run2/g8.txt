@@ -1,0 +1,9 @@
+A9b-2 ENCOUNTER-2 primary instrument encounter2.mjs sha256 2d63c367b2e0431da67a22b0a40bd8eb42fdcdc79f425d18d99ee68f022b9444; rules.mjs sha256 3a862250c25e79d73ea84353eefcb8e26d69570a96077994bc4d722470920c13
+node v22.24.0 linux x64; order REVERSED (run 2); total momentum (0,0,0)
+prime 1: p = 33554641, least primitive root h = 11, g = h^((p-1)/120) = 23163130
+prime 2: p = 33554761, least primitive root h = 13, g = h^((p-1)/120) = 12221853
+ring checks (i^2, sqrt3^2, sqrt2^2, zeta3^3, cos^2 + sin^2, zeta^60, 1/27): p33554641 e1: ok; p33554641 e-1: ok; p33554761 e1: ok; p33554761 e-1: ok
+eps_3 = 2.66454e-11, eps_P = 9.99201e-12, the ties' bar = 3.66374e-11
+  (a) U U^dagger = 1 at both primes, every row, for 42 of 42 operators; P-NONUNI: 62208 rows differ
+  (b) entries compared, the exact element against the float leg within 8 u and against the four residue passes: 5396352 (named 1959552 or more), 0 differing; P-LEG: 300480 differ
+G8 GREEN: 43 of 43 (named 43); plants convicted 3 of 3; 42 operators and the tie of the legs

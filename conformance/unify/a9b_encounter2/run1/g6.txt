@@ -1,0 +1,21 @@
+A9b-2 ENCOUNTER-2 primary instrument encounter2.mjs sha256 2d63c367b2e0431da67a22b0a40bd8eb42fdcdc79f425d18d99ee68f022b9444; rules.mjs sha256 3a862250c25e79d73ea84353eefcb8e26d69570a96077994bc4d722470920c13
+node v22.24.0 linux x64; order staked (run 1); total momentum (0,0,0)
+prime 1: p = 33554641, least primitive root h = 11, g = h^((p-1)/120) = 23163130
+prime 2: p = 33554761, least primitive root h = 13, g = h^((p-1)/120) = 12221853
+ring checks (i^2, sqrt3^2, sqrt2^2, zeta3^3, cos^2 + sin^2, zeta^60, 1/27): p33554641 e1: ok; p33554641 e-1: ok; p33554761 e1: ok; p33554761 e-1: ok
+eps_3 = 2.66454e-11, eps_P = 9.99201e-12, the ties' bar = 3.66374e-11
+alike walkers, as the stake lists them: 16 exchanges: 12 at 0,5,10,15,17,19; 13 at 0,1,10,11,19; 23 at 0,4,10,14,19
+  C-FREE: 80 values, holds; largest |double| 9.215e-15
+  C-TWO: 77 values, holds; largest |double| 8.660e-15
+  C-ORDER: 40 values, holds; largest |double| 4.441e-16
+  C-REVERSE: 40 values, holds; largest |double| 0.000e+0
+  C-ALIKE: 32 values, holds; largest |double| 8.882e-16
+  P-SWAP3 (C-FREE): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-TWO (C-TWO): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-TIE (C-TWO): run at 17 inputs, convicted at 17: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+  P-ORDER (C-ORDER): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-REV (C-REVERSE): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-REVS (C-REVERSE): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-ALIKE (C-ALIKE): input 1, walkers 1 and 2, different spinors: 2 of 2 values fail
+  CONTROLS HOLD: 269 of 269
+G6 GREEN: 269 of 269 (named 269); plants convicted 8 of 8

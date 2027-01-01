@@ -1,0 +1,5 @@
+AUDIT: 13007 declarations under CIRISHolon are sorry-free and use only propext / Classical.choice / Quot.sound
+AUDIT: CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (26 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cross_gives_cone_again does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (26 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.cone_iff_cross (13 CIRISHolon declarations walked)
+AUDIT: CIRISHolon.ConeQuant.cone_within does not reach CIRISHolon.ContactEndToEnd.contact_end_to_end (13 CIRISHolon declarations walked)

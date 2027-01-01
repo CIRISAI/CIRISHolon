@@ -1,0 +1,19 @@
+G3 LEAN-PLANTS (2027-01-01 01:29:12 UTC): each planted false form taken out of its comment on a scratch copy of its file
+  CrewMeet.crewMeet_apart_planted (lines 1123 to 1127): refused, 1 error(s) in its lines
+  CrewMeet.crewMeet_add_planted (lines 1132 to 1137): refused, 1 error(s) in its lines
+  CrewMeet.generator_fixed_planted (lines 1142 to 1146): refused, 1 error(s) in its lines
+  CrewMeet.crewMeet_three_planted (lines 1151 to 1154): refused, 1 error(s) in its lines
+  CrewMeet.crewSet_neg_planted (lines 1159 to 1164): refused, 1 error(s) in its lines
+  CrewMeet.crewRule_neg_planted (lines 1169 to 1173): refused, 1 error(s) in its lines
+  CrewMeet.crewRule_two_planted (lines 1178 to 1181): refused, 1 error(s) in its lines
+  ThreeAtSite.rest_pairs_planted (lines 267 to 268): refused, 1 error(s) in its lines
+  ThreeAtSite.set_rest_changes_planted (lines 273 to 275): refused, 1 error(s) in its lines
+  ThreeAtSite.setGen_planted (lines 279 to 280): refused, 1 error(s) in its lines
+  AxisSign.setAt_neg_planted (lines 388 to 390): refused, 1 error(s) in its lines
+  AxisSign.readOn_neg_planted (lines 394 to 396): refused, 1 error(s) in its lines
+  AxisSign.setAt_reversed_ne_planted (lines 400 to 400): refused, 1 error(s) in its lines
+  ReaderBit.capWithoutBit_not_kept_planted (lines 230 to 232): refused, 1 error(s) in its lines
+  ReaderBit.capWithBit_not_kept_planted (lines 236 to 238): refused, 1 error(s) in its lines
+  ReaderBit.hop_leaves_site_planted (lines 287 to 288): refused, 1 error(s) in its lines
+refused by an error in their own lines: 16 of 16 (named 16); errors outside the planted forms: 0
+G3 GREEN

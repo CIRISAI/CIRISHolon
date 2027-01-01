@@ -1,0 +1,5 @@
+G2 AXIOM (2027-01-01 01:28:58 UTC)
+named: 45 pinned theorems of CrewMeet.lean and ThreeAtSite.lean (45) and 13 that DECIDED.md lists as proved: 58
+printed: 58 (0 with no axiom); axioms outside propext, Classical.choice, Quot.sound: 0; error lines 0
+P-G2 (the same scratch copy): crewMeet_three prints sorryAx: 1 of 1
+G2 GREEN

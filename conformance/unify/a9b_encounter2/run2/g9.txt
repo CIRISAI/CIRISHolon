@@ -1,0 +1,11 @@
+A9b-2 ENCOUNTER-2 primary instrument encounter2.mjs sha256 2d63c367b2e0431da67a22b0a40bd8eb42fdcdc79f425d18d99ee68f022b9444; rules.mjs sha256 3a862250c25e79d73ea84353eefcb8e26d69570a96077994bc4d722470920c13
+node v22.24.0 linux x64; order REVERSED (run 2); total momentum (0,0,0)
+prime 1: p = 33554641, least primitive root h = 11, g = h^((p-1)/120) = 23163130
+prime 2: p = 33554761, least primitive root h = 13, g = h^((p-1)/120) = 12221853
+ring checks (i^2, sqrt3^2, sqrt2^2, zeta3^3, cos^2 + sin^2, zeta^60, 1/27): p33554641 e1: ok; p33554641 e-1: ok; p33554761 e1: ok; p33554761 e-1: ok
+eps_3 = 2.66454e-11, eps_P = 9.99201e-12, the ties' bar = 3.66374e-11
+  (a) the pair identity on the fixed vectors: 3 of 3; P-IDENT differs for 3 of 3
+  (b) P-PAIREQ, (PAIR, TWO12) through TRIPLE-SEEN's test of P: pair equality refused
+  (d) the unaltered synthetic certificate gives each rule its first substantive answer: 6 of 6
+  (c) answers on synthetic states: 20 of 20 (named 20); (d) answers on synthetic certificates: 23 of 23 (named 23)
+G9 GREEN: 46 of 46 (named 46); plants convicted 3 of 3; 3 identities and 43 answers

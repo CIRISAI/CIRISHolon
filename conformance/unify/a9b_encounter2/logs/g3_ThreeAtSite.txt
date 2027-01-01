@@ -1,0 +1,14 @@
+ThreeAtSite.lean:267:92: error: unsolved goals
+C : M2
+hC : C * C = 1
+⊢ 2 • 1 + 2 • (l2 C * l3 C) = 1
+ThreeAtSite.lean:275:34: error: Tactic `assumption` failed
+
+C : M2
+hC : C * C = 1
+h : l2 C * l3 C = l2 C
+⊢ C ≠ 1
+ThreeAtSite.lean:279:75: error: unsolved goals
+C : M2
+hC : C * C = 1
+⊢ l1 C * l2 C * l3 C = l1 C * l2 C + l1 C * l3 C + l2 C * l3 C

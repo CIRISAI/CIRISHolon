@@ -1,0 +1,73 @@
+A9b-2 ENCOUNTER-2 primary instrument encounter2.mjs sha256 2d63c367b2e0431da67a22b0a40bd8eb42fdcdc79f425d18d99ee68f022b9444; rules.mjs sha256 3a862250c25e79d73ea84353eefcb8e26d69570a96077994bc4d722470920c13
+node v22.24.0 linux x64; order REVERSED (run 2); total momentum (0,0,0)
+prime 1: p = 33554641, least primitive root h = 11, g = h^((p-1)/120) = 23163130
+prime 2: p = 33554761, least primitive root h = 13, g = h^((p-1)/120) = 12221853
+ring checks (i^2, sqrt3^2, sqrt2^2, zeta3^3, cos^2 + sin^2, zeta^60, 1/27): p33554641 e1: ok; p33554641 e-1: ok; p33554761 e1: ok; p33554761 e-1: ok
+eps_3 = 2.66454e-11, eps_P = 9.99201e-12, the ties' bar = 3.66374e-11
+reduction by floor against the exact remainder: 0 differing
+[10.1 s] input 19: eleven maps, four plant maps, five passes
+[17.9 s] input 18: eleven maps, four plant maps, five passes
+[25.6 s] input 17: eleven maps, four plant maps, five passes
+[33.4 s] input 16: eleven maps, four plant maps, five passes
+[41.7 s] input 15: eleven maps, four plant maps, five passes
+[49.5 s] input 14: eleven maps, four plant maps, five passes
+[57.2 s] input 13: eleven maps, four plant maps, five passes
+[65.0 s] input 12: eleven maps, four plant maps, five passes
+[72.9 s] input 11: eleven maps, four plant maps, five passes
+[80.8 s] input 10: eleven maps, four plant maps, five passes
+[88.8 s] input 9: eleven maps, four plant maps, five passes
+[96.9 s] input 8: eleven maps, four plant maps, five passes
+[105.5 s] input 7: eleven maps, four plant maps, five passes
+[113.8 s] input 6: eleven maps, four plant maps, five passes
+[121.9 s] input 5: eleven maps, four plant maps, five passes
+[130.0 s] input 4: eleven maps, four plant maps, five passes
+[138.0 s] input 3: eleven maps, four plant maps, five passes
+[145.9 s] input 2: eleven maps, four plant maps, five passes
+[153.8 s] input 1: eleven maps, four plant maps, five passes
+[161.4 s] input 0: eleven maps, four plant maps, five passes
+alike walkers, as the stake lists them: 16 exchanges: 12 at 0,5,10,15,17,19; 13 at 0,1,10,11,19; 23 at 0,4,10,14,19
+  C-FREE: 80 values, holds; largest |double| 9.215e-15
+  C-TWO: 77 values, holds; largest |double| 8.660e-15
+  C-ORDER: 40 values, holds; largest |double| 4.441e-16
+  C-REVERSE: 40 values, holds; largest |double| 0.000e+0
+  C-ALIKE: 32 values, holds; largest |double| 8.882e-16
+  P-SWAP3 (C-FREE): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-TWO (C-TWO): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-TIE (C-TWO): run at 17 inputs, convicted at 17: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+  P-ORDER (C-ORDER): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-REV (C-REVERSE): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-REVS (C-REVERSE): run at 20 inputs, convicted at 20: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19
+  P-ALIKE (C-ALIKE): input 1, walkers 1 and 2, different spinors: 2 of 2 values fail
+  CONTROLS HOLD: 269 of 269
+G6 GREEN: 269 of 269 (named 269); plants convicted 8 of 8
+  input 16, PAIR, relabelled by (1 2): D zero at both primes
+  P-RELABEL, input 16, PAIR, (1 2): blind, as the stake says
+  input 16, PAIR, relabelled by (1 2 3): D zero at both primes
+  input 16, SET, relabelled by (1 2): D zero at both primes
+  P-RELABEL, input 16, SET, (1 2): blind, as the stake says
+  input 16, SET, relabelled by (1 2 3): D zero at both primes
+  input 18, PAIR, relabelled by (1 2): D zero at both primes
+  P-RELABEL, input 18, PAIR, (1 2): blind, as the stake says
+  input 18, PAIR, relabelled by (1 2 3): D zero at both primes
+  input 18, SET, relabelled by (1 2): D zero at both primes
+  P-RELABEL, input 18, SET, (1 2): blind, as the stake says
+  input 18, SET, relabelled by (1 2 3): D zero at both primes
+  P-RELABEL at (1 2 3): fails in 4 of 4
+G4 GREEN: 8 of 8 (named 8); plants convicted 2 of 2
+  places: 650 apart, 78 with two together, 1 with all three
+  entries that leave their place: 0 (in 13 maps)
+  (a) all apart, the meeting step and the reads against the reads alone, PAIR and SET: 83200 of 83200 equal
+  (b) two together, PAIR's and SET's step against the one pair factor: 9984 of 9984 equal
+  (c) all three together, PAIR's, SET's and SETM's step against the 8 x 8 matrices: 192 of 192 equal
+  P-CROSS3: 9600 of (a) differ; P-TRIPLE: 4992 of (b) differ; P-SET2: 64 of (c) differ
+G7 GREEN: 93376 of 93376 (named 93376); plants convicted 4 of 4; counts 83200 + 9984 + 192
+  (a) U U^dagger = 1 at both primes, every row, for 42 of 42 operators; P-NONUNI: 62208 rows differ
+  (b) entries compared, the exact element against the float leg within 8 u and against the four residue passes: 5396352 (named 1959552 or more), 0 differing; P-LEG: 300480 differ
+G8 GREEN: 43 of 43 (named 43); plants convicted 3 of 3; 42 operators and the tie of the legs
+  (a) the pair identity on the fixed vectors: 3 of 3; P-IDENT differs for 3 of 3
+  (b) P-PAIREQ, (PAIR, TWO12) through TRIPLE-SEEN's test of P: pair equality refused
+  (d) the unaltered synthetic certificate gives each rule its first substantive answer: 6 of 6
+  (c) answers on synthetic states: 20 of 20 (named 20); (d) answers on synthetic certificates: 23 of 23 (named 23)
+G9 GREEN: 46 of 46 (named 46); plants convicted 3 of 3; 3 identities and 43 answers
+rows 940; undecided members 0; gates G4 GREEN, G6 GREEN, G7 GREEN, G8 GREEN, G9 GREEN (G1 to G3: run_gates.sh; G5, G10: compare.mjs)
+elapsed 188.7 s; peak memory 0.97 GB

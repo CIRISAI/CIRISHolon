@@ -1,0 +1,23 @@
+ReaderBit.lean:232:27: error: Application type mismatch: The argument
+  hc
+has type
+  Real.cos θ ≠ 0
+but is expected to have type
+  Real.sin θ ≠ 0
+in the application
+  capWithoutBit_not_kept θ hc
+ReaderBit.lean:238:2: error: Type mismatch
+  capWithoutBit_not_kept θ hs hc
+has type
+  ¬CapWithoutBit (readBoth θ *ᵥ upDown)
+but is expected to have type
+  ¬CapWithBit (readBoth θ *ᵥ upDown)
+ReaderBit.lean:288:26: error: Tactic `decide` proved that the proposition
+  ↑3 ≠ 0
+is false
+'CIRISHolon.ReaderBit.reader_bit_in_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ReaderBit.capWithoutBit_not_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ReaderBit.both_signKind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ReaderBit.capWithoutBit_kept_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ReaderBit.signKind_capWithBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.ReaderBit.beat_hop_leaves_site' depends on axioms: [propext, Classical.choice, Quot.sound]

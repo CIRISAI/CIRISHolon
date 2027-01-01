@@ -1,0 +1,63 @@
+AxisSign.lean:388:95: error: unsolved goals
+C : Matrix (Fin 2) (Fin 2) ℂ
+κ : ℝ
+s t : S3
+⊢ (if s = t then ↑(Real.cos κ) else 0) - -(I * ↑(Real.sin κ) * (C s.1 t.1 * C s.2.1 t.2.1 * C s.2.2 t.2.2)) =
+    (if s = t then ↑(Real.cos κ) else 0) - I * ↑(Real.sin κ) * (C s.1 t.1 * C s.2.1 t.2.1 * C s.2.2 t.2.2)
+AxisSign.lean:390:38: warning: This simp argument is unused:
+  Real.cos_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [setAt, Matrix.neg_apply, Real.sin_neg, Complex.ofReal_neg, mul_neg, neg_mul, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AxisSign.lean:390:52: warning: This simp argument is unused:
+  Real.sin_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [setAt, Matrix.neg_apply, Real.cos_neg, Complex.ofReal_neg, mul_neg, neg_mul, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AxisSign.lean:390:66: warning: This simp argument is unused:
+  Complex.ofReal_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [setAt, Matrix.neg_apply, Real.cos_neg, Real.sin_neg, mul_neg, neg_mul, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AxisSign.lean:394:98: error: unsolved goals
+C : Matrix (Fin 2) (Fin 2) ℂ
+θ : ℝ
+p q : LR
+⊢ (if p.1.1 = q.1.1 then
+      (if p.1.2 = q.1.2 ∧ p.2 = q.2 then ↑(Real.cos θ) else 0) -
+        -(I * ↑(Real.sin θ) * C p.1.2 q.1.2 * if p.2 = q.2 then 0 else 1)
+    else 0) =
+    if p.1.1 = q.1.1 then
+      (if p.1.2 = q.1.2 ∧ p.2 = q.2 then ↑(Real.cos θ) else 0) -
+        I * ↑(Real.sin θ) * C p.1.2 q.1.2 * if p.2 = q.2 then 0 else 1
+    else 0
+AxisSign.lean:396:57: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [readOn, Matrix.neg_apply, mul_neg, neg_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AxisSign.lean:400:82: error: Type mismatch
+  setAt_reversed_ne κ
+has type
+  Real.sin κ ≠ 0 → setAt (-colour) κ ≠ setAt colour κ
+but is expected to have type
+  setAt (-colour) κ ≠ setAt colour κ
+'CIRISHolon.AxisSign.blind_is_count_and_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.setOf_not_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.readOn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.loneBeatOn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.chan_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.meetOn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.pairBeatOn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.out_reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.pairsAt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.setAt_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CIRISHolon.AxisSign.setAt_reversed_ne' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,59 @@
+CrewMeet.lean:1126:2: error: `simp` made no progress
+CrewMeet.lean:1134:89: error: unsolved goals
+case hC
+κ τ : Type
+inst✝² : Fintype κ
+inst✝¹ : DecidableEq κ
+inst✝ : DecidableEq τ
+C : Matrix (Fin 2) (Fin 2) ℂ
+g g' : κ → κ → ℝ
+X : κ → τ
+⊢ C * C = 1
+CrewMeet.lean:1146:35: error: Application type mismatch: The argument
+  hlow
+has type
+  ∀ (X : κ → τ), Paid5.MaxOcc X 2 → R X = spec C fun ε => ↑(e2 g X ε)
+but is expected to have type
+  Paid5.Relational R
+in the application
+  generator_fixed_by_pairs e C g R hlow
+CrewMeet.lean:1153:96: error: unsolved goals
+τ : Type
+inst✝ : DecidableEq τ
+C : Matrix (Fin 2) (Fin 2) ℂ
+hC : C * C = 1
+g : Fin 3 → Fin 3 → ℝ
+X : Fin 3 → τ
+hX : ∀ (j k : Fin 3), X j = X k
+⊢ pairM C ((g 0 1 + g 1 0) / 2) 0 1 * pairM C ((g 0 2 + g 2 0) / 2) 0 2 * pairM C ((g 1 2 + g 2 1) / 2) 1 2 =
+    pairM C ((g 0 1 + g 1 0) / 2) 0 1 * pairM C ((g 0 2 + g 2 0) / 2) 0 2
+CrewMeet.lean:1164:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 * ?a
+in the target expression
+  turn (κ₀ * (-1 * ∏ k, sg (ε k))) = turn (κ₀ * ∏ k, sg (ε k))
+
+κ : Type
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+C : Matrix (Fin 2) (Fin 2) ℂ
+κ₀ : ℝ
+h : Odd (Fintype.card κ)
+ε : κ → Bool
+⊢ turn (κ₀ * (-1 * ∏ k, sg (ε k))) = turn (κ₀ * ∏ k, sg (ε k))
+CrewMeet.lean:1171:54: error: unsolved goals
+κ τ ι : Type
+inst✝² : Fintype κ
+inst✝¹ : DecidableEq κ
+inst✝ : DecidableEq τ
+C : Matrix (Fin 2) (Fin 2) ℂ
+ϑ : ι → ℝ
+g : ι → ι → ℝ
+X : κ → τ
+w : κ → ι
+⊢ (tens fun k => readR (-C) (ϑ (w k))) * crewMeetOn C (fun j k => g (w j) (w k)) X =
+    (tens fun k => readR C (ϑ (w k))) * crewMeetOn C (fun j k => g (w j) (w k)) X
+CrewMeet.lean:1180:108: error: unsolved goals
+ι : Type
+n : ℕ
+θ κ₀ : ℝ
+⊢ pairRule θ κ₀ = pairRule θ (2 * κ₀)

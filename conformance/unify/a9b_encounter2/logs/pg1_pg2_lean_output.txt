@@ -1,0 +1,2 @@
+CrewMeetPlant.lean:551:8: warning: declaration uses `sorry`
+'CIRISHolon.CrewMeet.crewMeet_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

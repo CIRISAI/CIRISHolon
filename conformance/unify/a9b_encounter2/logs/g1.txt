@@ -1,0 +1,5 @@
+G1 LEAN-BUILD (2027-01-01 01:28:55 UTC); Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake build CIRISHolon: exit 0; error lines 0; sorry warnings 0; last line: Build completed successfully (19018 jobs).
+Audit/AxiomAudit.lean: exit 0; error lines 0; sorry warnings 0; declarations admitted 13007 (named 12927 or more)
+P-G1 (crewMeet_three's proof replaced by sorry in a scratch copy): sorry warnings 1 (named 1 or more)
+G1 GREEN

@@ -256,6 +256,7 @@ import CIRISHolon.CrewMeet
 import CIRISHolon.ThreeAtSite
 import CIRISHolon.CrewBeat
 import CIRISHolon.CrewCPT
+import CIRISHolon.CrewSectors
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

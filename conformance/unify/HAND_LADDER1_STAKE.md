@@ -1,4 +1,4 @@
-# HAND-LADDER-1 (B1b): the ladders on F5 and F3 below the whole bit. DRAFT, not frozen
+# HAND-LADDER-1 (B1b): the ladder on F5 below the whole bit, and F3 by its slope. DRAFT, not frozen
 
 Task B1b (GANTT B1b; HAND-CARRIER-1 read 4). This is the stake section 9 item 4 of `HAND_CARRIER1_STAKE.md` names: "its
 own stake, committed alone before any rung, carries this rule". Parent: `HAND_CARRIER1_STAKE.md`, frozen at
@@ -18,7 +18,7 @@ The bars are the derived rules of `DERIVED_BARS.md`, adopted by the research lea
 - `d = delta_gamma - delta_f` is continuous on every closing-free interval and runs to `+-infinity` at a closing as
   `(w / (24 pi^2)) ln(1 / |lambda - lambda_c|)` (`HAND6_STAKE.md` section 5); a sign change on a closing-free interval
   gives a zero (`OneSpeed.zero_between`, on `hand1/carrier1-stake`).
-- This stake tests none of these theorems. It reads the objects they name, `d` at a strength on F5 and F3, and its rungs
+- This stake tests none of these theorems. It reads the objects they name, `d` at a strength on F5, and its rungs
   construct the hypotheses of `zero_between`: a closing-free bracket (section 3's table) and opposite signs at its ends
   (rungs read beyond their error `e`, or a closing's logarithm whose weight's sign section 2 derives).
 
@@ -44,6 +44,10 @@ The bars are the derived rules of `DERIVED_BARS.md`, adopted by the research lea
   to its ball.
 - **This draft's weight computation** (section 2; `hand_ladder1_runs/cone_sign.mjs` and its outputs, with sha256 in
   `hand_ladder1_runs/SHA256SUMS`): the four weights, sealed `after`.
+- **The slope's bound** (`DERIVED_BARS.md` section 8; `hand_ladder1_runs/slope/`): one-sided parts of the two prices'
+  slopes, on F3 over `(0, 1]` and on F5 above `0.9736`, sealed `after`. They read B-F3 as NONE and leave no zero above
+  `0.9736` on F5. No price and no `d` was formed at a strength below `1`. Seen beside them on F5: the closed cones' part
+  of each slow family's slope, by its sign and its size, never added up.
 - The parent's section 12 in full.
 
 ## 2. The sign of `(2 pi/3) e_a`'s weight, derived before the first F5 rung
@@ -142,19 +146,13 @@ its ends are the two four-decimal literals about the closing, `0.4659` and `0.46
 is **STRADDLE**, the two rungs and their signs recorded, no zero located, no line C. Owed to close it: a theorem that
 `d` is continuous across a weight-0 closing.
 
-**Above `0.9736` on F5.** `d(1) = -0.1150757` and `-infinity` at the closing force no zero in `(0.9736, 1)`; one needs a
-rung reading `+`. The rungs there follow the covering rule below and wait on its bound.
+**Above `0.9736` on F5: no rung.** `d(1) = -0.1150757`, and the slope's bound (`DERIVED_BARS.md` section 8) lets `d` rise
+by at most `0.0282` on the way down from `1` to the closing: `d <= -0.0869` on `(0.9736, 1]`, and no zero stands there.
 
-**The covering rule** (`DERIVED_BARS.md` section 8), for F3 on `(0, 1]` and for F5 on `(0.9736, 1]`. With a bound
-`K >= |d_lambda d|`, a rung at `lambda_i` reading `d_i < -e` gives `d < 0` on `(lambda_i - (|d_i| - e)/K, lambda_i]`,
-and the next rung stands at that edge. The first is the rung at `1` (section 1). **`K` is a derivation owed** (section
-6), and no rung of this rule is set until it is derived. A theorem that `d` rises on F3 over `(0, 1]` settles B-F3 as
-NONE with no rung.
-
-**The F3 rule.** No closing, `d(0+) = -infinity`, and `d(1) = -0.0597278` (section 1): a zero needs a rung reading
-`+`. The rungs are the covering rule's, from `1` down. At the first `+`, the bracket above it (to the next rung up
-reading `-`) is halved to its check rung, then the bracket below it, the ladder reading on down until a rung reads `-`
-to close it. A `0` rung is a zero. Every bracket's ends are rungs, so no F3 rung meets a closing.
+**F3: no rung.** On all of `(0, 1]` `d` rises with the strength (the same section). The part of light's slope that rises
+at six of the slow places alone is at least `2.68` times the part that falls and the electron's rise together, at each of
+16 strengths from `0.003` to `1` and in the closed limit at `0`. So `d <= d(1) = -0.0597278` at every strength: light's
+price is under the electron's, and F3 has no strength of one price.
 
 **Located.** A zero is located by a rung reading `0`, and that rung's strength is its `lambda*`, printed to six
 decimals as the `f64` literal line C takes.
@@ -173,18 +171,17 @@ Every bar is the edge of its table's cells: `<=` on the inner cell, `<` and `>` 
 | line | 1 NOT-READ | 2 FOUND | 3 NONE ON THE LADDER |
 |---|---|---|---|
 | B-F5 | | settled: `mu_1` to `mu_4` derived (the parent's section 5; section 2 here places `mu_4`) | |
-| B-F3 | a rung reads NOT-READ | a rung reads `0` or `+` | every rung reads `-` or NO SIGN, or the theorem that `d` rises on F3 |
+| B-F3 | | | settled: `d <= -0.0597278` at every strength in `(0, 1]` (section 3) |
 
-B-F3 waits on the bound `K` or on the theorem that `d` rises (sections 3 and 6).
+B-F3 reads NONE by the slope's bound and no rung. The parent's rule for a carrier asks a strength of one price
+(`HAND_CARRIER1_STAKE.md` section 3), and F3 has none.
 
 | line | 1 NOT-READ | 2 STOPPED | 3 LOCATED | 4 STRADDLE | 5 PART IN REACH |
 |---|---|---|---|---|---|
-| L-F5 | a rung reads NOT-READ, or G-SIGN fails | line C read MINUS at an earlier `mu` | `mu_1` to `mu_4` and any zero the covering rule brackets in `(0.9736, 1)` located | a zero between the two literals about `0.466` | a zero below the lowest rung read, behind a NO SIGN rung, or with no literal between it and its closing; the rest located |
-| L-F3 | a rung reads NOT-READ | line C read MINUS at an earlier `lambda*` of F3 | every zero about a `+` rung located, a `0` rung counting as one | none: F3 has no closing | a zero below the lowest rung read, or behind a NO SIGN rung; the rest located |
+| L-F5 | a rung reads NOT-READ, or G-SIGN fails | line C read MINUS at an earlier `mu` | `mu_1` to `mu_4` located | a zero between the two literals about `0.466` | a zero below the lowest rung read, behind a NO SIGN rung, or with no literal between it and its closing; the rest located |
 
 Taken in this order exactly one branch fires on a line: 4 and 5 hold only where a zero is not located, and where both
-hold the line reads STRADDLE with the others printed beside. L-F5's branches 3 to 5 wait on `K` on `(0.9736, 1]`; L-F3
-waits on `K` on `(0, 1]`, and has no line when B-F3 reads NONE.
+hold the line reads STRADDLE with the others printed beside. F3 has no line L: it has no zero to locate.
 
 Line C at each located `lambda*`: the parent's section 6 table (NOT-READ, PLUS, MINUS, TIE), as frozen. C1H fails when
 `Delta_1H <= 2 z_G1`; a failing C1H is printed beside and voids none.
@@ -245,8 +242,7 @@ here are the ones this list names, and every other keeps its frozen value):
 - HAND-6's **G-ZT** and **G-Z1 to G-Z8** with their plants. The exterior's checks (the survey's minima and strips;
   G-Z8 (i) on the exterior) leave each ball's interior to its ball.
 - **P-Z0** on F5: the strength moved onto the closing nearest the rung, that node's ball removed so the node is left in
-  the exterior (as `HAND9_STAKE.md`:131-134); the exterior's G-Z8 (i) must fail. On F3, HAND-8's P-Z0, word `3` as a
-  multiplier at `3.141599`; G-Z8 (i) must fail.
+  the exterior (as `HAND9_STAKE.md`:131-134); the exterior's G-Z8 (i) must fail.
 - HAND-5's electron gates **G-W0 to G-W9** with their plants, at the rung's `lambda`.
 - The rung's survey amendment, committed alone before its integral: `g_f`, `delta_f`, the grid `N`, the balls and their
   point counts, and the count of calls (HAND-8's section 3 rule, read on the form at the rung).
@@ -257,8 +253,7 @@ here are the ones this list names, and every other keeps its frozen value):
 
 **The research lead's ruling, 2026-12-30:** "Yeah B1b just rule the obvious, we should be at the breakthrough point
 where the remainder is clearly forced". Every bar `DERIVED_BARS.md` derives is adopted here as derived. Nothing is set
-by hand. What it does not derive is a derivation owed, named below with what it needs. The frozen parents keep their
-own bars.
+by hand, and no bar is owed. The frozen parents keep their own bars.
 
 **Derived**, each by its rule and its inputs:
 
@@ -280,18 +275,11 @@ own bars.
 | G-IN1 | the rounding of both sides | `SPEC_HAND9_MASS_AMEND1.md` section 5 | |
 | G-SIGN | four signs, an exact match | section 2 | A12 |
 | G-IN0, G-M0, every replay | EXACT | | |
+| F3, and F5 above `0.9736` | no rung: `d_lambda d >= P_chi - N - P` | the run of `slope/`, `d(1)` of HAND-8 | 8 |
 | line C's `z_G` | the parent's amendment 1 | | |
 
-**Owed**, each a derivation, with what it needs and what waits on it:
-
-| number | what it needs | what waits |
-|---|---|---|
-| the F3 rungs | a bound `K >= |d_lambda d|` on F3 over `(0, 1]`, by the least half-gap; or a theorem that `d` rises on F3 over `(0, 1]` (`DERIVED_BARS.md` section 8) | B-F3, L-F3 and every line C on F3 |
-| the F5 rungs in `(0.9736, 1)` | the bound `K` on that interval of F5 (section 8 there) | L-F5's branches 3 to 5 |
-
-Each is derived in an amendment committed alone before the first rung that waits on it. The ball cut and the weight `P`
-of the draft at 69876cc7 are derived above and leave this table. G-Z0's least half-gap `0.05` is
-ruled out by the research lead on HAND-9 and is not used here.
+The ball cut and the weight `P` of the draft at 69876cc7 are derived above, and so are its F3 rungs and its rung above
+`0.9736`: none is needed. G-Z0's least half-gap `0.05` is ruled out by the research lead on HAND-9 and is not used here.
 
 **Left to the research lead:** with G-Z0's `0.05` gone, nothing caps a rung's price near a closing. What stops a rung
 whose survey's count of calls is beyond the machine is the lead's; this stake sets no number for it.
@@ -305,13 +293,12 @@ rung is two runs, the pass and its replay. Processor seconds from HAND-8's repla
 
 | form | one pass, seconds | a rung (pass and replay) |
 |---|---|---|
-| F3 | `544` to `654` | about `1,300` |
 | F5 | `2,418` to `2,472` | about `4,950` |
 
 A rung below `1` scales with its survey's grid, `(N / N_1)^3` against HAND-8's grid at `1`; each survey amendment prints
 its `N` and that product before its integral. The electron ran on the card for HAND-8; its processor seconds are
 measured at the first rung and printed in that rung's survey amendment. Line C: about one second a run
-(`read1/logs_a1/TIMES.txt`). A piece's rungs are counted in its record; the covering rule's count follows from `K`.
+(`read1/logs_a1/TIMES.txt`). A piece's rungs are counted in its record.
 
 ## 8. What each read banks
 
@@ -319,11 +306,11 @@ The parent's section 13, the seven things, for every rung and every line C stage
 every line of section 4 in one table, every number in a kept file under `conformance/unify/hand_ladder1_runs/` with a
 `SHA256SUMS`, the literal command, and the start and end of every run in ISO 8601.
 
-The regime of every number read: the beat of `beat_list()` from its own start; HAND-5's four-band carrier with F5's or
-F3's mass at strength `lambda` within the read (forms `13` and `12`); `d` at zero external momentum as HAND-6 reads it;
-`C_O = -1/(40 pi^2)`; light's axis mean (HAND-6 amendment 4); the electron by Route R at the readout `(3, 1.8, 0.8) mu`,
-levels 3 and 4 (HAND-5 amendment 3); `B = 6.367e-5` at light's share `3/16` and the last move's window; line C as the
-parent's section 13 states it.
+The regime of every number read: the beat of `beat_list()` from its own start; HAND-5's four-band carrier with F5's
+mass at strength `lambda` within the read (form `13`; the slope's bound takes F3's too, form `12`); `d` at zero
+external momentum as HAND-6 reads it; `C_O = -1/(40 pi^2)`; light's axis mean (HAND-6 amendment 4); the electron by
+Route R at the readout `(3, 1.8, 0.8) mu`, levels 3 and 4 (HAND-5 amendment 3); `B = 6.367e-5` at light's share `3/16`
+and the last move's window; line C as the parent's section 13 states it.
 
 misfits: M-SPINE-UNREAD, M-BOUND-HYPOTHESIS-UNMET, M-BAR-FROM-THE-READ, M-RETRODICTION-AS-PREDICTION,
 M-EXIT-DISCRIMINATOR, M-PLANT-OBS, M-PLANT-SECTOR, M-CONTROL-CANNOT-FAIL, M-LOOP-BLIND, M-VOLUME-SCALE, M-DEVICE-CLASS,
@@ -332,7 +319,7 @@ M-PROVENANCE-OVERREACH, M-STALE-INSTRUMENT, M-REFEREE-FIT-FORM, M-CHEAPER-THAN-I
 - M-SPINE-UNREAD: section 0; the stake reads the closings and `d`, and tests no theorem.
 - M-BOUND-HYPOTHESIS-UNMET: the rungs construct `zero_between`'s hypotheses: continuity by a closing-free bracket from
   section 3's table, opposite signs by rungs beyond `e` or by a closing's logarithm with section 2's sign.
-- M-BAR-FROM-THE-READ: every bar is derived or listed in section 6 as owed; none is set from a value of a read. `d'` and
+- M-BAR-FROM-THE-READ: every bar is derived (section 6); none is set from a value of a read. `d'` and
   `d''` of the rungs place later rungs, and the reading `0` is decided by `B`.
 - M-RETRODICTION-AS-PREDICTION: written with section 1 in view; those comparisons are sealed `after`.
 - M-EXIT-DISCRIMINATOR: each ladder records why it stopped: a MINUS, a rung reading `0`, a NO SIGN rung, STRADDLE, the

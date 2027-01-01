@@ -20,7 +20,7 @@ stake and no amendment; each section says what in each stake would change, and t
 | 5 | `0.01`, the located bracket | REPLACED BY A DERIVED RULE | a check rung at the interpolate reading `0` (`|r| + e <= B`) locates the zero; the curvature estimate `(8 |d'| w / |d''|)^(1/2)` (`0.011` on F0) places it; one end a closing: `D <= 2 w` (`3.86e-4` on F0) | L-F0, L-F5, L-F3, B1b's halving end |
 | 6 | `0.02` from a weight-0 closing | REPLACED BY A DERIVED RULE | no band: the node ball holds any half-gap above zero; the rung stays off `lambda_c`; a sign change across the closing is its own cell, STRADDLE | L-F0, L-F5: PART IN REACH loses the band and gains STRADDLE; B1b's rung rule |
 | 7 | `0.001`, line C's halving | REPLACED BY A DERIVED RULE | `2 w`, `3.86e-4` on F0 | never fired: read 1's three F0 stages all MINUS |
-| 8 | F3 rungs `0.9 ... 0.2`; the `0.99` rung | NOT DERIVABLE NOW | owed: a bound on `d_lambda d` on F3 and on `(0.9736, 1]` of F5, or a theorem that `d` rises on F3 | B-F3's NONE stays "on the ladder" |
+| 8 | F3 rungs `0.9 ... 0.2`; the `0.99` rung | DERIVED: no rung | `d_lambda d >= P_chi - N - P`, three one-sided integrals: `d` rises on F3 over `(0, 1]`, and `d <= -0.0869` above `0.9736` on F5 | B-F3 reads NONE; L-F3 has no line; no rung above `0.9736` on F5 |
 | A1 | the split `N_gamma <= b/3`, `e_f <= b/3` | NO PHYSICAL CONTENT | the total `e = N_gamma + balls + e_f <= B/2` | HAND-6/8/9, B1b |
 | A2 | TWO's `b` | REPLACED BY A DERIVED RULE | `|delta_plus - delta_minus| > 2B + e` | none read: amendment 4's axis mean |
 | A3 | RUNS' `b/3`; G-Z2 (iii)'s `b/10`; G-Z5's `b/30` | REPLACED BY A DERIVED RULE | RUNS at light's share of `e`; the two identities at the quadrature budget of one line, their residual being quadrature error and not rounding | identities green by `1e3` and more |
@@ -249,27 +249,82 @@ line C read again at the new `lambda*`. It resolves which member the walk takes 
 **What was seen.** Read 1 took line C at `0.946455`, `0.90`, `0.95` and `0.9457`, all MINUS (`Delta` from
 `+1.195e-4` to `+1.266e-4` against `2 z_G = 6.65e-12`). The stages agree; the halving does not fire on F0.
 
-## 8. The F3 rungs `0.9, 0.8, 0.6, 0.4, 0.2`, and the rung at `0.99`
+## 8. F3, and F5 above `0.9736`: the slope's bound, and no rung
 
-**What they are for.** On F3 no zero is forced (`no_closing`, `d(0+) = -infinity`, `d(1) = -0.0597`), and on F5's
-`(0.9736, 1]` none is (`w = -2.6667` at `0.9736`, `d(1) = -0.1151`). A zero needs a rung reading `+`.
+**What the rungs were for.** On F3 no zero is forced (`no_closing`, `d(0+) = -infinity`, `d(1) = -0.0597278`), and on
+F5's `(0.9736, 1]` none is (`-infinity` at `0.9736`, `d(1) = -0.1150757`). A zero needs a strength where `d >= 0`. Rungs at
+chosen strengths steer that outcome, for a `+` region narrower than their spacing is missed. So the question goes to the
+slope of `d`, which covers every strength between.
 
-**They steer an outcome.** B-F3 is FOUND or NONE ON THE LADDER by them: a `+` region narrower than the spacing is
-missed. So they are not schedule alone.
+**The bound.** Light's price is the zone's mean of one integrand. The walk's 24 symmetries carry the zone onto itself
+(DISC-03, `Paid4.beat_signed_symmetry`), so the integrand is taken as its mean over a mode's 24 images, and `D(k)` is that
+mean's slope in the strength. For a weight `0 <= chi <= 1` of any shape, `N` the zone's mean of `max(-D, 0)` and `P_chi` of
+`chi max(D, 0)`:
+`d_lambda delta_gamma >= P_chi - N`.
+The electron's price is one integral over a region the 24 carry onto itself, so `d_lambda delta_f <= P`, the integral of
+the positive part of its own `D`. Together
+`d_lambda d >= P_chi - N - P`.
+What rises outside the weight is never formed, so no price and no `d` at a strength below `1` is known from the run.
 
-**Not derivable now.** A ladder that covers `(a, 1]` with certainty needs a bound `K >= |d_lambda d|` there: from a rung
-reading `d_i < -e`, `d < 0` on `(lambda_i - (|d_i| - e)/K, lambda_i]`, and the next rung stands at that edge. The spine
-has no such bound. What closes it, either one:
-- a theorem bounding `d_lambda d` by the least half-gap on a closing-free interval (the integrand's `lambda`
-  derivative has one more power of the gap's inverse, and `d_lambda K_b = sum_s p_s prod_{t != s}(1 - lambda p_t)` is
-  closed form in `CompoundKeep`);
-- or a theorem that `d` rises on F3 over `(0, 1]` (it is `-infinity` at `0+` and `-0.0597` at `1`), which settles B-F3
-  as NONE with no rung.
-Near `0` the record gives the slope already: `D0 ~ -1.845477 ln(1/lambda)` (`HAND6_STAKE.md`:256), and light's
-`delta_gamma = D0 / 2` (`HAND6_STAKE.md`:77, per block and per frame), so `d_lambda d -> 0.9227 / lambda` with
-`delta_f` continuous at `0`. `CONE_COUNT.md`'s `L = -1.845477` is the coefficient in `D0`, before the halving that
-makes `delta`; `1.845 / lambda` is `d_lambda D0`. There the derived ladder is geometric in `lambda`. Until then B-F3's NONE ON THE LADDER states exactly what was read,
-its rungs named.
+**The weight.** `chi` is `1` to half of three gaps from a named slow place and falls to `0` at three gaps, the distance in
+the place's own metric (section 13's cones). On F3 the six places `+-(pi/3) e_a` carry it alone. On F5 five families do:
+`(pi, pi, pi)`, `(pi/3) e_a`, `(2 pi/3) e_a`, `(pi/2) eps` and `theta eps`, `eps` the four odd corners.
+
+**F3.** `N`, `P` and `P_chi` per unit of strength:
+
+| `lambda` | `N` | `P` | `P_chi` | `P_chi / (N + P)` |
+|---|---|---|---|---|
+| `1` | `0.00271` | `0.00105` | `0.03384` | `9.01` |
+| `0.9` | `0.00395` | `0.00242` | `0.04481` | `7.04` |
+| `0.8` | `0.00623` | `0.00439` | `0.06098` | `5.74` |
+| `0.7` | `0.01054` | `0.00711` | `0.08599` | `4.87` |
+| `0.6` | `0.01894` | `0.01056` | `0.12677` | `4.30` |
+| `0.5` | `0.03606` | `0.01486` | `0.19701` | `3.87` |
+| `0.4` | `0.07271` | `0.02070` | `0.32393` | `3.47` |
+| `0.3` | `0.15651` | `0.02918` | `0.57911` | `3.12` |
+| `0.25` | `0.23861` | `0.03486` | `0.80515` | `2.94` |
+| `0.2` | `0.38081` | `0.04286` | `1.18160` | `2.79` |
+| `0.15` | `0.64657` | `0.05103` | `1.86820` | `2.68` |
+| `0.1` | `1.22150` | `0.05491` | `3.41860` | `2.68` |
+| `0.06` | `2.38100` | `0.06272` | `6.77710` | `2.77` |
+| `0.03` | `5.18460` | `0.06570` | `15.29000` | `2.91` |
+| `0.01` | `16.06000` | `0.07739` | `49.32200` | `3.06` |
+| `0.003` | `52.60500` | `0.08054` | `166.24000` | `3.16` |
+| to `0`, each times `lambda` | `0.1623` | `0` | `0.4995` | `3.08` |
+
+The last row is the slow places' cones in closed form, with no kernel in it; the same cones give the whole of light's
+slope near `0` as `0.922738 / lambda`, the record's `0.922739` (`HAND6_STAKE.md`:256, `D0 ~ -1.845477 ln(1/lambda)`,
+halved for `delta_gamma`). Times `lambda`, `N + P` and `P_chi` each move one way down to `0.01`, and from there both
+stand within 3 % of their limits. Between every two neighbours the lesser `P_chi` stands at `2.20` times the greater `N
++ P` or more. So `d` rises on `(0, 1]` and `d(lambda) <= d(1) = -0.0597278`: on F3 light's price is under the
+electron's at every strength. B-F3 reads NONE.
+
+**F5 above its last closing.**
+
+| `lambda` | `N` | `P` | `P_chi` | `N + P - P_chi` |
+|---|---|---|---|---|
+| `1` | `5.4060` | `0.0105` | `4.8651` | `0.5514` |
+| `0.995` | `5.2533` | `0.0106` | `4.8899` | `0.3740` |
+| `0.99` | `5.1702` | `0.0106` | `5.0140` | `0.1668` |
+| `0.985` | `5.1519` | `0.0107` | `5.2828` | `-0.1202` |
+| `0.98` | `5.2519` | `0.0107` | `5.9961` | `-0.7335` |
+| `0.975` | `5.8127` | `0.0108` | `11.3890` | `-5.5655` |
+| `0.9737` | `7.3079` | `0.0108` | `119.8700` | `-112.5513` |
+
+Each integral taken a twentieth the wrong way, `d(lambda) <= d(1) + (1 - lambda) max(N + P - P_chi) <= -0.0869` on
+`(0.97362, 1]`. No zero stands there, and no rung is needed.
+
+**Checks** (`hand_ladder1_runs/slope/`; `slope_runs.sh` makes every output in order). The two kernels are HAND-9's with the
+strength placed inside each hop's keep: at the whole strength they give HAND-9's two certified kernels' bits at 1,400 of
+1,400 points, and below it the mass and both link vertices meet `CompoundKeep`'s closed forms. On answers the record holds:
+light's price on F0 from `0.90` to `0.95` comes within `0.12 %` of HAND-6's, on F5 less F3 at the whole strength within
+`0.10 %` of HAND-8's; the electron's within `0.02 %` and `0.20 %`. Plants: light's link loops left out are off by `36 %` and
+`6 %`, one axis of the electron's left out by `32 %`, the strength as a multiplier of the mass by `1.5`; and with the
+weight on no place neither reading stands. Finer passes and a plain grid move `N + P` and `P_chi` by `1.85 %` at most
+(`slope/finer.out`, `slope/finer_read.out`), inside the twentieth; the electron's part alone moves by `19.8 %` at
+`0.03`, where it is a hundredth of the sum and the run's value is the greater.
+
+**Standing.** Computed at 16 strengths on F3 and 7 on F5, in closed form at `0`; the signs carry no Lean proof.
 
 ## 9. Further bare numbers in the stakes and specs
 
@@ -540,7 +595,7 @@ Stated, not proved (no `sorry` written):
   `Real.exp` at these points; the numbers above are from double arithmetic.
 - **Interpolation.** For `d` twice differentiable on `[a, a + D]` with `|d''| <= M`, `|d'| >= s > 0` and a zero inside,
   the linear interpolate's root lies within `M D^2 / (8 s)` of it.
-- **Owed for section 8.** A bound on `d_lambda d` on F3 over a closing-free interval, or `d` increasing there.
+- **Section 8.** The signs of its three integrals are computed on the kernel and in closed form, not proved.
 
 The regime of every number here: the beat of `beat_list()`; HAND-5's four-band carrier on forms F0, F3, F5 and K9 at
 the strengths named; `d` at zero external momentum as HAND-6 reads it; light's share `3/16` at and above the breaking

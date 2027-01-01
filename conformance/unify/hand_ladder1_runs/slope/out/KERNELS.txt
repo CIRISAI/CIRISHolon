@@ -1,0 +1,2 @@
+2fd34aa0946bc6dfe8f1bdf24d666a9ea8d55080227062ab1b0bc67da4c85e91  slope_light.wasm
+350660a07c36a8620e034accff85f0929c7eafe955b27746a70f081d0f1619c9  slope_electron.wasm

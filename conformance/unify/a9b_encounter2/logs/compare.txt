@@ -1,0 +1,7 @@
+  residues identical at both primes: 940 of 940; doubles within 2 eps_3: 940 of 940; largest difference 8.882e-16 at D,3,PAIR,SET; rows only in run 2: 0
+  P-RUN (the residue of D,16,PAIR,SET at the first prime raised by 1): reported as differing: D,16,PAIR,SET
+G10 GREEN: 940 of 940 (named 940); plants convicted 2 of 2 (run1 against run2)
+  rows in the second's file: 940; not among the primary's: 0; largest difference 3.109e-15 at W,5,FREE,3 (2 eps_3 = 5.3291e-11)
+  rows the primary classes NONZERO with its double above 3 eps_3: 685; rows it classes Z2: 252
+  P-SI (D,16,PAIR,SET and W,0,FREE,1 of the second's offset by 20 eps_3): reported as differing: W,0,FREE,1 and D,16,PAIR,SET
+G5 GREEN: 940 of 940 (named 940); plants convicted 2 of 2 (run1 against second/rows.csv)

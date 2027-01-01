@@ -36,8 +36,9 @@ table of read angles `ϑ`, one table of strengths `g` and a table of whole-numbe
    (`agreeM_total`). One walker's own wave number is not kept (`copy_moves`); its class is.
 7. THE KINDS. The mean over the exchanges is a projector on each kind (`kindPart_kind`, `kindPart_of_kind`), it commutes
    with the walk (`walk_kindPart`) and with every question that the exchanges do not change (`kindPart_sector`). In the
-   signed kind at most twelve walkers of one charge word share a site, four of each of three copies
-   (`most_twelve_on_a_site`).
+   signed kind that counts a reader bit of each walker's own, which the walk keeps inside a beat, at most twelve walkers
+   of one charge word share a site, four of each of three copies (`most_twelve_on_a_site`). The kind that is kept from
+   beat to beat counts no reader bit, and its number is six (`CrewReader.most_six_of_a_charge_word`).
 8. THE OPERATOR OF THE SIX-COMPONENT FIELD IS ANOTHER. RCA-GAUGE-CONE-1's encounter carries a walker that is alone from
    copy to copy by `sin (π/96) cos (π/72)` (`six_moves_copy`). The rule does not, so that field's zero at `π/288` is not
    the walk's.

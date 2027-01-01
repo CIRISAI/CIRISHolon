@@ -1,10 +1,11 @@
 /-
-# The reader bit is part of a walker's mode
+# Inside a beat the reader bit is part of a walker's mode
 
 ENCOUNTER-1's walkers each carry a reader bit of their own (`Encounter.LR`). A9a's first question to the research lead
 (`conformance/unify/A9A_LOCAL_STATE_STAKE_2.md`, section 6, Q1) asks what "one to a mode" counts on such walkers: the
 mode with the walker's reader bit in it, its reading (a), or the mode with the bit left out, its reading (b). This file
-answers it for two walkers of the kind that an exchange multiplies by its sign, on ENCOUNTER-1's own read.
+answers it inside a beat, while the bits are there, for two walkers of the kind that an exchange multiplies by its sign,
+on ENCOUNTER-1's own read. `CrewReader.lean` answers it from one beat to the next, where the readers are read off.
 
 ## PROVED
 
@@ -29,13 +30,17 @@ answers it for two walkers of the kind that an exchange multiplies by its sign, 
 So with a reader bit of each walker's own, the cap of reading (b) is no sector of the walk: a read leaves it. Reading
 (b)'s count, at most two of one word on a site, is what the kind gives with the reader bit at the site
 (`LinkCrew.most_two_on_a_site`). Q1 is the question of the reader's place, and no choice beside it. By 6, of the two
-places `LinkCrew` counts, the walker's own and the site's, a reader turned at every hop has the walker's own.
+places `LinkCrew` counts, the walker's own and the site's, a reader turned at every hop has the walker's own. A third
+place is between the walkers, one reader for them all.
 
 ## WHAT THIS DOES NOT GIVE
 
 * That ENCOUNTER-1's read is the read's forced reader. 6 places a reader turned at every hop with the walker; whether
   the stake's read is that reader is its QA, the research lead's. With one bit at every site the count is reading
   (b)'s.
+* The end of a beat. There the readers are read off and fresh ones start. Two walkers of one word with a reader each
+  are then no longer of one kind, and with one reader between them they are (`CrewReader.two_alike_iff_as_one`). The
+  kind that is kept counts no reader bit, so its count is reading (b)'s (`CrewReader.most_two_of_a_word`).
 * The kind. Nothing here chooses between the sign and no sign.
 * A whole step of the beat. 3 is one read at one site; that the hop, the meeting and the read together leave reading
   (b)'s cap is not stated.

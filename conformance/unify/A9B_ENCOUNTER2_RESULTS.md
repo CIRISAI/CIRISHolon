@@ -2,18 +2,28 @@
 
 2027-01-01 (UTC). Stake `conformance/unify/A9B_ENCOUNTER2_STAKE.md`, frozen at
 `5d22fcacac061a99243611a17fa64018d0d5db25` (committed alone; `git diff 5d22fcac` on that file is empty). No amendment.
-Read by the session that wrote the stake and the primary instrument. No independent reader has read this file, so it
-carries no headline. Every number below is in a committed file named in the last section.
+Read by the session that wrote the stake and the primary instrument, then by an independent reader, whose ten
+corrections are in this text and whose sentence is the headline. Their read is `A9B_ENCOUNTER2_READ.md`. Every number
+below is in a committed file named in the last section; the ends of runs 1 and 2 and the time of the read are the file
+times of their logs on the run machine.
+
+**The headline, the independent reader's.** "Three walkers on a 3x3x3 periodic box, each with its own one-bit reader,
+run for one beat at meeting strength and read angle pi/60 and total momentum zero: two ways of extending the
+two-walker meeting rule to three on one cell give every one of the three reader bits a different state, from each of
+the 13 distinct starts computed. Which way is the walk's is owed as a run that reads both against a measured value."
+
+**Shorter:** "On a 3x3x3 box, after one beat from 13 starts, two rules for what three walkers do on one cell leave
+each walker's reader bit in different states."
 
 ## WHY THIS WORK, top down
 
 Study's Meta-Goal (numbered one there), "Promote sustainable adaptive coherence enabling diverse sentient beings to
 pursue flourishing". CIRISHolon's mission, "when two walkers meet and separate, how much of their shared history do we
-need to predict what happens next?" Study's study holon-unify, "Does one rule of the walk give the particles' masses and
-the strengths of the forces?" Milestone M2, whose paper IV must "derive the sectors, stationary state and observables
-from one encounter rule and reproduce the interacting return" (`GANTT.md:15`). Task A9b on the critical chain A9a, A9b,
-A10, A14. This read asks the mission's question at three: two things that meet fix their rule, a third at the same place
-does not, and the two ways to read the rule there are set side by side.
+need to predict what happens next?" Study's study holon-unify, "Does one rule of the walk give the particles' masses
+and the strengths of the forces?" Milestone M2, whose paper IV must "derive the sectors, stationary state and
+observables from one encounter rule and reproduce the interacting return" (`GANTT.md:15`). Task A9b on the critical
+chain A9a, A9b, A10, A14. This read asks the mission's question at three: the rule for two at one place does not fix
+what three at one place do, and the two ways to read it there are set side by side.
 
 ## The block
 
@@ -73,8 +83,9 @@ is the largest value that `D` takes.
 **All 580 values the six rules read are NONZERO**, each at both primes. Each answer holds at 20 of 20 inputs.
 
 **The twenty inputs hold thirteen different starts.** Inputs 4 and 17 are input 1 with the walkers relabelled, 8 is 2,
-12 is 3, 9 is 6, 13 is 7 and 14 is 11. Their values agree exactly, 374 of 374 residues at both primes. So "20 of 20
-inputs" below is 13 of 13 different starts. The stake does not say this, and it changes no answer.
+12 is 3, 9 is 6, 13 is 7 and 14 is 11. Their values agree exactly at both primes, on 203 of 203 rows that the rules
+read (`logs/same_starts.txt`). So "20 of 20 inputs" below is 13 of 13 different starts. The stake does not say this,
+and it changes no answer.
 
 ### TRIPLE-DIFF: READINGS-DIFFER
 
@@ -83,8 +94,8 @@ inputs" below is 13 of 13 different starts. The stake does not say this, and it 
 | D(PAIR, SET) | 20 of 20 | `1.399922662e-3` in `[1.399922635e-3, 1.399922688e-3]`, input 9 | `4.804227532e-4`, input 19 |
 
 The stake says what this is worth: two different unitaries on these starts differ by form. What carries information is
-the size. Both states have norm one, so `|<PAIR|SET>|^2 = 1 - D/2`: after one beat the two readings' states overlap by
-`0.999300` where they differ most and `0.999760` where they differ least.
+the size. Both states have norm one, so `|<PAIR|SET>|^2 = 1 - D/2`: after one beat the squared overlap of the two
+readings' states is `0.999300` where they differ most and `0.999760` where they differ least.
 
 ### TRIPLE-SEEN: SEEN-BY-ONE
 
@@ -94,7 +105,9 @@ the size. Both states have norm one, so `|<PAIR|SET>|^2 = 1 - D/2`: after one be
 | P_ij(PAIR, SET), a pair with their readers | 60 of 60 | `6.462736937e-5` in `[6.462734273e-5, 6.462739602e-5]`, input 6, walkers 2 and 3 | `7.522568211e-6`, input 15, walkers 1 and 2 |
 | D(PAIR, SET), all three | 20 of 20 | `1.399922662e-3` in `[1.399922635e-3, 1.399922688e-3]`, input 9 | `4.804227532e-4`, input 19 |
 
-One walker with its reader tells the two readings apart, whichever walker is kept and at every input.
+The state of one walker with its reader differs between the readings, for every walker at every input. The squared
+differences run from `2.4e-8` to `3.5e-6`. RECORD-SEEN below already gives this answer and TRIPLE-DIFF's: where a part
+differs, every larger part that holds it differs. The three rules are one finding, read at four sizes.
 
 ### READERS-THREE-PAIR: JOINED-ACROSS-EVERY-CUT
 
@@ -110,8 +123,10 @@ One walker with its reader tells the two readings apart, whichever walker is kep
 | K(SET) | 20 of 20 | `9.918000027e-5` in `[9.917997363e-5, 9.918002692e-5]`, input 10 | `5.122932625e-8`, input 19 |
 | B_k(SET) | 60 of 60 | `6.568853121e-5` in `[6.568850457e-5, 6.568855786e-5]`, input 10, bit 1 cut off | `3.413835841e-8`, input 19, bit 1 cut off |
 
-Under either reading the three readers hold one joint record after one beat, and no bit of it can be cut off as a
-factor.
+Under either reading, at every input, the state of the three reader bits is not a product across any of its three
+cuts. This compares nothing at three. It reads no entanglement and no term of all three. With the meeting at three
+taken out and the meetings of two kept, the same answer stands at 20 of 20 inputs (`a9b_encounter2/after/none3.txt`,
+run after the read), so it comes from the meetings of two.
 
 ### RECORD-SEEN: RECORD-DIFFERS-IN-ONE
 
@@ -121,9 +136,9 @@ factor.
 | R2_ij(PAIR, SET), two bits | 60 of 60 | `3.090163512e-7` in `[3.089897058e-7, 3.090429965e-7]`, input 9, bits 1 and 2 | `8.478095102e-11`, input 19, bits 1 and 2 |
 | R3(PAIR, SET), three bits | 20 of 20 | `2.812704945e-7` in `[2.812438492e-7, 2.812971399e-7]`, input 9 | `1.608171664e-10`, input 19 |
 
-One reader bit alone holds the difference. At input 19 the three values of `R1` lie below `3 eps_3 = 7.99e-11` and
-rest on their residues alone (`R1,19,1`, `R1,19,2`, `R1,19,3`). The other 57 lie above it, so the answer does not rest
-on those three.
+One reader bit alone already differs. At input 19 the three values of `R1` lie below `3 eps_3 = 7.99e-11` and rest on
+their residues alone (`R1,19,1`, `R1,19,2`, `R1,19,3`). The other 57 lie above it, so the answer does not rest on
+those three.
 
 ### SET-SIGN: SIGN-SEEN-BY-ONE
 
@@ -133,7 +148,8 @@ on those three.
 | P_ij(SET, SETM), a pair | 60 of 60 | `3.160836231e-5` in `[3.160833567e-5, 3.160838896e-5]`, input 0, walkers 1 and 3 | `4.478761399e-6`, input 19, walkers 1 and 2 |
 | D(SET, SETM), all three | 20 of 20 | `1.011164294e-3` in `[1.011164268e-3, 1.011164321e-3]`, input 0 | `4.288644284e-4`, input 16 |
 
-Under the set's reading one walker with its reader tells the angle from the angle reversed.
+Under the set's reading, the state of one walker with its reader differs when the angle of the meeting at three alone is
+reversed. The meetings of two keep their angle in both maps.
 
 **Seen before the freeze.** Nothing of three walkers on the box. The six expectations were the session's forecasts from
 the operators' form (stake, section 10), and all six are met. None was the research lead's.
@@ -174,8 +190,8 @@ The three relational misfits (`conformance/gravity/MISFITS.md`), answered for th
 
 - **M-LONE-READ-FOR-A-JOINT.** The thing read is three walkers and their three readers together, as one pure state. The
   one walker's values are marginals of it, and each is reported beside the pair's and the three's.
-- **M-READER-LEFT-OUT.** One reader bit for each walker, kept across the fifteen hops. Nothing is traced before a
-  quantity is formed.
+- **M-READER-LEFT-OUT.** One reader bit for each walker, kept across the fifteen hops. Nothing is traced before the
+  beat's end, and each reduced state is formed from the whole state.
 - **M-JOINT-NOT-MEASURED.** The three bits' record is read whole, across each of its three cuts, and the two readings'
   records are compared at one bit, two bits and three.
 
@@ -183,8 +199,9 @@ The three relational misfits (`conformance/gravity/MISFITS.md`), answered for th
 
 QC asks which reading holds at three. The stake's section 12 names three things that read it, and none decides it.
 
-1. **TRIPLE-SEEN, now read.** On this box one walker with its reader is enough to tell the two readings apart, and by
-   RECORD-SEEN one reader bit alone is. Neither says which is the rule, and neither is carried to the kernel.
+1. **TRIPLE-SEEN, now read.** On this box the state of one walker with its reader differs between the two readings, and
+   by RECORD-SEEN so does the state of one reader bit alone. Neither says which is the rule, and neither is carried to
+   the kernel.
 2. **The row named there, a closed set's mass beyond first order.** Its instrument has been looked at since. In
    WORD-COST-4 "the modes stay uncoupled, as everywhere in the record" (`WORD_COST4_STAKE.md`, section 1), so no two
    things meet in it, and no three. As it stands it does not read the two readings, and a run that does is owed.
@@ -192,9 +209,11 @@ QC asks which reading holds at three. The stake's section 12 names three things 
    the stake, and no rule here used it (`lean/CIRISHolon/CrewCPT.lean`, commit 108f1fa4). The walk's CPT map, which
    keeps the travel and every read, keeps the pairs' meeting at every number of walkers (`rule_kept`). At three on a
    site it keeps an alike rule of phases exactly when that rule is the pairs' meeting at one strength, times one phase
-   of the count (`three_forced`). The set's meeting at three is kept only where the sine of its angle is zero
-   (`set_kept_iff`), or with an angle that changes sign when the charges are reversed, for or against which nothing is
-   proved. SETM is that reversed angle, and SET-SIGN says that one walker tells it apart.
+   of the count (`three_forced`). The set's meeting of an odd number on one site is kept only where the sine of its
+   angle is zero (`set_kept_iff`). The rule that answers it is the set's with its angle reversed (`set_answer_odd`):
+   so it is kept with an angle that changes sign when the charges are reversed, and nothing is proved for or against
+   such an angle. SETM has the reversed angle at three. SET-SIGN compares SET with SETM on the same starts, and is no
+   run of matter against antimatter.
 
 ## Surprises (section 9), and what is next
 
@@ -241,6 +260,13 @@ with its exchange term. QA, QB and QC stay with the research lead.
 | `a9b_encounter2/DECIDED.md` | `3d88d5f93f7c1c31e20668ac0b8e5f5758c8aa52560505e05b6c45ccd5c4372f` |
 | `a9b_encounter2/GATES.md` | `8889759418cb98b222ad3e62a8e9c4807ede69942885c8a4cfb577ad08a62a2d` |
 | `a9b_encounter2/SECOND_READINGS.md` | `c4a83db288d2f9e02c45fd2f8f6f04951e998da089d6e75658beb729efd63bef` |
+| `a9b_encounter2/same_starts.mjs` | `21407a615a89ac999af8a028bc1ef863bbf1590c179006933f057342ef21b3fe` |
+| `a9b_encounter2/logs/same_starts.txt` | `c605ef45c794675b1a8b4b072f2d42c17d53bf61cc9968fa088e2afe82e01484` |
+| `a9b_encounter2/after/none3.mjs` | `7eac9070db2cbf0c33da4d259c2922472939e612df2b85d439ea480da2d42ee9` |
+| `a9b_encounter2/after/none3.txt` | `0d6ed22ba1396d204ddd5383cd9c274be48c7130c5ebe7febc5800eab6481a90` |
+| `a9b_encounter2/after/cuts.mjs` | `61cf2e9f5f203e80b9500a7aad6f4b452a85d1b582f5635a13c426b72c805b9e` |
+| `a9b_encounter2/after/cuts.txt` | `7524ecc65936b9953b0fce34f1a47322f0e4f4cb8e9b0b3316daca268188039a` |
+| `a9b_encounter2/independent/third_simulation.txt` | `cc59993b15120ac71f5fd54556dd6f0299789fc463343204a4014bd6189e40a2` |
 
 Taken as generated, not re-checked: the blind author's own statement of what it opened, its self-test and its second
 construction (`a9b_encounter2/second/`); A9b-1's committed rows, which C-TWO ties to.

@@ -1,0 +1,4 @@
+rows that name neither SET nor a record difference: 360 of 360 equal to run 1's at both primes
+K, no meeting at three: 20 of 20 nonzero at both primes; its size over SET's 0.921 to 1.082, over PAIR's 0.924 to 1.043
+B, no meeting at three: 60 of 60 nonzero at both primes; its size over SET's 0.891 to 1.091, over PAIR's 0.887 to 1.032
+inputs where B_1, B_2 and B_3 are all nonzero: 20 of 20

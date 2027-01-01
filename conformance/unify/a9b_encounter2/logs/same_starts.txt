@@ -1,0 +1,9 @@
+input 4 is input 1 with walkers 1,2,3 taken as 2,1,3: 29 of 29 rows equal at both primes
+input 8 is input 2 with walkers 1,2,3 taken as 2,1,3: 29 of 29 rows equal at both primes
+input 9 is input 6 with walkers 1,2,3 taken as 2,1,3: 29 of 29 rows equal at both primes
+input 12 is input 3 with walkers 1,2,3 taken as 2,1,3: 29 of 29 rows equal at both primes
+input 13 is input 7 with walkers 1,2,3 taken as 2,1,3: 29 of 29 rows equal at both primes
+input 14 is input 11 with walkers 1,2,3 taken as 2,1,3: 29 of 29 rows equal at both primes
+input 17 is input 1 with walkers 1,2,3 taken as 1,3,2: 29 of 29 rows equal at both primes
+different starts: 13 of 20 (0, 1, 2, 3, 5, 6, 7, 10, 11, 15, 16, 18, 19)
+rows the rules read: 580; compared with their copies: 203 of 203 equal at both primes

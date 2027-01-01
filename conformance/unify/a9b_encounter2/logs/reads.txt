@@ -1,0 +1,109 @@
+A9b-2 ENCOUNTER-2, the rules read, total momentum (0,0,0)
+gates on disk: G1 GREEN, G2 GREEN, G3 GREEN, G4 GREEN, G5 GREEN, G6 GREEN, G7 GREEN, G8 GREEN, G9 GREEN, G10 GREEN; the caller's word: GATES_GREEN
+
+CONTROLS (section 5)
+  C-FREE: 80 values, holds at every one; largest |double| 9.215e-15 at W,5,FREE,3 (bar 2.6645e-11)
+  C-TWO: 77 values, holds at every one; largest |double| 8.660e-15 at W,0,TWO12,3 (bar 2.6645e-11)
+  C-ORDER: 40 values, holds at every one; largest |double| 4.441e-16 at D,8,PAIR,ORDB (bar 2.6645e-11)
+  C-REVERSE: 40 values, holds at every one; largest |double| 0.000e+0 at D,0,PAIR,REVP (bar 2.6645e-11)
+  C-ALIKE: 32 values, holds at every one; largest |double| 8.882e-16 at T,10,PAIR,23 (bar 2.6645e-11)
+  269 of 269 hold
+
+TRIPLE-DIFF
+  D3: NONZERO; 20 members: 20 NONZERO, 0 Z2, 0 undecided
+     largest 1.399922661611e-3 at D,9,PAIR,SET, interval [1.399922634966e-3, 1.399922688256e-3], residues 15610468 and 28001012
+     smallest NONZERO 4.804227532240e-4 at D,19,PAIR,SET, residues 20057549 and 5621167
+  ANSWER TRIPLE-DIFF: READINGS-DIFFER; holds at 20 of 20 inputs taken alone
+  forecast READINGS-DIFFER: met
+
+TRIPLE-SEEN
+  S: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 3.531250670287e-6 at S,5,PAIR,SET,3, interval [3.531224024934e-6, 3.531277315639e-6], residues 32693997 and 13044079
+     smallest NONZERO 2.369926189488e-8 at S,14,PAIR,SET,2, residues 5548370 and 7705968
+  P: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 6.462736937474e-5 at P,6,PAIR,SET,23, interval [6.462734272938e-5, 6.462739602009e-5], residues 31155994 and 14767981
+     smallest NONZERO 7.522568210572e-6 at P,15,PAIR,SET,12, residues 4301957 and 15189009
+  D3: NONZERO; 20 members: 20 NONZERO, 0 Z2, 0 undecided
+     largest 1.399922661611e-3 at D,9,PAIR,SET, interval [1.399922634966e-3, 1.399922688256e-3], residues 15610468 and 28001012
+     smallest NONZERO 4.804227532240e-4 at D,19,PAIR,SET, residues 20057549 and 5621167
+  lines that cannot happen: 0 found in 500 looked at
+  ANSWER TRIPLE-SEEN: SEEN-BY-ONE; holds at 20 of 20 inputs taken alone
+  forecast SEEN-BY-ONE: met
+
+READERS-THREE-PAIR
+  K: NONZERO; 20 members: 20 NONZERO, 0 Z2, 0 undecided
+     largest 1.060057219415e-4 at K,10,PAIR, interval [1.060056952962e-4, 1.060057485869e-4], residues 17676181 and 19922588
+     smallest NONZERO 5.502356195207e-8 at K,19,PAIR, residues 23118328 and 9879913
+  B: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 7.018435082220e-5 at B,10,PAIR,2, interval [7.018432417685e-5, 7.018437746756e-5], residues 10775005 and 28201729
+     smallest NONZERO 3.667102904899e-8 at B,19,PAIR,1, residues 18013905 and 20434620
+  lines that cannot happen: 0 found in 40 looked at
+  ANSWER READERS-THREE-PAIR: JOINED-ACROSS-EVERY-CUT; holds at 20 of 20 inputs taken alone
+  forecast JOINED-ACROSS-EVERY-CUT: met
+
+READERS-THREE-SET
+  K: NONZERO; 20 members: 20 NONZERO, 0 Z2, 0 undecided
+     largest 9.918000027100e-5 at K,10,SET, interval [9.917997362565e-5, 9.918002691636e-5], residues 3903698 and 6876421
+     smallest NONZERO 5.122932624748e-8 at K,19,SET, residues 12978511 and 28486396
+  B: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 6.568853121140e-5 at B,10,SET,1, interval [6.568850456605e-5, 6.568855785675e-5], residues 8055195 and 8622251
+     smallest NONZERO 3.413835841085e-8 at B,19,SET,1, residues 19829069 and 27525923
+  lines that cannot happen: 0 found in 40 looked at
+  ANSWER READERS-THREE-SET: JOINED-ACROSS-EVERY-CUT; holds at 20 of 20 inputs taken alone
+  forecast JOINED-ACROSS-EVERY-CUT: met
+
+RECORD-SEEN
+  R1: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 2.171845440588e-7 at R1,7,2, interval [2.171578987062e-7, 2.172111894114e-7], residues 26713668 and 28133287
+     smallest NONZERO 3.171814177532e-11 at R1,19,1, residues 3172188 and 5507105
+     resting on their residues alone (double below 3 eps_3): 3: R1,19,1; R1,19,2; R1,19,3
+  R2: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 3.090163511597e-7 at R2,9,12, interval [3.089897058071e-7, 3.090429965123e-7], residues 19176032 and 15247328
+     smallest NONZERO 8.478095101550e-11 at R2,19,12, residues 4755284 and 32848420
+  R3: NONZERO; 20 members: 20 NONZERO, 0 Z2, 0 undecided
+     largest 2.812704945284e-7 at R3,9, interval [2.812438491758e-7, 2.812971398810e-7], residues 21580008 and 19170386
+     smallest NONZERO 1.608171664313e-10 at R3,19, residues 20091261 and 14703714
+  lines that cannot happen: 0 found in 500 looked at
+  ANSWER RECORD-SEEN: RECORD-DIFFERS-IN-ONE; holds at 20 of 20 inputs taken alone
+  forecast RECORD-DIFFERS-IN-ONE: met
+
+SET-SIGN
+  Spm: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 1.182269846038e-6 at S,5,SET,SETM,3, interval [1.182243200686e-6, 1.182296491391e-6], residues 23366380 and 2123127
+     smallest NONZERO 2.747631869628e-8 at S,16,SET,SETM,1, residues 18656568 and 7223634
+  Ppm: NONZERO; 60 members: 60 NONZERO, 0 Z2, 0 undecided
+     largest 3.160836231264e-5 at P,0,SET,SETM,13, interval [3.160833566729e-5, 3.160838895799e-5], residues 16519785 and 23501977
+     smallest NONZERO 4.478761399307e-6 at P,19,SET,SETM,12, residues 3743184 and 25403243
+  Dpm: NONZERO; 20 members: 20 NONZERO, 0 Z2, 0 undecided
+     largest 1.011164294170e-3 at D,0,SET,SETM, interval [1.011164267525e-3, 1.011164320815e-3], residues 8603978 and 30116287
+     smallest NONZERO 4.288644283810e-4 at D,16,SET,SETM, residues 24178806 and 28263989
+  lines that cannot happen: 0 found in 180 looked at
+  ANSWER SET-SIGN: SIGN-SEEN-BY-ONE; holds at 20 of 20 inputs taken alone
+  forecast SIGN-SEEN-BY-ONE: met
+
+SIZES AT EACH INPUT (doubles; read by no answer beyond the rules above)
+  input  D(PAIR,SET)        max S_i           max P_ij          R3(PAIR,SET)      K(PAIR)           K(SET)            D(SET,SETM)
+      0  6.87754508e-4     1.71720314e-6     3.78480911e-5     1.06429995e-7     2.47671699e-6     2.53466686e-6     1.01116429e-3     
+      1  5.34067421e-4     9.90646277e-7     2.56784337e-5     1.45982530e-8     1.77605435e-6     1.64812378e-6     7.56469183e-4     
+      2  6.04275861e-4     1.71752170e-7     1.61382293e-5     5.33219563e-8     1.00872293e-5     9.12963849e-6     6.69249302e-4     
+      3  6.77468449e-4     4.34717465e-7     2.33175273e-5     4.45485621e-8     9.25836315e-6     8.64352371e-6     7.59828886e-4     
+      4  5.34067421e-4     9.90646277e-7     2.56784337e-5     1.45982530e-8     1.77605435e-6     1.64812378e-6     7.56469183e-4     
+      5  9.94033837e-4     3.53125067e-6     4.89138929e-5     6.04661399e-8     1.81929869e-6     1.86080790e-6     7.54384722e-4     
+      6  1.39992266e-3     2.28878587e-6     6.46273694e-5     2.81270495e-7     1.28307862e-5     1.09573172e-5     7.67482187e-4     
+      7  1.16683344e-3     1.99139212e-6     5.65745557e-5     2.60615611e-7     1.29541656e-5     1.13558489e-5     6.61474227e-4     
+      8  6.04275861e-4     1.71752170e-7     1.61382293e-5     5.33219563e-8     1.00872293e-5     9.12963849e-6     6.69249302e-4     
+      9  1.39992266e-3     2.28878587e-6     6.46273694e-5     2.81270495e-7     1.28307862e-5     1.09573172e-5     7.67482187e-4     
+     10  9.10496631e-4     4.44018691e-7     2.09813829e-5     2.10931842e-7     1.06005722e-4     9.91800003e-5     8.79504573e-4     
+     11  7.66444479e-4     2.99532936e-7     1.32496762e-5     1.15257476e-7     3.76646450e-5     3.42827426e-5     6.49642079e-4     
+     12  6.77468449e-4     4.34717465e-7     2.33175273e-5     4.45485621e-8     9.25836315e-6     8.64352371e-6     7.59828886e-4     
+     13  1.16683344e-3     1.99139212e-6     5.65745557e-5     2.60615611e-7     1.29541656e-5     1.13558489e-5     6.61474227e-4     
+     14  7.66444479e-4     2.99532936e-7     1.32496762e-5     1.15257476e-7     3.76646450e-5     3.42827426e-5     6.49642079e-4     
+     15  6.39631539e-4     8.01306825e-8     8.50499946e-6     4.67859996e-8     3.43845437e-5     3.24852083e-5     6.10721799e-4     
+     16  5.51005396e-4     1.37160954e-7     1.36939969e-5     9.57572396e-9     3.66128438e-7     3.33208686e-7     4.28864428e-4     
+     17  5.34067421e-4     9.90646277e-7     2.56784337e-5     1.45982530e-8     1.77605435e-6     1.64812378e-6     7.56469183e-4     
+     18  4.90989483e-4     5.41329481e-7     1.44830458e-5     1.03007679e-8     6.67074426e-6     6.46645599e-6     6.05489279e-4     
+     19  4.80422753e-4     2.11951775e-7     1.47408945e-5     1.60817166e-10    5.50235620e-8     5.12293262e-8     4.48495005e-4     
+
+undecided among all 940 rows: 0
+SURPRISES (section 9): none
+ANSWERS: TRIPLE-DIFF READINGS-DIFFER (20 of 20 inputs); TRIPLE-SEEN SEEN-BY-ONE (20 of 20 inputs); READERS-THREE-PAIR JOINED-ACROSS-EVERY-CUT (20 of 20 inputs); READERS-THREE-SET JOINED-ACROSS-EVERY-CUT (20 of 20 inputs); RECORD-SEEN RECORD-DIFFERS-IN-ONE (20 of 20 inputs); SET-SIGN SIGN-SEEN-BY-ONE (20 of 20 inputs)

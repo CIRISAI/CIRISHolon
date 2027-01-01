@@ -463,7 +463,7 @@ The sources are opened in
 - **92. Likelihoods against the baselines.** Deliverable: for each numerical prediction the likelihood of the measured
   value under the frame and under the Standard Model with the standard cosmology, with the parameter choices and the
   configurations rejected along the way counted.
-- **128. The price's closed form (PRICE-FORM-1, PRICE-FORM-2 and PRICE-FORM-3).** The frame's price `0.0205` is computed and the same
+- **128. The price's integral (PRICE-FORM-1, PRICE-FORM-2 and PRICE-FORM-3).** The frame's price `0.0205` is computed and the same
   on three axes; a closed form, `16 pi^2 X_F = (2^5 / 3^2) ln 3 - 2/3`, `X_F = 0.0205144`, was the hypothesis under test
   (ruled 2026-12-07 after paper 4's blind review). PRICE-FORM-1 is read (2026-12-07, `PRICE_FORM1_RESULTS.md`, branch
   `unify/price-form1-run`): levels 5 and 6 on the GPU kernel's native layout, every gate green; the coefficient reads
@@ -485,15 +485,21 @@ The sources are opened in
   ratio keeps the frozen grid's read at NOT-PINNED, so deciding `32/9` at `1e-6` takes a new staked design: the split
   cells first, then the leading term subtracted at the face points. PRICE-FORM-2's kernel is certified as
   WebAssembly on the CPU (2026-12-30, amendment 3, branch `claude/price-form2-cpu`), and its owed P cells are run
-  there, the queue pushing after each cell: W10_18 and C12 are run, C15, C18, C21 and the two split cells are left,
-  and its read waits on them and on the ruling on plant P5's second clause.
+  there, the queue pushing after each cell: W10_18, C12 and C15 are run, the two split cells follow them, C18
+  and C21 are left, and its read waits on those two. Plant P5's second clause is struck (amendment 4, ruled by the
+  research lead 2027-01-01).
   **PRICE-FORM-3 is read (2026-12-31, `PRICE_FORM3_RESULTS.md`, branch `claude/price-form3`, `954520ed`; stake
   frozen at `7e8293c9`, read before the split cells on the research lead's word):** the same integral on the
   certified kernel with the stencil's step and the node count each taken to its limit, ten cells, `30,363,648`
   points bit-equal to the referee, every gate green, 19 of 19 plants. Branch **NOT-32/9**: the coefficient reads
   `3.555535723` with error `2.34e-8`, which is `1.98323e-5` under `32/9`, `848` times the error. The price is
   `0.0205143010`. The research lead ruled on 2026-12-31 that the hypothesis is not met on the frame's own cut
-  (`PRICE_FORM3_RULING_2026-12-31.md`). Owed: the closed form of that coefficient.
+  (`PRICE_FORM3_RULING_2026-12-31.md`), and that the walk gives the price with nothing taken in, as this one
+  integral (`PRICE_EDGE_RULING_2026-12-31.md`; the long value and the search for a formula,
+  `PRICE_VALUE_NOTE_2026-12-31.md`). Left on the campaign: PRICE-FORM-2's own value and error on its grid, with the
+  setting of the point rule that carries the slow approach; its controls d6, d7 and d9, `12,683,907,072` points,
+  none run, which read whether the finer cuts sit on simple fractions; the band's exact leading form at a face
+  point, integrated in closed form (the stake's ruling 4); `R_IN` as a setting (its ruling 3).
 - **129. The keystone: three copies and one read (KEYSTONE-1).** Two runs read together. THREE-FAMILIES-1 is read:
   every staked count holds and the outcome is T, 27 identical cosets; the screw is colour, no second threefold
   exists with a constant matrix, and the three-times-finer walk holds three identical copies with the same charges.

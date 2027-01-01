@@ -410,7 +410,7 @@ the world. -/
     2,048. No frame can be written with fewer than five small steps. The price of
     light's speed in our world, `0.0205143`, is computed on the kernel, the same on
     three axes (PRICE-FORM-3);
-    its closed form is a derivation owed
+    the walk gives it as one integral over light's first band
     (campaign 128).
     Proofs: `StraightLine.step12_cuts_one_walk`, `step12_five_is_least`.
     Credit: the problem and its size, Collins, Perez, Sudarsky, Urrutia and

@@ -1,0 +1,12 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== L-series, levels built from 2 and 3: 60 constants, bases of 4 to 4, 10 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 4: 4876350 searched, smallest Q 0.02245, N^(-1/K) = 0.0460;  counts [820174, 10787, 334, 11, 0, 0, 0, 0, 0, 0]
+   S = 0.0278  Q = 0.0224   I pi^-2 sqrt3 with ["ln2", "L(chi_-4,4)", "zeta(5)", "L(f3_27_-3_1,3)"]   [-4422, 1524, -5639, 296, -533]   residual 3.6 e-24
+   S = 0.299  Q = 0.0361   I pi^-3 with ["1", "L(chi_-3,4)", "L(f3_24_-24_2,2)", "L(f3_24_-24_2,3)"]   [-9070, 654, -5153, 7564, -4412]   residual 8.2 e-24
+   S = 0.589  Q = 0.0413   I pi^-2 sqrt3 with ["pi^2", "L(E108,2)", "L(f3_8_-8_1,2)", "L(f3_36_-4_2,3)"]   [5228, 1641, -10386, 5800, -3178]   residual 9.9 e-24
+   S = 0.776  Q = 0.0437   I pi^-4 with ["ln2", "L(chi_-4,4)", "L(E24,2)", "L(E36,3)"]   [-9858, -5630, -3697, 9454, -1026]   residual 1.1 e-23
+   S = 0.874  Q = 0.0447   I pi^-4 with ["L(chi_-7,2)", "zeta(5)", "L(chi_12,3)", "L(f3_24_-24_2,2)"]   [-11239, -9175, -6836, 8558, 10195]   residual 2.0 e-24
+   S = 0.953  Q = 0.0455   I pi^-2 with ["zeta(5)", "L(E36,2)", "L(E48,2)", "L(E64,2)"]   [-7441, -6563, -7001, 1535, 7038]   residual 1.1 e-23
+   S = 0.972  Q = 0.0457   I pi^-3 sqrt3 with ["L(chi_-8,4)", "L(E24,3)", "L(E144,3)", "L(f3_48_-3_1,2)"]   [-3037, 3927, -11479, -45, 4657]   residual 7.8 e-24
+   S = 1.02  Q = 0.0462   I pi^-2 with ["L(chi_12,3)", "L(E27,3)", "L(E36,2)", "L(f3_16_-4_1,3)"]   [3419, 5888, 11598, -6459, -9187]   residual 8.6 e-24

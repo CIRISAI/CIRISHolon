@@ -1,0 +1,14 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== NOT the integral (shifted by 1.37e-9): L-series, full pool: 128 constants, bases of 1 to 3, 24 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 3072 searched, smallest Q 0.02333, N^(-1/K) = 0.0180;  counts [558, 92, 21, 5, 0, 0, 0, 0, 0, 0]
+   bases of 2: 195072 searched, smallest Q 0.008169, N^(-1/K) = 0.0172;  counts [33241, 2573, 336, 33, 2, 1, 0, 0, 0, 0]
+   bases of 3: 8193024 searched, smallest Q 0.01512, N^(-1/K) = 0.0187;  counts [1234379, 38997, 2504, 155, 6, 0, 0, 0, 0, 0]
+   S = 0.106  Q = 0.00817   I pi^-1 sqrt6 with ["L(chi_24,3)", "L(f4_8_1,3)"]   [-2794749, -6200023, -8169404]   residual 1.6 e-21
+   S = 0.428  Q = 0.0151   I pi^-2 sqrt3 with ["L(chi_-3,2)", "L(f3_24_-24_1,2)", "L(f3_48_-3_1,3)"]   [43707, -38008, -444, 69821]   residual 8.5 e-23
+   S = 0.618  Q = 0.0166   I pi^-3 with ["L(E20,3)", "L(f4_7_1,3)", "L(f4_16_1,3)"]   [-93199, -3906, 84342, -76229]   residual 7.1 e-23
+   S = 0.674  Q = 0.0169   I pi^-2 sqrt3 with ["L(chi_-8,4)", "L(E48,3)", "L(E1728,3)"]   [-40356, -41461, -45318, 44672]   residual 9.5 e-23
+   S = 0.747  Q = 0.0174   I pi^-2 sqrt2 with ["L(E19,2)", "L(f4_13_1,3)", "L(f4_27_1,3)"]   [-97722, 59101, -20737, -87112]   residual 3.4 e-23
+   S = 1.04  Q = 0.0189   I pi^-3 sqrt3 with ["L(f3_20_-20_1,2)", "L(f4_16_1,3)", "L(f4_32_2,3)"]   [-106125, 68397, 6836, -104418]   residual 9.0 e-23
+   S = 1.22  Q = 0.0184   I pi^-4 with ["L(E11,3)", "L(f4_12_1,2)"]   [-6215511, -18443718, 14438057]   residual 1.4 e-20
+   S = 1.31  Q = 0.0200   I pi^-1 sqrt2 with ["L(E19,2)", "L(E1728,3)", "L(f3_20_-20_1,3)"]   [-20917, 49814, -14864, -73187]   residual 1.1 e-22

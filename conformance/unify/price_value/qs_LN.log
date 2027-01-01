@@ -1,0 +1,14 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== L-series, full pool, square roots of the other levels: 128 constants, bases of 1 to 3, 30 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 3840 searched, smallest Q 0.02570, N^(-1/K) = 0.0161;  counts [545, 89, 23, 6, 0, 0, 0, 0, 0, 0]
+   bases of 2: 243840 searched, smallest Q 0.007661, N^(-1/K) = 0.0160;  counts [34092, 2495, 306, 36, 4, 2, 0, 0, 0, 0]
+   bases of 3: 10241280 searched, smallest Q 0.01231, N^(-1/K) = 0.0177;  counts [1286545, 40466, 2523, 174, 6, 0, 0, 0, 0, 0]
+   S = 0.110  Q = 0.00766   I pi^-4 sqrt7 with ["L(E14,2)", "L(f4_32_2,2)"]   [-2180954, -7661340, 3172459]   residual 1.1 e-21
+   S = 0.167  Q = 0.00881   I pi^-2 sqrt5 with ["L(f3_16_-4_1,3)", "L(f4_13_1,3)"]   [6127659, 8812422, 55075]   residual 3.7 e-21
+   S = 0.235  Q = 0.0123   I pi^-3 sqrt19 with ["L(chi_-8,4)", "L(f3_24_-24_2,2)", "L(f4_10_1,2)"]   [-14466, 8105, -45279, 19241]   residual 6.9 e-23
+   S = 0.468  Q = 0.0124   I pi^-4 sqrt5 with ["L(E49,3)", "L(f4_27_2,3)"]   [-2884872, -2285195, 3885803]   residual 1.2 e-20
+   S = 0.662  Q = 0.0159   I pi^-4 sqrt5 with ["L(E32,3)", "L(E108,2)", "L(f3_24_-24_1,3)"]   [28866, 45525, -89650, 46645]   residual 8.7 e-23
+   S = 0.921  Q = 0.0173   I pi^-3 sqrt11 with ["L(f3_27_-3_1,2)", "L(f4_12_1,3)", "L(f4_16_1,2)"]   [-20977, -97370, 51817, 31558]   residual 7.3 e-23
+   S = 1.19  Q = 0.0185   I pi^-3 sqrt7 with ["L(E17,2)", "L(f3_16_-4_1,3)", "L(f4_10_1,2)"]   [103880, -63148, 62191, 43428]   residual 1.7 e-23
+   S = 1.31  Q = 0.0189   I pi^-4 sqrt5 with ["L(E1728,3)", "L(f4_18_1,3)", "L(f4_32_1,3)"]   [-61935, -64818, -36634, 80656]   residual 1.1 e-22

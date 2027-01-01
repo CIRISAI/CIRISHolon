@@ -1,0 +1,15 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== THE BAND'S VOLUME V (read I as V), wide pool: 43 constants, bases of 1 to 4, 4 forms of I, figures 30
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 172 searched, smallest Q 0.04625, N^(-1/K) = 0.0762;  counts [34, 7, 5, 1, 0, 0, 0, 0, 0, 0]
+   bases of 2: 3612 searched, smallest Q 0.07695, N^(-1/K) = 0.0652;  counts [680, 52, 4, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 49364 searched, smallest Q 0.04338, N^(-1/K) = 0.0671;  counts [8162, 233, 14, 1, 0, 0, 0, 0, 0, 0]
+   bases of 4: 493640 searched, smallest Q 0.05051, N^(-1/K) = 0.0727;  counts [71272, 897, 38, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.162  Q = 0.0505   I pi^-2 with ["theta", "sqrt2 ln2", "W_sc", "1/G(1/3)^3"]   [-29779, 31835, 1098, -19682, 50507]   residual 4.5 e-26
+   S = 0.175  Q = 0.0434   I pi^-3 with ["ln2^2", "W_fcc", "sqrt(pi)/G(1/4)^2"]   [-1345472, -939753, 1371927, 384162]   residual 1.2 e-24
+   S = 0.240  Q = 0.0546   I with ["pi", "sqrt5", "theta", "1/W_bcc"]   [43267, -22540, -45879, -2997, -54605]   residual 4.4 e-26
+   S = 0.363  Q = 0.0521   I pi^-1 with ["ln2", "sqrt2 ln2", "atan(sqrt2) ln3"]   [-563865, -457130, -262545, 1395304]   residual 1.6 e-24
+   S = 0.368  Q = 0.0462   I pi^-2 with ["ln2 ln3"]   [-46247007998963, 30518832591458]   residual 3.2 e-17
+   S = 0.380  Q = 0.0599   I pi^-3 with ["sqrt2", "ln(1+sqrt2)", "Cl2(pi/4)", "1/W_bcc"]   [-59869, -10210, 45709, 18712, -48266]   residual 4.2 e-26
+   S = 0.387  Q = 0.0601   I pi^-1 with ["1/pi", "sqrt3 ln3", "1/W_sc", "1/G(1/3)^3"]   [17659, 60112, 1405, -26005, 33870]   residual 5.1 e-26
+   S = 0.551  Q = 0.0645   I with ["ln3^2", "Cl2(pi/4)", "atan(sqrt2) ln3", "W_fcc"]   [-5767, -29920, 64509, 17068, -36898]   residual 4.9 e-26

@@ -106,11 +106,11 @@ THE FAIR TABLE (`STEELMAN.md`), one entry a row: what is a theorem here (Lean), 
 by hand (computed, by hand), and what is owed, in one wording for each debt, the same as the steelman's.
 
   * one top speed. Lean: `link_ground` (Step1, one cell per frame), `link_carrier`, `link_carrier_mass`,
-    `light_massless`, `link_hand`, `diff_hand_numbers`, `link_partner_carrier`. Computed: `0.0205139` on the beat, alike on
+    `light_massless`, `link_hand`, `diff_hand_numbers`, `link_partner_carrier`. Computed: `0.0205143` on the beat, alike on
     three axes to seven figures; HAND-6's prices on the first-order carrier. Owed: HAND-8's read of the difference on the
     compounded carrier (44).
   * three directions alike. Lean: Step2 (the beat's lengths, equal hops per axis), `keystone`. Computed: the price alike on
-    three axes. Owed: the price's closed form (128).
+    three axes, the walk's one integral over light's first band (128).
   * gauge group. Lean: `GaugeGroup.gauge_group_four_of_132` (`GaugeGroup.lean`, not imported here for its check's
     length), linked in `EndToEndGroup.link_gauge_group`. Computed: GROUP-1's search, 4 of 132, the same count.
   * one generation's hypercharges. Lean: `link_matter` (`Forced.reading_forced_sm`). Computed: SIXTEEN-FORCED-1, 1 of 65,536.

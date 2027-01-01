@@ -38,14 +38,14 @@ words of one generation, whose squared charge is sixteen thirds of the proton's;
 `NuWeakRead.corner_frame`, `Forced.reading_forced_sm`, `Whole.charge_sq`, `ConeCount.count_36`. **proved**
 The thirty-six are counted over the ten orbits of `NODES.md`, whose algebra is outside Lean.
 
-**5. An interacting particle on the beat slows by `0.0205139` per unit of coupling, alike on the three directions to seven
+**5. An interacting particle on the beat slows by `0.0205143` per unit of coupling, alike on the three directions to seven
 figures.**
 **read**
-Owed: the closed form `(16 ln 3 - 3)/(72 pi^2) = 0.0205144`, decided at `1e-6` by PRICE-FORM-2 (128).
-Recorded as a match, one number on two sets of cones: light's running on the kept carrier with one read a frame has the
+The walk gives it with nothing taken in: one integral over light's first band, the coefficient of `ln 3` at `3.5555357` to `2e-8` on the certified kernel (PRICE-FORM-3, 128).
+Recorded beside it, the corners' weight on another set of cones: light's running on the kept carrier with one read a frame has the
 seven corners' exact weight `-80/9 + 8 - 8/3 = -32/9` (`KeptLeak.kept_sums`, `kept_W_one`), with the partners' `3/2` the
-coefficient `(16/3)/(24 pi^2) = 2/(9 pi^2)`, and that coefficient times `ln 3`, less `1/(24 pi^2)`, is the closed form
-(`EndToEndShort.coefficient`, `price_form`, arithmetic). The electron's `ln 3` comes from the six axis points where its
+coefficient `(16/3)/(24 pi^2) = 2/(9 pi^2)`, and that coefficient times `ln 3`, less `1/(24 pi^2)`, is `(16 ln 3 - 3)/(72 pi^2) = 0.0205144`
+(`EndToEndShort.coefficient`, `price_form`, arithmetic); the price's own coefficient reads `1.98e-5` under `32/9` (PRICE-FORM-3). The electron's `ln 3` comes from the six axis points where its
 photon is soft; the corners never enter its loop; the `16/3` is the partners' `3/2` on the corners' weight, not the
 sixteen's charge (`KEPT_HAND_NOTE.md`, section 7).
 

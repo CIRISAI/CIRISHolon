@@ -459,8 +459,8 @@ to the end; a single frame is not carried to itself; on one frame the axes get
 different hops and on the beat each gets the same.
 The number, computed: an interacting particle on the beat slows by `0.0205143`
 per unit of coupling, the same along the three directions, the coefficient of
-`ln 3` read at `3.5555357` to `2e-8` (PRICE-FORM-3); its closed form is a
-derivation owed (128)
+`ln 3` read at `3.5555357` to `2e-8` (PRICE-FORM-3); the walk gives it as
+one integral over light's first band (128)
 (record: `conformance/unify/PRICE_FORM3_RESULTS.md`, `conformance/unify/LORENTZ3C_ROUTE_R.md`). -/
 def Step2 : Prop :=
   beat.length = 15 ∧ (∀ r : Fin 3, (frame r).length = 5) ∧

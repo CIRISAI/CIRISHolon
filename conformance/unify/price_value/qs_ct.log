@@ -1,0 +1,8 @@
+CONTROL wide pool, I/pi = -(16/9) ln3 + atan(sqrt2)/7 - pi/11: found [-693, -1232, 99, -63]   Q = 0.000219   S = 1.14 e-10
+CONTROL wide pool, I/pi^2 = 3 ln3/7 - 5 sqrt3/4 + W_bcc/2 - 2G/7 + 1/4: found [28, -12, 35, -14, 8, -7]   Q = 0.00111   S = 7.08 e-12
+CONTROL walk constants, I = -(16/9) pi ln3 + pi/3 - 5 sqrt3 ln3/12 + 7 pi sqrt3/36 - 3/8 + pi^2/24: found [-72, -128, 24, -30, 14, -27, 3]   Q = 0.0178   S = 1.05 e-8
+CONTROL polylogarithms, sqrt3 I = -(16/9) pi ln3 + 5/12 zeta3 - 3/8 pi Cl2(pi/3) + 7/6 ln2 ln3 + pi^3/27: found [-216, -384, 90, -81, 252, 8]   Q = 0.0121   S = 1.57 e-5
+CONTROL L-series, I/pi^2 = 3/5 L(E27,3) - 2/7 L(chi_-3,2) + 1/4: found [140, -84, 40, -35]   Q = 2.49 e-5   S = 3.15 e-12
+CONTROL L-series, sqrt3 I/pi^3 = 3 (5/9 L(f3 level 12,3) + 1/6 G - 4/3 ln3 + 1/8 L(E36,2)): found [-24, 40, 12, -96, 9]   Q = 0.000382   S = 3.98 e-11
+CONTROL the hypothesis itself, I = -(16/9) pi ln3: found [9, 16]   Q = 5.06 e-13   S = 4.61 e-24
+CONTROL THE INTEGRAL against pi ln3 alone: found [28364370338832, 50425266065131]   Q = 1.93   S = 66.9

@@ -1,0 +1,16 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== wide pool: 43 constants, bases of 1 to 5, 4 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 172 searched, smallest Q 0.04977, N^(-1/K) = 0.0762;  counts [31, 8, 3, 1, 0, 0, 0, 0, 0, 0]
+   bases of 2: 3612 searched, smallest Q 0.03065, N^(-1/K) = 0.0652;  counts [639, 38, 6, 1, 0, 0, 0, 0, 0, 0]
+   bases of 3: 49364 searched, smallest Q 0.06404, N^(-1/K) = 0.0671;  counts [7544, 261, 20, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 493640 searched, smallest Q 0.05306, N^(-1/K) = 0.0727;  counts [65939, 912, 28, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 3850392 searched, smallest Q 0.06302, N^(-1/K) = 0.0799;  counts [444985, 2461, 41, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.104  Q = 0.0306   I pi^-3 with ["Li2(1/3)", "Cl2(pi/6)"]   [28571625, 30648730, -6443914]   residual 1.1 e-20
+   S = 0.208  Q = 0.0531   I pi^-1 with ["1/pi", "sqrt2", "W_fcc", "1/W_fcc"]   [-13197, 8134, -6735, -5879, -7263]   residual 1.3 e-23
+   S = 0.241  Q = 0.0630   I with ["sqrt2", "atan(sqrt2)", "G", "sqrt3 ln2", "1/G(1/3)^3"]   [-791, -1573, 29, -359, -1993, 1250]   residual 4.7 e-25
+   S = 0.245  Q = 0.0549   I pi^-3 with ["atan(sqrt2) ln3", "W_fcc", "W_bcc", "G(1/4)^2/sqrt(pi)"]   [1886, 1780, 13780, 8861, -2699]   residual 7.0 e-24
+   S = 0.333  Q = 0.0583   I with ["ln2", "ln3", "W_bcc", "1/W_sc"]   [5112, -12031, 14646, 7720, 6500]   residual 5.7 e-24
+   S = 0.410  Q = 0.0688   I pi^-3 with ["sqrt2", "ln2", "ln(2+sqrt3)", "sqrt2 atan(sqrt2)", "sqrt(pi)/G(1/4)^2"]   [-145, -546, 1236, 1807, -1628, -2177]   residual 5.0 e-25
+   S = 0.426  Q = 0.0498   I pi^-3 with ["ln(phi)"]   [-1539007908527, -632884295450]   residual 1.6 e-15
+   S = 0.476  Q = 0.0706   I with ["sqrt3", "theta", "sqrt2 ln3", "atan(sqrt2) ln3", "W_fcc"]   [1155, 1596, 1769, 2232, -283, -60]   residual 1.4 e-24

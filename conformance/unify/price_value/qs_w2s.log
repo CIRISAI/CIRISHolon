@@ -1,0 +1,341 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== NOT the integral (shift 1): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.6849, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2012, N^(-1/K) = 0.187;  counts [9, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1627, N^(-1/K) = 0.187;  counts [39, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1551, N^(-1/K) = 0.201;  counts [132, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2133, N^(-1/K) = 0.221;  counts [313, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1816, N^(-1/K) = 0.246;  counts [607, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1843, N^(-1/K) = 0.274;  counts [849, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0423  Q = 0.184   I with ["ln3", "sqrt3 ln3", "pi sqrt3 ln3", "pi ln2", "sqrt2", "pi sqrt2", "ln3^2"]   [321, -119, 97, 437, -92, -232, -2, -132]   residual 9.0 e-26
+   S = 0.121  Q = 0.182   I with ["1", "pi^2 sqrt3", "pi^2 ln3", "sqrt3 ln3", "pi sqrt2", "pi ln3^2"]   [1307, -1235, 243, 1017, 272, -1232, -256]   residual 1.1 e-25
+   S = 0.184  Q = 0.193   I with ["1", "pi", "pi ln3", "pi^2 ln3", "sqrt3 ln3", "pi ln2"]   [703, -1320, -807, 1388, 192, 695, -12]   residual 1.1 e-24
+   S = 0.275  Q = 0.155   I with ["1", "sqrt3", "pi sqrt3", "sqrt2"]   [-29499, -28839, -25595, -29943, 38964]   residual 9.9 e-24
+   S = 0.413  Q = 0.245   I with ["pi^2", "sqrt3", "ln3", "pi^2 ln3", "sqrt3 ln3", "sqrt2", "pi sqrt2"]   [-283, 233, 149, 205, -299, -581, -178, 18]   residual 5.4 e-25
+   S = 0.443  Q = 0.247   I with ["1", "sqrt3", "pi sqrt3", "pi ln3", "pi sqrt3 ln3", "ln2", "pi sqrt2"]   [280, -586, 502, -240, 546, -115, -382, 407]   residual 4.7 e-25
+   S = 0.572  Q = 0.163   I with ["1", "pi^3", "pi ln2"]   [474391, -856442, 127397, -83996]   residual 9.1 e-22
+   S = 0.686  Q = 0.261   I with ["sqrt3", "ln3", "sqrt3 ln3", "pi sqrt3 ln3", "pi ln2", "ln3^2", "pi ln3^2"]   [-494, -598, -605, -258, 91, 617, -315, -619]   residual 4.6 e-25
+== NOT the integral (shift 2): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.3960, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3100, N^(-1/K) = 0.187;  counts [7, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1564, N^(-1/K) = 0.187;  counts [38, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1762, N^(-1/K) = 0.201;  counts [116, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2119, N^(-1/K) = 0.221;  counts [306, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2070, N^(-1/K) = 0.246;  counts [542, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1653, N^(-1/K) = 0.274;  counts [857, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0177  Q = 0.165   I with ["pi", "pi^2 sqrt3", "ln3", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3", "ln2"]   [27, 340, -37, -351, -213, -31, 244, -392]   residual 3.2 e-25
+   S = 0.227  Q = 0.227   I with ["pi", "pi sqrt3", "pi ln3", "pi sqrt3 ln3", "pi sqrt2", "ln3^2", "pi ln3^2"]   [-266, 351, -374, -300, 129, -346, 539, 119]   residual 3.9 e-25
+   S = 0.303  Q = 0.207   I with ["sqrt3", "pi^2 ln3", "sqrt3 ln3", "ln2", "pi ln2", "ln3^2"]   [-842, 667, -1181, 1490, 222, 1208, 716]   residual 6.9 e-25
+   S = 0.312  Q = 0.237   I with ["1", "ln3", "pi ln3", "sqrt3 ln3", "pi sqrt3 ln3", "pi sqrt2", "ln3^2"]   [-432, -453, -62, 185, -245, -561, 124, 415]   residual 4.3 e-25
+   S = 0.408  Q = 0.216   I with ["sqrt3", "pi sqrt3", "ln3", "ln2", "sqrt2", "ln3^2"]   [-300, -1426, -79, 475, -178, -860, 1555]   residual 1.1 e-24
+   S = 0.488  Q = 0.156   I with ["sqrt3", "sqrt3 ln3", "pi ln3^2"]   [115673, 879598, -375344, -26252]   residual 1.7 e-22
+   S = 0.520  Q = 0.176   I with ["pi sqrt3", "pi sqrt3 ln3", "pi ln2", "ln3^2"]   [18050, -8875, 38866, -9130, -44257]   residual 1.8 e-23
+   S = 0.571  Q = 0.255   I with ["pi", "pi^2", "pi sqrt3", "pi^2 ln3", "sqrt3 ln3", "pi sqrt3 ln3", "ln2"]   [-530, 605, 499, -518, -476, -567, -123, -409]   residual 4.9 e-25
+== NOT the integral (shift 3): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.5050, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2068, N^(-1/K) = 0.187;  counts [5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1541, N^(-1/K) = 0.187;  counts [37, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1385, N^(-1/K) = 0.201;  counts [115, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1769, N^(-1/K) = 0.221;  counts [291, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1685, N^(-1/K) = 0.246;  counts [609, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2083, N^(-1/K) = 0.274;  counts [864, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0715  Q = 0.168   I with ["pi sqrt3", "pi^2 sqrt3", "ln3", "sqrt3 ln3", "pi sqrt3 ln3", "pi sqrt2"]   [313, 817, -268, 1077, -1174, 409, 149]   residual 1.2 e-24
+   S = 0.113  Q = 0.208   I with ["pi^2", "pi sqrt3", "pi sqrt3 ln3", "pi ln2", "sqrt2", "pi sqrt2", "ln3^2"]   [399, 403, -295, 381, -494, 378, -333, -150]   residual 2.1 e-25
+   S = 0.156  Q = 0.138   I with ["ln3", "pi^2 ln3", "sqrt3 ln3", "pi sqrt3 ln3"]   [1545, -7441, 18859, 8155, -33849]   residual 3.5 e-23
+   S = 0.192  Q = 0.223   I with ["pi", "pi sqrt3", "pi ln3", "pi^2 ln3", "sqrt3 ln3", "sqrt2", "ln3^2"]   [385, 475, -178, -528, 350, 99, -298, 82]   residual 4.8 e-25
+   S = 0.263  Q = 0.177   I with ["ln3", "pi^2 ln3", "sqrt3 ln3", "ln2", "sqrt2"]   [4212, -1037, 3102, -759, 3903, -5595]   residual 8.9 e-25
+   S = 0.375  Q = 0.242   I with ["pi", "ln3", "pi^2 ln3", "pi ln2", "sqrt2", "pi sqrt2", "ln3^2"]   [-92, 22, 574, -90, -563, -99, 129, 418]   residual 5.1 e-25
+   S = 0.388  Q = 0.215   I with ["1", "pi", "pi^2", "pi^2 sqrt3", "pi ln2", "ln3^2"]   [-931, -795, 1250, 724, -1125, 1544, -100]   residual 1.0 e-24
+   S = 0.429  Q = 0.218   I with ["1", "pi", "sqrt3", "pi sqrt3", "ln2", "pi sqrt2"]   [741, 1566, 8, 454, 1109, 1128, -1046]   residual 5.8 e-25
+== NOT the integral (shift 4): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.7808, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.1793, N^(-1/K) = 0.187;  counts [6, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.09091, N^(-1/K) = 0.187;  counts [35, 3, 1, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2452, N^(-1/K) = 0.201;  counts [126, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2067, N^(-1/K) = 0.221;  counts [310, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1683, N^(-1/K) = 0.246;  counts [561, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1855, N^(-1/K) = 0.274;  counts [878, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0447  Q = 0.186   I with ["pi^2", "pi sqrt3", "pi^2 sqrt3", "ln3", "pi ln3", "sqrt2", "pi ln3^2"]   [191, -242, 283, -17, 387, 129, -161, 440]   residual 2.7 e-25
+   S = 0.0557  Q = 0.0909   I with ["ln3", "ln2", "pi sqrt2"]   [290237, -124816, 511202, 351937]   residual 3.1 e-22
+   S = 0.0709  Q = 0.168   I with ["1", "sqrt3", "pi sqrt3", "ln2", "pi sqrt2", "ln3^2"]   [958, 415, -71, -30, -455, 1211, 567]   residual 2.3 e-25
+   S = 0.0720  Q = 0.197   I with ["pi", "pi^3", "sqrt3", "pi^2 ln3", "pi sqrt3 ln3", "pi ln2", "sqrt2"]   [406, 255, 200, -334, -467, 409, -395, -321]   residual 2.3 e-25
+   S = 0.124  Q = 0.211   I with ["pi^2", "ln3", "pi^2 ln3", "pi sqrt3 ln3", "ln2", "ln3^2", "pi ln3^2"]   [-73, -109, 167, -67, 337, 500, 327, -418]   residual 2.7 e-25
+   S = 0.263  Q = 0.232   I with ["1", "pi", "pi sqrt3", "sqrt3 ln3", "pi ln2", "ln3^2", "pi ln3^2"]   [-549, 369, 336, -507, -316, -46, -476, -200]   residual 1.3 e-25
+   S = 0.532  Q = 0.160   I with ["ln3", "pi ln2", "sqrt2"]   [-325797, -853518, -122561, -561757]   residual 9.0 e-22
+   S = 0.535  Q = 0.253   I with ["pi^2", "sqrt3", "pi sqrt3", "ln3", "sqrt3 ln3", "pi ln2", "pi ln3^2"]   [566, -4, 525, 425, -51, -387, 600, -59]   residual 5.7 e-25
+== NOT the integral (shift 5): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4719, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.1164, N^(-1/K) = 0.187;  counts [8, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2554, N^(-1/K) = 0.187;  counts [42, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1451, N^(-1/K) = 0.201;  counts [122, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1741, N^(-1/K) = 0.221;  counts [309, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2129, N^(-1/K) = 0.246;  counts [548, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2028, N^(-1/K) = 0.274;  counts [874, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0912  Q = 0.203   I with ["pi", "ln3", "pi ln3", "pi sqrt3 ln3", "ln2", "pi ln2", "pi sqrt2"]   [-193, 384, -186, 164, -481, 258, 54, -39]   residual 1.8 e-25
+   S = 0.197  Q = 0.145   I with ["pi sqrt3", "pi^2 ln3", "sqrt3 ln3", "ln2"]   [-2892, -36459, 20307, -16783, -10975]   residual 2.3 e-23
+   S = 0.234  Q = 0.228   I with ["pi", "pi^2", "sqrt3", "pi ln3", "pi sqrt3 ln3", "pi ln2", "pi ln3^2"]   [-63, 376, -449, 226, 267, 541, -87, -394]   residual 2.7 e-25
+   S = 0.239  Q = 0.174   I with ["1", "sqrt3", "ln3", "sqrt3 ln3", "sqrt2"]   [-3968, -1888, -5507, -1831, -3721, -2707]   residual 6.4 e-25
+   S = 0.242  Q = 0.116   I with ["sqrt2", "pi sqrt2"]   [70033154, -61968723, 116443454]   residual 5.1 e-20
+   S = 0.324  Q = 0.238   I with ["1", "pi ln3", "pi^2 ln3", "ln2", "pi ln2", "sqrt2", "ln3^2"]   [213, 181, -530, 351, -522, 2, -557, 244]   residual 5.6 e-25
+   S = 0.368  Q = 0.213   I with ["pi", "pi^3", "pi ln3", "pi ln2", "ln3^2", "pi ln3^2"]   [-925, 150, -257, 1191, -946, 1532, -548]   residual 4.5 e-25
+   S = 0.467  Q = 0.195   I with ["pi^2", "ln3", "pi^2 ln3", "sqrt3 ln3", "pi sqrt3 ln3"]   [-4035, 3682, -6157, -3255, 1577, -3687]   residual 1.3 e-24
+== NOT the integral (shift 6): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.3040, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3004, N^(-1/K) = 0.187;  counts [6, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2104, N^(-1/K) = 0.187;  counts [42, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1656, N^(-1/K) = 0.201;  counts [134, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2081, N^(-1/K) = 0.221;  counts [337, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1760, N^(-1/K) = 0.246;  counts [590, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1771, N^(-1/K) = 0.274;  counts [887, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0308  Q = 0.177   I with ["pi^2", "pi^2 sqrt3", "ln3", "sqrt3 ln3", "ln2", "pi ln2", "pi sqrt2"]   [-379, -124, -170, -420, 78, 307, 385, 240]   residual 1.7 e-26
+   S = 0.0973  Q = 0.176   I with ["pi", "ln3", "pi ln3", "pi sqrt3 ln3", "pi sqrt2", "pi ln3^2"]   [112, 730, -392, -124, -1113, 248, 1267]   residual 7.7 e-25
+   S = 0.278  Q = 0.233   I with ["1", "sqrt3", "pi ln3", "pi sqrt3 ln3", "pi ln2", "sqrt2", "ln3^2"]   [148, -141, 287, -553, 211, 161, 129, 552]   residual 4.2 e-25
+   S = 0.320  Q = 0.209   I with ["sqrt3", "pi sqrt3", "pi^2 sqrt3", "pi sqrt3 ln3", "sqrt2", "pi sqrt2"]   [-1502, -833, -1059, 32, -893, 1385, 185]   residual 7.7 e-25
+   S = 0.321  Q = 0.237   I with ["1", "pi^2", "pi^3", "pi sqrt3", "ln3", "sqrt2", "pi sqrt2"]   [-260, -477, 140, 38, -177, 319, -399, -563]   residual 4.9 e-25
+   S = 0.382  Q = 0.166   I with ["pi sqrt3 ln3", "pi ln2", "sqrt2", "pi sqrt2"]   [18547, -19477, -3154, 41606, 40123]   residual 3.7 e-23
+   S = 0.501  Q = 0.222   I with ["1", "pi", "sqrt3", "ln3", "pi ln3", "sqrt2"]   [-1224, -404, -1601, -922, -745, 342, -595]   residual 4.3 e-25
+   S = 0.520  Q = 0.252   I with ["pi^2", "sqrt3", "ln3", "pi^2 ln3", "sqrt3 ln3", "ln3^2", "pi ln3^2"]   [-187, -598, 323, 11, 363, 84, 531, -146]   residual 1.1 e-25
+== NOT the integral (shift 7): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.5882, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.1901, N^(-1/K) = 0.187;  counts [9, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1480, N^(-1/K) = 0.187;  counts [38, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1691, N^(-1/K) = 0.201;  counts [125, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1690, N^(-1/K) = 0.221;  counts [320, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1742, N^(-1/K) = 0.246;  counts [558, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2522, N^(-1/K) = 0.274;  counts [866, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0905  Q = 0.174   I with ["pi", "pi sqrt3", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3", "ln3^2"]   [937, 1254, 262, -670, 809, -1197, 895]   residual 1.7 e-26
+   S = 0.199  Q = 0.169   I with ["pi^2", "ln3", "pi ln3", "sqrt3 ln3", "sqrt2"]   [1837, 553, -4024, 1574, 5341, -3791]   residual 5.3 e-24
+   S = 0.380  Q = 0.214   I with ["1", "pi^2 ln3", "ln2", "pi ln2", "pi sqrt2", "ln3^2"]   [1539, -1051, 447, -882, 70, 1304, 259]   residual 7.5 e-25
+   S = 0.391  Q = 0.148   I with ["pi", "pi sqrt3", "pi^2 sqrt3"]   [70472, -572689, 12061, 126702]   residual 8.3 e-22
+   S = 0.423  Q = 0.169   I with ["pi", "pi^2", "ln2", "ln3^2"]   [5822, 551, 8278, -31720, -21312]   residual 4.2 e-23
+   S = 0.431  Q = 0.218   I with ["pi", "pi sqrt3", "ln3", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3"]   [1216, 1103, -53, -1567, 1076, -534, 1352]   residual 7.9 e-25
+   S = 0.477  Q = 0.221   I with ["1", "pi^3", "pi ln3", "pi^2 ln3", "sqrt3 ln3", "pi ln3^2"]   [631, -1141, -29, -216, 981, 1077, -1590]   residual 1.5 e-24
+   S = 0.495  Q = 0.197   I with ["pi", "pi^2", "ln3", "sqrt3 ln3", "pi sqrt3 ln3"]   [3120, -5137, 4585, 5656, -6218, -728]   residual 5.8 e-24
+== NOT the integral (shift 8): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4088, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3437, N^(-1/K) = 0.187;  counts [11, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2847, N^(-1/K) = 0.187;  counts [35, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1547, N^(-1/K) = 0.201;  counts [142, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2255, N^(-1/K) = 0.221;  counts [343, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1699, N^(-1/K) = 0.246;  counts [609, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2003, N^(-1/K) = 0.274;  counts [901, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0760  Q = 0.170   I with ["pi^2 sqrt3", "sqrt3 ln3", "pi sqrt3 ln3", "ln2", "pi ln2", "pi ln3^2"]   [-775, -446, -671, 419, -583, 1223, -163]   residual 1.2 e-25
+   S = 0.0825  Q = 0.200   I with ["sqrt3 ln3", "pi sqrt3 ln3", "ln2", "pi ln2", "sqrt2", "ln3^2", "pi ln3^2"]   [-37, 136, -153, -473, 123, 321, 475, -142]   residual 2.1 e-25
+   S = 0.111  Q = 0.208   I with ["pi^3", "pi^2 sqrt3", "sqrt3 ln3", "ln2", "pi ln2", "ln3^2", "pi ln3^2"]   [-362, -156, 121, -397, -207, 23, -392, 493]   residual 4.1 e-25
+   S = 0.164  Q = 0.190   I with ["pi^3", "sqrt3", "pi ln3", "sqrt3 ln3", "ln2", "pi ln3^2"]   [724, 209, 244, -14, 690, 1365, -1232]   residual 5.3 e-25
+   S = 0.210  Q = 0.196   I with ["1", "pi^2", "pi^2 ln3", "pi ln2", "pi sqrt2", "ln3^2"]   [898, -15, -750, 914, 316, 140, 1414]   residual 2.6 e-25
+   S = 0.271  Q = 0.155   I with ["pi^2", "pi^3", "pi sqrt3", "pi sqrt3 ln3"]   [-24617, 38859, -16305, -26584, 19345]   residual 3.7 e-23
+   S = 0.555  Q = 0.179   I with ["pi^3", "sqrt3", "pi^2 sqrt3", "pi ln2"]   [37410, -14992, 44847, 32492, 28136]   residual 5.5 e-24
+   S = 0.579  Q = 0.180   I with ["pi^2", "pi sqrt3", "pi^2 sqrt3", "pi^2 ln3"]   [7307, 33961, 45231, -28578, -4421]   residual 1.5 e-23
+== NOT the integral (shift 9): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.2106, N^(-1/K) = 0.236;  counts [2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3195, N^(-1/K) = 0.187;  counts [4, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1148, N^(-1/K) = 0.187;  counts [37, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1822, N^(-1/K) = 0.201;  counts [141, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1495, N^(-1/K) = 0.221;  counts [293, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2091, N^(-1/K) = 0.246;  counts [535, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2357, N^(-1/K) = 0.274;  counts [831, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0958  Q = 0.150   I with ["pi sqrt3", "sqrt3 ln3", "pi ln2", "pi sqrt2", "ln3^2"]   [-1312, 2012, -4729, -1071, -2017, 1072]   residual 7.4 e-25
+   S = 0.142  Q = 0.115   I with ["1", "sqrt3 ln3", "sqrt2"]   [113353, -156707, 645579, -266032]   residual 3.7 e-22
+   S = 0.303  Q = 0.236   I with ["1", "pi sqrt3", "pi^2 ln3", "ln2", "sqrt2", "ln3^2", "pi ln3^2"]   [-142, 559, -98, -142, -210, 319, -60, 108]   residual 5.0 e-25
+   S = 0.325  Q = 0.209   I with ["1", "sqrt3", "ln3", "pi^2 ln3", "pi sqrt2", "ln3^2"]   [-901, -662, -407, -1505, -34, -867, 1419]   residual 9.5 e-25
+   S = 0.417  Q = 0.217   I with ["1", "pi sqrt3", "pi ln3", "ln2", "pi ln2", "ln3^2"]   [377, -311, 1468, -1196, -1560, -832, 1373]   residual 1.2 e-24
+   S = 0.467  Q = 0.195   I with ["pi", "pi sqrt3", "pi ln3", "sqrt3 ln3", "sqrt2"]   [1335, -2232, 1714, -4145, 6157, 5987]   residual 3.1 e-25
+   S = 0.518  Q = 0.159   I with ["pi sqrt3", "ln3", "pi ln3"]   [196031, 400095, -892556, 1825]   residual 6.4 e-22
+   S = 0.585  Q = 0.164   I with ["ln3", "sqrt3 ln3", "pi ln3^2"]   [-536622, -920211, 526945, -866181]   residual 6.1 e-22
+== NOT the integral (shift 10): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.5562, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.1239, N^(-1/K) = 0.187;  counts [13, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1595, N^(-1/K) = 0.187;  counts [37, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1953, N^(-1/K) = 0.201;  counts [138, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1491, N^(-1/K) = 0.221;  counts [302, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2079, N^(-1/K) = 0.246;  counts [580, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1645, N^(-1/K) = 0.274;  counts [892, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0170  Q = 0.164   I with ["pi^2", "pi sqrt3", "pi^2 sqrt3", "ln3", "ln2", "pi ln2", "pi sqrt2"]   [-328, 390, -232, -243, 54, 59, -73, -87]   residual 2.2 e-25
+   S = 0.0320  Q = 0.178   I with ["1", "pi", "pi^3", "pi^2 sqrt3", "pi sqrt3 ln3", "ln2", "pi sqrt2"]   [249, 226, -397, 404, -399, -422, -43, -136]   residual 3.4 e-25
+   S = 0.0758  Q = 0.198   I with ["1", "sqrt3", "pi sqrt3", "pi ln3", "pi^2 ln3", "sqrt3 ln3", "sqrt2"]   [470, 149, -187, 242, 469, 8, 364, -464]   residual 4.4 e-25
+   S = 0.0941  Q = 0.149   I with ["pi", "sqrt3", "pi ln3", "sqrt3 ln3", "ln3^2"]   [831, 2474, -256, -421, -3399, 4715]   residual 1.9 e-24
+   S = 0.192  Q = 0.223   I with ["sqrt3", "pi sqrt3", "ln3", "pi ln3", "sqrt3 ln3", "ln2", "pi ln2"]   [-502, -36, -490, -12, 528, -508, -400, -421]   residual 1.6 e-25
+   S = 0.263  Q = 0.232   I with ["pi", "pi^2", "sqrt3", "pi^2 sqrt3", "pi^2 ln3", "pi sqrt3 ln3", "ln3^2"]   [-541, 44, -193, 522, 348, -465, -549, -68]   residual 4.0 e-25
+   S = 0.270  Q = 0.232   I with ["pi^3", "pi^2 sqrt3", "ln3", "pi^2 ln3", "ln2", "pi ln2", "ln3^2"]   [-331, -17, -22, 194, -296, 479, 551, 279]   residual 4.6 e-25
+   S = 0.291  Q = 0.124   I with ["1", "pi sqrt2"]   [95425697, 35065004, 123893774]   residual 5.4 e-20
+== NOT the integral (shift 11): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4057, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3039, N^(-1/K) = 0.187;  counts [7, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2775, N^(-1/K) = 0.187;  counts [38, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2258, N^(-1/K) = 0.201;  counts [131, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1825, N^(-1/K) = 0.221;  counts [303, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1740, N^(-1/K) = 0.246;  counts [591, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1290, N^(-1/K) = 0.274;  counts [876, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.00245  Q = 0.129   I with ["pi^2", "ln3", "pi^2 ln3", "pi sqrt3 ln3", "sqrt2", "pi sqrt2", "ln3^2"]   [-94, 184, 217, -222, 100, -306, -96, 31]   residual 9.6 e-26
+   S = 0.0895  Q = 0.174   I with ["pi", "sqrt3", "pi sqrt3 ln3", "pi ln2", "sqrt2", "pi ln3^2"]   [-159, 193, -557, -203, -686, 124, 505]   residual 1.3 e-24
+   S = 0.120  Q = 0.210   I with ["sqrt3", "ln3", "pi^2 ln3", "sqrt3 ln3", "ln2", "sqrt2", "pi ln3^2"]   [-154, -306, 320, -192, 498, -424, 433, 13]   residual 2.0 e-25
+   S = 0.141  Q = 0.214   I with ["pi sqrt3", "sqrt3 ln3", "pi sqrt3 ln3", "sqrt2", "pi sqrt2", "ln3^2", "pi ln3^2"]   [238, 365, -38, -481, -241, 508, -181, 191]   residual 3.3 e-25
+   S = 0.237  Q = 0.229   I with ["1", "pi", "pi^2 sqrt3", "pi sqrt3 ln3", "pi ln2", "sqrt2", "pi ln3^2"]   [392, 477, -503, 107, 334, -542, -532, 426]   residual 1.8 e-25
+   S = 0.284  Q = 0.234   I with ["1", "pi^2 ln3", "sqrt3 ln3", "ln2", "sqrt2", "ln3^2", "pi ln3^2"]   [399, 81, 215, -248, 318, 550, -67, -108]   residual 5.5 e-25
+   S = 0.317  Q = 0.182   I with ["pi", "pi sqrt3", "pi^2 ln3", "pi sqrt3 ln3", "sqrt2"]   [-5771, -3226, 432, -4824, 4579, -1904]   residual 8.4 e-26
+   S = 0.350  Q = 0.240   I with ["pi^2", "sqrt3", "ln3", "pi sqrt3 ln3", "ln2", "pi ln2", "sqrt2"]   [569, 236, -382, -542, 237, -201, 208, 487]   residual 1.1 e-25
+== NOT the integral (shift 12): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4003, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2681, N^(-1/K) = 0.187;  counts [8, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1200, N^(-1/K) = 0.187;  counts [35, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1942, N^(-1/K) = 0.201;  counts [124, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2008, N^(-1/K) = 0.221;  counts [292, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2355, N^(-1/K) = 0.246;  counts [585, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2163, N^(-1/K) = 0.274;  counts [871, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.153  Q = 0.216   I with ["pi^3", "sqrt3", "sqrt3 ln3", "pi sqrt3 ln3", "ln2", "sqrt2", "pi sqrt2"]   [372, 64, -402, 513, 395, -164, -147, -455]   residual 4.7 e-25
+   S = 0.155  Q = 0.217   I with ["sqrt3", "pi^2 sqrt3", "pi ln3", "pi^2 ln3", "sqrt3 ln3", "ln2", "pi ln2"]   [-422, -468, -151, -514, 192, 210, 219, -26]   residual 4.2 e-25
+   S = 0.169  Q = 0.120   I with ["pi", "pi^2 ln3", "pi sqrt3 ln3"]   [370866, 153415, -120280, 518195]   residual 6.7 e-22
+   S = 0.561  Q = 0.201   I with ["1", "pi^2", "sqrt3 ln3", "pi sqrt2", "ln3^2"]   [-6349, -1098, -3258, -1053, -223, -2244]   residual 4.8 e-24
+   S = 0.733  Q = 0.210   I with ["pi", "pi^2", "pi^3", "pi^2 sqrt3", "ln2"]   [-3557, 3300, -6638, -149, 2337, -2897]   residual 5.5 e-24
+   S = 0.746  Q = 0.236   I with ["1", "pi", "pi^2 sqrt3", "pi ln3", "sqrt3 ln3", "pi sqrt3 ln3"]   [-790, 486, 1224, -710, -176, 1695, 57]   residual 6.2 e-25
+   S = 0.766  Q = 0.175   I with ["pi", "sqrt2", "pi sqrt2"]   [984239, 828510, 818416, 512913]   residual 1.3 e-22
+   S = 0.830  Q = 0.239   I with ["pi", "pi^2", "sqrt3 ln3", "pi sqrt3 ln3", "ln3^2", "pi ln3^2"]   [985, 188, 1450, -1721, -648, 252, -531]   residual 5.5 e-25
+== NOT the integral (shift 13): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.3562, N^(-1/K) = 0.236;  counts [2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3285, N^(-1/K) = 0.187;  counts [4, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1794, N^(-1/K) = 0.187;  counts [37, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1929, N^(-1/K) = 0.201;  counts [147, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2189, N^(-1/K) = 0.221;  counts [332, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2027, N^(-1/K) = 0.246;  counts [578, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1978, N^(-1/K) = 0.274;  counts [910, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0745  Q = 0.198   I with ["pi", "pi^2", "sqrt3", "ln2", "pi ln2", "sqrt2", "ln3^2"]   [-435, 191, -469, -264, -137, 458, 290, 418]   residual 3.3 e-26
+   S = 0.261  Q = 0.203   I with ["pi^3", "sqrt3", "pi sqrt3", "pi^2 sqrt3", "ln2", "pi ln2"]   [1459, 528, -1430, -477, -109, -1062, 116]   residual 1.1 e-24
+   S = 0.326  Q = 0.238   I with ["pi^3", "pi sqrt3", "pi^2 sqrt3", "ln3", "pi^2 ln3", "pi sqrt2", "pi ln3^2"]   [535, -164, 439, 564, 332, -282, -138, -94]   residual 2.2 e-25
+   S = 0.334  Q = 0.210   I with ["pi^2", "sqrt3", "ln3", "sqrt3 ln3", "ln2", "pi ln3^2"]   [1133, 711, -252, 289, 1511, -630, -629]   residual 1.7 e-25
+   S = 0.390  Q = 0.215   I with ["pi^2", "pi^3", "sqrt3 ln3", "pi sqrt3 ln3", "pi ln2", "pi sqrt2"]   [1545, -550, 418, -1166, 606, -236, 238]   residual 8.3 e-25
+   S = 0.410  Q = 0.216   I with ["1", "pi", "sqrt3", "ln3", "ln2", "pi sqrt2"]   [-1556, 191, -1128, -1018, 329, 1322, -1285]   residual 9.8 e-25
+   S = 0.670  Q = 0.260   I with ["pi", "pi^2", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3", "pi sqrt2", "pi ln3^2"]   [-84, 205, 105, -22, -236, -536, 564, 300]   residual 6.2 e-25
+   S = 0.713  Q = 0.262   I with ["1", "sqrt3", "pi sqrt3", "pi^2 sqrt3", "sqrt3 ln3", "sqrt2", "ln3^2"]   [166, -509, -43, 336, -98, -82, 622, 601]   residual 5.3 e-25
+== NOT the integral (shift 14): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.1543, N^(-1/K) = 0.236;  counts [2, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2547, N^(-1/K) = 0.187;  counts [5, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1176, N^(-1/K) = 0.187;  counts [45, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1394, N^(-1/K) = 0.201;  counts [133, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.2157, N^(-1/K) = 0.221;  counts [325, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1885, N^(-1/K) = 0.246;  counts [620, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2172, N^(-1/K) = 0.274;  counts [899, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.156  Q = 0.118   I with ["pi ln3", "pi^2 ln3", "pi sqrt2"]   [-430076, -648633, -103893, 163483]   residual 6.6 e-22
+   S = 0.157  Q = 0.189   I with ["pi", "pi sqrt3", "sqrt3 ln3", "ln2", "pi ln2", "pi ln3^2"]   [-663, 1099, -1229, 226, -1219, -455, 151]   residual 1.4 e-24
+   S = 0.157  Q = 0.217   I with ["pi", "pi^3", "pi sqrt3", "pi^2 ln3", "sqrt2", "pi sqrt2", "ln3^2"]   [-450, 310, 26, -364, 40, -239, -515, -305]   residual 3.4 e-25
+   S = 0.161  Q = 0.139   I with ["pi ln3", "pi^2 ln3", "sqrt3 ln3", "pi sqrt3 ln3"]   [31088, 34221, 28331, -13222, -35027]   residual 2.0 e-23
+   S = 0.196  Q = 0.195   I with ["pi", "pi^2", "ln3", "ln2", "pi ln2", "pi ln3^2"]   [1085, -1400, 992, -1156, -984, 840, 366]   residual 4.9 e-25
+   S = 0.242  Q = 0.201   I with ["1", "pi^2", "sqrt3", "pi sqrt3", "pi sqrt3 ln3", "ln2"]   [-119, -491, -799, -456, 1443, 119, -183]   residual 1.4 e-24
+   S = 0.259  Q = 0.231   I with ["pi^2", "sqrt3", "pi^2 sqrt3", "ln3", "sqrt3 ln3", "ln2", "pi ln2"]   [-404, 87, 313, -253, 548, 212, -7, -255]   residual 5.4 e-27
+   S = 0.375  Q = 0.165   I with ["pi ln3", "sqrt3 ln3", "pi sqrt3 ln3", "ln3^2"]   [11692, -33817, 41456, 10758, 37499]   residual 3.1 e-25
+== NOT the integral (shift 15): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.1168, N^(-1/K) = 0.236;  counts [2, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2847, N^(-1/K) = 0.187;  counts [8, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2375, N^(-1/K) = 0.187;  counts [38, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1598, N^(-1/K) = 0.201;  counts [122, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1468, N^(-1/K) = 0.221;  counts [280, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1943, N^(-1/K) = 0.246;  counts [555, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1645, N^(-1/K) = 0.274;  counts [842, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0170  Q = 0.164   I with ["sqrt3", "pi^2 sqrt3", "ln3", "sqrt3 ln3", "ln2", "sqrt2", "pi sqrt2"]   [247, 185, -26, 283, 390, -390, -346, 303]   residual 7.9 e-26
+   S = 0.0859  Q = 0.147   I with ["pi^3", "sqrt3 ln3", "pi sqrt3 ln3", "pi ln2", "pi ln3^2"]   [1177, -243, 601, 2494, 2875, -1993]   residual 4.6 e-24
+   S = 0.167  Q = 0.164   I with ["pi^2", "pi^3", "sqrt3", "sqrt2", "ln3^2"]   [5187, -1444, 1456, 2067, -2582, 832]   residual 4.0 e-24
+   S = 0.194  Q = 0.194   I with ["1", "pi sqrt3", "pi^2 sqrt3", "pi^2 ln3", "pi sqrt3 ln3", "pi sqrt2"]   [1398, 704, 40, -138, 827, -663, 1128]   residual 9.7 e-25
+   S = 0.246  Q = 0.117   I with ["pi ln3"]   [2078070608893, 3694327134812]   residual 4.4 e-16
+   S = 0.319  Q = 0.160   I with ["1", "pi^2", "sqrt3", "ln3"]   [-24123, 40139, -23089, 1098, 34430]   residual 2.5 e-23
+   S = 0.396  Q = 0.244   I with ["pi", "pi^2", "ln3", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3", "ln2"]   [-296, -64, 362, 72, -362, -279, -99, -578]   residual 8.5 e-26
+   S = 0.514  Q = 0.252   I with ["pi^3", "sqrt3", "sqrt3 ln3", "ln2", "pi ln2", "pi sqrt2", "ln3^2"]   [-183, 64, -134, -597, -97, 123, -404, -120]   residual 1.2 e-25
+== NOT the integral (shift 16): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4449, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3084, N^(-1/K) = 0.187;  counts [7, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1929, N^(-1/K) = 0.187;  counts [35, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2625, N^(-1/K) = 0.201;  counts [120, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1332, N^(-1/K) = 0.221;  counts [306, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2033, N^(-1/K) = 0.246;  counts [538, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2243, N^(-1/K) = 0.274;  counts [840, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0478  Q = 0.133   I with ["pi", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3", "ln3^2"]   [-1395, -4150, 4211, 820, -2997, -854]   residual 1.9 e-24
+   S = 0.157  Q = 0.162   I with ["1", "pi ln3", "sqrt3 ln3", "ln2", "pi ln3^2"]   [612, 4852, 2687, 4686, 275, -5137]   residual 3.1 e-24
+   S = 0.204  Q = 0.224   I with ["pi^2", "pi sqrt3", "pi^2 sqrt3", "pi ln3", "pi sqrt3 ln3", "ln2", "pi ln3^2"]   [-480, -87, -459, 235, -470, -532, 320, 257]   residual 4.2 e-25
+   S = 0.266  Q = 0.203   I with ["1", "pi", "pi ln3", "sqrt2", "pi sqrt2", "ln3^2"]   [102, 1041, 500, -1463, -443, 1034, -749]   residual 3.4 e-25
+   S = 0.274  Q = 0.233   I with ["1", "pi^2", "pi^3", "pi sqrt3", "pi^2 sqrt3", "pi^2 ln3", "pi sqrt2"]   [-199, -552, -541, 416, -343, -40, -311, -519]   residual 3.3 e-25
+   S = 0.299  Q = 0.235   I with ["pi", "sqrt3", "pi^2 ln3", "ln2", "pi ln2", "sqrt2", "ln3^2"]   [-144, 3, 558, -31, 7, -219, -303, -516]   residual 3.6 e-25
+   S = 0.321  Q = 0.237   I with ["pi sqrt3", "ln3", "pi^2 ln3", "ln2", "pi ln2", "sqrt2", "pi ln3^2"]   [-563, 20, 195, -245, 208, 57, -481, -187]   residual 4.2 e-25
+   S = 0.340  Q = 0.239   I with ["pi", "pi^2", "pi^3", "ln3", "sqrt3 ln3", "pi sqrt3 ln3", "ln3^2"]   [-85, -316, -565, 292, -306, 567, -527, -496]   residual 2.5 e-25
+== NOT the integral (shift 17): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.7810, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.3721, N^(-1/K) = 0.187;  counts [4, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1239, N^(-1/K) = 0.187;  counts [35, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2209, N^(-1/K) = 0.201;  counts [116, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1556, N^(-1/K) = 0.221;  counts [304, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1931, N^(-1/K) = 0.246;  counts [619, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2189, N^(-1/K) = 0.274;  counts [849, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.122  Q = 0.156   I with ["ln3", "pi^2 ln3", "sqrt3 ln3", "pi ln2", "pi sqrt2"]   [2930, -4922, 427, 101, -1283, 4807]   residual 1.3 e-24
+   S = 0.168  Q = 0.219   I with ["pi^2", "pi^3", "sqrt3", "pi^2 ln3", "pi ln2", "sqrt2", "ln3^2"]   [-519, -349, 184, -485, -437, -70, -159, 423]   residual 2.0 e-25
+   S = 0.186  Q = 0.193   I with ["pi ln3", "sqrt3 ln3", "pi sqrt3 ln3", "pi ln2", "ln3^2", "pi ln3^2"]   [-426, 215, -1390, 322, -852, -1319, 214]   residual 3.5 e-25
+   S = 0.192  Q = 0.124   I with ["pi^2", "pi^3", "pi^2 ln3"]   [-223088, -456235, 344762, -696840]   residual 4.4 e-22
+   S = 0.195  Q = 0.223   I with ["1", "pi^3", "sqrt3", "ln3", "pi sqrt3 ln3", "ln3^2", "pi ln3^2"]   [152, -417, 141, 296, -529, -350, 235, -302]   residual 2.4 e-25
+   S = 0.255  Q = 0.231   I with ["pi", "pi^3", "sqrt3 ln3", "pi sqrt3 ln3", "ln2", "pi sqrt2", "ln3^2"]   [-236, -111, -3, -121, 30, -547, -77, -194]   residual 1.6 e-25
+   S = 0.364  Q = 0.213   I with ["1", "sqrt3", "pi^2 ln3", "pi sqrt3 ln3", "pi sqrt2", "pi ln3^2"]   [974, -1530, 1276, 539, -468, 54, 530]   residual 8.3 e-26
+   S = 0.509  Q = 0.198   I with ["pi^2", "sqrt3", "pi^2 sqrt3", "ln3", "pi ln2"]   [-1854, 5164, 256, -2727, -2335, -6247]   residual 3.2 e-24
+== NOT the integral (shift 18): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.6129, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2130, N^(-1/K) = 0.187;  counts [7, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.1061, N^(-1/K) = 0.187;  counts [41, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.1828, N^(-1/K) = 0.201;  counts [129, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1574, N^(-1/K) = 0.221;  counts [296, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1537, N^(-1/K) = 0.246;  counts [585, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2349, N^(-1/K) = 0.274;  counts [894, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0376  Q = 0.154   I with ["pi^3", "ln3", "sqrt3 ln3", "pi sqrt3 ln3", "sqrt2", "pi sqrt2"]   [1106, 497, -758, 295, -913, 878, -931]   residual 1.1 e-24
+   S = 0.103  Q = 0.106   I with ["pi^2", "pi sqrt3 ln3", "pi ln2"]   [398564, 549460, -596419, 269992]   residual 4.4 e-22
+   S = 0.131  Q = 0.157   I with ["pi^2", "pi^3", "pi ln3", "pi^2 ln3", "ln2"]   [2475, -4979, 2359, -1102, -560, 1527]   residual 2.2 e-25
+   S = 0.295  Q = 0.235   I with ["pi", "pi^2", "pi sqrt3", "pi^2 sqrt3", "ln3", "sqrt2", "pi sqrt2"]   [-516, 127, -251, 556, -266, -557, -316, 336]   residual 2.7 e-25
+   S = 0.467  Q = 0.220   I with ["pi", "sqrt3", "pi^2 sqrt3", "sqrt3 ln3", "pi sqrt3 ln3", "ln3^2"]   [130, 959, -782, -374, 209, 1179, -1585]   residual 1.2 e-25
+   S = 0.579  Q = 0.256   I with ["1", "pi", "ln3", "sqrt3 ln3", "ln2", "pi sqrt2", "pi ln3^2"]   [42, 220, 594, -196, -299, -606, -248, 126]   residual 4.6 e-25
+   S = 0.610  Q = 0.257   I with ["pi", "pi^2", "sqrt3", "pi^2 sqrt3", "sqrt3 ln3", "ln2", "pi ln2"]   [486, -472, 311, -604, 199, -395, 610, -290]   residual 4.6 e-25
+   S = 0.625  Q = 0.183   I with ["pi^2", "ln3", "pi sqrt2", "pi ln3^2"]   [-19319, -43855, 19164, 26814, 45918]   residual 2.8 e-24
+== NOT the integral (shift 19): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4662, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2180, N^(-1/K) = 0.187;  counts [12, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2068, N^(-1/K) = 0.187;  counts [35, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2230, N^(-1/K) = 0.201;  counts [115, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1722, N^(-1/K) = 0.221;  counts [295, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1030, N^(-1/K) = 0.246;  counts [607, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2075, N^(-1/K) = 0.274;  counts [818, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.00228  Q = 0.103   I with ["sqrt3", "ln3", "pi^2 ln3", "sqrt3 ln3", "pi ln2", "ln3^2"]   [741, 607, -262, 391, 388, -598, 89]   residual 3.1 e-25
+   S = 0.109  Q = 0.207   I with ["pi ln3", "sqrt3 ln3", "pi sqrt3 ln3", "ln2", "pi ln2", "sqrt2", "ln3^2"]   [-256, -49, 232, -492, 391, 49, 395, 134]   residual 1.5 e-26
+   S = 0.128  Q = 0.212   I with ["1", "pi sqrt3", "ln3", "pi ln3", "ln2", "pi ln2", "pi ln3^2"]   [-410, -168, -205, -304, -236, 502, -341, 82]   residual 4.3 e-25
+   S = 0.223  Q = 0.172   I with ["sqrt3", "ln3", "pi sqrt3 ln3", "sqrt2", "pi sqrt2"]   [109, -1547, 2285, -3269, -2692, 5444]   residual 1.5 e-24
+   S = 0.370  Q = 0.242   I with ["sqrt3", "pi ln3", "sqrt3 ln3", "pi ln2", "sqrt2", "pi sqrt2", "pi ln3^2"]   [-97, -427, -272, -309, -288, 425, -107, 573]   residual 1.9 e-25
+   S = 0.455  Q = 0.248   I with ["1", "pi^2", "pi^3", "pi sqrt3", "ln3", "pi^2 ln3", "sqrt3 ln3"]   [406, 588, 437, -35, 65, 422, -243, 259]   residual 2.8 e-25
+   S = 0.458  Q = 0.248   I with ["1", "pi^2", "sqrt3", "pi^2 sqrt3", "pi ln3", "pi^2 ln3", "sqrt2"]   [-478, 93, -393, 82, -132, 191, 192, 160]   residual 5.9 e-25
+   S = 0.500  Q = 0.251   I with ["1", "pi", "pi^2", "ln3", "pi sqrt3 ln3", "pi ln2", "sqrt2"]   [174, -344, 517, -125, -288, 515, -595, -315]   residual 5.1 e-25
+== NOT the integral (shift 20): the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.4020, N^(-1/K) = 0.236;  counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.2115, N^(-1/K) = 0.187;  counts [12, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2171, N^(-1/K) = 0.187;  counts [44, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2451, N^(-1/K) = 0.201;  counts [109, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1534, N^(-1/K) = 0.221;  counts [295, 4, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.2023, N^(-1/K) = 0.246;  counts [595, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.2100, N^(-1/K) = 0.274;  counts [921, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.112  Q = 0.153   I with ["ln3", "pi ln3", "sqrt3 ln3", "sqrt2", "ln3^2"]   [3251, -3911, 3689, 4535, 4852, -3297]   residual 1.1 e-24
+   S = 0.120  Q = 0.210   I with ["1", "pi^2", "pi^3", "ln2", "sqrt2", "pi sqrt2", "pi ln3^2"]   [-325, 276, 210, -131, 359, 281, -498, 339]   residual 1.8 e-25
+   S = 0.184  Q = 0.221   I with ["1", "ln3", "pi^2 ln3", "ln2", "pi sqrt2", "ln3^2", "pi ln3^2"]   [452, 360, 501, -164, -457, 525, 354, 316]   residual 4.4 e-26
+   S = 0.187  Q = 0.167   I with ["ln3", "pi ln3", "pi sqrt3 ln3", "sqrt2", "pi sqrt2"]   [-5285, 935, -1917, -3308, 896, -1875]   residual 3.1 e-25
+   S = 0.258  Q = 0.202   I with ["1", "pi^2", "sqrt3", "pi^2 sqrt3", "pi^2 ln3", "sqrt2"]   [-1125, 779, 17, 799, 390, -1456, -80]   residual 1.3 e-24
+   S = 0.265  Q = 0.177   I with ["pi^2", "sqrt3", "pi sqrt3", "pi^2 sqrt3", "sqrt3 ln3"]   [5604, 1692, -2184, 3194, 699, -4131]   residual 3.0 e-24
+   S = 0.274  Q = 0.233   I with ["pi", "pi^3", "pi sqrt3", "pi ln3", "sqrt3 ln3", "ln2", "pi sqrt2"]   [-99, -552, -48, 116, 340, 348, 124, 14]   residual 4.5 e-25
+   S = 0.421  Q = 0.217   I with ["pi", "pi^2 sqrt3", "sqrt3 ln3", "pi sqrt3 ln3", "ln3^2", "pi ln3^2"]   [-1543, -1250, -34, -145, -1144, 1434, 112]   residual 1.6 e-24

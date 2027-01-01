@@ -30,7 +30,7 @@ beat, five on each axis, fifteen of its thirty-five. This file finds what it cos
 
 * The sea. A thing here is any finite number of walkers that hold together, with every reader and every other walker
   they meet, as in `NeverFaster.lean`. A filled sea is no such thing.
-* The other twenty slow points. They lie off light's three lines, and nothing here holds them.
+* The other twenty slow points. They lie off light's three lines; `MeetsNothing.lean` holds all 35.
 * That something lifts the five. This is what light pays where something does.
 * A gap from a read. That a read's loss is a mass is a step of its own (campaign 100b).
 

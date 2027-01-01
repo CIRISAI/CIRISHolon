@@ -1,21 +1,35 @@
-# LIGHT-LINE: what light pays to have the slow points of its own line lifted
+# LIGHT-LINE: what light pays to have the beat's slow points lifted
 
-witness: `CIRISHolon.LightLine.record_line` (`lean/CIRISHolon/LightLine.lean`). Spine: `StraightLine.beat`,
-`NeverFaster.never_faster`, `MirrorCarrier.node_carrier`. Campaigns 44, 100b, 136. A derivation, with checks on the data of
-one thing alone: no stake. It uses no integral of HAND-9's carrier and is committed before any number of that read is seen.
+witness: `CIRISHolon.MeetsNothing.none_lifted` (`lean/CIRISHolon/MeetsNothing.lean`), `CIRISHolon.LightLine.record_line`
+(`lean/CIRISHolon/LightLine.lean`). Spine: `StraightLine.beat`, `NeverFaster.never_faster`, `MirrorCarrier.node_carrier`.
+Campaigns 44, 100b, 136. A derivation, with checks on the data of one thing alone: no stake. It uses no integral of
+HAND-9's carrier and is committed before any number of that read is seen.
 
 ## The finding
 
-Along an axis light goes one cell a frame, up the line or down it. In a beat the two ways part by six cells, so they come
-back into step at five further points of the same line: a third of `pi`, two thirds, `pi`, and the first two from the other
-side. These are five of the beat's slow cones on each axis, 15 of its 35.
+The free beat leaves a two-part thing as it is, or turns it to its negative, at 36 points. One is light's. The other 35 are
+slow. Take the record's beat with a meeting of any form and any strength after every hop, and any finite number of walkers.
 
-Take the record's beat with a meeting of any form and any strength after every hop, and any finite number of walkers.
+1. **What goes exactly one cell a frame on all three axes has met nothing.** On every wave, of any length and in any
+   direction, the beat moves it just as the free beat does (`MeetsNothing.met_nothing`).
+2. **So none of the 35 is lifted while light keeps that speed** (`none_lifted`).
+3. **Lifting a point slows light, and each point has its least cost** (`gap_costs_axis`). A gap `g` a beat at a point costs
+   light, on one of the axes the point has a part along, at least `1 - cos g` over the number in the table.
 
-1. **At exactly one cell a frame none of the 15 can be lifted.** What goes at the top speed at one wave of the line is
-   carried the whole way at every other (`whole_line`), so the two ways stay met at all five (`both_ways`).
-2. **Lifting them slows light, by an exact sum** (`record_sum`). With `D1` to `D5` the distance at each point between what
-   the beat makes of light's state there and here,
+| the point | how many | over | at the meeting scale, `3.690e-3` a beat |
+|---|---|---|---|
+| a third of `pi` on an axis | 6 | 8.25 | `8.3e-7` of light's speed |
+| two thirds | 6 | 20.25 | `3.4e-7` |
+| `pi` on one axis | 3 | 24 | `2.8e-7` |
+| `theta` on all three | 4 | 33.41 | `2.0e-7` |
+| `pi` on two axes | 3 | 96 | `7.1e-8` |
+| `pi/2` on all three | 8 | 135 | `5.0e-8` |
+| `pi - theta` on all three | 4 | 203.2 | `3.4e-8` |
+| `pi` on all three | 1 | 216 | `3.2e-8` |
+
+4. **Along one of light's axes the account is exact** (`LightLine.record_sum`). Light goes one cell a frame, up the line or
+   down it. In a beat the two ways part by six cells, so they come back into step at five further points of the line: these
+   are 15 of the 35. With `D1` to `D5` the distance at each between what the beat makes of light's state there and here,
 
        18 x (what light lacks of its speed) = spread^2 + D1^2 + D2^2 / 3 + D3^2 / 4 + D4^2 / 3 + D5^2
 
@@ -27,22 +41,25 @@ Take the record's beat with a meeting of any form and any strength after every h
 | the meeting scale, `3.690e-3` a beat | `2.21e-6` of its speed |
 | the gaps the ruled reader gives them, `0.074` to `0.222` a beat | `2.82e-3` to `2.96e-3`, by axis |
 
-The bound is reached: one wave with all five points lifted alike and no spread has it exactly (`line.mjs`, section 5).
+Both bounds are reached: each point's by meetings whose small errors add up in step there (`three_axes.mjs`, section 4), and
+the line's by one wave with all five points lifted alike and no spread (`line.mjs`, section 5).
 
 ## 1. Why
 
-- Mark one walker of a thing and count how far up the line a beat carries it, zero to six cells from the lowest place.
-  Its speed is the mean of that count (`NeverFaster.level_speed`).
-- A state at the top speed has every part at place six. So on every wave of the line the beat does one thing to it, a
-  turn by six times the wave number, and no wave is held back.
-- A state that is treated another way at a further point has parts at lower places, and those parts are the speed it
-  lacks. The sum above is that account with nothing left over.
+- Mark one walker of a thing. Its speed along an axis is a sum over the beat's hops there: the hop's size, times how much
+  more of the thing goes up than down (`NeverFaster.level_speed`). The hops reach three cells a beat, and only what goes up
+  whole at every one of them goes that fast (`top_iff_up`).
+- A thing whose up states go up whole, and whose down states go down whole, at every hop on every axis is turned by each hop
+  as the free walker is. The meetings between have handed it on whole. That holds at every wave, since a hop does the same
+  on each but for the angle.
+- So where a point is treated another way, parts of light go the wrong way at some hop, and those parts are the speed light
+  lacks. On one axis the sum above is that account with nothing left over.
 
 ## 2. The record's mass step is no step of finite reach
 
 Every carrier of the hand is one step, `W = E diag(U, U^dagger) E` with the levels `cos Phi = cos omega cos m`: a thing and
 its mirror, with the read's loss `m` as the mass between them (`HAND_CARRIER1_STAKE.md`, section 2). On it light goes
-exactly one cell a frame, and the 15 are lifted. By the finding no rule of finite reach does both, and the reason is short:
+exactly one cell a frame, and the 35 are lifted. By the finding no rule of finite reach does both, and the reason is short:
 
 - any mass near light's point stands the level above light's line, `omega < Phi` (`mass_stands_above`);
 - so some wave there goes faster than one cell a frame (`mass_outruns`), for every mass, at every strength, on all five
@@ -62,7 +79,9 @@ measured do not show it. It is a statement on the step, not on light.
    `0.0205 e^2 = 2.0e-3`, nine hundred times that.
 3. **It is a gate for a kernel that carries many walkers.** The beat on one state at seven waves of an axis gives each of
    its parts, and with them both sides of `record_sum`, with no slope taken. A planted step that reaches one cell too far
-   is caught.
+   is caught. Off the axes the gate is the bound of every wave (`wave_costs`).
+4. **Interacting light goes under one cell a frame.** What goes at exactly that speed meets nothing, so what meets anything
+   goes slower on some axis, and by how much is its price.
 
 ## 4. Who can lift them
 
@@ -89,27 +108,36 @@ lead's word:
 > lifts the beat's slow cones, either between a thing and its mirror or by a meeting of four or more of the sixteen's
 > walkers that balances every charge (`LeastBalanced.least_is_four`), with the gap it gives at each of the 35 and what
 > light's speed pays. Gate: the sum rule on light's line, at every level of an axis that a finite number of walkers has
-> (`LightLine.record_sum`). **Not started.** The step the record's prices use is no step of finite reach
-> (`LightLine.mass_outruns`; on the ruled reader `4.46e-3` of a thing is beyond three cells after one beat). A strict one
-> between a thing and its mirror, with that reader's gaps, leaves light short by at least `2.82e-3` before any coupling
-> (`LightLine.record_line`, `conformance/unify/LIGHT_LINE_NOTE.md`). Needed by A11, B2 and B4a. Next once A14 holds: its
-> stake. |
+> (`LightLine.record_sum`), and the bound of every wave off it (`MeetsNothing.wave_costs`). **Not started.** What goes
+> exactly one cell a frame on all three axes has met nothing, and none of the 35 is lifted (`MeetsNothing.none_lifted`).
+> The step the record's prices use is no step of finite reach (`LightLine.mass_outruns`; on the ruled reader `4.46e-3` of
+> a thing is beyond three cells after one beat). A strict one between a thing and its mirror, with that reader's gaps,
+> leaves light short by at least `2.82e-3` before any coupling (`LightLine.record_line`,
+> `conformance/unify/LIGHT_LINE_NOTE.md`). Needed by A11, B2 and B4a. Next once A14 holds: its stake. |
 
 ## 6. Checks
 
-`conformance/unify/light_line/run.sh` writes `RUN.txt`; each of its eight planted faults is convicted.
+`conformance/unify/light_line/run.sh` writes `RUN.txt`; each of its fifteen planted faults is convicted.
 
 - The sum rule on 300 random steps of finite reach, `2.5e-14` apart at most, and on 90 beats with a random meeting after
   each of the fifteen hops, `9.3e-14`.
 - Light kept at exactly one cell a frame through fifteen random meetings each time: moved by `1.2e-15` at most at the five.
+- Light kept at it on all three axes through fifteen random meetings, forty times over: within `5.6e-15` of the free beat on
+  400 waves of any length and direction, and moved by `5.2e-15` at most at the 36 points.
+- Things that lack a little, on 1,080 waves: at most `0.145` of what the bound allows. Meetings made for one point reach it
+  at each of the eight kinds, to one part in `8.0e4` or better, with no state held closer than the gap.
 - The plainest local rule that lifts them, a thing and its mirror with a mix between half hops: light lacks `0.019933` where
   the gaps allow no less than `0.019735`.
 - `lean/CIRISHolon/LightLine.lean`: 29 theorems, 9 planted false forms refused. `LeastBalanced.lean`: 9 theorems, 4 refused.
+  `MeetsNothing.lean`: 40 theorems, 11 refused.
 
 ## 7. Credit
 
 The slope of a wave of bounded size built of `N + 1` places: S. Bernstein (1912); as a sum over evenly spaced points:
-M. Riesz (1914). Massless points of a lattice come with others: Nielsen and Ninomiya (1981), Karsten and Smit (1981); the term
+M. Riesz (1914). In one direction, on circuits of gates, what is conserved and goes at the top speed is handed on whole and
+mixes with nothing: B. Bertini, P. Kos and T. Prosen, arXiv:1909.07410; T. Holden-Dye, L. Masanes and A. Pal,
+arXiv:2312.14148. The flow along a line as an index, with shifts as its type: D. Gross, V. Nesme, H. Vogts and R. F. Werner,
+arXiv:0910.3675. Massless points of a lattice come with others: Nielsen and Ninomiya (1981), Karsten and Smit (1981); the term
 that lifts them: Wilson (1977) (C22, C65, C67). A quantum walk whose extra points are removed at the cost of speed, with the
 cosine of the mix as light's speed in cells a step: C. Gupta and A. J. Short, arXiv:2601.15885, Phys. Rev. A 114, 012208
 (2026), a convergent finding on the family of section 6. One cone on a walk in two dimensions, and couplings that fall with

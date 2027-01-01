@@ -7,4 +7,7 @@ planted() { local out; out=$(node "$@" || true); echo "   planted $2: $(grep -c 
   node line.mjs
   echo; echo "planted faults"
   for p in spread weight places level slow room mass cells; do planted line.mjs "$p"; done
+  echo; echo; node three_axes.mjs
+  echo; echo "planted faults"
+  for p in axis held hand point weight step last; do planted three_axes.mjs "$p"; done
 } > RUN.txt

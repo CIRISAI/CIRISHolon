@@ -1,0 +1,1 @@
+G-Z7 on the test layout, steps x 2, the cap 2^-10, the reversed carrier whole against the forward line: |delta_gamma difference| 3.191e-11 against 1e-10: green

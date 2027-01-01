@@ -1,0 +1,30 @@
+The read's script run to its end on F0 at lambda = 1, whose answer the record holds, on the gates' coarse layouts (A = T, B = U, E = RF0, E' = RF5), code of e5b71e29f.
+It exercises the lines' check, every plant and the reader. Coarse layouts resolve no price, so the reader refuses: NOT READ.
+Three gates are RED here without a plant (G-Z2 (iii), G-Z3, G-Z5's link clause), so P-Z2b, P-Z3 and P-Z5c prove nothing on these lines.
+
+  main: lam=1 plants=0 layout=9b365b3e2743c985 N=1593 order=6 nr=48 nc=48 np=96 hscale=1 points_ext=344088 points_ball=442368
+  np: lam=1 plants=0 layout=9b365b3e2743c985 N=1593 order=5 nr=48 nc=48 np=96 hscale=1 no_ball=1 points_ext=199125 points_ball=0
+  npp: lam=1 plants=0 layout=f887114c87caa883 N=4480 order=5 nr=48 nc=48 np=96 hscale=1 no_ball=1 points_ext=560000 points_ball=0
+  b34: lam=1 plants=0 layout=9b365b3e2743c985 N=1593 order=6 nr=36 nc=36 np=72 hscale=1 no_ext=1 points_ext=0 points_ball=186624
+  half: lam=1 plants=0 layout=9b365b3e2743c985 N=1593 order=5 nr=48 nc=48 np=96 hscale=0.5 points_ext=199125 points_ball=442368
+  e: form=0 lam=1 plants=0 layout=e0b59482421192bb cells=96 order=8 inner=8 polar=16 panels=12 points=147456
+  e1: form=0 lam=1 plants=0 layout=e0b59482421192bb cells=96 order=6 inner=6 polar=12 panels=10 points=58752
+  e1h: form=0 lam=1 plants=0 cells=96 order=6 inner=6 polar=12 panels=10 hscale=0.5 points=58752
+the read's lines against HAND9_AMEND3 section 4 items 2 and 4, form 0: green
+P-L: caught; NOT THE LIST'S: layout asked f887114c87caa883, N asked 4480
+G-W5 electron F0 lam 1: e_f = 1.326e-8 (E against E1 1.620e-10, E1's steps halved 1.326e-8) (b/3 6.67e-6): green
+P-E: caught;  e_f = 1.064e-3 (b/3 6.67e-6): RED
+P-Z2b: caught; b / 10 = 2.0e-6: RED
+P-Z3: caught; b / 3 = 6.667e-6: RED
+P-Z5c: caught; b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 2.
+P-Z9: caught; FIRES
+P-Z6: the planted delta_plus,0 reads 1.000e-4 above the unplanted one, 5 of the other five values equal: caught
+HAND-6 read at lam = 1: N = 1593 nr = 48 nc = 48 np = 96; points 344088 + 442368, kernel calls 40895712
+G-Z2 (iii): |Z_long,a(0)| = 7.364e-4 2.998e-3 1.074e-4 against b / 10 = 2.0e-6: RED
+G-Z3: max |D0(N) - D0(N')| 4.886e-3, |D0(N) - D0(N'')| 1.664e-3, |D0(ball) - D0(ball 3/4)| 1.279e-12, |D0(h) - D0(h/2)| 6.987e-11 (N' = 1593, N'' = 4480, ball 3/4 nr = 36, h/2 on N' = 1593); N_gamma = 7.329e-3 against b / 3 = 6.667e-6: RED
+G-Z5: |m0_a| = 3.703e-5 8.083e-5 2.254e-5 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 2.950e-19 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = 4.383841523e-2 2.208229553e-2 3.497280885e-2, spread 2.176e-2; delta_minus,j = 2.866081867e-2 4.677920297e-2 2.525857834e-2, spread 2.152e-2; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.515e-12, |mu_O| ln (0.9 / r_1) = 1.287e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = 3.363117320e-2, delta_minus = 3.356619999e-2, delta_gamma = 3.359868660e-2; N_gamma = 7.329e-3
+outcome: NOT READ
+exit 1

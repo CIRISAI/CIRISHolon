@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 EX="${1:?examples directory}"; OUT="${2:?outdir}"; FORM="${3:?form word}"; shift 3
 LAY=../../conformance/unify/hand9_layout
+READ="${H9_LAY:-$LAY}" # the folder of A, B, E and E1: another carrier's for item 13
 mkdir -p "$OUT"
 fail=0
 strip() { grep '^OK' "$1" | tr ' ' '\n' | grep -v -E '^(threads|secs|layout|X|delta_f|weight|resumed)=' | tr '\n' ' '; }
@@ -42,17 +43,17 @@ for g in ${*:-zt rt points}; do
       run rt_ppt node hand9_rays.mjs "$FORM" 0.3 0 3 --layout "$OUT/RT_plant.txt" $O
       wait
       judge "G-RT, form $FORM, 96 cells at order 2, lam 0.3" "$OUT/rt_1.txt" "$OUT/rt_3.txt" "$OUT/rt_twin.txt" "$OUT/rt_pzt.txt" "$OUT/rt_ppt.txt"
-      "$EX/hand9_rays_ref" "$FORM" 1 0 1 "$LAY/E.txt" 8 8 16 12 --fold ;;
+      "$EX/hand9_rays_ref" "$FORM" 1 0 1 "$READ/E.txt" 8 8 16 12 --fold ;;
     points)
       for c in "A 6" "A 5" "B 5"; do
-        set -- $c; L="$LAY/$1.txt"; N=$(grep -v -E '^#|^shift' "$L" | tr -cd '.' | wc -c)
+        set -- $c; L="$READ/$1.txt"; N=$(grep -v -E '^#|^shift' "$L" | tr -cd '.' | wc -c)
         d=$(node hand6_drive.mjs 1 "$N" 0 1 --form "$FORM" --wasm kernel_h9.wasm --layout "$L" --order "$2" --points)
         t=$("$EX/hand6_drive_ref" 1 "$N" 0 1 --form "$FORM" --layout "$L" --order "$2" --points 2> "$OUT/points_twin.txt" | sha256sum | cut -d' ' -f1)
         dig=$(echo "$d" | grep -o 'sha256=[0-9a-f]*' | cut -d= -f2); wb=$(echo "$d" | grep -o 'weight_bits=[0-9a-fx]*'); ct=$(echo "$d" | grep -o 'points_ext=[0-9]*')
         if [ "$dig" = "$t" ] && grep -q "$wb" "$OUT/points_twin.txt" && grep -q "$ct" "$OUT/points_twin.txt"; then say "places, $1 at order $2: $ct, $wb, sha256 ${dig:0:16}: driver and twin equal"; else say "places, $1 at order $2: DIFFER"; fi
       done
       for c in "E 8 8 16 12" "E1 6 6 12 10"; do
-        set -- $c; L="$LAY/$1.txt"
+        set -- $c; L="$READ/$1.txt"
         d=$(node hand9_rays.mjs "$FORM" 1 0 1 --layout "$L" --order "$2" --inner "$3" --polar "$4" --panels "$5" --points)
         t=$("$EX/hand9_rays_ref" "$FORM" 1 0 1 "$L" "$2" "$3" "$4" "$5" --points 2> "$OUT/points_twin.txt" | sha256sum | cut -d' ' -f1)
         dig=$(echo "$d" | grep -o 'sha256=[0-9a-f]*' | cut -d= -f2); wb=$(echo "$d" | grep -o 'weight_bits=[0-9a-fx]*'); ct=$(echo "$d" | grep -o 'points=[0-9]*')

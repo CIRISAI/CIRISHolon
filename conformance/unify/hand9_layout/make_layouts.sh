@@ -6,12 +6,14 @@
 # answers', and F0_0.785402668 where F0's half-gap at (pi, pi, pi) is the read's carrier's.
 # Rays: E, E1 the read's (E1 is the amendment's E'); RT the test layout; RU P-E's and P-KAe's 96 uniform cells of one panel;
 # RF0, RF3, RF5 the known answers'; RZ the electron's at lam = 0.
+# f10, f11: A, B, E and E1 again, laid by the same rules for the two carriers read beside (item 13; beside.mjs holds their masses).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${1:?usage: make_layouts.sh <dir>|--check [name ...]}"; shift
 CHECK=0; if [ "$OUT" = --check ]; then CHECK=1; OUT="$(mktemp -d)"; fi
-mkdir -p "$OUT"
+mkdir -p "$OUT/f10" "$OUT/f11"
 ALL="A B T PBALL U F0_0.95 F5_1 F0_0.90 F0_0.86 F0_0.785402668 E E1 RT RU RF0 RF3 RF5 RZ"
+ALL="$ALL f10/A f10/B f10/E f10/E1 f11/A f11/B f11/E f11/E1"
 cd "$HERE"
 make() {
   case "$1" in
@@ -30,6 +32,10 @@ make() {
     RF3) node rays.mjs lay F3 1 ;;
     RF5) node rays.mjs lay F5 1 ;;
     RZ) node rays.mjs lay F0 0 --q 2 --qx 2 --floor 0.000244140625 ;;
+    f1[01]/A) node layout.mjs lay "K${1:1:2}" 1 0 ;;
+    f1[01]/B) node layout.mjs lay "K${1:1:2}" 1 1 ;;
+    f1[01]/E) node rays.mjs lay "K${1:1:2}" 1 ;;
+    f1[01]/E1) node rays.mjs lay "K${1:1:2}" 1 --q 0.5 ;;
     *) echo "no layout $1" >&2; return 1 ;;
   esac
 }

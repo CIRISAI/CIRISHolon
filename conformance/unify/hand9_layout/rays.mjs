@@ -1,5 +1,5 @@
 // HAND-9 amendment 3, the electron: the first band's shell 1/2 < r < R(n) on one tree of direction cells, written as data.
-// usage: node rays.mjs lay <form F0|F3|F5|K9> <strength> [--q q] [--qx qx] [--floor side] > file
+// usage: node rays.mjs lay <form F0|F3|F5|K9|K10|K11> <strength> [--q q] [--qx qx] [--floor side] > file
 //        node rays.mjs count <file> <order>
 // The cells come from the carrier's gap at the photon's fold alone; nothing here reads the electron's integrand. A cell (c, l, i, j) is a
 // square of the cube's face c (axis c >> 1, side + where c & 1), its side 2^-(l+1), its corner at (-1, -1) + side (i, j). The six faces
@@ -11,6 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { U, MASS } from '../hand_ladder1_runs/cone_law.mjs';
+import './beside.mjs'; // K10 and K11, the two carriers read beside (item 13)
 
 export const R1 = 0.5;
 /** the fold along a unit vector: the photon's phase at the top of its band, the beat's scalar part at r n / 2 zero (route_r.rs, fold_radius) */

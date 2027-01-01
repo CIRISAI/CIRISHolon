@@ -15,6 +15,8 @@
 #   z1 z2 z4        G-Z1 (P-Z1, P-Z1b, P-Z1c); G-Z2 (i), (ii), (iv) (P-Z2a, P-Z2d, P-Z2c); G-Z4 (P-Z4)
 #   z8i z8ii        G-Z8 (i), the two balls and the halved steps with it, and P-Z0; (ii) with P-Z8
 #   test            on the test layout at lam = 1: G-Z5's scalar clause with P-Z5b; G-Z7 at this read's steps and at the stake's cap, with P-Z7, P-Z7b at both
+#   beside          item 13's two carriers, forms 10 and 11: their masses against the certified kernel's with a plant, G-BALL's rule on their
+#                   layouts, and G-ZT and G-RT on each (H9_LAY)
 #   k0_pins         no gate of the texts: the referee's pins after k0 against those of the record's own source (d0e49452b), built on this machine
 #                   with its examples in H9_RECORD_EX
 # usage: bash gate_hand9_amend3.sh <directory of the built examples of holon-kernel-ref and holon-unify> <outdir> <gate> ...
@@ -53,6 +55,12 @@ for g in "$@"; do
   case "$g" in
     make) run green make bash -c "bash $LAY/make_layouts.sh --check && echo GATE GREEN || echo GATE RED" ;;
     layout) run green layout bash gate_hand9_layout.sh "$EX" "$OUT/layout" 9 ;;
+    beside)
+      run green beside_masses bash -c "if node $LAY/beside.mjs kernel_h9.wasm; then echo GATE GREEN; else echo GATE RED; fi"
+      for f in 10 11; do
+        for c in "A 6" "A 5" "B 5"; do set -- $c; run green "beside_ball_${f}_$1_$2" node "$LAY/layout.mjs" cones "K$f" 1 "$LAY/f$f/$1.txt" "$2" 10; done
+        run green "beside_layout_$f" env H9_LAY="$LAY/f$f" bash gate_hand9_layout.sh "$EX" "$OUT/layout_f$f" "$f"
+      done ;;
     k0)
       SHOW=3 run green k0 bash -c "if bash gate_hand9_k0.sh '$EX'; then echo GATE GREEN; else echo GATE RED; fi"
       P=build/hand9_pins; F=""

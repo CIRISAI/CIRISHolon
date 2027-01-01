@@ -265,6 +265,7 @@ import CIRISHolon.CrewCurrent
 import CIRISHolon.CrewContact
 import CIRISHolon.NeverFaster
 import CIRISHolon.SteadySpeed
+import CIRISHolon.SlowCones
 import CIRISHolon.LinkTime
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

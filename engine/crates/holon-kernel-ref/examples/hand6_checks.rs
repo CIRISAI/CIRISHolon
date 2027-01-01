@@ -12,7 +12,8 @@
 //!   gap <lam>            the half-gap at the closing node (for P-Z0)
 //! HAND-9 amendment 3, on the forms 9, 10, 11 (`--form w --layout path`): gz1's step is the read's own, its box's least side in it,
 //! with 200 modes on the nodes' spheres; gz2 (ii) reads the limit; gz8ii <lam> [table lam] takes each node's own radii; and
-//!   gz8box <lam> <g_f> <order>... [--drop (pi,pi,pi)]   the gap at every point of the layout and of the origin's ball, by region
+//!   gz8box <lam> <g_f> <order>... [--halved order] [--drop (pi,pi,pi)]   the gap at every point of the layout and of the origin's two
+//!                                      balls, by region; at the order named, and on the main ball, the halved line's steps too
 use holon_kernel_ref::hand5::eval5;
 use holon_unify::hand6::*;
 use holon_unify::hand9_box::{holder, node_table, read_layout, sphere_modes, Cell, Node};
@@ -488,11 +489,11 @@ fn gz8ii_kept(lam: f64, table: f64) -> bool {
 
 /// G-Z8 (i) on a layout (HAND9_AMEND3): every evaluated point with `|k|_T >= 0.1`, the steps' points each in its own region: a
 /// balled node's core `r_n < R_n / 2` with that node's `g_n`, else `g_f`. `drop` leaves the node (pi, pi, pi) out of the cores.
-fn gz8box(lam: f64, g_f: f64, orders: &[usize], drop: bool) -> bool {
+fn gz8box(lam: f64, g_f: f64, orders: &[usize], halved: Option<usize>, drop: bool) -> bool {
     let cells = LAY.get().expect("--layout");
     let nd: Vec<Node> = balled(lam).into_iter().filter(|n| !(drop && n.c.iter().all(|x| (x.abs() - PI).abs() < 1e-9))).collect();
     // the least half-gap in each region, the exterior last, and the points read
-    let look = |k: [f64; 3], h: f64, lo: &mut Vec<f64>, cnt: &mut u64| {
+    let look = |k: [f64; 3], h: f64, quarter: bool, lo: &mut Vec<f64>, cnt: &mut u64| {
         let mut one = |p: [f64; 3]| {
             if torus_r(p) < 0.1 { return; }
             let r = nd.iter().position(|n| torus_r([p[0] - n.c[0], p[1] - n.c[1], p[2] - n.c[2]]) < n.big_r / 2.0).unwrap_or(nd.len());
@@ -500,23 +501,28 @@ fn gz8box(lam: f64, g_f: f64, orders: &[usize], drop: bool) -> bool {
             *cnt += 1;
         };
         one(k);
-        for x in 0..3 { for s in [h, -h, 0.5 * h, -0.5 * h] { let mut p = k; p[x] += s; one(p); } }
+        let steps = [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h];
+        for x in 0..3 { for &s in &steps[..if quarter { 6 } else { 4 }] { let mut p = k; p[x] += s; one(p); } }
     };
     let rules: Vec<(Vec<f64>, Vec<f64>)> = orders.iter().map(|&n| gauss_legendre(n, -1.0, 1.0)).collect();
-    let (ra, rb, cn) = (gauss_legendre(48, 0.0, 0.3).0, gauss_legendre(48, 0.3, 0.9).0, gauss_legendre(48, -1.0, 1.0).0);
-    let rad: Vec<f64> = ra.into_iter().chain(rb).collect();
+    // the ball's shells at the main orders and at the 3/4 ones: (r, cosines, azimuths, the halved line's steps too)
+    let mut rad: Vec<(f64, Vec<f64>, usize, bool)> = Vec::new();
+    for (n, np, quarter) in [(48, 96, halved.is_some()), (36, 72, false)] {
+        let cn = gauss_legendre(n, -1.0, 1.0).0;
+        for (a, b) in [(0.0, 0.3), (0.3, 0.9)] { for r in gauss_legendre(n, a, b).0 { rad.push((r, cn.clone(), np, quarter)); } }
+    }
     let each = par(cells.len() + rad.len(), |u| {
         let (mut lo, mut cnt) = (vec![f64::INFINITY; nd.len() + 1], 0u64);
         if u < cells.len() {
             let (c, s) = cells[u];
             let smin = s[0].min(s[1]).min(s[2]);
-            for (x, _) in &rules { for &a in x { for &b in x { for &d in x {
+            for (x, _) in &rules { let quarter = halved == Some(x.len()); for &a in x { for &b in x { for &d in x {
                 let k = [wrap(c[0] + 0.5 * s[0] * a), wrap(c[1] + 0.5 * s[1] * b), wrap(c[2] + 0.5 * s[2] * d)];
-                look(k, step_rule(torus_r(k)).min(smin / 64.0), &mut lo, &mut cnt);
+                look(k, step_rule(torus_r(k)).min(smin / 64.0), quarter, &mut lo, &mut cnt);
             } } } }
         } else {
-            let r = rad[u - cells.len()];
-            for &c in &cn { let s = (1.0 - c * c).sqrt(); for v in 0..96 { let p = 2.0 * PI * v as f64 / 96.0; look([r * s * p.cos(), r * s * p.sin(), r * c], step_rule(r), &mut lo, &mut cnt); } }
+            let (r, cn, np, quarter) = &rad[u - cells.len()];
+            for &c in cn { let s = (1.0 - c * c).sqrt(); for v in 0..*np { let p = 2.0 * PI * v as f64 / *np as f64; look([r * s * p.cos(), r * s * p.sin(), r * c], step_rule(*r), *quarter, &mut lo, &mut cnt); } }
         }
         (lo, cnt)
     });
@@ -526,8 +532,8 @@ fn gz8box(lam: f64, g_f: f64, orders: &[usize], drop: bool) -> bool {
     let bar = |i: usize| if i < nd.len() { nd[i].g } else { g_f };
     let worst = (0..lo.len()).map(|i| lo[i] / bar(i)).fold(f64::INFINITY, f64::min);
     let ok = worst >= 0.99;
-    println!("G-Z8 (i) lam {lam}{}: {} boxes at orders {:?}, the origin's ball, every step's points: {cnt} points with |k|_T >= 0.1 in {} cores and the exterior; the exterior's least half-gap {:.5} against 0.99 x {g_f} (denominators at most {:.4}); the least half-gap over its region's g {:.5} (>= 0.99): {}",
-        if drop { " [P-Z0: (pi, pi, pi) left out of the cores]" } else { "" }, cells.len(), orders, nd.len(), lo[nd.len()], 1.0 / (2.0 * (0.99 * g_f).sin()), worst, if ok { "green" } else { "RED" });
+    println!("G-Z8 (i) lam {lam}{}: {} boxes at orders {:?}{}, the origin's two balls, every step's points: {cnt} points with |k|_T >= 0.1 in {} cores and the exterior; the exterior's least half-gap {:.5} against 0.99 x {g_f} (denominators at most {:.4}); the least half-gap over its region's g {:.5} (>= 0.99): {}",
+        if drop { " [P-Z0: (pi, pi, pi) left out of the cores]" } else { "" }, cells.len(), orders, halved.map_or(String::new(), |n| format!(" (order {n} and the main ball with the halved steps)")), nd.len(), lo[nd.len()], 1.0 / (2.0 * (0.99 * g_f).sin()), worst, if ok { "green" } else { "RED" });
     ok
 }
 
@@ -672,7 +678,11 @@ fn main() {
         "gz4" => gz4(has("--plant-nf")),
         "gz8ii" if kept() => { let lam: f64 = a[1].parse().unwrap(); gz8ii_kept(lam, a.get(2).map(|x| x.parse().unwrap()).unwrap_or(lam)) }
         "gz8ii" => gz8ii(a[1].parse().unwrap()),
-        "gz8box" => { let o: Vec<usize> = a[3..].iter().filter_map(|x| x.parse().ok()).collect(); gz8box(a[1].parse().unwrap(), a[2].parse().unwrap(), &o, has("--drop")) }
+        "gz8box" => {
+            let at = a.iter().position(|x| x == "--halved");
+            let o: Vec<usize> = a.iter().enumerate().skip(3).filter(|(i, _)| at != Some(i - 1)).filter_map(|(_, x)| x.parse().ok()).collect();
+            gz8box(a[1].parse().unwrap(), a[2].parse().unwrap(), &o, at.map(|i| a[i + 1].parse().unwrap()), has("--drop"))
+        }
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
         "gz4diag" => gz4diag(),
         "corners" => corners(a[1].parse().unwrap(), a.get(2).map(|x| x.parse().unwrap()).unwrap_or(16)),

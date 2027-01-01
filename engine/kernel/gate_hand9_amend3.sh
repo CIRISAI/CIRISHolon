@@ -8,10 +8,12 @@
 #   k3              G-K3 with the electron's clause, P-K3
 #   w               G-W0, G-W3, G-W6, G-W8, G-W9 with P-W5, P-W2, P-W10, P-W1, P-W8, at lam = 1
 #   w1              G-W1's electron clause at f = 0, lam = 0, with P-W9a, P-W9b
+#   w1_light        G-W1's light clause at f = 0, lam = 0, with P-W4
 #   ka_light ka_electron   G-KA with P-KA, P-KAe
+#   ka_light_more   G-KA's light lines on F0 at 0.90 and 0.86 against the record, and at 0.785402668 where the carrier's half-gap stands
 #   ball            G-BALL on the cones, P-BALL
 #   z1 z2 z4        G-Z1 (P-Z1, P-Z1b, P-Z1c); G-Z2 (i), (ii), (iv) (P-Z2a, P-Z2d, P-Z2c); G-Z4 (P-Z4)
-#   z8i z8ii        G-Z8 (i) with P-Z0; (ii) with P-Z8
+#   z8i z8ii        G-Z8 (i), the two balls and the halved steps with it, and P-Z0; (ii) with P-Z8
 #   test            on the test layout at lam = 1: G-Z5's scalar clause with P-Z5b; G-Z7 with P-Z7, P-Z7b
 # usage: bash gate_hand9_amend3.sh <directory of the built examples of holon-kernel-ref and holon-unify> <outdir> <gate> ...
 set -uo pipefail
@@ -62,6 +64,10 @@ for g in "$@"; do
       rays w1 0 0 0 RZ 5 8 16 12; rays w1_pw9a 0 0 1 RZ 5 8 16 12; rays w1_pw9b 0 0 2 RZ 5 8 16 12
       run green w1_read node gate_hand9_known.mjs zero "$OUT/w1.txt"
       run red w1_pw9a_read node gate_hand9_known.mjs zero "$OUT/w1_pw9a.txt"; run red w1_pw9b_read node gate_hand9_known.mjs zero "$OUT/w1_pw9b.txt" ;;
+    w1_light) run green w1_light bash -c "'$EX/hand5_checks_forms' '$REC/hand5_runs' --form 0 1 | grep -E 'G-W1 light|P-W4'; f='$OUT/w1_light.txt'; if grep -q 'G-W1 light.*: green' \"\$f\" && grep -q 'P-W4.*: convicted' \"\$f\"; then echo GATE GREEN; else echo GATE RED; fi" ;;
+    ka_light_more)
+      for l in 0.90 0.86; do light "ka_f0_$l" 0 "$l" 0 "F0_$l" 5; run green "ka_f0_${l}_read" node gate_hand9_known.mjs light "$REC/hand6_runs/read_ladder/l$l/main_p1.txt" "$OUT/ka_f0_$l.txt" --ball; done
+      light ka_f0_gap 0 0.785402668 0 F0_0.785402668 5; run green ka_f0_gap_read node gate_hand9_known.mjs side "$OUT/ka_f0_gap.txt" ;;
     ka_light)
       light ka_f0 0 0.95 0 F0_0.95 5; light ka_f5 5 1 0 F5_1 5; light ka_pka 5 1 0 U 3
       run green ka_f0_read node gate_hand9_known.mjs light "$REC/hand6_runs/read_ladder/l0.95/main_p1.txt" "$OUT/ka_f0.txt" --ball
@@ -81,7 +87,7 @@ for g in "$@"; do
       run green z2iv "$C" gz2iv --form 9; run red z2iv_pz2c "$C" gz2iv --form 9 --plant-co ;;
     z4) run green z4 bash -c "cd ../.. && '$C' gz4 --form 9"; run red z4_pz4 bash -c "cd ../.. && '$C' gz4 --form 9 --plant-nf" ;;
     z8i)
-      run green z8i_A "$C" gz8box 1 0.03849 6 5 --form 9 --layout "$LAY/A.txt"; run green z8i_B "$C" gz8box 1 0.03849 5 --form 9 --layout "$LAY/B.txt"
+      run green z8i_A "$C" gz8box 1 0.03849 6 5 --halved 5 --form 9 --layout "$LAY/A.txt"; run green z8i_B "$C" gz8box 1 0.03849 5 --form 9 --layout "$LAY/B.txt"
       run red z8i_pz0 "$C" gz8box 1 0.03849 2 --form 9 --layout "$LAY/A.txt" --drop ;;
     z8ii) run green z8ii "$C" gz8ii 1 --form 9; run red z8ii_pz8 "$C" gz8ii 0 1 --form 9 ;;
     test)

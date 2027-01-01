@@ -2,7 +2,8 @@
 # HAND-9 amendment 3: every layout of the read, its gates and its plants, by the two generators, into <dir>.
 # usage: bash make_layouts.sh <dir> [name ...]     (no name: all of them)
 #        bash make_layouts.sh --check [name ...]   each name made afresh and compared, byte for byte, with the file here
-# Light: A, B the read's; T the test layout; PBALL P-BALL's; U uniform at pi/8 (P-KA, P-Z3); F0_0.95, F5_1 the known answers'.
+# Light: A, B the read's; T the test layout; PBALL P-BALL's; U uniform at pi/8 (P-KA, P-Z3); F0_0.95, F5_1, F0_0.90, F0_0.86 the known
+# answers', and F0_0.785402668 where F0's half-gap at (pi, pi, pi) is the read's carrier's.
 # Rays: E, E1 the read's (E1 is the amendment's E'); RT the test layout; RU P-E's and P-KAe's 96 uniform cells of one panel;
 # RF0, RF3, RF5 the known answers'; RZ the electron's at lam = 0.
 set -euo pipefail
@@ -10,7 +11,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUT="${1:?usage: make_layouts.sh <dir>|--check [name ...]}"; shift
 CHECK=0; if [ "$OUT" = --check ]; then CHECK=1; OUT="$(mktemp -d)"; fi
 mkdir -p "$OUT"
-ALL="A B T PBALL U F0_0.95 F5_1 E E1 RT RU RF0 RF3 RF5 RZ"
+ALL="A B T PBALL U F0_0.95 F5_1 F0_0.90 F0_0.86 F0_0.785402668 E E1 RT RU RF0 RF3 RF5 RZ"
 cd "$HERE"
 make() {
   case "$1" in
@@ -19,7 +20,7 @@ make() {
     T) node layout.mjs lay K9 1 1 --q 0.15 --tol 3e-4 --cap 0 --edge 2 ;;
     PBALL) node layout.mjs lay K9 1 0 --stop '(pi,pi,pi)' 4.5e-4 ;;
     U) node layout.mjs lay F5 1 0 --q 0 --tol 0 --cap 2 --edge 2 ;;
-    F0_0.95) node layout.mjs lay F0 0.95 0 ;;
+    F0_*) node layout.mjs lay F0 "${1#F0_}" 0 ;;
     F5_1) node layout.mjs lay F5 1 0 ;;
     E) node rays.mjs lay K9 1 ;;
     E1) node rays.mjs lay K9 1 --q 0.5 ;;

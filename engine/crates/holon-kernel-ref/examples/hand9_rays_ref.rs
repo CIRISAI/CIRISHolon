@@ -166,8 +166,13 @@ fn unit(p: &Plan, u: usize) -> Vec<([f64; 3], f64)> {
 fn hex(x: f64) -> String { format!("0x{:016x}", x.to_bits()) }
 
 fn main() {
-    let a: Vec<String> = std::env::args().skip(1).collect();
-    assert!(a.len() >= 9, "usage: hand9_rays_ref <form> <lam> <plants> <threads> <layout> <order> <inner> <polar> <panels> [--points | --fold]");
+    let mut a: Vec<String> = std::env::args().skip(1).collect();
+    // amendment 3 section 4 item 4: the point's two steps times this (the twin's alone)
+    let hscale: f64 = match a.iter().position(|x| x == "--hscale") {
+        Some(i) => { let v = a[i + 1].parse().unwrap(); a.drain(i..i + 2); v }
+        None => 1.0,
+    };
+    assert!(a.len() >= 9, "usage: hand9_rays_ref <form> <lam> <plants> <threads> <layout> <order> <inner> <polar> <panels> [--points | --fold] [--hscale s]");
     let int = |i: usize| a[i].parse::<usize>().unwrap();
     let (form, lam, plants, threads) = (int(0) as i32, a[1].parse::<f64>().unwrap(), int(2) as i32, int(3));
     let p = Plan { cells: read_rays(&std::fs::read_to_string(&a[4]).unwrap()), polar: int(7), panels: int(8) as i32, gn: rule(int(5)), gi: rule(int(6)), gp: rule(int(7)) };
@@ -203,6 +208,7 @@ fn main() {
             sc.spawn(|| {
                 let mut e = H5e::new(Trig::Kernel);
                 assert!(e.set_form(form) == 1 && e.set(lam, plants) == 1, "the referee refused the form, the strength or the plants");
+                e.hscale = hscale;
                 loop {
                     let u = next.fetch_add(1, Ordering::Relaxed);
                     if u >= units { break; }
@@ -230,6 +236,6 @@ fn main() {
     let (p3, c) = ((TWO_PI * TWO_PI) * TWO_PI, 1.0 / ((24.0 * PI) * PI));
     let x = [0, 1, 2].map(|j| -(s[j] / p3 + c));
     let d = ((x[0] + x[1]) + x[2]) / 3.0;
-    println!("OK form={form} lam={} plants={plants} cells={} order={} inner={} polar={} panels={} points={n} X0_bits={} X1_bits={} X2_bits={} D_bits={} S0_bits={} S1_bits={} S2_bits={} S3_bits={} I0_bits={} I1_bits={} I2_bits={} I3_bits={}",
-        a[1], p.cells.len(), a[5], a[6], a[7], a[8], hex(x[0]), hex(x[1]), hex(x[2]), hex(d), hex(s[0]), hex(s[1]), hex(s[2]), hex(s[3]), hex(i[0]), hex(i[1]), hex(i[2]), hex(i[3]));
+    println!("OK form={form} lam={} plants={plants} cells={} order={} inner={} polar={} panels={}{} points={n} X0_bits={} X1_bits={} X2_bits={} D_bits={} S0_bits={} S1_bits={} S2_bits={} S3_bits={} I0_bits={} I1_bits={} I2_bits={} I3_bits={}",
+        a[1], p.cells.len(), a[5], a[6], a[7], a[8], if hscale == 1.0 { String::new() } else { format!(" hscale={hscale}") }, hex(x[0]), hex(x[1]), hex(x[2]), hex(d), hex(s[0]), hex(s[1]), hex(s[2]), hex(s[3]), hex(i[0]), hex(i[1]), hex(i[2]), hex(i[3]));
 }

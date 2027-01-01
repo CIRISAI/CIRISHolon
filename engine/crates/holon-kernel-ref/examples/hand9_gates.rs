@@ -255,7 +255,9 @@ fn gk3(pk3: bool, form_e: i32, lam_e: f64) -> bool {
     }
     // HAND9_AMEND3 section 4 item 8: the stake's 1e-13 on the values the stencils take, through the five-point rule's weights
     // (their sizes sum to 3/2), on the scale of H5E-G1 (d)
-    let ok = e_m <= 1e-14 && e_i <= 1e-13 && e_rel <= 1.5e-13;
+    let bars = [e_m <= 1e-14, e_i <= 1e-13, e_rel <= 1.5e-13];
+    // green when every bar is met; the plant is convicted when it breaks every bar, the electron's in its own number
+    let ok = if pk3 { bars.iter().any(|&x| x) } else { bars.iter().all(|&x| x) };
     println!("G-K3{}: 1,000 modes, m(T k) at start 0 against m(k) at start 1: {e_m:.3e} (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: {e_i:.3e} (bar 1e-13; largest |I| {big:.3e}); the electron's point, form {form_e} at lam {lam_e}, at 100 loop points x 3 axes: {e_rel:.3e} of SA / hz + SB_j / (3 hp) (bar 1.5e-13; the largest |diff| {e_e:.3e}, at point {at}): {}",
         if pk3 { " with P-K3 (frames 1 and 2 swapped)" } else { "" }, if ok { "green" } else { "RED" });
     ok

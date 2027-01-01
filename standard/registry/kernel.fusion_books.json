@@ -1,0 +1,330 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.fusion_books",
+  "name": "the kernel's books of a fusion, counted in the walk's words",
+  "plain": "S3f keeps the books of a nuclear reaction. Each side is atoms, which S3c builds from closed sets of words, and words that stand free. The closed sets, the words, the beat bits and the colour places are counted on each side, and the reaction closes when the four are equal. Four hydrogens to a helium and two neutrinos close, and S3's declared masses leave 26.7310 MeV. Without the neutrinos the words differ and the kernel refuses it. The energy is the difference of declared masses, which nothing here derives.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the two sides of a reaction: on each its closed sets, its words, its beat bits, its places, its atoms, their electrons, its free neutrinos, its atoms with no declared mass and what the declared masses leave over the count; the energy between the sides, and whether the reaction is closed",
+    "unit_log10_m": -15
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s3f.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.nucleus_count",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S3F_RESULTS.md",
+      "quote": "**The kernel keeps the books of a nuclear reaction in the walk's words.**"
+    },
+    {
+      "path": "engine/kernel/S3F_RESULTS.md",
+      "quote": "A reaction closes when the four are equal on both sides."
+    },
+    {
+      "path": "engine/kernel/S3F_RESULTS.md",
+      "quote": "Four hydrogens to a helium and two neutrinos hold 4 sets, 16 words, 8 beat bits and 24 places on each side, and S3's declared masses leave 26.7310 MeV between them."
+    },
+    {
+      "path": "engine/kernel/S3F_RESULTS.md",
+      "quote": "A proton that ends as two positrons and two electrons keeps its words, its beat bits, its places and its charge, and the sets alone refuse it."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "the reaction that stands after a call"
+    },
+    {
+      "id": "books",
+      "reads": "the four books and the charge of each side"
+    },
+    {
+      "id": "energy",
+      "reads": "the energy of a reaction that closes, from the declared masses"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FUSE.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the four books, the charge, the atoms and their electrons of both sides, the first book that differs, whether the reaction is closed, its energy in u and in MeV, the neutrinos, the two refusal words and the two digests, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins3f.json, by holon-kernel-ref's examples/pin3f.rs)",
+            "over": "every call of the brief's five scripts: 2,904 records"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "books/own_count",
+      "readers": [
+        {
+          "id": "own_count",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FUSE.md",
+            "quote": "are the gate's own count from the calls"
+          },
+          "budget": {
+            "quantity": "each of the four books and the charge of each side, less the same counted word by word from the calls alone, the largest size at any record of the five scripts",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "books"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "energy/own_difference",
+      "readers": [
+        {
+          "id": "own_difference",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FUSE.md",
+            "quote": "is the gate's own difference from the table's bytes, summed in the calls' order, by bits"
+          },
+          "budget": {
+            "quantity": "the energy of each reaction that closes, in u, less the difference of the declared masses' remainders over the count, formed from the table's bytes in the calls' order",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energy"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    },
+    {
+      "id": "all",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/FUSE.md",
+            "quote": "the module equals the pins at every record of every script"
+          },
+          "budget": {
+            "quantity": "a call's return, the four books, the charge, the atoms and their electrons of both sides, the first book that differs, whether the reaction is closed, its energy in u and in MeV, the neutrinos, the two refusal words and the two digests, against the referee's for the same call",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins3f.json, by holon-kernel-ref's examples/pin3f.rs)",
+            "over": "every call of the brief's five scripts: 2,904 records"
+          },
+          "reads": [
+            "state"
+          ]
+        },
+        {
+          "id": "own_count",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FUSE.md",
+            "quote": "are the gate's own count from the calls"
+          },
+          "budget": {
+            "quantity": "each of the four books and the charge of each side, less the same counted word by word from the calls alone, the largest size at any record of the five scripts",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "books"
+          ]
+        },
+        {
+          "id": "own_difference",
+          "kind": "law",
+          "stated": {
+            "path": "engine/kernel/briefs/FUSE.md",
+            "quote": "is the gate's own difference from the table's bytes, summed in the calls' order, by bits"
+          },
+          "budget": {
+            "quantity": "the energy of each reaction that closes, in u, less the difference of the declared masses' remainders over the count, formed from the table's bytes in the calls' order",
+            "bound": 0,
+            "unit": "absolute"
+          },
+          "reads": [
+            "energy"
+          ]
+        }
+      ],
+      "order": {
+        "among": "not_stated"
+      },
+      "joint": {
+        "is": "not_measured"
+      }
+    }
+  ],
+  "regime": "S3f on its own module, on S3c's nuclei and S3's ten declared rows, hydrogen-1 to neon-20, atomic masses in u with their electrons; reactions in which no pair is made or unmade; the brief's five scripts; the runs of 2026-12-30 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9b9415ed25ba970dcf2baad5d65040b4d2405ae2dd8826659d2a7a39900313f7"
+          },
+          "quote": "equal to the referee's pins at 2,904 records of five scripts"
+        },
+        {
+          "gate": "the kernel, S3f: the committed kernel_s3f.wasm meets the referee's pins (pins3f.sha256; S3f 8 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "books/own_count",
+        "of": "reader",
+        "reader": "own_count"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9b9415ed25ba970dcf2baad5d65040b4d2405ae2dd8826659d2a7a39900313f7"
+          },
+          "quote": "the four books and the charge of both sides are the gate's own count from the calls, whole number for whole number, at every record"
+        },
+        {
+          "gate": "the kernel, S3f: the committed kernel_s3f.wasm meets the referee's pins (pins3f.sha256; S3f 8 gates)"
+        }
+      ]
+    },
+    {
+      "kind": "bound",
+      "for": {
+        "read": "energy/own_difference",
+        "of": "reader",
+        "reader": "own_difference"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "absolute"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S3F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9b9415ed25ba970dcf2baad5d65040b4d2405ae2dd8826659d2a7a39900313f7"
+          },
+          "quote": "at every close that holds, the gate's own difference from the table's bytes by bits"
+        },
+        {
+          "gate": "the kernel, S3f: the committed kernel_s3f.wasm meets the referee's pins (pins3f.sha256; S3f 8 gates)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants3f.mjs: 31 in the fragment's text, one byte of S3's table, S3c's neutron and one page of memory; a fault is caught when any test is red",
+      "planted": 34,
+      "caught": 34,
+      "evidence": [
+        {
+          "path": "engine/kernel/S3F_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "9b9415ed25ba970dcf2baad5d65040b4d2405ae2dd8826659d2a7a39900313f7"
+          },
+          "quote": "Planted faults: `node plants3f.mjs`, 34 of 34 caught."
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "sun_energy": {
+      "value": 26.731,
+      "unit": "MeV",
+      "source": {
+        "path": "engine/kernel/S3F_RESULTS.md",
+        "quote": "S3's declared masses leave 26.7310 MeV between them"
+      }
+    },
+    "three_heliums_energy": {
+      "value": 7.2747,
+      "unit": "MeV",
+      "source": {
+        "path": "engine/kernel/S3F_RESULTS.md",
+        "quote": "Three heliums to a carbon leave 7.2747 MeV"
+      }
+    },
+    "pairs_that_close": {
+      "value": 6,
+      "unit": "reactions of 550",
+      "source": {
+        "path": "engine/kernel/S3F_RESULTS.md",
+        "quote": "Of the 550 ways to write two of S3's ten atoms as one of them, 6 close"
+      }
+    },
+    "records_equal_to_the_referee": {
+      "value": 2904,
+      "unit": "records",
+      "source": {
+        "path": "engine/kernel/S3F_RESULTS.md",
+        "quote": "equal to the referee's pins at 2,904 records of five scripts"
+      }
+    }
+  },
+  "not_claimed": [
+    "An energy from the walk. It is the difference of S3's declared masses, and the binding stays declared.",
+    "A rate, a barrier or a weak rate, or that a reaction whose books close happens.",
+    "That the walk's words forbid a reaction whose books differ. The books are the count's reading of S3c's nuclei, held to the walk's charges.",
+    "That a closed set never opens. The wall keeps it at tree level, and the dimension-five term is the proton's own row.",
+    "A reaction that makes or unmakes a pair, and what the neutrinos carry off."
+  ],
+  "owed": [
+    "The binding of a nucleus, from the force between two closed sets.",
+    "The rate of each reaction, and what its neutrinos carry off."
+  ]
+}

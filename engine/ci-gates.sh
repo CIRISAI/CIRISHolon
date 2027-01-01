@@ -633,6 +633,19 @@ cargo run -q --release -p holon-kernel-ref --example pin3c 2>/dev/null >/dev/nul
   && ok "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (pins3c.sha256; S3c 8 gates)" \
   || no "the kernel, S3c: the committed kernel_s3c.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3c; cd kernel; sha256sum -c pins3c.sha256; node gate3c.mjs)"
 
+# S3f (2026-12-30, build mode; kernel/briefs/FUSE.md): the books of a fusion, four whole numbers counted on each side of a
+# reaction in the walk's words, and what S3's declared masses leave between the sides when the four are equal. A build,
+# with no stake (kernel/S3F_RESULTS.md; standard/registry/kernel.fusion_books.json). The referee's F0 is in the
+# holon-kernel-ref tests above. pin3f writes pins3f.json again; pins3f.sha256 holds it, S3's two fragments, S3c's and
+# both tiers' pins, and the module, kernel_s3f.wasm, which kernel/build_s3f.sh builds from them and kernel/src_s3f/.
+# gate3f.mjs reads F1 to F8, S3c's five scripts on this module among them.
+cargo run -q --release -p holon-kernel-ref --example pin3f 2>/dev/null >/dev/null \
+  && (cd kernel && sha256sum -c --quiet pins3f.sha256 >/dev/null 2>&1) \
+  && { _ci_skipped || ! command -v node >/dev/null 2>&1 || ! command -v wasm-tools >/dev/null 2>&1 \
+       || (cd kernel && node gate3f.mjs 2>/dev/null | grep -q '^S3f kernel gates: 8/8 (2904 records)$'); } \
+  && ok "the kernel, S3f: the committed kernel_s3f.wasm meets the referee's pins (pins3f.sha256; S3f 8 gates)" \
+  || no "the kernel, S3f: the committed kernel_s3f.wasm meets the referee's pins (cd engine; cargo run --release -p holon-kernel-ref --example pin3f; cd kernel; sha256sum -c pins3f.sha256; node gate3f.mjs)"
+
 # S4e (2026-12-25, build mode; kernel/briefs/EXACT.md): a molecule's electrons solved in the kernel, all at once and
 # with nothing dropped, in the declared basis STO-3G: any molecule of S3's ten nuclei with ten orbitals or fewer, and
 # from it water's shape and charge. A build, with no stake (kernel/S4E_RESULTS.md). The referee's X0, against the

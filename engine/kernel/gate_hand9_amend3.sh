@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HAND-9 amendment 3 (conformance/unify/HAND9_AMEND3.md section 4): the gates with their plants, one word each, every line kept in
+# HAND-9 amendments 3 and 4 (conformance/unify/HAND9_AMEND3.md section 4, HAND9_AMEND4.md): the gates with their plants, one word each, every line kept in
 # <outdir>. A gate must read green and a plant RED. No value of the carrier's integral is printed: the gate that takes one, on the
 # test layout (test), prints verdicts and differences.
 #   make            every layout made afresh by its generator and compared byte for byte
@@ -14,7 +14,9 @@
 #   ball            G-BALL on the cones, P-BALL
 #   z1 z2 z4        G-Z1 (P-Z1, P-Z1b, P-Z1c); G-Z2 (i), (ii), (iv) (P-Z2a, P-Z2d, P-Z2c); G-Z4 (P-Z4)
 #   z8i z8ii        G-Z8 (i), the two balls and the halved steps with it, and P-Z0; (ii) with P-Z8
-#   test            on the test layout at lam = 1: G-Z5's scalar clause with P-Z5b; G-Z7 with P-Z7, P-Z7b
+#   test            on the test layout at lam = 1: G-Z5's scalar clause with P-Z5b; G-Z7 at this read's steps and at the stake's cap, with P-Z7, P-Z7b at both
+#   k0_pins         no gate of the texts: the referee's pins after k0 against those of the record's own source (d0e49452b), built on this machine
+#                   with its examples in H9_RECORD_EX
 # usage: bash gate_hand9_amend3.sh <directory of the built examples of holon-kernel-ref and holon-unify> <outdir> <gate> ...
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -53,11 +55,15 @@ for g in "$@"; do
     layout) run green layout bash gate_hand9_layout.sh "$EX" "$OUT/layout" 9 ;;
     k0)
       SHOW=3 run green k0 bash -c "if bash gate_hand9_k0.sh '$EX'; then echo GATE GREEN; else echo GATE RED; fi"
-      # the referee's pins are the record's, by their sha256: the referee's source changed since, and its default path did not
-      run green k0_pins bash -c "n=0; m=0; for h in \$(grep -o 'sha256 [0-9a-f]*' '$OUT/k0.txt' | cut -d' ' -f2); do n=\$((n + 1)); grep -q \$h $REC/hand9_runs/gk0_wasm.txt && m=\$((m + 1)); done; echo \"\$m of \$n pin files have the record's sha256 (hand9_runs/gk0_wasm.txt)\"; if [ \$n -gt 0 ] && [ \$m = \$n ]; then echo GATE GREEN; else echo GATE RED; fi"
       P=build/hand9_pins; F=""
       for w in 9 10 11; do for l in 0 0.25 1; do "$EX/hand9_pins" light "$w" "$l" 0 --spheres "$LAY/A.txt" > "$P/spheres_${w}_$l.txt" || fail=1; F="$F $P/spheres_${w}_$l.txt"; done; done
       SHOW=30 run green k0_spheres bash -c "sha256sum $F | sed 's|  .*/|  |'; if node gate_hand9_mass.mjs kernel_h9.wasm $F; then echo GATE GREEN; else echo GATE RED; fi" ;;
+    k0_pins)
+      export RX="${H9_RECORD_EX:?the examples built from the record source}" REC
+      run green k0_pins bash -c 'P=build/hand9_pins; D=$(mktemp -d); one() { "$RX/hand9_pins" light "$1" "$2" $3 > "$D/$4" 2> /dev/null; if cmp -s "$D/$4" "$P/$4"; then echo "$4 the same, sha256 $(sha256sum < "$P/$4" | cut -c1-16)"; else echo "$4 NOT THE SAME"; fi; }; export -f one; export P D
+        { for w in 9 10 11 3 5; do for l in 0 0.25 1; do echo "$w $l 0 pins_${w}_$l.txt"; done; done; echo "9 0.25 1 pins_9_0.25_pw2.txt"; } | xargs -P 4 -L 1 bash -c "one \$0 \$1 \$2 \$3" | sort > "$D/all"; cat "$D/all"; n=$(grep -c "the same," "$D/all"); rm -r "${D:?}"
+        e=$(sha256sum < "$P/pins_h9e.json" | cut -d" " -f1); grep -q "$e" "$REC/hand9_runs/gk0_wasm.txt" && m=1 || m=0
+        echo "$n of 16 light files byte for byte the record source'"'"'s on this machine; the electron'"'"'s file $([ $m = 1 ] && echo has || echo has NOT) the record'"'"'s sha256"; if [ "$n" = 16 ] && [ $m = 1 ]; then echo GATE GREEN; else echo GATE RED; fi' ;;
     k3) run green k3 bash -c "cd .. && '$EX/hand9_gates' gk3"; run red k3_pk3 bash -c "cd .. && '$EX/hand9_gates' gk3 --plant-pk3" ;;
     w) run green w "$EX/hand5_checks_forms" "$REC/hand5_runs" --form 9 1 ;;
     w1)
@@ -95,8 +101,13 @@ for g in "$@"; do
       light test_forward 9 1 0 T 2 $B; light test_pz5b 9 1 8 T 2 $B; light test_pz7 9 1 32 T 2 --mirror $B; light test_pz7b 9 1 16 T 2 --mirror $B
       line test_reversed "$R" 1 "$N" 16 "$T" --form 9 --layout "$LAY/T.txt" --order 2 --mirror --mass-rev $B
       for c in "green z5_scalar forward" "red z5b_scalar pz5b"; do set -- $c; run "$1" "$2" bash -c "'$EX/hand6_read' gz5 '$OUT/test_$3.txt' | grep -o \"the scalar's .*\" | sed 's/^/G-Z5 on the test layout: /'"; done
-      run green z7 "$EX/hand6_read" gz7 "$OUT/test_forward.txt" "$OUT/test_reversed.txt"
-      run red z7_pz7 "$EX/hand6_read" gz7 "$OUT/test_forward.txt" "$OUT/test_pz7.txt"; run red z7_pz7b "$EX/hand6_read" gz7 "$OUT/test_forward.txt" "$OUT/test_pz7b.txt" ;;
+      # the same lines at the stake's step cap, every step doubled (HAND9_AMEND4 section 3)
+      light test2_forward 9 1 0 T 2 --hscale 2 $B; light test2_pz7 9 1 32 T 2 --mirror --hscale 2 $B; light test2_pz7b 9 1 16 T 2 --mirror --hscale 2 $B
+      line test2_reversed "$R" 1 "$N" 16 "$T" --form 9 --layout "$LAY/T.txt" --order 2 --mirror --mass-rev --hscale 2 $B
+      for c in "test z7" "test2 z7_stake_cap"; do set -- $c
+        run green "$2" node gate_hand9_known.mjs z7 "$OUT/$1_forward.txt" "$OUT/$1_reversed.txt"
+        for p in pz7 pz7b; do run red "$2_$p" node gate_hand9_known.mjs z7 "$OUT/$1_forward.txt" "$OUT/$1_$p.txt"; done
+      done ;;
     *) echo "no gate $g"; exit 2 ;;
   esac
 done

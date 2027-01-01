@@ -14,6 +14,9 @@
 //                                                                  section 4 items 2 and 4: each line's form, strength, plant bits, layout,
 //                                                                  orders and step scale against the list; green when all eight are its
 //        node gate_hand9_known.mjs z6 <read> <planted read>        P-Z6: delta_plus,0 above by 1e-4 and the other five values equal
+//        node gate_hand9_known.mjs z7 <forward line> <reversed line>
+//                                                                  HAND9_AMEND4 section 3: the two lines' delta_gamma within 1e-10 at
+//                                                                  the stake's step cap 2^-10 (--hscale 2), within 4e-10 at this read's
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -61,7 +64,8 @@ if (cmd === 'light') {
   // a layout's digest and count, from its text without comments and empty lines
   const lay = (n) => { const t = readFileSync(join(dir, `${n}.txt`), 'utf8').split('\n').filter((l) => l !== '' && !l.startsWith('#')).map((l) => l + '\n').join(''); return [createHash('sha256').update(t).digest('hex').slice(0, 16), String([...t].filter((c) => c === '.').length), String([...t.replace(/^rays/, '')].filter((c) => c >= 'a' && c <= 'x').length)]; };
   const [A, BB, E, E1] = ['A', 'B', 'E', 'E1'].map(lay), base = { form, lam: '1', plants: '0', mirror: undefined, plant: undefined, massrev: undefined };
-  const light = (L, order, o = {}) => ({ ...base, layout: L[0], N: L[1], order, nr: '48', nc: '48', np: '96', hscale: '1', no_ext: undefined, no_ball: undefined, ...o });
+  // the driver prints no form on F0
+  const light = (L, order, o = {}) => ({ ...base, form: form === '0' ? undefined : form, layout: L[0], N: L[1], order, nr: '48', nc: '48', np: '96', hscale: '1', no_ext: undefined, no_ball: undefined, ...o });
   const rays = (L, order, inner, polar, panels, o = {}) => ({ ...base, layout: L[0], cells: L[2], order, inner, polar, panels, hscale: undefined, ...o });
   const want = [light(A, '6'), light(A, '5', { no_ball: '1' }), light(BB, '5', { no_ball: '1' }), light(A, '6', { no_ext: '1', nr: '36', nc: '36', np: '72' }), light(A, '5', { hscale: '0.5' }),
     rays(E, '8', '8', '16', '12'), rays(E1, '6', '6', '12', '10'), rays(E1, '6', '6', '12', '10', { layout: undefined, hscale: '0.5' })];
@@ -82,5 +86,19 @@ if (cmd === 'light') {
   const d = Number(y[0]) - Number(x[0]);
   ok = Math.abs(d - 1e-4) <= 1e-10 && x.slice(1).every((v, i) => v === y[i + 1]);
   console.log(`P-Z6: the planted delta_plus,0 reads ${d.toExponential(3)} above the unplanted one, ${x.slice(1).filter((v, i) => v === y[i + 1]).length} of the other five values equal: ${ok ? 'caught' : 'NOT CAUGHT'}`);
-} else throw new Error('usage: light | side | electron | zero | pair | args | lines | z6');
+} else if (cmd === 'z7') {
+  const [f, r] = a.slice(0, 2).map(line), same = ['form', 'lam', 'N', 'order', 'nr', 'nc', 'np', 'hscale', 'points_ext', 'points_ball'], s = Number(f.hscale);
+  // the referee's line names no layout: its boxes, orders and points are the driver's
+  if (f.plants !== '0' || f.mirror !== undefined || same.some((k) => f[k] !== r[k]) || (r.layout ?? f.layout) !== f.layout) throw new Error('not one layout\'s two lines');
+  if (r.massrev !== undefined && (r.plants !== '16' || r.mirror === undefined)) throw new Error('not the reversed carrier');
+  // the lines are the test layout's, and the second is the reversed carrier or one of its two plants
+  if (f.form !== '9' || f.lam !== '1' || f.layout !== '9b365b3e2743c985' || f.order !== '2' || f.nr !== '24' || f.nc !== '24' || f.np !== '48') throw new Error('not the test layout\'s forward line');
+  if (r.mirror !== '1' || (r.plants !== '16' && r.plants !== '32')) throw new Error('not the reversed carrier or a plant of it');
+  // the stake's 1e-10 at its own steps, whose cap 2^-10 is this read's doubled; a point's rounding enters a line as 1/h^2
+  if (s !== 1 && s !== 2) throw new Error('a step the clause does not name');
+  const gamma = (l) => { const E = vec(l, 'E', 16); let t = 0; for (let j = 0; j < 3; j++) for (let x = 0; x < 3; x++) if (x !== j) t += (E[x] + E[3 * (x + 1) + j]) / 6; return -t / 12; };
+  const d = Math.abs(gamma(f) - gamma(r)), bar = 1e-10 * (2 / s) ** 2, weak = r.massrev === undefined && d > bar && d <= 1e-3;
+  ok = d <= bar;
+  console.log(`G-Z7 on the test layout, steps x ${s}, the cap 2^${s === 2 ? '-10' : '-11'}, ${r.massrev !== undefined ? 'the reversed carrier whole' : `plant bits ${r.plants}`} against the forward line: |delta_gamma difference| ${d.toExponential(3)} against ${bar.toExponential(0)}: ${ok ? 'green' : weak ? 'above it, under the plants\' own 1e-3' : 'RED'}`);
+} else throw new Error('usage: light | side | electron | zero | pair | args | lines | z6 | z7');
 process.exit(ok ? 0 : 1);

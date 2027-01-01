@@ -939,6 +939,14 @@ The sources are opened in
   the neutron `1`. Owed: the next order, `0.072` under the count at a contact rate of half the read's turn, whose
   size is the coupling, one debt with campaign 44. Ruled by the research lead, 2026-12-11: the dark-matter row is
   derived, and the fair table is 13.5 of 18 (`STEELMAN.md`, `CLAUDE.md`, archived whole in `archive/2026-12-11/`).
+- **153. One meeting rule at every number of walkers (ENCOUNTER-1, ENCOUNTER-2; `GANTT.md` A9b).** Two and three walkers
+  on the box `Z_3^3`, each with its own reader, read exactly in two finite fields. At three the rule's words have two
+  readings, and after one beat they differ in every reader bit at 13 of 13 starts. Ruled by the research lead,
+  2027-01-01: a meeting is a read, at one strength for a thing and its antiparticle, so three on one site are three pairs
+  (`conformance/unify/A9B_RULING_2027-01-01.md`; `CrewCPT.lean`). Records: `conformance/unify/A9B_ENCOUNTER1_RESULTS.md`,
+  `conformance/unify/A9B_ENCOUNTER2_RESULTS.md`, `conformance/unify/A9B_ENCOUNTER2_READ.md`; the branch is
+  `claude/a9b-encounter2`. Owed: the meeting's strength and its charge dependence; a density; a run that reads the rule
+  against a measured value.
 
 ### The speed of light
 

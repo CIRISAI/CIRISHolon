@@ -1,4 +1,4 @@
-# A9b-2: three walkers under the meeting rule, both readings at three (ENCOUNTER-2). DRAFT 2 (the mend), not frozen
+# A9b-2: three walkers under the meeting rule, both readings at three (ENCOUNTER-2). FROZEN 2027-01-01 (the text is draft 2, the mend)
 
 Draft 1 was written on 2027-01-01 (UTC) and committed alone (9a971d45) by the session that proved the meeting rule
 at every number of walkers (`lean/CIRISHolon/CrewMeet.lean`, commit 5ecae0e8). One adversarial review by a fresh
@@ -43,8 +43,8 @@ next: each walker, each pair, or all three together.
 task: A9b
 experiment: found.a9b.encounter
 part: A9b-2 (second). A9b-1 is frozen at 0b819434 and read. Section 12 goes through A9b-1's plan for this stake item by item: what is taken, what is not, and why
-status: DRAFT 2 (the mend), not frozen
-frozen_at: not frozen
+status: FROZEN 2027-01-01 (the text is draft 2, the mend after its one review)
+frozen_at: the commit that carries this line, committed alone
 model: A9b-1's box model with a third walker. Three labelled walkers on the box Z_3^3 (periodic), spin one half, one word; the beat is the fifteen hops of OrderBlind.subs (axis, weight) in time order; the hop on axis a of weight w is the spin-conditioned shift (spin +1 along a moves +w cells along a, spin -1 moves -w); after each hop all three walkers have hopped, then the meeting, then each walker's read exp(-i theta A (x) sigma_x), A the spin along n = (1,1,1)/sqrt 3, on that walker's own reader bit, kept across the beat, started at false; theta = pi/60 at every hop; nothing is traced at the beat's end (the state is kept whole)
 reader: each walker's own reader bit, one reader kept across the beat and turned at every hop, as A9b-1 staked it and read it (KEPT-NEEDED-BOTH). This is the record's forced reader (CLAUDE.md, "The read's reader is forced"). QA, whether A9b's read is that reader, is not ruled in a typed message; the stake takes it as its model and says so
 meeting_rule: MEET-READ as A9b-1 froze it, at every place where at most two walkers share a site: the two that share a site take exp(-i kappa A (x) A) on their two spins; walkers at different sites take the identity; kappa = theta = pi/60. Where all three share a site the rule's words have two readings (section 4), and this stake computes both: PAIR, every pair read by the other, exp(-i kappa (A_1 A_2 + A_1 A_3 + A_2 A_3)); SET, each walker read by the rest as one reader, exp(-i kappa A_1 A_2 A_3). Neither is taken as the walk's rule beforehand

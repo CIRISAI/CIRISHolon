@@ -131,3 +131,56 @@ MISS    pi/3 on an axis, weight 2.5000: moved, over the bound: 2.20000, want 1.0
 MISS    pi/3 on an axis, weight 5.5000: moved, over the bound: 0.00826456, want 1.00000 within 0.0001
    planted last: 8 lines miss
 MISS                    and no state is held closer, over the bound: 0.00000325801, want 1.00000 within 0.005
+
+
+1. Six places, one kind that goes ahead and one that goes back, six things in twelve slots, and they meet at every place (LightOnSea.rule_field)
+ok      a beat leaves the sea alone, but for a phase: 8.21103e-13, want 0.00000 within 1e-9
+ok      ahead of light and behind it, what is added and what is taken together, at most: 1.07553e-16, want 0.00000 within 6.66882306313541e-12
+   what is added alone, there: 0.0884; both together at light's own place after 0, 1 and 2 beats: 1.0000, 0.5685, 0.2984
+
+2. Five things in eighteen slots: a third kind goes three places a beat and meets nothing, and the field is part that kind, part one that meets (LightOnSea.one_weight, every_wave)
+ok      a beat leaves the sea alone, but for a phase: 1.08847e-12, want 0.00000 within 1e-9
+   of each wave j pi/3, what is added and keeps up, and what is taken and keeps up: 0.5047 + 0.0953, 0.1590 + 0.4410, 0.1590 + 0.4410, 0.5047 + 0.0953, 0.5363 + 0.0637, 0.5363 + 0.0637
+ok      the two together, apart from light's share 0.6 at most, on light's wave and the five: 8.20677e-13, want 0.00000 within 1e-9
+
+all as recorded
+
+planted faults
+   planted half: 2 lines miss
+MISS    ahead of light and behind it, what is added and what is taken together, at most: 0.0883796, want 0.00000 within 6.66882306313541e-12
+   planted sign: 1 lines miss
+MISS    ahead of light and behind it, what is added and what is taken together, at most: 0.176759, want 0.00000 within 6.66882306313541e-12
+   planted stir: 2 lines miss
+MISS    ahead of light and behind it, what is added and what is taken together, at most: 0.0361627, want 0.00000 within 1e-12
+   planted far: 3 lines miss
+MISS    ahead of light and behind it, what is added and what is taken together, at most: 0.0418386, want 0.00000 within 5.25158923453959e-12
+   planted wave: 1 lines miss
+MISS    the two together, apart from light's share 0.6 at most, on light's wave and the five: 0.377242, want 0.00000 within 1e-9
+   planted speed: 1 lines miss
+MISS    the two together, apart from light's share 0.6 at most, on light's wave and the five: 0.600000, want 0.00000 within 1e-9
+
+
+1. What any branch of a local rule lacks of the top speed, against the least its distance from the top-speed line allows
+   406 branches: the least is 0.965 of what is lacked on average, 0.997 at most
+ok      over what is lacked: 0.00000, want 0.00000 within 1e-12
+
+2. The five points of a line lifted by a gap, with a cone's own shape about each, three cells a beat: the least on any sea, over the least for one thing alone (LightLine.record_line)
+ok      a gap of 0.3 at each: 0.920284, want 0.920000 within 0.001
+ok      a gap of 0.1 at each: 0.961172, want 0.961000 within 0.001
+ok      a gap of 0.01 at each: 0.991643, want 0.992000 within 0.001
+ok      a gap of 0.001 at each: 0.998272, want 0.998000 within 0.001
+ok      a gap of 0.0001 at each: 0.999686, want 1.00000 within 0.001
+ok      the meeting scale at each, in parts of light's speed: 0.00000219693, want 0.00000219700 within 1e-9
+ok      the ruled reader's gaps on x, in parts of light's speed (0.890 of one thing alone): 0.00263514, want 0.00263500 within 0.000001
+ok      the ruled reader's gaps on y, in parts of light's speed (0.964 of one thing alone): 0.00271600, want 0.00271600 within 0.000001
+ok      the ruled reader's gaps on z, in parts of light's speed (0.936 of one thing alone): 0.00275537, want 0.00275600 within 0.000001
+
+all as recorded
+
+planted faults
+   planted twice: 1 lines miss
+MISS    over what is lacked: 0.993779, want 0.00000 within 1e-12
+   planted near: 1 lines miss
+MISS    over what is lacked: 6129.17, want 0.00000 within 1e-12
+   planted shape: 9 lines miss
+MISS    a gap of 0.3 at each: 1.19756, want 0.920000 within 0.001

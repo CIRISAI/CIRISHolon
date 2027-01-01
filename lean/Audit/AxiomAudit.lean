@@ -2317,6 +2317,41 @@ assert_standard_axioms CIRISHolon.LightLine.mass_stands_above
 assert_no_sorry CIRISHolon.LightLine.mass_outruns
 assert_standard_axioms CIRISHolon.LightLine.mass_outruns
 
+-- LightOnSea: on a filled sea, what of a field keeps up with light has one weight on every wave (conformance/unify/LIGHT_LINE_NOTE.md)
+assert_no_sorry CIRISHolon.LightOnSea.keeps_iff
+assert_standard_axioms CIRISHolon.LightOnSea.keeps_iff
+assert_no_sorry CIRISHolon.LightOnSea.kept_goes
+assert_standard_axioms CIRISHolon.LightOnSea.kept_goes
+assert_no_sorry CIRISHolon.LightOnSea.kept_is_mean
+assert_standard_axioms CIRISHolon.LightOnSea.kept_is_mean
+assert_no_sorry CIRISHolon.LightOnSea.kept_own
+assert_standard_axioms CIRISHolon.LightOnSea.kept_own
+assert_no_sorry CIRISHolon.LightOnSea.kept_moves
+assert_standard_axioms CIRISHolon.LightOnSea.kept_moves
+assert_no_sorry CIRISHolon.LightOnSea.none_ahead
+assert_standard_axioms CIRISHolon.LightOnSea.none_ahead
+assert_no_sorry CIRISHolon.LightOnSea.one_place
+assert_standard_axioms CIRISHolon.LightOnSea.one_place
+assert_no_sorry CIRISHolon.LightOnSea.kept_sum
+assert_standard_axioms CIRISHolon.LightOnSea.kept_sum
+assert_no_sorry CIRISHolon.LightOnSea.one_weight
+assert_standard_axioms CIRISHolon.LightOnSea.one_weight
+assert_no_sorry CIRISHolon.LightOnSea.block_moves
+assert_standard_axioms CIRISHolon.LightOnSea.block_moves
+assert_no_sorry CIRISHolon.LightOnSea.places_turn
+assert_standard_axioms CIRISHolon.LightOnSea.places_turn
+assert_no_sorry CIRISHolon.LightOnSea.every_wave
+assert_standard_axioms CIRISHolon.LightOnSea.every_wave
+assert_no_sorry CIRISHolon.LightOnSea.lifted_then_none
+assert_standard_axioms CIRISHolon.LightOnSea.lifted_then_none
+assert_no_sorry CIRISHolon.LightOnSea.record_points
+assert_standard_axioms CIRISHolon.LightOnSea.record_points
+assert_no_sorry CIRISHolon.LightOnSea.rule_field
+assert_standard_axioms CIRISHolon.LightOnSea.rule_field
+assert_no_sorry CIRISHolon.LightOnSea.sea_then_none
+assert_standard_axioms CIRISHolon.LightOnSea.sea_then_none
+assert_no_sorry CIRISHolon.LightOnSea.free_keeps
+assert_standard_axioms CIRISHolon.LightOnSea.free_keeps
 -- LeastBalanced: the least set of the sixteen's words that balances every charge (conformance/unify/LIGHT_LINE_NOTE.md)
 assert_no_sorry CIRISHolon.LeastBalanced.sg_odd
 assert_standard_axioms CIRISHolon.LeastBalanced.sg_odd

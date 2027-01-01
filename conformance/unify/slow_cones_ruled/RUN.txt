@@ -1,0 +1,92 @@
+the meeting scale 3.6901e-3 a beat; the room for the unified coupling 0.1184 in 1/alpha
+
+1. The cones under the meeting scale with the read at every hop, pi/60 each (the ruled reader)
+   (pi,pi,pi)  gap 3.6036e-5 a beat, 0.0098 of the scale, 1.321e+14 GeV; sign -1, electric 3.0000, magnetic 0.3333
+   (pi/2)^3 +  gap 2.8024e-3 a beat, 0.7594 of the scale, 1.027e+16 GeV; sign 1, electric 3.0000, magnetic 0.3333
+   pi - theta  gap 3.1611e-3 a beat, 0.8566 of the scale, 1.159e+16 GeV; sign -1, electric 3.0826, magnetic 0.5729
+   together, from the meeting scale down: light's price -0.0507 per unit of coupling, 1/alpha -7.20 for three sixteens with their partners
+
+2. The read at equal shares on each set of a frame's five hops (even: the frame read backward has it at the same places)
+   hops 1,2,3,4,5 even under  3, least 3.604e-5, light's price  -0.0507, 1/alpha   -7.199
+   hops 1,2,3,4   even under  1, least 1.330e-3, light's price  -0.0115, 1/alpha   -1.624
+   hops 1,2,3,5        under  3, least 1.449e-6, light's price  -0.0983, 1/alpha  -14.137
+   hops 1,2,4,5        under  5, least 1.467e-6, light's price  -0.1463, 1/alpha  -21.416
+   hops 1,3,4,5        under  2, least 1.467e-6, light's price  -0.0883, 1/alpha  -12.494
+   hops 2,3,4,5        under  2, least 1.303e-5, light's price  -0.0635, 1/alpha   -8.980
+   hops 4              under  0, least 5.081e-3, light's price   0.0000, 1/alpha    0.000  within the room
+   hops 5         even under  7, 7 of them with no gap: they run without end
+   hops 1,2,3          under  2, least 7.344e-5, light's price  -0.0522, 1/alpha   -7.383
+   hops 1,2,4          under  1, least 1.766e-3, light's price  -0.0083, 1/alpha   -1.173
+   hops 1,2,5          under  6, least 7.109e-5, light's price  -0.0784, 1/alpha  -12.142
+   hops 1,3,4          under  1, least 1.766e-3, light's price  -0.0083, 1/alpha   -1.173
+   hops 1,3,5          under  2, least 7.109e-5, light's price  -0.0324, 1/alpha   -4.583
+   hops 1,4,5     even under  3, least 2.652e-4, light's price  -0.0623, 1/alpha   -9.578
+   hops 2,3,4          under  1, least 1.656e-3, light's price  -0.0090, 1/alpha   -1.275
+   hops 2,3,5     even under  4, least 2.652e-4, light's price   0.0593, 1/alpha    8.381
+   hops 2,4,5          under  2, least 7.511e-5, light's price  -0.0626, 1/alpha   -9.285
+   hops 3,4,5          under  1, least 7.511e-5, light's price  -0.0438, 1/alpha   -6.198
+   hops 1,2            under  3, 2 of them with no gap: they run without end
+   hops 1,3            under  3, 1 of them with no gap: they run without end
+   hops 1,4       even under  1, least 1.005e-3, light's price  -0.0146, 1/alpha   -2.070
+   hops 1,5            under  2, 1 of them with no gap: they run without end
+   hops 2,3       even under  2, least 1.322e-3, light's price  -0.0001, 1/alpha   -0.017  within the room
+   hops 2,4            under  3, 1 of them with no gap: they run without end
+   hops 2,5            under  5, least 1.099e-3, light's price   0.0103, 1/alpha    1.153
+   hops 3,4            under  1, least 1.219e-3, light's price  -0.0125, 1/alpha   -1.763
+   hops 3,5            under  4, least 1.322e-3, light's price   0.0231, 1/alpha    3.267
+   hops 4,5            under  3, 1 of them with no gap: they run without end
+   hops 1              under  0, least 5.081e-3, light's price   0.0000, 1/alpha    0.000  within the room
+   hops 2              under  0, least 5.081e-3, light's price   0.0000, 1/alpha    0.000  within the room
+   hops 3              under  2, 1 of them with no gap: they run without end
+   within the room: 4 of 31 ({4} {2,3} {1} {2}); of the 7 even ones 1 ({2,3})
+
+3. Even shares of any size: a at hops 1 and 4, b at hops 2 and 3, the rest at the frame's end, in steps of 1/120
+   7381 sharings: with no cone under the meeting scale 0; the largest least gap 2.7967e-3, 0.758 of the scale; within the coupling's room 93 (2a from 0.000 to 0.200, 2b from 0.050 to 1.000)
+
+4. Against the record
+ok   (pi,pi,pi), every hop (KEPT_NODES.txt): 0.0000360358, want 0.00003603584728556 within 1e-16
+ok   (pi,pi,pi), hops 2 and 3 (ASTRA-SCREEN-1): 0.00508077, want 0.0050808 within 5e-7
+ok   every gap of every set of hops, from the definition, largest difference: 7.21645e-16, want 0 within 1e-14
+ok   (pi,pi,pi), every hop, against SlowCones.far_corner: 2.16840e-19, want 0 within 1e-18
+ok   (pi,pi,pi), either pair, against SlowCones.corner_pairs: 2.16840e-17, want 0 within 1e-16
+ok   least gap, hops 1 and 4 (ASTRA-SCREEN-1): 0.00100496, want 0.001005 within 5e-8
+ok   least gap, hops 2 and 3 (ASTRA-SCREEN-1): 0.00132206, want 0.0013221 within 5e-8
+ok   the seven corners at the frame's end, largest (KeptLeak): 1.07852e-31, want 0 within 1e-15
+ok   the 35 cones' electric less magnetic shares, added (HAND1): -218.570, want -218.5695 within 0.001
+ok   even sets within the room: 1.00000, want 1 within 0
+ok   cones under the scale, every hop: 3.00000, want 3 within 0
+
+all as recorded
+
+planted faults
+   planted scale: 3 lines miss
+MISS even sets within the room: 2.00000, want 1 within 0
+   planted sign: 3 lines miss
+MISS the 35 cones' electric less magnetic shares, added (HAND1): -239.903, want -218.5695 within 0.001
+   planted turn: 2 lines miss
+MISS every gap of every set of hops, from the definition, largest difference: 0.00698103, want 0 within 1e-14
+   planted corner: 2 lines miss
+MISS (pi,pi,pi), every hop, against SlowCones.far_corner: 0.0000234939, want 0 within 1e-18
+
+One reader kept for good, turned pi/60 a hop times the strength: the massless places of the step, for each of its marks
+   strength 0.00, mark +: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9227 per unit of coupling and factor of e
+   strength 0.25, mark +: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9295 per unit of coupling and factor of e
+   strength 0.25, mark -: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9294 per unit of coupling and factor of e
+   strength 0.50, mark +: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9516 per unit of coupling and factor of e
+   strength 0.50, mark -: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9503 per unit of coupling and factor of e
+   strength 0.75, mark +: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9957 per unit of coupling and factor of e
+   strength 0.75, mark -: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -0.9881 per unit of coupling and factor of e
+   strength 1.00, mark +: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -1.0805 per unit of coupling and factor of e
+   strength 1.00, mark -: 36 massless places, 14 where the step is +1 and 22 where it is -1; hands add to 0; light's price from them all -1.0478 per unit of coupling and factor of e
+ok   fewest massless places at any strength: 36, want 36 within 0
+ok   most: 36, want 36 within 0
+ok   places where the step is +1, fewest: 14, want 14 within 0
+ok   the hands, largest sum: 0, want 0 within 0
+ok   the 36 cones' electric less magnetic shares at strength zero, added (HAND1): -218.5695, want -218.5695 within 0.001
+all as recorded
+
+planted faults
+   planted sheet: 4 lines miss
+MISS fewest massless places at any strength: 14, want 36 within 0
+   planted sea: 2 lines miss
+MISS the 36 cones' electric less magnetic shares at strength zero, added (HAND1): 287.4029, want -218.5695 within 0.001

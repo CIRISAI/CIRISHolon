@@ -130,12 +130,13 @@ to it the line's slope is not zero, so no other standing point is near.
 what the ruling asks, and it turns into a test the walk can fail: a full content whose prices differ refutes it.
 
 **The door it leaves open.** The two theorems take every cone to pull light's speed to its own, so they speak of scales
-where the walk's 35 slow cones are out. A slow cone at a half turn pushes light's speed away (`KEPT_HAND_NOTE.md`, section
-6, sign `-1`). On the compounded carrier every slow cone drops out above the meeting scale
-(`SlowNodes.slow_above_meeting`). On the ruled carrier the one at `(pi, pi, pi)` does not: its gap is `3.604e-5` a beat,
-about `1e14` GeV, against the meeting scale's `3.7e-3`. With the two reflected interior reads the least gap is `1.0e-3`
-and `1.3e-3` (ASTRA-SCREEN-1), under it too. So on the ruled carrier that cone is in the sum from the cell to the meeting
-scale, at a third of light's speed and with the pushing sign, and what stands against it there is owed.
+where the walk's 35 slow cones are out. A slow cone at a half turn pushes light's speed away (`KEPT_HAND_NOTE.md`,
+section 6, sign `-1`). On the compounded carrier every slow cone drops out above the meeting scale
+(`SlowNodes.slow_above_meeting`). On the ruled carrier three do not (`SLOW_CONES_RULED_NOTE.md`). The lowest, at `(pi,
+pi, pi)`, has the gap `3.604e-5` a beat, about `1e14` GeV, against the meeting scale's `3.7e-3`; it moves at a third of
+light's speed and has the pushing sign. With the two reflected interior reads the least gap is `1.0e-3` and `1.3e-3`
+(ASTRA-SCREEN-1), under it too. So on the ruled carrier three slow cones are still in the sum below the meeting scale,
+and what stands against them is owed.
 
 **What it costs.** HAND-EPOCH (`conformance/omega/HAND_EPOCH_NOTE.md`) has the hand moving the read's place at every frame
 above the meeting scale, and the ripples' size asks for a last move at frame `2.140e4`, after it. Under the reading the
@@ -163,7 +164,7 @@ hand is zero above the meeting scale and moves nothing there. The ripples' row w
    scalar exchange of `16 16 10`.
 2. The force's carriers' whole price: what every thing adds (HAND-9, by the count), the partners' loops, the gauge
    partners, the content that closes, and the force's own loop, whose form is owed first.
-3. What stands against the slow cone at `(pi, pi, pi)` between the cell and the meeting scale on the ruled carrier.
+3. What stands against the three slow cones under the meeting scale on the ruled carrier.
 4. The ruling on section 5's reading, with its cost to the ripples' row.
 
 Row 1 stays "partly".

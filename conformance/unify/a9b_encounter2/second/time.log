@@ -1,0 +1,26 @@
+full run of the twenty inputs, one process, one thread
+command: nice -n 19 ./second inputs.txt rows.csv
+start:   2027-01-01T01:26:10Z
+input 0 done: 6.1 s, largest |<Phi|Phi> - 1| over the maps 3.4e-15
+input 1 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 3.6e-15
+input 2 done: 5.8 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+input 3 done: 5.8 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+input 4 done: 5.8 s, largest |<Phi|Phi> - 1| over the maps 3.7e-15
+input 5 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 3.6e-15
+input 6 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+input 7 done: 6.0 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+input 8 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 4.0e-15
+input 9 done: 6.0 s, largest |<Phi|Phi> - 1| over the maps 4.0e-15
+input 10 done: 6.0 s, largest |<Phi|Phi> - 1| over the maps 3.9e-15
+input 11 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 3.9e-15
+input 12 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 4.0e-15
+input 13 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 4.0e-15
+input 14 done: 6.0 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+input 15 done: 6.0 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+input 16 done: 6.3 s, largest |<Phi|Phi> - 1| over the maps 4.2e-15
+input 17 done: 6.4 s, largest |<Phi|Phi> - 1| over the maps 3.6e-15
+input 18 done: 6.0 s, largest |<Phi|Phi> - 1| over the maps 4.4e-15
+input 19 done: 5.9 s, largest |<Phi|Phi> - 1| over the maps 3.8e-15
+20 inputs, 940 rows, 119.1 s, peak memory 313 MB
+exit status: 0
+end:     2027-01-01T01:28:09Z

@@ -1,0 +1,23 @@
+ok   twenty inputs in the sheet's text
+ok   inputs.txt is the same list
+ok   the sheet's example, input 3, stands in it as written there
+ok   rows.csv ends with a newline and has no carriage returns
+ok   D, S, P of (PAIR,SET) and (SET,SETM): 280 rows, the sheet says 280
+ok   R1, R2, R3: 140 rows, the sheet says 140
+ok   K, B of PAIR and SET: 160 rows, the sheet says 160
+ok   FREE and the two-walker maps: 160 rows, the sheet says 160
+ok   the orders and the reversed maps: 80 rows, the sheet says 80
+ok   two walkers exchanged: 120 rows, the sheet says 120
+ok   940 rows, 940 different keys, none of an unknown shape
+ok   47 rows for each input 0..19
+ok   every value finite
+ok   inputs.txt and rows.csv against the text of the sheet
+ok   -O1 without -march and -O3 -march=native give byte-identical rows
+ok   no fused multiply-add in the program
+ok   clean under the address and undefined-behaviour sanitizers
+ok   47 rows, the same with empty lines and carriage returns
+ok   refused: 3,000,+z,100,-z,200
+ok   refused: 3,000,+z,100,-x,200,+z
+ok   refused: 3,00,+z,100,-z,200,+z
+ok   refused: a,000,+z,100,-z,200,+z
+ok   cos and sin of pi/60: compiler and C library agree to the last bit

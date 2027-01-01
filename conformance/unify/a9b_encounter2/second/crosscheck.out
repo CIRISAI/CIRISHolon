@@ -1,0 +1,23 @@
+input 0: compared, 37 s
+input 1: compared, 35 s
+input 2: compared, 36 s
+input 3: compared, 36 s
+input 4: compared, 34 s
+input 5: compared, 36 s
+input 6: compared, 33 s
+input 7: compared, 34 s
+input 8: compared, 37 s
+input 9: compared, 35 s
+input 10: compared, 34 s
+input 11: compared, 36 s
+input 12: compared, 37 s
+input 13: compared, 34 s
+input 14: compared, 36 s
+input 15: compared, 37 s
+input 16: compared, 39 s
+input 17: compared, 34 s
+input 18: compared, 36 s
+input 19: compared, 38 s
+ok   largest |difference| over all rows 5.1e-15 (limit 5e-14)
+940 rows compared by key, none missing, none left over
+exit status: 0

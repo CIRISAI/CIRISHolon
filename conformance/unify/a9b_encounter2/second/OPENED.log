@@ -1,0 +1,43 @@
+OPENED.log - blind author of the second program. Times are UTC, 2027-01-01. "Own directory" is
+/tmp/claude-0/s/436360352286/scratchpad/second-instrument/ ; every command was run from inside it, and everything I
+wrote is in it.
+
+A. ALREADY LOADED INTO MY CONTEXT BY THE HARNESS WHEN I STARTED (named only; none of it used here)
+ - Project instruction files: none visible. No CLAUDE.md, no other file of the repository and no git status or history
+   text was in my context.
+ - The environment block: it names the working directory /home/user/cirisholon-lean (the name only; that directory was
+   never opened, listed or searched).
+ - [One entry of the author's is left out here. It names text of the harness that holds nothing of this project.]
+ - Generic harness text: tool descriptions, instructions of the attached MCP servers, the list of skills, the
+   attribution reminder for commits. No skill was loaded.
+
+B. OPENED OR LISTED, IN ORDER
+ 1. before 01:07  read SECOND_SPEC.md, whole, before anything was written.
+ 2. 01:07  listed own directory (SECOND_SPEC.md was the only file in it). In the same command the versions of gcc,
+           glibc, python3 and numpy, and the machine: uname, nproc, lscpu, free, uptime (they read /proc and /sys).
+ 3. 01:09  wrote OPENED.log and inputs.txt; 01:11 wrote second.c. gcc read second.c, the system headers and libraries.
+ 4. 01:11  wrote other_inputs.txt, a list of my own; second read it and wrote other_rows.csv. Of that file I looked at
+           the number of lines and the first field of each.
+ 5. 01:13 - 01:23  wrote, edited and ran selftest.c (reads second.c; output selftest.out, which I read).
+ 6. 01:17 - 01:23  wrote, edited and ran crosscheck.py (reads other_inputs.txt and other_rows.csv), and drift_probe.py, a
+           scratch script that looked for the source of a deviation in crosscheck.py (read crosscheck.py and
+           other_rows.csv, printed deviations only; removed again).
+ 7. 01:23  a script read SECOND_SPEC.md once more, and inputs.txt, and compared the twenty inputs.
+ 8. 01:24 - 01:26  a folder scratch/ with other builds of second.c, three short lists and a four-line C program (removed
+           again; the same checks are now checks.sh). objdump and nm read the program second.
+ 9. 01:26 - 01:28  the full run: second read inputs.txt and wrote rows.csv; time.log written, which I read. Once more
+           lscpu and /proc/cpuinfo.
+10. 01:28  a script read rows.csv: shapes, counts and keys, no value printed. I have not looked at the values.
+11. 01:28 - 01:54  crosscheck.py read inputs.txt and rows.csv, twice (the second time only to print one figure instead of
+           one for each kind of row); output crosscheck.out, which I read.
+12. 01:40  checks.sh and check_rows.py read second.c, second, SECOND_SPEC.md, inputs.txt, other_inputs.txt and rows.csv;
+           output checks.out, which I read. Listed own directory.
+13. 01:41 - 01:56  selftest run twice more, selftest.out read; README.md written and corrected; times of six of my files
+           listed.
+14. from 01:57  a second full run into a temporary file of own directory, compared with rows.csv byte by byte and removed;
+           README.md, OPENED.log and time.log read once more; own directory listed.
+
+Not opened, listed or searched at any time: anything under /home/user, anything else under /tmp/claude-0 (listing my own
+directory with "ls -la" showed the line of its parent folder itself, not what is in it), any git history,
+the web, any other session's output. Background commands also had output files that the harness keeps under
+/tmp/claude-0/-home-user/; their names were shown to me, and I did not open them.

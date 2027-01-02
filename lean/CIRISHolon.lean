@@ -279,5 +279,6 @@ import CIRISHolon.LeastBalanced
 import CIRISHolon.MeetsNothing
 import CIRISHolon.LinkTime
 import CIRISHolon.LinkStill
+import CIRISHolon.NodeStays
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

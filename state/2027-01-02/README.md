@@ -20,7 +20,8 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | The ruled meeting of many walkers, in Lean: its charges and copies, what rests, its signal bound, its charge current, its contact, its mirror law, and the program that runs it, with a law of its own for every step | `lean/CIRISHolon/Crew*.lean` |
 | What one speed for light and the electron asks: meeting only slows a thing | `ONE_SPEED_ASKS_NOTE.md`, `NeverFaster.lean`, `SteadySpeed.lean` |
 | The 35 slow places of the beat, and what lifting them costs light | `SLOW_CONES_RULED_NOTE.md`, `LIGHT_LINE_NOTE.md`, `LOCAL_MIRROR_NOTE.md`, with `SlowCones.lean`, `LightLine.lean`, `LeastBalanced.lean`, `MeetsNothing.lean`, `LightOnSea.lean`, `LocalMirror.lean` |
-| **The links.** No hop, read or meeting of the ruled walk reads what stands on a link, so every link's angle is a constant of the walk, and light's own step is owed | `LINK_STILL_NOTE.md`, `LinkStill.lean` |
+| **The links.** No hop, read or meeting of the ruled walk reads what stands on a link, so every link's angle is a constant of the walk | `LINK_STILL_NOTE.md`, `LinkStill.lean` |
+| **Light's own step.** A strictly local step of the links sends light one cell a frame along each axis, keeps charge and lets no wave grow. Three asks force its law, and on every plane it is the light that the price campaigns write in by hand. The ruled walk does not hold it | `LIGHT_STEP_NOTE.md`, `light_step/` |
 | **Massless for good.** No read of up to a bit and three quarters a beat gives a mass to a thing of one hand, whatever stands beside it; a mass asks for the mirror partner | `NODE_STAYS_NOTE.md`, `NodeStays.lean` |
 | The families' five light copies: one exact equation for how each wears, which TURN-ONE-2's kernel read stands on | `LIGHT_LEVELS_NOTE.md`, `LightLevels.lean` |
 | The neutrino row: the third tie's side carries no debt, and the link is the last frame written whole | `REST_EDGE_NOTE.md`, `LAST_FILL_NOTE.md`, `RestEdge.lean`, `LastFill.lean` |
@@ -33,13 +34,15 @@ Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no 
 ## What waits on the research lead's word
 
 1. The pending lines of the root documents: `drafts/root_text/`. Two versions, `page_every.md` if no weaker strength gives one speed and `page_full.md` if that stays open. `state_text.py` applies either. One line more for `claude/price-form3` is in `drafts/bundle_price.patch`, and the list of 30 December is in `drafts/PROPOSED_TEXT_2026-12-30.md`.
-2. What stands in place of "the reader is forced". HAND-9 met that claim's own stop condition.
-3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes any of them.
+2. What stands in place of "the reader is forced". HAND-9 met that claim's own stop condition. The line proposed is in `drafts/root_text/page_full.md`, under `CLAUDE.md`. This session holds no ruling on it, so the root documents still say "forced".
+3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes each as a table, so A14's reads can be made on all three and compared.
 4. The last frame, written whole as the first is: the neutrino link's one premise.
 5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
-6. Plan rows B6, B7a and B7b: proposed text in `NODE_STAYS_NOTE.md` and `LINK_STILL_NOTE.md`. Light's own step is a read of the links' field: a crowd at the ruled strength gives none (`LINK_STILL_NOTE.md`, "The second road").
+6. Plan rows B6, B7a and B7b: proposed text in `NODE_STAYS_NOTE.md` and `LINK_STILL_NOTE.md`. A crowd at the ruled strength gives light no step (`LINK_STILL_NOTE.md`, "The second road").
+7. Whether the links have a step of their own, the one in `LIGHT_STEP_NOTE.md`. With it light is no longer written in by hand, and the electron's price with it is the next stake.
 
 ## Not on this branch
 
+- `claude/read-whole`, the branch of the session that wrote READ-WHOLE: the silence ruling as it took it down, `ReadWhole.lean` and its note. It is joined to this branch as that stood at `bdd4e7eb7`, and names `READ_CHARGE_NOTE.md` as the one that stands where the two differ. It changes one paragraph of `CAMPAIGNS.md`, 153.
 - `claude/price-form3`, the price's approved text. It is on GitHub under its own name, and meets this branch in one line of `papers/CLAIMS.tsv`.
 - HAND-9's restart files, 38 MB, and TURN-ONE-2's remade data, 900 MB. The first is for a line that did not finish, and all finished. The second is made again by `turn_one2_runs/cpu/remake.sh`.

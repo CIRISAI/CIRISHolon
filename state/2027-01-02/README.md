@@ -26,13 +26,13 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | **What a whole turn of the clock gives away.** A walk that repeats once a beat keeps its phases only up to whole turns. With light's own step in the walk a thing at rest gives off light about once a beat, at all 21 places the step can stand. With the ruled meeting alone it lasts `337` beats above a filled sea, and the sea itself does not rest. With light held to its first band, as the price is read, a thing at rest gives off none at first order. The sameness is proved, for every light of one link a step that keeps up with the front; the chances are computed | `WHOLE_TURN_NOTE.md`, `WHOLE_TURN_FORM.md`, `whole_turn/`, `WholeTurn.lean` |
 | **Massless for good.** No read of up to a bit and three quarters a beat gives a mass to a thing of one hand, whatever stands beside it; a mass asks for the mirror partner | `NODE_STAYS_NOTE.md`, `NodeStays.lean` |
 | The families' five light copies: one exact equation for how each wears, which TURN-ONE-2's kernel read stands on | `LIGHT_LEVELS_NOTE.md`, `LightLevels.lean` |
-| **Where the matter excess comes from, in one bath.** The excess is a sum over frames of what the change of the read does to what is there, so a steady read makes none, also with matter and antimatter together; its sign is a covariance over the tau's three weights | `ExcessSum.lean` |
+| **Where the matter excess comes from, in one bath.** The excess is a sum over frames of what the change of the read does to what is there, so a steady read makes none, also with matter and antimatter together; its sign is a covariance over the tau's three weights. It holds with the heavy states' count kept beside the two, and the Higgs' net is then the leptons' net at every frame | `ExcessSum.lean` |
 | The neutrino row: the third tie's side carries no debt, and the link is the last frame written whole | `REST_EDGE_NOTE.md`, `LAST_FILL_NOTE.md`, `RestEdge.lean`, `LastFill.lean` |
 | The hand ladder's first finding: the third form needs no rung | `HAND_LADDER1_STAKE.md` |
 | The price's value, the note of 31 December with its programs and logs | `PRICE_VALUE_NOTE_2026-12-31.md`, `price_value/` |
 | Three small tools for planted false forms in Lean: open them, check that each is refused, wrap comments | `tools/` |
 
-Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 15,205 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
+Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 15,214 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
 
 ## What waits on the research lead's word
 

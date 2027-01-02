@@ -1,0 +1,8 @@
+// HAND-9, beside the read, deciding nothing: the stake's own line for each slow place, s (e - b) ln(R_n / g_n) / (24 pi^2) with R_n and g_n a beat, as HAND9_AMEND2 section 2 lists them; and its move with the strength
+import { cones, pi } from '../../../hand_ladder1_runs/cone_law.mjs';
+const w = (c) => { const G = c.G, tr = G[0][0] + G[1][1] + G[2][2], m2 = G[0][0] * G[1][1] - G[0][1] ** 2 + G[1][1] * G[2][2] - G[1][2] ** 2 + G[0][0] * G[2][2] - G[0][2] ** 2; return c.s * (tr - m2) / 3 / c.det / (24 * pi * pi); };
+let t = 0, W = 0; const by = new Map(); for (const c of cones('K9', 1)) { const g = 3 * c.g, x = w(c) * Math.log(Math.max(1, c.R / g)); t += x; W += w(c); const q = by.get(c.name) ?? [0, 0, Infinity, 0, c.s, 0]; q[0]++; q[1] += x; q[2] = Math.min(q[2], g); q[3] = Math.max(q[3], g); q[5] += w(c); by.set(c.name, q); }
+for (const [k, q] of by) console.log(k, 'n', q[0], 'step', q[4], 'gap a beat', q[2].toExponential(3), q[3].toExponential(3), 'weight', q[5].toFixed(5), 'near-log', q[1].toFixed(4));
+console.log('sum of near-logs', t.toFixed(4), 'sum of weights', W.toFixed(4));
+const T = [[6, 4, 1.375], [6, -25.3333, -1.3380], [3, -3.6667, -0.7037], [3, 3, 1 / 3], [1, -3, -1 / 3], [4, -19.6505, -0.4623], [4, -3.0826, -0.5729]]; console.log('weights at no strength (HAND1_AMEND1 table):', T.reduce((a, [n, e, b]) => a + n * (e - b), 0).toFixed(3), 'over 24 pi^2', (T.reduce((a, [n, e, b]) => a + n * (e - b), 0) / (24 * pi * pi)).toFixed(4));
+const c0 = cones('K9', 1)[0]; console.log('far corner weight', w(c0).toFixed(6), 'its move with the strength: 4 ln lam times', (-w(c0)).toFixed(6));

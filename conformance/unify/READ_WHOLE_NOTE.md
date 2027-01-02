@@ -1,5 +1,7 @@
 # READ-WHOLE: one reader reads the site whole, and the meeting's strength is the read's own
 
+**Read with `READ_CHARGE_NOTE.md`.** That note proves findings 1 to 5 here, gives finding 4 frame by frame (the product of the two charges is the mean over the three colours), and mends six lines of this note's draft (`state/2027-01-02/drafts/READ_WHOLE_REVIEW.md`). Where the two differ, it stands. The text changes listed at this note's end are carried by `drafts/root_text/` on the state branch; of them this branch changes `CAMPAIGNS.md` 153 alone. A reader of the electric charge alone reads no neutrino; which charge the reader reads waits on the research lead's word.
+
 witness: `CIRISHolon.ReadWhole.one_reader`, `meeting_forced`, `site_whole` (`lean/CIRISHolon/ReadWhole.lean`). Spine:
 `CrewCharge.silent_iff_form`, `CrewMeet.crewRuleOn`, `Locks.sixteen_balanced`. Ruling:
 `READ_WHOLE_RULING_2027-01-02.md`. A derivation with exact checks (`read_whole/check.mjs`, `read_whole/RUN.txt`, six

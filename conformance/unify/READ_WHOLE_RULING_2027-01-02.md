@@ -1,5 +1,7 @@
 # READ-WHOLE: ruling of 2027-01-02 on what silence covers
 
+**The ruling's record is `SILENCE_RULING_2027-01-02.md`.** This file is the same ruling as this branch took it down, kept for `ReadWhole.lean`.
+
 Ruled by the research lead, 2027-01-02 (UTC): **silence covers the reader and every balanced set.** The words: "Yes,
 silence covers the reader and every balanced set - lock down the lean and perform the remaining forced derivation".
 

@@ -1,0 +1,40 @@
+box 15 Oh1: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 1.485e-3
+box 15 Ohs: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 1.398e-3
+box 15 O11: G-VEC 72 of 72 modes within 2 b_P = 1.123e-13 (largest 1.066e-13); G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 6.734e-5
+box 15 O1s: G-VEC 72 of 72 modes within 2 b_P = 1.123e-13 (largest 8.589e-14); G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 6.249e-5
+box 15 O21: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 4.199e-6
+box 15 O2s: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 4.733e-6
+box 21 Oh1: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 4.364e-4
+box 21 Ohs: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 4.115e-4
+box 21 O11: G-VEC 108 of 108 modes within 2 b_P = 1.550e-13 (largest 9.034e-14); G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 2.588e-5
+box 21 O1s: G-VEC 108 of 108 modes within 2 b_P = 1.550e-13 (largest 6.477e-14); G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 2.446e-5
+box 21 O21: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 8.118e-7
+box 21 O2s: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.047e-7
+box 27 Oh1: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.349e-4
+box 27 Ohs: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.283e-4
+box 27 O11: G-VEC 108 of 108 modes within 2 b_P = 1.976e-13 (largest 1.169e-13); G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 6.174e-6
+box 27 O1s: G-VEC 108 of 108 modes within 2 b_P = 1.976e-13 (largest 1.852e-13); G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 2.506e-6
+box 27 O21: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 4.890e-7
+box 27 O2s: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 5.081e-7
+box 15 Fh1: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 2.026e-9
+box 15 Fhs: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 9.696e-10
+box 15 F11: G-VEC 72 of 72 modes within 2 b_P = 1.123e-13 (largest 1.109e-13); G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 8.954e-11
+box 15 F1s: G-VEC 71 of 72 modes within 2 b_P = 1.123e-13 (largest 4.945e-5) [161:1:4.95e-5]; G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 8.050e-10
+box 15 F21: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 5.760e-9
+box 15 F2s: G-DISTINCT 72 of 72; G-ASSIGN 72 of 72; smallest neighbour gap 4.151e-9
+box 21 Fh1: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.153e-9
+box 21 Fhs: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 3.056e-9
+box 21 F11: G-VEC 108 of 108 modes within 2 b_P = 1.550e-13 (largest 1.493e-13); G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 6.244e-10
+box 21 F1s: G-VEC 108 of 108 modes within 2 b_P = 1.550e-13 (largest 1.527e-13); G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.015e-10
+box 21 F21: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.017e-9
+box 21 F2s: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 1.313e-10
+box 27 Fh1: G-DISTINCT 108 of 108; G-ASSIGN 107 of 108 [500:1:2:2.66e-15 500:2:3:1.57e-13 500:3:4:2.95e-17 500:4:5:2.41e-17 500:5:6:5.33e-17 500:6:1:1.55e-14]; smallest neighbour gap 2.413e-9
+box 27 Fhs: G-DISTINCT 108 of 108; G-ASSIGN 107 of 108 [702:1:2:9.35e-18 702:2:3:4.77e-17 702:3:4:2.76e-17 702:4:5:3.21e-17 702:5:6:7.51e-18 702:6:1:7.98e-14]; smallest neighbour gap 9.731e-10
+box 27 F11: G-VEC 106 of 108 modes within 2 b_P = 1.976e-13 (largest 9.682e-5) [263:1:9.68e-5 488:6:8.64e-9]; G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 8.227e-10
+box 27 F1s: G-VEC 106 of 108 modes within 2 b_P = 1.976e-13 (largest 1.855e-5) [10:1:1.85e-5 270:1:1.65e-5]; G-DISTINCT 108 of 108; G-ASSIGN 106 of 108 [253:1:2:3.90e-14 253:2:3:2.29e-17 253:3:4:2.69e-17 253:4:5:5.34e-17 253:5:6:2.24e-17 253:6:1:5.26e-14 270:2:3:2.46e-16 270:3:4:3.94e-17 270:4:5:3.25e-17 270:5:6:5.67e-17 270:6:2:6.79e-17]; smallest neighbour gap 6.692e-10
+box 27 F21: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 6.543e-9
+box 27 F2s: G-DISTINCT 108 of 108; G-ASSIGN 108 of 108; smallest neighbour gap 2.273e-9
+P-DISTINCT, P-ASSIGN (box 21 O11, the second level started from the first's root): G-DISTINCT fails at 108 of 108, G-ASSIGN at 108 of 108: CONVICTED, CONVICTED
+P-VEC (box 21 O11) CONVICTED
+G-VEC, G-DISTINCT, G-ASSIGN: T-ONE GREEN, T-FRAME RED
+gvec plants CONVICTED

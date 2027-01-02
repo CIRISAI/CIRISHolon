@@ -1,0 +1,8 @@
+a thing and its antiparticle on one cell, a third thing apart, one beat: how far the third thing and the reader are from what they are with the pair absent
+  strength, the product of the two charges   the thing 3.056e-3 7.786e-4 2.007e-4   the reader 1.313e-1 4.361e-2 1.171e-2   at pi/60, pi/120, pi/240
+  one strength for every pair                the thing 1.423e-2 7.619e-3 3.885e-3   the reader 1.301e-1 4.337e-2 1.168e-2   at pi/60, pi/120, pi/240
+  strength, the sum of the two charges       the thing 1.572e-2 7.838e-3 3.921e-3   the reader 1.311e-1 4.355e-2 1.171e-2   at pi/60, pi/120, pi/240
+  no meeting, the shared reader alone        the thing 1.951e-15 2.502e-15 2.486e-15   the reader 1.309e-1 4.352e-2 1.170e-2   at pi/60, pi/120, pi/240
+  the product, the pair's spins opposed       the thing 8.716e-3 4.584e-3 2.330e-3   the reader 1.544e-1 6.950e-2 3.134e-2
+  the product, both spins along colour's line: after one hop 4.267e-16 4.832e-3; after the beat 2.514e-3 1.276e-1
+  no hop, one read: both along colour's line 1.110e-16; both up, off that line 7.284e-3; opposed along it 2.091e-1; one thing alone along it 1.047e-1

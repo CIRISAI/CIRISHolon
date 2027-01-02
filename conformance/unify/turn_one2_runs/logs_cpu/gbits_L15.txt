@@ -1,0 +1,14 @@
+br3ref mirror: tag XO1, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag XO1, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br1ref answer kernel: 96 requests
+grace-sched stand-in: done: rc 0, 5 s
+br1ref answer kernel: 96 requests
+grace-sched stand-in: done: rc 0, 4 s
+br3ref mirror: tag XF1, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br3ref mirror: tag XF1, L 15, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 16 mirror modes, 96 requests, 0 skipped
+br1ref answer kernel: 96 requests
+grace-sched stand-in: done: rc 0, 4 s
+br1ref answer kernel: 96 requests
+grace-sched stand-in: done: rc 0, 5 s
+G-BITS box 15: 192 of 192 referee series equal lane R's bit for bit (T-ONE and T-FRAME eigen-starts); P-BITS (the turn moved by 1e-9): 192 of 192 differ
+G-BITS box 15 GREEN; P-BITS CONVICTED

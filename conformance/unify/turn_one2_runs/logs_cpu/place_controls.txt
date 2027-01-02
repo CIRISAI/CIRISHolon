@@ -1,0 +1,17 @@
+The two controls of TURN-ONE-2's amendment 6, on box 21, standing read (its strength 0.0038986305298824853), lambda = 1 (form: six_spin/sixspin_one.mjs; gate: turn_one2_runs/tools/two_host.mjs gplace).
+
+1. The record's solve on both sides, at the staked turn 0.021411882388725895: O11 and F11 by 'lev ... 21 54' with no vec=1; GPO1, GPO2, GPF1, GPF2, PP1 as stage place left them.
+G-PLACE T-ONE, p = 1: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+G-PLACE T-ONE, p = 2: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+G-PLACE T-FRAME, p = 1: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+G-PLACE T-FRAME, p = 2: 108 of 108 modes within 7.748e-14 (largest 6.662e-16)
+P-PLACE (T-ONE at place 1 with the turn left on direction 0): passes at 0 of 108: CONVICTED
+G-PLACE GREEN; P-PLACE CONVICTED
+
+2. The converged solve on both sides, off the staked point, at the turn 0.03: the same seven jobs, each with vec=1.
+G-PLACE T-ONE, p = 1: 108 of 108 modes within 7.748e-14 (largest 4.442e-16)
+G-PLACE T-ONE, p = 2: 108 of 108 modes within 7.748e-14 (largest 4.442e-16)
+G-PLACE T-FRAME, p = 1: 108 of 108 modes within 7.748e-14 (largest 6.662e-16)
+G-PLACE T-FRAME, p = 2: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)
+P-PLACE (T-ONE at place 1 with the turn left on direction 0): passes at 0 of 108: CONVICTED
+G-PLACE GREEN; P-PLACE CONVICTED

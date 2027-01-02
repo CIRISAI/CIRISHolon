@@ -4,6 +4,7 @@
 //! and GGS's Eq. (94) estimate of the collinear rate from the LPM equation of Anisimov, Besak and Bödeker
 //! (arXiv:1012.3784, Eqs. 35, 39, A.4 to A.15). `T = 1`. Zero dependencies.
 use crate::join_product1::{self, Rules};
+use crate::join_rate2_store::keep;
 use std::f64::consts::PI;
 
 // ------------------------------------------------------------------ special functions
@@ -341,6 +342,10 @@ pub fn nested(centre_sign: f64, f: &(dyn Fn(f64, f64, f64, f64) -> f64 + Sync)) 
 /// `fe_full(G)`: GGS Eq. (44), the `delta l` part, as the stake's section 1.1 writes it; `timelike` keeps `|k0| > K` only
 /// (the part printed beside).
 pub fn fe_full(g: f64, flt: &FeFault, timelike: bool) -> f64 {
+    let t = [flt.half, flt.no_i0, flt.no_sh, flt.htl_only, flt.bar, timelike].map(|b| b as u8);
+    keep(&format!("fe {:016x} {t:?}", g.to_bits()), || [fe_full_now(g, flt, timelike), 0.0])[0]
+}
+fn fe_full_now(g: f64, flt: &FeFault, timelike: bool) -> f64 {
     let flt = *flt;
     nested(1.0, &move |s, p, kk, k0| {
         if timelike && k0.abs() <= kk {
@@ -372,6 +377,9 @@ pub fn pi_shapes(k0: f64, kk: f64) -> (f64, f64) {
 /// Eq. (40)/(43): the Higgs-exchange rate for `Pi^A = a_b Pi_B + a_f Pi_F`, with (41) (`full` false) or the full
 /// `2 Pi k^2 / (k^4 + Pi^2)` (`full` true).
 pub fn gamma_phi(a_b: f64, a_f: f64, full: bool) -> f64 {
+    keep(&format!("phi {:016x} {:016x} {}", a_b.to_bits(), a_f.to_bits(), full as u8), || [gamma_phi_now(a_b, a_f, full), 0.0])[0]
+}
+fn gamma_phi_now(a_b: f64, a_f: f64, full: bool) -> f64 {
     -nested(-1.0, &move |s, p, kk, k0| {
         let q0 = k0 + s * p;
         let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
@@ -580,6 +588,12 @@ pub fn dgamma_n(c: &Coll, kt: &KTable, k: f64, gl: &(Vec<f64>, Vec<f64>)) -> f64
 /// `(Gamma_N, Phi)`: the total `int d^3k dGamma/d^3k` and `Phi = int dk k^2 (dGamma/d^3k) w(k) / n_F(k)`, `k` in
 /// `[0.02, 25]` by Gauss-Legendre in `ln k`.
 pub fn gamma_n_phi(c: &Coll) -> (f64, f64) {
+    let Coll { ml2, mphi2, md2, mdy2, c2g2, yg2, dr } = *c;
+    let t: Vec<String> = [ml2, mphi2, md2, mdy2, c2g2, yg2, dr].iter().map(|x| format!("{:016x}", x.to_bits())).collect();
+    let v = keep(&format!("lpm {}", t.join(" ")), || gamma_n_phi_now(c).into());
+    (v[0], v[1])
+}
+fn gamma_n_phi_now(c: &Coll) -> (f64, f64) {
     let kt = KTable::new(c);
     let glp = gauss_legendre(48);
     let glk = gauss_legendre(48);

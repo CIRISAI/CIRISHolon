@@ -1,0 +1,4 @@
+light's price on f = 9 less f = 5's at full strength: -1.031237; the records' -1.069868; off by 3.61 %; 433 boxes of order 4, 1330176 modes, 1224 s
+   plant, one axis left out: -0.650806, off by 39 %; the links' loops left out: -1.050740, by 1.8 %
+the electron's price on f = 9 less f = 5's at full strength: -0.062845; the records' -0.062377; off by 0.75 %; 71 boxes of order 3, 46008 points a strength, the band's volume 4.959741, 179 s
+   plant, one axis left out: -0.041774, off by 33 %

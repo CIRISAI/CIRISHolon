@@ -1,0 +1,9 @@
+  main: form=9 lam=1 plants=0 layout=5ad641447ccf540e N=30125 order=6 nr=48 nc=48 np=96 hscale=1 points_ext=6507000 points_ball=442368
+  np: form=9 lam=1 plants=0 layout=5ad641447ccf540e N=30125 order=5 nr=48 nc=48 np=96 hscale=1 no_ball=1 points_ext=3765625 points_ball=0
+  npp: form=9 lam=1 plants=0 layout=5ad641447ccf540e N=30125 order=5 nr=48 nc=48 np=96 hscale=1 no_ball=1 points_ext=3765625 points_ball=0   NOT THE LIST'S: layout asked 455238c029608de2, N asked 31191
+  b34: form=9 lam=1 plants=0 layout=5ad641447ccf540e N=30125 order=6 nr=36 nc=36 np=72 hscale=1 no_ext=1 points_ext=0 points_ball=186624
+  half: form=9 lam=1 plants=0 layout=5ad641447ccf540e N=30125 order=5 nr=48 nc=48 np=96 hscale=0.5 points_ext=3765625 points_ball=442368
+  e: form=9 lam=1 plants=0 layout=5c18634193695c62 cells=288 order=8 inner=8 polar=16 panels=12 points=808448
+  e1: form=9 lam=1 plants=0 layout=52ec01d9ec041dfd cells=975 order=6 inner=6 polar=12 panels=10 points=1081944
+  e1h: form=9 lam=1 plants=0 cells=975 order=6 inner=6 polar=12 panels=10 hscale=0.5 points=1081944
+the read's lines against HAND9_AMEND3 section 4 items 2 and 4, form 9: RED

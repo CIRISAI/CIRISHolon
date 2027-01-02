@@ -1,0 +1,18 @@
+   realprecision = 77 significant digits (60 digits displayed)
+== the walk's constants: 18 constants, bases of 1 to 7, 1 forms of I, figures 27
+   counts are of bases with Q below 0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0002
+   bases of 1: 18 searched, smallest Q 0.5127, N^(-1/K) = 0.236;  counts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 2: 153 searched, smallest Q 0.1814, N^(-1/K) = 0.187;  counts [9, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 3: 816 searched, smallest Q 0.2259, N^(-1/K) = 0.187;  counts [28, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 4: 3060 searched, smallest Q 0.2259, N^(-1/K) = 0.201;  counts [135, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 5: 8568 searched, smallest Q 0.1452, N^(-1/K) = 0.221;  counts [302, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 6: 18564 searched, smallest Q 0.1936, N^(-1/K) = 0.246;  counts [596, 3, 0, 0, 0, 0, 0, 0, 0, 0]
+   bases of 7: 31824 searched, smallest Q 0.1867, N^(-1/K) = 0.274;  counts [883, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+   S = 0.0470  Q = 0.187   I with ["pi sqrt3", "pi ln3", "pi^2 ln3", "pi ln2", "sqrt2", "pi sqrt2", "pi ln3^2"]   [-395, 315, 69, -412, -148, 53, 200, -145]   residual 4.4 e-25
+   S = 0.0574  Q = 0.191   I with ["pi^3", "pi ln3", "pi^2 ln3", "pi sqrt3 ln3", "ln2", "pi ln2", "pi ln3^2"]   [28, 63, 31, 103, -430, 36, 454, -382]   residual 1.0 e-26
+   S = 0.0802  Q = 0.145   I with ["pi", "pi^2 ln3", "sqrt3 ln3", "pi ln2", "ln3^2"]   [4480, 1712, 1263, -459, 1721, 4591]   residual 4.5 e-24
+   S = 0.189  Q = 0.194   I with ["1", "pi sqrt3", "pi^2 ln3", "ln2", "sqrt2", "pi sqrt2"]   [-1028, 932, 615, -1393, 1252, -1016, 1145]   residual 8.2 e-25
+   S = 0.207  Q = 0.196   I with ["pi", "pi sqrt3", "pi sqrt3 ln3", "ln2", "pi ln2", "sqrt2"]   [621, -1010, 1411, -852, -89, 1345, 1083]   residual 3.5 e-25
+   S = 0.215  Q = 0.197   I with ["pi", "pi sqrt3", "pi ln3", "sqrt3 ln3", "pi ln2", "pi ln3^2"]   [297, 2, 1172, -17, -298, -1419, -223]   residual 1.1 e-24
+   S = 0.266  Q = 0.232   I with ["pi^3", "pi sqrt3", "pi^2 sqrt3", "pi ln3", "pi sqrt3 ln3", "pi ln2", "pi ln3^2"]   [-246, 159, -31, -220, 158, -550, -22, 74]   residual 3.7 e-25
+   S = 0.520  Q = 0.252   I with ["1", "pi", "pi^2 sqrt3", "pi^2 ln3", "pi sqrt3 ln3", "ln2", "pi ln2"]   [598, -330, -147, 230, -136, 280, 96, 121]   residual 4.6 e-25

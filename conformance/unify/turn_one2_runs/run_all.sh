@@ -9,5 +9,6 @@ st digests; st count
 for L in 15 21 27; do st zero $L; done
 st replay; st pin
 for L in 21 15 27; do st form $L; st cells $L; st bits $L; done
-st place; st conv; st gvec; st gcells; st lines; st beside; st second
+# amendment 5: every gate, G-SECOND with them, before the lines (amendment 3 item 9's order)
+st place; st conv; st gvec; st gcells; st second; st lines; st beside
 echo "ALL DONE"

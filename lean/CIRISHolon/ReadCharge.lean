@@ -38,13 +38,20 @@ a balanced set of words, all with the same value of the line, turns it by nothin
 8. EVERY WORD ALIKE. A reader that turns alike for every word and that no set balanced in the five signs turns reads
    one of the five signs and no charge (`one_turn_one_sign`). Words that all meet their own at one strength meet by
    the five signs, with weights that add up to it (`own_at_one_strength`).
+9. AND THAT SIGN IS THE BEAT BIT. Let the reader turn the same way for the three colours, and as one for a thing and
+   its other hand, so that mass leaves the read whole. Then it reads which beat the word is on (`reads_the_beat`), and
+   the beat bit is such a read (`beat_is_read`). A neutrino is read by the electron's amount, the other way. Two words
+   on one beat meet one way, and on two beats the other way (`beat_meeting`). The charge is that read and when in the
+   beat (`charge_is_beat_and_steps`), and the read is a word's charge less its weak partner's, one whole unit for every
+   word (`beat_is_own_less_partners`).
 
 ## WHAT THIS DOES NOT GIVE
 
 * The sentence, for the reader and for every balanced set. They are the hypotheses `SilentRead` and `Silent`. The
   record says it of the complete sixteen.
-* Which charge the walk's reader reads: the electric one, the weak one, both, or one sign. The electric one alone
-  leaves the neutrino unread in every frame (`neutral_iff_no_frame`).
+* Which charge the walk's reader reads: the electric one, the weak one, both, or the beat bit. The electric one alone
+  leaves the neutrino unread in every frame (`neutral_iff_no_frame`). The beat bit alone reads every word whole, and
+  leaves the thirds unread (`charge_is_beat_and_steps`).
 * The sign of the meeting.
 * Whether the reader is kept from hop to hop. At each hop the number is that hop's own.
 * A set's silence over a beat. Walkers on one site part at the first hop (`conformance/unify/READ_CHARGE_NOTE.md`).
@@ -669,6 +676,104 @@ theorem own_at_one_strength (g : Sixteen → Sixteen → ℝ) (hg : ∀ i j, g i
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [signs_sq, Int.cast_one, mul_one]
 
+/-- The word with which a word makes its mass: the electric charge and the three steps turned over, the beat bit with
+them, and the second weak bit as it is. An electron's is the one that stands for its other hand. -/
+def massPartner (w : Word) : Word := (!w.1, !w.2.1, !w.2.2.1, !w.2.2.2.1, w.2.2.2.2)
+
+theorem mass_partner : ∀ w : Word, (Allowed w → Allowed (massPartner w)) ∧ charge6 (massPartner w) = -charge6 w ∧
+    massPartner (massPartner w) = w := by decide
+
+theorem next_colour_allowed : ∀ w : Word, Allowed w → Allowed (nextColour w) := by decide
+
+/-- The word in the next colour, in the sixteen. -/
+def recoloured (w : Sixteen) : Sixteen := ⟨nextColour w.1, next_colour_allowed w.1 w.2⟩
+
+/-- The word's partner in mass, in the sixteen. -/
+def partner (w : Sixteen) : Sixteen := ⟨massPartner w.1, (mass_partner w.1).1 w.2⟩
+
+theorem colour_moves_steps : ∀ a : Fin 5, a ≠ 3 → a ≠ 4 →
+    ∃ w : Word, Allowed w ∧ signs (nextColour w) a = -signs w a := by decide
+
+theorem partner_keeps_last : ∀ w : Word, signs (massPartner w) 4 = signs w 4 := by decide
+
+theorem signs_beat : ∀ w : Word, signs w 3 = StraightLine.sg w.2.2.2.1 := by decide
+
+/-- Which beat a word is on, as a sign. -/
+def byBeat (w : Sixteen) : ℝ := ((StraightLine.sg w.1.2.2.2.1 : ℤ) : ℝ)
+
+theorem byBeat_sign (w : Sixteen) : byBeat w = ((signs w.1 3 : ℤ) : ℝ) := by rw [byBeat, signs_beat]
+
+/-- **A READER THAT TURNS ALIKE FOR EVERY WORD READS WHICH BEAT THE WORD IS ON.** No set balanced in the five signs
+turns it, it turns by one size for every word and the same way for the three colours, and a thing and its other hand
+turn it as one, so that mass leaves the read whole. Then it reads the beat bit, and nothing else of the word. -/
+theorem reads_the_beat (ϑ : Sixteen → ℝ) (θ : ℝ) (hθ : θ ≠ 0) (hs : SilentRead five ϑ)
+    (h : ∀ w, ϑ w * ϑ w = θ * θ) (hc : ∀ w, ϑ (recoloured w) = ϑ w) (hm : ∀ w, ϑ (partner w) = -ϑ w) :
+    ∃ c : ℝ, c * c = θ * θ ∧ ∀ w, ϑ w = c * byBeat w := by
+  obtain ⟨a, c, hcc, hw⟩ := one_turn_one_sign ϑ θ hθ hs h
+  have hc0 : c ≠ 0 := fun e => hθ (mul_self_eq_zero.mp (by rw [← hcc, e, zero_mul]))
+  have hne : ∀ w : Word, ((signs w a : ℤ) : ℝ) ≠ 0 := fun w e => by
+    have h1 := signs_sq w a
+    have h2 : signs w a = 0 := by exact_mod_cast e
+    rw [h2] at h1
+    exact absurd h1 (by decide)
+  by_cases h3 : a = 3
+  · subst h3
+    exact ⟨c, hcc, fun w => by rw [hw w, byBeat_sign]⟩
+  · exfalso
+    by_cases h4 : a = 4
+    · subst h4
+      obtain ⟨w₀⟩ : Nonempty Sixteen := ⟨⟨(true, true, true, true, true), by decide⟩⟩
+      have h1 := hm w₀
+      rw [hw, hw] at h1
+      have h2 : ((signs (partner w₀).1 4 : ℤ) : ℝ) = ((signs w₀.1 4 : ℤ) : ℝ) := by
+        exact_mod_cast partner_keeps_last w₀.1
+      rw [h2] at h1
+      exact (mul_ne_zero hc0 (hne w₀.1)) (by linarith)
+    · obtain ⟨w, hwa, hwn⟩ := colour_moves_steps a h3 h4
+      have h1 := hc ⟨w, hwa⟩
+      rw [hw, hw] at h1
+      have h2 : ((signs (recoloured ⟨w, hwa⟩).1 a : ℤ) : ℝ) = -((signs w a : ℤ) : ℝ) := by exact_mod_cast hwn
+      rw [h2] at h1
+      exact (mul_ne_zero hc0 (hne w)) (by linarith)
+
+/-- And the beat bit is such a read, at every size. -/
+theorem beat_is_read (θ : ℝ) : SilentRead five (fun w => θ * byBeat w) ∧
+    (∀ w, θ * byBeat w * (θ * byBeat w) = θ * θ) ∧ (∀ w, θ * byBeat (recoloured w) = θ * byBeat w) ∧
+    ∀ w, θ * byBeat (partner w) = -(θ * byBeat w) := by
+  refine ⟨(silent_read_iff five (completes_of_balanced five five_balanced) _).mpr
+    ⟨(LinearMap.toSpanSingleton ℚ ℝ θ).comp (signAt 3), fun w => ?_⟩, fun w => ?_, fun w => rfl, fun w => ?_⟩
+  · have h1 : signAt 3 (five w) = ((signs w.1 3 : ℤ) : ℚ) := rfl
+    rw [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, h1, Rat.smul_def, Rat.cast_intCast, byBeat_sign,
+      mul_comm]
+  · have h1 : byBeat w * byBeat w = 1 := by
+      rw [byBeat_sign]
+      exact_mod_cast signs_sq w.1 3
+    linear_combination θ * θ * h1
+  · have h1 : StraightLine.sg (partner w).1.2.2.2.1 = -StraightLine.sg w.1.2.2.2.1 :=
+      (by decide : ∀ v : Word, StraightLine.sg (massPartner v).2.2.2.1 = -StraightLine.sg v.2.2.2.1) w.1
+    unfold byBeat
+    rw [h1]
+    push_cast
+    ring
+
+/-- So every word is read, a neutrino as an electron is but the other way, and two words meet one way where they are on
+one beat and the other way where they are not. -/
+theorem beat_meeting : ∀ w v : Word, StraightLine.sg w.2.2.2.1 * StraightLine.sg v.2.2.2.1
+    = if w.2.2.2.1 = v.2.2.2.1 then 1 else -1 := by decide
+
+/-- **THE CHARGE IS THAT READ AND WHEN IN THE BEAT**: the beat bit counts for three sixths and each of the three steps
+for one. What a reader of the beat bit alone leaves out is the steps, and with them the thirds. -/
+theorem charge_is_beat_and_steps : ∀ w : Word, charge6 w = 3 * StraightLine.sg w.2.2.2.1 + StraightLine.stepSum w := by
+  decide
+
+/-- The other word of a word's weak pair: the two weak bits turned over, the steps as they are. -/
+def weakPartner (w : Word) : Word := (w.1, w.2.1, w.2.2.1, !w.2.2.2.1, !w.2.2.2.2)
+
+/-- **THE BEAT BIT IS A WORD'S CHARGE LESS ITS WEAK PARTNER'S**, one whole unit for every word: a neutrino's nothing
+less an electron's minus one, an up quark's two thirds less a down quark's minus one third. -/
+theorem beat_is_own_less_partners : ∀ w : Word, (Allowed w → Allowed (weakPartner w)) ∧
+    charge6 w - charge6 (weakPartner w) = 6 * StraightLine.sg w.2.2.2.1 := by decide
+
 end Alike
 
 /-! ## 7. Planted false forms -/
@@ -774,6 +879,28 @@ theorem one_turn_planted (ϑ : Sixteen → ℝ) (θ : ℝ) (hθ : θ ≠ 0) (hs 
 theorem own_at_one_planted (g : Sixteen → Sixteen → ℝ) (hg : ∀ i j, g i j = g j i) (hG : Silent five g) (θ : ℝ)
     (h : ∀ w, g w w = θ) : ∀ w v, g w v = θ := by
   with_reducible exact own_at_one_strength g hg hG θ h
+-/
+
+/- PLANTED FALSE (must fail): without a word for mass, the reader is the beat bit. The second weak bit does as well.
+theorem reads_the_beat_planted (ϑ : Sixteen → ℝ) (θ : ℝ) (hθ : θ ≠ 0) (hs : SilentRead five ϑ)
+    (h : ∀ w, ϑ w * ϑ w = θ * θ) (hc : ∀ w, ϑ (recoloured w) = ϑ w) :
+    ∃ c : ℝ, c * c = θ * θ ∧ ∀ w, ϑ w = c * byBeat w := by
+  with_reducible exact reads_the_beat ϑ θ hθ hs h hc
+-/
+
+/- PLANTED FALSE (must fail): a thing and its partner in mass are on one beat.
+theorem beat_is_read_planted : ∀ w, byBeat (partner w) = byBeat w := by
+  with_reducible exact (beat_is_read 1).2.2.2
+-/
+
+/- PLANTED FALSE (must fail): a word and its weak partner have one charge.
+theorem beat_is_own_planted : ∀ w : Word, charge6 w - charge6 (weakPartner w) = 0 := by
+  with_reducible exact fun w => (beat_is_own_less_partners w).2
+-/
+
+/- PLANTED FALSE (must fail): the charge is the beat bit alone.
+theorem charge_is_beat_planted : ∀ w : Word, charge6 w = 6 * StraightLine.sg w.2.2.2.1 := by
+  with_reducible exact charge_is_beat_and_steps
 -/
 
 end CIRISHolon.ReadCharge

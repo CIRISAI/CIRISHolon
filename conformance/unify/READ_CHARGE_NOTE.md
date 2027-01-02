@@ -1,6 +1,6 @@
 # READ-CHARGE: what the shared reader reads, when nothing reads a balanced set
 
-Campaign 44, tasks A10 and A14. Lean: `lean/CIRISHolon/ReadCharge.lean`, 43 theorems, seventeen planted false forms refused. Checks:
+Campaign 44, tasks A10 and A14. Lean: `lean/CIRISHolon/ReadCharge.lean`, 54 theorems, 21 planted false forms refused. Checks:
 `read_charge/beat.mjs`, `read_charge/RUN.txt`. No kernel run. It changes no root document. Statements 1 to 4 were set down in the draft
 READ-WHOLE of 2 January 2027. This note proves them, mends six of its lines, and adds the rule frame by frame.
 
@@ -60,10 +60,14 @@ joins the delays alike, and so gives the thirds there, is owed.
 |---|---|---|---|
 | the electric charge | no | yes | no |
 | the electric charge and the weak isospin, two reads | yes | yes | no |
-| one of the five signs | yes | no | yes |
+| which beat the word is on | yes | no | yes |
 
-  The last is the only one in which every word is read alike (`one_turn_one_sign`). The second turns an electron twice where it has weak
-  isospin, so it moves the electron's side of the one-speed test.
+  The last is the only one in which every word is read alike (`one_turn_one_sign`), and it leaves nothing to choose. Let the three
+  colours turn the reader the same way, and a thing and its other hand turn it as one, so that mass leaves the read whole. Then the sign
+  read is the beat bit (`reads_the_beat`): a word's own charge less its weak partner's, one whole unit for every word
+  (`beat_is_own_less_partners`). A neutrino is read by the electron's amount, the other way. The charge is that read and when in the beat
+  (`charge_is_beat_and_steps`), so the thirds are in the steps, which this reader leaves alone.
+  The second turns an electron twice where it has weak isospin, so it moves the electron's side of the one-speed test.
 - **The meeting's sign.** Naming the reader's marks the other way turns the read's sign and not the meeting's (`read_sign_is_a_name`).
 - **Kept or fresh.** The sentences are about one hop. They do not say whether the reader is kept to the next.
 
@@ -106,7 +110,7 @@ turn with a sign. No new angle comes in.
 
 ## What is owed
 
-- Which charges the reader reads. It decides whether the many-walker walk can move the neutrino's rows.
+- Which of the three the walk's reader is. It decides whether the many-walker walk can move the neutrino's rows.
 - Light carried on the links: that two reads joined by it take every delay alike, so that a two-photon process sees the thirds.
 - The record's contact beside this rule: `CrewContact.no_one_strength` has two strengths for one word, and TRIPLE-CELL-1 takes a quark's
   contact at a third of the turn on every hop, where this rule has the whole turn in one frame of three. Not read here.

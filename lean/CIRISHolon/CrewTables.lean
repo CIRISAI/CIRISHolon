@@ -17,9 +17,10 @@ it by tables: one table for each set of walkers that share a place. This file pr
 3. A HOP IN A FIELD IS THE FREE HOP, THEN ONE TURN of the walker's own spin at its new place (`hop_then_turn`).
 4. THE PROGRAM IS THE WALK IN MARKS (`program_is_walk`): at every number of walkers, on the torus of every side, in
    every field on its links, along every list of steps, for every table of angles, strengths and charges. On the
-   record's line and beat it is `record_program`.
+   record's line and beat it is `record_program`. Every step can have a law of its own, angles, strengths and marks
+   (`program_each_law`): a table a frame, or marks a hop.
 5. RUN BACK IT RETURNS THE START (`back_returns`): the same operations, last to first, with each table and each turn
-   replaced by its mirror (`table_back`, `linkTurn_back`).
+   replaced by its mirror (`table_back`, `linkTurn_back`), each step by its own law (`back_each_law`).
 6. PLACES TAKEN FROM ONE WALKER STAND FOR THE WHOLE BOX (`from_one_is_whole`). With no field on the links, a state at
    one total momentum needs no place of its own for that walker: where it hops, all the others move the other way, and
    each part is turned by the momentum's wave over the step (`hopFrom`).
@@ -408,6 +409,20 @@ def programStep (C : Matrix (Fin 2) (Fin 2) ℂ) (ϑ : ι → ℝ) (g : ι → �
   fun X w => ((ps X).map fun p => table C ϑ g m w (atPlace X p)).prod
     *ᵥ ks.foldl (fun Φ k => programHop z q u s.axis s.size k Φ) Φ X w
 
+/-- **One step of the program is one step of the walk**, whatever that step's angles, strengths and marks. -/
+theorem program_step (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (ϑ : ι → ℝ) (g : ι → ι → ℝ) (m : κ → Bool)
+    (z : AddChar G ℂ) (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G) (ps : Places κ n → List (TSite n))
+    (hn : ∀ X, (ps X).Nodup) (hc : ∀ X k, X k ∈ ps X) (s : SubStep) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    programStep C ϑ g m z q ks u ps s Φ
+      = crewStep (wordCrew (spinsOnly κ) z q) (wordwise fun X w v => markRule C ϑ g m X w *ᵥ v) ks u s Φ := by
+  have hop : ∀ (a : Axis) (w : ℕ), (fun (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) k => programHop z q u a w k Φ)
+      = fun Φ k => crewHop (wordCrew (spinsOnly κ) z q) u a w k Φ := fun a w =>
+    funext fun Φ => funext fun k => (hop_then_turn z q u a w k Φ).symm
+  funext X w
+  unfold programStep
+  rw [hop, ← rule_by_places C hC ϑ g m X w (ps X) (hn X) (hc X)]
+  rfl
+
 /-- **THE PROGRAM IS THE WALK IN MARKS**, along every list of steps, the beat's fifteen among them: at every number of
 walkers, on the torus of every side, in every field on its links, for every table of angles, strengths and charges,
 and for every way of listing the places that holds each walker's place once. -/
@@ -416,17 +431,29 @@ theorem program_is_walk (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (ϑ : 
     (hn : ∀ X, (ps X).Nodup) (hc : ∀ X k, X k ∈ ps X) (l : List SubStep)
     (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
     l.foldl (fun Φ s => programStep C ϑ g m z q ks u ps s Φ) Φ = markWalk C ϑ g m z q ks u l Φ := by
-  have hop : ∀ (a : Axis) (w : ℕ), (fun (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) k => programHop z q u a w k Φ)
-      = fun Φ k => crewHop (wordCrew (spinsOnly κ) z q) u a w k Φ := fun a w =>
-    funext fun Φ => funext fun k => (hop_then_turn z q u a w k Φ).symm
-  have step : (fun (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) s => programStep C ϑ g m z q ks u ps s Φ)
-      = fun Φ s =>
-        crewStep (wordCrew (spinsOnly κ) z q) (wordwise fun X w v => markRule C ϑ g m X w *ᵥ v) ks u s Φ := by
-    funext Φ s X w
-    unfold programStep
-    rw [hop, ← rule_by_places C hC ϑ g m X w (ps X) (hn X) (hc X)]
-    rfl
-  rw [step]
+  rw [funext fun Φ => funext fun s => program_step C hC ϑ g m z q ks u ps hn hc s Φ]
+  rfl
+
+/-- What one step is run with: the step, the words' angles, the pairs' strengths and the readers' marks. -/
+abbrev StepLaw (κ ι : Type) := SubStep × (ι → ℝ) × (ι → ι → ℝ) × (κ → Bool)
+
+/-- **AND SO WITH A LAW OF ITS OWN FOR EVERY STEP.** A table a frame is such a list, its fifteen steps in three runs of
+five, and so are marks a hop, which a reader made fresh after every hop is summed over. -/
+theorem program_each_law (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (z : AddChar G ℂ) (q : κ → ι → ℤ)
+    (ks : List κ) (u : TLinks n G) (ps : Places κ n → List (TSite n)) (hn : ∀ X, (ps X).Nodup) (hc : ∀ X k, X k ∈ ps X)
+    (l : List (StepLaw κ ι)) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    l.foldl (fun Φ s => programStep C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1 Φ) Φ
+      = l.foldl (fun Φ s => crewStep (wordCrew (spinsOnly κ) z q)
+          (wordwise fun X w v => markRule C s.2.1 s.2.2.1 s.2.2.2 X w *ᵥ v) ks u s.1 Φ) Φ := by
+  rw [funext fun Φ => funext fun s : StepLaw κ ι => program_step C hC s.2.1 s.2.2.1 s.2.2.2 z q ks u ps hn hc s.1 Φ]
+
+/-- Steps that all take one law are the walk in marks. -/
+theorem each_law_one (C : Matrix (Fin 2) (Fin 2) ℂ) (ϑ : ι → ℝ) (g : ι → ι → ℝ) (m : κ → Bool) (z : AddChar G ℂ)
+    (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G) (l : List SubStep) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    (l.map fun s => ((s, ϑ, g, m) : StepLaw κ ι)).foldl (fun Φ s => crewStep (wordCrew (spinsOnly κ) z q)
+        (wordwise fun X w v => markRule C s.2.1 s.2.2.1 s.2.2.2 X w *ᵥ v) ks u s.1 Φ) Φ
+      = markWalk C ϑ g m z q ks u l Φ := by
+  rw [List.foldl_map]
   rfl
 
 /-! ## 4. The way back -/
@@ -506,14 +533,11 @@ theorem tables_back (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : Cᴴ
     rw [Matrix.mul_assoc, ← Matrix.mul_assoc _ (table C ϑ g m w (atPlace X p)), table_back C hC hH, Matrix.one_mul,
       tables_back C hC hH ϑ g m w X ps]
 
-/-- **THE PROGRAM RUN BACK RETURNS THE START**: the same operations, last to first, with the mirrors of the tables and
-of the turns, along every list of steps and in every field. -/
-theorem back_returns (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : Cᴴ = C) (ϑ : ι → ℝ) (g : ι → ι → ℝ)
+/-- One step undone. -/
+theorem step_back (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : Cᴴ = C) (ϑ : ι → ℝ) (g : ι → ι → ℝ)
     (m : κ → Bool) (z : AddChar G ℂ) (hz : ∀ h, star (z h) * z h = 1) (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G)
-    (ps : Places κ n → List (TSite n)) (l : List SubStep) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
-    l.reverse.foldl (fun Φ s => programStepBack C ϑ g m z q ks u ps s Φ)
-      (l.foldl (fun Φ s => programStep C ϑ g m z q ks u ps s Φ) Φ) = Φ := by
-  refine fold_back (programStep C ϑ g m z q ks u ps) (programStepBack C ϑ g m z q ks u ps) (fun s Φ => ?_) l Φ
+    (ps : Places κ n → List (TSite n)) (s : SubStep) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    programStepBack C ϑ g m z q ks u ps s (programStep C ϑ g m z q ks u ps s Φ) = Φ := by
   unfold programStepBack programStep
   have h : (fun X w => ((ps X).reverse.map fun p => (table C ϑ g m w (atPlace X p))ᴴ).prod
         *ᵥ (((ps X).map fun p => table C ϑ g m w (atPlace X p)).prod
@@ -524,6 +548,26 @@ theorem back_returns (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : C�
   rw [h]
   exact fold_back (programHop z q u s.axis s.size) (programHopBack z q u s.axis s.size)
     (fun k Φ => programHopBack_undoes z hz q u s.axis s.size k Φ) ks Φ
+
+/-- **THE PROGRAM RUN BACK RETURNS THE START**: the same operations, last to first, with the mirrors of the tables and
+of the turns, along every list of steps and in every field. -/
+theorem back_returns (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : Cᴴ = C) (ϑ : ι → ℝ) (g : ι → ι → ℝ)
+    (m : κ → Bool) (z : AddChar G ℂ) (hz : ∀ h, star (z h) * z h = 1) (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G)
+    (ps : Places κ n → List (TSite n)) (l : List SubStep) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    l.reverse.foldl (fun Φ s => programStepBack C ϑ g m z q ks u ps s Φ)
+      (l.foldl (fun Φ s => programStep C ϑ g m z q ks u ps s Φ) Φ) = Φ :=
+  fold_back (programStep C ϑ g m z q ks u ps) (programStepBack C ϑ g m z q ks u ps)
+    (fun s Φ => step_back C hC hH ϑ g m z hz q ks u ps s Φ) l Φ
+
+/-- And so with a law of its own for every step: each step is undone by its own. -/
+theorem back_each_law (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : Cᴴ = C) (z : AddChar G ℂ)
+    (hz : ∀ h, star (z h) * z h = 1) (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G)
+    (ps : Places κ n → List (TSite n)) (l : List (StepLaw κ ι)) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    l.reverse.foldl (fun Φ s => programStepBack C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1 Φ)
+      (l.foldl (fun Φ s => programStep C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1 Φ) Φ) = Φ :=
+  fold_back (fun s : StepLaw κ ι => programStep C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1)
+    (fun s => programStepBack C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1)
+    (fun s Φ => step_back C hC hH s.2.1 s.2.2.1 s.2.2.2 z hz q ks u ps s.1 Φ) l Φ
 
 omit [DecidableEq κ] in
 /-- There is such a list of places, with no more places in it than walkers: so four walkers take four tables at most.
@@ -716,6 +760,27 @@ theorem program_is_walk_planted {κ ι G : Type} [Fintype κ] [DecidableEq κ] [
     (hc : ∀ X k, X k ∈ ps X) (l : List SubStep) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
     l.foldl (fun Φ s => programStep C ϑ g m z q ks u ps s Φ) Φ = markWalk C ϑ g (fun k => !m k) z q ks u l Φ := by
   with_reducible exact program_is_walk C hC ϑ g m z q ks u ps hn hc l Φ
+-/
+
+/- PLANTED FALSE (must fail): with a law for every step, the readers' marks turned over at each leave it as it is.
+theorem program_each_law_planted {κ ι G : Type} [Fintype κ] [DecidableEq κ] [AddCommGroup G] {n : ℕ}
+    (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (z : AddChar G ℂ) (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G)
+    (ps : Places κ n → List (TSite n)) (hn : ∀ X, (ps X).Nodup) (hc : ∀ X k, X k ∈ ps X) (l : List (StepLaw κ ι))
+    (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    l.foldl (fun Φ s => programStep C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1 Φ) Φ
+      = l.foldl (fun Φ s => crewStep (wordCrew (spinsOnly κ) z q)
+          (wordwise fun X w v => markRule C s.2.1 s.2.2.1 (fun k => !s.2.2.2 k) X w *ᵥ v) ks u s.1 Φ) Φ := by
+  with_reducible exact program_each_law C hC z q ks u ps hn hc l Φ
+-/
+
+/- PLANTED FALSE (must fail): laws run back in the order they came return the start.
+theorem back_each_law_planted {κ ι G : Type} [Fintype κ] [DecidableEq κ] [AddCommGroup G] {n : ℕ}
+    (C : Matrix (Fin 2) (Fin 2) ℂ) (hC : C * C = 1) (hH : Cᴴ = C) (z : AddChar G ℂ)
+    (hz : ∀ h, star (z h) * z h = 1) (q : κ → ι → ℤ) (ks : List κ) (u : TLinks n G)
+    (ps : Places κ n → List (TSite n)) (l : List (StepLaw κ ι)) (Φ : Places κ n → (κ → ι) → (κ → Fin 2) → ℂ) :
+    l.foldl (fun Φ s => programStepBack C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1 Φ)
+      (l.foldl (fun Φ s => programStep C s.2.1 s.2.2.1 s.2.2.2 z q ks u ps s.1 Φ) Φ) = Φ := by
+  with_reducible exact back_each_law C hC hH z hz q ks u ps l Φ
 -/
 
 /- PLANTED FALSE (must fail): where the walker that the places are taken from hops, the others stay.

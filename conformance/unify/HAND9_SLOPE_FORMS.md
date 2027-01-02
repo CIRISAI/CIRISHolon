@@ -80,3 +80,21 @@ a fiftieth, and a plant that can pass convicts nothing.
 
 **One plant more.** One axis left out of light's integrand, the scalar's and the links' differences along `x`, as the electron's plant
 leaves one out. It must miss. The links' plant stays and is printed.
+
+## Amendment 4, before the rerun it governs
+
+**What was seen.** On amendment 2's grid light's known answer is `-1.099505` against `-1.069868`, off by 2.77 % (433 boxes): over the
+bar of a fiftieth, RED. Its plant with one axis left out is off by 35 %, the links' by 9.2 %. The electron's known answer is
+`-0.062845` against `-0.062377`, off by 0.75 %, its plant by 33 %, and the band's volume is `4.959741`: green. The run was stopped
+there. No strength's line had been written, and no slope of either price has been seen.
+
+**Why amendment 2's grid missed.** It was sized on a cone's profile with the boxes laid at one place on it. A box falls anywhere on a
+cone. Over six places of the boxes the profile `(1 + x^2 + y^2 + z^2)^(-5/2)` is off at the worst by 6.2 % at order 2 and 1.5 gaps, by
+4.0 % at order 3 and 2 gaps, by 0.66 % at order 4 and 2 gaps.
+
+**The grid, in place of the bar.** Light's is order 4 a side, a box split at 2 gaps. The electron's stands as amendment 2 has it, its
+known answer green on it. Light's strength made again is made at order 5 and 2 gaps.
+
+**The run stops at a red known answer.** After the two known answers, and before any strength, the run ends if either is over the bar.
+
+Everything else stands as written: the bar of a fiftieth, the rule and its tenth, the weight, the strengths, the plants.

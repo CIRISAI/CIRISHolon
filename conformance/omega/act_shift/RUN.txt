@@ -1,0 +1,30 @@
+
+half the tau on l1, a quarter of the way
+  n_M   the walk with its bath   ACT           TRAVEL        FADE
+   32      8.38571e-3              8.45287e-3    4.97306e-3    6.58159e-3
+   64      8.41259e-3              8.44692e-3    4.98560e-3    6.58880e-3
+  128      8.42671e-3              8.44410e-3    4.99187e-3    6.59248e-3
+  limit    8.44082e-3              8.44129e-3    4.99814e-3    6.59615e-3   the limit's own error 1.4e-6; away from the walk by 4.6e-7, 3.4e-3, 1.8e-3: ACT is the walk, TRAVEL and FADE are not
+
+a third, a quarter of the way
+  n_M   the walk with its bath   ACT           TRAVEL        FADE
+   32      7.47462e-3              7.53253e-3    4.43402e-3    5.86288e-3
+   64      7.49763e-3              7.52724e-3    4.44519e-3    5.86932e-3
+  128      7.50973e-3              7.52474e-3    4.45078e-3    5.87259e-3
+  limit    7.52183e-3              7.52223e-3    4.45637e-3    5.87587e-3   the limit's own error 1.2e-6; away from the walk by 4.1e-7, 3.1e-3, 1.6e-3: ACT is the walk, TRAVEL and FADE are not
+
+a third, one radian
+  n_M   the walk with its bath   ACT           TRAVEL        FADE
+   32      7.12927e-3              7.18833e-3    5.67363e-3    6.60328e-3
+   64      7.14736e-3              7.17741e-3    5.67544e-3    6.59881e-3
+  128      7.15691e-3              7.17210e-3    5.67637e-3    6.59667e-3
+  limit    7.16645e-3              7.16678e-3    5.67729e-3    6.59453e-3   the limit's own error 9.9e-7; away from the walk by 3.3e-7, 1.5e-3, 5.7e-4: ACT is the walk, TRAVEL and FADE are not
+
+half, the piece stands still (no turning)
+  n_M   the walk with its bath   ACT           TRAVEL        FADE
+   32      7.52191e-3              7.58085e-3    7.58085e-3    7.58085e-3
+   64      7.53652e-3              7.56643e-3    7.56643e-3    7.56643e-3
+  128      7.54428e-3              7.55938e-3    7.55938e-3    7.55938e-3
+  limit    7.55205e-3              7.55234e-3    7.55234e-3    7.55234e-3   the limit's own error 9.2e-7; away from the walk by 2.9e-7, 2.9e-7, 2.9e-7: all three are the walk
+
+GREEN: what the act makes stands where the act stands

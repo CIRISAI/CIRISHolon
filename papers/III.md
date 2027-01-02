@@ -76,7 +76,7 @@ Proof: formally verified (F.8).
 **Theorem 3.2 (Kept and fresh).** ✓ A fresh record and a kept record differ: three turns of $\pi/12$ make one bit whole on one kept reader, and three fresh readers leave joint overlap $3\sqrt3/8$. For every split of the three reads among readers the bit is whole exactly when one reader takes all three.
 <!-- {#thm:3.2} lean: ReadStack.kept_three_thirds, Paid0.fresh_three_thirds_on_readers, Paid0.kept_reader_only; uses: thm:3.1 -->
 
-Proof: formally verified (F.9). That the walk's reader is one, kept across the beat and turned at every hop, is the identification that the reader is forced, tested by HAND-9 (B2, B4a).
+Proof: formally verified (F.9). That the walk's reader is one, kept across the beat and turned at every hop, is an identification. For one thing alone on it light is the cheaper by `1.1226` at full strength (HAND-9, B2); one speed on it is owed to light's own step on the links and to the step that lifts the beat's 35 slow places (B7b, B1c).
 
 **Theorem 3.3 (The read gives back its axis at the origin alone).** ✓ After a turn about the third axis, a read gives back its axis exactly when the turn closes, for every keep and every axis off that axis. With the beat's turn and $30\delta<2\pi$ this happens at the zone's origin alone. The kept reader's leak is zero exactly along the read's axis, and the compounded leak is zero at the origin and nowhere else, at every strength $0<\lambda\le1$.
 <!-- {#thm:3.3} lean: ReadEdges.read_rot_fixed_iff, ReadEdges.left_alone_iff_origin, KeptLeak.leak_zero_iff, CompoundKeep.Kb_zero_iff; source: archive/2026-12-15f/papers/8/origin_costs_nothing.tex -->

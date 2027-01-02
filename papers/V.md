@@ -29,7 +29,7 @@ Proof: formally verified (F.1).
 **Theorem 2.2 (The price's closed form).** ✓ On one reader kept across the beat and turned once a frame, the seven other corners stay massless and weigh exactly $-32/9$ in light's loop; turned at every hop, it lifts them. The closed form's arithmetic is proved: the seven corners weigh $-32/9$; with the partners' $3/2$ the coefficient is $2/(9\pi^2)$; and the coefficient times $\ln 3$, less $1/(24\pi^2)$, is $(16\ln3-3)/(72\pi^2)=0.0205144$.
 <!-- {#thm:2.2} lean: KeptLeak.kept_W_one, EndToEndShort.coefficient, EndToEndShort.price_form; source: archive/2026-12-15f/papers/drafts/8_carrier/carrier.tex -->
 
-*Proof.* $-4+4/9=-32/9$; $\tfrac32\cdot\tfrac{32}9=\tfrac{16}3$ and $\tfrac{16/3}{24\pi^2}=\tfrac2{9\pi^2}$; the last is arithmetic. ∎ Formally verified (F.2). The difference of the two prices on the kept carrier is owed to HAND-9.
+*Proof.* $-4+4/9=-32/9$; $\tfrac32\cdot\tfrac{32}9=\tfrac{16}3$ and $\tfrac{16/3}{24\pi^2}=\tfrac2{9\pi^2}$; the last is arithmetic. ∎ Formally verified (F.2). With the reader turned at every hop the difference of the two prices is read: $-1.1226$ at full strength, light the cheaper (HAND-9).
 
 **Computation C.1 (The first-band slowing).** ◇ The first-band slowing is 0.0205139 per unit coupling, alike on three axes to seven figures over six resolutions. PRICE-FORM-1 reads NOT-PINNED; that the closed form of Theorem 2.2 is the price's coefficient is the identification PRICE-FORM-2 tests at $10^{-6}$. Keep the 2,048 cuts as the reference-family comparison.
 <!-- {#comp:C.1} run: conformance/unify/PRICE_FORM1_RESULTS.md; source: conformance/unify/price_form1/runs/l2gpu/P_L6.json; stake: conformance/unify/PRICE_FORM2_STAKE.md; uses: thm:2.2 -->

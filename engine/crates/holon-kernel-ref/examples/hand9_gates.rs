@@ -3,10 +3,13 @@
 //! runs the gate with the stake's planted fault, which must turn it red.
 //!   gk2 [--plant-pk2]   the 36 nodes at three starts against KEPT_NODES.txt; 1,000 LCG modes against kept_nodes.mjs
 //!   gk3 [--plant-pk3]   the axes turned: m(T k) at start 0 = m(k) at start 1 (1,000 modes); the light point at 100 of
-//!                       HAND-6's fixed modes, all fields and photon axes
+//!                       HAND-6's fixed modes, all fields and photon axes; the electron's point at 100 of HAND-5's loop
+//!                       points (`--form w --lam x` set the electron's clause alone; the stake's are 9 and 1)
 //!   gk4 [--plant-pk4]   the seven corners' masses above 1e-6
 //!   gk5 [--plant-pk5]   the six (pi/3) e_a masses below 0.5
 //! The paths are relative to the worktree's root (run from `engine/`: `..`).
+use holon_kernel_ref::beat2::Trig;
+use holon_kernel_ref::h5e::H5e;
 use holon_kernel_ref::kept9::{Kept9, KeptPlants, FORM_K10, FORM_K9};
 use holon_kernel_ref::loop1;
 use std::f64::consts::PI;
@@ -188,7 +191,7 @@ fn gk2(pk2: bool) -> bool {
     ok
 }
 
-fn gk3(pk3: bool) -> bool {
+fn gk3(pk3: bool, form_e: i32, lam_e: f64) -> bool {
     let sigma = if pk3 { [0, 2, 1] } else { [0, 1, 2] };
     let f0 = frames_from(0, sigma);
     let f1 = frames_from(1, sigma);
@@ -224,8 +227,38 @@ fn gk3(pk3: bool) -> bool {
             }
         }
     }
-    let ok = e_m <= 1e-14 && e_i <= 1e-13;
-    println!("G-K3{}: 1,000 modes, m(T k) at start 0 against m(k) at start 1: {e_m:.3e} (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: {e_i:.3e} (bar 1e-13; largest |I| {big:.3e}): {}",
+    // the electron's point at the first 100 of HAND-5's loop points (`hand9_pins.rs`'s draws): at T l on start 0, axis a, against
+    // l on start 1, axis a + 1; a difference alone is printed
+    let mut rng = Lcg(0x4838_2030);
+    let loops: Vec<[f64; 3]> = (0..1000).map(|_| {
+        let l = [(2.0 * rng.u() - 1.0) * 1.3, (2.0 * rng.u() - 1.0) * 1.3, (2.0 * rng.u() - 1.0) * 1.3];
+        rng.u();
+        if rng.u() >= 0.5 { rng.u(); rng.u(); }
+        l
+    }).take(100).collect();
+    let point = |list: &Vec<(usize, f64)>| {
+        let mut h = H5e::with_list(Trig::Kernel, list.clone());
+        assert!(h.set(lam_e, 0) == 1 && h.set_form(form_e) == 1);
+        h
+    };
+    let (mut p0, mut p1) = (point(&l0), point(&l1));
+    let (mut e_e, mut e_rel, mut at) = (0.0f64, 0.0f64, 0usize);
+    for (n, l) in loops.iter().enumerate() {
+        let (a0, a1) = (p0.point([l[1], l[2], l[0]]).expect("in bounds"), p1.point(*l).expect("in bounds"));
+        for a in 0..3 {
+            let (x, y) = (a0.v[a], a1.v[(a + 1) % 3]);
+            let d = (x - y).abs();
+            if d > e_e { e_e = d; at = n; }
+            let b = (a + 1) % 3;
+            e_rel = e_rel.max(d / (a1.sa / a1.hz + a1.sb[b] / (3.0 * a1.hp)));
+        }
+    }
+    // HAND9_AMEND3 section 4 item 8: the stake's 1e-13 on the values the stencils take, through the five-point rule's weights
+    // (their sizes sum to 3/2), on the scale of H5E-G1 (d)
+    let bars = [e_m <= 1e-14, e_i <= 1e-13, e_rel <= 1.5e-13];
+    // green when every bar is met; the plant is convicted when it breaks every bar, the electron's in its own number
+    let ok = if pk3 { bars.iter().any(|&x| x) } else { bars.iter().all(|&x| x) };
+    println!("G-K3{}: 1,000 modes, m(T k) at start 0 against m(k) at start 1: {e_m:.3e} (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: {e_i:.3e} (bar 1e-13; largest |I| {big:.3e}); the electron's point, form {form_e} at lam {lam_e}, at 100 loop points x 3 axes: {e_rel:.3e} of SA / hz + SB_j / (3 hp) (bar 1.5e-13; the largest |diff| {e_e:.3e}, at point {at}): {}",
         if pk3 { " with P-K3 (frames 1 and 2 swapped)" } else { "" }, if ok { "green" } else { "RED" });
     ok
 }
@@ -268,7 +301,10 @@ fn main() {
     let has = |f: &str| a.iter().any(|x| x == f);
     let ok = match a.first().map(|s| s.as_str()) {
         Some("gk2") => gk2(has("--plant-pk2")),
-        Some("gk3") => gk3(has("--plant-pk3")),
+        Some("gk3") => {
+            let val = |f: &str| a.iter().position(|x| x == f).map(|i| a[i + 1].clone());
+            gk3(has("--plant-pk3"), val("--form").map(|x| x.parse().unwrap()).unwrap_or(FORM_K9), val("--lam").map(|x| x.parse().unwrap()).unwrap_or(1.0))
+        }
         Some("gk4") => gk4(has("--plant-pk4")),
         Some("gk5") => gk5(has("--plant-pk5")),
         _ => panic!("usage: hand9_gates gk2|gk3|gk4|gk5 [--plant-...]"),

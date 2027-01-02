@@ -1,0 +1,2 @@
+(form word 9)
+G-Z8 (i) lam 1: 30125 boxes at orders [6, 5] (order 5 and the main ball with the halved steps), the origin's two balls, every step's points: 164833747 points with |k|_T >= 0.1 in 27 cores and the exterior; the exterior's least half-gap 0.03850 against 0.99 x 0.03849 (denominators at most 13.1248); the least half-gap over its region's g 1.00001 (>= 0.99): green

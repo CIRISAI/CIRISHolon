@@ -1,0 +1,8 @@
+(form word 9)
+G-Z1 lam 1: 1600 modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = 3.444e-8 (mode 888) against 1e-7: green; per combination (beside) 2.611e-6
+  uniform: on the mode's scale largest 3.444e-8, modes above 1e-7: 0; per combination largest 6.332e-8
+  |k| = 0.01: on the mode's scale largest 1.276e-8, modes above 1e-7: 0; per combination largest 2.611e-6
+  |k| = 0.003: on the mode's scale largest 1.346e-8, modes above 1e-7: 0; per combination largest 1.091e-6
+  |k| = 0.001: on the mode's scale largest 1.305e-8, modes above 1e-7: 0; per combination largest 2.519e-6
+  near-closings: on the mode's scale largest 9.952e-9, modes above 1e-7: 0; per combination largest 1.505e-7
+  the nodes' spheres: on the mode's scale largest 2.427e-8, modes above 1e-7: 0; per combination largest 2.623e-7

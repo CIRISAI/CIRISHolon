@@ -1941,7 +1941,14 @@ Water at the size of a pool is S8a (`engine/kernel/briefs/SPLASH.md`, `engine/ke
 its own beside the cube's: parcels of water on a grid of cells 10 cm wide. Things float in it and stand in its way,
 ice breaks and melts, heat goes into one spot, water is poured in and let out, waves curl over and break, and froth
 makes the water lighter. `docs/water-game/` is a phone game on it: a planet of water, an ice garden, a pool and a
-breaking wave, and the Earth, Mars and an ice moon at their own size, to throw moons at. The flow is a declared model and no result of a walk. Owed: a step's time on a phone.
+breaking wave, the Earth and Mars at their own size, to throw moons at, an ice moon at its own size, and an Earth of rock and
+iron that only its own pull holds together. The flow is a declared model and no result of a walk. Owed: a step's time on a phone.
+S8b (`engine/kernel/briefs/STUFF.md`, `engine/kernel/S8B_RESULTS.md`) puts a stuff under every parcel: water and ten
+stuffs from cork to gold, each with its row of numbers. Pieces of any stuff float or sink, melt, set, boil and break, and
+what kindles burns in the air. The module is written by hand and held to its referee after every line and step; a world
+of water alone is S8a to the bit. The game plays on it since 2026-12-31: in the garden, the pool and the breaking wave a
+thing that gets hot enough, or is hit hard enough, is parcels of its stuff. The stuffs' numbers are typed from memory,
+and nobody has read them against a source.
 `docs/water-cube/` runs two waters side by side, real water on its published table and the kernel's own on the sheet
 its walks gave (the final law, record `aa5b41eeeec36cc5`), both on `kernel_s6a.wasm` by the cells' own beats. Its
 engine is read against the engine on single ticks, which stays beside the page and meets the referee's pins
@@ -1967,7 +1974,7 @@ carries the tiers as statements `holonc` checks (`standard/registry/`): S5a as `
 digest and, where a CI gate reads it, the gate by its line; S5r's stake as `kernel.stake_s5r`, scored at (f); and
 S5m's as `kernel.stake_s5m`, scored at (h); and S5w as `kernel.water_walk` with its stake `kernel.stake_s5w`, scored
 at (h); and S5t as `kernel.water_clock`, S5p as `kernel.water_phases`, S5f as `kernel.water_flow`, S5k's bench as
-`kernel.water_bench` and S8a as `kernel.water_parcels`, builds that name no stake; the game as `page.water_game`,
+`kernel.water_bench`, S8a as `kernel.water_parcels` and S8b as `kernel.stuff_parcels`, builds that name no stake; the game as `page.water_game`,
 measured; and the page as `page.water_cube`, measured, with certificates for
 the pinned states by bits, for the ledgers at 0 and for the cost at its first side. A kernel stake's frozen bytes are
 in `engine/kernel/stakes/`, each file its freeze commit's text. Five needs sit inside those campaigns and are named

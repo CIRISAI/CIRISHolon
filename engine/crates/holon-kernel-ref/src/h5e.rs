@@ -133,6 +133,8 @@ pub struct H5e {
     pub refusals: i32,
     /// HAND-8's form (`SPEC_HAND8_MASS.md`): `0` HAND-5's mass, `3` or `5` through [`crate::mass8`]
     pub form: i32,
+    /// HAND-9 amendment 3 (`SPEC_HAND9_RAYS.md` section 5): the point's two steps times this, after their clamps; `1` in the kernel
+    pub hscale: f64,
 }
 
 /// The point's outputs (section 4).
@@ -148,9 +150,16 @@ pub struct PointE {
 impl H5e {
     pub fn new(trig: Trig) -> H5e {
         let list: Vec<(usize, f64)> = holon_unify::lorentz3::beat_list().iter().map(|s| (s.axis, s.alpha)).collect();
-        let mut h = H5e { trig, lam: 0.0, plants: 0, list, ml: [0; 15], refusals: 0, form: 0 };
+        let mut h = H5e { trig, lam: 0.0, plants: 0, list, ml: [0; 15], refusals: 0, form: 0, hscale: 1.0 };
         h.set_ml();
         h
+    }
+
+    /// The same point on another list of fifteen hops (HAND-9's G-K3: the beat started one frame later). The kernel has the
+    /// record's list alone.
+    pub fn with_list(trig: Trig, list: Vec<(usize, f64)>) -> H5e {
+        assert_eq!(list.len(), 15);
+        H5e { list, ..H5e::new(trig) }
     }
 
     fn set_ml(&mut self) {
@@ -808,7 +817,7 @@ impl H5e {
         if hp > 0.02 {
             hp = 0.02;
         }
-        (hz, hp)
+        (hz * self.hscale, hp * self.hscale)
     }
 
     /// `h5e_point`.

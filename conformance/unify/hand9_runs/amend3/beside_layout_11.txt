@@ -1,0 +1,13 @@
+G-ZT, form 11, 1593 boxes at order 2, lam 0.3: match (driver on 1 and 3 threads and the twin; every bit pattern and count)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+P-PT: CAUGHT (one letter of the layout's text moves the line)
+G-RT, form 11, 96 cells at order 2, lam 0.3: match (driver on 1 and 3 threads and the twin; every bit pattern and count)
+P-ZT: CAUGHT (one unit in the last place of lam moves the line)
+P-PT: CAUGHT (one letter of the layout's text moves the line)
+FOLD directions=18816 worst=9.326e-15
+places, A at order 6: points_ext=6767712, weight_bits=0x406ef52a870d19bd, sha256 9e114f0b6300242e: driver and twin equal
+places, A at order 5: points_ext=3916500, weight_bits=0x406ef52a87156018, sha256 37be795b6c300fe3: driver and twin equal
+places, B at order 5: points_ext=4017125, weight_bits=0x406ef52a8709193c, sha256 6d32f48b9e6731ae: driver and twin equal
+places, E at order 8: points=763392, weight_bits=0x4013d6b73010385b, sha256 0263946b95612195: driver and twin equal
+places, E1 at order 6: points=1009800, weight_bits=0x4013d6b73007f239, sha256 e161ffcc3e087438: driver and twin equal
+GATE GREEN

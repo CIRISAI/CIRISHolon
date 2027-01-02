@@ -1,0 +1,1 @@
+G-KA electron F3 lam 1, 96 cells at order 2, 49920 points: the axes less the record's -4.80e-3, -4.82e-3, -4.80e-3 (b/3 6.67e-6): RED

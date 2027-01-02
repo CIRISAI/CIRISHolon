@@ -8,6 +8,8 @@
 //!       eight near-closings of HAND-6's form F0 at lam = 1) and the twelve combinations (field 0..3, axis x 0..2,
 //!       q = h e_x with HAND-6's step rule), one line each in `hand6_checks pins8`'s format, which `gate_hand8_mass.mjs`
 //!       reads: word lam plants field x k[3] q[3] re im mk mq0 mq1 mb0 mb1 ou0 ou1 bk0 bk1 m2k.
+//!       With `--spheres <layout>` the modes are G-Z1's 200 about the word's own nodes at lam = 1 (`HAND9_AMEND3.md` section 4
+//!       item 8), each with the step of the box of that layout that holds it.
 //!   hand9_pins electron <out.json> <word>:<lam> ...
 //!       `pin_h8e`'s sets at each (word, lam): 1,000 loop points (seed 0x4838_2030) through the masses and `h5e_sigma`,
 //!       256 points inside F (seed 0x4838_2028) and L2's special points through `h5e_point`, and `h5e_form`'s refusals,
@@ -18,6 +20,7 @@ use holon_kernel_ref::hand5::{pol_integrand5f, FORM_PM0};
 use holon_kernel_ref::kept9::{Kept9, KeptPlants};
 use holon_kernel_ref::mass8::Mass8;
 use holon_unify::hand6::{gap_minima_f, torus_r, Form};
+use holon_unify::hand9_box::{holder, read_layout, sphere_modes};
 use std::f64::consts::PI;
 
 const HMAX: f64 = 0.0009765625;
@@ -111,15 +114,27 @@ fn threads() -> usize {
     std::env::var("H9_THREADS").ok().and_then(|x| x.parse().ok()).unwrap_or(1)
 }
 
-fn light(word: i32, lam: f64, plants: u32) {
+fn light(word: i32, lam: f64, plants: u32, spheres: Option<&String>) {
     assert!(word & 0xff != 0, "light pins at forms 3, 5, 9, 10, 11");
     let hops: Vec<(usize, f64)> = holon_kernel_ref::hand1::build_list(0).0.iter().map(|s| (s.axis, s.alpha)).collect();
     let pw2 = plants & 1 != 0;
-    let modes = gz1_modes();
+    // HAND9_AMEND3 section 4 item 8: G-Z1's 200 modes about the word's own nodes at lam = 1, each with the step of its box
+    let (modes, steps): (Vec<[f64; 3]>, Vec<f64>) = match spheres {
+        Some(path) => {
+            let cells = read_layout(&std::fs::read_to_string(path).expect("the layout")).0;
+            let modes = sphere_modes(Form::of_word(word).expect("a form word"), 1.0);
+            let steps = modes.iter().map(|&k| {
+                let s = cells[holder(&cells, k).expect("a box")].1;
+                (torus_r(k) / 64.0).min(s[0].min(s[1]).min(s[2]) / 64.0).min(f64::powi(2.0, -11))
+            }).collect();
+            (modes, steps)
+        }
+        None => { let m = gz1_modes(); let s = m.iter().map(|&k| step_rule(torus_r(k))).collect(); (m, s) }
+    };
     let lines = par(modes.len(), threads(), |i| {
         let ms = Masses::new(word, lam, &hops);
         let k = modes[i];
-        let h = step_rule(torus_r(k));
+        let h = steps[i];
         let mut s = String::new();
         for f in 0..4usize {
             for x in 0..3usize {
@@ -255,7 +270,10 @@ fn electron(out: &str, cases: &[(i32, f64)]) {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     match a.first().map(|s| s.as_str()) {
-        Some("light") => light(a[1].parse().unwrap(), a[2].parse().unwrap(), a.get(3).map(|x| x.parse().unwrap()).unwrap_or(0)),
+        Some("light") => {
+            let sp = a.iter().position(|x| x == "--spheres").map(|i| a[i + 1].clone());
+            light(a[1].parse().unwrap(), a[2].parse().unwrap(), a.get(3).and_then(|x| x.parse().ok()).unwrap_or(0), sp.as_ref())
+        }
         Some("electron") => {
             let cases: Vec<(i32, f64)> = a[2..].iter().map(|c| { let (w, l) = c.split_once(':').unwrap(); (w.parse().unwrap(), l.parse().unwrap()) }).collect();
             electron(&a[1], &cases)

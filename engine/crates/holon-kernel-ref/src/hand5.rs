@@ -364,7 +364,10 @@ pub fn pol_integrand5f_g(form: i32, field: usize, plants: u32, lam: f64, q: [f64
     let (fwd, bwd) = lists_frames(frames);
     let ((lf, sf), (lr, sr)) = if rev { (bwd, fwd.clone()) } else { (fwd.clone(), bwd) };
     let beat0 = fwd.0;
-    let hops: Vec<(usize, f64)> = beat0.iter().map(|s| (s.axis, s.alpha)).collect();
+    let mut hops: Vec<(usize, f64)> = beat0.iter().map(|s| (s.axis, s.alpha)).collect();
+    if kp.rev {
+        hops.reverse();
+    }
     let mass = Mass { mlam: lam / 3.0, plants, beat: beat0, form, lam, hops, kplants: kp };
     let sgs = [1.0f64, -1.0];
     let qs: Vec<[f64; 3]> = sgs.iter().map(|&sg| scl3(sg, q)).collect();

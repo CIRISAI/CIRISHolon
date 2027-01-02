@@ -1,0 +1,3 @@
+(form word 9)
+G-Z2 (i) lam 1: 98 directions x 6 pairs; smallest fall at a halving 3.957 (>= 3); largest |extrapolated - f| 2.284e-8 (<= 1e-6): green
+G-Z2 (ii) lam 1: q = 1e-3, 5e-4, 96 points u x 6 pairs; the largest |q (I_even - I_0) / 6 - Phi| falls by 4.000 (>= 3); extrapolated in q^2, the largest 6.781e-11 (<= 1e-6): green; beside, over 2 q^2 1.797

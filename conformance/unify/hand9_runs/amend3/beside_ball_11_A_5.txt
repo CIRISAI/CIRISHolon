@@ -1,0 +1,1 @@
+../../conformance/unify/hand9_layout/f11/A.txt: 31332 boxes; order 5 against 10 on the 35 cones: 3/2 of the largest node 2.05e-8 at (1pi/3)e; 3/2 of the sum over the nodes 1.37e-7; at (pi,pi,pi) 8.93e-9; G-BALL against b / (12 x 27) = 6.17e-8 at the largest node: green

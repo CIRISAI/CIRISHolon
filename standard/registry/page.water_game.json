@@ -2,25 +2,29 @@
   "spec": "ciris/hsl/0",
   "id": "page.water_game",
   "name": "the water game page: a phone game on the kernel's water at the size of a pool and of a planet",
-  "plain": "A game for a phone. A planet of water, the Earth, Mars, an ice moon, an ice garden, a pool and a breaking wave, moved by the kernel's module as you play (docs/water-game/kernel_s8a.wasm, which is engine/kernel/kernel_s8a.wasm byte for byte). You throw things of fourteen kinds, from cork to gold, as cold as liquid nitrogen or as hot as their stuff can bear. At the Earth and at Mars you throw moons and black holes too. The Earth, Mars and the ice moon have the real ones' size, mass and pull. How moons pull, the holes they make, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel. You draw with a freezing wand, a torch, a tap and a sponge, carry things, and send waves from a wall. Twenty-seven dares are read from the water. A switch changes real water for the kernel's own, whose freezing and boiling points and heats come from the water cube's sheet. The picture draws the parcels; the light on them is the page's own. The flow is a model the project declares, not a result of the walk.",
+  "plain": "A game for a phone. A planet of water, the Earth as a ball of rock and iron, the Earth with its sea, Mars, an ice moon, an ice garden, a pool and a breaking wave, moved by the kernel's module as you play (docs/water-game/kernel_s8b.wasm, which is engine/kernel/kernel_s8b.wasm byte for byte). You throw things of fourteen kinds, from cork to gold, as cold as liquid nitrogen or as hot as 3,000 °C. In the garden, the pool and the breaking wave a thing that gets hot enough, or is hit hard enough, turns into parcels of its own stuff, which the kernel melts, burns and breaks: gold runs under the torch and sets again, oak burns in the air and not under water, and glass breaks. Until then it is the hard shape it was. The water planet has the stuffs too, and its core, its island and its grass are parcels of granite and cork that stand fast until they melt, burn or break. On the Earth with its sea and on Mars a thing melts, burns and breaks too; oak burns on Mars as on the Earth, which the real Mars has no air for. On the ice moon a thing stays hard and is thrown no hotter than its stuff stays hard. The ten stuffs' numbers are typed from memory of handbooks, and nobody has read them against a source. At the Earth and at Mars you throw moons and black holes too, and at the ice moon black holes. The Earth, Mars and the ice moon have the real ones' size, mass and pull. How moons pull, the holes they make, the rain of Mars and the jets of the ice moon are rules of the page beside the kernel. The Earth of rock and iron, and the moons and planets that you throw at it, are parcels that only their own pull holds together; the page works that pull out, and they stretch, tear, melt and merge. You draw with a freezing wand, a torch, a tap and a sponge, carry things, and send waves from a wall. A black hole that comes to the rock of the Earth, of Mars or of the ice moon turns it into such parcels and eats it. Thirty-seven dares are read from what the parcels do. A switch changes real water for the kernel's own, whose freezing and boiling points and heats come from the water cube's sheet. The picture draws the parcels; the light on them is the page's own. The flow is a model the project declares, not a result of the walk.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
-    "state": "the state of kernel.water_parcels for one of seven worlds, and the page's list of things, the hand, the tool in use and the dares met",
+    "state": "the state of kernel.water_parcels for one of eight worlds, and the page's list of things, the hand, the tool in use and the dares met",
     "unit_log10_m": -1
   },
   "step": {
     "kind": "computed",
-    "engine": "docs/water-game/kernel_s8a.wasm"
+    "engine": "docs/water-game/kernel_s8b.wasm"
   },
   "below": [
     {
-      "id": "kernel.water_parcels",
+      "id": "kernel.stuff_parcels",
       "relation": "function",
       "basis": {
-        "path": "engine/kernel/S8A_RESULTS.md",
+        "path": "engine/kernel/S8B_RESULTS.md",
         "quote": "The page's copy of the module is the pinned one, byte for byte"
       }
+    },
+    {
+      "id": "kernel.water_parcels",
+      "relation": "context"
     },
     {
       "id": "kernel.water_sheet",
@@ -33,12 +37,12 @@
   ],
   "source": [
     {
-      "path": "engine/kernel/S8A_RESULTS.md",
+      "path": "engine/kernel/S8B_RESULTS.md",
       "quote": "The page's copy of the module is the pinned one, byte for byte"
     },
     {
-      "path": "engine/kernel/S8A_RESULTS.md",
-      "quote": "`node docs/water-game/smoke.mjs --plants`: 285 of 285 on the page."
+      "path": "engine/kernel/S8B_RESULTS.md",
+      "quote": "`node docs/water-game/smoke.mjs --plants`: 624 of 624 on the page."
     }
   ],
   "views": [
@@ -59,8 +63,8 @@
             "quote": "its copy of the module is the pinned one"
           },
           "budget": {
-            "quantity": "the page's module against engine/kernel/kernel_s8a.wasm and its digest in pins8a.sha256",
-            "agrees_with": "engine/kernel/pins8a.sha256",
+            "quantity": "the page's module against engine/kernel/kernel_s8b.wasm and its digest in pins8b.sha256",
+            "agrees_with": "engine/kernel/pins8b.sha256",
             "over": "every byte"
           },
           "reads": [
@@ -73,7 +77,7 @@
       }
     }
   ],
-  "regime": "Seven worlds of at most 46,000 parcels when they are laid, three of them with cells of 400, 226 and 16.8 km, with real water's numbers and with the kernel's own; the page's test in Node, and the page opened in Chromium by docs/water-game/chromium.cjs, on x86-64 Linux, 2026-12-29.",
+  "regime": "Eight worlds of at most 46,000 parcels when they are laid, four of them with cells of 670.6, 400, 226 and 16.8 km, with real water's numbers and with the kernel's own; the page's test in Node, and the page opened in Chromium by docs/water-game/chromium.cjs, on x86-64 Linux, 2026-12-30.",
   "certificates": [
     {
       "kind": "bound",
@@ -89,15 +93,15 @@
       "basis": "realised",
       "evidence": [
         {
-          "path": "engine/kernel/S8A_RESULTS.md",
+          "path": "engine/kernel/S8B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+            "value": "b11e9f18f4bd1e92240e2f3a63693af8ba62c2cf60fa3d8bb2fe4ca9ac833dc5"
           },
           "quote": "The page's copy of the module is the pinned one, byte for byte"
         },
         {
-          "gate": "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all twenty-seven dares met by scripted fingers"
+          "gate": "water game page: the kernel byte for byte, water's numbers off the sheets, every world laid whole, all thirty-seven dares met by scripted fingers"
         }
       ]
     }
@@ -105,24 +109,25 @@
   "plants": [
     {
       "what": "the faults planted by smoke.mjs --plants, one edit each, in the page's files",
-      "planted": 285,
-      "caught": 285,
+      "planted": 624,
+      "caught": 624,
       "evidence": [
         {
-          "path": "engine/kernel/S8A_RESULTS.md",
+          "path": "engine/kernel/S8B_RESULTS.md",
           "digest": {
             "alg": "sha-256",
-            "value": "8989753e3c20060d496c33208573a90ab15b496894395d7a0fc2d00e60947293"
+            "value": "b11e9f18f4bd1e92240e2f3a63693af8ba62c2cf60fa3d8bb2fe4ca9ac833dc5"
           },
-          "quote": "`node docs/water-game/smoke.mjs --plants`: 285 of 285 on the page."
+          "quote": "`node docs/water-game/smoke.mjs --plants`: 624 of 624 on the page."
         }
       ]
     }
   ],
   "not_claimed": [
     "That the picture is the light of real water. It draws the parcels, with colours and light of the page's own.",
-    "That a phone keeps real time. The page says at what share of real speed it runs.",
+    "That a phone keeps real time. The page says at what share of full speed it runs.",
     "That a planet does what the large worlds do when a moon hits it. Their size, mass and pull are the real ones', and the width of a hole is the law of craters'; the rest are simple rules.",
+    "That a cold planet stretches, breaks or melts where the planets of rock and iron do. They have no strength, and lava at 1,800 K cools about 680,000 times too fast on them.",
     "That the kernel's own water moves as real water does. Its heats and its freezing and boiling points are its own; the flow is the same declared model."
   ],
   "owed": [

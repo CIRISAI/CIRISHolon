@@ -1,0 +1,1 @@
+G-Z7 on the test layout, steps x 2, the cap 2^-10, plant bits 32 against the forward line: |delta_gamma difference| 4.851e-1 against 1e-10: RED

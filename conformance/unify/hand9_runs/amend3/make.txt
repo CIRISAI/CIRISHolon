@@ -1,0 +1,27 @@
+A: the generator gives the file, byte for byte
+B: the generator gives the file, byte for byte
+T: the generator gives the file, byte for byte
+PBALL: the generator gives the file, byte for byte
+U: the generator gives the file, byte for byte
+F0_0.95: the generator gives the file, byte for byte
+F5_1: the generator gives the file, byte for byte
+F0_0.90: the generator gives the file, byte for byte
+F0_0.86: the generator gives the file, byte for byte
+F0_0.785402668: the generator gives the file, byte for byte
+E: the generator gives the file, byte for byte
+E1: the generator gives the file, byte for byte
+RT: the generator gives the file, byte for byte
+RU: the generator gives the file, byte for byte
+RF0: the generator gives the file, byte for byte
+RF3: the generator gives the file, byte for byte
+RF5: the generator gives the file, byte for byte
+RZ: the generator gives the file, byte for byte
+f10/A: the generator gives the file, byte for byte
+f10/B: the generator gives the file, byte for byte
+f10/E: the generator gives the file, byte for byte
+f10/E1: the generator gives the file, byte for byte
+f11/A: the generator gives the file, byte for byte
+f11/B: the generator gives the file, byte for byte
+f11/E: the generator gives the file, byte for byte
+f11/E1: the generator gives the file, byte for byte
+GATE GREEN

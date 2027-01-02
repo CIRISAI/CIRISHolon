@@ -1,0 +1,118 @@
+{
+  "spec": "ciris/hsl/0",
+  "id": "kernel.stuff_parcels",
+  "name": "parcels of water and of ten stuffs that melt, set, boil, burn and break",
+  "plain": "The water of the pool's kernel with a stuff under every parcel. A parcel is water or one of ten stuffs: nickel, gold, iron, granite, glass, oak, cork, rubber, foam and plastic. Each stuff has a row of sixteen numbers, among them its weight, where it melts and boils, where it kindles, and how strong it is. A piece of solid parcels of any stuff floats or sinks by its weight, breaks at a hard blow, melts, sets again and boils. Oak, cork, rubber, foam and plastic burn where a side of their cell is open to the air, and not under water. A world of water alone under the earlier law is the earlier kernel to the bit. The module is written by hand and held to a referee in Rust after every line and step of its scripts. The flow is a model the project declares, not a result of the walk. The stuffs' numbers are typed from memory of handbooks, and nobody has read them against a source.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "up to 98,304 parcels, each with a place, a speed, a stuff and a state, a heat in whole numbers and a label; up to 24 things and 39 pieces with place, turn, speed, spin and heat; the grid of up to 196,608 cells; the stuffs' rows, the books and the die",
+    "unit_log10_m": -1
+  },
+  "step": {
+    "kind": "computed",
+    "engine": "engine/kernel/kernel_s8b.wasm"
+  },
+  "below": [
+    {
+      "id": "kernel.water_parcels",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "engine/kernel/S8B_RESULTS.md",
+      "quote": "The kernel ends on the pin of each of 34 scripts, chained over every line and step."
+    }
+  ],
+  "views": [
+    {
+      "id": "state",
+      "reads": "what a call gives, and after every line and step the counts, the parcels, the movers, the books, the heat owed and the die"
+    }
+  ],
+  "reads": [
+    {
+      "id": "state/referee",
+      "readers": [
+        {
+          "id": "referee",
+          "kind": "verifier",
+          "stated": {
+            "path": "engine/kernel/briefs/STUFF.md",
+            "quote": "the referee to the bit on S8a's scripts made anew for S8b and on rough play"
+          },
+          "budget": {
+            "quantity": "a call's number, the counts, the parcels, the movers, the books, the heat owed and the die, against the referee's",
+            "agrees_with": "the pins the Rust referee writes (engine/kernel/pins8b.json, by holon-stuff-ref)",
+            "over": "every line and step of 34 scripts: 6,053 lines and 6,029 steps"
+          },
+          "reads": [
+            "state"
+          ]
+        }
+      ],
+      "joint": {
+        "is": "single"
+      }
+    }
+  ],
+  "regime": "Cells of 0.1 m, steps of 1/60 s, 4 or 8 parcels a cell; heat from 20 K to 6,000 K in whole numbers of a sixteenth or a 256th of a joule for a kilogram of water's parcel; the pull even at 9.8 m/s²; binary32 for motion; the runs of 2026-12-31 on x86-64 Linux.",
+  "certificates": [
+    {
+      "kind": "bound",
+      "for": {
+        "read": "state/referee",
+        "of": "reader",
+        "reader": "referee"
+      },
+      "bound": {
+        "value": 0,
+        "unit": "bits"
+      },
+      "basis": "realised",
+      "evidence": [
+        {
+          "path": "engine/kernel/S8B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "b11e9f18f4bd1e92240e2f3a63693af8ba62c2cf60fa3d8bb2fe4ca9ac833dc5"
+          },
+          "quote": "The kernel ends on the pin of each of 34 scripts, chained over every line and step."
+        },
+        {
+          "gate": "the kernel, S8b: the committed kernel_s8b.wasm ends on the referee's pin of each of 34 scripts, after every line and step (pins8b.sha256)"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "what": "the faults planted by plants8b.mjs, one edit each, in the module's text",
+      "planted": 44,
+      "caught": 44,
+      "evidence": [
+        {
+          "path": "engine/kernel/S8B_RESULTS.md",
+          "digest": {
+            "alg": "sha-256",
+            "value": "b11e9f18f4bd1e92240e2f3a63693af8ba62c2cf60fa3d8bb2fe4ca9ac833dc5"
+          },
+          "quote": "`node plants8b.mjs`: 44 of 44 planted faults caught, and the module with no fault is green."
+        }
+      ]
+    }
+  ],
+  "not_claimed": [
+    "That a stuff's numbers are its real ones. They are typed from memory, and nobody has read them against a source.",
+    "That metal dents. Every stuff breaks by the rule of ice.",
+    "That a thing melts, burns or flows as the real one does, to a number not named in the results.",
+    "That the flow follows from the walk. It is a declared model.",
+    "That a phone keeps real time. No phone has been read."
+  ],
+  "owed": [
+    "A step's time on a phone.",
+    "The stuffs' numbers, read and cited.",
+    "A fast path for water's heat under the page's law: the pool's step takes 1.67 times what it takes under the earlier law."
+  ]
+}

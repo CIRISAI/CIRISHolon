@@ -1,0 +1,2 @@
+G-K3: 1,000 modes, m(T k) at start 0 against m(k) at start 1: 8.882e-16 (bar 1e-14); the light point at 100 modes x 3 axes x 4 fields: 1.804e-14 (bar 1e-13; largest |I| 1.302e1); the electron's point, form 9 at lam 1, at 100 loop points x 3 axes: 4.064e-15 of SA / hz + SB_j / (3 hp) (bar 1.5e-13; the largest |diff| 2.110e-12, at point 55): green
+GATE GREEN

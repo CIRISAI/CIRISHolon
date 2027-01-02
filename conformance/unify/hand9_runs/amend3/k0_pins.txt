@@ -1,0 +1,18 @@
+pins_10_0.25.txt the same, sha256 c844849d14ad9900
+pins_10_0.txt the same, sha256 6bc7973631783894
+pins_10_1.txt the same, sha256 ce801446e3aba845
+pins_11_0.25.txt the same, sha256 34863d91af3bc457
+pins_11_0.txt the same, sha256 2a20a2badd4a7ecb
+pins_11_1.txt the same, sha256 808cf315811e90e6
+pins_3_0.25.txt the same, sha256 8c09cf6d55657549
+pins_3_0.txt the same, sha256 255d20c0a0b2e19b
+pins_3_1.txt the same, sha256 e9668eafe2aefd9d
+pins_5_0.25.txt the same, sha256 c358e2f610f6864b
+pins_5_0.txt the same, sha256 cece96e1a04328f0
+pins_5_1.txt the same, sha256 12b305493ad6c441
+pins_9_0.25.txt the same, sha256 af58f3072a269f64
+pins_9_0.25_pw2.txt the same, sha256 749d077558d85e07
+pins_9_0.txt the same, sha256 10b7a42d7c8e26a6
+pins_9_1.txt the same, sha256 930fd2a285a90f1b
+16 of 16 light files byte for byte the record source's on this machine; the electron's file has the record's sha256
+GATE GREEN

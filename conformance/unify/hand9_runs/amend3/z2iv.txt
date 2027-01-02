@@ -1,0 +1,5 @@
+(form word 9)
+  U = 24: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025326631, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 48: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025329380, (2 pi)^-3 int Phi_long = 0.0033773728
+  U = 96: (2 pi)^-3 int (Phi_E - Phi_B) = -0.0025330067, (2 pi)^-3 int Phi_long = 0.0033773728
+G-Z2 (iv): the steps fall by 4.001; extrapolated in U^-2 -0.002533029593 against C_O -0.002533029591 (|d| 1.508e-12), 0.003377372788 against C_long 0.003377372788 (|d| 2.279e-13), bars 1e-9: green

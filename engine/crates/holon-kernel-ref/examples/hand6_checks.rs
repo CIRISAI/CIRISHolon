@@ -10,14 +10,20 @@
 //!   gz8ii <lam>          the 35 gapped nodes' means at rho = 1e-2 and 1e-3
 //!   gz8i <lam> <g_bar> <N>...   the gap at every point the read evaluates with |k|_T >= r_c
 //!   gap <lam>            the half-gap at the closing node (for P-Z0)
+//! HAND-9 amendment 3, on the forms 9, 10, 11 (`--form w --layout path`): gz1's step is the read's own, its box's least side in it,
+//! with 200 modes on the nodes' spheres; gz2 (ii) reads the limit; gz8ii <lam> [table lam] takes each node's own radii; and
+//!   gz8box <lam> <g_f> <order>... [--halved order] [--drop (pi,pi,pi)]   the gap at every point of the layout and of the origin's two
+//!                                      balls, by region; at the order named, and on the main ball, the halved line's steps too
 use holon_kernel_ref::hand5::eval5;
 use holon_unify::hand6::*;
-use std::sync::atomic::{AtomicI32, Ordering};
+use holon_unify::hand9_box::{holder, node_table, read_layout, sphere_modes, Cell, Node};
+use std::sync::atomic::{AtomicI32, AtomicUsize, Ordering};
+use std::sync::{Mutex, OnceLock};
 
 /// HAND-8 (SPEC_HAND6_DRIVE_AMEND3): the form word every gate here reads with (`--form w`, default 0, HAND-6's).
 static WORD: AtomicI32 = AtomicI32::new(0);
 fn word() -> i32 { WORD.load(Ordering::Relaxed) }
-fn form() -> Form { match word() & 0xff { 3 => Form::F3, 5 => Form::F5, _ => Form::F0 } }
+fn form() -> Form { Form::of_word(word()).expect("a form word") }
 fn tag() -> String { if word() == 0 { String::new() } else { format!(" [form {}]", word()) } }
 use holon_unify::hand6_jet::{jet_q2, JetPlant};
 use std::f64::consts::PI;
@@ -40,7 +46,35 @@ impl Lcg {
     }
 }
 
-fn step_rule(r: f64) -> f64 { let h = r / 64.0; if h < HMAX { h } else { HMAX } }
+/// HAND-9 amendment 2, section 4 item 6: the cap is `2^-11` on the kept forms, `2^-10` on `0, 3, 5`.
+fn hmax() -> f64 { if word() & 0xff >= 9 { 0.5 * HMAX } else { HMAX } }
+fn step_rule(r: f64) -> f64 { let h = r / 64.0; if h < hmax() { h } else { hmax() } }
+
+/// HAND-9 amendment 3: the layout whose boxes set the step.
+static LAY: OnceLock<Vec<Cell>> = OnceLock::new();
+/// The read's own step at a mode: with a layout its box's least side enters (SPEC_HAND6_DRIVE_AMEND6 section 3).
+fn step_at(k: [f64; 3]) -> f64 {
+    let h = step_rule(torus_r(k));
+    match LAY.get().and_then(|c| holder(c, k).map(|i| c[i].1)) {
+        Some(s) => h.min(s[0].min(s[1]).min(s[2]) / 64.0),
+        None => h,
+    }
+}
+fn kept() -> bool { word() & 0xff >= 9 }
+/// The nodes of HAND-9's table with `g_n < 0.1`.
+fn balled(lam: f64) -> Vec<Node> { node_table(form(), lam).into_iter().filter(|n| n.g < 0.1).collect() }
+
+/// `f(0..n)` on four threads, in order.
+fn par<T: Send, F: Fn(usize) -> T + Sync>(n: usize, f: F) -> Vec<T> {
+    let (next, out) = (AtomicUsize::new(0), Mutex::new((0..n).map(|_| None).collect::<Vec<Option<T>>>()));
+    std::thread::scope(|sc| { for _ in 0..4 { sc.spawn(|| loop {
+        let i = next.fetch_add(1, Ordering::Relaxed);
+        if i >= n { break; }
+        let v = f(i);
+        out.lock().unwrap()[i] = Some(v);
+    }); } });
+    out.into_inner().unwrap().into_iter().map(|x| x.unwrap()).collect()
+}
 
 /// The point's real part.
 fn pt(lam: f64, f: usize, q: [f64; 3], k: [f64; 3], plants: i32) -> f64 {
@@ -143,6 +177,10 @@ fn gz1_modes(lam: f64) -> Vec<[f64; 3]> {
         let rr = 0.1 * rng.u().cbrt();
         modes.push(add(c, d, rr));
     }
+    // HAND9_STAKE.md section 3: 200 modes on the spheres g_n / v_max, 3 g_n / v_max, 30 g_n / v_max about the balled nodes
+    if kept() {
+        modes.extend(sphere_modes(form(), lam));
+    }
     modes
 }
 
@@ -163,19 +201,18 @@ fn gz1(lam: f64, onesided: bool, phi1: bool, coef: bool) -> bool {
     let modes = gz1_modes(lam);
     let pl = JetPlant { phi1_no_z2: phi1, form: word() & 0xff };
     // the groups: 1,000 uniform, the spheres 0.01, 0.003, 0.001, the 200 near the eight near-closings
-    let group = |n: usize| if n < 1000 { 0 } else if n < 1067 { 1 } else if n < 1134 { 2 } else if n < 1200 { 3 } else { 4 };
-    let names = ["uniform", "|k| = 0.01", "|k| = 0.003", "|k| = 0.001", "near-closings"];
+    let group = |n: usize| if n < 1000 { 0 } else if n < 1067 { 1 } else if n < 1134 { 2 } else if n < 1200 { 3 } else if n < 1400 { 4 } else { 5 };
+    let names = ["uniform", "|k| = 0.01", "|k| = 0.003", "|k| = 0.001", "near-closings", "the nodes' spheres"];
     // amendment 1: the bar on the mode's scale decides; the per-combination form is printed beside it
     let (mut worst, mut worst_c) = (0.0f64, 0.0f64);
     let mut worst_at = 0usize;
-    let mut gw = [0.0f64; 5];
-    let mut gover = [0usize; 5];
-    let mut gc = [0.0f64; 5];
-    for (n, &k) in modes.iter().enumerate() {
-        let h = step_rule(torus_r(k));
-        let mut emax = 0.0f64;
-        let mut smax = 0.0f64;
-        let g = group(n);
+    let mut gw = [0.0f64; 6];
+    let mut gover = [0usize; 6];
+    let mut gc = [0.0f64; 6];
+    let each = par(modes.len(), |n| {
+        let k = modes[n];
+        let h = step_at(k);
+        let (mut emax, mut smax, mut cmax) = (0.0f64, 0.0f64, 0.0f64);
         for f in 0..4 {
             for x in 0..3 {
                 // each combination as its term of S: T / 6
@@ -184,12 +221,15 @@ fn gz1(lam: f64, onesided: bool, phi1: bool, coef: bool) -> bool {
                 let r = jet_q2(lam, f, x, k, pl) / 6.0;
                 emax = emax.max((t - r).abs());
                 smax = smax.max(r.abs());
-                let ec = (t - r).abs() / (1.0 + r.abs());
-                gc[g] = gc[g].max(ec);
-                worst_c = worst_c.max(ec);
+                cmax = cmax.max((t - r).abs() / (1.0 + r.abs()));
             }
         }
-        let e = emax / (1.0 + smax);
+        (emax / (1.0 + smax), cmax)
+    });
+    for (n, &(e, ec)) in each.iter().enumerate() {
+        let g = group(n);
+        gc[g] = gc[g].max(ec);
+        worst_c = worst_c.max(ec);
         gw[g] = gw[g].max(e);
         if e > 1e-7 { gover[g] += 1; }
         if e > worst { worst = e; worst_at = n; }
@@ -198,7 +238,7 @@ fn gz1(lam: f64, onesided: bool, phi1: bool, coef: bool) -> bool {
     println!("G-Z1 lam {lam}{}{}{}: {} modes x 12 combinations; largest max_c |S_inst - S_jet| / (1 + max_c |S|) = {:.3e} (mode {}) against 1e-7: {}; per combination (beside) {:.3e}",
         if onesided { " [P-Z1: one-sided]" } else { "" }, if phi1 { " [P-Z1b: phi1 without z^2]" } else { "" }, if coef { " [P-Z1c: T[0][0] x (1 + 1e-6)]" } else { "" },
         modes.len(), worst, worst_at, if ok { "green" } else { "RED" }, worst_c);
-    for g in 0..5 {
+    for g in 0..(if kept() { 6 } else { 5 }) {
         println!("  {}: on the mode's scale largest {:.3e}, modes above 1e-7: {}; per combination largest {:.3e}", names[g], gw[g], gover[g], gc[g]);
     }
     ok
@@ -237,7 +277,8 @@ fn gz2(lam: f64, hball: bool, shift: bool) -> bool {
     let mut rng = Lcg(0x4836_2026 ^ 0x96);
     let us: Vec<[f64; 3]> = [0.3, 0.8, 1.2, 3.0].iter().flat_map(|&m| (0..24).map(|_| { let d = rng.dir(); [m * d[0], m * d[1], m * d[2]] }).collect::<Vec<_>>()).collect();
     let mut worst2 = 0.0f64;
-    for &q in &[1e-3, 5e-4] {
+    let mut dev = [Vec::new(), Vec::new()];
+    for (iq, &q) in [1e-3, 5e-4].iter().enumerate() {
         for u in &us {
             let k = [q * u[0], q * u[1], q * u[2]];
             for (j, a) in pairs() {
@@ -249,9 +290,20 @@ fn gz2(lam: f64, hball: bool, shift: bool) -> bool {
                 let ib = 0.5 * (pt(lam, a + 1, qj, k, 0) + pt(lam, a + 1, neg(qj), k, 0));
                 let k0 = if shift { add(k, qj, 0.5) } else { k };
                 let b_val = q * (ib - pt(lam, a + 1, [0.0; 3], k0, 0)) / 6.0;
+                dev[iq].extend([e_val - phi_e(a, *u), b_val - phi_b(j, a, *u)]);
                 worst2 = worst2.max((e_val - phi_e(a, *u)).abs() / (2.0 * q * q)).max((b_val - phi_b(j, a, *u)).abs() / (2.0 * q * q));
             }
         }
+    }
+    if kept() {
+        // HAND9_AMEND3: the limit itself, by clause (i)'s form; the size against 2 q^2 is beside
+        let big = |v: &Vec<f64>| v.iter().fold(0.0f64, |m, x| m.max(x.abs()));
+        let fall = big(&dev[0]) / big(&dev[1]);
+        let lim = dev[0].iter().zip(&dev[1]).fold(0.0f64, |m, (x, y)| m.max(((4.0 * y - x) / 3.0).abs()));
+        let ok2 = fall >= 3.0 && lim <= 1e-6;
+        println!("G-Z2 (ii) lam {lam}{}: q = 1e-3, 5e-4, 96 points u x 6 pairs; the largest |q (I_even - I_0) / 6 - Phi| falls by {:.3} (>= 3); extrapolated in q^2, the largest {:.3e} (<= 1e-6): {}; beside, over 2 q^2 {:.3}",
+            if shift { " [P-Z2d: the link's q = 0 term at k + q e_j / 2]" } else { "" }, fall, lim, if ok2 { "green" } else { "RED" }, worst2);
+        return ok1 && ok2;
     }
     let ok2 = worst2 <= 1.0;
     println!("G-Z2 (ii) lam {lam}{}: q = 1e-3, 5e-4, 96 points u x 6 pairs; largest |q (I_even - I_0) / 6 - Phi| / (2 q^2) = {:.3e} (<= 1): {}",
@@ -396,13 +448,17 @@ fn gz4(plant_nf: bool) -> bool {
     let table = read_node_table();
     let mut sums = vec![0.0f64; 6];
     let mut worst = 0.0f64;
-    for (k, w) in &table {
-        let v = node_velocity(*k);
+    let each = par(table.len(), |i| {
+        let (k, v) = (table[i].0, node_velocity(table[i].0));
+        pairs().into_iter().map(|(j, a)| {
+            let m1 = ellipsoid_mean(0.0, k, Some(v), 1e-3, j, a, 16, 32, nf2);
+            let m2 = ellipsoid_mean(0.0, k, Some(v), 5e-4, j, a, 16, 32, nf2);
+            (4.0 * m2 - m1) / 3.0
+        }).collect::<Vec<f64>>()
+    });
+    for ((_, w), ex6) in table.iter().zip(&each) {
         let mut avg = 0.0;
-        for (p, (j, a)) in pairs().into_iter().enumerate() {
-            let m1 = ellipsoid_mean(0.0, *k, Some(v), 1e-3, j, a, 16, 32, nf2);
-            let m2 = ellipsoid_mean(0.0, *k, Some(v), 5e-4, j, a, 16, 32, nf2);
-            let ex = (4.0 * m2 - m1) / 3.0;
+        for (p, &ex) in ex6.iter().enumerate() {
             sums[p] += ex;
             avg += ex / 6.0;
         }
@@ -412,6 +468,72 @@ fn gz4(plant_nf: bool) -> bool {
     let ok = worst <= 3e-6 && worst_sum <= 1e-5;
     println!("G-Z4{}: {} nodes; largest |node mean - (E - B) / (12 pi^2)| {:.3e} (<= 3e-6); the sum over the nodes on each pair {:?}, largest |sum + 1.845477| {:.3e} (<= 1e-5): {}",
         if plant_nf { " [P-Z4: N_f in place of 2 N_f]" } else { "" }, table.len(), worst, sums.iter().map(|s| (s * 1e6).round() / 1e6).collect::<Vec<_>>(), worst_sum, if ok { "green" } else { "RED" });
+    ok
+}
+
+/// G-Z8 (ii) on the kept forms (HAND9_STAKE.md section 3): a node with `g_n < 0.1` at the table's strength is read at
+/// `g_n / (10 v_max)` and `g_n / (100 v_max)`, every other at `1e-2` and `1e-3`.
+fn gz8ii_kept(lam: f64, table: f64) -> bool {
+    let nd = node_table(form(), table);
+    let falls = par(nd.len(), |i| {
+        let n = nd[i];
+        let (r1, r2) = if n.g < 0.1 { (n.g / (10.0 * n.v), n.g / (100.0 * n.v)) } else { (1e-2, 1e-3) };
+        pairs().into_iter().map(|(j, a)| (ellipsoid_mean(lam, n.c, None, r1, j, a, 16, 32, 6.0) / ellipsoid_mean(lam, n.c, None, r2, j, a, 16, 32, 6.0)).abs()).fold(f64::INFINITY, f64::min)
+    });
+    let (i, w) = falls.iter().enumerate().fold((0, f64::INFINITY), |m, (i, &x)| if x < m.1 { (i, x) } else { m });
+    let ok = falls.iter().all(|&x| x >= 500.0);
+    println!("G-Z8 (ii) lam {lam}, radii of the table at lam {table}: 35 nodes x 6 pairs, {} at g_n / (10 v) and g_n / (100 v); smallest fall {:.3} at ({:.3}, {:.3}, {:.3}) pi (>= 500): {}",
+        nd.iter().filter(|n| n.g < 0.1).count(), w, nd[i].c[0] / PI, nd[i].c[1] / PI, nd[i].c[2] / PI, if ok { "green" } else { "RED" });
+    ok
+}
+
+/// G-Z8 (i) on a layout (HAND9_AMEND3): every evaluated point with `|k|_T >= 0.1`, the steps' points each in its own region: a
+/// balled node's core `r_n < R_n / 2` with that node's `g_n`, else `g_f`. `drop` leaves the node (pi, pi, pi) out of the cores.
+fn gz8box(lam: f64, g_f: f64, orders: &[usize], halved: Option<usize>, drop: bool) -> bool {
+    let cells = LAY.get().expect("--layout");
+    let nd: Vec<Node> = balled(lam).into_iter().filter(|n| !(drop && n.c.iter().all(|x| (x.abs() - PI).abs() < 1e-9))).collect();
+    // the least half-gap in each region, the exterior last, and the points read
+    let look = |k: [f64; 3], h: f64, quarter: bool, lo: &mut Vec<f64>, cnt: &mut u64| {
+        let mut one = |p: [f64; 3]| {
+            if torus_r(p) < 0.1 { return; }
+            let r = nd.iter().position(|n| torus_r([p[0] - n.c[0], p[1] - n.c[1], p[2] - n.c[2]]) < n.big_r / 2.0).unwrap_or(nd.len());
+            lo[r] = lo[r].min(half_gap_f(form(), lam, p));
+            *cnt += 1;
+        };
+        one(k);
+        let steps = [h, -h, 0.5 * h, -0.5 * h, 0.25 * h, -0.25 * h];
+        for x in 0..3 { for &s in &steps[..if quarter { 6 } else { 4 }] { let mut p = k; p[x] += s; one(p); } }
+    };
+    let rules: Vec<(Vec<f64>, Vec<f64>)> = orders.iter().map(|&n| gauss_legendre(n, -1.0, 1.0)).collect();
+    // the ball's shells at the main orders and at the 3/4 ones: (r, cosines, azimuths, the halved line's steps too)
+    let mut rad: Vec<(f64, Vec<f64>, usize, bool)> = Vec::new();
+    for (n, np, quarter) in [(48, 96, halved.is_some()), (36, 72, false)] {
+        let cn = gauss_legendre(n, -1.0, 1.0).0;
+        for (a, b) in [(0.0, 0.3), (0.3, 0.9)] { for r in gauss_legendre(n, a, b).0 { rad.push((r, cn.clone(), np, quarter)); } }
+    }
+    let each = par(cells.len() + rad.len(), |u| {
+        let (mut lo, mut cnt) = (vec![f64::INFINITY; nd.len() + 1], 0u64);
+        if u < cells.len() {
+            let (c, s) = cells[u];
+            let smin = s[0].min(s[1]).min(s[2]);
+            for (x, _) in &rules { let quarter = halved == Some(x.len()); for &a in x { for &b in x { for &d in x {
+                let k = [wrap(c[0] + 0.5 * s[0] * a), wrap(c[1] + 0.5 * s[1] * b), wrap(c[2] + 0.5 * s[2] * d)];
+                look(k, step_rule(torus_r(k)).min(smin / 64.0), quarter, &mut lo, &mut cnt);
+            } } } }
+        } else {
+            let (r, cn, np, quarter) = &rad[u - cells.len()];
+            for &c in cn { let s = (1.0 - c * c).sqrt(); for v in 0..*np { let p = 2.0 * PI * v as f64 / *np as f64; look([r * s * p.cos(), r * s * p.sin(), r * c], step_rule(*r), *quarter, &mut lo, &mut cnt); } }
+        }
+        (lo, cnt)
+    });
+    let mut lo = vec![f64::INFINITY; nd.len() + 1];
+    let mut cnt = 0;
+    for (l, c) in &each { cnt += c; for i in 0..lo.len() { lo[i] = lo[i].min(l[i]); } }
+    let bar = |i: usize| if i < nd.len() { nd[i].g } else { g_f };
+    let worst = (0..lo.len()).map(|i| lo[i] / bar(i)).fold(f64::INFINITY, f64::min);
+    let ok = worst >= 0.99;
+    println!("G-Z8 (i) lam {lam}{}: {} boxes at orders {:?}{}, the origin's two balls, every step's points: {cnt} points with |k|_T >= 0.1 in {} cores and the exterior; the exterior's least half-gap {:.5} against 0.99 x {g_f} (denominators at most {:.4}); the least half-gap over its region's g {:.5} (>= 0.99): {}",
+        if drop { " [P-Z0: (pi, pi, pi) left out of the cores]" } else { "" }, cells.len(), orders, halved.map_or(String::new(), |n| format!(" (order {n} and the main ball with the halved steps)")), nd.len(), lo[nd.len()], 1.0 / (2.0 * (0.99 * g_f).sin()), worst, if ok { "green" } else { "RED" });
     ok
 }
 
@@ -542,6 +664,10 @@ fn main() {
         WORD.store(a[i + 1].parse().unwrap(), Ordering::Relaxed);
         a.drain(i..i + 2);
     }
+    if let Some(i) = a.iter().position(|x| x == "--layout") {
+        LAY.set(read_layout(&std::fs::read_to_string(&a[i + 1]).expect("the layout")).0).unwrap();
+        a.drain(i..i + 2);
+    }
     if word() != 0 { println!("(form word {})", word()); }
     let has = |s: &str| a.iter().any(|x| x == s);
     let ok = match a[0].as_str() {
@@ -550,7 +676,13 @@ fn main() {
         "gz2" => gz2(a[1].parse().unwrap(), has("--plant-hball"), has("--plant-shift")),
         "gz2iv" => gz2iv(has("--plant-co")),
         "gz4" => gz4(has("--plant-nf")),
+        "gz8ii" if kept() => { let lam: f64 = a[1].parse().unwrap(); gz8ii_kept(lam, a.get(2).map(|x| x.parse().unwrap()).unwrap_or(lam)) }
         "gz8ii" => gz8ii(a[1].parse().unwrap()),
+        "gz8box" => {
+            let at = a.iter().position(|x| x == "--halved");
+            let o: Vec<usize> = a.iter().enumerate().skip(3).filter(|(i, _)| at != Some(i - 1)).filter_map(|(_, x)| x.parse().ok()).collect();
+            gz8box(a[1].parse().unwrap(), a[2].parse().unwrap(), &o, at.map(|i| a[i + 1].parse().unwrap()), has("--drop"))
+        }
         "gz8i" => { let ns: Vec<usize> = a[3..].iter().map(|x| x.parse().unwrap()).collect(); gz8i(a[1].parse().unwrap(), a[2].parse().unwrap(), &ns) }
         "gz4diag" => gz4diag(),
         "corners" => corners(a[1].parse().unwrap(), a.get(2).map(|x| x.parse().unwrap()).unwrap_or(16)),

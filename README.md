@@ -314,16 +314,18 @@ node docs/workbench/smoke.mjs
   engineering artifact, not a certified tier. The 64³ GPU fluid the page ran on before is in
   `docs/holon-draw/`. Details are in `STANCE.md`, "Engineering artifacts".
 - **The water game** (`docs/water-game/`): "Throw it in", a phone game on water at the size of a
-  pool and at the size of a planet. There are seven worlds: a planet of water, the Earth, Mars,
-  an ice moon, an ice garden, a pool and a breaking wave. You throw things from cork to gold, as
-  cold as liquid nitrogen or as hot as their stuff can bear, and you draw with a freezing wand, a
-  torch, a tap and a sponge. Things float as deep as their weight says, ice breaks and melts,
-  red-hot metal boils the water, and waves curl over. At the Earth, at Mars and at the ice moon
-  you throw moons and black holes. The three have the real ones' size, mass and pull; what a moon
-  does to them are simple rules of the page. The kernel moves the water (`engine/kernel/kernel_s8a.wasm`, byte for byte;
-  `engine/kernel/S8A_RESULTS.md`). A switch changes real water for the kernel's own, with its
-  own freezing and boiling points. Heat runs faster than in a real pool. The flow is a model the
-  project declares, not a result of a walk.
+  pool and at the size of a planet. There are eight worlds: a planet of water, the Earth as a ball
+  of hot rock and iron, the Earth with its sea, Mars, an ice moon, an ice garden, a pool and a
+  breaking wave. You throw things from cork to gold, as cold as liquid nitrogen or as hot as their
+  stuff can bear, and you draw with a freezing wand, a torch, a tap and a sponge. Things float as
+  deep as their weight says, ice breaks and melts, red-hot metal boils the water, and waves curl
+  over. At the Earth and at Mars you throw moons and black holes. The Earth, Mars and the ice moon
+  have the real ones' size, mass and pull; what a moon does to them are simple rules of the page.
+  The Earth of rock and iron is held together by its own pull alone: a moon that comes near grows
+  longer and is torn apart, and two planets that meet melt into one. The kernel moves the parcels
+  (`engine/kernel/kernel_s8a.wasm`, byte for byte; `engine/kernel/S8A_RESULTS.md`). A switch
+  changes real water for the kernel's own, with its own freezing and boiling points. Heat runs
+  faster than in a real pool. The flow is a model the project declares, not a result of a walk.
 
 ## License and ethical use
 

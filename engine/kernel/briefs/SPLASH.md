@@ -30,12 +30,14 @@ cube's water cannot do. Each line has its answer here, read on the referee:
 Beyond the list: ice that breaks where it is struck, melts through, comes apart and freezes together; hot things that
 boil the water at their skin along the boiling curve, with a film of steam when they are red; a pull to a middle, so the
 water closes round a core and is a planet. With a cell of 400 km and a second of ten minutes the same step carries the
-Earth's sea under the Earth's own pull, and B12 has three worlds of that size.
+Earth's sea under the Earth's own pull, and B12 has three worlds of that size. In a fourth, B13, the planets themselves are
+parcels of rock and iron that only their own pull holds together.
 
-- **The demo.** `docs/water-game/`, "Throw it in": seven worlds (a water planet, the Earth, Mars, an ice moon, an ice garden,
-  a pool, a breaker), fourteen things from a gold ball to a plastic duck at any temperature their stuff bears, on the large
-  worlds three moons and a black hole beside them, four tools (a freezing wand, a blow torch, a tap, a sponge) and
-  twenty-seven dares.
+- **The demo.** `docs/water-game/`, "Throw it in": eight worlds (a water planet, the Earth as rock round iron, the Earth with
+  its sea, Mars, an ice moon, an ice garden, a pool, a breaker), fourteen things from a gold ball to a plastic duck at any
+  temperature their stuff bears, at the Earth's sea and on Mars moons and a black hole beside them, at the Earth of rock
+  moons, planets and a black hole in their place, four tools (a freezing wand, a blow torch, a tap, a sponge) and thirty-seven
+  dares.
 - **Exports.** `w_begin`, `w_law`, `w_pull`, `w_world`, `w_part`, `w_lay`, `w_fill`, `w_put`, `w_anchor`, `w_thing`,
   `w_heat`, `w_turn`, `w_drive`, `w_shove`, `w_lose`, `w_tool`, `w_pour`, `w_drain`, `w_step`, `w_call`; the readings
   `w_free`, `w_owed`, `w_look`, `w_at`, `w_num`.
@@ -60,7 +62,7 @@ kernel's own water lends it the temperatures and the heats of melting and boilin
 | The kernel's own water, the same way | melts at 268.563 K with 314,048 J/kg, boils at 374.304 K with 2,241,358 J/kg; 2,191, 3,910 and 1,910 J/kg/K; ice at 0.89503 | the same module on `sheet5v.bin` |
 | The boiling curve: bubbles, a peak, a fall, a film | the peak carries 1.11 MW/m² (Zuber) to 1.26 (a wide plate) at about 25 K over the boil; the film carries 0.23 MW/m² at a wall of 1,200 K | the sources of `PRIOR_ART.md` C126 |
 | What things are made of: weight, heat, glow, bounce | §4, B11 | handbooks named there |
-| The large worlds: size, mass, the pull at the ground, a year's sunshine | §4, B12 | NASA's planetary fact sheets |
+| The large worlds: size, mass, the pull at the ground, a year's sunshine | §4, B12 and B13 | NASA's planetary fact sheets |
 | `TIERS.md` fences the cube's dynamics until the rungs beneath certify | none | `TIERS.md`; `BUILD_MODE.md` §10 |
 
 No theorem of the spine speaks of a pool's motion, and this brief claims none.
@@ -74,7 +76,9 @@ solve for the volume follows Kugelstadt and coauthors (2019). Ice as parcels tha
 passively moving solid (1998). Contacts by impulses are Mirtich and Canny's (1995) and Catto's (2005). Pieces about the
 nearest seed are Voronoi's cells (1908), laid at the blow as in Müller, Chentanez and Kim (2013). The boiling curve is
 Nukiyama's (1934), and the film is Leidenfrost's (1756). The width of a moon's hole is the law of Collins, Melosh and Marcus
-(2005). The full rows are `PRIOR_ART.md` C117 to C131. None of it is called new here.
+(2005). Planets of particles that meet under their own pull are Benz, Slattery and Cameron's (1986), and the distance at which
+one tears another is Roche's (1849). The full rows are `PRIOR_ART.md` C117 to C131 and C134 to C139. None of it is called new
+here.
 
 **The arithmetic that sizes it.** A cell is 0.1 m, so a cell of water weighs 1 kg, the Earth's pull is 98 cells/s², and
 a unit of work, a cell of water times a cell a second squared, is 0.01 J. A step is 1/60 s, a frame of a phone's screen.
@@ -346,20 +350,21 @@ referee.
 
 ### B9. The page
 
-`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the seven worlds and the twenty-seven dares), `stuff.js`
+`docs/water-game/` holds `index.html` and its scripts: `worlds.js` (the eight worlds, the three that a black hole hands over to, and the thirty-seven dares), `stuff.js`
 (shapes, materials, tray, tools, water's numbers), `side.js` (the game's side of the kernel: it builds a world, does what
 fingers ask, steps, and judges the dares), `moons.js`, `mars.js` and `icemoon.js` (the laws of the large worlds, B12),
-`side-worker.js` (runs it beside the page), `draw.js` and `globe.js` (WebGL2), `game.js` (fingers, menus, clock), `sound.js`
-(every sound made from numbers), a font and a hash with their licences, seven pictures of the worlds made by the page's own
-drawing, seven maps with their credits in `maps/`, a manifest with two icons, a picture for a link that is sent,
-`kernel_s8a.wasm`, and the
-tests: `smoke.mjs` with `players.mjs` (a hand for each dare, and a die that plays for ten minutes) and `browser.mjs` (a
-stand-in for a browser, in which `game.js` itself is played), and `chromium.cjs`, which opens the page in a real Chromium. It
-loads nothing from elsewhere.
+`soft.js` and `melt.js` (the planets that only their own pull holds together, and their picture, B13), `side-worker.js` (runs
+it beside the page), `draw.js` and `globe.js` (WebGL2), `game.js` (fingers, menus, clock), `sound.js` (every sound made from
+numbers), a font and a hash with their licences, eight pictures of the worlds made by the page's own drawing, seven maps with
+their credits in `maps/`, a manifest with two icons, a picture for a link that is sent, `kernel_s8a.wasm`, and the tests:
+`smoke.mjs` with `players.mjs` (a hand for each dare, and a die that plays for ten minutes) and `browser.mjs` (a stand-in for
+a browser, in which `game.js` itself is played), and `chromium.cjs`, which opens the page in a real Chromium. It loads nothing
+from elsewhere.
 
 - **The clock.** The worker makes a step for each 1/60 s of the page's clock. On a phone that takes longer than a frame for a
   step the water runs slower. When the first 45 answers of a world with 8 parcels a cell show over 15 ms a step, the page lays
-  that world and the later ones with 4, or only the later ones if the player has begun.
+  that world and the later ones with 4, or only the later ones if the player has begun. A world of B13 shows it at once: the
+  page takes the fastest of five pairs of steps before the player sees it, and over 5 ms a step it is laid with 4.
 - **The hand.** A press goes along the finger's ray to the nearest of a thing, ice, a still solid and the ground. Water in
   front of them hides all but things, and a drop in the air hides nothing. A thing or a loose piece of ice follows the finger
   as if on a spring. Its place is looked up when the finger has moved by about four points, so a hand that trembles holds
@@ -475,6 +480,251 @@ Chosen, and nobody's law: how many pieces fly and how fast; the 9.5 cells; how h
 fast plates heal; how fast water runs off a slope; the 42 cells/s that no water, steam or ice on Mars goes beyond; the share
 of a hit's energy that stays in the ground.
 
+### B13. Planets that only their own pull holds together
+
+On 2026-12-30 the research lead wrote that B12's planets seem "made of some indestructible material": a moon that comes near
+should make the Earth stretch towards it, and planets slammed together should end "with one molten mass". This world does
+that. B12's Earth is a hard ball with a sea on it. This one is rock round iron in thousands of parcels, and nothing but the
+pull of each on all the others keeps it round. A real planet is so too: rock is far too weak to hold a body of this size in
+any other shape.
+
+| | in the game | the real one's |
+|---|---|---|
+| a cell; a second of play | 670.6 km; 10 minutes | |
+| the Earth: radius, mass, share of iron | 6,371 km; 5.98·10²⁴ kg; 0.32 | 6,371 km; 5.97·10²⁴ kg; 0.32 |
+| the pull at its ground; the speed that never comes back; its day | 9.81 m/s²; 11.18 km/s; 24 hours | 9.80 m/s²; 11.19 km/s; 24 hours |
+| the Moon: radius, mass | 1,737 km; 7.33·10²² kg | 1,737 km; 7.35·10²² kg |
+| Mars: radius, mass, share of iron | 3,390 km; 6.42·10²³ kg; 0.24 | 3,390 km; 6.42·10²³ kg; 0.24 |
+| an iron moon: radius, mass | 1,737 km; 2.03·10²³ kg | there is none |
+| a black hole of the middle size | a quarter of the Earth's mass | |
+
+`soft.js` holds the rules and `melt.js` the picture. The world has one step of the kernel for two of the page's, 1/30 s, on
+56³ cells. A parcel is 1/8 of a cell full of iron, or 1/4 on a slow phone, so the Earth has 17,130 parcels or 8,564, Mars
+1,840 and the Moon 210. Every parcel weighs the same. One of rock takes more room by its share of air: 0.996 for the Earth's
+rock, 1.78 for that of Mars, 1.77 for the Moon's. The kernel knows shares up to 1, and the page gives the rest back after each
+step. In slow motion the page only shows more moments between two steps, so a game goes the same way at any speed. The kernel
+carries no heat here (laws 13 to 15 and 20 to 23 are 0): the word where it keeps a parcel's heat is the parcel's name, and the
+page keeps heat, stuff and body under that name.
+
+**One step, in order.**
+
+1. The kernel's call 3 lays every parcel on the grid where it is now. A pull taken from the step before holds a moon back,
+   and it comes down.
+2. The pull. Poisson's equation is solved on 28³ cells of twice the width, with 14³ and 7³ under them: one round over the
+   three a step, from the last answer on; three for some steps after something new has come; twelve at the start, when the box
+   goes elsewhere, and when something far away is given up. On the box's skin the pull is that of lumps of mass eight cells
+   wide. Bodies outside the box and black holes are points in it. Then the kernel's own cells take six half rounds, four of
+   them 1.7 times as far as each asks. With that 1.7 the Moon pulls on itself with 93% of Newton's pull, and without it with
+   83%.
+3. What is outside the box, and the black holes, fall towards all the rest. As much motion as they get, the box gets the
+   other way, or the kernel's pressure, which lags a little behind a body that moves, would push the whole Earth along.
+4. Loose parcels, in cells under 0.3 full, take the pull of their place. A hand moves what it holds. What comes within three
+   cells of the wall and goes on outwards is taken out of the kernel and flies on beside it, up to 40,000 pieces, and a whole
+   body leaves whole. A splash that goes all ways would show the corners of the box, so there it ends as far from the middle
+   as at the walls: 25 cells out, loose rock leaves wherever it lies thin. What flies one way goes on to the wall, or a lump
+   would come to dust.
+5. The kernel's step.
+6. A blow. A parcel whose speed strays by more than 0.3 cells/s from the middle speed of its wide cell is drawn towards it, up
+   to half the way. All the motion that is gone since the last step is heat, and it goes where that rubbing was: the books
+   hold the motion and the height of everything, in the box and out of it, and what is missing in them is paid out at a
+   quarter of it a sixtieth of a second. While a finger holds a body no more is paid than was rubbed off, and what the books
+   still miss when it lets go is struck out: that is the hand's work, and no blow's. A black hole takes motion out of the
+   books. While one is in the box or within twelve cells of it, half of what is rubbed off stands for the heat. One farther
+   out stands in the books like any body outside.
+7. The middle of all there is moves as step 3 says, the turning that the grid's drag took is given back, and what lies open to
+   space cools.
+8. Every whole body is measured: middle, speed, turning, and the ellipsoid that has its second moments. A parcel that has left
+   the body's common motion is loose from then on.
+
+**When a body is one no more.** It has had less than 0.4 of its parcels for a quarter of a second, or has less than a
+tenth of them; it is 1.75 times as long as it was round, where none at rest is longer than 1.66 times; or less than a
+tenth of its crust is left. From then on it is parcels, and where several hang together, a heap. It counts as torn by the
+Earth where it has touched nothing, where a blow or a tool took less than 15% of its rock, and where no black hole pulls
+it apart with a tenth of the Earth's strength. What the pull has drawn off a body nothing has hit is its own rock, and not
+another body that comes down on it.
+
+**Outside the box** a whole body is an ellipsoid that keeps its room. Its own pull holds it with the energy of a long ball,
+`atanh(e) / (a e)` of a round one's at `a` times the half length, and the pull of the rest draws it out along the line
+between them. A small stretch is 5/2 of the height to which that pull would lift a sea on it, and 2.1 with iron inside.
+
+**The box goes where rock has to flow.** As a rule that is the middle of all: the heaviest body that is whole, or else the
+heaviest heap, or a black hole that outweighs them. What a finger holds is never the middle, and its weight counts for
+nothing there. Lava that has left the box is the middle as long as the box holds less than two thirds of its weight, so
+the box comes back to a molten Earth when a finger drags another planet away from it. Every other whole body leaves the
+box whole, also one that has lost most of its ground, and comes in again where it has room. The box leans to the side
+where the next blow comes, and to a second planet that is no farther off than 36 cells, and its wall stays off the planet
+in the middle. Two bodies that meet far out need it too, and so does a tool that is held on a moon out there. Each pair
+needs it as badly as the lighter of the two is heavy, four times as badly while a finger holds one. The box goes to a pair
+that needs it three times as badly as what it holds. What was in it waits outside, a whole body as it is and a molten one
+as one ball of lava, and when all has been calm for nine seconds the box comes home. Nothing changes its place or its
+speed by that, and the eye does not go along, so nobody sees it. A tool works out there from its first moment, and the
+dares wait as they stand until the box is home. Where the box is needed elsewhere, or its wall lies between two bodies
+that meet, the two stick and go on as one, with all their push and all their turning. The lighter one breaks up at once: its
+pieces come down on the other one, and the motion that is lost is heat in them.
+
+**How far away things are kept.** A piece is given up 90 cells from the middle, or after 90 s. A body that flies away for
+good shrinks out of sight before it is given up: from 150 cells on, from 128 if its crust is broken, from 100 if it is a
+heap of lava. A black hole does so from 160 to 170 cells.
+
+**Heat.** One cell a second squared is 1.249 MJ/kg. A kilogram takes 1.2 kJ for a kelvin, melts between 1,450 and 1,900 K
+with another 0.36 MJ, and boils at 4,000 K. What goes over 6.2 MJ/kg flies off as steam and is counted as such. What lies
+open cools by the third power of its temperature. A bare ball of lava as large as the Earth loses its heat 800,000 times
+too fast at 1,500 K, 680,000 times at 1,800 K and 310,000 times at 3,900 K. A skin sets on it that keeps back up to 0.7 of
+that. Lava mixes with what lies near it. A heap of it swings like a drop, in two, three and four lobes, and eddies brake that:
+0.16 a second for two lobes, and for more lobes as much sooner as they swing faster, by Thomson's law for a globe of liquid.
+
+**What is told of a blow** is how fast the two came together, and the energy of that, `m M / (m + M)` times half the
+square of the speed, in years of the sunshine that falls on the Earth. Each of the two is reckoned for itself, also where
+one of them is lava and hangs together with the other a moment before it comes down. Lava that comes at less than 2 cells
+a second is no blow: the core that is left of a molten Earth swings in its own lava and hits nothing. The light of a blow
+is as large as its energy makes it.
+
+**The skin.** A whole body has 864 fields on the six sides of a cube, 12 by 12 each. Each knows how far out the skin
+reaches, how much of the crust is left, how hot it is and how far it is cracked. The 49 smoothest shapes of a ball take the
+parcels' grain out of the heights. The crust cracks where the ground is drawn out by a thirtieth, breaks where it is drawn
+out by a fifth, where too much of the rock under it is gone or where lava lies on it, and never comes back. The real map
+lies on the crust by the ball's own ways out, so the lands go along.
+
+**Black holes** weigh a sixth, a quarter or a third of the Earth. A hole takes in every parcel within 1.15 cells, with its
+weight and its motion. Two that touch become one. One that lies deep in rock bends no light.
+
+**A throw** is meant for what lies under the finger: the planet in the middle, a second one, a heap of lava or a black
+hole. It comes from 44 cells away and aslant, 34 to 40 degrees off the line of sight and a black hole 23, or less where
+the picture is narrow, so that it does not hide where it goes. Its first touch is where the finger was, or at 0.8 of the
+way to the rim where the finger was nearer to that. It grows in from the rim of the picture. A second Earth of the small
+size is thrown slower, as it falls slower, so that the two become one. One that is meant for the sky is let go there at
+1.01 to 1.45 of a round orbit's speed. Nothing begins inside something else.
+
+**A finger** holds the middle of a planet and does not hold it together. It leads it at 28 cells a second at most, told
+against the Earth, and where it lets go the planet flies on. While it holds one, the other hand holds the Earth, or the
+Earth would fall to it. A finger on the Earth turns the view, also beside a heavier planet. The tools work on the first
+cell over a third full on the finger's ray, on a moon far away as on the Earth. They go into the hole they make at 8 cells
+a second, and come out at once when rock flows in. The torch gives up to 3 MJ/kg a second, the wand takes heat, the tap
+pours rock of 2,300 K at 240 parcels a second, and the sponge takes 480. A world with 56,000 parcels takes in no more and
+says so.
+
+**What the page says** of a body near the Earth is how far apart the two grounds are, and how much longer each of the two is
+from end to end. One that has lost more than 3% of its rock is coming apart as long as it is longer by 0.3 of its radius or
+more. When it is round again, the page says how much it has lost.
+
+**The dares** are judged on what is there: how much longer the Earth is, a moon that is torn, how much of the old crust is
+left, how much rock is in one ball, how much a black hole has eaten, how far a moon has gone round. The rock for a new moon
+counts from the last blow of a planet, or of a moon that came down while there was too little rock up there. Rock that flies
+too fast to come back counts for nothing, and a second ball of three tenths of the Earth or more is a planet and no rock for a
+moon.
+
+**The eye** goes with the heaviest heap and with all that is near it, and steps back until all of that is in the picture, to
+260 cells at most. A body that will fall back counts out to 80 cells, and any other out to 50. How wide a heap is in the
+picture is read from two boxes round it, one of them turned by an eighth of a circle, so that a round splash asks for no
+corners. The eye comes nearer when there has been room enough for a second. What a player's own fingers have zoomed stays
+as it is.
+
+**The picture.** A whole body is a ball of points, turned and drawn out as it is, with its map, its cracks and its air. All
+else is parcels, drawn as B10's water is, that glow as black bodies of their temperature; under about 2,300 K a dark skin
+sets on them in plates, and light comes through the cracks between. The front of a blow goes round the clouds as a ring.
+
+**Read on the module** (`smoke.mjs`, lines 4 to 6 and 29 to 54; a cell is 670.6 km):
+
+| what | read | due |
+|---|---|---|
+| the pull outside the Earth | within 2.2% | Newton's |
+| the pull in the Earth, in the Moon and in Mars | 94.4% to 106.2% | the sum over every pair of parcels |
+| the Earth with a black hole of a quarter of its mass held 16,094 km from its middle | 413 km longer, on both sides | 421 km |
+| the Moon, outside the box, at 33,530 and at 26,824 km from the Earth's middle | 1.044 and 1.091 times as long as wide | Newton's pull on a ball that yields by 5/2 |
+| a moon let go on a round way 15,759 km from the middle | torn apart in 6.5 to 6.9 s | Roche: nearer than 18,489 km no moon of the Moon's rock holds together |
+| a moon on a round way at 28 and at 31 cells | whole, once round in 42.5 and 49.5 s | Kepler: 42.4 and 49.4 s |
+| the Moon that falls in, just before it touches | 6.48 km/s | 6.36 to 7.04 |
+| the motion lost, and the heat that came of it, for the Moon, for Mars from above and from the side, and for a second Earth | 105.4%, 93.5%, 99.0%, 100.9% | 100% |
+| two Earths that fall together from 20,118 km | they meet once, at 5.59 km/s, and 15 s after the start they are one ball | 5.38 to 5.84 km/s |
+| Mars and the Moon that meet 40,000 km from the Earth | at 7.56 km/s, and all their rock becomes one mass | 7.62 km/s |
+| a black hole that falls on the Earth | 8.10 km/s; it has eaten nine tenths of the Earth after 19 s, and every parcel that it ate is in its weight | 8.08 km/s |
+| the Earth, with nobody touching it for 100 s of play | 12 km longer, turned by 250.9 degrees | 0, 250.0 |
+| where a thrown planet first touches, at twelve places | within 346 km of the finger | the finger's place |
+| the hardest splash there is, of a second Earth at its largest | it ends 24.4 cells from the box's middle at the walls and 24.5 in the corners | the same all round |
+
+While a tool works on it, the box is at the Moon. There the Moon of 210 parcels gets 1.95 times as much longer as the law in
+the fourth row says, and Mars 1.22 times.
+
+**Chosen, and nobody's law:** the size of a parcel; how strongly a blow rubs; the pace of cooling and mixing; when a crust
+breaks; the brakes on a swing, 0.3 a second for a whole planet and 0.16 for a heap; how a hand moves a planet; the size at
+which a black hole is drawn. Rock has no strength, no springiness and no friction here, so a moon stretches more than a cold
+one does, and comes apart farther out.
+
+### B14. A black hole that comes to rock
+
+On 2026-12-30 the research lead threw a black hole at B12's Mars: it "seems to warp without destroying". B12's planets are
+still solids of the kernel, laid once by `w_world`, and no call takes one away, so a hole drank the sea, bent the picture
+and left the ball whole. The research lead asked for the fix "after making sure the approach is kernel native". It is: the
+only stuff of the kernel that a call takes away is a parcel (`w_drain`), and B13 already holds a planet as parcels that the
+kernel's own step moves. So a planet that a black hole reaches is handed over to B13's rules. No law of the kernel changes
+and the module is the pinned one.
+
+- **Two worlds more, in no list.** `marsrock` is `of` Mars and `earthrock` is `of` the Earth with its sea. Both have B13's
+  cell of 670.6 km and its second of ten minutes. The Earth is B13's own, 17,130 parcels. Mars is the body that B13 throws,
+  now in the middle: 5.055 cells, 1,840 parcels, 0.24 of them iron, a pull of 1.992 cells/s² at its ground, which is 3.71
+  m/s², and a day of 148 s. Each has three things in its tray (the Moon, an iron moon, a black hole), B13's four tools and
+  one dare, to feed the planet to a black hole.
+- **When.** In `moons.js` a hole whose middle is inside a still ball of its world has come to rock. A hole over the sea, in
+  the hand or free, has not, and drinks as before.
+- **What goes over** (`gives`). The hole: its place from the middle of the planet's shape and its speed, both times the
+  share of one world's cell in the other's (0.337 for Mars, 0.597 for the Earth), and the width it was drawn at. Every
+  moon that the new world knows, that no finger holds and that is clear of the ground by its own size and a cell: its
+  place, its speed and its real radius. The sea, the ice and every other thing stay behind.
+- **How.** The worker begins the same kernel again as the new world, with as many parcels as this phone was found to
+  carry, lays the hole and the moons (`comes`), and tells the page, which gets its buffer back. The page keeps the name,
+  the eye's turn and its distance in kilometres, puts the hole in the hand and shows the new world's tray and dare. What
+  is kept between visits still names the first world, and a start over leads back to it.
+- **A thing that touches a hole is gone.** A hole is a ball to the kernel, so a ball that lay against it never came nearer
+  to its middle than their two radii, and the old rule asked for less: balls of metal lay round a hole on the research
+  lead's phone on 2026-12-30. Now a thing is taken within 1.08 times the two radii and a tenth of a cell. A moon that
+  comes faster than 4 cells/s still breaks on the hole first, and its pieces go in.
+
+| read (`smoke.mjs`, lines 55 and 56) | |
+|---|---|
+| a hole thrown at the Earth with its sea, from 6 cells over the highest ground at 5 cells/s | hands the planet over after 0.9 s; the Earth of parcels is eaten 11 s later |
+| the same at Mars | after 1.2 s; eaten 9 s later |
+| a hole held 4 cells over the highest ground for two seconds | the planet stays a hard ball |
+| 28 balls, ducks, crates and slow moons sent at a held hole, four at a time | none is left after ten seconds; a ball 0.6 cell clear of it stays |
+| on the page, a hole thrown at the middle of the picture | Mars is parcels after 2.8 s and the Earth after 2.1 s, each under its first name, and the dare is met within forty seconds |
+
+**Chosen, and nobody's law:** that the sea and the things stay behind; the 1.08 and the tenth of a cell; the 4 cells/s.
+Beginning the kernel again takes 0.6 to 0.9 s on this machine, and the first time 1.4 s: the picture stands still for that
+long. Nobody has read it on a phone.
+
+### B15. Sounds that are kind to the ear, and sparks that end where they land
+
+On 2026-12-30 the research lead played the planets: "lots of tinkles and BOOM BOOM BOOM", and "I swear I saw a lava arm
+pass right through a planet".
+
+- **The blows in a row.** While rock ground on rock, B13's world sent a blow every ninth step, six or seven a second, each
+  with a clap at 2,400 Hz and a roll of up to three seconds. Now grinding is a noise of its own, `rumble`: one low roll
+  that rises and falls with the grinding. A blow is a soft thud, one roll and a deep note of a scale of five, with two upper
+  notes that a phone's small speaker gives.
+- **Nothing goes off over and over.** The research lead, the same day: "anything that goes boop boop boop or similar needs
+  to turn into a rumble or peak and pulse". A blow, a knock, a chink, a break, a splash or a gulp that comes within 0.7 s of
+  the last of its kind is no new sound. The first of a row is heard as it is, and each one after it swells one long noise
+  of its kind (a rumble, a clatter, a wash, a low draught), which fades in 0.6 s. A duck still quacks each time.
+- **An ear that has heard much.** Every sound is as loud as it is, over one and what was heard just before: a blow counts
+  1.6 there and any other sound 0.5, and that fades in 1.2 s. A knock right after a blow is under half as loud as one alone.
+- **Nothing of a planet's size tinkles.** The page tells the sounds which worlds have cells of more than a metre. There a
+  break is a low crunch, and a knock rings at 240 Hz or lower with two of its notes. In a pool ice cracks with two notes
+  under 2,800 Hz where it had three up to 5,300, and the drops of a splash ring under 1,200 Hz.
+- **Sparks.** A spark is for the eye and is no parcel. In the box it ended at rock; outside the box it flew by the pull
+  alone, through whole bodies and through black holes. Now it ends at a body outside the box and at a black hole too.
+
+| read | before | now |
+|---|---|---|
+| sudden loud starts in 30 s of two Earths that meet and a hail of moons, rendered in Chromium | 18 | 2 |
+| the loudest moment of that | 0.8 dB under full | 4.5 dB under full |
+| sudden loud starts in 30 s of three hails of moons on Mars | 19 | 11 |
+| time louder than 20 dB under full | 1.9 s | 0.4 s |
+| sparks seen inside a body outside the box or a black hole, in six rough games of 70 s | up to 478 and 590 a game | 0 in the three games that had the most |
+| parcels that go faster than 2 cells/s through rock that fills its cells, in three rough games | the farthest run is 0.57 cell | unchanged |
+| pieces outside the box inside a body there or a black hole, and bodies outside that lie on rock in the box | 0 | 0 |
+
+**Chosen, and nobody's law:** every number of the sounds. Nobody has heard them on a phone: the readings are of a rendering,
+and of that rendering through a filter that passes what is over 300 Hz, where it is 7 dB quieter than before.
+
 ## 5. Done when
 
 P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 is `step_time8a.mjs` with its bar, and P10 is
@@ -492,11 +742,11 @@ P0 is `cargo test --release -p holon-splash-ref`, P1 to P8 are `gate8a.mjs`, P9 
 | P7 begun again | the scripts one after another on one instance, last first, after every call was made once with no world: the same records |
 | P8 refusals | what B5 refuses gives its number or stops the call, and leaves the state as it was; what B5 and B6 say does nothing, does nothing |
 | P9 the cost | a pool of 45,000 parcels with a boat, a raft, a ring and a duck in it takes 6 ms a step or less, on one core of this machine with nothing beside it |
-| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the twenty-seven dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The large worlds: their size, mass, pull and sunshine are the real ones', and a moon goes round in the time that the pull says; two moons pull each other and the planet as Newton's law does; the sea stands high under a heavy thing and on the far side; a hole is as wide as the law of craters says; a black hole falls through the Earth and back, with every parcel counted, and one in the hand goes where the finger goes; two moons that meet break, and one that comes down on a duck has hit the Earth; Mars stays dry by itself, takes the water of an ice moon, lets it run north and rains; the ice moon's shell breaks, blows, snows and heals, and its spray flies by the pull alone; ten seconds of "Five" with the largest ice moons bring Mars no more than twice what it has room for, and 21 seconds after the largest gold ball the ice moon's shell is whole again; the drawn globe lies round the ball once, and its ground is where the solids end. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it, a browser that is too old and a phone with no memory left among them; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console, the large worlds look like the real ones from over places that everybody knows, and on the smallest screens no button lies on another. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame that is shut off from its own address |
+| P10 the page | its copy of the module is the pinned one; water's numbers in `stuff.js` are what the two sheets give; the shapes' volumes, middles and inertias are what their parts give; every world is laid whole, stands still for a second with no heat owed, and holds under its most; left alone for twenty seconds its water stands as high as before and in no heap; no more than sixteen still solids; each of the thirty-six dares is met by a script that plays it as a hand would, and none by waiting; six hundred steps of random fingers stop nothing and owe no heat; the drops that the picture leaves out of its skins are those that lie deep; a finger points past a drop in the air, and a throw past the planet's edge goes round; a hand, a tool and a wave do what the player meant, the sea is full again for the next big wave, and no dare is met by the wrong thing; each world holds the things that belong in it; a throw is seen, heard and forgotten in its time, and the pull, the lean and the sponge do what they say. The large worlds: their size, mass, pull and sunshine are the real ones', and a moon goes round in the time that the pull says; two moons pull each other and the planet as Newton's law does; the sea stands high under a heavy thing and on the far side; a hole is as wide as the law of craters says; a black hole falls through the Earth and back, with every parcel counted, and one in the hand goes where the finger goes; two moons that meet break, and one that comes down on a duck has hit the Earth; Mars stays dry by itself, takes the water of an ice moon, lets it run north and rains; the ice moon's shell breaks, blows, snows and heals, and its spray flies by the pull alone; ten seconds of "Five" with the largest ice moons bring Mars no more than twice what it has room for, and 21 seconds after the largest gold ball the ice moon's shell is whole again; the drawn globe lies round the ball once, and its ground is where the solids end. The planets of B13: their size and mass are the real ones', and their pull is Newton's outside them and in them; a black hole makes the Earth as much longer as it should be; the Earth tears moons inside Roche's distance and lets others go round by Kepler's clock; what comes down is told once, as fast as Newton says, and its motion is heat afterwards; two Earths become one ball; a black hole eats the Earth, with every parcel in its weight; an Earth that nobody touches stays round, and a swing dies down; the same game gives the same bits; the picture's points are the parcels, and the skin lies on them; a finger holds a planet where the screen shows it, a thrown one comes down where the finger was, and a tool finds the first rock. The page itself, in a stand-in for a browser: sixty steps a second on screens of 30 to 144 pictures; a tap, a hold, a drag, two fingers, keys and a turned phone do what they should; it takes back graphics that it lost, runs on after 400 acts of a die with late messages, and says in words what stopped it, a browser that is too old and a phone with no memory left among them; what flies is what the tray shows, and it goes where the finger points; menus, settings and sounds arrive; what is kept is kept. Where Playwright has a browser, that browser draws every world and has nothing to say on its console, the large worlds look like the real ones from over places that everybody knows, lava glows where a planet came down and gets a dark skin with cracks, and on the smallest screens no button lies on another. By hand, `chromium.cjs` opens the page there at the sizes of a phone, a phone held sideways, a small phone, the smallest ones upright and sideways, and a desk, and in a frame that is shut off from its own address |
 
 **Planted faults** (`plants8a.mjs`, one at a time, each caught when any test is red; a plant that nothing catches is a missing
 test). They stand in `plants8a.json` with the test that convicts each. `plants8a_ref.mjs` puts twenty into the referee, and
-the page has 285 of its own, `smoke.mjs --plants`.
+the page has 574 of its own, `smoke.mjs --plants`.
 
 ## 6. First measurements
 
@@ -506,12 +756,14 @@ the page has 285 of its own, `smoke.mjs --plants`.
 | the module against the referee over all scripts and eighty worlds of rough play | equal | equal to the bit | equal | the fragment is mended |
 | the module's size | 60 to 90 kB | none | 107,911 bytes | reported |
 | a step on a phone | nobody has read it. The research lead's own phone is the first | 16.7 ms | nobody has read it | the page runs slower than the clock and says at what share; the worlds with 8 parcels a cell are laid with 4 |
-| the dares | each met by the script on the referee | each met on the module | twenty-seven of twenty-seven | the dare's bar or its words are changed |
+| the dares | each met by the script on the referee | each met on the module | thirty-seven of thirty-seven | the dare's bar or its words are changed |
 | a step of each large world, on one core of this machine, against the water planet's, at rest and in play | nobody has read it | 1.25 of the water planet's | Mars with its sea 1.01 and 0.75, the ice moon 1.06 and 0.72, the Earth 1.21 in play. The Earth at rest 1.79, missed | fewer parcels, or one step for two of the page's. The Earth keeps its parcels: its step is 1.01 of the pool's, the dearest of the small worlds, and a phone that is too slow gets half the parcels |
+| a step of the page in B13's world, on one core of this machine, with the Moon coming down and with a second Earth | nobody has read it | the pool's 6 ms | 2.92 and 5.06 ms, the means of 20 s; one in a hundred takes over 9.7 and 17.9 | half the parcels, which take 3.46 ms with a second Earth. A phone that is too slow gets them |
 
 **What is not claimed.** That the pool's motion is real water's to a number not named in §2; that heat runs at its real pace;
 that the flow follows from the walk; that a hole in a sea is as wide as one in rock; that Mars or Enceladus would do in a hit
-what the rules of B12 do.
+what the rules of B12 do; that a cold moon stretches and breaks where B13's do; that as much rock stays up after a real blow
+as after one in B13.
 
 ## 7. Tasks
 
@@ -521,8 +773,8 @@ what the rules of B12 do.
 4. The scripts, the pins, the gate, the step's timer. Done.
 5. The whole module: bits on every script and on eighty worlds of rough play; the cost. Done.
 6. The planted faults. Done.
-7. The page: seven worlds, tray, tools, dares, picture, sound. Done, on the module.
+7. The page: eight worlds, tray, tools, dares, picture, sound. Done, on the module.
 8. The page's smoke test with its own planted faults. Done.
 9. The page on a phone, in the research lead's hand.
-10. The results, the register's two statements, `CAMPAIGNS.md`, `BUILD_MODE.md` §10, `PRIOR_ART.md` C117 to C131, the CI
-    blocks, in one batch; then a pull request on the research lead's word.
+10. The results, the register's two statements, `CAMPAIGNS.md`, `BUILD_MODE.md` §10, `PRIOR_ART.md` C117 to C131 and C134 to
+    C139, the CI blocks, in one batch; then a pull request on the research lead's word.

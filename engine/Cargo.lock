@@ -1079,6 +1079,13 @@ name = "holon-splash-ref"
 version = "0.1.0"
 
 [[package]]
+name = "holon-stuff-ref"
+version = "0.1.0"
+dependencies = [
+ "holon-splash-ref",
+]
+
+[[package]]
 name = "holon-swarm"
 version = "0.1.0"
 dependencies = [

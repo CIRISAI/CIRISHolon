@@ -1,0 +1,1 @@
+G-KA electron F5 lam 1, 96 cells at order 8, 147456 points: the axes less the record's -2.10e-8, -1.72e-8, -1.58e-8 (b/3 6.67e-6): green

@@ -2565,6 +2565,44 @@ assert_standard_axioms CIRISHolon.RestEdge.fast_off
 assert_no_sorry CIRISHolon.RestEdge.three
 assert_standard_axioms CIRISHolon.RestEdge.three
 
+-- LastFill: the last frame's fill, one of the lightest in each of its own cells (conformance/unify/LAST_FILL_NOTE.md)
+assert_no_sorry CIRISHolon.LastFill.weighs
+assert_standard_axioms CIRISHolon.LastFill.weighs
+assert_no_sorry CIRISHolon.LastFill.heat
+assert_standard_axioms CIRISHolon.LastFill.heat
+assert_no_sorry CIRISHolon.LastFill.rho_pos
+assert_standard_axioms CIRISHolon.LastFill.rho_pos
+assert_no_sorry CIRISHolon.LastFill.ball_pos
+assert_standard_axioms CIRISHolon.LastFill.ball_pos
+assert_no_sorry CIRISHolon.LastFill.turn_pos
+assert_standard_axioms CIRISHolon.LastFill.turn_pos
+assert_no_sorry CIRISHolon.LastFill.whole_iff
+assert_standard_axioms CIRISHolon.LastFill.whole_iff
+assert_no_sorry CIRISHolon.LastFill.whole_iff_lightest
+assert_standard_axioms CIRISHolon.LastFill.whole_iff_lightest
+assert_no_sorry CIRISHolon.LastFill.whole_iff_turn
+assert_standard_axioms CIRISHolon.LastFill.whole_iff_turn
+assert_no_sorry CIRISHolon.LastFill.whole_iff_weight
+assert_standard_axioms CIRISHolon.LastFill.whole_iff_weight
+assert_no_sorry CIRISHolon.LastFill.whole_iff_ticks
+assert_standard_axioms CIRISHolon.LastFill.whole_iff_ticks
+assert_no_sorry CIRISHolon.LastFill.ticks_pow
+assert_standard_axioms CIRISHolon.LastFill.ticks_pow
+assert_no_sorry CIRISHolon.LastFill.heavier
+assert_standard_axioms CIRISHolon.LastFill.heavier
+assert_no_sorry CIRISHolon.LastFill.lighter
+assert_standard_axioms CIRISHolon.LastFill.lighter
+assert_no_sorry CIRISHolon.LastFill.one_mass
+assert_standard_axioms CIRISHolon.LastFill.one_mass
+assert_no_sorry CIRISHolon.LastFill.last_horizon
+assert_standard_axioms CIRISHolon.LastFill.last_horizon
+assert_no_sorry CIRISHolon.LastFill.from_gap
+assert_standard_axioms CIRISHolon.LastFill.from_gap
+assert_no_sorry CIRISHolon.LastFill.from_narrow_gap
+assert_standard_axioms CIRISHolon.LastFill.from_narrow_gap
+assert_no_sorry CIRISHolon.LastFill.unit_measured
+assert_standard_axioms CIRISHolon.LastFill.unit_measured
+
 
 -- MeetsNothing: what goes at light's speed on all three axes is moved as the free beat moves it, on every wave
 assert_no_sorry CIRISHolon.MeetsNothing.way_inner

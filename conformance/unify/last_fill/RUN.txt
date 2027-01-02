@@ -1,0 +1,34 @@
+1. The last horizon, N = 1.026028e61 Planck lengths
+ok      the ball weighs half its radius: 5.130140e+60
+ok      its energy over one turn of the horizon is what it holds, in nats: 3.3073e+122 and 3.3073e+122
+ok      one thing in each of its own cells weighs what the ball weighs: 2.7957e+91 cells, the lightest at 2.2404 meV
+ok      its ticks in one turn of the horizon are the nats: 3.3073e+122
+     a thing four times as heavy makes 256 ticks a nat, one 12 + 6 sqrt 3 times as heavy 2.514e+5
+
+2. How many things a cell holds, by what is measured: c = rho / m1^4, the lightest from a gap by the rule 1, 4, 12 + 6 sqrt 3
+ok      the wider gap, 2.513 +- 0.020 e-3 eV^2: c = 0.9990 +- 0.0311
+ok      the narrower gap, 7.49 +- 0.19 e-5 eV^2: c = 1.0104 +- 0.0579
+     together: c = 1.0000 +- 0.0307
+
+3. Other units a cell could hold, and how far each stands from what is measured
+ok      one bit, ln 2, c = 0.6931: refused: -10.0 errors off
+ok      one of each spin, c = 2.0000: refused: 32.6 errors off
+ok      one in a ball as wide as its own length, c = 0.2387: refused: -24.8 errors off
+ok      one in the cube of its whole wave, c = 0.0040: refused: -32.4 errors off
+ok      a sea filled up to its own clock, c = 0.0169: refused: -32.0 errors off
+ok      one: 0.00 errors off
+
+4. What it joins
+ok      the last horizon from the meeting scale, sqrt(3/8 pi) (M_Pl M / v^2)^2: M = 1.3529e+16 GeV gives N = 1.026028e+61
+
+every line holds
+
+planted faults
+   planted power: 3 lines miss
+MISS    one thing in each of its own cells weighs what the ball weighs: 5.1301e+60 cells, the lightest at 0.0000 meV
+   planted gap: 2 lines miss
+MISS    the wider gap, 2.513 +- 0.020 e-3 eV^2: c = 1.1650 +- 0.0362
+   planted turn: 2 lines miss
+MISS    its energy over one turn of the horizon is what it holds, in nats: 1.6536e+122 and 3.3073e+122
+   planted cell: 1 lines miss
+MISS    one: 6.51 errors off

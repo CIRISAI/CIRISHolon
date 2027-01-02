@@ -52,7 +52,8 @@ Campaign 118 keeps its other debts: the rule's rows on the beat, the link that s
 
 ## What it asks of the record, for the research lead's word
 
-Where `CAMPAIGNS.md` (118) lists "the rest row's edge" as owed, three times, the sentence would read:
+Where `CAMPAIGNS.md` (118, three times) and `STEELMAN.md` (the neutrino row of the fair table, the heavy spectrum among the owed
+edges) list the rest row's edge as owed, the sentence would read:
 
 > The rest row's side is no debt: on either side the weak force reads the row at two of its four images, a momentum and its
 > opposite, and the light rows it reads are three (`RestEdge.three`). Owed for both upper rows: which image carries the state.

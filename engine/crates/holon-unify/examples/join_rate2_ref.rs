@@ -2,6 +2,7 @@
 //! usage: join_rate2_ref gates | plants | read
 use holon_unify::join_product1::{self as jp1, Rules};
 use holon_unify::join_rate2::*;
+use holon_unify::join_rate2_store::keep;
 use holon_unify::join_rate1::ggs_couplings;
 use holon_unify::masses::*;
 use std::collections::HashMap;
@@ -97,13 +98,14 @@ fn inst_raw(g: f64, htl: bool, level: u32, plant: &str) -> f64 {
     OUTER.lock().unwrap().0 = keep;
     v
 }
-/// The referee's values, shared by the gate run and every plant (no plant acts on the referee).
+/// The referee's values, shared by the gate run and every plant (no plant acts on the referee). `key` names the integrand, the rule
+/// and the coupling, and the store holds the value under it (amendment 3).
 fn referee(key: &str, f: impl FnOnce() -> f64) -> f64 {
     let k = format!("ref|{key}");
     if let Some(v) = MEMO.lock().unwrap().get(&k) {
         return *v;
     }
-    let v = f();
+    let v = keep(&format!("ref {key}"), || [f(), 0.0])[0];
     MEMO.lock().unwrap().insert(k, v);
     v
 }
@@ -326,6 +328,8 @@ enum Side {
     Low,
     High,
     Met,
+    /// The masses at this multiplier cannot be predicted: the stake's first branch, P-NOT-READ (amendment 3).
+    NotRead,
 }
 struct MultRead {
     side: Side,
@@ -351,7 +355,7 @@ fn read_mult(lam: f64, mcache: &mut dyn FnMut(f64) -> f64, yu40: f64, yu57: f64)
         return MultRead { side: Side::High, detail: format!("y_J = {y:.9} above y_u(57) = {yu57:.6}") };
     }
     match tb_root(y) {
-        Err(e) => MultRead { side: Side::Met, detail: format!("NOT-READ {e}") },
+        Err(e) => MultRead { side: Side::NotRead, detail: e },
         Ok((tb, p)) => {
             let (c, s) = MT_POLE_PDG;
             let mt = p.m_t_pole;
@@ -362,7 +366,9 @@ fn read_mult(lam: f64, mcache: &mut dyn FnMut(f64) -> f64, yu40: f64, yu57: f64)
 }
 fn branch(lo: Side, mid: Side, hi: Side) -> &'static str {
     // multipliers (1 - e) m, m, (1 + e) m
-    if lo == Side::Low {
+    if [lo, mid, hi].contains(&Side::NotRead) {
+        "P-NOT-READ"
+    } else if lo == Side::Low {
         "P-LOW-DECIDED"
     } else if hi == Side::High {
         "P-HIGH-DECIDED"
@@ -606,4 +612,28 @@ fn main() {
         }
     }
     let _ = ggs_couplings;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{branch, Side::*};
+    /// The stake's table, row by row in its order.
+    #[test]
+    fn the_branches_are_the_stakes() {
+        for (lo, mid, hi, b) in [
+            (NotRead, Low, Low, "P-NOT-READ"),
+            (Low, NotRead, Low, "P-NOT-READ"),
+            (Met, Met, NotRead, "P-NOT-READ"),
+            (Low, Low, Low, "P-LOW-DECIDED"),
+            (High, High, High, "P-HIGH-DECIDED"),
+            (Met, Met, Met, "P-MET-DECIDED"),
+            (Met, Low, Low, "P-NOT-DECIDED"),
+            (Met, Met, Low, "P-NOT-DECIDED"),
+            (High, Met, Met, "P-NOT-DECIDED"),
+            (High, Met, Low, "P-NOT-DECIDED"),
+            (High, Low, Low, "P-NOT-DECIDED"),
+        ] {
+            assert_eq!(branch(lo, mid, hi), b, "{lo:?} {mid:?} {hi:?}");
+        }
+    }
 }

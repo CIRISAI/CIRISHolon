@@ -2370,6 +2370,52 @@ assert_standard_axioms CIRISHolon.CrewCurrent.beatCurrent_reach
 assert_no_sorry CIRISHolon.CrewCurrent.record_local_law
 assert_standard_axioms CIRISHolon.CrewCurrent.record_local_law
 
+-- LightStep: light's own step on the links, in its wave form (conformance/unify/LIGHT_STEP_NOTE.md)
+assert_no_sorry CIRISHolon.LightStep.curl_grad
+assert_standard_axioms CIRISHolon.LightStep.curl_grad
+assert_no_sorry CIRISHolon.LightStep.div_curl
+assert_standard_axioms CIRISHolon.LightStep.div_curl
+assert_no_sorry CIRISHolon.LightStep.charge_kept
+assert_standard_axioms CIRISHolon.LightStep.charge_kept
+assert_no_sorry CIRISHolon.LightStep.gauge_still
+assert_standard_axioms CIRISHolon.LightStep.gauge_still
+assert_no_sorry CIRISHolon.LightStep.two_ways_alike
+assert_standard_axioms CIRISHolon.LightStep.two_ways_alike
+assert_no_sorry CIRISHolon.LightStep.trace_T
+assert_standard_axioms CIRISHolon.LightStep.trace_T
+assert_no_sorry CIRISHolon.LightStep.not_alike_example
+assert_standard_axioms CIRISHolon.LightStep.not_alike_example
+assert_no_sorry CIRISHolon.LightStep.lam_eq_law
+assert_standard_axioms CIRISHolon.LightStep.lam_eq_law
+assert_no_sorry CIRISHolon.LightStep.law_axis
+assert_standard_axioms CIRISHolon.LightStep.law_axis
+assert_no_sorry CIRISHolon.LightStep.cube_le
+assert_standard_axioms CIRISHolon.LightStep.cube_le
+assert_no_sorry CIRISHolon.LightStep.law_steady_iff
+assert_standard_axioms CIRISHolon.LightStep.law_steady_iff
+assert_no_sorry CIRISHolon.LightStep.nothing_faster
+assert_standard_axioms CIRISHolon.LightStep.nothing_faster
+assert_no_sorry CIRISHolon.LightStep.heavier_is_slower
+assert_standard_axioms CIRISHolon.LightStep.heavier_is_slower
+assert_no_sorry CIRISHolon.LightStep.light_bounds
+assert_standard_axioms CIRISHolon.LightStep.light_bounds
+assert_no_sorry CIRISHolon.LightStep.light_stands_iff
+assert_standard_axioms CIRISHolon.LightStep.light_stands_iff
+assert_no_sorry CIRISHolon.LightStep.half_stands
+assert_standard_axioms CIRISHolon.LightStep.half_stands
+assert_no_sorry CIRISHolon.LightStep.record_off_planes
+assert_standard_axioms CIRISHolon.LightStep.record_off_planes
+assert_no_sorry CIRISHolon.LightStep.record_on_planes
+assert_standard_axioms CIRISHolon.LightStep.record_on_planes
+assert_no_sorry CIRISHolon.LightStep.site_law_C
+assert_standard_axioms CIRISHolon.LightStep.site_law_C
+assert_no_sorry CIRISHolon.LightStep.site_plane_steady_iff
+assert_standard_axioms CIRISHolon.LightStep.site_plane_steady_iff
+assert_no_sorry CIRISHolon.LightStep.site_law_le
+assert_standard_axioms CIRISHolon.LightStep.site_law_le
+assert_no_sorry CIRISHolon.LightStep.alone_steady_iff
+assert_standard_axioms CIRISHolon.LightStep.alone_steady_iff
+
 -- ReadWhole: silence of the read is one reader whose angle is the charge; the meeting is the read's own; the site's whole
 assert_no_sorry CIRISHolon.ReadWhole.blind_iff_linear
 assert_standard_axioms CIRISHolon.ReadWhole.blind_iff_linear

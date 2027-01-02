@@ -66,7 +66,21 @@ On the still wave the angles grow by the same amount every step, as they do unde
 
 ## Checks
 
-`bash conformance/unify/light_step/run.sh`. In a box: charge, the added angle, the pulse on each axis, the front, 3,000 steps from random counts. On waves: the law for both ways, its bounds, the record's light, the site's six links, and that nothing steady is above it. Planted faults: links and squares read alone at full strength, the weight `1/5`, squares read without their neighbours, a law off by a twentieth, a count moved on one link alone, the pulse at nine tenths of the strength. The Lean file is owed.
+`bash conformance/unify/light_step/run.sh`. In a box: charge, the added angle, the pulse on each axis, the front, 3,000 steps from random counts. On waves: the law for both ways, its bounds, the record's light, the site's six links, and that nothing steady is above it. Planted faults: links and squares read alone at full strength, the weight `1/5`, squares read without their neighbours, a law off by a twentieth, a count moved on one link alone, the pulse at nine tenths of the strength. 
+
+## In Lean
+
+`lean/CIRISHolon/LightStep.lean`, 22 theorems, three planted false forms refused; ruled first by the research lead on 2027-01-02 ("prove light's step in Lean first"). It proves the step's wave form, for every wave at once:
+
+- the step keeps the charge at every site and passes the local transformation (`charge_kept`, `gauge_still`);
+- with the squares read as the links are, light's two ways turn by one number and the third by nothing (`two_ways_alike`, `trace_T`), and with the squares read otherwise they turn apart (`not_alike_example`);
+- that number is four times `S1 - 4 q S2 + 12 q^2 S3` (`lam_eq_law`), which along an axis is the wave's own `s` (`law_axis`);
+- the weight: steady exactly for `1/4 <= q <= 1/2` (`law_steady_iff`), and nothing steady above `q = 1/4` (`nothing_faster`, `heavier_is_slower`);
+- `S1 / 4 <= sin^2(w / 2) <= 1`, and only the still wave stands (`light_bounds`, `light_stands_iff`; `half_stands` at `q = 1/2`);
+- the record's light on every plane, and above by `s1 s2 s3 / 4` off them (`record_on_planes`, `record_off_planes`);
+- of a site's steady laws none is above this one (`site_plane_steady_iff`, `site_law_le`, `site_law_C`), and links and squares read alone are steady only to `1/3` (`alone_steady_iff`).
+
+Owed in Lean: the step site by site on a box of links, with its front; and that a site's read of its six links has the law with the note's `C`. Both are run in `light_step/check.mjs`.
 
 ## Credit
 

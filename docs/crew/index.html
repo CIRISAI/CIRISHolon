@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0e">
+<title>Two things that meet</title>
+<style>
+  :root { color-scheme: dark; --ground: #0b0f0e; --bone: #ede9df; --soft: #b9b4a8; --faint: #26302c; --sage: #8fc3ab; --first: #338ced; --second: #e76624; }
+  body { margin: 0; background: var(--ground); color: var(--bone); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-left)) 48px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 28px 0 6px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  #top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 20px; }
+  @media (max-width: 760px) { #top { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  figure { margin: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  figcaption, .note { color: var(--soft); font-size: 14px; }
+  figcaption { margin-top: 8px; }
+  .key { display: flex; gap: 20px; margin: 0 0 8px; font-size: 14px; }
+  .key svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+  #steer { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  #steer input { flex: 1; min-width: 0; accent-color: var(--sage); height: 44px; margin: 0; }
+  #steer output { min-width: 92px; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+  button { font: 600 15px system-ui, sans-serif; color: var(--bone); background: #1c2622; border: 1px solid #40584d; border-radius: 8px; min-width: 76px; min-height: 44px; cursor: pointer; }
+  button:hover { background: #26352f; }
+  :focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+  #number { font-size: 52px; line-height: 1.1; font-weight: 650; margin: 0; }
+  #graph { position: relative; margin-top: 12px; }
+  #graph text { fill: var(--soft); font-size: 13px; }
+  #tip { position: absolute; top: 0; pointer-events: none; background: #16201c; border: 1px solid #40584d; border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.4; white-space: nowrap; }
+  #tip b { font-size: 15px; }
+  table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--faint); font-weight: 400; }
+  th { color: var(--soft); }
+  .scroll { overflow-x: auto; }
+  details { margin-top: 20px; }
+  summary { min-height: 28px; cursor: pointer; }
+  code { font: 13px ui-monospace, monospace; color: var(--sage); overflow-wrap: anywhere; }
+  li { margin-bottom: 4px; max-width: 76ch; }
+  ul { padding-left: 20px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Two things that meet</h1>
+  <p>Space is cells. Time is frames. A thing moves at most one cell a frame. Here two things run into each other and pass.</p>
+
+  <div id="top">
+    <figure>
+      <div class="key">
+        <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--first)"/></svg>going right</span>
+        <span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--second)" stroke-width="2.5"/></svg>going left</span>
+      </div>
+      <svg id="scene" viewBox="0 0 480 480" role="img" aria-label="The two things from above"></svg>
+      <div id="steer">
+        <button id="play" type="button">Play</button>
+        <input id="frame" type="range" min="0" max="6" value="0" aria-label="Frame">
+        <output id="when" for="frame"></output>
+      </div>
+      <figcaption>Seen from above. Each square is one cell. The bigger a dot, the likelier the thing is there. What leaves on one side comes in on the other.</figcaption>
+    </figure>
+
+    <section aria-label="What is missed">
+      <p class="note" style="margin-bottom:2px">Missed when each one is described alone</p>
+      <p id="number"></p>
+      <div id="graph"><svg viewBox="0 0 480 250" role="img" aria-label="The share missed after each frame"></svg><div id="tip" hidden></div></div>
+      <p style="margin-top:16px">At the start you can describe each one alone and leave nothing out. Where they share a place, each one reads the other, and the read turns them by three degrees. From then on what one does depends on the other. Two separate descriptions miss that part.</p>
+      <p>The lower line is the same run with the meeting switched off. They pass, and nothing is missed.</p>
+    </section>
+  </div>
+
+  <details>
+    <summary>The numbers</summary>
+    <div class="scroll"><table id="numbers"></table></div>
+  </details>
+
+  <h2>What this is</h2>
+  <ul>
+    <li>A run of the walk's rule for things that meet, on a box twelve cells wide, for two beats of three frames. Both things carry an electron's charge. With opposite charges the last number is <span id="opposite"></span>.</li>
+    <li>The number is <code>1 − tr ρ²</code>, where <code>ρ</code> is the state of one thing with the other left out. One reader serves both things, and each number is the mean over its two marks.</li>
+    <li>No speed, no mass and no force is read here. The two are told apart by a label.</li>
+  </ul>
+
+  <h2>Where it is on the record</h2>
+  <ul>
+    <li>The rule, proved: <code>lean/CIRISHolon/CrewMeet.lean</code>. The program runs that rule: <code>CrewTables.program_is_walk</code>.</li>
+    <li>The program: <code>engine/kernel/crew.mjs</code> on <code>kernel_walkers_simd.wasm</code>. How it is built and tested: <code>engine/kernel/briefs/CREW.md</code>.</li>
+    <li>Make the run again: <code>node docs/crew/make.mjs</code>.</li>
+  </ul>
+</main>
+
+<script src="run.js"></script>
+<script>
+  const { wide, missed, seen } = RUN;
+  const last = seen.length - 1;
+  const at = (id) => document.getElementById(id);
+  const draw = (into, kind, attributes, text) => {
+    const mark = into.appendChild(document.createElementNS('http://www.w3.org/2000/svg', kind));
+    for (const [name, value] of Object.entries(attributes)) mark.setAttribute(name, value);
+    if (text !== undefined) mark.textContent = text;
+    return mark;
+  };
+  const percent = (share) => (share < 5e-7 ? '0 %' : `${(100 * share).toFixed(share < 1e-5 ? 4 : 3)} %`);
+
+  // ---- the two things from above ----
+  const scene = at('scene'), cell = 480 / wide;
+  for (let line = 0; line <= wide; line++) {
+    draw(scene, 'path', { d: `M${line * cell} 0V480M0 ${line * cell}H480`, stroke: 'var(--faint)', fill: 'none' });
+  }
+  const largest = Math.max(...seen.flat(2));
+  const dots = [0, 1].map((thing) => seen[0][thing].map((_, place) => {
+    // The box is drawn half a turn on, so that the two meet in the middle.
+    const x = (place % wide + wide / 2) % wide, y = (Math.floor(place / wide) + wide / 2) % wide;
+    const look = thing ? { fill: 'none', stroke: 'var(--second)', 'stroke-width': 3 } : { fill: 'var(--first)' };
+    return draw(scene, 'circle', { cx: (x + 0.5) * cell, cy: (y + 0.5) * cell, ...look });
+  }));
+
+  // ---- the share missed ----
+  const graph = at('graph').firstElementChild, left = 62, right = 400, roof = 14, floor = 214, most = 4e-4;
+  const xOf = (frame) => left + (right - left) * frame / last, yOf = (share) => floor - (floor - roof) * share / most;
+  for (const tick of [0, 1e-4, 2e-4, 3e-4, 4e-4]) {
+    draw(graph, 'path', { d: `M${left} ${yOf(tick)}H${right}`, stroke: 'var(--faint)' });
+    draw(graph, 'text', { x: left - 8, y: yOf(tick) + 4, 'text-anchor': 'end' }, `${(100 * tick).toFixed(2)} %`);
+  }
+  for (let frame = 0; frame <= last; frame++) draw(graph, 'text', { x: xOf(frame), y: floor + 18, 'text-anchor': 'middle' }, frame);
+  draw(graph, 'text', { x: (left + right) / 2, y: floor + 34, 'text-anchor': 'middle' }, 'frames');
+  const across = draw(graph, 'path', { stroke: 'var(--soft)' });
+  for (const [run, ink, name] of [['passing', '#7f8a84', 'meeting off'], ['meeting', 'var(--bone)', 'they meet']]) {
+    const d = missed[run].map((share, frame) => `${frame ? 'L' : 'M'}${xOf(frame)} ${yOf(share)}`).join('');
+    draw(graph, 'path', { d, fill: 'none', stroke: ink, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    draw(graph, 'text', { x: right + 10, y: yOf(missed[run][last]) + 4 }, name);
+  }
+  const here = draw(graph, 'circle', { r: 5, fill: 'var(--bone)', stroke: 'var(--ground)', 'stroke-width': 2 });
+
+  // ---- one frame ----
+  const slider = at('frame');
+  function show(frame) {
+    slider.value = frame;
+    dots.forEach((places, thing) => places.forEach((dot, place) => {
+      const size = Math.sqrt(seen[frame][thing][place] / largest) * cell * 0.46;
+      dot.setAttribute('r', size < 1 ? 0 : size);
+    }));
+    here.setAttribute('cx', xOf(frame));
+    here.setAttribute('cy', yOf(missed.meeting[frame]));
+    at('number').textContent = percent(missed.meeting[frame]);
+    at('when').textContent = `frame ${frame} of ${last}`;
+  }
+
+  let clock = null;
+  const stop = () => { clearInterval(clock); clock = null; at('play').textContent = 'Play'; };
+  const play = () => {
+    if (Number(slider.value) === last) show(0);
+    at('play').textContent = 'Stop';
+    clock = setInterval(() => {
+      show(Number(slider.value) + 1);
+      if (Number(slider.value) === last) stop();
+    }, 900);
+  };
+  at('play').addEventListener('click', () => (clock ? stop() : play()));
+  slider.addEventListener('input', () => { stop(); show(Number(slider.value)); });
+
+  // Over the graph: the nearest frame's numbers. A press goes to it.
+  const nearest = (event) => {
+    const box = graph.getBoundingClientRect(), x = (event.clientX - box.left) * 480 / box.width;
+    return Math.min(last, Math.max(0, Math.round((x - left) / (right - left) * last)));
+  };
+  graph.addEventListener('pointermove', (event) => {
+    const frame = nearest(event), tip = at('tip');
+    across.setAttribute('d', `M${xOf(frame)} ${roof}V${floor}`);
+    tip.hidden = false;
+    tip.innerHTML = `frame ${frame}<br><b>${percent(missed.meeting[frame])}</b> they meet<br><b>${percent(missed.passing[frame])}</b> meeting off`;
+    tip.style.left = `${Math.min(xOf(frame) / 480 * graph.clientWidth + 10, graph.clientWidth - tip.offsetWidth)}px`;
+  });
+  graph.addEventListener('pointerleave', () => { at('tip').hidden = true; across.setAttribute('d', ''); });
+  graph.addEventListener('click', (event) => { stop(); show(nearest(event)); });
+
+  // ---- the numbers ----
+  const exact = (share) => (share < 1e-20 ? '0' : share.toExponential(2));
+  at('numbers').innerHTML = '<tr><th>frame</th><th>they meet</th><th>meeting off</th><th>opposite charges</th></tr>'
+    + seen.map((_, frame) => `<tr><td>${frame}</td>${['meeting', 'passing', 'opposite'].map((run) => `<td>${exact(missed[run][frame])}</td>`).join('')}</tr>`).join('');
+  at('opposite').textContent = percent(missed.opposite[last]);
+
+  show(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+</script>
+</body>
+</html>

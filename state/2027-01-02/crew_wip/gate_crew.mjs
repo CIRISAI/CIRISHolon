@@ -48,6 +48,19 @@ const placeAt = (x, L) => x.reduce((s, v, a) => s + (((v % L) + L) % L) * L ** a
 const further = (s, L, axis, by) => placeAt(coordinates(s, L).map((v, a) => (a === axis ? v + by : v)), L);
 const standing = (p, N, V) => range(N).map((j) => Math.floor(p / V ** j) % V); // the places of N walkers in a tuple
 
+// The threads that a host begins are counted until they end. Where `spoiled` is k, the one that begins beside k others ends before
+// its first message.
+const threads = createRequire(import.meta.url)('node:worker_threads'), running = new Set();
+let spoiled = null;
+threads.Worker = class extends threads.Worker {
+  constructor(url, options) {
+    super(url, running.size === spoiled ? { ...options, workerData: null } : options);
+    running.add(this);
+    this.on('exit', () => running.delete(this));
+  }
+};
+syncBuiltinESMExports();
+
 // Numbers from a seed, from -1/2 up to 1/2, by a generator of the gate's own.
 function random(seed) {
   let x = seed | 0;
@@ -153,12 +166,14 @@ const CROSSED = overHops(15, ({ size }) => size);
 
 // ---- G1: the bits ------------------------------------------------------------------------------------------------------
 
-// Where part 4 puts a crew of N walkers on V places each, by the gate's own count: the tables of so many blocks and runs of links,
-// the groups, the two states, and the pages that hold them all.
-function layoutOf({ N, V, held = N, blocks = 1, field = false }) { // held: how many of the walkers have a place of their own
+// Where part 4 puts the parts of the memory, by the gate's own count, for N walkers on V places each: the tables of so many
+// blocks and of the links, the groups, the two states, and the pages that hold them all. `held` of the walkers have a place.
+function layoutOf({ N, V, held = N, blocks = 1, field = false }) {
   const to64 = (x) => x + ((64 - (x % 64)) % 64), d = 2 ** N, runs = field ? Math.ceil(V / 255) : 0, places = V ** held;
-  const record = (n) => 16 + d * 2 ** n * 32, sets = range(d).slice(1).map((byte) => [...byte.toString(2)].filter((bit) => bit === '1').length);
-  const block = 2048 + 2 * sets.reduce((sum, n) => sum + record(n), 0), links = 15 * N * (2048 * runs + (field ? 2 * V * record(1) : 0));
+  const record = (n) => 16 + d * 2 ** n * 32; // of a set of n walkers
+  const sets = range(d).slice(1).map((byte) => [...byte.toString(2)].filter((bit) => bit === '1').length);
+  const block = 2048 + 2 * sets.reduce((sum, n) => sum + record(n), 0);
+  const links = field ? 15 * N * (2048 * runs + 2 * V * record(1)) : 0;
   const from = 0xa04000, to = from + blocks * block + links, groups = to64(to);
   const words = places * ((N > 4 ? 2 : 1) + N * runs), states = to64(groups + 4 * words);
   return { from, to, groups, groupsEnd: groups + 4 * words, states, pages: Math.ceil((states + 2 * places * d * 16) / 65536) };
@@ -203,14 +218,16 @@ async function bits({ quick }) {
       await crew.close();
     }
   }
-  // No pin holds an address: four crews' stand where part 4 puts them. And a crew without marks has the tables of marks that are 0.
-  const electrons = (N) => Array(N).fill(host.WORDS.electron), still = () => [1, 0, 0, 0, 0, 0, 1, 0];
-  const turned = range(15).map((hop) => [0, 0, hop === 7 ? 1 : 0]); // two blocks, which end on a multiple of 64 as they are
+  // No pin holds an address. Where the tables and the groups begin and end, where the states begin and where the memory ends is
+  // counted from part 4 for four crews. The tables of the third are two blocks, which end on a multiple of 64 as they are.
+  const { electron, up } = host.WORDS, electrons = (N) => Array(N).fill(electron), still = () => [1, 0, 0, 0, 0, 0, 1, 0];
+  const marks = range(15).map((hop) => [0, 0, hop === 7 ? 1 : 0]);
   let stand = 0;
   for (const [name, what, by] of [
     ['one walker on side 7 in a field', { words: electrons(1), side: 7, field: still }, { N: 1, V: 343, field: true }],
-    ['two walkers on side 3 in a field', { words: [host.WORDS.up[0], host.WORDS.up[1]], side: 3, field: still }, { N: 2, V: 27, blocks: 3, field: true }],
-    ['three walkers on relative places', { words: electrons(3), side: 3, relative: [0, 0, 0], marks: turned }, { N: 3, V: 27, held: 2, blocks: 2 }],
+    ['two walkers on side 3 in a field', { words: [up[0], up[1]], side: 3, field: still }, { N: 2, V: 27, blocks: 3, field: true }],
+    ['three walkers on relative places', { words: electrons(3), side: 3, relative: [0, 0, 0], marks },
+      { N: 3, V: 27, held: 2, blocks: 2 }],
     ['five walkers on a class', { words: electrons(5), side: 4, parityClass: true }, { N: 5, V: 8 }],
   ]) {
     if (quick && apart.length) continue;
@@ -231,6 +248,8 @@ async function bits({ quick }) {
     }
     await crew.close();
   }
+  if (running.size) apart.push(`${running.size} workers left running`);
+  // A crew without marks has the tables of marks that are 0.
   const tablesOf = async (more) => {
     const crew = await host.makeCrew({ words: electrons(2), side: 2, ...more });
     return sha(new Uint8Array(crew.memory.buffer, crew.tables[0], crew.tables[1] - crew.tables[0]));
@@ -1103,7 +1122,7 @@ async function refusals() {
   const refused = [
     ['kernel', crewOf(2), withOther],
     ['walkers', crewOf(0)], ['walkers', crewOf(7, { side: 2 })],
-    ['class', crewOf(2, { side: 3, parityClass: true })], ['class', crewOf(1, { side: 7, parityClass: true })],
+    ['class', crewOf(2, { side: 3, parityClass: true })], ['class', crewOf(1, { side: 1, parityClass: true })],
     ['side', crewOf(1, { side: 1 })], ['side', crewOf(2, { side: 1, relative: [0, 0, 0] })],
     ['field', crewOf(2, { relative: [0, 0, 0], field: still })],
     ...[2, 5, 14, 16].map((n) => ['count', crewOf(2, { law: laws(n) })]),
@@ -1151,20 +1170,14 @@ async function refusals() {
   await ask(crew.beat());
   await ask(failing.run([{ kind: 'rule', hop: 0, pass: 2 ** 16, back: false }])); // groups a GiB away, past the end of the memory
   await ask(failing.beat());
-  // Of two workers the second ends before its first message. The crew is not made, and the first is ended too.
-  const threads = createRequire(import.meta.url)('node:worker_threads'), { Worker } = threads;
-  let begun = 0, ended = 0;
-  threads.Worker = class extends Worker {
-    constructor(url, options) { super(url, begun++ ? { ...options, workerData: 'none' } : options); }
-    terminate() { ended++; return super.terminate(); }
-  };
-  syncBuiltinESMExports();
+  // Of two workers the second does not start. The crew is not made, and the first is ended too.
+  spoiled = 1;
   await ask(host.makeCrew(two));
-  threads.Worker = Worker;
-  syncBuiltinESMExports();
-  const due = ['it ran', 'the crew is running', 'the crew is closed', 'memory access out of bounds', 'the crew is closed', 'a worker ended: 0'];
+  spoiled = null;
+  const due = ['it ran', 'the crew is running', 'the crew is closed', 'memory access out of bounds', 'the crew is closed',
+    'a worker ended: 0'];
   due.forEach((answer, i) => { if (answers[i] !== answer) wrong.push(`run ${i + 1}: ${answers[i]}`); });
-  if (begun !== 2 || ended !== 2) wrong.push(`of ${begun} workers begun ${ended} were ended`);
+  if (running.size) wrong.push(`${running.size} workers left running`);
 
   return {
     ok: wrong.length === 0 && new Set(refused.map(([what]) => what)).size === 9 && under <= 49152 && over > 49152,

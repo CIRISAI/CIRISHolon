@@ -452,7 +452,7 @@ async function gather(share) {
   try {
     await Promise.all(pool.map((worker, id) => worker.tell({ ...share, id })));
   } catch (error) {
-    for (const worker of pool) worker.end();
+    await Promise.all(pool.map((worker) => worker.end()));
     throw error;
   }
   return pool;

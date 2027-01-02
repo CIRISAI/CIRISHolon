@@ -1,0 +1,1 @@
+G-W5 electron F9 lam 1: e_f = 3.122e-2 (b/3 6.67e-6): RED

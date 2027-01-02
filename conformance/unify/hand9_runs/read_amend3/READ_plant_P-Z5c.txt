@@ -1,0 +1,9 @@
+P-Z5c: m0_a moved by -2.9324e-4 -2.9331e-4 -2.9327e-4 (0.1 x the ball's part / 6), against 10 b / 30 = 6.67e-6
+HAND-6 read at lam = 1: N = 30125 nr = 48 nc = 48 np = 96; points 6507000 + 442368, kernel calls 361367136
+G-Z2 (iii): |Z_long,a(0)| = 3.433e-9 2.829e-8 4.063e-8 against b / 10 = 2.0e-6: green
+G-Z3: max |D0(N) - D0(N')| 6.715e-8, |D0(N) - D0(N'')| 3.715e-8, |D0(ball) - D0(ball 3/4)| 7.967e-13, |D0(h) - D0(h/2)| 1.154e-10 (N' = 30125, N'' = 31191, ball 3/4 nr = 36, h/2 on N' = 30125); N_gamma = 1.007e-7 against b / 3 = 6.667e-6: green
+G-Z5: |m0_a| = 2.932e-4 2.933e-4 2.933e-4 against b / 30 = 6.667e-7: RED; the scalar's |q = 0 integral / 6| 9.043e-19 against 1e-12: green
+G-Z6 (reported, amendment 4): delta_plus,j = -1.051007487e0 -1.181654616e0 -1.256321869e0, spread 2.053e-1; delta_minus,j = -1.162280203e0 -1.271431207e0 -1.055272562e0, spread 2.162e-1; b / 3 = 6.667e-6: above b / 3; the electron's spread at lam = 1 7.12e-4
+outcome 2's test: max |mu_O| 1.329e-12, |mu_O| ln (0.9 / r_1) = 1.129e-11 (r_1 = 1.843e-4) against b / 3: does not fire
+delta_plus = -1.162994657e0, delta_minus = -1.162994657e0, delta_gamma = -1.162994657e0; N_gamma = 1.007e-7
+outcome: NOT READ

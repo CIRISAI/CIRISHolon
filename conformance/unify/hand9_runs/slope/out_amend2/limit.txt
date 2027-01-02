@@ -1,0 +1,10 @@
+(pi,pi,pi) 1 places, gap as the strength to the 4, gaps apart by 1.00: lam times the slope 0.04503, falling part 0.00000, in the weight 0.00000
+(1pi/3)e   6 places, gap as the strength to the 2, gaps apart by 1.49: lam times the slope 1.21559, falling part 0.01538, in the weight 1.05540
+(2pi/3)e   6 places, gap as the strength to the 2, gaps apart by 3.07: lam times the slope -0.13298, falling part 0.13459, in the weight 0.00000
+pi e       3 places, gap as the strength to the 2, gaps apart by 1.00: lam times the slope 0.07505, falling part 0.00002, in the weight 0.00000
+(pi,pi,0)  3 places, gap as the strength to the 2, gaps apart by 1.00: lam times the slope -0.06754, falling part 0.06754, in the weight 0.00000
+pi/2 even  4 places, gap as the strength to the 2, gaps apart by 25.00: lam times the slope -0.09006, falling part 0.09006, in the weight 0.00000
+pi/2 odd   4 places, gap as the strength to the 2, gaps apart by 1.29: lam times the slope 0.09006, falling part 0.00000, in the weight 0.00000
+theta      4 places, gap as the strength to the 2, gaps apart by 2.94: lam times the slope 0.64805, falling part 0.01303, in the weight 0.57155
+pi-theta   4 places, gap as the strength to the 2, gaps apart by 6.73: lam times the slope 0.08476, falling part 0.00000, in the weight 0.00000
+f = 9 as the strength goes to 0: lam N -> 0.3206, lam Pchi -> 1.6269, ratio 5.07; lam times the whole slope -> 1.86795; from the record's weights 1.86799

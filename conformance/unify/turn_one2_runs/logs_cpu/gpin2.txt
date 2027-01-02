@@ -1,0 +1,13 @@
+G-FORM-PIN vec box 15 O11: 45 of 45 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 1.479e-8
+G-FORM-PIN vec box 15 O1s: 45 of 45 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 9.746e-9
+G-FORM-PIN vec box 15 F11: 7 of 7 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 5.765e-6
+G-FORM-PIN vec box 15 F1s: 8 of 8 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 8.097e-1
+G-FORM-PIN vec box 21 O11: 72 of 72 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 3.656e-8
+G-FORM-PIN vec box 21 O1s: 72 of 72 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 1.664e-8
+G-FORM-PIN vec box 21 F11: 39 of 39 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 5.977e-4
+G-FORM-PIN vec box 21 F1s: 38 of 38 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 9.613e-5
+G-FORM-PIN vec box 27 O11: 36 of 36 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 3.940e-6
+G-FORM-PIN vec box 27 O1s: 36 of 36 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 3.086e-3
+G-FORM-PIN vec box 27 F11: 7 of 7 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 7.471e-2
+G-FORM-PIN vec box 27 F1s: 6 of 6 zero-step modes equal the record byte for byte; the rates' largest relative difference from the record 1.156e+0
+G-FORM-PIN vec GREEN

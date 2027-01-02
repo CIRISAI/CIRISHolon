@@ -281,5 +281,6 @@ import CIRISHolon.LinkTime
 import CIRISHolon.LinkStill
 import CIRISHolon.NodeStays
 import CIRISHolon.LightStep
+import CIRISHolon.WholeTurn
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

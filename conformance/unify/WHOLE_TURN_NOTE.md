@@ -18,6 +18,9 @@ Light that keeps up with the front turns by `3 l` a beat there. The thing's phas
 For every `l` with `3 l` between half a turn and a whole turn the thing's is `2 pi - 3 l`, and the two add to one whole
 turn exactly. To the clock, a thing at rest and that pair are one and the same. So the one turns into the other.
 
+There is a picture for it. Inside a beat a thing moves in jerks: along `x`, then `y`, then `z`. A charge that moves in jerks
+gives off light at the rate of the jerks, if there is light that turns that fast.
+
 ## The reads
 
 Each is a chance a beat at first order, per unit of `e^2` for light and of `theta^2` for the meeting.
@@ -50,7 +53,7 @@ Over one a beat a first-order chance says only that the thing is gone within the
 
 - **Light at the front speed always reaches a whole turn.** Along an axis a step that moves light one link keeps up
   with the front only if it turns a wave by exactly that wave's own angle. So it runs through every phase there is, and
-  the thing's phase joins it at a whole turn on a stretch of every axis.
+  the thing's phase joins it at a whole turn on a stretch of every axis (proved for every light of one link a step).
 - **A circle has no lowest level.** Fill any set of levels on a circle: it has as many edges the wrong way up as the
   right way. The filled sea's wrong edge is where the walk makes half a turn a beat, 18 places. A gap there moves the
   edge and does not take it away.
@@ -58,6 +61,19 @@ Over one a beat a first-order chance says only that the thing is gone within the
   beat, as in the first band, and a thing at rest gives off none at first order. Two such lights and the thing pass a
   whole turn on `81 %` of their pairs of waves, so the phases let it back at the next order, `e^4`. That chance was not
   taken.
+
+## In Lean
+
+`lean/CIRISHolon/WholeTurn.lean`, 18 theorems, six planted false forms refused. What is proved and what is computed are kept
+apart: the sameness is proved, the chances are computed.
+
+| What | Theorem |
+|---|---|
+| On every axis the pair's phases add to whole turns exactly, and a thing at rest has none | `whole_turn_on_axis`, `at_rest`, `same_to_the_clock` |
+| With one phase what a push carries over grows every beat; with two it stays small for good | `same_phase`, `other_phase`, `other_phase_bound` |
+| Every light of one link a step that keeps up with the front does the same | `front_is_the_wave`, `none_escapes` |
+| Light of at most half a turn a beat shuts it, but on the beat's 36 nodes; two such lights make a whole turn | `shut_but_on_nodes`, `two_make_a_turn` |
+| A filled set on a circle has as many edges one way up as the other | `edges_match` |
 
 ## What it gives
 

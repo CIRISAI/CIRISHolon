@@ -1,0 +1,2 @@
+light at 0.35: N = 9.0464e-1, Pchi = 2.8652e+0; lam N = 0.31662, lam Pchi = 1.00282; 623 boxes of order 5, 3738000 modes, 5850 s
+electron at 0.35: P = 2.6401e-2; lam P = 0.00924; 117 boxes of order 3, 75816 points a strength, the band's volume 4.959730, 276 s

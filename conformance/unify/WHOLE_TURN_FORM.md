@@ -6,9 +6,9 @@
 ## The question
 
 The walk's law repeats once a beat, so a beat keeps the sum of its things' phases up to whole turns and no better. A thing
-at rest has phase zero. Two things whose phases add to one whole turn look the same to the clock, which sees no
-difference. Does a thing at rest turn into two such things, with light's own step (`LIGHT_STEP_NOTE.md`) in the walk? Does a sea, every lower level filled, stay
-as it is? That sea is the state every price of light on record is read on (`LORENTZ1_STAKE.md` section 4).
+at rest has phase zero. Two things whose phases add to one whole turn look the same to the clock. Does a thing at rest
+turn into two such things, with light's own step (`LIGHT_STEP_NOTE.md`) in the walk? Does a sea, every lower level
+filled, stay as it is? That sea is the state every price of light on record is read on (`LORENTZ1_STAKE.md` section 4).
 
 ## What was seen before this form
 
@@ -70,3 +70,22 @@ A. The chance after `N` beats over `N`: the delta is replaced by `sin^2(N D / 2)
 - R4 or R5 OPEN: the same holds of the ruled meeting with no light added, and A11's state at rest is not the filled sea.
 
 No price of light or of the electron is computed here.
+
+## Amendment 1: check C5
+
+Committed alone, before the rerun. It changes a check and how R1 is stated, and no rule.
+
+**Seen.** C1 to C4 green. C5 RED: at the places 0 and 3, `11.51` over 64 beats against `12.63` on the surfaces with 3,000
+rays. More of each: way A gives `11.6`, `11.8`, `12.1`, `12.4`, `12.7` at 16 to 256 beats, and way B `17.2` and `14.4` with
+6,000 and 12,000 rays.
+
+**Cause.** On a stretch of every axis the phases add to a whole turn all along, and on part of it the sum beside the axis
+is a saddle, one way up and one way down. The surfaces cross there, so the chance a beat has no limit: it creeps up as the
+logarithm of the number of beats. Way B asks for that limit.
+
+**C5 as it now stands.** (a) Wave by wave, 50 waves: the walker and one light are carried hop by hop through `N = 1, 2, 7`
+beats, light as six numbers a wave under the step's own six by six matrix, no mode and no phase taken out, and the chance
+is compared with the formula's, `|M|^2 sin^2(N D / 2) / sin^2(D / 2)`; worst difference under `1e-9` of the larger. (b) Two
+sets of points agree within `3 %` at 64 beats.
+
+**R1 is stated over 64 beats**, with its growth a doubling beside it. The rule on it stands as written.

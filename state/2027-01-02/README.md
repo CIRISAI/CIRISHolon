@@ -48,7 +48,7 @@ Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no 
 3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes any of them.
 4. The last frame, written whole as the first is: the neutrino link's one premise.
 5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
-6. Plan rows B6, B7a and B7b: proposed text in `NODE_STAYS_NOTE.md` and `LINK_STILL_NOTE.md`. Light's own step is a read of the links' field or what the filled sea does together.
+6. Plan rows B6, B7a and B7b: proposed text in `NODE_STAYS_NOTE.md` and `LINK_STILL_NOTE.md`. Light's own step is a read of the links' field: a crowd at the ruled strength gives none (`LINK_STILL_NOTE.md`, "The second road").
 
 ## Not on this branch
 

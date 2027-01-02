@@ -106,7 +106,7 @@ const PLANTS = [
   ["the way out's sign on the way back's matrix", ['G11'],
     '= back ? -matrix[entry + 1] : matrix[entry + 1];', '= matrix[entry + 1];'],
 
-  // the eight refusals, each taken out, and the two that the host adds
+  // the eight refusals, each taken out, and what the host refuses beside them
   ['another kernel taken', ['G12'],
     "    if (await sha256(binary) !== KERNEL_SHA256) throw new Refusal('kernel', 'this is not the certified kernel');\n", ''],
   ['any number of walkers taken', ['G12'],
@@ -131,6 +131,8 @@ const PLANTS = [
     'l.reads.length !== N || l.meets.length !== (N * (N - 1)) / 2', 'l.reads.length !== N'],
   ['a second run let in while one is on', ['G12'],
     "if (standing !== 'ready') throw", "if (standing === 'closed') throw"],
+  ['the other workers left running where one does not start', ['G12'],
+    '    for (const worker of pool) worker.end();\n', ''],
   ['any number of workers taken', ['G12'],
     '    throw new RangeError(`one to ${MOST_WORKERS} workers`);\n', ''],
   ['4 GiB in the place of 3', ['G12'],

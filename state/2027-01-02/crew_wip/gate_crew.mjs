@@ -14,6 +14,7 @@
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { createRequire, syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -1150,14 +1151,26 @@ async function refusals() {
   await ask(crew.beat());
   await ask(failing.run([{ kind: 'rule', hop: 0, pass: 2 ** 16, back: false }])); // groups a GiB away, past the end of the memory
   await ask(failing.beat());
-  const due = ['it ran', 'the crew is running', 'the crew is closed', 'memory access out of bounds', 'the crew is closed'];
+  // Of two workers the second ends before its first message. The crew is not made, and the first is ended too.
+  const threads = createRequire(import.meta.url)('node:worker_threads'), { Worker } = threads;
+  let begun = 0, ended = 0;
+  threads.Worker = class extends Worker {
+    constructor(url, options) { super(url, begun++ ? { ...options, workerData: 'none' } : options); }
+    terminate() { ended++; return super.terminate(); }
+  };
+  syncBuiltinESMExports();
+  await ask(host.makeCrew(two));
+  threads.Worker = Worker;
+  syncBuiltinESMExports();
+  const due = ['it ran', 'the crew is running', 'the crew is closed', 'memory access out of bounds', 'the crew is closed', 'a worker ended: 0'];
   due.forEach((answer, i) => { if (answers[i] !== answer) wrong.push(`run ${i + 1}: ${answers[i]}`); });
+  if (begun !== 2 || ended !== 2) wrong.push(`of ${begun} workers begun ${ended} were ended`);
 
   return {
     ok: wrong.length === 0 && new Set(refused.map(([what]) => what)).size === 9 && under <= 49152 && over > 49152,
     read: `${refused.length} calls of the eight refusals and ${allowed.length} that are allowed, each with the pages it asks for; `
-      + `3 GiB is 49,152 pages, and the closest crews ask for ${many(under)} and ${many(over)}; and ${due.length} runs, `
-      + 'one at a time and none after a close or a failure',
+      + `3 GiB is 49,152 pages, and the closest crews ask for ${many(under)} and ${many(over)}; and ${due.length} runs: `
+      + 'one at a time, none after a close or a failure, and none where a worker does not start',
     number: `${wrong.length} went wrong${wrong.length ? `, the first ${wrong[0]}`
       : '; no memory was made, and a crew beside them kept every byte'}`,
     bar: 0,
@@ -1319,4 +1332,7 @@ async function gate() {
 }
 
 if (given('--part')) console.log(packed(await PARTS[valueOf('--part')]()));
-else process.exitCode = (await gate()) ? 0 : 1;
+else {
+  const code = (await gate()) ? 0 : 1;
+  process.stdout.write('', () => process.exit(code)); // once the lines are out, whatever the host has left running
+}

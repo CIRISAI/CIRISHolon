@@ -1,17 +1,19 @@
 # What stands between 15 and 18 (2 January 2027)
 
+The first version named many walkers that meet for the first row and the last. That is changed here: `conformance/unify/LINK_STILL_NOTE.md`, "The second road", says why a crowd at the ruled strength does not do it.
+
 Twelve rows of the fair table are derived. Six are partly derived and count half. Here is what each of the six still owes, and what pays it.
 
 | Row | What it still owes | What pays it |
 |---|---|---|
-| One top speed for everything | light and the electron at one speed, as a fact of the walk | On one reader kept across the beat and turned at every hop, one thing alone has light and the electron apart at full strength (`-1.1630` and `-0.0404`). So it has to come from many walkers that meet |
+| One top speed for everything | light and the electron at one speed, as a fact of the walk | On one reader kept across the beat and turned at every hop, one thing alone has light and the electron apart at full strength (`-1.1630` and `-0.0404`). So it asks for two steps: light's own step on the links, which the record writes by hand, and the step that lifts the beat's 35 slow places |
 | The three force strengths | what breaks the partners' symmetry, and at what energy | the partners' masses |
 | The other masses, quark mixing, the Higgs | the same, plus the families' second scale and what lets quarks mix | the partners' masses; the families' run (going) |
 | Neutrino masses | how the three rows move when things meet; one ruling on the last frame | many walkers that meet |
 | More matter than antimatter | one value of tan beta that serves two places, and the size of the excess | the tan beta run (staked in December, after the families' run) and the partners' masses |
-| The sky's ripples | what holds the read where the two speeds are one, from the last move on | many walkers that meet |
+| The sky's ripples | what holds the read where the two speeds are one, from the last move on | the same two steps, and what holds the strength |
 
-Two steps pay all six: **many walkers that meet**, and **the partners' masses**.
+Three things pay all six: **light's own step, with the step that lifts the slow places**, **many walkers that meet**, and **the partners' masses**.
 
 ## The reader has two jobs
 

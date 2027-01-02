@@ -318,7 +318,7 @@ export async function makeCrew({
       standing = 'running';
       try {
         const calls = operations.map(callOf);
-        if (pool) await Promise.all(pool.map((worker) => tell(worker, calls)));
+        if (pool) await Promise.all(pool.map((worker) => worker.tell(calls)));
         else runCalls(alone, calls);
       } catch (error) {
         await crew.close(); // the other workers wait for the one that failed
@@ -335,7 +335,7 @@ export async function makeCrew({
 
     async close() {
       standing = 'closed';
-      await Promise.all((pool ?? []).map((worker) => worker.terminate()));
+      await Promise.all((pool ?? []).map((worker) => worker.end()));
     },
   };
   return crew;
@@ -423,36 +423,39 @@ if (node ? node.threads.workerData === 'crew' : globalThis.WorkerGlobalScope && 
   else port.onmessage = ({ data }) => take(data);
 }
 
-// Workers of this file, each with its share.
-async function gather(share) {
-  const pool = Array.from({ length: share.workers }, () => (node
+// A worker of this file. `tell` sends it one message and waits for its answer, or for its failure.
+function newWorker() {
+  let done, fail;
+  const thread = node
     ? new node.threads.Worker(new URL(import.meta.url), { workerData: 'crew' })
-    : new Worker(import.meta.url, { type: 'module', name: 'crew' })));
+    : new Worker(import.meta.url, { type: 'module', name: 'crew' });
+  if (node) {
+    thread.on('message', () => done());
+    thread.on('error', (error) => fail(error));
+    thread.on('exit', (code) => fail(new Error(`a worker ended: ${code}`)));
+  } else {
+    thread.onmessage = () => done();
+    thread.onerror = (event) => fail(new Error(event.message));
+  }
+  return {
+    tell: (message) => new Promise((answered, failed) => {
+      [done, fail] = [answered, failed];
+      thread.postMessage(message);
+    }),
+    end: () => thread.terminate(),
+  };
+}
+
+// Workers, each with its share. Where one does not start, the others end.
+async function gather(share) {
+  const pool = Array.from({ length: share.workers }, newWorker);
   try {
-    await Promise.all(pool.map((worker, id) => tell(worker, { ...share, id })));
+    await Promise.all(pool.map((worker, id) => worker.tell({ ...share, id })));
   } catch (error) {
-    for (const worker of pool) worker.terminate();
+    for (const worker of pool) worker.end();
     throw error;
   }
   return pool;
-}
-
-// Sends a worker one message and waits for its answer, or for its failure.
-function tell(worker, message) {
-  return new Promise((done, fail) => {
-    if (node) {
-      const end = (then) => (value) => {
-        for (const name in heard) worker.off(name, heard[name]);
-        then(value);
-      };
-      const heard = { message: end(done), error: end(fail), exit: end((code) => fail(new Error(`a worker ended: ${code}`))) };
-      for (const name in heard) worker.on(name, heard[name]);
-    } else {
-      worker.onmessage = done;
-      worker.onerror = (event) => fail(new Error(event.message));
-    }
-    worker.postMessage(message);
-  });
 }
 
 // ---- digests and scripts -------------------------------------------------------------------------------------------

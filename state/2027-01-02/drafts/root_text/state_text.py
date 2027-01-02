@@ -138,8 +138,49 @@ q("STEELMAN.md", "The reader, after the sentence on shared readers",
   "so three hold what no pair holds. The engine's read is HAND-9's reader;",
   "so three hold what no pair holds. Nothing reads a balanced set, and that covers the reader (ruled 2027-01-02, `SILENCE_RULING_2027-01-02.md`). So where the electric charge is read one reader reads every word, and a word's read is its charge times one number; the charge counts the frames of the beat in which the word is read, whole or not at all; and two words meet in the frames in which both are read, at the read's own turn (`ReadCharge.lean`, `READ_CHARGE_NOTE.md`). Owed: whether the reader reads the electric charge alone, which leaves a neutrino unread, the weak one beside it, or which beat a word is on. The engine's read is HAND-9's reader;")
 
-q("PRIOR_ART.md", "Row C132, one sentence more", None, None)
-SILENCE.pop()
+q("GANTT.md", "A9b, the meeting's strength",
+  "so three on one site are three pairs (`conformance/unify/A9B_RULING_2027-01-01.md`). **Owed:** the meeting's strength and its charge dependence; the finite-density state and its evolution.",
+  "so three on one site are three pairs (`conformance/unify/A9B_RULING_2027-01-01.md`). Its strength and its charge dependence follow from the ruling that nothing reads a balanced set (`conformance/unify/SILENCE_RULING_2027-01-02.md`): the read's own turn, in the frames of the beat in which both words are read (`ReadCharge.lean`). **Owed:** which charge the reader reads; the finite-density state and its evolution.")
+
+# ---------------------------------------------------------------- the families' run, read on 2 January
+FAMILIES = []
+
+
+def f(path, where, old, new):
+    FAMILIES.append((path, where, old, new))
+
+
+f("CAMPAIGNS.md", "131, the run's outcome",
+  "  TURN-ONE-2 frozen after one review (`TURN_ONE2_STAKE.md`, branch `unify/turn-one2`, `a17ff576`): each line reads one\n  level's rate from a start on the form's own vector; not run. CROSS-RATE-1",
+  "  TURN-ONE-2 read (2027-01-02, `TURN_ONE2_RESULTS.md`, amendments 1 to 6): the kernel holds the form level by level at the\n"
+  "  hand's size. Each of 6,912 starts on the form's own vectors decays at one rate, the medians by level `0.95985` to\n"
+  "  `0.99991` of the form's. With the turn on one direction, at both sizes of the hand, the second odd pair wears `3.899`\n"
+  "  and `3.903` times the first (FOUR), the heaviest light level stands at `0.981` and `0.989` of the heavy one (ONE-SCALE),\n"
+  "  and the lightest at `0.2565` and `0.2562` of the next (HIT on the neutrinos' own row; it is one over the first ratio).\n"
+  "  With the turn alike on the frames the form's levels do not converge and its six lines are NOT-READ. The ratios do not\n"
+  "  move with the turn's size, so charm over top is owed to the next carrier, staked. CROSS-RATE-1")
+
+f("CLAUDE.md", "What is derived in part, the second light scale's read",
+  "three even levels in the ratios `0.064813 : 0.52621 : 1`, `TurnBreak.lean`, its read TURN-ONE-2's, 131;",
+  "three even levels in the ratios `0.064813 : 0.52621 : 1` at a small turn, `TurnBreak.lean`, its read and the turn that sets the scale 131's; "
+  "the form itself held level by level on the kernel at the hand's size, where the heaviest light level stands at `0.98` of the heavy one, TURN-ONE-2;")
+
+f("STEELMAN.md", "The fair table, other fermion masses",
+  "owed: the turn that sets the families' scale and the read of those ratios (TURN-ONE-2, campaign 131), a change of the read",
+  "the kernel holds the form level by level at the hand's size, where one light level stands beside the heavy one, at `0.98` of it, and the second odd pair wears `3.90` times the first (TURN-ONE-2); "
+  "owed: the turn that sets the families' scale and the read of those ratios at a small turn (campaign 131), a change of the read")
+
+f("GANTT.md", "The spectrum's line of parallel work",
+  "| Spectrum | Symmetry breaking · reader rate · TURN-ONE-2 · copy-symmetry breaking |",
+  "| Spectrum | Symmetry breaking · reader rate · the turn that sets the families' scale · copy-symmetry breaking |")
+
+f("GANTT.md", "C1, met",
+  "| C1, C14, C19, C20, C21 | — | Resolve TURN-ONE-2 G-BITS; derive the reader rate at the join;",
+  "| C1, C14, C19, C20, C21 | — | **C1 is met:** TURN-ONE-2 is read, and the kernel holds the six-copy form level by level at the hand's size (`TURN_ONE2_RESULTS.md`). It gives one scale there and not charm over top, so C3 waits on a carrier whose ratio moves with the turn. Derive the reader rate at the join;")
+
+f("papers/CLAIMS.tsv", "SM591t, where the ratios are read",
+  "the read of the ratios is TURN-ONE-2 (131)",
+  "the read of the ratios is owed at a small turn (131); TURN-ONE-2 holds the form level by level at the hand's size")
 
 # ---------------------------------------------------------------- what was proved on 1 and 2 January
 PROOFS = []
@@ -174,48 +215,48 @@ r("papers/V.md", "B7b's question, answered in half",
   "The ruled walk reads nothing that stands on its links, so their angles move by no term of their own (`LinkStill.walk_stands`); light's own step is B7b's owed half, so M4 measures the independent transverse pole unless B7b shows the action is induced.")
 
 CREDITS = [
-    ("C134",
+    ("C140",
      "No read gives a mass to a thing of one hand: the beat with sixteen reads of any shape, beside any number of copies and readers, keeps a massless point while the reads' sizes add up to at most `7 pi / 16` a beat (`lean/CIRISHolon/NodeStays.lean`, `node_stays`, `line_met`, `gap_costs`; `conformance/unify/NODE_STAYS_NOTE.md`)",
      "A hand is a winding and a lattice's windings sum to zero: Nielsen and Ninomiya (1981), Karsten and Smit (1981), rows C22 and C67. The winding as the whole number of a family of projectors: Thouless, Kohmoto, Nightingale and den Nijs (1982); Berry (1984). Overlaps round small loops: Fukui, Hatsugai and Suzuki, arXiv:cond-mat/0503172 (2005). A generator turns a state by no more than its size times the time: Mandelstam and Tamm (1945); Anandan and Aharonov (1990). One point of one hand on a driven lattice: Sun, Xiao, Bzdusek, Zhang and Fan, arXiv:1806.09296, Phys. Rev. Lett. 121, 196401 (2018); Higashikawa, Nakagawa and Ueda, arXiv:1806.06868, Phys. Rev. Lett. 123, 066403 (2019). In a continuum operator: Lyman and Weinstein, arXiv:2610.40963",
      "**Known law, credited; the numbers are the beat's.** New on the search of 2027-01-02: the size `7 pi / 16`, and that it holds for reads of any shape beside any number of copies"),
-    ("C135",
+    ("C141",
      "No hop, read or meeting of the ruled walk reads what stands on a link, so every link's angle is a constant of the walk; what a step has to read to move one is exact; and a crowd at the ruled strength of a meeting gives no light and lifts no slow place (`lean/CIRISHolon/LinkStill.lean`, `walk_stands`, `keeps_iff`, `square_reads`; `conformance/unify/LINK_STILL_NOTE.md`)",
      "The links' field as an operator and the angles moved by its square: Kogut and Susskind (1975). Matter in a gauge field that stands still: Kitaev (2006); Smith, Knolle, Kovrizhin and Moessner, arXiv:1701.04748 (2017). Cellular automata with strings on links: Sellapillay, Arrighi and Di Molfetta, arXiv:2103.13150 (2022); Eon, Di Molfetta, Magnifico and Arrighi, arXiv:2205.03148 (2023). Light as a composite: Bjorken (1963); on a walk, as a pair of massless walkers that obeys Maxwell's equations at long waves: Bisio, D'Ariano and Perinotti, arXiv:1407.6928, Ann. Phys. 368, 177 (2016). Massless points that outlive a weak meeting at one place: Mastropietro, arXiv:1310.5638, arXiv:1405.6844 (2014); a meeting at one place dies away at long waves: Razamat and Tong, arXiv:2009.05037; the size one needs to open a gap, `6.1` hoppings: Huang, Guo, Maciejko, Scalettar and Feng, arXiv:2007.15175 (2020)",
      "**Known law, credited.** That a field with no term of its own stands still under matter that only hops is known in lattice gauge theory. What is added: the frame's ruled beat, its reads and its meetings in it, is such a walk. The record's photon walk turns twice the phase of the walk at half the momentum (`LORENTZ2_STAKE.md`), which is a pair's, as in the last paper named"),
-    ("C136",
+    ("C142",
      "Nothing reads a balanced set, so where the electric charge is read one reader reads every word and a word's read is its charge times one number; the charge counts the frames in which a word is read, whole or not at all (`lean/CIRISHolon/ReadCharge.lean`; `conformance/unify/READ_CHARGE_NOTE.md`)",
      "Whole charges that go with the colour and have the thirds for their mean: Han and Nambu, Phys. Rev. 139, B1006 (1965), with the two-photon tests reviewed in arXiv:hep-ph/0210054 and arXiv:0805.0289. Characters of a lattice's quotient: Pontryagin (1934). A bath blind to a balanced part: Palma, Suominen and Ekert (1996); Zanardi and Rasetti (1997)",
      "**Convergent on the whole charges; the frames are the walk's.** Owed beside it: that light carried on the links joins every delay alike, which the two-photon tests ask for"),
-    ("C137",
+    ("C143",
      "What goes exactly one cell a frame on all three axes has met nothing; lifting any of the beat's 35 slow places costs light a stated least; on a filled sea what keeps up with light for good has one weight on every wave (`LightLine.lean`, `MeetsNothing.lean`, `LeastBalanced.lean`, `LightOnSea.lean`, `SlowCones.lean`; `conformance/unify/LIGHT_LINE_NOTE.md`, `SLOW_CONES_RULED_NOTE.md`)",
      "The slope of a bounded sum of waves: Bernstein (1912), M. Riesz (1914). What goes at the top speed in one direction is handed on whole: Bertini, Kos and Prosen, arXiv:1909.07410; Holden-Dye, Masanes and Pal, arXiv:2312.14148. Shifts as an index: Gross, Nesme, Vogts and Werner, arXiv:0910.3675. Extra points that stay under meetings: Shamir, arXiv:hep-lat/9306023, arXiv:hep-lat/9307002 (1993). Bounds on a dispersion from causality: Heller, Serantes, Spalinski and Withers, arXiv:2212.07434 (2023); Dutta Chowdhury, Hartnoll and Hebbar, arXiv:2510.18950 (2025)",
      "**The method is theirs; the costs are the beat's.** New on the searches of 2027-01-01 and 02: the least cost of each of the 35, and the one weight on a sea"),
-    ("C138*",
+    ("C144*",
      "A strictly local rule between a thing and its mirror on the beat's own hops lifts all 35 slow places and keeps light even, at `0.304` % of its speed for a strength of `pi/60` (`lean/CIRISHolon/LocalMirror.lean`; `conformance/unify/LOCAL_MIRROR_NOTE.md`)",
      "A strictly local walk in three directions with one massless point: S. Lee, doi:10.5281/zenodo.24512191 (2026). Extra points removed at the cost of speed: Gupta and Short, arXiv:2601.15885, Phys. Rev. A 114, 012208 (2026). The mass that grows away from light's point: Wilson (1977), row C65",
      "**Convergent finding.** That such a step exists is theirs. The record's own hops, weak meetings, an even light in closed form and the two limits are the note's"),
-    ("C139",
+    ("C145",
      "One exact equation for how each of a word's five light copies wears, at every turn and strength, with the record's closed level as its weak read (`lean/CIRISHolon/LightLevels.lean`; `conformance/unify/LIGHT_LEVELS_NOTE.md`)",
      "The secular equation of a change of rank one: Golub (1973), row C79; for a unitary matrix, Gragg and Reichel, Numer. Math. 57 (1990). Levels of a walk read again and again as charges on a circle: Yin, Ziegler, Thiel and Barkai, arXiv:1903.03394. A state watched through a fast-decaying one: Muga, Echanobe, del Campo and Lizuain, arXiv:0805.1199",
      "**Method credited; the equation at a partial read, with spin, was not found in the search of 2027-01-02**"),
-    ("C140",
+    ("C146",
      "The lightest neutrino's link to the dark energy is one sentence: the last frame is written whole by the lightest thing, one in each of its own cells (`lean/CIRISHolon/LastFill.lean`; `conformance/unify/LAST_FILL_NOTE.md`)",
      "The bound whose edge this is: Cohen, Kaplan and Nelson, arXiv:hep-th/9803132. The vacuum's scale as the mean of the Planck length and the horizon: Hsu and Zee, arXiv:hep-th/0406142. The neutrino near the dark energy's fourth root: Fardon, Nelson and Weiner, arXiv:astro-ph/0309800; Nam, arXiv:2306.16491; Addazi and Meluccio, arXiv:2604.26982. A lightest state from a smallest length: Carneiro, arXiv:1811.08731",
      "**The coincidence is known, credited; the count is the frame's.** The extracts hold no count of one neutrino a cell against the horizon's nats"),
-    ("C141",
+    ("C147",
      "What slows a thing is a sum of squares, the part of it that its meetings leave behind, so no meeting of finitely many walkers makes it faster; at first order, where no speed runs every speed is light's (`lean/CIRISHolon/NeverFaster.lean`, `SteadySpeed.lean`; `conformance/unify/ONE_SPEED_ASKS_NOTE.md`)",
      "Speeds that run against each other: Chadha and Nielsen, Nucl. Phys. B 217, 125 (1983); Anber and Donoghue, arXiv:1102.0789; light's speed summed over every charged species, arXiv:hep-th/0412295; one charged cone under light, Isobe and Nagaosa, arXiv:1205.2427, arXiv:1303.2822. Why a cut-off gives speeds apart: Collins, Perez, Sudarsky, Urrutia and Vucetich, row C14. A step's flow as a sum of squares: Kitaev (2006); Gross, Nesme, Vogts and Werner, arXiv:0910.3675",
      "**Convergent finding on the flows; the sum of squares as the price was not found in the search of 2027-01-01**"),
-    ("C142",
+    ("C148",
      "The ruled meeting of many walkers on the walk, its charge current, its signal bound and the record's contact as that meeting (`CrewMeet.lean`, `CrewReader.lean`, `CrewCharge.lean`, `CrewCurrent.lean`, `CrewSignal.lean`, `CrewContact.lean`, `CrewRest.lean`, `CrewTables.lean`)",
      "Two walkers that meet at a place: Ahlbrecht et al., arXiv:1105.1051; Bisio, D'Ariano, Perinotti and Tosini, arXiv:1711.03920. A walk's current: Arnault and Debbasch, arXiv:1508.00038; Arnault and Cedzich, arXiv:2208.14997. No signal past the reach: Schumacher and Werner, arXiv:quant-ph/0405174; Arrighi, Nesme and Werner, arXiv:0711.3975. What rests under a unital channel: Kribs, arXiv:math/0309390. One bath between several: Palma, Suominen and Ekert (1996); Zanardi and Rasetti (1997)",
      "**The laws are theirs; the rule that runs is the ruled one**"),
 ]
-_READ = {"C138*": "S. Lee's preprint read in part; the others as search extracts, the papers not opened"}
+_READ = {"C144*": "S. Lee's preprint read in part; the others as search extracts, the papers not opened"}
 _ROW = lambda c: f"| {c[0].rstrip('*')} | {c[1]} | {c[2]} | {c[3]} | {_READ.get(c[0], 'read as search extracts, the papers not opened')} |"
-r("PRIOR_ART.md", "Nine new rows of credit, C134 to C142",
-  "| not opened: cited from search summaries of 2026-12-29 and from the literature's standard references |\n\n### The exact simulator, circuits and closure",
-  "| not opened: cited from search summaries of 2026-12-29 and from the literature's standard references |\n" + "\n".join(_ROW(c) for c in CREDITS) + "\n\n### The exact simulator, circuits and closure")
+r("PRIOR_ART.md", "Nine new rows of credit, C140 to C148",
+  "| not read: the makers' pages and the abstract as a web search on 2026-12-30 showed them; none was played |\n\n### The exact simulator, circuits and closure",
+  "| not read: the makers' pages and the abstract as a web search on 2026-12-30 showed them; none was played |\n" + "\n".join(_ROW(c) for c in CREDITS) + "\n\n### The exact simulator, circuits and closure")
 
 # ---------------------------------------------------------------- the list of 1 January, for the state branch
 ns = {}
@@ -267,7 +308,7 @@ def swap(tree, path, pairs):
     return len(pairs)
 
 
-ALL = HAND9 + SILENCE + PROOFS + [(p, "1 January", o, n) for p, o, n in EARLIER]
+ALL = HAND9 + SILENCE + FAMILIES + PROOFS + [(p, "1 January", o, n) for p, o, n in EARLIER]
 
 if ACT == "apply":
     total = 0
@@ -281,7 +322,7 @@ elif ACT == "page":
         return "\n".join("> " + l if l else ">" for l in t.strip("\n").split("\n"))
 
     out = []
-    for name, group in (("HAND-9's result", HAND9), ("The ruling of 2 January: nothing reads a balanced set", SILENCE), ("What was proved on 1 and 2 January", PROOFS)):
+    for name, group in (("HAND-9's result", HAND9), ("The ruling of 2 January: nothing reads a balanced set", SILENCE), ("The families' run, TURN-ONE-2", FAMILIES), ("What was proved on 1 and 2 January", PROOFS)):
         out.append(f"## {name}\n")
         for path in dict.fromkeys(p for p, *_ in group):
             out.append(f"### `{path}`\n")

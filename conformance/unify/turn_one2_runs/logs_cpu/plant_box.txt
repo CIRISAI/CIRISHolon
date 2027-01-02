@@ -1,0 +1,13 @@
+  P-ONE-1: BOX 
+  H-ONE-1: BOX 
+  N-ONE-1: BOX 
+  P-ONE-star: BOX 
+  H-ONE-star: BOX 
+  N-ONE-star: BOX 
+  P-FRAME-1: CROSSED 
+  H-FRAME-1: CROSSED 
+  N-FRAME-1: CROSSED 
+  P-FRAME-star: CROSSED 
+  H-FRAME-star: CROSSED 
+  N-FRAME-star: CROSSED 
+plant box: CONVICTED

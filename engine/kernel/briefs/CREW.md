@@ -84,8 +84,8 @@ does not have.
 | 2, 24 | class | 11,943,936 | 365 MB | | 1,926 ms |
 | 3, 24 | relative | 23,887,872 | 729 MB | | 5,891 ms |
 
-Three walkers on the class of side 12 hold 80,621,568 amplitudes and both states fit the 3 GiB the module's memory is bounded at. An
-odd side `M` is the even class of side `2M`.
+Three walkers on the class of side 12 hold 80,621,568 amplitudes, and both states fit the 3 GiB the module's memory is bounded at.
+An odd side `M` is the even class of side `2M`.
 
 ## 3. Choices made here
 
@@ -273,8 +273,14 @@ M-REGIME, every number carries its walkers, its side and its strength; M-REDISCO
 
 | number | before any run | its bar | if it is missed |
 |---|---|---|---|
-| FM1, the demo's number on the class of side 24, two beats | the model's side 16 gives `7.5e-4` at the sixth frame | with the meeting off, at most `1.1e-12` in size at the start and at every frame: four times the rounding of two beats, `2 × 1.31e-13`. Every sum is compensated | the page shows the meeting's number beside the one without it |
+| FM1, the demo's number on the class of side 24, two beats | the model's side 16 gives `7.5e-4` at the sixth frame, for its own start | with the meeting off, at most `1.1e-12` in size at the start and at every frame: four times the rounding of two beats, `2 × 1.31e-13` | the page shows the meeting's number beside the one without it |
 | FM2, the same with opposite charges | the model's side 16 gives `7.4e-4` | printed beside FM1, no claim | none |
+
+Read: FM1 `3.61e-4` at the sixth frame with the meeting on, and at most `4.0e-29` with it off, from `1.8e-28` at the start: the bar is
+met. FM2 `3.47e-4`. The page's two bells start six half-cells either side of the middle and pass each other, so both numbers belong to
+that start and are set beside no other (`docs/crew/make.mjs`). From the model's own start the host gives the model's six numbers back on
+side 16, and `2.57e-4` at the sixth frame on side 24. The number is read as `2r - r^2`, with `r` the share left out by the nearest pair
+of separate waves, so no large numbers are subtracted; the true one is under it by at most `r^2`.
 
 **What is not claimed.** No speed, no mass and no force is read here. The demo's number is a tie between two walkers at
 one strength on one box.

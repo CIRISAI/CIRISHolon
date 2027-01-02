@@ -30,7 +30,8 @@ field on each link is such a read (`square_reads`). It is the electric term of a
 ruled walk is that theory with the term's size at zero. Gauss's law does not forbid it (`factor_gauss`).
 
 **So light's own step is owed as a derivation.** The prices of light on record use a light with a step of its own: `LORENTZ1_STAKE.md`
-section 3 writes it down beside the walk. Two roads lead to it.
+section 3 writes it down beside the walk. Two roads lead to it. The first is paid in `LIGHT_STEP_NOTE.md`:
+a strictly local read of the links' field whose light goes one link a step, so one cell a frame at two steps a frame. That the walk takes it is the research lead's to rule.
 
 | the road | what it asks |
 |---|---|

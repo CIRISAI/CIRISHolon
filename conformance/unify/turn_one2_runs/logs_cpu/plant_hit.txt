@@ -1,0 +1,13 @@
+  P-ONE-1: FOUR 
+  H-ONE-1: HIT down (reading A)
+  N-ONE-1: HIT down (reading A), neutrinos (reading B)
+  P-ONE-star: FOUR 
+  H-ONE-star: HIT down (reading A)
+  N-ONE-star: HIT down (reading A), neutrinos (reading B)
+  P-FRAME-1: P-OFF 
+  H-FRAME-1: HIT down (reading A)
+  N-FRAME-1: HIT down (reading A), neutrinos (reading B)
+  P-FRAME-star: P-OFF 
+  H-FRAME-star: HIT down (reading A)
+  N-FRAME-star: HIT down (reading A), neutrinos (reading B)
+plant hit: CONVICTED

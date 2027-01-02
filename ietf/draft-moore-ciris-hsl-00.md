@@ -5,7 +5,7 @@ category: info
 submissiontype: independent
 docname: draft-moore-ciris-hsl-00
 number:
-date: 2026-12-04
+date: 2027-01-02
 v: 3
 keyword:
  - holon
@@ -1652,6 +1652,13 @@ either format are the author's alone.
   nothing pins its edition's bytes.
 * **Labels are checked only on the ladder.**  Elsewhere a label is the
   declarer's word.
+* **A permitted or a refused use has no member.** The last case of
+  {{uses}}, a program that says what it will not run, puts its uses in
+  `rules`, which nothing checks.  Owed: a member `uses`, a list of
+  `{ use, answer, reason, evidence }` whose `answer` is a closed word
+  (runs, requires a separate module, never allowed) and whose evidence
+  is the gate that carries it out, by digest.  Even then a compiler
+  would show that a gate is named, and not that it holds.
 * **There is no member for "a necessary test this holon currently
   fails".**  A statement has a regime and a list of what is not
   claimed, and nothing else that says so.  That is a gap in the format.
@@ -1948,7 +1955,7 @@ registered, provisionally, by the CIRIS Constitution.
 # Uses {#uses}
 
 This appendix is informative.  It says how HSL is meant to be used by
-four kinds of user.  None of it is a requirement, and nothing here has
+five kinds of user.  None of it is a requirement, and only the last has
 been run.
 
 **The physical holons of the declaring repository.**  Each must name its
@@ -2008,6 +2015,28 @@ that is `held` with no `accounted_by`, on readers whose relation states
 its reach.  What HSL gives such a registry is the form and its checks.
 It gives no red team, no independent operator, no second architecture
 and no method that finds a hidden route.
+
+**A program that says what it will not run** (a phone game on the
+declaring repository's kernel S8b, 2027-01-02; the first case here that
+has been run).  The game is a `simulated` thing, and its engine is the
+kernel's module, held by digest.  Its `frame` cut is the game as it is
+played: one player, one screen, the listed worlds.  Its one read has one
+reader, a person, and its joint is `single`.  Its certificate is `none`,
+because nobody has measured what the picture shows a person.  Its
+`rules` name the kernel by digest, the worlds it runs, and the one use,
+play.  They then list the uses that need a module of their own, with a
+review and a license (`requires_separate_module`), and the uses refused
+to everybody (`never_allowed`).  A small gate in the program carries the
+same lists.  It refuses by reason before the kernel starts and before a
+world is laid.  A test fails when the statement and the gate differ, and
+six planted faults in them are caught.
+
+What the case showed.  The reference compiler refused the first version,
+which named no cut (`cut_missing`); the second holds.  The compiler does
+not read the lists of uses, since `rules` is free text: here the
+program's own test holds them, and not the language.  A gate in open
+code is a first line and no wall, because whoever has the code can take
+it out, and the statement says so under `not_claimed`.
 
 # The Schema in CDDL {#cddl}
 
@@ -2366,6 +2395,9 @@ the declaring repository.  The HSL design of 2026-12-04
 (`standard/HSL-DRAFT.md`) has had no review.  Not reviewed: the five
 statements, the joint, the cut, the stake, the exact values, the
 migration rule, and every new check ({{checks}}).
+
+On 2027-01-02 a worked case was added to {{uses}}, and what it showed to
+{{notclaimed}}.
 
 # Acknowledgments
 {:numbered="false"}

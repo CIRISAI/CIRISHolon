@@ -38,8 +38,9 @@ frame by frame, beside how much of the pair is missed when each is described alo
 
 ## The tests
 
-`node gate_crew.mjs --no-cost`, from `engine/kernel/`: 13 of 13. Three runs, two by the host's author and one by the session
-that joined the parts, and the three outputs are the same bytes. The numbers are 2-norms of whole states where no other
+`node gate_crew.mjs`, from `engine/kernel/`: 14 of 14. The thirteen besides the cost were run three times with `--no-cost`, twice
+by the host's author and once by the session that joined the parts, and the three outputs are the same bytes. The cost was
+read by itself, with `--only G13`, on four cores. The numbers are 2-norms of whole states where no other
 word stands.
 
 | test | reading | its bar |
@@ -56,7 +57,7 @@ word stands.
 | G10 alike | two alike walkers exchanged before the beat or after it: `8.4e-16`. With marks unlike `8.1e-1` | `8.2e-13` |
 | G11 whole | out and back, two to five walkers, on a box, in a field, at a momentum, on a class: at most `6.3e-15` from the start | `3.4e-13` to `7.0e-12` |
 | G12 refusals | the eight refusals at 25 calls, 14 calls that are allowed, 6 runs: 0 went wrong, no memory was made by a refused call, and a crew beside them kept every byte | 0 |
-| G13 cost | owed: a beat of three walkers on the class of side 8, four workers, on a quiet machine | 700 ms |
+| G13 cost | a beat of three walkers on the class of side 8, four workers, on a machine with nothing else of the session's running: `533` ms, the median of five processes (`533, 480, 434, 832, 546`); read again, `448` ms. On one worker `1,723` ms | 700 ms |
 | G14 words | 32 words, their pairs and the three frames, 6,361 rows against the table that the gate forms from the bits: 0 differ | 0 |
 
 The referee has ten tests of its own, `cargo test --release -p holon-kernel-ref --test crew_ref`, 10 of 10. In a browser

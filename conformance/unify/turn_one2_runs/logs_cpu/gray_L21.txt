@@ -1,0 +1,5 @@
+G-RAY box 21: 432 of 432 modes within b_R (min |v| 0.1174, b_R at most 4.841e-13; largest 1 - |overlap| 4.441e-16)
+G-EMBED box 21: 432 of 432 modes within 2 b_R + 16 ulp (largest 4.441e-16)
+P-RAY (copy J+1's spinor for copy J): G-RAY passes at 0 of 108: CONVICTED
+P-EMBED (conj(x_k)): G-EMBED passes at 0 of 108: CONVICTED
+G-RAY, G-EMBED box 21 GREEN; P-RAY, P-EMBED CONVICTED

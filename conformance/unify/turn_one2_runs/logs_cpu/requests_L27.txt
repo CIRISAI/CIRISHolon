@@ -1,0 +1,4 @@
+br3ref mirror: tag XO1, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag XOs, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag XF1, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag XFs, L 27, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped

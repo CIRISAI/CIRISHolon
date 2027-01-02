@@ -1,0 +1,8 @@
+mr1_run: 648 of 648 records answered
+lane L21 XO1: 648 requests, elapsed 317.2 s at 4 threads
+mr1_run: 648 of 648 records answered
+lane L21 XOs: 648 requests, elapsed 345.3 s at 4 threads
+mr1_run: 648 of 648 records answered
+lane L21 XF1: 648 requests, elapsed 344.0 s at 4 threads
+mr1_run: 648 of 648 records answered
+lane L21 XFs: 648 requests, elapsed 282.1 s at 4 threads

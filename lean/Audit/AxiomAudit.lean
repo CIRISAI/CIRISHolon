@@ -1912,6 +1912,16 @@ assert_no_sorry CIRISHolon.ExcessSum.two_directions
 assert_standard_axioms CIRISHolon.ExcessSum.two_directions
 assert_no_sorry CIRISHolon.ExcessSum.ceiling
 assert_standard_axioms CIRISHolon.ExcessSum.ceiling
+assert_no_sorry CIRISHolon.ExcessSum.shared_nothing
+assert_standard_axioms CIRISHolon.ExcessSum.shared_nothing
+assert_no_sorry CIRISHolon.ExcessSum.steady_read_shared
+assert_standard_axioms CIRISHolon.ExcessSum.steady_read_shared
+assert_no_sorry CIRISHolon.ExcessSum.no_change_no_matter_shared
+assert_standard_axioms CIRISHolon.ExcessSum.no_change_no_matter_shared
+assert_no_sorry CIRISHolon.ExcessSum.gap_step_shared
+assert_standard_axioms CIRISHolon.ExcessSum.gap_step_shared
+assert_no_sorry CIRISHolon.ExcessSum.higgs_is_net
+assert_standard_axioms CIRISHolon.ExcessSum.higgs_is_net
 
 -- ReadCharge: a reader no balanced set turns reads each word by its charge (conformance/unify/READ_CHARGE_NOTE.md)
 assert_no_sorry CIRISHolon.ReadCharge.load_of_angles

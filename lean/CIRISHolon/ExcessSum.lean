@@ -22,6 +22,11 @@ one direction among any number of them. The three-family run stands on it (campa
    kept, the sign is the same for every share (`two_directions`).
 5. THE CEILING. With what is there at most `c` and what lasts at most one, the read's part is at most `c / 2`, for
    any number of directions, any row of the read and any washing (`ceiling`).
+6. WHAT THE TWO SHARE. The heavy states feed both sectors and take back from both. With their count kept beside the
+   two (`runWith`), 1 and 3 stand as they are (`steady_read_shared`, `no_change_no_matter_shared`, `gap_step_shared`).
+7. THE HIGGS GOES WITH THE NET. Every reaction that changes the net of the leptons by one changes the net of the
+   Higgs by one, and no read does. So with nothing else touching the Higgs its net is the leptons' net at every frame
+   (`higgs_is_net`).
 
 ## WHAT THIS DOES NOT GIVE
 
@@ -128,6 +133,81 @@ theorem gap_step (s : ℕ → Y) (F G R : ℕ → Y →+ Y) (y0 : Y) (n : ℕ) :
   abel
 
 end Linear
+
+section Shared
+
+variable {Y B : Type*}
+
+/-- The two sectors in one bath, with what they share: the counts of the heavy
+    states, which feed both and take back from both. `c` is the law of the
+    shared part, `e` one sector's law with the shared part and the other
+    sector beside it. -/
+def runWith (c : ℕ → B → Y → Y → B) (e : ℕ → B → Y → Y → Y) (R : ℕ → Y → Y) (b0 : B) (y0 : Y) :
+    ℕ → B × Y × Y
+  | 0 => (b0, y0, y0)
+  | n + 1 =>
+    (c n (runWith c e R b0 y0 n).1 (runWith c e R b0 y0 n).2.1 (R n (runWith c e R b0 y0 n).2.2),
+      R n (e n (runWith c e R b0 y0 n).1 (runWith c e R b0 y0 n).2.1
+        (R n (runWith c e R b0 y0 n).2.2)),
+      e n (runWith c e R b0 y0 n).1 (R n (runWith c e R b0 y0 n).2.2)
+        (runWith c e R b0 y0 n).2.1)
+
+/-- With a shared part that stays at nothing this is `run`. -/
+theorem shared_nothing (e : ℕ → Y → Y → Y) (R : ℕ → Y → Y) (y0 : Y) (n : ℕ) :
+    (runWith (fun _ _ _ _ => ()) (fun n _ a b => e n a b) R () y0 n).2 = run e R y0 n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [runWith, run, ← ih]
+
+/-- A read that does not change leaves the matter the antimatter read once more,
+    also when the two feed on one count and give back to it. -/
+theorem steady_read_shared (c : ℕ → B → Y → Y → B) (e : ℕ → B → Y → Y → Y) (R : Y → Y) (b0 : B)
+    (y0 : Y) (h0 : R y0 = y0) (n : ℕ) :
+    (runWith c e (fun _ => R) b0 y0 n).2.1 = R (runWith c e (fun _ => R) b0 y0 n).2.2 := by
+  induction n with
+  | zero => exact h0.symm
+  | succ n ih => simp only [runWith, ← ih]
+
+/-- **No change, no matter, with the heavy states' count kept.** -/
+theorem no_change_no_matter_shared {Z : Type*} (c : ℕ → B → Y → Y → B) (e : ℕ → B → Y → Y → Y)
+    (R : Y → Y) (b0 : B) (y0 : Y) (tr : Y → Z) (h0 : R y0 = y0) (htr : ∀ y, tr (R y) = tr y)
+    (n : ℕ) :
+    tr (runWith c e (fun _ => R) b0 y0 n).2.1 = tr (runWith c e (fun _ => R) b0 y0 n).2.2 := by
+  rw [steady_read_shared c e R b0 y0 h0 n, htr]
+
+/-- The excess frame by frame with a shared part. What the shared part gives is
+    the same for both sectors, so it is not in the gap; it stands in what is
+    there, which the change of the read acts on. -/
+theorem gap_step_shared {Y : Type*} [AddCommGroup Y] (c : ℕ → B → Y → Y → B) (s : ℕ → B → Y)
+    (F G R : ℕ → Y →+ Y) (b0 : B) (y0 : Y) (n : ℕ) :
+    let w := runWith c (fun n b x y => s n b + F n x + G n y) (fun n => R n) b0 y0
+    (w (n + 1)).2.1 - R (n + 1) (w (n + 1)).2.2 =
+      R n ((F n - G n) ((w n).2.1 - R n (w n).2.2)) + (R n - R (n + 1)) (w (n + 1)).2.2 := by
+  simp only [runWith, AddMonoidHom.sub_apply, map_add, map_sub]
+  abel
+
+/-- **The Higgs' net is the leptons' net.** A sector holds its leptons and its
+    Higgs. If each travel changes the net of the one by as much as the net of
+    the other, and a read changes neither count, the two nets are one at every
+    frame. -/
+theorem higgs_is_net {M Z : Type*} [AddCommGroup Z] (tr : M → Z)
+    (c : ℕ → B → M × Z → M × Z → B) (e : ℕ → B → M × Z → M × Z → M × Z) (R : ℕ → M → M)
+    (b0 : B) (y0 : M × Z) (htr : ∀ n x, tr (R n x) = tr x)
+    (he : ∀ n b x y, tr (e n b x y).1 - tr (e n b y x).1 - (tr x.1 - tr y.1) =
+      (e n b x y).2 - (e n b y x).2 - (x.2 - y.2)) (n : ℕ) :
+    let w := runWith c e (fun n x => (R n x.1, x.2)) b0 y0 n
+    w.2.1.2 - w.2.2.2 = tr w.2.1.1 - tr w.2.2.1 := by
+  induction n with
+  | zero => simp only [runWith, sub_self]
+  | succ n ih =>
+    simp only [runWith, htr] at ih ⊢
+    generalize runWith c e (fun n x => (R n x.1, x.2)) b0 y0 n = w at ih ⊢
+    have h := he n w.1 w.2.1 (R n w.2.2.1, w.2.2.2)
+    simp only [htr] at h
+    rw [ih] at h
+    exact (sub_left_injective h).symm
+
+end Shared
 
 section Three
 
@@ -271,6 +351,23 @@ theorem gap_step_planted {Y : Type*} [AddCommGroup Y] (s : ℕ → Y) (F G R : �
     gap (fun n a b => s n + F n a + G n b) R y0 (n + 1) =
       R n ((F n - G n) (gap (fun n a b => s n + F n a + G n b) R y0 n)) := by
   with_reducible exact gap_step s F G R y0 n
+-/
+
+/- PLANTED FALSE (must fail): with a shared part the gap is carried on and nothing is added.
+theorem gap_step_shared_planted {Y B : Type*} [AddCommGroup Y] (c : ℕ → B → Y → Y → B) (s : ℕ → B → Y)
+    (F G R : ℕ → Y →+ Y) (b0 : B) (y0 : Y) (n : ℕ) :
+    let w := runWith c (fun n b x y => s n b + F n x + G n y) (fun n => R n) b0 y0
+    (w (n + 1)).2.1 - R (n + 1) (w (n + 1)).2.2 = R n ((F n - G n) ((w n).2.1 - R n (w n).2.2)) := by
+  with_reducible exact gap_step_shared c s F G R b0 y0 n
+-/
+
+/- PLANTED FALSE (must fail): the Higgs' net is the leptons' net whatever the travel does.
+theorem higgs_is_net_planted {B M Z : Type*} [AddCommGroup Z] (tr : M → Z)
+    (c : ℕ → B → M × Z → M × Z → B) (e : ℕ → B → M × Z → M × Z → M × Z) (R : ℕ → M → M)
+    (b0 : B) (y0 : M × Z) (htr : ∀ n x, tr (R n x) = tr x) (n : ℕ) :
+    let w := runWith c e (fun n x => (R n x.1, x.2)) b0 y0 n
+    w.2.1.2 - w.2.2.2 = tr w.2.1.1 - tr w.2.2.1 := by
+  with_reducible exact higgs_is_net tr c e R b0 y0 htr (fun _ _ _ _ => rfl) n
 -/
 
 /- PLANTED FALSE (must fail): the sign law without the mean of what is there.

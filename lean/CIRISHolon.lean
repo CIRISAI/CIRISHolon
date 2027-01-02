@@ -258,6 +258,7 @@ import CIRISHolon.CrewBeat
 import CIRISHolon.CrewCPT
 import CIRISHolon.CrewSectors
 import CIRISHolon.CrewCharge
+import CIRISHolon.ReadWhole
 import CIRISHolon.CrewReader
 import CIRISHolon.CrewRest
 import CIRISHolon.CrewSignal

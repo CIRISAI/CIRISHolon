@@ -1948,6 +1948,38 @@ assert_standard_axioms CIRISHolon.CrewCurrent.beatCurrent_reach
 assert_no_sorry CIRISHolon.CrewCurrent.record_local_law
 assert_standard_axioms CIRISHolon.CrewCurrent.record_local_law
 
+-- ReadWhole: silence of the read is one reader whose angle is the charge; the meeting is the read's own; the site's whole
+assert_no_sorry CIRISHolon.ReadWhole.blind_iff_linear
+assert_standard_axioms CIRISHolon.ReadWhole.blind_iff_linear
+assert_no_sorry CIRISHolon.ReadWhole.blind_one_charge
+assert_standard_axioms CIRISHolon.ReadWhole.blind_one_charge
+assert_no_sorry CIRISHolon.ReadWhole.readSilent_iff_blind
+assert_standard_axioms CIRISHolon.ReadWhole.readSilent_iff_blind
+assert_no_sorry CIRISHolon.ReadWhole.read_form
+assert_standard_axioms CIRISHolon.ReadWhole.read_form
+assert_no_sorry CIRISHolon.ReadWhole.shared_reader_form
+assert_standard_axioms CIRISHolon.ReadWhole.shared_reader_form
+assert_no_sorry CIRISHolon.ReadWhole.one_reader
+assert_standard_axioms CIRISHolon.ReadWhole.one_reader
+assert_no_sorry CIRISHolon.ReadWhole.own_reader_turned
+assert_standard_axioms CIRISHolon.ReadWhole.own_reader_turned
+assert_no_sorry CIRISHolon.ReadWhole.own_readers_read_nothing
+assert_standard_axioms CIRISHolon.ReadWhole.own_readers_read_nothing
+assert_no_sorry CIRISHolon.ReadWhole.meeting_forced
+assert_standard_axioms CIRISHolon.ReadWhole.meeting_forced
+assert_no_sorry CIRISHolon.ReadWhole.record_number
+assert_standard_axioms CIRISHolon.ReadWhole.record_number
+assert_no_sorry CIRISHolon.ReadWhole.site_whole
+assert_standard_axioms CIRISHolon.ReadWhole.site_whole
+assert_no_sorry CIRISHolon.ReadWhole.part_adds_nothing
+assert_standard_axioms CIRISHolon.ReadWhole.part_adds_nothing
+assert_no_sorry CIRISHolon.ReadWhole.sixteen_one_reader
+assert_standard_axioms CIRISHolon.ReadWhole.sixteen_one_reader
+assert_no_sorry CIRISHolon.ReadWhole.sixteen_read_form
+assert_standard_axioms CIRISHolon.ReadWhole.sixteen_read_form
+assert_no_sorry CIRISHolon.ReadWhole.sixteen_own_readers
+assert_standard_axioms CIRISHolon.ReadWhole.sixteen_own_readers
+
 -- CrewContact: the record's contact is the ruled meeting, at one strength for each kind, at one place and along the walk
 assert_no_sorry CIRISHolon.CrewContact.lines_add
 assert_standard_axioms CIRISHolon.CrewContact.lines_add

@@ -1,0 +1,5 @@
+second read box 15: 4 of 4 tables equal on their canonical digests
+second read box 21: 4 of 4 tables equal on their canonical digests
+second read box 27: 4 of 4 tables equal on their canonical digests
+P-SECOND differs
+G-SECOND GREEN; P-SECOND CONVICTED

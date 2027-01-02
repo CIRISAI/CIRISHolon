@@ -154,5 +154,28 @@ line('M3', eq(t['electron, electron'], ONE), "strengths in units of the read's o
 
 line('M4', eq(sum(q.map((x) => mul(x, x))), Q(16, 3)), "the squares of the sixteen's read angles add up to 16/3 of the electron's");
 
+// a balanced part, in a sign string in which it adds up to nothing, beside other walkers and the reader:
+// the others' turn is what it is with the part absent; the part keeps one number of its own, minus half its squares
+let allG = true, nG = 0, planted = false;
+const pool = [Q(2, 3), Q(2, 3), Q(-1, 3), Q(-1), Q(1), Q(1, 3), Q(-2, 3)];
+for (let nb = 2; nb <= 4; nb++) for (const bi of comb(pool.length, nb)) {
+  const B = bi.map((i) => pool[i]);
+  for (let sb = 0; sb < 1 << nb; sb++) {
+    const eb = B.map((_, j) => Q((sb >> j) & 1 ? -1 : 1));
+    const bal = isZ(sum(B.map((x, j) => mul(x, eb[j]))));
+    for (const other of [[Q(1)], [Q(-1, 3)], [Q(2, 3), Q(-1)]]) for (let so = 0; so < 1 << other.length; so++) for (const m of [1, -1]) {
+      const eo = other.map((_, j) => Q((so >> j) & 1 ? -1 : 1));
+      const withB = add(pairs(B.concat(other), eb.concat(eo)), mul(Q(m), add(sum(B.map((x, j) => mul(x, eb[j]))), sum(other.map((x, j) => mul(x, eo[j]))))));
+      const without = add(pairs(other, eo), mul(Q(m), sum(other.map((x, j) => mul(x, eo[j])))));
+      const own = div(sub(ZERO, sum(B.map((x) => mul(x, x)))), Q(2));
+      const same = eq(sub(withB, without), own);
+      if (bal) { allG &&= same; nG++; } else if (!same) planted = true;
+    }
+  }
+}
+line('M5', allG && nG > 0, `${nG} cases of a part that adds up to nothing on a site, in its sign string: the other walkers and the ` +
+  "reader turn as with the part absent, and the part keeps minus half the sum of its own squares");
+plant('P6 a part that does not add up to nothing', planted, 'the others turn by more');
+
 console.log(ok ? 'ALL PASS' : 'NOT ALL PASS');
 process.exit(ok ? 0 : 1);

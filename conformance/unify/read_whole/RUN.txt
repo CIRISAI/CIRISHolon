@@ -16,4 +16,6 @@ PASS  M2: a walker beside the complete sixteen is turned by nothing
 SEEN  plant P5 strength as the sum of the two charges: the complete sixteen turn a unit walker beside them, by 16
 PASS  M3: strengths in units of the read's own turn: electron, electron 1; up, up 4/9; down, down 1/9; up, down -2/9; electron, up -2/3; electron, positron -1
 PASS  M4: the squares of the sixteen's read angles add up to 16/3 of the electron's
+PASS  M5: 1472 cases of a part that adds up to nothing on a site, in its sign string: the other walkers and the reader turn as with the part absent, and the part keeps minus half the sum of its own squares
+SEEN  plant P6 a part that does not add up to nothing: the others turn by more
 ALL PASS

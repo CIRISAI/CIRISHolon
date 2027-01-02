@@ -30,4 +30,5 @@ its build is as written. The record's contact kernels hold the rule's form at ot
 
 ## What is owed
 
-READ-WHOLE-1, on brief 52's host, staked before any number (`READ_WHOLE_NOTE.md`, "The run").
+A run that reads the rule against a measured value, as `A9B_RULING_2027-01-01.md` left it. Brief 52's gate "silent"
+(`READ_WHOLE_NOTE.md`, "The gate") tests that a host's tables are this rule.

@@ -2,7 +2,7 @@
 
 witness: `CIRISHolon.ReadWhole.one_reader`, `meeting_forced`, `site_whole` (`lean/CIRISHolon/ReadWhole.lean`). Spine:
 `CrewCharge.silent_iff_form`, `CrewMeet.crewRuleOn`, `Locks.sixteen_balanced`. Ruling:
-`READ_WHOLE_RULING_2027-01-02.md`. A derivation with exact checks (`read_whole/check.mjs`, `read_whole/RUN.txt`, five
+`READ_WHOLE_RULING_2027-01-02.md`. A derivation with exact checks (`read_whole/check.mjs`, `read_whole/RUN.txt`, six
 planted faults seen): no stake and no kernel run. It changes no root document.
 
 ## The finding
@@ -63,8 +63,10 @@ Each is arithmetic on 1 to 5, with the sixteen's charges as `Locks.sixteen` has 
   so the electron's `-1` and the positron's `+1` are one read. The sign of a meeting is not the mark's.
 - **The reader does not tell a proton from a positron.** Two ups and a down on a site, alike along the line, turn it
   by `2/3 + 2/3 - 1/3 = 1`. A whole charge is what a closed group of three shows the reader, and the thirds are inside.
-- **Nothing reads a hydrogen atom on one site.** Two ups, a down and an electron add up to nothing: they turn no
-  reader and no fifth walker. Two of them a cell apart are read.
+- **Nothing reads a hydrogen atom on one site, alike along the line.** Two ups, a down and an electron with one sign
+  along the line add up to nothing: they turn no reader and no fifth walker, and what they keep is one number of their
+  own, minus half the sum of their squares (`RUN.txt` M5). In a sign string where they do not add up to nothing they
+  are read by what is left. A hop moves each by its own spin, so the statement is of one call on one site.
 - **The two neutral words are read by nothing and meet nothing.** Their walk is the free walk with no read in it, at
   every strength. Their mass is not the read's leak; on the record it is the seesaw's (`NeutrinoSeesaw.lean`).
 - **The sixteen's reads add up to `16/3`.** The squares of the sixteen's read angles sum to `16/3` of the electron's,
@@ -73,16 +75,20 @@ Each is arithmetic on 1 to 5, with the sixteen's charges as `Locks.sixteen` has 
   words share a reader". Both are paid. The record's contact kernels hold the rule's form at `π/16`, `-π/32`, `-π/8`
   and `-π/2` (`CrewContact.record_constants`); the rule's own number is `π/60`, and their reads at it are A14's run.
 
-## The run
+## The gate, and the run that stays owed
 
 Every strength on record is one word's, at `κ = θ`. The table above is read by no run yet.
 
-**READ-WHOLE-1**, on brief 52's host, staked before any number. Three walkers of words whose charges add up to
-nothing on one site, and a fourth apart. The rule gives the fourth walker's record and the reader's bit bit for bit
-what they are with the three absent. A reader for each word, one strength for every pair, or the strength as the sum
-of the two charges each leave a difference at first order in `θ`. The same run with a set balanced in the charge and
-not in the five signs (an electron and a positron, against an electron, an up and two downs) tells one read charge
-from five.
+**A gate for brief 52, proposed as its G14, "silent".** One call of the rule on one site: a set of walkers in a sign
+string in which its charges add up to nothing, beside one or two other walkers. Green iff the other walkers' lanes
+and the reader's mark hold, double for double, what they hold with the set absent, times the set's one number.
+Planted fault: a reader for each word; one strength for every pair; the strength as the sum of the two charges; a
+set that does not add up to nothing. It tests that the host's tables are this rule. It is a theorem of the rule
+(`site_whole`, `part_adds_nothing`), so it reads nothing about the walk.
+
+**Owed, as the ruling of 2027-01-01 left it:** a run that reads the rule against a measured value. Over a beat the
+hops take a balanced set apart by its spins, so no beat-long silence is claimed, and this table against another is
+told apart only by a number the walk is measured at. A14's reads at the ruled table are the first of those.
 
 ## For the research lead's word
 
@@ -90,9 +96,10 @@ Text that would change, none of it applied:
 
 - `state/2027-01-02/README.md`, "What waits on the research lead's word": items 2 and 3 are answered.
 - `GANTT.md`, the proposed A14 row (`drafts/PROPOSED_TEXT_ALL.md`): its "Owed" loses the strength and the reader, and
-  gains READ-WHOLE-1.
+  gains the run against a measured value.
 - `CAMPAIGNS.md`, 153: "Owed: the meeting's strength and its charge dependence" is paid.
-- `drafts/CREW.md`, section 3, item 3: "One reader for all or one for each word is a choice" becomes one reader.
+- `drafts/CREW.md`, section 3, item 3: "One reader for all or one for each word is a choice" becomes one reader; its
+  section 5 gains G14.
 - `PRIOR_ART.md`: one entry, below.
 
 ## On the correspondence
@@ -108,7 +115,8 @@ modes and do not enter.
 `conformance/unify/read_whole/run.sh` prints `RUN.txt`, in rationals of whole numbers throughout: the sixteen's
 charges against `Locks.sixteen`; findings 1 to 6; all 65,536 reader sets solved from the balanced sets themselves; the
 sum `16/3`. Planted faults seen: one angle for every word, the angle as the charge squared, a reader for each word, a
-reader for quarks and one for leptons, the strength as the sum of the two charges.
+reader for quarks and one for leptons, the strength as the sum of the two charges, a part that does not add up to
+nothing.
 
 `lean/CIRISHolon/ReadWhole.lean`, on Lean 4.37.1 with the pinned Mathlib: 15 theorems, no error and no warning, three
 planted false forms refused (the angle with no word of the readers, the strength as the sum of the two charges, the

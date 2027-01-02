@@ -120,7 +120,7 @@ const meetingOf = ({ reads: { length: n }, meets }, k, l) => meets[k * n - (k * 
 const COUNTERS = 0xa00000; // two words the workers wait on
 const SCRATCH = 0xa01000;  // a worker's scratch, 1,024 bytes each
 const TABLES = 0xa04000;   // the rule's blocks, then the links' tables; the groups and the two states follow
-const PAGE = 65536, LEAST_PAGES = 160, MOST_PAGES = 49152; // the kernel takes a memory of 10 MiB up to 3 GiB
+const PAGE = 65536, MOST_PAGES = 49152; // the kernel takes 160 pages, which end below the tables, up to 3 GiB
 const MOST_WORKERS = (TABLES - SCRATCH) / 1024;
 
 const INDEX = 1024; // an index is 256 words: word b is the address of the record of byte b
@@ -225,8 +225,7 @@ export async function makeCrew({
   if (field && relative) throw new Refusal('field', 'a field needs the place of every walker');
 
   const laws = [law ?? lawOfWords(words)].flat();
-  const lists = (typeof marks?.[0] === 'object' ? [...marks] : [marks ?? Array(N).fill(0)])
-    .map((list) => Array.from(list, (mark) => (mark ? 1 : 0)));
+  const lists = typeof marks?.[0] === 'object' ? marks : [marks ?? Array(N).fill(0)];
   if (![1, 3, 15].includes(laws.length)) throw new Refusal('count', `one law, three or fifteen, not ${laws.length}`);
   if (![1, 15].includes(lists.length)) throw new Refusal('count', `one list of marks or fifteen, not ${lists.length}`);
   if (laws.some((l) => l.reads.length !== N || l.meets.length !== (N * (N - 1)) / 2) || lists.some((list) => list.length !== N)) {
@@ -247,7 +246,7 @@ export async function makeCrew({
   const groups = upTo64(TABLES + blocks.length * blockBytes(N) + linkBytes);
   const groupsEnd = groups + 4 * count * (passes + N * runs);
   const states = upTo64(groupsEnd);
-  const pages = Math.max(LEAST_PAGES, Math.ceil((states + 2 * size) / PAGE));
+  const pages = Math.ceil((states + 2 * size) / PAGE);
   if (!(pages <= MOST_PAGES)) throw new Refusal('size', 'the two states and their tables do not fit in 3 GiB');
   if (!(Number.isInteger(workers) && workers >= 1 && workers <= MOST_WORKERS)) {
     throw new RangeError(`one to ${MOST_WORKERS} workers`);

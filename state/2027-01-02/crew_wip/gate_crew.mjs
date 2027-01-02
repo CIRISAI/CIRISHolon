@@ -152,6 +152,17 @@ const CROSSED = overHops(15, ({ size }) => size);
 
 // ---- G1: the bits ------------------------------------------------------------------------------------------------------
 
+// Where part 4 puts a crew of N walkers on V places each, by the gate's own count: the tables of so many blocks and runs of links,
+// the groups, the two states, and the pages that hold them all.
+function layoutOf({ N, V, held = N, blocks = 1, field = false }) { // held: how many of the walkers have a place of their own
+  const to64 = (x) => x + ((64 - (x % 64)) % 64), d = 2 ** N, runs = field ? Math.ceil(V / 255) : 0, places = V ** held;
+  const record = (n) => 16 + d * 2 ** n * 32, sets = range(d).slice(1).map((byte) => [...byte.toString(2)].filter((bit) => bit === '1').length);
+  const block = 2048 + 2 * sets.reduce((sum, n) => sum + record(n), 0), links = 15 * N * (2048 * runs + (field ? 2 * V * record(1) : 0));
+  const from = 0xa04000, to = from + blocks * block + links, groups = to64(to);
+  const words = places * ((N > 4 ? 2 : 1) + N * runs), states = to64(groups + 4 * words);
+  return { from, to, groups, groupsEnd: groups + 4 * words, states, pages: Math.ceil((states + 2 * places * d * 16) / 65536) };
+}
+
 // The walkers of each script and whether it has links: how many digests it has to have.
 const SCRIPTS = { S1: [1], S2: [2, true], S3: [2], S4: [3], S5: [3], S6: [4], S7: [5], S8: [6], S9: [2] };
 
@@ -180,14 +191,58 @@ async function bits({ quick }) {
         const most = Math.max(pinned[key].length, mine?.[key].length ?? 0);
         for (const i of range(most)) same(`${at}.${key}[${i}]`, mine?.[key][i], pinned[key][i]);
       }
+      if (workers === 1 || (quick && apart.length)) continue;
+      // The pins are read after every operation, when all workers have come. In a whole beat they wait for each other.
+      const crew = await host.makeCrew({ ...script.crew, workers });
+      host.fillFrom(script.seed, crew.state);
+      for (const back of [false, true]) {
+        await crew.beat({ back });
+        same(`${at}, a beat in one run ${back ? 'back' : 'out'}`, sha(crew.state), pinned[back ? 'back' : 'out'].at(-1));
+      }
+      await crew.close();
     }
   }
+  // No pin holds an address: four crews' stand where part 4 puts them. And a crew without marks has the tables of marks that are 0.
+  const electrons = (N) => Array(N).fill(host.WORDS.electron), still = () => [1, 0, 0, 0, 0, 0, 1, 0];
+  const turned = range(15).map((hop) => [0, 0, hop === 7 ? 1 : 0]); // two blocks, which end on a multiple of 64 as they are
+  let stand = 0;
+  for (const [name, what, by] of [
+    ['one walker on side 7 in a field', { words: electrons(1), side: 7, field: still }, { N: 1, V: 343, field: true }],
+    ['two walkers on side 3 in a field', { words: [host.WORDS.up[0], host.WORDS.up[1]], side: 3, field: still }, { N: 2, V: 27, blocks: 3, field: true }],
+    ['three walkers on relative places', { words: electrons(3), side: 3, relative: [0, 0, 0], marks: turned }, { N: 3, V: 27, held: 2, blocks: 2 }],
+    ['five walkers on a class', { words: electrons(5), side: 4, parityClass: true }, { N: 5, V: 8 }],
+  ]) {
+    if (quick && apart.length) continue;
+    const crew = await host.makeCrew(what), formed = layoutOf(by), { tables, groups, state, memory } = crew;
+    const addresses = [...tables, ...groups, state.byteOffset, memory.buffer.byteLength];
+    [formed.from, formed.to, formed.groups, formed.groupsEnd, formed.states, 65536 * formed.pages].forEach((address, i) => {
+      stand++;
+      if (addresses[i] !== address) apart.push(`address ${i + 1} of ${name}`);
+    });
+  }
+  // Six walkers on one place fill a worker's scratch to its last byte. Nothing is written between the parts of the memory.
+  if (!(quick && apart.length)) {
+    const crew = await host.makeCrew({ words: electrons(6), side: 2, parityClass: true, workers: 4 }), states = crew.state.byteOffset;
+    crew.state.set(startOf(crew.state.length / 2, 1));
+    await crew.beat();
+    for (const [from, to] of [[0xa00008, 0xa01000], [0xa02000, 0xa04000], [crew.tables[1], crew.groups[0]], [crew.groups[1], states]]) {
+      if (new Uint8Array(crew.memory.buffer, from, to - from).some((byte) => byte !== 0)) apart.push(`a byte between ${from} and ${to}`);
+    }
+    await crew.close();
+  }
+  const tablesOf = async (more) => {
+    const crew = await host.makeCrew({ words: electrons(2), side: 2, ...more });
+    return sha(new Uint8Array(crew.memory.buffer, crew.tables[0], crew.tables[1] - crew.tables[0]));
+  };
+  if (!(quick && apart.length)) same('the tables without marks', await tablesOf({}), await tablesOf({ marks: [0, 0] }));
+
   const count = pins.scripts.reduce((sum, { out, back }) => sum + 3 + out.length + back.length, 0);
   const named = Object.values(SCRIPTS).reduce((sum, [N, links]) => sum + 3 + 30 * (N < 5 ? N + (links ? N : 0) + 1 : 1), 0);
   const whole = count === named && Object.keys(SCRIPTS).every((name) => pins.scripts.some((script) => script.name === name));
   return {
     ok: whole && !apart.length,
-    read: `${read} digests, ${count} of them the nine scripts' (${named} are named), S2 and S4 on one, two and four workers`,
+    read: `${read} digests, ${count} of them the nine scripts' (${named} are named), S2 and S4 on one, two and four workers, an operation `
+      + `a run and a beat a run; ${stand} addresses of four crews, and the bytes between the parts of a fifth`,
     number: `${apart.length} differ${apart.length ? `, the first ${apart[0]}` : ''}`,
     bar: 0,
   };
@@ -214,9 +269,9 @@ async function besideSecond(N, kind) {
   const lists = fifteenLists ? range(15).map(() => names.map(() => (next() < 0 ? 0 : 1))) : [marks];
   const bar = U * (hostRounds(N) + secondRounds(N) + (laws ? 0 : turnsApart(N)));
 
-  const crew = await host.makeCrew({
-    words: wordsOf(names), side, marks: fifteenLists ? lists : marks, ...(laws && { law: laws.length > 1 ? laws : laws[0] }),
-  });
+  // a crew of words, or of a law alone, which has as many walkers as it has reads
+  const rules = laws ? { law: laws.length > 1 ? laws : laws[0] } : { words: wordsOf(names) };
+  const crew = await host.makeCrew({ ...rules, side, marks: fifteenLists ? lists : marks });
   const walk = new second.Walk(N, side), start = startOf(walk.re.length, 7 * N);
   crew.state.set(start);
   load(walk, start);
@@ -1015,13 +1070,13 @@ async function whole() {
 
 async function refusals() {
   // The maker of memories is replaced by one that keeps what it is asked for and makes none, so an edge of 3 GiB costs nothing.
-  const Memory = WebAssembly.Memory, MOST = 49152; // pages
+  const Memory = WebAssembly.Memory;
   class Asked extends Error {}
   const answerTo = async (makeCrew, what) => {
     let pages = 0;
-    WebAssembly.Memory = function ({ maximum }) { pages = maximum; throw new Asked(); };
+    WebAssembly.Memory = function ({ initial, maximum }) { pages = initial === maximum ? initial : NaN; throw new Asked(); };
     try { await makeCrew(what); return 'no answer'; } catch (error) {
-      if (error instanceof Asked) return pages <= MOST ? 'a memory' : `a memory of ${pages} pages`;
+      if (error instanceof Asked) return `${pages} pages`;
       return error.name === 'Refusal' && !pages ? error.what : `${error.name}: ${error.message}`;
     } finally { WebAssembly.Memory = Memory; }
   };
@@ -1052,17 +1107,26 @@ async function refusals() {
     ['field', crewOf(2, { relative: [0, 0, 0], field: still })],
     ...[2, 5, 14, 16].map((n) => ['count', crewOf(2, { law: laws(n) })]),
     ...[3, 14, 16].map((n) => ['count', crewOf(2, { marks: lists(n) })]),
-    ['count', crewOf(3, { law: law() })], ['count', crewOf(2, { marks: [0, 1, 1] })], // a law or a list of another crew's size
+    // a law of another crew's size, by its reads, by its meetings and by both, and such a list
+    ...[{ reads: [[1, 0]] }, { meets: [] }].map((part) => ['count', crewOf(2, { law: { ...law(), ...part } })]),
+    ['count', crewOf(3, { law: law() })], ['count', crewOf(2, { marks: [0, 1, 1] })],
     ['turn', crewOf(2, { law: law(1, 3.4e-8) })], ['turn', crewOf(2, { law: [law(), law(), law(NaN, 0)] })],
     ['turn', crewOf(2, { law: [...laws(14), { ...law(), meets: [[0.6, 0.6]] }] })],
-    ['size', crewOf(1, { side: 362 })], ['size', crewOf(4, { side: 8, parityClass: true })],
+    ['size', crewOf(2, { side: 290, relative: [0, 0, 0] })], ['size', crewOf(4, { side: 8, parityClass: true })],
     ['RangeError: one to 12 workers', crewOf(2, { workers: 13 })], // beside the eight: the scratch ends where the tables start
   ];
-  const allowed = [
-    crewOf(1), crewOf(6, { side: 2 }), crewOf(6, { side: 2, parityClass: true }), crewOf(2, { parityClass: true, field: still }),
-    crewOf(2, { law: law() }), ...[1, 3, 15].map((n) => crewOf(2, { law: laws(n) })), ...[1, 15].map((n) => crewOf(2, { marks: lists(n) })),
-    crewOf(2, { law: law(1, 3.1e-8) }), crewOf(1, { side: 361 }), crewOf(3, { side: 12, parityClass: true }),
+  const allowed = [ // and the crew as the gate counts its pages
+    [crewOf(1), { N: 1, V: 64 }], [crewOf(6, { side: 2 }), { N: 6, V: 8 }], [crewOf(6, { side: 2, parityClass: true }), { N: 6, V: 1 }],
+    [crewOf(2, { parityClass: true, field: still }), { N: 2, V: 8, field: true }], [crewOf(2, { law: law() }), { N: 2, V: 64 }],
+    ...[1, 3, 15].map((n) => [crewOf(2, { law: laws(n) }), { N: 2, V: 64 }]),
+    ...[1, 15].map((n) => [crewOf(2, { marks: lists(n) }), { N: 2, V: 64 }]),
+    [crewOf(2, { law: law(1, 3.1e-8) }), { N: 2, V: 64 }], [crewOf(2, { workers: 12 }), { N: 2, V: 64 }],
+    [crewOf(3, { side: 12, parityClass: true }), { N: 3, V: 216 }],
+    [crewOf(1, { side: 361, law: range(15).map((i) => ({ reads: [turnOf(i)], meets: [] })) }), { N: 1, V: 361 ** 3, blocks: 15 }],
   ];
+  // The edge is 49,152 pages. The last of the allowed and two walkers on relative places of side 290 are the closest crews on its two
+  // sides: of all sides, all ways to hold them and all numbers of blocks, none stands between them.
+  const [under, over] = [layoutOf(allowed.at(-1)[1]).pages, layoutOf({ N: 2, V: 290 ** 3, held: 1 }).pages];
   const wrong = [];
   try {
     for (const [what, crew, makeCrew = host.makeCrew] of refused) {
@@ -1070,15 +1134,30 @@ async function refusals() {
       if (answer !== what) wrong.push(`${what}: ${answer}`);
       if (digest() !== before) wrong.push(`${what}: bytes changed`);
     }
-    for (const [i, crew] of allowed.entries()) {
+    for (const [i, [crew, by]] of allowed.entries()) {
       const answer = await answerTo(host.makeCrew, crew);
-      if (answer !== 'a memory') wrong.push(`allowed call ${i + 1}: ${answer}`);
+      if (answer !== `${layoutOf(by).pages} pages`) wrong.push(`allowed call ${i + 1}: ${answer}`);
     }
   } finally { rmSync(folder, { recursive: true }); }
+
+  // Beside the refusals: a crew takes one run at a time and none once it is closed, and a worker that fails ends the run and closes it.
+  const answers = [], ask = async (...runs) => {
+    for (const { reason } of await Promise.allSettled(runs)) answers.push(reason ? reason.message : 'it ran');
+  };
+  const two = crewOf(2, { workers: 2 }), crew = await host.makeCrew(two), failing = await host.makeCrew(two);
+  await ask(crew.beat(), crew.beat());
+  await crew.close();
+  await ask(crew.beat());
+  await ask(failing.run([{ kind: 'rule', hop: 0, pass: 2 ** 16, back: false }])); // groups a GiB away, past the end of the memory
+  await ask(failing.beat());
+  const due = ['it ran', 'the crew is running', 'the crew is closed', 'memory access out of bounds', 'the crew is closed'];
+  due.forEach((answer, i) => { if (answers[i] !== answer) wrong.push(`run ${i + 1}: ${answers[i]}`); });
+
   return {
-    ok: wrong.length === 0 && new Set(refused.map(([what]) => what)).size === 9,
-    read: `${refused.length} calls of the eight refusals and ${allowed.length} that are allowed; `
-      + 'at the edge of 3 GiB a walker on side 361 is allowed and on side 362 refused',
+    ok: wrong.length === 0 && new Set(refused.map(([what]) => what)).size === 9 && under <= 49152 && over > 49152,
+    read: `${refused.length} calls of the eight refusals and ${allowed.length} that are allowed, each with the pages it asks for; `
+      + `3 GiB is 49,152 pages, and the closest crews ask for ${many(under)} and ${many(over)}; and ${due.length} runs, `
+      + 'one at a time and none after a close or a failure',
     number: `${wrong.length} went wrong${wrong.length ? `, the first ${wrong[0]}`
       : '; no memory was made, and a crew beside them kept every byte'}`,
     bar: 0,

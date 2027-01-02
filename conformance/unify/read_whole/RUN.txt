@@ -1,0 +1,19 @@
+PASS  S0: the sixteen's charges are those of Locks.sixteen
+PASS  S1: the sixteen are balanced in the charge and in each of the five signs
+PASS  S2: balanced sets: 15 free counts for one charge, 11 for five signs
+PASS  R1: one reader for all, each word's angle its charge: no balanced set is read
+SEEN  plant P1 one angle for every word: a balanced set is read
+SEEN  plant P2 angle as the charge squared: a balanced set is read
+SEEN  plant P3 a reader for each word: a balanced set is read
+SEEN  plant P4 one reader for quarks, one for leptons: a balanced set is read
+PASS  R2a: the complete sixteen turn the one reader by nothing
+PASS  R2b: with a reader for each word the complete sixteen turn 14 readers, the 14 charged words'
+PASS  R3: of 65,536 sets of words, 4 can be a reader's own and read something: those holding all 14 charged words (the two neutral words in or out)
+PASS  R3c: 302 sets solved from the balanced sets: the silent tables on a set are the multiples of the charge when it holds every charged word, and none otherwise
+PASS  R4a: five signs: a reader's own set has one of the sizes [8, 10, 12, 16]; none is one word
+PASS  R4b: five signs: at most 2 readers can each read something and no word twice
+PASS  M1: walkers and the reader on a site: the reads and the pairs' meetings are half the square of the site's whole, less each one's own square
+PASS  M2: a walker beside the complete sixteen is turned by nothing
+SEEN  plant P5 strength as the sum of the two charges: the complete sixteen turn a unit walker beside them, by 16
+PASS  M3: strengths in units of the read's own turn: electron, electron 1; up, up 4/9; down, down 1/9; up, down -2/9; electron, up -2/3; electron, positron -1
+ALL PASS

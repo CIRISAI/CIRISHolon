@@ -84,6 +84,18 @@ const grows = (q, strength, L, N) => { const B = box([L, L, L]); let S = quiet(B
   const m = grows(Q, 1, 7, 3000);
   line(m < 100, `A5 from counts at random with no charge, side 7, 3,000 steps: the largest count stays under ${m.toFixed(1)} times the start's`);
 }
+// Counts on a wave with `half[a]` half turns a link on axis a and one turn in five along axis 2, no angle beside them.
+const alone = (half, c, N) => {
+  const B = box([2, 4, 5]), at = (i) => [i % 2, Math.floor(i / 2) % 4, Math.floor(i / 8)], S0 = { u: zero(B), E: zero(B) };
+  for (let i = 0; i < B.V; i++) { const p = at(i), v = (p[0] * half[0] + p[1] * half[1]) % 2 ? -1 : 1;
+    for (const a of AX) S0.E[a][i] = c[a] * v * Math.cos(2 * Math.PI * p[2] / 5); }
+  let S = S0, w = 0;
+  for (let n = 1; n <= N; n++) { S = frame(B, S, Q); const f = (n % 2 ? -1 : 1) * (1 - 2 * n);
+    w = Math.max(w, farF(S.E, S0.E.map((e1) => e1.map((v) => f * v))) / n); } return w; };
+{
+  const w = alone([1, 0], [0, 1, 0], 100);
+  line(w < 1e-12, `A6 half a turn a link on one axis and none on another: counts that stand alone are (-1)^n (1 - 2 n) times the start's, 100 steps: worst ${e(w)} a step`);
+}
 
 console.log('B. On waves');
 const K = (v) => [[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]];
@@ -104,7 +116,7 @@ const diag = (q, s) => AX.map((i) => AX.map((j) => (i === j ? 1 - 2 * q * s[i] :
     off = Math.max(off, Math.abs(1 - (1 - s[0]) * (1 - s[1]) * (1 - s[2]) - y - s[0] * s[1] * s[2] / 4));
   }
   line(w < 1e-13, `B1 both ways of light turn by w a step, sin^2(w/2) = S1 - S2 + (3/4) S3, 20,000 waves: worst ${e(w)}`);
-  line(hi <= 1 && lo >= 0.25, `B2 200,000 waves: sin^2(w/2) at most ${hi.toFixed(6)}, and at least ${lo.toFixed(6)} of S1, so only the still wave stands`);
+  line(hi <= 1 && lo >= 0.25, `B2 200,000 waves: sin^2(w/2) at most ${hi.toFixed(6)}, and at least ${lo.toFixed(6)} of S1, so nothing but the still wave stands`);
   line(off < 1e-15, `B3 the light the record writes in, sin^2(w/2) = S1 - S2 + S3, on links a cell long is this plus s1 s2 s3 / 4, one on every plane: worst ${e(off)}`);
 }
 {
@@ -135,6 +147,15 @@ const diag = (q, s) => AX.map((i) => AX.map((j) => (i === j ? 1 - 2 * q * s[i] :
   }
   line(w < 1e-4, `B6 on links half a cell long with two steps a frame, W^2 = l^2 - (l1^2 l2^2 + l1^2 l3^2 + l2^2 l3^2) / 48 at long waves: worst miss ${e(w)} of l^4`);
 }
+{
+  let w = 0;
+  for (let n = 0; n < 200000; n++) { // the length of (dw/dl_1, dw/dl_2, dw/dl_3)
+    const l = AX.map(() => rnd() * Math.PI), s = l.map((x) => Math.sin(x / 2) ** 2), y = law(Q, s), sw = 2 * Math.sqrt(y * (1 - y));
+    const d = AX.map((a) => { const [x, z] = AX.filter((b) => b !== a).map((b) => s[b]); return (1 - x - z + 0.75 * x * z) * Math.sin(l[a]); });
+    w = Math.max(w, Math.hypot(...d) / sw);
+  }
+  line(w <= 1 + 1e-12, `B7 the speed of light's waves in every direction, 200,000 waves: at most ${w.toFixed(6)} of a link a step`);
+}
 console.log('   sin^2(w/2) at the corners (1,0,0) (1,1,0) (1,1,1), times 4:');
 for (const q4 of [0, 1, 2]) console.log(`     q = ${q4}/4: ${[[1, 0, 0], [1, 1, 0], [1, 1, 1]].map((c) => 4 * law(q4 / 4, c)).join(' ')}`);
 
@@ -153,5 +174,6 @@ caught(grows(0.2, 1, 7, 3000) === Infinity, 'the neighbours read at 1/5 and not 
   const X = frame(B2, P, Q, Q, 0.9);
   caught(Math.abs(X.E[1][7] + 1) > 0.05, 'the same pulse at nine tenths of the strength: it does not go a whole link');
 }
+caught(alone([1, 1], [1, -1, 0], 100) > 0.5, 'even growth said of a wave with half a turn a link on two axes and some on the third: its counts do not grow so');
 console.log(red ? `${red} RED` : 'all green');
 process.exit(red ? 1 : 0);

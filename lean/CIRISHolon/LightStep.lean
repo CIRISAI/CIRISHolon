@@ -32,8 +32,11 @@ What is proved:
   `[-2, -1]` and the note's `C`, none is above this one at any wave; `site_law_C`: at `D = -1`, `C = 3/4`.
 * `alone_steady_iff`: links and squares read alone, `k S1`, are steady exactly for `k ≤ 1/3`.
 
-Not in this file: the step on a box of links, site by site (`light_step/check.mjs` runs it); that a
-site's read of its six links has the law of `site_law_le` with that `C`; that the walk takes the step.
+* `site_three_numbers`: any read a site makes of its links, alike on the two sides of each axis, turns
+  light's two ways by one number, the law of `site_law_le` with that `C`; `siteLaw4_eq`.
+
+Not in this file: the step on a box of links, site by site, with its front (`light_step/check.mjs` runs
+it); that the walk takes the step.
 -/
 import Mathlib
 
@@ -315,6 +318,57 @@ theorem alone_steady_iff (k : ℝ) (hk : 0 ≤ k) :
     nlinarith [h1.2, h2.2, h3.2, h1.1, h2.1, h3.1]
 
 end Law
+
+section Site
+
+variable {R : Type*} [CommRing R]
+
+/-- A site's read of its links, in a wave: one of itself, and of the links on axes `i` and `j` the
+weight `c i j` times the two waves' halves `g i * g j`. Here `g a` stands for `sin (l a / 2)`, with the
+links' places taken at their middles, so that the curl is `curl g` and `4` is taken out of the turn. -/
+def siteRead (g : Fin 3 → R) (c : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :=
+  fun i j => (if i = j then 1 else 0) + g i * g j * c i j
+
+/-- The step with that read, of links and of squares alike. -/
+def siteStep (g : Fin 3 → R) (c : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :=
+  (curl g)ᵀ * siteRead g c * curl g * siteRead g c
+
+/-- The plane's number: the read's two own weights less its two crossed ones. -/
+def planeD (c : Matrix (Fin 3) (Fin 3) R) (i j : Fin 3) : R := c i i + c j j - c i j - c j i
+
+/-- Four times the law of a site's read, from its three numbers. -/
+def siteLaw4 (g : Fin 3 → R) (x y z : R) : R :=
+  4 * (g 0 ^ 2 + g 1 ^ 2 + g 2 ^ 2 + x * (g 0 ^ 2 * g 1 ^ 2) + y * (g 0 ^ 2 * g 2 ^ 2)
+      + z * (g 1 ^ 2 * g 2 ^ 2))
+    + (2 * (x * y + x * z + y * z) - x ^ 2 - y ^ 2 - z ^ 2) * (g 0 ^ 2 * g 1 ^ 2 * g 2 ^ 2)
+
+/-- **Three numbers fix the law of any read a site makes of its links.** Whatever the weights, alike on
+the two sides of each axis, light's two ways turn by one number, and it is the law with the note's `C`
+in the three numbers of the planes. -/
+theorem site_three_numbers (g : Fin 3 → R) (c : Matrix (Fin 3) (Fin 3) R) (hc : ∀ i j, c i j = c j i) :
+    (4 : R) • (siteStep g c * siteStep g c)
+      = siteLaw4 g (planeD c 0 1) (planeD c 0 2) (planeD c 1 2) • siteStep g c := by
+  have h01 := hc 1 0
+  have h02 := hc 2 0
+  have h12 := hc 2 1
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [siteStep, siteRead, curl, siteLaw4, planeD, Matrix.mul_apply, Fin.sum_univ_three, h01, h02, h12] <;>
+    ring
+
+/-- The step of this file is such a read: `-2 q` of each link's own weight, nothing crossed. -/
+theorem site_read_of_step (q : R) (g : Fin 3 → R) :
+    siteRead g (diagonal fun _ => -2 * q) = diagonal fun a => 1 - 2 * q * g a ^ 2 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [siteRead] <;> ring
+
+end Site
+
+/-- Over the reals, `siteLaw4` is four times `siteLaw` at the note's `C`. -/
+theorem siteLaw4_eq (g : Fin 3 → ℝ) (x y z : ℝ) :
+    siteLaw4 g x y z = 4 * siteLaw x y z (siteC x y z) (g 0 ^ 2) (g 1 ^ 2) (g 2 ^ 2) := by
+  simp only [siteLaw4, siteLaw, siteC]
+  ring
 
 /-
 PLANTED FALSE FORMS. Each is refused by Lean when opened (checked 2027-01-02).

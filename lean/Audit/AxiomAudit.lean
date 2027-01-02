@@ -2415,6 +2415,12 @@ assert_no_sorry CIRISHolon.LightStep.site_law_le
 assert_standard_axioms CIRISHolon.LightStep.site_law_le
 assert_no_sorry CIRISHolon.LightStep.alone_steady_iff
 assert_standard_axioms CIRISHolon.LightStep.alone_steady_iff
+assert_no_sorry CIRISHolon.LightStep.site_three_numbers
+assert_standard_axioms CIRISHolon.LightStep.site_three_numbers
+assert_no_sorry CIRISHolon.LightStep.site_read_of_step
+assert_standard_axioms CIRISHolon.LightStep.site_read_of_step
+assert_no_sorry CIRISHolon.LightStep.siteLaw4_eq
+assert_standard_axioms CIRISHolon.LightStep.siteLaw4_eq
 
 -- ReadWhole: silence of the read is one reader whose angle is the charge; the meeting is the read's own; the site's whole
 assert_no_sorry CIRISHolon.ReadWhole.blind_iff_linear

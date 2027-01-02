@@ -70,7 +70,7 @@ On the still wave the angles grow by the same amount every step, as they do unde
 
 ## In Lean
 
-`lean/CIRISHolon/LightStep.lean`, 22 theorems, three planted false forms refused; ruled first by the research lead on 2027-01-02 ("prove light's step in Lean first"). It proves the step's wave form, for every wave at once:
+`lean/CIRISHolon/LightStep.lean`, 25 theorems, three planted false forms refused; ruled first by the research lead on 2027-01-02 ("prove light's step in Lean first"). It proves the step's wave form, for every wave at once:
 
 - the step keeps the charge at every site and passes the local transformation (`charge_kept`, `gauge_still`);
 - with the squares read as the links are, light's two ways turn by one number and the third by nothing (`two_ways_alike`, `trace_T`), and with the squares read otherwise they turn apart (`not_alike_example`);
@@ -80,7 +80,9 @@ On the still wave the angles grow by the same amount every step, as they do unde
 - the record's light on every plane, and above by `s1 s2 s3 / 4` off them (`record_on_planes`, `record_off_planes`);
 - of a site's steady laws none is above this one (`site_plane_steady_iff`, `site_law_le`, `site_law_C`), and links and squares read alone are steady only to `1/3` (`alone_steady_iff`).
 
-Owed in Lean: the step site by site on a box of links, with its front; and that a site's read of its six links has the law with the note's `C`. Both are run in `light_step/check.mjs`.
+- any read a site makes of its links, alike on the two sides of each axis, turns light's two ways by one number, and three numbers fix it with the note's `C` (`site_three_numbers`, `siteLaw4_eq`; this step is such a read, `site_read_of_step`). So the three asks force the law in Lean: two ways alike, steady on the planes, nothing faster.
+
+Owed in Lean: the step site by site on a box of links, with its front. It is run in `light_step/check.mjs`.
 
 ## Credit
 

@@ -25,13 +25,26 @@ It is made by the walker's own hops: a wave along one axis changes the walker's 
 
 ## Where the light goes
 
-Light's turn a step, as a share of half a turn, averaged over what is given off: `0.21` at one whole turn, `0.59` at
-two, `0.92` at three. Two thirds of the chance is light at the top of its band, with waves shorter than a cell. The rest
-is not: at one whole turn the light's waves are near five cells long.
+`whole_turn_even/where.mjs`, 200,000 waves, output `WHERE.txt`. By one, two and three whole turns the chance is `2.06`,
+`1.68` and `8.24`.
+
+- **At three whole turns,** two thirds of the chance: light's turn a step is `0.92` of half a turn, so its waves are
+  shorter than a cell on more than one axis, and the walker ends mid-band, at `0.48` of half a turn. It is not light of
+  whole cells that the walker cannot tell from none: `0.023` of it lies near such a wave, where an even spread has `0.109`.
+- **At one whole turn:** `0.68` of it has a part on one axis only. The walker ends at `0.74` of half a turn and light at
+  `0.21` a step, waves near five cells long. This is the stretch of every axis that `WholeTurn.none_escapes` proves.
+
+## What this rules out
+
+- **A schedule.** Shown above.
+- **A light that goes as the walker goes, axis by axis.** Worked on paper, not run. Such a light is the beat itself on a
+  thing of spin one: along an axis it keeps up with the front. `WholeTurn.none_escapes` holds of every light that does,
+  so a thing at rest and the pair are still one to the clock on a stretch of every axis. It also keeps a charge of its own
+  form and not the one the walker's hops carry. It is not taken further.
 
 ## What is left to solve for
 
-- A light that goes as the walker goes, axis by axis, on the same hops. It is another step, with no one turn a wave, and
-  it is not this probe. Owed for it: that it keeps the charge at every site, then R1 on it.
-- Light on links three cells long, one step a beat: nothing given off at first order (`WholeTurn.shut_but_on_nodes`).
-  Its chance at the next order, two lights, is not taken.
+The thing read at rest is the bare walker, which has no mass. A charge with no mass gives off light along its own line
+on a line clock too, as soon as it moves: `3 k = 3 (k - l) + 3 l`. At rest the whole turn pays the same act. So the read
+that is owed is R1 on a thing with a mass: the carrier with its reader in, a gap at no turn and at half a turn, beside
+light on links a cell long, which has no wave shorter than a cell.

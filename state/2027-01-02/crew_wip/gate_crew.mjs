@@ -250,7 +250,9 @@ async function rule({ quick }) {
   const shared = theirs.filter((line) => mine.has(line) || (!line.startsWith('//') && /WebAssembly|import/.test(line))).length;
 
   const rows = [];
-  for (const N of range(5)) for (const kind of KINDS) rows.push(await besideSecond(N + 1, kind));
+  try {
+    for (const N of range(5)) for (const kind of KINDS) rows.push(await besideSecond(N + 1, kind));
+  } catch (error) { beside?.stop(); throw error; }
   const verdict = (all) => {
     const worst = range(6).map((n) => all.filter((row) => row.N === n + 1).sort((a, b) => b.number - a.number)[0]);
     const amplitudes = all.reduce((sum, row) => sum + row.amplitudes, 0);
@@ -1129,9 +1131,17 @@ async function words() {
     check(same(meets[i], turn(read(six[j], f) * read(six[k], f))));
   }));
 
+  // the named words, bit for bit as ReadCharge.lean has them, and a positron as an electron turned over. No frame reads the fifth
+  // bit, so the law alone does not show it.
+  const { electron, neutrino, up, down, positron } = host.WORDS;
+  const is = (word, bits) => check(word.length === 5 && word.every((bit, i) => bit === bits[i]));
+  const steps = (c) => range(3).map((f) => (f === c ? 0 : 1));
+  for (const [word, bits] of [[electron, '00001'], [neutrino, '00010'], [positron, '11110']]) is(word, list(bits));
+  for (const c of range(3)) { is(up[c], [...steps(c), 1, 0]); is(down[c], [...steps(c), 0, 1]); }
+  for (const w of all) is(host.antiparticle(list(w)), list(w).map((bit) => (bit ? 0 : 1)));
+
   // ReadCharge.frames_met: in how many frames two words meet, with the sign; taken from the host's table
   const met = (w, v) => host.lawOfWords([w, v]).reduce((sum, { meets: [[, s]] }) => sum + Math.sign(s), 0);
-  const { electron, neutrino, up, down, positron } = host.WORDS;
   check(met(electron, electron) === 3);
   for (const c of range(3)) check(met(electron, up[c]) === -2 && met(electron, down[c]) === 1);
   for (const c of range(3)) for (const d of range(3)) {
@@ -1151,7 +1161,7 @@ async function words() {
   for (const w of all) check(signs(host.antiparticle(list(w))).every((s, f) => s === -signs(list(w))[f]));
   return {
     ok: seen > 0 && wrong === 0,
-    read: `${many(seen)} rows: 32 words, their pairs, three frames`,
+    read: `${many(seen)} rows: 32 words, their pairs, three frames, and the nine words that have names`,
     number: `${wrong} differ from the table the gate forms from the bits`,
     bar: 0,
   };
@@ -1165,6 +1175,9 @@ const PARTS = {
   'beat:4': () => timed(4),
   'beat:1': () => timed(1),
 };
+// A number that JSON has no name for, NaN above all, goes as a text, so that it comes back as itself and not as null.
+const packed = (rows) => JSON.stringify(rows, (_, x) => (typeof x === 'number' && !Number.isFinite(x) ? String(x) : x));
+const unpacked = (text) => JSON.parse(text, (_, x) => (['NaN', 'Infinity', '-Infinity'].includes(x) ? Number(x) : x));
 function otherProcess(part) {
   const flags = ['--host', HOST, '--part', part];
   const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...flags], { stdio: ['ignore', 'pipe', 'inherit'] });
@@ -1173,7 +1186,7 @@ function otherProcess(part) {
   child.stdout.on('data', (chunk) => { text += chunk; });
   const rows = new Promise((done) => child.on('close', (code) => {
     if (!stopped) console.error(`  ${part}, in a process of its own: ${((performance.now() - from) / 1000).toFixed(1)} s`);
-    done(code === 0 ? JSON.parse(text) : []);
+    done(code === 0 ? unpacked(text) : []);
   }));
   return { rows, stop() { stopped = true; child.kill(); } };
 }
@@ -1187,8 +1200,9 @@ const line = (id, name, { ok, read, number, bar, more }) => (
   `${id.padEnd(4)}${name.padEnd(17)}${ok ? 'green' : 'RED  '}  read: ${read}. number: ${number}. bar: ${bar}.`
   + (more ? ` control: ${more}.` : ''));
 
-// Runs the tests in order, and then prints their lines: G2's comes last, from the process beside this one. With --first-red
-// the first red line is the only one. Says whether all were green.
+// Runs the tests in order, and then prints their lines. G2's waits for the process beside this one, and G13 waits for it too, so
+// that nothing of the gate's runs while it reads the time. With --first-red the first red line is the only one. Says whether all
+// were green.
 async function gate() {
   const firstRed = given('--first-red'), noCost = given('--no-cost'), only = valueOf('--only')?.split(',');
   const wanted = TESTS.filter(([id]) => !only || only.includes(id)), verdicts = [];
@@ -1196,8 +1210,13 @@ async function gate() {
     console.log(`${line(id, name, verdict)}\ncrew gates: ends at the first red test, ${id}`);
     return false;
   };
+  const settle = async () => { // and the first red of --first-red, if there is one
+    for (const row of verdicts) if (row[2].later) row[2] = await row[2].later();
+    return firstRed && verdicts.find(([, , { ok }]) => !ok);
+  };
   for (const [id, name, test] of wanted) {
     if (noCost && id === 'G13') continue;
+    if (id === 'G13' && await settle()) break;
     const from = performance.now();
     let verdict;
     try {
@@ -1209,10 +1228,8 @@ async function gate() {
     if (firstRed && verdict.ok === false) return ends(id, name, verdict);
     verdicts.push([id, name, verdict]);
   }
-  for (const row of verdicts) {
-    if (row[2].later) row[2] = await row[2].later();
-    if (firstRed && !row[2].ok) return ends(...row);
-  }
+  const red = await settle();
+  if (red) return ends(...red);
   for (const [id, name] of wanted) {
     const row = verdicts.find((other) => other[0] === id);
     console.log(row ? line(...row) : `${id.padEnd(4)}${name.padEnd(17)}left out (--no-cost)`);
@@ -1222,5 +1239,5 @@ async function gate() {
   return verdicts.length > 0 && green === verdicts.length;
 }
 
-if (given('--part')) console.log(JSON.stringify(await PARTS[valueOf('--part')]()));
+if (given('--part')) console.log(packed(await PARTS[valueOf('--part')]()));
 else process.exitCode = (await gate()) ? 0 : 1;

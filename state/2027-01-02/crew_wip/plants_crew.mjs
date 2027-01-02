@@ -137,6 +137,8 @@ const PLANTS = [
       + '    const r = words.map((word) => (readIn(0, word) + readIn(1, word) + readIn(2, word)) / 3);'],
   ['an antiparticle with the word of its particle', ['G14'],
     'word.map((bit) => 1 - bit)', '[...word]'],
+  ["an electron's last bit in a neutrino's word", ['G14'],
+    'neutrino: [0, 0, 0, 1, 0],', 'neutrino: [0, 0, 0, 1, 1],'],
 ];
 
 // The host's text with one edit. An edit that matches nowhere, or twice, ends the run before any gate.

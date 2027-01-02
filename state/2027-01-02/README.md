@@ -7,7 +7,7 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | What | How far | To go on from another machine |
 |---|---|---|
 | **HAND-9 at weaker strengths:** does one reader, kept across the beat, give light and the electron one speed at any strength below full? | Its checks are green (`conformance/unify/hand9_runs/slope/out/`). The seven strengths and the limit at zero are running | From the top folder: `bash conformance/unify/hand9_runs/slope/run.sh <out folder> 4`. It ends with `READ.txt`. The rule is `HAND9_SLOPE_FORMS.md` with its five amendments |
-| **TURN-ONE-2:** does the walk hold the six-copy form level by level, the families' masses? | Every gate before stage `place` is green; logs in `conformance/unify/turn_one2_runs/logs_cpu/`. G-PLACE was red: its driver solved one side by the record's solver and the other by amendment 3's. Amendment 6 solves both alike, and the run goes on from `place`. No line is read | See below. The logs here show what each stage printed |
+| **TURN-ONE-2:** does the walk hold the six-copy form level by level, the families' masses? | Under amendment 6 every gate up to the level starts is green for the first carrier, T-ONE, G-PLACE with them; the second carrier, T-FRAME, is red on convergence, as amendment 3 foresaw. Every planted fault is convicted. The second read of the kernel's tables is going, then the lines. No line is read | See below. The logs in `conformance/unify/turn_one2_runs/logs_cpu/` show what each stage printed |
 | **Brief 52:** the rule of many walkers that meet, on the certified many-walker kernel | The Rust referee is done: ten tests green, and its pins are made. A JavaScript host written apart from it gives the same 869 digests. Two faults that both programs found in the brief are mended, and the host's gate and planted faults are being run on it: `crew_wip/`, as they stood at the push | `engine/kernel/briefs/CREW.md`. Part 4 fixes every byte. `crew_ref.rs` tests the referee, `pins_crew.json` holds its digests |
 
 **TURN-ONE-2 on another machine.** Build `br3ref` and `br1ref` from `holon-kernel-ref`, then, from `conformance/unify/turn_one2_runs/`:
@@ -20,7 +20,7 @@ HOME=<home> TO2_THREADS=4 ./run_all.sh <target>/release/examples <data>/data-two
 
 ## Next
 
-**JOIN-RATE-2** reads whether one tan beta serves the top quark and the early universe. Its gates are to be run under amendment 2 first (`conformance/unify/JOIN_RATE2_STAKE.md` and its amendments; `holon-unify`, example `join_rate2_ref`, `gates`, then `plants`, then `read`). On four cores it takes about two days.
+**JOIN-RATE-2** reads whether one tan beta serves the top quark and the early universe. Amendment 3 makes it go on after a stop: every finished integral is kept. It is ready and has not started. Build the example `join_rate2_ref` from `holon-unify`, then, from the top folder: `bash conformance/unify/join_rate2_runs/run.sh <the built program> <a folder for its stores>`. The same line starts it again after a stop. On four cores it takes about a day and a half. Its gates come first and no line is read before they are green.
 
 ## What is on this branch
 

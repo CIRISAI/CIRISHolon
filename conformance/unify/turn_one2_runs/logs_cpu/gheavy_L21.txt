@@ -1,0 +1,10 @@
+sixspin_box zero: Z34, L 21, 108 modes
+grace-sched stand-in: done: rc 0, 0 s
+sixspin_box zero: Z12, L 21, 108 modes
+grace-sched stand-in: done: rc 0, 1 s
+sixspin_box zero: Z14, L 21, 108 modes
+grace-sched stand-in: done: rc 0, 0 s
+G-HEAVY box 21, strength 3/4: within 1.865e-14 at 108 of 108 modes (largest 7.772e-16); Gamma_b's spread 1.804e-15; closed form 1.423162222e-1, median 1.423162222e-1; P-HEAVY passes at 0
+G-HEAVY box 21, strength 1/2: within 1.865e-14 at 108 of 108 modes (largest 8.882e-16); Gamma_b's spread 1.457e-15; closed form 8.178687320e-2, median 8.178687320e-2; P-HEAVY passes at 0
+G-HEAVY box 21, strength 1/4: within 1.865e-14 at 108 of 108 modes (largest 9.992e-16); Gamma_b's spread 1.617e-15; closed form 3.688337124e-2, median 3.688337124e-2; P-HEAVY passes at 0
+G-HEAVY box 21 GREEN; P-HEAVY CONVICTED

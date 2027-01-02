@@ -1,0 +1,7 @@
+br3ref mirror: tag SO, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag SF, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+br3ref mirror: tag SO, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+G-REPLAY SO: equal (12c33ef7836107dff732034637b69b9affdf9673acab6196538dab8c1a53433a)
+G-REPLAY SF: equal (9ef99f06d0c8abb400d581ac32f79591a4a1591f3afd8a0e77a299e86f03cb1f)
+P-REPLAY PSO: differs
+G-REPLAY GREEN: 2 of 2 equal; P-REPLAY CONVICTED

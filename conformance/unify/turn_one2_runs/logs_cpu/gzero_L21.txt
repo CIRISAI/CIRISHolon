@@ -1,0 +1,17 @@
+br3ref mirror: tag Z34, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+mr1_run: 648 of 648 records answered
+lane L21 Z34: 648 requests, elapsed 44.5 s at 4 threads
+br3ref mirror: tag Z12, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+mr1_run: 648 of 648 records answered
+lane L21 Z12: 648 requests, elapsed 44.1 s at 4 threads
+br3ref mirror: tag Z14, L 21, eps 0.000000000e0, axes [0], channel 0, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+mr1_run: 648 of 648 records answered
+lane L21 Z14: 648 requests, elapsed 41.5 s at 4 threads
+br3ref mirror: tag PZ, L 21, eps 0.000000000e0, axes [0], channel 2, base moved back 3 copies; 108 mirror modes, 648 requests, 0 skipped
+mr1_run: 648 of 648 records answered
+lane L21 PZ: 648 requests, elapsed 47.9 s at 4 threads
+G-ZERO box 21, strength 3/4: the 5 sector starts keep their weight at 108 of 108 modes (largest 1.185e-13 against 9.550e-12); Gamma_b = 1.423162222e-1
+G-ZERO box 21, strength 1/2: the 5 sector starts keep their weight at 108 of 108 modes (largest 1.104e-13 against 9.550e-12); Gamma_b = 8.178687320e-2
+G-ZERO box 21, strength 1/4: the 5 sector starts keep their weight at 108 of 108 modes (largest 1.105e-13 against 9.550e-12); Gamma_b = 3.688337124e-2
+P-ZERO (the diluted read, 1/2): G-ZERO fails at 108 of 108: CONVICTED
+G-ZERO box 21 GREEN; P-ZERO CONVICTED

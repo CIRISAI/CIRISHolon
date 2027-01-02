@@ -992,6 +992,24 @@ is `held` with no `accounted_by`, on readers whose relation states its reach. Wh
 gives such a registry is the form and its checks. It gives no red team, no independent
 operator, no second architecture and no method that finds a hidden route.
 
+**A program that says what it will not run** (a phone game on this repository's kernel S8b,
+2027-01-02; the first case here that has been run). The game is a `simulated` thing, and its
+engine is the kernel's module, held by digest. Its `frame` cut is the game as it is played:
+one player, one screen, the listed worlds. Its one read has one reader, a person, and its
+joint is `single`. Its certificate is `none`, because nobody has measured what the picture
+shows a person. Its `rules` name the kernel by digest, the worlds it runs, and the one use,
+play. They then list the uses that need a module of their own, with a review and a license
+(`requires_separate_module`), and the uses refused to everybody (`never_allowed`). A small
+gate in the program carries the same lists. It refuses by reason before the kernel starts
+and before a world is laid. A test fails when the statement and the gate differ, and six
+planted faults in them are caught.
+
+What the case showed. The reference compiler refused the first version, which named no cut
+(`cut_missing`); the second holds. The compiler does not read the lists of uses, since
+`rules` is free text: here the program's own test holds them, and not the language. A gate
+in open code is a first line and no wall, because whoever has the code can take it out, and
+the statement says so under `not_claimed`.
+
 ## 11. Being governed
 
 Section 9 of `ciris/holon-decl/0` stands as the working assumption: the statement stays an
@@ -1050,6 +1068,12 @@ joint consumer of two views is not expressible. In addition:
 - **A sealed stake is `not_scored` here** whatever its owner knows.
 - **`reads` has three meanings by depth**, and `drops` two (a thing's dropped blocks, a
   reader's withheld views). A rename is the research lead's to rule.
+- **A permitted or a refused use has no member.** The worked case of a program that says
+  what it will not run puts its uses in `rules`, which nothing checks. Owed: a member
+  `uses`, a list of `{ use, answer, reason, evidence }` whose `answer` is a closed word
+  (runs, requires a separate module, never allowed) and whose evidence is the gate that
+  carries it out, by digest. Even then a compiler would show that a gate is named, and not
+  that it holds.
 - **No Lean definition of closure for a set** (Section 9).
 - **The prior art of Section 3.7 is unread.**
 

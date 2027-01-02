@@ -35,20 +35,19 @@ It is version 0 of a draft and is not frozen.  Nothing is signed.
 <meta content="draft-moore-ciris-hsl-00" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
-    Python 3.12.3
-    ConfigArgParse 1.9.0
+    Python 3.13.18
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.1.3
     natsort 8.4.0
-    platformdirs 4.9.6
+    platformdirs 4.16.0
     pycountry 26.2.16
     pypdf 6.21.4
-    PyYAML 6.0.4
+    PyYAML 6.0.3
     requests 2.34.2
-    wcwidth 0.9.4
-    weasyprint 67.0
+    wcwidth 0.9.7
 -->
 <link href="draft-moore-ciris-hsl-00.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1246,11 +1245,11 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">HSL</td>
-<td class="right">December 2026</td>
+<td class="right">January 2027</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Moore</td>
-<td class="center">Expires 7 June 2027</td>
+<td class="center">Expires 6 July 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1263,12 +1262,12 @@ li > p:last-of-type:only-child {
 <dd class="internet-draft">draft-moore-ciris-hsl-00</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-04" class="published">4 December 2026</time>
+<time datetime="2027-01-02" class="published">2 January 2027</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-07-06">6 July 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1328,7 +1327,7 @@ It is version 0 of a draft and is not frozen.  Nothing is signed.<a href="#secti
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 6 July 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1337,7 +1336,7 @@ It is version 0 of a draft and is not frozen.  Nothing is signed.<a href="#secti
 <a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
         </h2>
 <p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
+            Copyright (c) 2027 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.2-2">
             This document is subject to BCP 78 and the IETF Trust's Legal
@@ -5379,9 +5378,18 @@ nothing pins its edition's bytes.<a href="#section-12-1.44.1" class="pilcrow">¶
 declarer's word.<a href="#section-12-1.45.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-12-1.46">
-          <p id="section-12-1.46.1"><strong>There is no member for "a necessary test this holon currently
+          <p id="section-12-1.46.1"><strong>A permitted or a refused use has no member.</strong> The last case of
+<a href="#uses" class="auto internal xref">Appendix A</a>, a program that says what it will not run, puts its uses in
+<code>rules</code>, which nothing checks.  Owed: a member <code>uses</code>, a list of
+<code>{ use, answer, reason, evidence }</code> whose <code>answer</code> is a closed word
+(runs, requires a separate module, never allowed) and whose evidence
+is the gate that carries it out, by digest.  Even then a compiler
+would show that a gate is named, and not that it holds.<a href="#section-12-1.46.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-12-1.47">
+          <p id="section-12-1.47.1"><strong>There is no member for "a necessary test this holon currently
 fails".</strong>  A statement has a regime and a list of what is not
-claimed, and nothing else that says so.  That is a gap in the format.<a href="#section-12-1.46.1" class="pilcrow">¶</a></p>
+claimed, and nothing else that says so.  That is a gap in the format.<a href="#section-12-1.47.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -5806,7 +5814,7 @@ registered, provisionally, by the CIRIS Constitution.<a href="#section-17-1" cla
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-uses" class="section-name selfRef">Uses</a>
       </h2>
 <p id="appendix-A-1">This appendix is informative.  It says how HSL is meant to be used by
-four kinds of user.  None of it is a requirement, and nothing here has
+five kinds of user.  None of it is a requirement, and only the last has
 been run.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <p id="appendix-A-2"><strong>The physical holons of the declaring repository.</strong>  Each must name its
 cut.  The four cuts of the beat survey (5, 6, 7 and 9 sub-steps per
@@ -5862,6 +5870,26 @@ that is <code>held</code> with no <code>accounted_by</code>, on readers whose re
 its reach.  What HSL gives such a registry is the form and its checks.
 It gives no red team, no independent operator, no second architecture
 and no method that finds a hidden route.<a href="#appendix-A-5" class="pilcrow">¶</a></p>
+<p id="appendix-A-6"><strong>A program that says what it will not run</strong> (a phone game on the
+declaring repository's kernel S8b, 2027-01-02; the first case here that
+has been run).  The game is a <code>simulated</code> thing, and its engine is the
+kernel's module, held by digest.  Its <code>frame</code> cut is the game as it is
+played: one player, one screen, the listed worlds.  Its one read has one
+reader, a person, and its joint is <code>single</code>.  Its certificate is <code>none</code>,
+because nobody has measured what the picture shows a person.  Its
+<code>rules</code> name the kernel by digest, the worlds it runs, and the one use,
+play.  They then list the uses that need a module of their own, with a
+review and a license (<code>requires_separate_module</code>), and the uses refused
+to everybody (<code>never_allowed</code>).  A small gate in the program carries the
+same lists.  It refuses by reason before the kernel starts and before a
+world is laid.  A test fails when the statement and the gate differ, and
+six planted faults in them are caught.<a href="#appendix-A-6" class="pilcrow">¶</a></p>
+<p id="appendix-A-7">What the case showed.  The reference compiler refused the first version,
+which named no cut (<code>cut_missing</code>); the second holds.  The compiler does
+not read the lists of uses, since <code>rules</code> is free text: here the
+program's own test holds them, and not the language.  A gate in open
+code is a first line and no wall, because whoever has the code can take
+it out, and the statement says so under <code>not_claimed</code>.<a href="#appendix-A-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="cddl">
@@ -6229,6 +6257,8 @@ the declaring repository.  The HSL design of 2026-12-04
 (<code>standard/HSL-DRAFT.md</code>) has had no review.  Not reviewed: the five
 statements, the joint, the cut, the stake, the exact values, the
 migration rule, and every new check (<a href="#checks" class="auto internal xref">Section 7</a>).<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">On 2027-01-02 a worked case was added to <a href="#uses" class="auto internal xref">Appendix A</a>, and what it showed to
+<a href="#notclaimed" class="auto internal xref">Section 12</a>.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="acknowledgments">

@@ -4,8 +4,8 @@
 
 Network Working Group                                           E. Moore
 Internet-Draft                                                 CIRIS L3C
-Intended status: Informational                           4 December 2026
-Expires: 7 June 2027
+Intended status: Informational                            2 January 2027
+Expires: 6 July 2027
 
 
                       The Holon Situation Language
@@ -53,9 +53,9 @@ Status of This Memo
 
 
 
-Moore                      Expires 7 June 2027                  [Page 1]
+Moore                      Expires 6 July 2027                  [Page 1]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    Internet-Drafts are working documents of the Internet Engineering
@@ -68,11 +68,11 @@ Internet-Draft                     HSL                     December 2026
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 6 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Moore                      Expires 7 June 2027                  [Page 2]
+Moore                      Expires 6 July 2027                  [Page 2]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      6.2.  Standing: What It Is to the Ladder  . . . . . . . . . . .  23
@@ -144,20 +144,20 @@ Internet-Draft                     HSL                     December 2026
    12. What Is Not Claimed, and What Is Weak . . . . . . . . . . . .  56
    13. Relationship to Other Work  . . . . . . . . . . . . . . . . .  59
      13.1.  Signed Rows  . . . . . . . . . . . . . . . . . . . . . .  59
-     13.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  59
-   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  60
+     13.2.  Prior Work . . . . . . . . . . . . . . . . . . . . . . .  60
+   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  61
    15. Security Considerations . . . . . . . . . . . . . . . . . . .  61
      15.1.  Holons as Information Hazards  . . . . . . . . . . . . .  63
-   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  65
+   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  66
    17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  66
    18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  66
      18.1.  Normative References . . . . . . . . . . . . . . . . . .  66
-     18.2.  Informative References . . . . . . . . . . . . . . . . .  66
+     18.2.  Informative References . . . . . . . . . . . . . . . . .  67
    Appendix A.  Uses . . . . . . . . . . . . . . . . . . . . . . . .  67
    Appendix B.  The Schema in CDDL . . . . . . . . . . . . . . . . .  69
    Appendix C.  Change Notes . . . . . . . . . . . . . . . . . . . .  76
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  76
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  76
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  77
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  77
 
 
 
@@ -165,9 +165,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 3]
+Moore                      Expires 6 July 2027                  [Page 3]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 1.  Introduction
@@ -221,9 +221,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 4]
+Moore                      Expires 6 July 2027                  [Page 4]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  an engine that cannot certify that a chosen grain preserves the
@@ -277,9 +277,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 5]
+Moore                      Expires 6 July 2027                  [Page 5]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    specify a wire encoding (Section 11 records what is asked of the
@@ -333,9 +333,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 6]
+Moore                      Expires 6 July 2027                  [Page 6]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
       beat's steps into what is read together.  In an agent, a policy
@@ -389,9 +389,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 7]
+Moore                      Expires 6 July 2027                  [Page 7]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    | name              | the Holon      | the Holon         | title   |
@@ -445,9 +445,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 8]
+Moore                      Expires 6 July 2027                  [Page 8]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    |                   |                | with a decimal    |         |
@@ -501,9 +501,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 9]
+Moore                      Expires 6 July 2027                  [Page 9]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 3.  The Two Rules
@@ -557,9 +557,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 10]
+Moore                      Expires 6 July 2027                 [Page 10]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    So a format with one reader per claim has no place for the content
@@ -613,9 +613,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 11]
+Moore                      Expires 6 July 2027                 [Page 11]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 4.6.  What Follows for This Language
@@ -669,9 +669,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 12]
+Moore                      Expires 6 July 2027                 [Page 12]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  SysML and UML: modelling languages that model without owing.
@@ -725,9 +725,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 13]
+Moore                      Expires 6 July 2027                 [Page 13]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    |                |             | where it has a length             |
@@ -781,9 +781,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 14]
+Moore                      Expires 6 July 2027                 [Page 14]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    +----------------+-------------+-----------------------------------+
@@ -837,9 +837,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 15]
+Moore                      Expires 6 July 2027                 [Page 15]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      +==============+==========+=====================================+
@@ -893,9 +893,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 16]
+Moore                      Expires 6 July 2027                 [Page 16]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    A cut is named by digest.  Its name is the digest of the stored bytes
@@ -949,9 +949,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 17]
+Moore                      Expires 6 July 2027                 [Page 17]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
     +=========+==========+===========================================+
@@ -1005,9 +1005,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 18]
+Moore                      Expires 6 July 2027                 [Page 18]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      +=============+==========+=====================================+
@@ -1061,9 +1061,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 19]
+Moore                      Expires 6 July 2027                 [Page 19]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
       +==========+==========+======================================+
@@ -1117,9 +1117,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 20]
+Moore                      Expires 6 July 2027                 [Page 20]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    +==============+==========+=========================================+
@@ -1173,9 +1173,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 21]
+Moore                      Expires 6 July 2027                 [Page 21]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    not_scored is a legitimate state.  A stake that is not_scored and
@@ -1229,9 +1229,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 22]
+Moore                      Expires 6 July 2027                 [Page 22]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      |                |                          | a label          |
@@ -1285,9 +1285,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 23]
+Moore                      Expires 6 July 2027                 [Page 23]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
     |          | claim        |                                       |
@@ -1341,9 +1341,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 24]
+Moore                      Expires 6 July 2027                 [Page 24]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 6.3.  Step
@@ -1397,9 +1397,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 25]
+Moore                      Expires 6 July 2027                 [Page 25]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
                                  Table 11
@@ -1453,9 +1453,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 26]
+Moore                      Expires 6 July 2027                 [Page 26]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 6.5.  Readers, Budgets and Positions
@@ -1509,9 +1509,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 27]
+Moore                      Expires 6 July 2027                 [Page 27]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    A position is { cycle, at }.  cycle MUST be a cycle of the read's cut
@@ -1565,9 +1565,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 28]
+Moore                      Expires 6 July 2027                 [Page 28]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    +============+==========================+==========================+
@@ -1621,9 +1621,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 29]
+Moore                      Expires 6 July 2027                 [Page 29]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
     +==============+================+=================================+
@@ -1677,9 +1677,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 30]
+Moore                      Expires 6 July 2027                 [Page 30]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    The language does not define the joint measure.  measured_by is the
@@ -1733,9 +1733,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 31]
+Moore                      Expires 6 July 2027                 [Page 31]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  evidence: { path, digest? }, a file of the repository; { gate },
@@ -1789,9 +1789,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 32]
+Moore                      Expires 6 July 2027                 [Page 32]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    A tier's price MUST read carried and a sector's dropped.  The reader
@@ -1845,9 +1845,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 33]
+Moore                      Expires 6 July 2027                 [Page 33]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 6.10.3.  Quotations
@@ -1901,9 +1901,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 34]
+Moore                      Expires 6 July 2027                 [Page 34]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  plants: { what, planted, caught, evidence? }: faults put in on
@@ -1957,9 +1957,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 35]
+Moore                      Expires 6 July 2027                 [Page 35]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
               +=========+==================================+
@@ -2013,9 +2013,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 36]
+Moore                      Expires 6 July 2027                 [Page 36]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 7.  The Checks and the Three Answers
@@ -2069,9 +2069,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 37]
+Moore                      Expires 6 July 2027                 [Page 37]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 7.1.  Phase A, Shape
@@ -2125,9 +2125,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 38]
+Moore                      Expires 6 July 2027                 [Page 38]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    +=============+====================================================+
@@ -2181,9 +2181,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 39]
+Moore                      Expires 6 July 2027                 [Page 39]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
       +=========================+===================================+
@@ -2237,9 +2237,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 40]
+Moore                      Expires 6 July 2027                 [Page 40]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    +=============+=====================================================+
@@ -2293,9 +2293,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 41]
+Moore                      Expires 6 July 2027                 [Page 41]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    |                              | declare, or its parts do not       |
@@ -2349,9 +2349,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 42]
+Moore                      Expires 6 July 2027                 [Page 42]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    |                              | Or it is single or not_measured    |
@@ -2405,9 +2405,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 43]
+Moore                      Expires 6 July 2027                 [Page 43]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    |                              | read, or not_scored with one       |
@@ -2461,9 +2461,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 44]
+Moore                      Expires 6 July 2027                 [Page 44]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 8.  The Register
@@ -2517,9 +2517,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 45]
+Moore                      Expires 6 July 2027                 [Page 45]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    5.  price.for: { view, consumer } becomes { "read":
@@ -2573,9 +2573,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 46]
+Moore                      Expires 6 July 2027                 [Page 46]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 8.3.  One Read, Before and After
@@ -2629,9 +2629,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 47]
+Moore                      Expires 6 July 2027                 [Page 47]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
 9.  Known Answers to Add
@@ -2685,9 +2685,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 48]
+Moore                      Expires 6 July 2027                 [Page 48]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      | admit-reach_cone              | none: a cone of 1 cell per   |
@@ -2741,9 +2741,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 49]
+Moore                      Expires 6 July 2027                 [Page 49]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      +-------------------------------+------------------------------+
@@ -2797,9 +2797,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 50]
+Moore                      Expires 6 July 2027                 [Page 50]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      | refuse-exact_enclosure_wrong  | (4 - sqrt 2)/32 with the     |
@@ -2853,9 +2853,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 51]
+Moore                      Expires 6 July 2027                 [Page 51]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
      +-------------------------------+------------------------------+
@@ -2909,9 +2909,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 52]
+Moore                      Expires 6 July 2027                 [Page 52]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    The point of a statement is to be governed: its claims should be
@@ -2965,9 +2965,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 53]
+Moore                      Expires 6 July 2027                 [Page 53]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    +====================+=================+============================+
@@ -3021,9 +3021,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 54]
+Moore                      Expires 6 July 2027                 [Page 54]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    1.  The payload of the holon:claim row names a set of readers, their
@@ -3077,9 +3077,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 55]
+Moore                      Expires 6 July 2027                 [Page 55]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    A frozen format is not required while the registration is
@@ -3133,9 +3133,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 56]
+Moore                      Expires 6 July 2027                 [Page 56]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  *The governed carriage is the carrier's to rule.* Nothing here
@@ -3189,9 +3189,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 57]
+Moore                      Expires 6 July 2027                 [Page 57]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  *No Lean definition of closure for a set* (Section 10).
@@ -3245,9 +3245,9 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 58]
+Moore                      Expires 6 July 2027                 [Page 58]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *  *recorded is a standing that excuses.* A measured row under it
@@ -3271,6 +3271,14 @@ Internet-Draft                     HSL                     December 2026
    *  *Labels are checked only on the ladder.* Elsewhere a label is the
       declarer's word.
 
+   *  *A permitted or a refused use has no member.* The last case of
+      Appendix A, a program that says what it will not run, puts its
+      uses in rules, which nothing checks.  Owed: a member uses, a list
+      of { use, answer, reason, evidence } whose answer is a closed word
+      (runs, requires a separate module, never allowed) and whose
+      evidence is the gate that carries it out, by digest.  Even then a
+      compiler would show that a gate is named, and not that it holds.
+
    *  *There is no member for "a necessary test this holon currently
       fails".* A statement has a regime and a list of what is not
       claimed, and nothing else that says so.  That is a gap in the
@@ -3290,6 +3298,14 @@ Internet-Draft                     HSL                     December 2026
    distinction between readers and order.sequence) and its treatment of
    correlated sources (Section 4.6).
 
+
+
+
+Moore                      Expires 6 July 2027                 [Page 59]
+
+Internet-Draft                     HSL                      January 2027
+
+
 13.2.  Prior Work
 
    The following were consulted, and each is credited for what was
@@ -3298,13 +3314,6 @@ Internet-Draft                     HSL                     December 2026
    *  The holon declaration, ciris/holon-decl/0: everything not changed
       above, and its list of what it could not say, which is where the
       read of a set comes from.
-
-
-
-Moore                      Expires 7 June 2027                 [Page 59]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *  The CIRIS drafts: three answers, closed vocabularies with a
       refusing compiler, named refusals, known-answer vectors, "what is
@@ -3346,6 +3355,13 @@ Internet-Draft                     HSL                     December 2026
    *  The works of Section 4.7, unread, credited as convergent where HSL
       meets them.
 
+
+
+Moore                      Expires 6 July 2027                 [Page 60]
+
+Internet-Draft                     HSL                      January 2027
+
+
 14.  Implementation Status
 
    Note to the RFC Editor: please remove this section before
@@ -3354,13 +3370,6 @@ Internet-Draft                     HSL                     December 2026
    This section records the status of known implementations at the time
    of writing, as described in [RFC7942].  Listing an implementation
    here does not imply endorsement.
-
-
-
-Moore                      Expires 7 June 2027                 [Page 60]
-
-Internet-Draft                     HSL                     December 2026
-
 
    Version 0 is not frozen.  Nothing is signed, and no signed row
    exists.  Nothing should pin to it.
@@ -3399,24 +3408,22 @@ Internet-Draft                     HSL                     December 2026
    something and that no shared source is named, which is not the same
    as none existing.
 
+
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 61]
+
+Internet-Draft                     HSL                      January 2027
+
+
    *accounted_by and shares_with are the declarer's word.* Neither is
    checked beyond the ids and the evidence existing.  A declarer can
    name a shared source that explains nothing, omit one that explains
    everything, or assert that two cuts are cuts of one process.  Telling
    a shared source from a coupling takes an intervention, and a reader
    that needs that decides by the evidence cited, not by the member.
-
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 61]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *A claim under one cut is not evidence under another.* A price, a
    certificate or a joint measured under one cut is a different number
@@ -3457,22 +3464,21 @@ Internet-Draft                     HSL                     December 2026
    digests.  There is no roster of admissible signers; a reader's trust
    set decides.
 
+
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 62]
+
+Internet-Draft                     HSL                      January 2027
+
+
    *Quotation and gate evidence are weak ties.* A quotation proves the
    words are in the file; it can be lifted from a negation, and a record
    may correct itself further down.  A gate is satisfied by the message
    of any ok line of a CI script, and nothing ties it to the holon
    (Section 12).
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 62]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *Exact values are compared by their enclosure.* The enclosure is
    text, and a checker that reads it as a float defeats the check.  A
@@ -3515,20 +3521,21 @@ Internet-Draft                     HSL                     December 2026
       digest, and a changed claim is a new row that recants, supersedes
       or withdraws the old one, attributable to its signer.
 
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 63]
+
+Internet-Draft                     HSL                      January 2027
+
+
    *  *Refusal is an answer.* A declarer that should not bring a holon
       into existence does not declare it; an engine that cannot certify
       a claim refuses it (Section 1.1).
 
    *  *No roster.* Whether a signer's claims about a hazardous holon are
       believed is decided by each reader's trust set, as for any claim.
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 63]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *Declaring a hazard without revealing it.* The format lets a
    statement cite an engine, a piece of evidence or any other artefact
@@ -3571,20 +3578,17 @@ Internet-Draft                     HSL                     December 2026
       the free-text members is the declarer's judgement, and this format
       does not check it.
 
+
+
+
+Moore                      Expires 6 July 2027                 [Page 64]
+
+Internet-Draft                     HSL                      January 2027
+
+
    *  Evidence by digest alone makes the answer pending (Section 7): the
       compiler fetches nothing, so the hazard is the declarer's
       attestation, believed or not according to each reader's trust set.
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 64]
-
-Internet-Draft                     HSL                     December 2026
-
 
    *  Version 0 has no token that says "this statement is a hazard
       notice".  The claim is carried today by the row that cites the
@@ -3625,6 +3629,19 @@ Internet-Draft                     HSL                     December 2026
    what a holon is of.  holds says nothing about whether a holon is safe
    to publish, and a hazardous holon can hold.
 
+
+
+
+
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 65]
+
+Internet-Draft                     HSL                      January 2027
+
+
 16.  Privacy Considerations
 
    A statement describes a model: its state, its steps, its views, its
@@ -3634,14 +3651,6 @@ Internet-Draft                     HSL                     December 2026
    members (plain, remainder, rules, not_claimed, owed, holds,
    measured_by, says) are never checked, so a declarer is responsible
    for what it writes there.  A reader that is shown a record of what a
-
-
-
-Moore                      Expires 7 June 2027                 [Page 65]
-
-Internet-Draft                     HSL                     December 2026
-
-
    person did, and a set that holds what no single record holds, can
    hold more about a person than any record does (Section 6.8); the
    format states the joint and does not judge it.
@@ -3678,6 +3687,17 @@ Internet-Draft                     HSL                     December 2026
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
+
+
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 66]
+
+Internet-Draft                     HSL                      January 2027
+
+
    [RFC8259]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
               Interchange Format", STD 90, RFC 8259,
               DOI 10.17487/RFC8259, December 2017,
@@ -3690,13 +3710,6 @@ Internet-Draft                     HSL                     December 2026
               June 2019, <https://www.rfc-editor.org/rfc/rfc8610>.
 
 18.2.  Informative References
-
-
-
-Moore                      Expires 7 June 2027                 [Page 66]
-
-Internet-Draft                     HSL                     December 2026
-
 
    [CCAP]     Moore, E., "CIRIS Crypto Agility Plan", December 2026,
               <https://github.com/CIRISAI/CIRISStandards/blob/main/ccap/
@@ -3717,7 +3730,7 @@ Internet-Draft                     HSL                     December 2026
 Appendix A.  Uses
 
    This appendix is informative.  It says how HSL is meant to be used by
-   four kinds of user.  None of it is a requirement, and nothing here
+   five kinds of user.  None of it is a requirement, and only the last
    has been run.
 
    *The physical holons of the declaring repository.* Each must name its
@@ -3736,22 +3749,9 @@ Appendix A.  Uses
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 67]
+Moore                      Expires 6 July 2027                 [Page 67]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
 
    *A block language and an agent's context policy* (as relayed; no
@@ -3805,10 +3805,32 @@ Internet-Draft                     HSL                     December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 68]
+Moore                      Expires 6 July 2027                 [Page 68]
 
-Internet-Draft                     HSL                     December 2026
+Internet-Draft                     HSL                      January 2027
 
+
+   *A program that says what it will not run* (a phone game on the
+   declaring repository's kernel S8b, 2027-01-02; the first case here
+   that has been run).  The game is a simulated thing, and its engine is
+   the kernel's module, held by digest.  Its frame cut is the game as it
+   is played: one player, one screen, the listed worlds.  Its one read
+   has one reader, a person, and its joint is single.  Its certificate
+   is none, because nobody has measured what the picture shows a person.
+   Its rules name the kernel by digest, the worlds it runs, and the one
+   use, play.  They then list the uses that need a module of their own,
+   with a review and a license (requires_separate_module), and the uses
+   refused to everybody (never_allowed).  A small gate in the program
+   carries the same lists.  It refuses by reason before the kernel
+   starts and before a world is laid.  A test fails when the statement
+   and the gate differ, and six planted faults in them are caught.
+
+   What the case showed.  The reference compiler refused the first
+   version, which named no cut (cut_missing); the second holds.  The
+   compiler does not read the lists of uses, since rules is free text:
+   here the program's own test holds them, and not the language.  A gate
+   in open code is a first line and no wall, because whoever has the
+   code can take it out, and the statement says so under not_claimed.
 
 Appendix B.  The Schema in CDDL
 
@@ -3836,6 +3858,14 @@ Appendix B.  The Schema in CDDL
    ; ---------------------------------------------- thing (4.1)
    hsl-thing = {
      spec: "ciris/hsl/0",
+
+
+
+Moore                      Expires 6 July 2027                 [Page 69]
+
+Internet-Draft                     HSL                      January 2027
+
+
      ? statement: "thing",
      id: holon-id,
      name: text1,
@@ -3858,14 +3888,6 @@ Appendix B.  The Schema in CDDL
        ? source: [+ reference]
      }],
      ? source: [+ reference],
-
-
-
-Moore                      Expires 7 June 2027                 [Page 69]
-
-Internet-Draft                     HSL                     December 2026
-
-
      views: [* view],
      reads: [* read],
      ? regime: text1,
@@ -3892,6 +3914,14 @@ Internet-Draft                     HSL                     December 2026
      }],
      ? parameters: { + holon-id => {
        value: value,
+
+
+
+Moore                      Expires 6 July 2027                 [Page 70]
+
+Internet-Draft                     HSL                      January 2027
+
+
        unit: text1,
        source: reference
      } },
@@ -3914,14 +3944,6 @@ Internet-Draft                     HSL                     December 2026
    }
 
    ; ---------------------------------------------- read (4.3)
-
-
-
-Moore                      Expires 7 June 2027                 [Page 70]
-
-Internet-Draft                     HSL                     December 2026
-
-
    read = {
      ; unique among the thing's reads
      id: text1,
@@ -3948,6 +3970,14 @@ Internet-Draft                     HSL                     December 2026
      ; a law's or a target's
      ? stated: reference,
      ; a dependent's
+
+
+
+Moore                      Expires 6 July 2027                 [Page 71]
+
+Internet-Draft                     HSL                      January 2027
+
+
      ? pin: text1,
      ; the views this reader is shown
      reads: [+ view-ref],
@@ -3970,14 +4000,6 @@ Internet-Draft                     HSL                     December 2026
    }
 
    joint = {
-
-
-
-Moore                      Expires 7 June 2027                 [Page 71]
-
-Internet-Draft                     HSL                     December 2026
-
-
      is: "single" / "held" / "nothing" / "not_measured",
      ? holds: text1,
      ? measured_by: text1,
@@ -4004,6 +4026,14 @@ Internet-Draft                     HSL                     December 2026
            path: text1,
            digest: digest,
            frozen_at: date
+
+
+
+Moore                      Expires 6 July 2027                 [Page 72]
+
+Internet-Draft                     HSL                      January 2027
+
+
          }
        },
      },
@@ -4026,14 +4056,6 @@ Internet-Draft                     HSL                     December 2026
    reach = cone / unbounded / not-stated
    ; phase B: basis is a file (reach_unbacked)
    cone = {
-
-
-
-Moore                      Expires 7 June 2027                 [Page 72]
-
-Internet-Draft                     HSL                     December 2026
-
-
      kind: "cone",
      size: bound-number,
      unit: unit,
@@ -4060,6 +4082,14 @@ Internet-Draft                     HSL                     December 2026
      ? groups: { cycle: text1, parts: [+ [+ int]] },
      ? version: text1,
      ; a file item carries its digest
+
+
+
+Moore                      Expires 6 July 2027                 [Page 73]
+
+Internet-Draft                     HSL                      January 2027
+
+
      ? definition: [+ evidence],
      ? source: [+ reference],
      ? shares_with: { cut: holon-id, evidence: [+ evidence] },
@@ -4082,14 +4112,6 @@ Internet-Draft                     HSL                     December 2026
      state: "not_scored" / "scored",
      ; only with "scored", and required then
      ? read: {
-
-
-
-Moore                      Expires 7 June 2027                 [Page 73]
-
-Internet-Draft                     HSL                     December 2026
-
-
        branches: [+ text1],
        at: date,
        evidence: [+ evidence]
@@ -4116,6 +4138,14 @@ Internet-Draft                     HSL                     December 2026
 
    ; A digest replaces every sha256 member of
    ; ciris/holon-decl/0. sha-256 is the one registered algorithm
+
+
+
+Moore                      Expires 6 July 2027                 [Page 74]
+
+Internet-Draft                     HSL                      January 2027
+
+
    ; (phase A: digest_alg_unregistered for another word;
    ; type_wrong for a value that is not 64 hex digits).
    digest = { alg: "sha-256", value: sha256 }
@@ -4138,14 +4168,6 @@ Internet-Draft                     HSL                     December 2026
      ? commit: text1,
      ? cut: holon-id
    } / {
-
-
-
-Moore                      Expires 7 June 2027                 [Page 74]
-
-Internet-Draft                     HSL                     December 2026
-
-
      run: text1,
      inputs: [+ { digest: digest, name: text1 }
        / { tree: text1, repository: text1 }],
@@ -4172,6 +4194,14 @@ Internet-Draft                     HSL                     December 2026
 
    status = "simulated" / "measured" / "catalogue" / "declared"
      / "wager" / "illustration" / "proved" / "model_checked"
+
+
+
+Moore                      Expires 6 July 2027                 [Page 75]
+
+Internet-Draft                     HSL                      January 2027
+
+
      / "case_checked" / "unchecked"
    standing = "tier" / "sector" / "rung" / "input" / "medium"
      / "recorded" / "function"
@@ -4194,14 +4224,6 @@ Internet-Draft                     HSL                     December 2026
      marks: [* mark],
      label: text1,
      ? join_below: join,
-
-
-
-Moore                      Expires 7 June 2027                 [Page 75]
-
-Internet-Draft                     HSL                     December 2026
-
-
      ? join_above: join,
      ? fade_owed: text1,
      ? rung: text1,
@@ -4221,6 +4243,20 @@ Appendix C.  Change Notes
    2026-12-04 (standard/HSL-DRAFT.md) has had no review.  Not reviewed:
    the five statements, the joint, the cut, the stake, the exact values,
    the migration rule, and every new check (Section 7).
+
+   On 2027-01-02 a worked case was added to Appendix A, and what it
+   showed to Section 12.
+
+
+
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 76]
+
+Internet-Draft                     HSL                      January 2027
+
 
 Acknowledgments
 
@@ -4253,4 +4289,24 @@ Author's Address
 
 
 
-Moore                      Expires 7 June 2027                 [Page 76]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 6 July 2027                 [Page 77]

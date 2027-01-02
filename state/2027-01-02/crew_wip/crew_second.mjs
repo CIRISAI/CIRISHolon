@@ -58,7 +58,8 @@ export class Walk {
     this.nextRe = new Float64Array(this.re.length);
     this.nextIm = new Float64Array(this.re.length);
     // where each walker stands in each tuple of places
-    this.stands = Array.from({ length: walkers }, (_, j) => Uint16Array.from({ length: this.tuples }, (_, p) => Math.floor(p / this.cells ** j) % this.cells));
+    this.stands = Array.from({ length: walkers }, (_, j) => (
+      Uint16Array.from({ length: this.tuples }, (_, p) => Math.floor(p / this.cells ** j) % this.cells)));
     this.spinors = Array.from({ length: 4 }, () => new Float64Array(this.spins));
   }
 
@@ -95,10 +96,12 @@ export class Walk {
           const p = behind + c, q = ahead + c;
           // (psi + sigma psi) / 2 from behind
           const u0 = (re[p] + (ar * re[p + up] - ai * im[p + up])) / 2, v0 = (im[p] + (ar * im[p + up] + ai * re[p + up])) / 2;
-          const u1 = (re[p + bit] + (br * re[p + low] - bi * im[p + low])) / 2, v1 = (im[p + bit] + (br * im[p + low] + bi * re[p + low])) / 2;
+          const u1 = (re[p + bit] + (br * re[p + low] - bi * im[p + low])) / 2;
+          const v1 = (im[p + bit] + (br * im[p + low] + bi * re[p + low])) / 2;
           // (psi - sigma psi) / 2 from ahead
           const x0 = (re[q] - (ar * re[q + up] - ai * im[q + up])) / 2, y0 = (im[q] - (ar * im[q + up] + ai * re[q + up])) / 2;
-          const x1 = (re[q + bit] - (br * re[q + low] - bi * im[q + low])) / 2, y1 = (im[q + bit] - (br * im[q + low] + bi * re[q + low])) / 2;
+          const x1 = (re[q + bit] - (br * re[q + low] - bi * im[q + low])) / 2;
+          const y1 = (im[q + bit] - (br * im[q + low] + bi * re[q + low])) / 2;
           if (!links) {
             nextRe[to + c] = u0 + x0;
             nextIm[to + c] = v0 + y0;
@@ -116,7 +119,8 @@ export class Walk {
     Object.assign(this, { re: nextRe, im: nextIm, nextRe: re, nextIm: im });
   }
 
-  // At one tuple of places, cos - i sin A_j A_k ... on the spins of the walkers given, A = (sigma_x + sigma_y + sigma_z) / sqrt 3.
+  // At one tuple of places, cos - i sin A_j A_k ... on the spins of the walkers given, A the line
+  // (sigma_x + sigma_y + sigma_z) / sqrt 3.
   turn(p, js, [cos, sin]) {
     if (sin === 0 && cos === 1) return;
     const { re, im, spins } = this, at = spins * p;

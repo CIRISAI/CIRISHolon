@@ -15,7 +15,7 @@ import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileS
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as second from './crew_second.mjs';
@@ -40,7 +40,6 @@ const turnOf = (angle) => [Math.cos(angle), Math.sin(angle)];
 const times = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c];
 const plus = ([a, b], [c, d]) => [a + c, b + d];
 const conj = ([a, b]) => [a, -b];
-const size2 = ([a, b]) => a * a + b * b;
 
 // A box of side L: a place has three coordinates, x first.
 const coordinates = (s, L) => [s % L, Math.floor(s / L) % L, Math.floor(s / (L * L))];
@@ -158,32 +157,37 @@ const SCRIPTS = { S1: [1], S2: [2, true], S3: [2], S4: [3], S5: [3], S6: [4], S7
 
 async function bits({ quick }) {
   const file = join(HERE, 'pins_crew.json'), list = join(HERE, 'pins_crew.sha256');
-  for (const path of [file, list]) if (!existsSync(path)) return { ok: false, read: '0 digests', number: `${path.split('/').at(-1)} is not there`, bar: 0 };
+  const missing = [file, list].filter((path) => !existsSync(path)).map((path) => basename(path));
+  if (missing.length) return { ok: false, read: '0 digests', number: `there is no ${missing.join(' and no ')}`, bar: 0 };
   const pins = JSON.parse(readFileSync(file, 'utf8')), apart = [];
   let read = 0;
   const same = (where, mine, pinned) => { read++; if (mine !== pinned) apart.push(where); };
 
   for (const [, digest, name] of readFileSync(list, 'utf8').matchAll(/^([0-9a-f]{64}) [ *](.+)$/gm)) {
-    same(`the file ${name}`, sha(readFileSync(join(HERE, name.split('/').at(-1)))), digest);
+    same(`the file ${name}`, sha(readFileSync(join(HERE, basename(name)))), digest);
   }
   same('kernel', host.KERNEL_SHA256, pins.kernel);
   same('rule', await host.ruleDigest(), pins.rule);
-  for (const script of host.SCRIPTS) {
-    const pinned = pins.scripts.find(({ name }) => name === script.name);
+  // The pins' list is the one that is walked, so a digest that the host leaves out differs from its pin.
+  for (const pinned of pins.scripts) {
+    const script = host.SCRIPTS.find(({ name }) => name === pinned.name);
     // the bytes do not change with the number of workers: two scripts run again on two and on four
-    for (const workers of ['S2', 'S4'].includes(script.name) ? [1, 2, 4] : [1]) {
+    for (const workers of ['S2', 'S4'].includes(pinned.name) ? [1, 2, 4] : [1]) {
       if (quick && apart.length) continue; // one is enough for red
-      const mine = await host.pinsOf(script, { workers }), at = `${script.name}${workers > 1 ? ` on ${workers} workers` : ''}`;
-      for (const key of ['tables', 'groups', 'start']) same(`${at}.${key}`, mine[key], pinned?.[key]);
-      for (const key of ['out', 'back']) mine[key].forEach((digest, i) => same(`${at}.${key}[${i}]`, digest, pinned?.[key]?.[i]));
+      const mine = script && await host.pinsOf(script, { workers }), at = `${pinned.name}${workers > 1 ? ` on ${workers} workers` : ''}`;
+      for (const key of ['tables', 'groups', 'start']) same(`${at}.${key}`, mine?.[key], pinned[key]);
+      for (const key of ['out', 'back']) {
+        const most = Math.max(pinned[key].length, mine?.[key].length ?? 0);
+        for (const i of range(most)) same(`${at}.${key}[${i}]`, mine?.[key][i], pinned[key][i]);
+      }
     }
   }
-  const pinned = pins.scripts.reduce((sum, { out, back }) => sum + 3 + out.length + back.length, 0);
+  const count = pins.scripts.reduce((sum, { out, back }) => sum + 3 + out.length + back.length, 0);
   const named = Object.values(SCRIPTS).reduce((sum, [N, links]) => sum + 3 + 30 * (N < 5 ? N + (links ? N : 0) + 1 : 1), 0);
-  const whole = pinned === named && Object.keys(SCRIPTS).every((name) => pins.scripts.some((script) => script.name === name));
+  const whole = count === named && Object.keys(SCRIPTS).every((name) => pins.scripts.some((script) => script.name === name));
   return {
     ok: whole && !apart.length,
-    read: `${read} digests, ${pinned} of them the nine scripts' (${named} are named), S2 and S4 on one, two and four workers`,
+    read: `${read} digests, ${count} of them the nine scripts' (${named} are named), S2 and S4 on one, two and four workers`,
     number: `${apart.length} differ${apart.length ? `, the first ${apart[0]}` : ''}`,
     bar: 0,
   };
@@ -206,11 +210,12 @@ async function besideSecond(N, kind) {
   const { side, names, marks } = CREWS[N - 1], next = random(100 * N + KINDS.indexOf(kind));
   const made = () => ({ reads: names.map(() => turnOf(6 * next())), meets: pairsOf(N).map(() => turnOf(6 * next())) });
   const laws = kind === 'one law' ? [made()] : kind === 'fifteen laws' ? range(15).map(made) : null;
-  const lists = kind === 'fifteen laws' || (kind === "the words'" && N % 2 === 0) ? range(15).map(() => names.map(() => (next() < 0 ? 0 : 1))) : [marks];
+  const fifteenLists = kind === 'fifteen laws' || (kind === "the words'" && N % 2 === 0); // so three laws stand with fifteen lists too
+  const lists = fifteenLists ? range(15).map(() => names.map(() => (next() < 0 ? 0 : 1))) : [marks];
   const bar = U * (hostRounds(N) + secondRounds(N) + (laws ? 0 : turnsApart(N)));
 
   const crew = await host.makeCrew({
-    words: wordsOf(names), side, marks: lists.length > 1 ? lists : marks, ...(laws && { law: laws.length > 1 ? laws : laws[0] }),
+    words: wordsOf(names), side, marks: fifteenLists ? lists : marks, ...(laws && { law: laws.length > 1 ? laws : laws[0] }),
   });
   const walk = new second.Walk(N, side), start = startOf(walk.re.length, 7 * N);
   crew.state.set(start);
@@ -225,31 +230,34 @@ async function besideSecond(N, kind) {
   );
   return { N, kind, amplitudes: walk.re.length, number: apartFrom(walk, crew.state), bar };
 }
-function apartFrom(walk, state) {
-  let sum = 0;
-  for (let i = 0; i < walk.re.length; i++) sum += (state[2 * i] - walk.re[i]) ** 2 + (state[2 * i + 1] - walk.im[i]) ** 2;
-  return Math.sqrt(sum);
-}
-
 function load(walk, start) {
   for (let i = 0; i < walk.re.length; i++) {
     walk.re[i] = start[2 * i];
     walk.im[i] = start[2 * i + 1];
   }
 }
+function apartFrom(walk, state) { // the 2-norm between the two writings
+  let sum = state.length === 2 * walk.re.length ? 0 : NaN;
+  for (let i = 0; i < walk.re.length; i++) sum += (state[2 * i] - walk.re[i]) ** 2 + (state[2 * i + 1] - walk.im[i]) ** 2;
+  return Math.sqrt(sum);
+}
 
 async function rule({ quick }) {
   const beside = quick ? null : otherProcess('six'); // six walkers are 16,777,216 amplitudes: a process of their own
+  // The second writing has to be one: no line of the host's, no WebAssembly and nothing imported.
+  const text = (path) => readFileSync(path, 'utf8').split('\n').map((line) => line.trim()).filter((line) => /\w/.test(line));
+  const mine = new Set(text(HOST)), theirs = text(join(HERE, 'crew_second.mjs'));
+  const shared = theirs.filter((line) => mine.has(line) || (!line.startsWith('//') && /WebAssembly|import/.test(line))).length;
+
   const rows = [];
   for (const N of range(5)) for (const kind of KINDS) rows.push(await besideSecond(N + 1, kind));
   const verdict = (all) => {
-    const text = (path) => readFileSync(path, 'utf8').split('\n').map((line) => line.trim()).filter((line) => /\w/.test(line));
-    const mine = new Set(text(HOST)), theirs = text(join(HERE, 'crew_second.mjs'));
-    const shared = theirs.filter((line) => mine.has(line) || (!line.startsWith('//') && /WebAssembly|import/.test(line))).length;
     const worst = range(6).map((n) => all.filter((row) => row.N === n + 1).sort((a, b) => b.number - a.number)[0]);
+    const amplitudes = all.reduce((sum, row) => sum + row.amplitudes, 0);
     return {
       ok: shared === 0 && all.length === 18 && all.every(({ number, bar }) => number <= bar),
-      read: `${all.length} beats of one to six walkers, under one law, the words' and fifteen, ${many(all.reduce((s, r) => s + r.amplitudes, 0))} amplitudes; lines the two writings share ${shared}`,
+      read: `${all.length} beats of one to six walkers, under one law, the words' and fifteen, ${many(amplitudes)} amplitudes; `
+        + `lines the two writings share ${shared}`,
       number: `2-norm between the two writings at one to six walkers ${worst.map((row) => (row ? short(row.number) : 'none')).join(', ')}`,
       bar: worst.map((row) => (row ? short(row.bar) : 'none')).join(', '),
     };
@@ -264,12 +272,16 @@ async function rule({ quick }) {
 
 const READ = Math.PI / 60;
 const odd = (x) => (x ? 1 ^ odd(x & (x - 1)) : 0); // whether a string of bits has an odd count
-const SPINS = { '+z': [[1, 0], [0, 0]], '-z': [[0, 0], [1, 0]], '+x': [[Math.SQRT1_2, 0], [Math.SQRT1_2, 0]], '+y': [[Math.SQRT1_2, 0], [0, Math.SQRT1_2]] };
+const H = Math.SQRT1_2, SPINS = { '+z': [[1, 0], [0, 0]], '-z': [[0, 0], [1, 0]], '+x': [[H, 0], [H, 0]], '+y': [[H, 0], [0, H]] };
 const third = (m) => [[1, 0], [-0.5, Math.sqrt(3) / 2], [-0.5, -Math.sqrt(3) / 2]][((m % 3) + 3) % 3]; // the turn m / 3 of a whole
 const waveAt = (k, s) => third(coordinates(s, 3).reduce((sum, v, a) => sum + v * k[a], 0));
 const ZERO = [0, 0, 0], ONE = [1, 0, 0];
-const plainPairs = [ZERO, ONE].flatMap((k1) => ['+z', '-z'].flatMap((s1) => [ZERO, ONE].flatMap((k2) => ['+z', '-z'].map((s2) => [k1, s1, k2, s2]))));
-const lawAt = (N, read, meet) => range(15).map((h) => ({ reads: range(N).map(() => turnOf(read(h))), meets: pairsOf(N).map((pair) => turnOf(meet(h, pair))) }));
+const plain = [ZERO, ONE].flatMap((k) => ['+z', '-z'].map((s) => [k, s]));
+const plainPairs = plain.flatMap((a) => plain.map((b) => [...a, ...b]));
+// A law for each hop, by angles: every walker is read by read(hop), and each pair meets by meet(hop, pair).
+const lawAt = (N, read, meet) => range(15).map((h) => ({
+  reads: range(N).map(() => turnOf(read(h))), meets: pairsOf(N).map((pair) => turnOf(meet(h, pair))),
+}));
 
 // The square size of <x|y> and the square distance of the two pure states x and y.
 function overlap2(x, y) {
@@ -291,7 +303,8 @@ const less = (A, B) => A.map((v, i) => v - B[i]);
 // The matrix of `count` bits, kept on some of them, and the product of matrices on the bits that each one has.
 const pick = (x, kept, count) => kept.reduce((y, k) => 2 * y + ((x >> (count - 1 - k)) & 1), 0);
 function keepBits(M, count, kept) {
-  const n = 2 ** count, d = 2 ** kept.length, out = new Float64Array(2 * d * d), rest = range(count).filter((k) => !kept.includes(k));
+  const n = 2 ** count, d = 2 ** kept.length, out = new Float64Array(2 * d * d);
+  const rest = range(count).filter((k) => !kept.includes(k));
   for (const i of range(n)) for (const j of range(n)) {
     if (pick(i, rest, count) === pick(j, rest, count)) add(out, d, pick(i, kept, count), pick(j, kept, count), entry(M, n, i, j));
   }
@@ -300,7 +313,8 @@ function keepBits(M, count, kept) {
 function besideBits(count, parts) { // parts: [matrix, its bits]
   const n = 2 ** count, out = new Float64Array(2 * n * n);
   for (const i of range(n)) for (const j of range(n)) {
-    add(out, n, i, j, parts.reduce((z, [M, kept]) => times(z, entry(M, 2 ** kept.length, pick(i, kept, count), pick(j, kept, count))), [1, 0]));
+    const entries = parts.map(([M, kept]) => entry(M, 2 ** kept.length, pick(i, kept, count), pick(j, kept, count)));
+    add(out, n, i, j, entries.reduce(times));
   }
   return out;
 }
@@ -353,7 +367,8 @@ async function encounter1() {
     // J2: the same of the two readers' bits alone
     const Q = new Float64Array(32);
     for (const x of range(n / 2)) for (const y of range(n / 2)) for (const b of range(4)) for (const d of range(4)) {
-      add(Q, 4, b, d, times(entry(F, n, 2 * x + (b >> 1), 2 * y + (b & 1)), conj(entry(F, n, 2 * x + (d >> 1), 2 * y + (d & 1)))));
+      const [z, w] = [b, d].map((bits2) => entry(F, n, 2 * x + (bits2 >> 1), 2 * y + (bits2 & 1)));
+      add(Q, 4, b, d, times(z, conj(w)));
     }
     rows.set(`pair,${i},${name},J2`, sumOfSquares(less(Q, besideBits(2, [[keepBits(Q, 2, [0]), [0]], [keepBits(Q, 2, [1]), [1]]]))));
   }
@@ -399,7 +414,8 @@ function productWithOwn(F, n) { // F F+
 // An end is a state over 64 (a + 27 b) + 8 spins + bits.
 const BASE = [
   ...plainPairs.map(([k1, s1, k2, s2]) => [k1, s1, k2, s2, '+z']),
-  [[1, 1, 2], '+x', [1, 2, 2], '+y', '-z'], [ZERO, '+z', ZERO, '+z', '-z'], [ONE, '+x', ONE, '+y', '-z'], [[1, 1, 1], '+z', [1, 1, 1], '+z', '+z'],
+  [[1, 1, 2], '+x', [1, 2, 2], '+y', '-z'], [ZERO, '+z', ZERO, '+z', '-z'],
+  [ONE, '+x', ONE, '+y', '-z'], [[1, 1, 1], '+z', [1, 1, 1], '+z', '+z'],
 ];
 const SUM = range(27).map((s) => range(27).map((t) => placeAt(coordinates(s, 3).map((v, a) => v + coordinates(t, 3)[a]), 3)));
 const MINUS = range(27).map((s) => placeAt(coordinates(s, 3).map((v) => -v), 3));
@@ -409,7 +425,8 @@ async function ends2() {
   const all = only('01', '02', '12'), alone = only();
   // Three walkers on one place: each pair meets (PAIR), or the three turn by the product of their three values (SET, SETM).
   const maps = {
-    PAIR: [all], SET: [all, READ], SETM: [all, -READ], FREE: [alone], TWO12: [only('01')], TWO13: [only('02')], TWO23: [only('12')],
+    PAIR: [all], SET: [all, READ], SETM: [all, -READ], FREE: [alone],
+    TWO12: [only('01')], TWO13: [only('02')], TWO23: [only('12')],
   };
   const starts = BASE.map(([k1, s1, k2, s2, s3]) => {
     const state = new Float64Array(2 * 729 * 8);
@@ -453,9 +470,10 @@ function writeThree(crew, readers, t) {
   const r = 1 / Math.sqrt(3), A = [[[r, 0], [r, -r]], [[r, r], [-r, 0]]], [c, s] = turnOf(t);
   const recordOf = ({ memory, blockTables }) => {
     const at = new Uint32Array(memory.buffer)[blockTables[0] / 4 + 7];
-    return new Float64Array(memory.buffer, at + 16, (8 * 8 * 32) / 8); // an entry is four doubles: its lane, and then its coefficient
+    return new Float64Array(memory.buffer, at + 16, 8 * 8 * 4); // an entry is four doubles: its lane, and then its coefficient
   };
-  const from = recordOf(readers), to = recordOf(crew), reads = (i, j) => [from[4 * (8 * i + j) + 2], from[4 * (8 * i + j) + 3]];
+  const from = recordOf(readers), to = recordOf(crew);
+  const reads = (i, j) => [from[4 * (8 * i + j) + 2], from[4 * (8 * i + j) + 3]];
   const turn = (i, j) => {
     const [re, im] = range(3).reduce((z, k) => times(z, A[(i >> (2 - k)) & 1][(j >> (2 - k)) & 1]), [1, 0]);
     return [(i === j ? c : 0) + s * im, -s * re];
@@ -476,7 +494,8 @@ async function encounter2() {
     for (let d = 0; d < 27; d++) for (let q = 0; q < 4; q++) for (let r = 0; r < 4; r++) {
       let re = 0, im = 0;
       for (let b = 0; b < 27; b++) for (let a = 0; a < 27; a++) {
-        const p = 64 * (a + 27 * b) + mine[q], t = 64 * ((w === 1 ? a : SUM[a][d]) + 27 * (w === 0 ? b : SUM[b][d])) + mine[r];
+        const p = 64 * (a + 27 * b) + mine[q];
+        const t = 64 * ((w === 1 ? a : SUM[a][d]) + 27 * (w === 0 ? b : SUM[b][d])) + mine[r];
         for (let i = 0; i < rest.length; i++) {
           const x = 2 * (p + rest[i]), y = 2 * (t + rest[i]);
           re += X[x] * Y[y] + X[x + 1] * Y[y + 1];
@@ -500,7 +519,8 @@ async function encounter2() {
       all[2 * (8 * b + d)] += X[x] * X[y] + X[x + 1] * X[y + 1];
       all[2 * (8 * b + d) + 1] += X[x + 1] * X[y] - X[x] * X[y + 1];
     }
-    return { all, one: range(3).map((k) => keepBits(all, 3, [k])), two: Object.fromEntries(Object.entries(pairs).map(([t, ks]) => [t, keepBits(all, 3, ks)])) };
+    const two = Object.fromEntries(Object.entries(pairs).map(([name, ks]) => [name, keepBits(all, 3, ks)]));
+    return { all, one: range(3).map((k) => keepBits(all, 3, [k])), two };
   };
   const far = (A, B) => sumOfSquares(less(A, B)), others = (k) => range(3).filter((j) => j !== k);
   const nameOf = (ks) => ks.map((k) => k + 1).join('');
@@ -531,7 +551,9 @@ async function encounter2() {
     }
     rows.set(`D,${i},PAIR,REVP`, distance2(end('PAIR'), end('REVP')));
     rows.set(`D,${i},SETM,REVS`, distance2(end('SETM'), end('REVS')));
-    for (const name of ['PAIR', 'SET']) for (const t in pairs) rows.set(`T,${i},${name},${t}`, distance2(end(name), exchanged(end(name), pairs[t])));
+    for (const name of ['PAIR', 'SET']) for (const t in pairs) {
+      rows.set(`T,${i},${name},${t}`, distance2(end(name), exchanged(end(name), pairs[t])));
+    }
   }
   return rows;
 }
@@ -539,11 +561,14 @@ async function encounter2() {
 function exchanged(X, [a, b]) {
   const out = new Float64Array(X.length), order = [0, 1, 2];
   [order[a], order[b]] = [b, a];
-  const spot = (q, k) => order.reduce((x, j) => 2 * x + ((q >> (k + 2 - j)) & 1), 0) << k; // the spins (k = 3) or the bits (k = 0)
+  const spot = (q, k) => order.reduce((x, j) => 2 * x + ((q >> (k + 2 - j)) & 1), 0) << k; // the spins, k = 3, or the bits, k = 0
   for (let p = 0; p < 729; p++) {
     const at = [p % 27, Math.floor(p / 27), 0], back = MINUS[at[order[2]]];
     const from = 64 * (SUM[at[order[0]]][back] + 27 * SUM[at[order[1]]][back]);
-    for (let q = 0; q < 64; q++) out.set(X.subarray(2 * (from + spot(q, 3) + spot(q, 0)), 2 * (from + spot(q, 3) + spot(q, 0)) + 2), 2 * (64 * p + q));
+    for (let q = 0; q < 64; q++) {
+      const x = 2 * (from + spot(q, 3) + spot(q, 0));
+      out.set(X.subarray(x, x + 2), 2 * (64 * p + q));
+    }
   }
   return out;
 }
@@ -554,19 +579,26 @@ async function record() {
     { folder: 'a9b_encounter', made: encounter1, named: 224, bar: (key) => (key.startsWith('lone') ? 20000 : 90000) * U },
     { folder: 'a9b_encounter2', made: encounter2, named: 900, bar: () => 240000 * U },
   ];
-  const found = [];
+  const found = [], worst = new Map(); // by the bar
   for (const { folder, made, named, bar } of records) {
-    const mine = await made(), text = readFileSync(join(HERE, '../../conformance/unify', folder, 'run1/rows.csv'), 'utf8');
-    const rows = text.trim().split('\n').map((line) => [line.slice(0, line.lastIndexOf(',')), Number(line.slice(line.lastIndexOf(',') + 1))]);
-    const both = rows.filter(([key]) => mine.has(key)).map(([key, value]) => ({ bar: bar(key), off: Math.abs(mine.get(key) - value) }));
-    const past = both.filter(({ off, bar: most }) => !(off <= most)).length;
-    found.push({ named, rows: both.length, past, bars: [...new Set(both.map((row) => row.bar))].map((most) => ({ most, off: Math.max(...both.filter((row) => row.bar === most).map((row) => row.off)) })) });
+    const mine = await made(), file = join(HERE, '../../conformance/unify', folder, 'run1/rows.csv');
+    let rows = 0, past = 0;
+    for (const line of readFileSync(file, 'utf8').trim().split('\n')) {
+      const comma = line.lastIndexOf(','), key = line.slice(0, comma);
+      if (!mine.has(key)) continue;
+      const most = bar(key), off = Math.abs(mine.get(key) - Number(line.slice(comma + 1)));
+      rows++;
+      if (!(off <= most)) past++;
+      worst.set(most, Math.max(off, worst.get(most) ?? 0));
+    }
+    found.push({ named, rows, past });
   }
   return {
     ok: found.every(({ named, rows, past }) => rows === named && past === 0),
     read: `${found.map(({ rows, named }) => `${rows} of the ${named}`).join(' and ')} rows of ENCOUNTER-1 and ENCOUNTER-2`,
-    number: `${found.map(({ past }) => past).join(' and ')} past the bar; the largest differences, of one, two and three walkers, ${found.flatMap(({ bars }) => bars.map(({ off }) => short(off))).join(', ')}`,
-    bar: found.flatMap(({ bars }) => bars.map(({ most }) => short(most))).join(', '),
+    number: `${found.map(({ past }) => past).join(' and ')} past the bar; the largest differences, of one, two and three walkers, `
+      + [...worst.values()].map(short).join(', '),
+    bar: [...worst.keys()].map(short).join(', '),
   };
 }
 
@@ -591,11 +623,12 @@ function fieldOf(side, turns) {
 }
 
 async function links() {
-  const names = ['electron', 'up0', 'positron'];
+  const names = ['electron', 'up0', 'positron', 'down1', 'up2'];
   const cases = [
     { side: 7, charges: [1], marks: [0] }, // 343 places: two runs of links
-    { side: 3, charges: [1, -2], marks: [0, 1] },
+    { side: 7, charges: [1, -2], marks: [0, 1] },
     { side: 3, charges: [1, 1, -1], marks: [0, 1, 0] },
+    { side: 2, charges: [1, -1, 2, 1, -1], marks: [0, 1, 0, 0, 1] }, // five walkers: two passes of the rule before the links
   ];
   const read = [];
   for (const [i, { side, charges, marks }] of cases.entries()) {
@@ -611,7 +644,7 @@ async function links() {
 
     // the links and the walkers turned together, place by place, by a turn g: u(s) becomes g(s + 1) u(s) / g(s)
     const g = range(V).map(() => turnOf(6 * next()));
-    const moved = list.map((axes) => axes.map((links2, axis) => links2.map((z, s) => times(times(g[further(s, side, axis, 1)], z), conj(g[s])))));
+    const moved = list.map((axes) => axes.map((row, axis) => row.map((z, s) => times(times(g[further(s, side, axis, 1)], z), conj(g[s])))));
     const turned = (state) => {
       const to = new Float64Array(state.length), D = 2 ** N;
       for (let p = 0; p < V ** N; p++) {
@@ -633,7 +666,8 @@ async function links() {
   const most = (key) => read.map((row) => short(row[key])).join(', ');
   return {
     ok: read.every((row) => row.number <= row.bar && row.gauge <= row.gaugeBar && row.control > row.gaugeBar),
-    read: `${read.length} crews of one, two and three walkers in a field that differs at every link and every hop, ${many(read.reduce((s, r) => s + r.n, 0))} amplitudes`,
+    read: `${read.length} crews of one, two, three and five walkers in a field that differs at every link and every hop, `
+      + `${many(read.reduce((sum, row) => sum + row.n, 0))} amplitudes`,
     number: `2-norm from the second writing ${most('number')}; links and walkers turned together ${most('gauge')}`,
     bar: `${most('bar')}; ${most('gaugeBar')}`,
     more: `one link left unturned ${most('control')}`,
@@ -647,25 +681,31 @@ async function threeWays() {
   const classes = [], names = ['electron', 'up1', 'positron'];
   for (const [N, side, field] of [[1, 6], [2, 6], [3, 4], [2, 4, true]]) {
     const S = side / 2, D = 2 ** N, what = { words: wordsOf(names.slice(0, N)), side, marks: [0, 1, 0].slice(0, N) };
-    // a walker's place u of the class, after a hop, is 2 u + p on the box
-    const ofBox = (u, hop) => placeAt(coordinates(u, S).map((v, a) => 2 * v + beat.slice(0, hop + 1).filter(({ axis, size }) => axis === a && size === 1).length % 2), side);
-    const links = field && fieldOf(side, taken(someLinks(side ** 3, random(61)), [1, -1]));
-    const box = await host.makeCrew({ ...what, ...(links && { field: links }) });
-    const half = await host.makeCrew({ ...what, parityClass: true, ...(links && { field: (hop, j, u) => links(hop, j, ofBox(u, hop)) }) });
+    // a walker's place u of the class, after a hop, is 2 u + p on the box: p is odd after an odd count of hops of one
+    const p = (hop, a) => beat.slice(0, hop + 1).filter(({ axis, size }) => axis === a && size === 1).length % 2;
+    const ofBox = (u, hop) => placeAt(coordinates(u, S).map((v, a) => 2 * v + p(hop, a)), side);
+    const matrix = field && fieldOf(side, taken(someLinks(side ** 3, random(61)), [1, -1]));
+    const box = await host.makeCrew({ ...what, ...(field && { field: matrix }) });
+    const half = await host.makeCrew({ ...what, parityClass: true, ...(field && { field: (hop, j, u) => matrix(hop, j, ofBox(u, hop)) }) });
     const tuples = half.state.length / (2 * D), start = startOf(tuples * D, 60 + N);
-    const at = range(tuples).map((p) => standing(p, N, S ** 3).reduce((q, u, j) => q + ofBox(u, -1) * side ** (3 * j), 0));
+    const places = range(tuples).map((i) => standing(i, N, S ** 3).reduce((sum, u, j) => sum + ofBox(u, -1) * side ** (3 * j), 0));
     half.state.set(start);
-    at.forEach((q, p) => box.state.set(start.subarray(2 * D * p, 2 * D * (p + 1)), 2 * D * q));
+    places.forEach((at, i) => box.state.set(start.subarray(2 * D * i, 2 * D * (i + 1)), 2 * D * at));
     await box.beat();
     await half.beat();
-    const onClass = new Float64Array(start.length);
-    at.forEach((q, p) => { onClass.set(box.state.subarray(2 * D * q, 2 * D * (q + 1)), 2 * D * p); box.state.fill(0, 2 * D * q, 2 * D * (q + 1)); });
-    classes.push({ doubles: box.state.length, apart: bitsApart(onClass, half.state), off: box.state.reduce((sum, x) => sum + (x !== 0), 0) });
+    const onClass = new Float64Array(start.length), rest = box.state.slice();
+    places.forEach((at, i) => {
+      onClass.set(rest.subarray(2 * D * at, 2 * D * (at + 1)), 2 * D * i);
+      rest.fill(0, 2 * D * at, 2 * D * (at + 1));
+    });
+    classes.push({ doubles: rest.length, apart: bitsApart(onClass, half.state), off: rest.reduce((sum, x) => sum + (x !== 0), 0) });
   }
 
   // Relative places at a momentum K = 2 pi n / side beside all places: a wave e^(i K.x) of the last walker.
   const momenta = [];
-  for (const [N, side, n, parityClass] of [[1, 6, [1, 2, 5], true], [2, 3, [1, 0, 2], false], [2, 6, [1, 2, 3], true], [3, 3, [2, 1, 1], false], [3, 4, [1, 3, 2], true]]) {
+  for (const [N, side, n, parityClass] of [
+    [1, 6, [1, 2, 5], true], [2, 3, [1, 0, 2], false], [2, 6, [1, 2, 3], true], [3, 3, [2, 1, 1], false], [3, 4, [1, 3, 2], true],
+  ]) {
     const S = parityClass ? side / 2 : side, V = S ** 3, D = 2 ** N, K = n.map((m) => (2 * Math.PI * m) / side);
     const what = { words: wordsOf(names.slice(0, N)), side, parityClass, marks: [0, 1, 1].slice(0, N) };
     const start = startOf(V ** (N - 1) * D, 70 + N);
@@ -674,7 +714,7 @@ async function threeWays() {
       for (let p = 0; p < V ** N; p++) {
         const at = standing(p, N, V).map((s) => coordinates(s, S)), last = at[N - 1];
         const from = at.slice(0, -1).reduce((sum, x, j) => sum + placeAt(x.map((v, a) => v - last[a]), S) * V ** j, 0);
-        const waves = last.reduce((sum, v, a) => sum + n[a] * v * (parityClass ? 2 : 1), 0) % side; // a whole number, so its turn is good
+        const waves = last.reduce((sum, v, a) => sum + n[a] * v * (parityClass ? 2 : 1), 0) % side; // a whole number, so the angle is small
         const [c, s] = turnOf((2 * Math.PI * waves) / side), z = [c / Math.sqrt(V), s / Math.sqrt(V)];
         for (let l = 0; l < D; l++) all.set(times(z, [state[2 * (D * from + l)], state[2 * (D * from + l) + 1]]), 2 * (D * p + l));
       }
@@ -686,11 +726,12 @@ async function threeWays() {
     const all = await afterBeat(what, spread(start)), still = await afterBeat({ ...what, relative: [0, 0, 0] }, start);
     momenta.push({ number: gap(spread(await afterBeat({ ...what, relative: K }, start)), all), bar, control: gap(spread(still), all) });
   }
-  const list = (key) => momenta.map((row) => short(row[key])).join(', ');
+  const list = (key) => momenta.map((row) => short(row[key])).join(', '), total = (key) => classes.reduce((sum, row) => sum + row[key], 0);
   return {
-    ok: classes.every(({ apart, off }) => apart === 0 && off === 0) && momenta.every(({ number, bar, control }) => number <= bar && control > bar),
-    read: `${classes.length} crews on a class, one in a field, ${many(classes.reduce((s, c) => s + c.doubles, 0))} doubles of their boxes, and ${momenta.length} crews at a momentum`,
-    number: `${classes.reduce((s, c) => s + c.apart, 0)} doubles differ on the class and ${classes.reduce((s, c) => s + c.off, 0)} off it are not 0; 2-norm at momentum K ${list('number')}`,
+    ok: total('apart') === 0 && total('off') === 0 && momenta.every(({ number, bar, control }) => number <= bar && control > bar),
+    read: `${classes.length} crews on a class, one of them in a field, ${many(total('doubles'))} doubles of their boxes, `
+      + `and ${momenta.length} crews at a momentum`,
+    number: `${total('apart')} doubles differ on the class and ${total('off')} off it are not 0; 2-norm at momentum K ${list('number')}`,
     bar: `0; ${list('bar')}`,
     more: `momentum zero in its place ${list('control')}`,
   };
@@ -707,7 +748,8 @@ async function contact() {
   // basis, each with its turn, which is within 12, make the matrix: two products a term and the sum of d.
   const contactRounds = (n) => {
     const d = 2 ** n, vector = range(n).reduce((e) => Math.SQRT2 * (e + 7 + PRODUCT), 0);
-    return overHops(15, (hop) => n * hopOf(hop)) + 6 * ((PRODUCT + d - 1) * Math.sqrt(d) + 2 * Math.sqrt(d) * vector + 12 + (2 * PRODUCT + d - 1) * d);
+    const table = 2 * Math.sqrt(d) * vector + 12 + (2 * PRODUCT + d - 1) * d;
+    return overHops(15, (hop) => n * hopOf(hop)) + 6 * ((PRODUCT + d - 1) * Math.sqrt(d) + table);
   };
   for (const [N, side, charge] of [[2, 3, -1 / 3], [2, 4, 2 / 3], [3, 3, -1 / 3], [3, 3, 2 / 3], [3, 2, 1]]) {
     const V = side ** 3, D = 2 ** N, bar = U * (contactRounds(N) + hostRounds(N) + turnsApart(N, 6));
@@ -715,11 +757,12 @@ async function contact() {
     for (const kind of [1, -1]) {
       // a state that an exchange of two walkers keeps (1) or turns the sign of (-1); the generator's numbers have 32 bits, so the
       // sums are exact and so is the state's kind
-      const next = random(80 + N + side), some = Float64Array.from({ length: 2 * D * V ** N }, next), start = new Float64Array(some.length);
+      const some = Float64Array.from({ length: 2 * D * V ** N }, random(80 + N + side)), start = new Float64Array(some.length);
       for (let p = 0; p < V ** N; p++) for (let c = 0; c < D; c++) {
         const at = standing(p, N, V);
         for (const order of orders[N]) {
-          const q = order.reduce((sum, v, j) => sum + at[v] * V ** j, 0), l = order.reduce((x, v) => 2 * x + ((c >> (N - 1 - v)) & 1), 0);
+          const q = order.reduce((sum, v, j) => sum + at[v] * V ** j, 0);
+          const l = order.reduce((x, v) => 2 * x + ((c >> (N - 1 - v)) & 1), 0);
           const sign = kind === 1 ? 1 : signOf(order), from = 2 * (D * q + l), to = 2 * (D * p + c);
           start[to] += sign * some[from];
           start[to + 1] += sign * some[from + 1];
@@ -733,11 +776,12 @@ async function contact() {
       // its pulses stand after the second and the third hop of a frame, and read no walker
       const at = (angle) => afterBeat({ side, law: lawAt(N, () => 0, (h) => (h % 5 === 1 || h % 5 === 2 ? angle : 0)) }, start);
       const strength = (sign) => ANGLE * (charge - (1 - sign) / 2);
-      read.push({ N, n: start.length / 2, number: gap(await at(strength(kind)), end), bar, control: gap(await at(strength(-kind)), end) });
+      const number = gap(await at(strength(kind)), end), control = gap(await at(strength(-kind)), end);
+      read.push({ N, n: start.length / 2, number, bar, control });
     }
     await theirs.close();
   }
-  const most = (key) => [2, 3].map((n) => short(Math.max(...read.filter(({ N }) => N === n).map((row) => row[key])))).join(', ');
+  const most = (key) => [2, 3].map((n) => short(Math.max(...read.filter((row) => row.N === n).map((row) => row[key])))).join(', ');
   return {
     ok: read.length === 10 && read.every(({ number, bar, control }) => number <= bar && control > bar),
     read: `${read.length} beats of two and three walkers, both kinds, ${many(read.reduce((s, r) => s + r.n, 0))} amplitudes`,
@@ -769,7 +813,8 @@ async function current() {
     { names: ['electron', 'electron', 'positron'], side: 3, marks: [0, 1, 0] },
     { names: ['up0', 'up1', 'down2'], side: 6, marks: [0, 0, 0], parityClass: true },
   ].entries()) {
-    const N = names.length, V = side ** 3, D = 2 ** N, held = parityClass ? side / 2 : side, W = held ** 3, q = names.map((name) => CHARGE[name]);
+    const N = names.length, V = side ** 3, D = 2 ** N, q = names.map((name) => CHARGE[name]);
+    const held = parityClass ? side / 2 : side, W = held ** 3; // the side held, and a walker's places
     const field = charges && fieldOf(side, taken(someLinks(V, random(90 + i)), charges));
     const crew = await host.makeCrew({ words: wordsOf(names), side, marks, parityClass, ...(field && { field }) });
     const tuples = crew.state.length / (2 * D), offset = [0, 0, 0];
@@ -798,7 +843,7 @@ async function current() {
             for (let c = 0; c < D; c++) if (!(c & bit)) {
               const a = 2 * (D * p + c), b = a + 2 * bit, [x, y, z, w] = [state[a], state[a + 1], state[b], state[b + 1]];
               weight += x * x + y * y + (z * z + w * w);
-              along += axis === 0 ? 2 * (x * z + y * w) : axis === 1 ? 2 * (x * w - y * z) : x * x + y * y - (z * z + w * w);
+              along += [2 * (x * z + y * w), 2 * (x * w - y * z), x * x + y * y - (z * z + w * w)][axis];
             }
             const from = placeAt(where(standing(p, N, W)[j]), side);
             for (let k = 0; k < size; k++) for (const sums of k ? [carried] : [carried, oneLink]) {
@@ -812,16 +857,19 @@ async function current() {
       if (size === 1) offset[axis] ^= 1;
     }
     const after = chargeAt();
-    const miss = (sums) => Math.max(...range(V).map((s) => Math.abs(after.at(s) - before.at(s) - range(3).reduce((sum, axis) => sum + sums[axis].at(further(s, side, axis, -1)) - sums[axis].at(s), 0))));
+    const came = (sums, s) => range(3).reduce((sum, axis) => sum + sums[axis].at(further(s, side, axis, -1)) - sums[axis].at(s), 0);
+    const miss = (sums) => Math.max(...range(V).map((s) => Math.abs(after.at(s) - before.at(s) - came(sums, s))));
     // The state's own rounding, twice for a square. And the gate's sums: a weight is 2 D squares at most, its charge, a sum that keeps
     // what it drops and the last line's, 2 D + 12 in all, and a walker's weight is met on 18 links in a beat and at two places.
-    const bar = U * q.reduce((sum, v) => sum + Math.abs(v), 0) * (2 * (hostRounds(N) + (field ? linkRounds(N) : 0)) + (CROSSED + 2) * (2 * D + 12));
+    const rounds = 2 * (hostRounds(N) + (field ? linkRounds(N) : 0)) + (CROSSED + 2) * (2 * D + 12);
+    const bar = U * rounds * q.reduce((sum, v) => sum + Math.abs(v), 0);
     read.push({ places: V, number: miss(carried), bar, control: miss(oneLink) });
   }
   const list = (key) => read.map((row) => short(row[key])).join(', ');
   return {
     ok: read.every(({ number, bar, control }) => number <= bar && control > bar),
-    read: `${many(read.reduce((s, r) => s + r.places, 0))} places of ${read.length} crews of one to three walkers, two of them in a field and one on a class`,
+    read: `${many(read.reduce((sum, row) => sum + row.places, 0))} places of ${read.length} crews of one to three walkers, `
+      + 'two of them in a field and one on a class',
     number: `the charge that came and went, at most ${list('number')} off`,
     bar: list('bar'),
     more: `a hop of two places on one link ${list('control')}`,
@@ -834,7 +882,8 @@ const ring = (x, L) => Math.min(((x % L) + L) % L, ((-x % L) + L) % L); // how f
 
 async function reach() {
   // two walkers from one place, on the class of side 14, read after each frame
-  const side = 14, S = side / 2, V = S ** 3, crew = await host.makeCrew({ words: wordsOf(['electron', 'positron']), side, parityClass: true, marks: [0, 1] });
+  const side = 14, S = side / 2, V = S ** 3;
+  const crew = await host.makeCrew({ words: wordsOf(['electron', 'positron']), side, parityClass: true, marks: [0, 1] });
   crew.state[2 * 1] = 0.6;
   crew.state[2 * 2 + 1] = 0.8;
   const far = [0, 0, 0], offset = [0, 0, 0];
@@ -844,8 +893,8 @@ async function reach() {
     far[axis] += size;
     offset[axis] = (offset[axis] + size) % 2;
     if (hop % 5 !== 4) continue;
-    const state = crew.state, beyond = (most) => range(V).map((u) => coordinates(u, S).some((v, a) => ring(2 * v + offset[a], side) > most[a]));
-    const out = beyond(far), five = beyond([5, 5, 5]);
+    const beyond = (most) => range(V).map((u) => coordinates(u, S).some((v, a) => ring(2 * v + offset[a], side) > most[a]));
+    const state = crew.state, out = beyond(far), five = beyond([5, 5, 5]);
     for (let p = 0; p < V * V; p++) {
       let some = 0;
       for (let k = 8 * p; k < 8 * (p + 1); k++) some += state[k] !== 0;
@@ -856,7 +905,7 @@ async function reach() {
   }
   return {
     ok: outside > 0 && inside > 0 && notZero === 0 && control > 0 && far.every((v) => v === 6),
-    read: `${many(outside)} doubles outside ${far.join(', ')} half-cells on the three axes, after each frame, two walkers on side 14`,
+    read: `${many(outside)} doubles outside two half-cells a frame on an axis, six in the beat, after each frame, two walkers on side 14`,
     number: `${notZero} are not 0`,
     bar: 0,
     more: `beyond a reach of five ${many(control)} are not 0`,
@@ -879,7 +928,8 @@ async function unfelt() {
     for (const hop of frame) await pair.run(pair.operations(hop));
     const state = pair.state, own = new Float64Array(2 * n * n);
     for (const y of range(V)) for (const t of [0, 1]) {
-      const held = range(n).map((i) => 2 * (2 * (i & 1) + t + 4 * ((i >> 1) + V * y))).map((k, i) => [i, state[k], state[k + 1]]).filter(([, a, b]) => a !== 0 || b !== 0);
+      const at = range(n).map((i) => 2 * (2 * (i & 1) + t + 4 * ((i >> 1) + V * y)));
+      const held = at.map((k, i) => [i, state[k], state[k + 1]]).filter(([, a, b]) => a !== 0 || b !== 0);
       for (const [i, a, b] of held) for (const [j, c, d] of held) add(own, n, i, j, [a * c + b * d, b * c - a * d]);
     }
     let most = 0;
@@ -938,8 +988,9 @@ async function whole() {
   ], read = [];
   for (const [i, { names, side, marks, parityClass = false, K, inField }] of cases.entries()) {
     const N = names.length, field = inField && fieldOf(side, taken(someLinks(side ** 3, random(110)), [1, -1]));
-    const crew = await host.makeCrew({ words: wordsOf(names), side, marks, parityClass, ...(K && { relative: K }), ...(field && { field }) });
-    const start = startOf(crew.state.length / 2, 111 + i);
+    const what = { words: wordsOf(names), side, marks, parityClass, ...(K && { relative: K }), ...(field && { field }) };
+    const crew = await host.makeCrew(what), start = startOf(crew.state.length / 2, 111 + i);
+    // each way the host's own, and how far the turns and the links are from size one
     const way = hostRounds(N) + turnsApart(N) + (field ? linkRounds(N) + 2 * CROSSED * N : 0) + (K ? momentumRounds(K) : 0);
     crew.state.set(start);
     await crew.beat();
@@ -950,7 +1001,8 @@ async function whole() {
   const list = (key) => read.map((row) => short(row[key])).join(', ');
   return {
     ok: read.every(({ kept, back, bar, moved }) => kept <= bar && back <= bar && moved > bar),
-    read: `${read.length} crews of two to five walkers out and back, ${many(read.reduce((s, r) => s + r.n, 0))} amplitudes: a box, a field, a momentum on a class, a class`,
+    read: `${read.length} crews of two to five walkers out and back, ${many(read.reduce((sum, row) => sum + row.n, 0))} amplitudes: `
+      + 'a box, a field, a momentum on a class, a class',
     number: `2-norm from the start ${list('back')}; the norm moved by ${list('kept')}`,
     bar: list('bar'),
     more: `the beat itself moves the state by ${list('moved')}`,
@@ -971,8 +1023,9 @@ async function refusals() {
       return error.name === 'Refusal' && !pages ? error.what : `${error.name}: ${error.message}`;
     } finally { WebAssembly.Memory = Memory; }
   };
-  const { electron } = host.WORDS, crewOf = (N, more) => ({ words: Array(N).fill(electron), side: 4, ...more });
-  const law = (...turn) => ({ reads: [[1, 0], turn.length ? turn : [0.6, 0.8]], meets: [[0.8, -0.6]] }), laws = (n) => range(n).map(() => law()), lists = (n) => range(n).map(() => [0, 1]);
+  const crewOf = (N, more) => ({ words: Array(N).fill(host.WORDS.electron), side: 4, ...more });
+  const law = (...turn) => ({ reads: [[1, 0], turn.length ? turn : [0.6, 0.8]], meets: [[0.8, -0.6]] }); // of two walkers
+  const laws = (n) => range(n).map(() => law()), lists = (n) => range(n).map(() => [0, 1]), still = () => [1, 0, 0, 0, 0, 0, 1, 0];
 
   // A crew that lives while the calls are refused: its bytes stay as they are.
   const alive = await host.makeCrew(crewOf(2)), digest = () => sha(new Uint8Array(alive.memory.buffer));
@@ -984,7 +1037,8 @@ async function refusals() {
   const folder = mkdtempSync(join(tmpdir(), 'crew-')), other = join(folder, 'crew.mjs');
   const withOther = async (what) => {
     copyFileSync(HOST, other);
-    writeFileSync(join(folder, 'kernel_walkers_simd.wasm'), Buffer.concat([readFileSync(join(HERE, 'kernel_walkers_simd.wasm')), Buffer.from([0, 2, 1, 120])]));
+    const kernel = readFileSync(join(HERE, 'kernel_walkers_simd.wasm'));
+    writeFileSync(join(folder, 'kernel_walkers_simd.wasm'), Buffer.concat([kernel, Buffer.from([0, 2, 1, 120])]));
     return (await import(pathToFileURL(other))).makeCrew(what);
   };
 
@@ -993,15 +1047,17 @@ async function refusals() {
     ['walkers', crewOf(0)], ['walkers', crewOf(7, { side: 2 })],
     ['class', crewOf(2, { side: 3, parityClass: true })], ['class', crewOf(1, { side: 7, parityClass: true })],
     ['side', crewOf(1, { side: 1 })], ['side', crewOf(2, { side: 1, relative: [0, 0, 0] })],
-    ['field', crewOf(2, { relative: [0, 0, 0], field: () => [1, 0, 0, 0, 0, 0, 1, 0] })],
-    ...[2, 5, 14, 16].map((n) => ['count', crewOf(2, { law: laws(n) })]), ...[3, 14, 16].map((n) => ['count', crewOf(2, { marks: lists(n) })]),
+    ['field', crewOf(2, { relative: [0, 0, 0], field: still })],
+    ...[2, 5, 14, 16].map((n) => ['count', crewOf(2, { law: laws(n) })]),
+    ...[3, 14, 16].map((n) => ['count', crewOf(2, { marks: lists(n) })]),
+    ['count', crewOf(3, { law: law() })], ['count', crewOf(2, { marks: [0, 1, 1] })], // a law or a list of another crew's size
     ['turn', crewOf(2, { law: law(1, 3.4e-8) })], ['turn', crewOf(2, { law: [law(), law(), law(NaN, 0)] })],
     ['turn', crewOf(2, { law: [...laws(14), { ...law(), meets: [[0.6, 0.6]] }] })],
     ['size', crewOf(1, { side: 362 })], ['size', crewOf(4, { side: 8, parityClass: true })],
     ['RangeError: one to 12 workers', crewOf(2, { workers: 13 })], // beside the eight: the scratch ends where the tables start
   ];
   const allowed = [
-    crewOf(1), crewOf(6, { side: 2 }), crewOf(6, { side: 2, parityClass: true }), crewOf(2, { parityClass: true, field: () => [1, 0, 0, 0, 0, 0, 1, 0] }),
+    crewOf(1), crewOf(6, { side: 2 }), crewOf(6, { side: 2, parityClass: true }), crewOf(2, { parityClass: true, field: still }),
     crewOf(2, { law: law() }), ...[1, 3, 15].map((n) => crewOf(2, { law: laws(n) })), ...[1, 15].map((n) => crewOf(2, { marks: lists(n) })),
     crewOf(2, { law: law(1, 3.1e-8) }), crewOf(1, { side: 361 }), crewOf(3, { side: 12, parityClass: true }),
   ];
@@ -1019,8 +1075,10 @@ async function refusals() {
   } finally { rmSync(folder, { recursive: true }); }
   return {
     ok: wrong.length === 0 && new Set(refused.map(([what]) => what)).size === 9,
-    read: `${refused.length} calls of the eight refusals and ${allowed.length} that are allowed; at the edge of 3 GiB a walker on side 361 is allowed and on side 362 refused`,
-    number: `${wrong.length} went wrong${wrong.length ? `, the first ${wrong[0]}` : '; no memory was made, and a crew beside them kept every byte'}`,
+    read: `${refused.length} calls of the eight refusals and ${allowed.length} that are allowed; `
+      + 'at the edge of 3 GiB a walker on side 361 is allowed and on side 362 refused',
+    number: `${wrong.length} went wrong${wrong.length ? `, the first ${wrong[0]}`
+      : '; no memory was made, and a crew beside them kept every byte'}`,
     bar: 0,
   };
 }
@@ -1029,7 +1087,8 @@ async function refusals() {
 
 // One process, one crew, one beat to warm it, and the time of the next.
 async function timed(workers) {
-  const crew = await host.makeCrew({ words: wordsOf(['electron', 'positron', 'electron']), side: 8, parityClass: true, marks: [0, 1, 0], workers });
+  const what = { words: wordsOf(['electron', 'positron', 'electron']), side: 8, parityClass: true, marks: [0, 1, 0] };
+  const crew = await host.makeCrew({ ...what, workers });
   crew.state.set(startOf(crew.state.length / 2, 131));
   await crew.beat();
   const from = performance.now();
@@ -1047,17 +1106,18 @@ async function cost() {
     read: `${runs.length} processes, three walkers on the class of side 8, four workers`,
     number: `a beat in ${Math.round(median)} ms, the median of ${runs.map(Math.round).join(', ')}`,
     bar: `${BAR} ms`,
-    more: `on one worker ${Math.round(one)} ms, ${one > BAR ? 'past the bar' : 'under the bar: on this machine the bar does not tell four workers from one'}`,
+    more: `on one worker ${Math.round(one)} ms, ${one > BAR ? 'past the bar' : 'under the bar too'}`,
   };
 }
 
 // ---- G14: the words ----------------------------------------------------------------------------------------------------------------
 
 async function words() {
-  // the gate's own reading of a word, a string of five bits: each frame has the beat's sign when its step has the same, and else nothing
-  const WHOLE = [0.9986295347545738, 0.052335956242943835], all = range(32).map((w) => w.toString(2).padStart(5, '0'));
-  const read = (w, f) => (w[3] !== w[f] ? 0 : w[3] === '1' ? 1 : -1), turn = (r) => (r ? [WHOLE[0], r * WHOLE[1]] : [1, 0]);
-  const list = (w) => [...w].map(Number), same = (a, b) => Object.is(a[0], b[0]) && Object.is(a[1], b[1]);
+  // The gate's own reading of a word, a string of five bits: a frame has the beat's sign where its step has the same, and else nothing.
+  const all = range(32).map((w) => w.toString(2).padStart(5, '0')), list = (w) => [...w].map(Number);
+  const read = (w, f) => (w[3] !== w[f] ? 0 : w[3] === '1' ? 1 : -1);
+  const turn = (r) => (r ? [0.9986295347545738, r * 0.052335956242943835] : [1, 0]);
+  const same = (a, b) => Object.is(a[0], b[0]) && Object.is(a[1], b[1]);
   let seen = 0, wrong = 0;
   const check = (good) => { seen++; if (!good) wrong++; };
   for (const w of all) for (const v of all) host.lawOfWords([list(w), list(v)]).forEach(({ reads, meets }, f) => {
@@ -1065,7 +1125,9 @@ async function words() {
     check(same(meets[0], turn(read(w, f) * read(v, f))));
   });
   const six = [1, 2, 14, 22, 26, 30].map((i) => all[i]); // six words at once: every pair in its own place
-  host.lawOfWords(six.map(list)).forEach(({ meets }, f) => pairsOf(6).forEach(([j, k], i) => check(same(meets[i], turn(read(six[j], f) * read(six[k], f))))));
+  host.lawOfWords(six.map(list)).forEach(({ meets }, f) => pairsOf(6).forEach(([j, k], i) => {
+    check(same(meets[i], turn(read(six[j], f) * read(six[k], f))));
+  }));
 
   // ReadCharge.frames_met: in how many frames two words meet, with the sign; taken from the host's table
   const met = (w, v) => host.lawOfWords([w, v]).reduce((sum, { meets: [[, s]] }) => sum + Math.sign(s), 0);
@@ -1085,8 +1147,14 @@ async function words() {
     check(sum([up[a], up[b], down[c]], f) === signs(positron)[f] && signs(positron)[f] === 1);
     check(sum([up[a], down[b], down[c]], f) === 0);
   }
-  for (const w of all) check(signs(host.antiparticle(list(w))).every((s, f) => s === -signs(list(w))[f])); // a word turned over is read the other way
-  return { ok: seen > 0 && wrong === 0, read: `${many(seen)} rows: 32 words, their pairs, three frames`, number: `${wrong} differ from the table the gate forms from the bits`, bar: 0 };
+  // a word turned over is read the other way
+  for (const w of all) check(signs(host.antiparticle(list(w))).every((s, f) => s === -signs(list(w))[f]));
+  return {
+    ok: seen > 0 && wrong === 0,
+    read: `${many(seen)} rows: 32 words, their pairs, three frames`,
+    number: `${wrong} differ from the table the gate forms from the bits`,
+    bar: 0,
+  };
 }
 
 // ---- the run -------------------------------------------------------------------------------------------------------------------------
@@ -1098,7 +1166,8 @@ const PARTS = {
   'beat:1': () => timed(1),
 };
 function otherProcess(part) {
-  const child = spawn(process.execPath, [fileURLToPath(import.meta.url), '--host', HOST, '--part', part], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const flags = ['--host', HOST, '--part', part];
+  const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...flags], { stdio: ['ignore', 'pipe', 'inherit'] });
   const from = performance.now();
   let text = '', stopped = false;
   child.stdout.on('data', (chunk) => { text += chunk; });
@@ -1115,34 +1184,42 @@ const TESTS = [
   ['G11', 'whole', whole], ['G12', 'refusals', refusals], ['G13', 'cost', cost], ['G14', 'words', words],
 ];
 const line = (id, name, { ok, read, number, bar, more }) => (
-  `${id.padEnd(4)}${name.padEnd(17)}${ok ? 'green' : 'RED  '}  read: ${read}. number: ${number}. bar: ${bar}.${more ? ` control: ${more}.` : ''}`);
+  `${id.padEnd(4)}${name.padEnd(17)}${ok ? 'green' : 'RED  '}  read: ${read}. number: ${number}. bar: ${bar}.`
+  + (more ? ` control: ${more}.` : ''));
 
+// Runs the tests in order, and then prints their lines: G2's comes last, from the process beside this one. With --first-red
+// the first red line is the only one. Says whether all were green.
 async function gate() {
   const firstRed = given('--first-red'), noCost = given('--no-cost'), only = valueOf('--only')?.split(',');
-  const wanted = TESTS.filter(([id]) => (!only || only.includes(id)) && !(noCost && id === 'G13'));
-  const verdicts = [];
+  const wanted = TESTS.filter(([id]) => !only || only.includes(id)), verdicts = [];
+  const ends = (id, name, verdict) => {
+    console.log(`${line(id, name, verdict)}\ncrew gates: ends at the first red test, ${id}`);
+    return false;
+  };
   for (const [id, name, test] of wanted) {
+    if (noCost && id === 'G13') continue;
     const from = performance.now();
     let verdict;
-    try { verdict = await test({ quick: firstRed }); } catch (error) { verdict = { ok: false, read: 'nothing to its end', number: `${error.name}: ${error.message}`, bar: 'none' }; }
-    console.error(`  ${id}: ${((performance.now() - from) / 1000).toFixed(1)} s`);
-    verdicts.push([id, name, verdict]);
-    if (firstRed && verdict.ok === false) {
-      console.log(line(id, name, verdict));
-      console.log(`crew gates: ends at the first red test, ${id}`);
-      return false;
+    try {
+      verdict = await test({ quick: firstRed });
+    } catch (error) {
+      verdict = { ok: false, read: 'not to its end', number: `${error.name}: ${error.message}`, bar: 'none' };
     }
+    console.error(`  ${id}: ${((performance.now() - from) / 1000).toFixed(1)} s`);
+    if (firstRed && verdict.ok === false) return ends(id, name, verdict);
+    verdicts.push([id, name, verdict]);
   }
-  let green = 0;
-  for (const [id, name, verdict] of verdicts) {
-    const last = verdict.later ? await verdict.later() : verdict;
-    console.log(line(id, name, last));
-    if (last.ok) green++;
-    else if (firstRed) { console.log(`crew gates: ends at the first red test, ${id}`); return false; }
+  for (const row of verdicts) {
+    if (row[2].later) row[2] = await row[2].later();
+    if (firstRed && !row[2].ok) return ends(...row);
   }
-  if (noCost) console.log('G13 cost             left out (--no-cost)');
-  console.log(`crew gates: ${green}/${wanted.length}`);
-  return green === wanted.length;
+  for (const [id, name] of wanted) {
+    const row = verdicts.find((other) => other[0] === id);
+    console.log(row ? line(...row) : `${id.padEnd(4)}${name.padEnd(17)}left out (--no-cost)`);
+  }
+  const green = verdicts.filter(([, , { ok }]) => ok).length;
+  console.log(`crew gates: ${green}/${verdicts.length}${verdicts.length < wanted.length ? ', and G13 left out' : ''}`);
+  return verdicts.length > 0 && green === verdicts.length;
 }
 
 if (given('--part')) console.log(JSON.stringify(await PARTS[valueOf('--part')]()));

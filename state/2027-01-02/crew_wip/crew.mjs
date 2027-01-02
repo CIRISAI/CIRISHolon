@@ -220,11 +220,13 @@ export async function makeCrew({
   const N = (words ?? [law].flat()[0]?.reads ?? []).length;
   if (N < 1 || N > 6) throw new Refusal('walkers', `a crew is one to six walkers, and this one is ${N}`);
   if (parityClass && side % 2) throw new Refusal('class', 'a box of odd side has no parity class');
-  if (!(Number.isInteger(side) && side >= 2)) throw new Refusal('side', 'a side is two places or more: a hop of two leaves a box of side 1');
+  // a hop of two places leaves a box of side 1
+  if (!(Number.isInteger(side) && side >= 2)) throw new Refusal('side', 'a side is a whole number, two or more');
   if (field && relative) throw new Refusal('field', 'a field needs the place of every walker');
 
   const laws = [law ?? lawOfWords(words)].flat();
-  const lists = (typeof marks?.[0] === 'object' ? [...marks] : [marks ?? Array(N).fill(0)]).map((list) => Array.from(list, (m) => (m ? 1 : 0)));
+  const lists = (typeof marks?.[0] === 'object' ? [...marks] : [marks ?? Array(N).fill(0)])
+    .map((list) => Array.from(list, (mark) => (mark ? 1 : 0)));
   if (![1, 3, 15].includes(laws.length)) throw new Refusal('count', `one law, three or fifteen, not ${laws.length}`);
   if (![1, 15].includes(lists.length)) throw new Refusal('count', `one list of marks or fifteen, not ${lists.length}`);
   if (laws.some((l) => l.reads.length !== N || l.meets.length !== (N * (N - 1)) / 2) || lists.some((list) => list.length !== N)) {
@@ -299,7 +301,8 @@ export async function makeCrew({
     get state() { return new Float64Array(memory.buffer, at, size / 8); },
 
     // The operations of one hop, in the order they run. Out, each walker hops and its links turn it, and then the rule.
-    // Back, the same from last to first.
+    // Back, the rule, and then the walkers from last to first, each with its links before its hop. Passes and runs are in
+    // rising order both ways.
     operations(hop, { back = false } = {}) {
       const walkers = Array.from({ length: N }, (_, walker) => {
         const moves = { kind: 'hop', hop, walker, back };
@@ -344,7 +347,7 @@ let checked = null;
 function certifiedKernel() {
   checked ??= (async () => {
     const binary = node ? await node.fs.readFile(KERNEL) : new Uint8Array(await (await fetch(KERNEL)).arrayBuffer());
-    if (await sha256(binary) !== KERNEL_SHA256) throw new Refusal('kernel', 'kernel_walkers_simd.wasm is not the certified kernel');
+    if (await sha256(binary) !== KERNEL_SHA256) throw new Refusal('kernel', 'this is not the certified kernel');
     return WebAssembly.compile(binary);
   })();
   return checked;

@@ -7,8 +7,8 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | What | How far | To go on from another machine |
 |---|---|---|
 | **HAND-9 at weaker strengths:** does one reader, kept across the beat, give light and the electron one speed at any strength below full? | Its checks are green (`conformance/unify/hand9_runs/slope/out/`). The seven strengths and the limit at zero are running | From the top folder: `bash conformance/unify/hand9_runs/slope/run.sh <out folder> 4`. It ends with `READ.txt`. The rule is `HAND9_SLOPE_FORMS.md` with its five amendments |
-| **TURN-ONE-2:** does the walk hold the six-copy form level by level, the families' masses? | Every gate so far is green; logs in `conformance/unify/turn_one2_runs/logs_cpu/`. The run stopped at G-PLACE: its driver solved one side by the record's solver and the other by amendment 3's. Amendment 6 mends that, and the run goes on from stage `place`. No line is read | See below. The logs here show what each stage printed |
-| **Brief 52:** the rule of many walkers that meet, on the certified many-walker kernel | The Rust referee is done: ten tests green, and its pins are made. A JavaScript host written apart from it gives the same 869 digests. The host's gate and its planted faults are being finished: `crew_wip/`, as they stood at the push | `engine/kernel/briefs/CREW.md`. Part 4 fixes every byte. `crew_ref.rs` tests the referee, `pins_crew.json` holds its digests |
+| **TURN-ONE-2:** does the walk hold the six-copy form level by level, the families' masses? | Every gate before stage `place` is green; logs in `conformance/unify/turn_one2_runs/logs_cpu/`. G-PLACE was red: its driver solved one side by the record's solver and the other by amendment 3's. Amendment 6 solves both alike, and the run goes on from `place`. No line is read | See below. The logs here show what each stage printed |
+| **Brief 52:** the rule of many walkers that meet, on the certified many-walker kernel | The Rust referee is done: ten tests green, and its pins are made. A JavaScript host written apart from it gives the same 869 digests. Two faults that both programs found in the brief are mended, and the host's gate and planted faults are being run on it: `crew_wip/`, as they stood at the push | `engine/kernel/briefs/CREW.md`. Part 4 fixes every byte. `crew_ref.rs` tests the referee, `pins_crew.json` holds its digests |
 
 **TURN-ONE-2 on another machine.** Build `br3ref` and `br1ref` from `holon-kernel-ref`, then, from `conformance/unify/turn_one2_runs/`:
 
@@ -31,13 +31,14 @@ HOME=<home> TO2_THREADS=4 ./run_all.sh <target>/release/examples <data>/data-two
 | The ruled meeting of many walkers, in Lean: its charges and copies, what rests, its signal bound, its charge current, its contact, its mirror law, and the program that runs it, with a law of its own for every step | `lean/CIRISHolon/Crew*.lean` |
 | What one speed for light and the electron asks: meeting only slows a thing | `ONE_SPEED_ASKS_NOTE.md`, `NeverFaster.lean`, `SteadySpeed.lean` |
 | The 35 slow places of the beat, and what lifting them costs light | `SLOW_CONES_RULED_NOTE.md`, `LIGHT_LINE_NOTE.md`, `LOCAL_MIRROR_NOTE.md`, with `SlowCones.lean`, `LightLine.lean`, `LeastBalanced.lean`, `MeetsNothing.lean`, `LightOnSea.lean`, `LocalMirror.lean` |
+| **The links.** No hop, read or meeting of the ruled walk reads what stands on a link, so every link's angle is a constant of the walk, and light's own step is owed | `LINK_STILL_NOTE.md`, `LinkStill.lean` |
 | The families' five light copies: one exact equation for how each wears | `LIGHT_LEVELS_NOTE.md`, `LightLevels.lean` |
 | The neutrino row: the third tie's side carries no debt, and the link is the last frame written whole | `REST_EDGE_NOTE.md`, `LAST_FILL_NOTE.md`, `RestEdge.lean`, `LastFill.lean` |
 | The hand ladder's first finding: the third form needs no rung | `HAND_LADDER1_STAKE.md` |
 | The price's value, the note of 31 December with its programs and logs | `PRICE_VALUE_NOTE_2026-12-31.md`, `price_value/` |
 | Three small tools for planted false forms in Lean: open them, check that each is refused, wrap comments | `tools/` |
 
-Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 14,700 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
+Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 14,782 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
 
 ## What waits on the research lead's word
 
@@ -46,6 +47,7 @@ Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no 
 3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes any of them.
 4. The last frame, written whole as the first is: the neutrino link's one premise.
 5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
+6. Plan rows B7a and B7b: proposed text in `LINK_STILL_NOTE.md`. Light's own step is a read of the links' field or what the filled sea does together.
 
 ## Not on this branch
 

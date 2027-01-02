@@ -1,25 +1,16 @@
 # State of the work, 2 January 2027
 
-This branch holds everything that stood only on the cloud machine. The score is 15 of 18 and this branch does not move it. No root document changes here: text that waits for the research lead's word is in `drafts/`.
+This branch holds the work of the cloud session of 30 December to 2 January, so that it can go on anywhere. The score is 15 of 18 and this branch does not move it. No root document changes here: text that waits for the research lead's word is in `drafts/`. New commits land here as they are made.
 
-## The run that is going
+## Going now
 
-**HAND-9** reads the prices of light and the electron at full strength, on the one reader kept across the beat and turned at every hop. Eight of its ten lines are in, committed before anyone has read a number (`conformance/unify/hand9_runs/read_amend3/`). Nobody opens a line's file before the certified reader has run.
+| What | How far | To go on from another machine |
+|---|---|---|
+| **HAND-9 at weaker strengths:** does one reader, kept across the beat, give light and the electron one speed at any strength below full? | Its checks are green (`conformance/unify/hand9_runs/slope/out/`). The seven strengths and the limit at zero are running | From the top folder: `bash conformance/unify/hand9_runs/slope/run.sh <out folder> 4`. It ends with `READ.txt`. The rule is `HAND9_SLOPE_FORMS.md` with its five amendments |
+| **TURN-ONE-2:** does the walk hold the six-copy form level by level, the families' masses? | Every gate so far is green; logs in `conformance/unify/turn_one2_runs/logs_cpu/`. The cells of the box of 27 are running. No line is read | See below. The logs here show what each stage printed |
+| **Brief 52:** the rule of many walkers that meet, on the certified many-walker kernel | Two authors write it apart from each other, a Rust referee and a JavaScript host. Their unfinished files are in `crew_wip/` as they stood at the push | `engine/kernel/briefs/CREW.md`. Part 4 fixes every byte. The host starts from `crew_model/` |
 
-To finish it on another machine, from `engine/`:
-
-```
-RUSTC_WRAPPER= CARGO_TARGET_DIR=<target> CARGO_INCREMENTAL=0 cargo build --release -p holon-unify --example hand6_read
-RUSTC_WRAPPER= CARGO_TARGET_DIR=<target> CARGO_INCREMENTAL=0 cargo build --release -p holon-kernel-ref --example hand9_rays_ref
-cd kernel
-bash run_hand9_read.sh <target>/release/examples ../../conformance/unify/hand9_runs/read_amend3 e1h pe reader
-```
-
-`reader` prints the outcome. It goes into `drafts/HAND9_RESULTS.draft.md`, which then becomes `conformance/unify/HAND9_RESULTS.md`.
-
-## Ready to start, one at a time
-
-**TURN-ONE-2** reads whether the walk holds the six-copy form level by level: the families' masses. It is staked, frozen and amended (`conformance/unify/TURN_ONE2_AMEND5.md`), with no line read. Build `br3ref` and `br1ref` from `holon-kernel-ref`, then, from `conformance/unify/turn_one2_runs/`:
+**TURN-ONE-2 on another machine.** Build `br3ref` and `br1ref` from `holon-kernel-ref`, then, from `conformance/unify/turn_one2_runs/`:
 
 ```
 mkdir -p <home>/.local/bin <data> logs_cpu && cp cpu/grace-sched <home>/.local/bin/
@@ -27,34 +18,36 @@ HOME=<home> TO2_THREADS=4 ./cpu/remake.sh <target>/release/examples <data> 4 > l
 HOME=<home> TO2_THREADS=4 ./run_all.sh <target>/release/examples <data>/data-two logs_cpu
 ```
 
-**JOIN-RATE-2** reads whether one tan beta serves the top quark and the early universe. Its gates are to be run under amendment 2 first (`conformance/unify/JOIN_RATE2_STAKE.md` and its amendments; `holon-unify`, example `join_rate2_ref`, `gates`, then `plants`, then `read`).
+## Next
+
+**JOIN-RATE-2** reads whether one tan beta serves the top quark and the early universe. Its gates are to be run under amendment 2 first (`conformance/unify/JOIN_RATE2_STAKE.md` and its amendments; `holon-unify`, example `join_rate2_ref`, `gates`, then `plants`, then `read`). On four cores it takes about two days.
 
 ## What is on this branch
 
 | What | Where |
 |---|---|
-| The ruled meeting of many walkers, in Lean: its charges and copies, what rests, its signal bound, its charge current, its contact, its mirror law, and the program that runs it | `lean/CIRISHolon/Crew*.lean` |
-| What one speed for light and the electron asks: meeting only slows a thing | `conformance/unify/ONE_SPEED_ASKS_NOTE.md`, `NeverFaster.lean`, `SteadySpeed.lean` |
+| **HAND-9, read.** On the ruled reader at full strength light's price is `-1.1630` and the electron's `-0.0404` | `conformance/unify/HAND9_RESULTS.md`, `HAND9_*`, `hand9_runs/`, `engine/kernel/*hand9*` |
+| **What a reader can read.** Nothing reads a balanced set, ruled on 2 January; what follows from it | `SILENCE_RULING_2027-01-02.md`, `READ_CHARGE_NOTE.md`, `read_charge/`, `lean/CIRISHolon/ReadCharge.lean` |
+| The ruled meeting of many walkers, in Lean: its charges and copies, what rests, its signal bound, its charge current, its contact, its mirror law, and the program that runs it, with a law of its own for every step | `lean/CIRISHolon/Crew*.lean` |
+| What one speed for light and the electron asks: meeting only slows a thing | `ONE_SPEED_ASKS_NOTE.md`, `NeverFaster.lean`, `SteadySpeed.lean` |
 | The 35 slow places of the beat, and what lifting them costs light | `SLOW_CONES_RULED_NOTE.md`, `LIGHT_LINE_NOTE.md`, `LOCAL_MIRROR_NOTE.md`, with `SlowCones.lean`, `LightLine.lean`, `LeastBalanced.lean`, `MeetsNothing.lean`, `LightOnSea.lean`, `LocalMirror.lean` |
+| The families' five light copies: one exact equation for how each wears | `LIGHT_LEVELS_NOTE.md`, `LightLevels.lean` |
 | The neutrino row: the third tie's side carries no debt, and the link is the last frame written whole | `REST_EDGE_NOTE.md`, `LAST_FILL_NOTE.md`, `RestEdge.lean`, `LastFill.lean` |
-| The hand ladder's first finding: the third form needs no rung | `conformance/unify/HAND_LADDER1_STAKE.md` and the two commits after `155a11f0` |
-| HAND-9's amendments 3 and 4, their gates, the ruling, the run's eight lines | `conformance/unify/HAND9_*`, `engine/kernel/*hand9*` |
-| TURN-ONE-2's amendment 5 and its instrument | `conformance/unify/TURN_ONE2_AMEND5.md`, `turn_one2_runs/cpu/` |
-| The price's value, the note of 31 December with its programs and logs | `conformance/unify/PRICE_VALUE_NOTE_2026-12-31.md`, `price_value/` |
-| Brief 52, the many-walker build, with the model it starts from | `drafts/CREW.md`, `crew_model/` |
+| The hand ladder's first finding: the third form needs no rung | `HAND_LADDER1_STAKE.md` |
+| The price's value, the note of 31 December with its programs and logs | `PRICE_VALUE_NOTE_2026-12-31.md`, `price_value/` |
+| Three small tools for planted false forms in Lean: open them, check that each is refused, wrap comments | `tools/` |
 
-The library builds and the axiom audit is green at 14,540 declarations on the Lean files as they stand here. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
+Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 14,700 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
 
 ## What waits on the research lead's word
 
-1. The pending lines of the root documents (`drafts/PROPOSED_TEXT_ALL.md` and its three patches). The A11 line in it asks where the reader goes at the beat's end; that question is withdrawn, and the line is reworded before anything is applied.
-2. The meeting rule: a meeting reads the electric charge alone, nothing reads a set whose charges cancel, and the strength is the read's own, plus `pi/60` a hop.
-3. One reader for all things, or one for each kind of word.
-4. The many-walker build, `drafts/CREW.md`. Its Lean task is done (`CrewTables.lean`).
-5. The last frame, written whole as the first is: the neutrino link's one premise.
-6. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
+1. The pending lines of the root documents: `drafts/root_text/`. Two versions, `page_every.md` if no weaker strength gives one speed and `page_full.md` if that stays open. `state_text.py` applies either. One line more for `claude/price-form3` is in `drafts/bundle_price.patch`, and the list of 30 December is in `drafts/PROPOSED_TEXT_2026-12-30.md`.
+2. What stands in place of "the reader is forced". HAND-9 met that claim's own stop condition.
+3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes any of them.
+4. The last frame, written whole as the first is: the neutrino link's one premise.
+5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
 
 ## Not on this branch
 
 - `claude/price-form3`, the price's approved text. It is on GitHub under its own name, and meets this branch in one line of `papers/CLAIMS.tsv`.
-- The run's checkpoints, 39 MB. A finished line does not need them.
+- HAND-9's restart files, 38 MB, and TURN-ONE-2's remade data, 900 MB. The first is for a line that did not finish, and all finished. The second is made again by `remake.sh`.

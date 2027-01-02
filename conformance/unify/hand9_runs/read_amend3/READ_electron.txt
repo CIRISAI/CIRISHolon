@@ -1,0 +1,1 @@
+G-W5 electron F9 lam 1: e_f = 3.200e-7 (E against E1 1.970e-8, E1's steps halved 3.200e-7) (b/3 6.67e-6): green

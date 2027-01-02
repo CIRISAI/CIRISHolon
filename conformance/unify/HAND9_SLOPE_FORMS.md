@@ -58,3 +58,16 @@ the origin, to a sixteenth. Gauss points of order 2 a side.
 band's volume must come within a thousandth of the record's `4.959683`.
 
 The rule, the weight, the strengths, the bars and the plants stand as written.
+
+## Amendment 2, before the rerun it governs
+
+**What was seen.** Light's known answer on the grid as written (order 2, 1.5 gaps, 739 boxes): `-1.047281` against `-1.069868`, off
+by 2.11 %, over the bar of a fiftieth: RED. Its plant, the links' loops left out, off by 4 %. The electron's on a coarse grid (8 gaps, 44
+boxes): `-0.080879` against `-0.062377`. No slope of either price had been formed.
+
+**The grid, in place of the bar.** Order 3 a side, a box split at 2 gaps, for light and for the electron. On a cone's own profile
+`(1 + x^2)^(-5/2)` order 2 at 1.5 gaps is off by 5.1 % and order 3 at 2 gaps by 1.2 %. The strength made again is made at
+1.5 gaps.
+
+Everything else stands as written: the bar of a fiftieth on the known answers, the rule and its tenth, the weight, the strengths, the
+plants.

@@ -111,6 +111,8 @@ import CIRISHolon.FirstFillRate
 import CIRISHolon.RipplesEpoch
 import CIRISHolon.HandEpoch
 import CIRISHolon.LightFamilies
+import CIRISHolon.SixSpin
+import CIRISHolon.LightLevels
 import CIRISHolon.PartnerScale
 import CIRISHolon.NuPass
 import CIRISHolon.NuOrder

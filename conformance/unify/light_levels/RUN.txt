@@ -1,0 +1,48 @@
+== the exact law
+the exact law with spin: 400 levels of the form, turns 1e-5 to 0.3, strengths 0.05 to 0.95 (0 draws gave no level); largest part left 0.023 of its rounding: green
+== the second order on the record's 27 cells
+box 15 turn 2.136e-5 strength 0.75, 72 modes: the record's medians again, off by 5.0e-7; over the form's level, the heavy copy's channel alone 0.99941 (0.9885 to 1.0229), both channels 0.99999 (0.9976 to 1.0024)
+box 15 turn 2.136e-5 strength 0.5, 72 modes: the record's medians again, off by 3.5e-7; over the form's level, the heavy copy's channel alone 0.99993 (0.9956 to 1.0083), both channels 0.99995 (0.9978 to 1.0022)
+box 15 turn 2.136e-5 strength 0.25, 72 modes: the record's medians again, off by 3.7e-7; over the form's level, the heavy copy's channel alone 0.99987 (0.9975 to 1.0026), both channels 0.99971 (0.9978 to 1.0022)
+box 15 turn 4.272e-5 strength 0.75, 72 modes: the record's medians again, off by 5.1e-7; over the form's level, the heavy copy's channel alone 0.99940 (0.9873 to 1.0242), both channels 0.99996 (0.9953 to 1.0047)
+box 15 turn 4.272e-5 strength 0.5, 72 modes: the record's medians again, off by 2.9e-7; over the form's level, the heavy copy's channel alone 0.99986 (0.9934 to 1.0097), both channels 0.99981 (0.9956 to 1.0044)
+box 15 turn 4.272e-5 strength 0.25, 72 modes: the record's medians again, off by 4.0e-6; over the form's level, the heavy copy's channel alone 0.99893 (0.9955 to 1.0045), both channels 0.99884 (0.9956 to 1.0045)
+box 15 turn 8.545e-5 strength 0.75, 72 modes: the record's medians again, off by 4.9e-7; over the form's level, the heavy copy's channel alone 1.00010 (0.9824 to 1.0269), both channels 0.99983 (0.9904 to 1.0096)
+box 15 turn 8.545e-5 strength 0.5, 72 modes: the record's medians again, off by 4.5e-7; over the form's level, the heavy copy's channel alone 0.99973 (0.9890 to 1.0125), both channels 0.99923 (0.9909 to 1.0089)
+box 15 turn 8.545e-5 strength 0.25, 72 modes: the record's medians again, off by 3.7e-6; over the form's level, the heavy copy's channel alone 0.99560 (0.9911 to 1.0092), both channels 0.99536 (0.9911 to 1.0092)
+box 21 turn 1.526e-5 strength 0.75, 108 modes: the record's medians again, off by 5.0e-7; over the form's level, the heavy copy's channel alone 1.00095 (0.9911 to 1.0197), both channels 0.99999 (0.9968 to 1.0031)
+box 21 turn 1.526e-5 strength 0.5, 108 modes: the record's medians again, off by 4.2e-7; over the form's level, the heavy copy's channel alone 1.00048 (0.9963 to 1.0073), both channels 0.99995 (0.9969 to 1.0030)
+box 21 turn 1.526e-5 strength 0.25, 108 modes: the record's medians again, off by 2.1e-7; over the form's level, the heavy copy's channel alone 0.99990 (0.9969 to 1.0035), both channels 0.99972 (0.9970 to 1.0030)
+box 21 turn 3.052e-5 strength 0.75, 108 modes: the record's medians again, off by 4.2e-7; over the form's level, the heavy copy's channel alone 1.00114 (0.9907 to 1.0227), both channels 0.99995 (0.9937 to 1.0063)
+box 21 turn 3.052e-5 strength 0.5, 108 modes: the record's medians again, off by 4.2e-7; over the form's level, the heavy copy's channel alone 1.00048 (0.9932 to 1.0101), both channels 0.99980 (0.9939 to 1.0061)
+box 21 turn 3.052e-5 strength 0.25, 108 modes: the record's medians again, off by 4.5e-7; over the form's level, the heavy copy's channel alone 0.99915 (0.9938 to 1.0062), both channels 0.99902 (0.9940 to 1.0061)
+box 21 turn 6.104e-5 strength 0.75, 108 modes: the record's medians again, off by 3.2e-7; over the form's level, the heavy copy's channel alone 1.00214 (0.9851 to 1.0287), both channels 0.99980 (0.9873 to 1.0125)
+box 21 turn 6.104e-5 strength 0.5, 108 modes: the record's medians again, off by 5.0e-7; over the form's level, the heavy copy's channel alone 1.00015 (0.9870 to 1.0155), both channels 0.99922 (0.9877 to 1.0121)
+box 21 turn 6.104e-5 strength 0.25, 108 modes: the record's medians again, off by 4.9e-6; over the form's level, the heavy copy's channel alone 0.99660 (0.9878 to 1.0123), both channels 0.99629 (0.9879 to 1.0124)
+box 27 turn 1.187e-5 strength 0.75, 108 modes: the record's medians again, off by 3.4e-6; over the form's level, the heavy copy's channel alone 0.99685 (0.9893 to 1.0083), both channels 0.99999 (0.9936 to 1.0064)
+box 27 turn 1.187e-5 strength 0.5, 108 modes: the record's medians again, off by 4.9e-6; over the form's level, the heavy copy's channel alone 0.99891 (0.9926 to 1.0058), both channels 0.99995 (0.9938 to 1.0063)
+box 27 turn 1.187e-5 strength 0.25, 108 modes: the record's medians again, off by 1.4e-6; over the form's level, the heavy copy's channel alone 0.99955 (0.9936 to 1.0060), both channels 0.99971 (0.9938 to 1.0062)
+box 27 turn 2.374e-5 strength 0.75, 108 modes: the record's medians again, off by 4.6e-6; over the form's level, the heavy copy's channel alone 0.99658 (0.9835 to 1.0107), both channels 0.99997 (0.9873 to 1.0129)
+box 27 turn 2.374e-5 strength 0.5, 108 modes: the record's medians again, off by 3.5e-6; over the form's level, the heavy copy's channel alone 0.99890 (0.9864 to 1.0115), both channels 0.99982 (0.9876 to 1.0126)
+box 27 turn 2.374e-5 strength 0.25, 108 modes: the record's medians again, off by 4.8e-6; over the form's level, the heavy copy's channel alone 0.99873 (0.9875 to 1.0124), both channels 0.99884 (0.9877 to 1.0126)
+box 27 turn 4.747e-5 strength 0.75, 108 modes: the record's medians again, off by 4.7e-6; over the form's level, the heavy copy's channel alone 0.99664 (0.9711 to 1.0222), both channels 0.99986 (0.9747 to 1.0260)
+box 27 turn 4.747e-5 strength 0.5, 108 modes: the record's medians again, off by 3.7e-6; over the form's level, the heavy copy's channel alone 0.99856 (0.9742 to 1.0244), both channels 0.99926 (0.9753 to 1.0255)
+box 27 turn 4.747e-5 strength 0.25, 108 modes: the record's medians again, off by 4.4e-6; over the form's level, the heavy copy's channel alone 0.99530 (0.9753 to 1.0255), both channels 0.99537 (0.9755 to 1.0257)
+box and strength 15 0.75: 360 levels, largest miss at the three turns 2.36e-3 4.75e-3 9.62e-3; taken to no turn 2.1e-6 against 8 x 0.0087^3 = 5.3e-6: green
+box and strength 15 0.5: 360 levels, largest miss at the three turns 2.20e-3 4.44e-3 9.11e-3; taken to no turn 3.3e-6 against 8 x 0.0154^3 = 2.9e-5: green
+box and strength 15 0.25: 360 levels, largest miss at the three turns 2.22e-3 4.47e-3 9.23e-3; taken to no turn 2.1e-5 against 8 x 0.0354^3 = 3.5e-4: green
+box and strength 21 0.75: 540 levels, largest miss at the three turns 3.16e-3 6.33e-3 1.27e-2; taken to no turn 1.4e-6 against 8 x 0.0106^3 = 9.5e-6: green
+box and strength 21 0.5: 540 levels, largest miss at the three turns 3.06e-3 6.13e-3 1.23e-2; taken to no turn 3.3e-6 against 8 x 0.0163^3 = 3.5e-5: green
+box and strength 21 0.25: 540 levels, largest miss at the three turns 3.04e-3 6.10e-3 1.24e-2; taken to no turn 2.5e-5 against 8 x 0.0358^3 = 3.7e-4: green
+box and strength 27 0.75: 540 levels, largest miss at the three turns 6.44e-3 1.29e-2 2.60e-2; taken to no turn 2.2e-6 against 8 x 0.0154^3 = 2.9e-5: green
+box and strength 27 0.5: 540 levels, largest miss at the three turns 6.30e-3 1.26e-2 2.55e-2; taken to no turn 6.7e-6 against 8 x 0.0191^3 = 5.6e-5: green
+box and strength 27 0.25: 540 levels, largest miss at the three turns 6.25e-3 1.26e-2 2.57e-2; taken to no turn 4.3e-5 against 8 x 0.0370^3 = 4.0e-4: green
+27 cells, 0 not the record's; 9 rows taken to no turn, 0 red
+PLANT cells plant=coth: convicted; 27 cells, 0 not the record's; 9 rows taken to no turn, 8 red
+PLANT cells plant=spin: convicted; 27 cells, 0 not the record's; 9 rows taken to no turn, 9 red
+PLANT cells plant=sign: convicted; 27 cells, 0 not the record's; 9 rows taken to no turn, 9 red
+PLANT cells plant=second: convicted; 27 cells, 0 not the record's; 9 rows taken to no turn, 7 red
+PLANT cells plant=heavy: convicted; 27 cells, 0 not the record's; 9 rows taken to no turn, 7 red
+PLANT law plant=share: convicted; the exact law with spin: 400 levels of the form, turns 1e-5 to 0.3, strengths 0.05 to 0.95 (0 draws gave no level); largest part left 124704612039.254 of its rounding: RED
+PLANT law plant=half: convicted; the exact law with spin: 400 levels of the form, turns 1e-5 to 0.3, strengths 0.05 to 0.95 (0 draws gave no level); largest part left 535796508215.942 of its rounding: RED
+node v22.24.0

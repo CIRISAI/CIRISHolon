@@ -1,0 +1,16 @@
+N=1 L=3: 30 + 30 operations there and back, doubles that differ 0 of 6480
+N=1 L=6 class: 30 + 30 operations there and back, doubles that differ 0 of 6480
+N=2 L=3: 45 + 45 operations there and back, doubles that differ 0 of 524880
+N=2 L=4: 45 + 45 operations there and back, doubles that differ 0 of 2949120
+N=2 L=3 links: 75 + 75 operations there and back, doubles that differ 0 of 874800
+N=2 L=6 class: 45 + 45 operations there and back, doubles that differ 0 of 524880
+N=3 L=2: 60 + 60 operations there and back, doubles that differ 0 of 983040
+N=3 L=3 relative: 60 + 60 operations there and back, doubles that differ 0 of 1399680
+N=3 L=6 class relative: 60 + 60 operations there and back, doubles that differ 0 of 1399680
+N=3 L=4 class links: 105 + 105 operations there and back, doubles that differ 0 of 1720320
+N=4 L=2: 75 + 75 operations there and back, doubles that differ 0 of 19660800
+N=5 L=2 class: 105 + 105 operations there and back, doubles that differ 0 of 13440
+N=6 L=2 class: 120 + 120 operations there and back, doubles that differ 0 of 30720
+N=6 L=2 class relative: 120 + 120 operations there and back, doubles that differ 0 of 30720
+N=3 L=3: 60 + 60 operations there and back, doubles that differ 0 of 37791360
+in all 2070 operations, 0 of 67916400 doubles differ in any bit

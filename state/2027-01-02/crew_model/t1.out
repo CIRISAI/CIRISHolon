@@ -1,0 +1,21 @@
+A. the ruled rule, one matrix a set, beside the model: full box, random starts
+  N=1 L=3  54 amplitudes  2-norm 4.33e-16  1 ms
+  N=2 L=3  2916 amplitudes  2-norm 7.08e-16  4 ms
+  N=2 L=4  16384 amplitudes  2-norm 7.22e-16  10 ms
+  N=3 L=2  4096 amplitudes  2-norm 1.28e-15  3 ms
+  N=3 L=3  157464 amplitudes  2-norm 8.82e-16  143 ms
+  N=4 L=2  65536 amplitudes  2-norm 1.71e-15  77 ms
+  N=5 L=2  1048576 amplitudes  2-norm 2.26e-15  1616 ms
+B. any field on the links and in time, charges of each walker, full box
+  N=1 L=3  2-norm 7.37e-16  there and back 3.47e-16  0 ms, tables 0.14 MB
+  N=2 L=3  2-norm 9.68e-16  there and back 9.37e-17  7 ms, tables 0.48 MB
+  N=2 L=4  2-norm 9.63e-16  there and back 5.20e-17  16 ms, tables 1.06 MB
+  N=3 L=3  2-norm 1.21e-15  there and back 2.21e-17  409 ms, tables 1.33 MB
+C. one parity class in place of the box: every walker on even places at the start
+  N=1 L=6  full 432, class 54: largest difference 0.00e+0, weight off the class 0.00e+0
+  N=2 L=4  full 16384, class 256: largest difference 0.00e+0, weight off the class 0.00e+0
+  N=2 L=6  full 186624, class 2916: largest difference 0.00e+0, weight off the class 0.00e+0
+  N=3 L=4  full 2097152, class 4096: largest difference 0.00e+0, weight off the class 0.00e+0
+D. relative places at total momentum zero beside the full box
+  N=2 L=3  2916 amplitudes against 108: largest difference 1.39e-16
+  N=3 L=3  157464 amplitudes against 5832: largest difference 3.64e-17

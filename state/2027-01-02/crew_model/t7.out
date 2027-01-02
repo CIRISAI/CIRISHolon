@@ -1,0 +1,4 @@
+walker 2 on the same place: walker 1's state less its state alone, after one frame 3.50e-3, after two 1.46e-3
+walker 2 four half-cells off: walker 1's state less its state alone, after one frame 3.64e-5, after two 2.08e-4
+walker 2 six half-cells off: walker 1's state less its state alone, after one frame 1.11e-16, after two 6.45e-5
+walker 2 six off on each axis: walker 1's state less its state alone, after one frame 8.33e-17, after two 1.09e-5

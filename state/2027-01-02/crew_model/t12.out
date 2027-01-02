@@ -1,0 +1,7 @@
+walkers: the host says "walkers" REFUSED; taken out: "ran" plant caught
+class: the host says "parity class" REFUSED; taken out: "ran" plant caught
+links: the host says "links need places" REFUSED; taken out: "Cannot read properties of null (reading 'flat')" plant caught
+turn: the host says "a turn that is no turn" REFUSED; taken out: "ran" plant caught
+size: the host says "past 4 GB" REFUSED; taken out: "WebAssembly.Memory(): Property 'initial': value 132258 is above the up" plant caught
+digest: the host says "kernel digest" REFUSED; taken out: "ran" plant caught
+exit 0

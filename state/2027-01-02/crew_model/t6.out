@@ -1,0 +1,7 @@
+two walkers from one place, L = 14, read after each frame: 1751552 doubles outside the reach, 0 of them not zero; 133598 places inside hold something; reach at the beat's end 6,6,6
+  walker 2 on the same place: walker 1's state after one frame differs from its state alone by 3.50e-3
+  walker 2 four half-cells off: walker 1's state after one frame differs from its state alone by 3.64e-5
+  walker 2 six half-cells off on the ring, four the other way: walker 1's state after one frame differs from its state alone by 1.78e-5
+  walker 2 four off on each axis: walker 1's state after one frame differs from its state alone by 3.08e-5
+exchange of two of three alike walkers before the beat and after it: largest difference 7.37e-18
+norm after 20 beats less the norm at the start: -4.01e-14

@@ -1,0 +1,4 @@
+like charges      1 - tr rho^2 after each frame: start -1.7e-12  4.10e-5  1.40e-4  3.09e-4  4.70e-4  6.01e-4  7.51e-4   mean x after two beats 6.37, -7.94
+opposite charges  1 - tr rho^2 after each frame: start -1.7e-12  4.08e-5  1.37e-4  3.04e-4  4.63e-4  5.93e-4  7.41e-4   mean x after two beats 6.36, -7.94
+no meeting        1 - tr rho^2 after each frame: start -1.7e-12  6.28e-14  7.61e-14  1.70e-14  3.73e-14  2.82e-14  6.14e-14   mean x after two beats 6.36, -7.94
+exit 0

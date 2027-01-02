@@ -1,0 +1,12 @@
+ENCOUNTER-1: remade 224 of 224 formed, 383 rows of the record are maps that are no rule of coinciding walkers or trace the reader inside the beat; largest difference 3.26e-13
+  lone KM         54 rows  worst 2.90e-15  largest value 1.421e-1
+  pair RULE J1    17 rows  worst 1.29e-13  largest value 1.524e-2
+  pair RULE J2    17 rows  worst 2.43e-18  largest value 5.468e-5
+  pair FREE J1    17 rows  worst 3.26e-13  largest value 1.023e-29
+  pair FREE J2    17 rows  worst 1.27e-27  largest value 9.846e-30
+  pair FRAME J1   17 rows  worst 8.51e-14  largest value 2.349e-2
+  pair FRAME J2   17 rows  worst 1.71e-18  largest value 1.059e-5
+  pair END J1     17 rows  worst 2.57e-13  largest value 4.289e-2
+  pair END J2     17 rows  worst 1.14e-27  largest value 9.152e-30
+  when FRAME      17 rows  worst 1.09e-13  largest value 1.039e-2
+  when END        17 rows  worst 1.79e-13  largest value 4.546e-2

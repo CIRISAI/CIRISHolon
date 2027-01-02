@@ -1,0 +1,13 @@
+// The record's contact (walkers.mjs, its own tables, theta = pi/24, q) beside the ruled meeting at one strength a kind, the
+// same module, two and three alike walkers, one beat. CrewContact.contact_walk_kind, by number at three.
+import { crew, ROOT, ruleOf } from './crew.mjs';
+import { randomState } from './crew_model.mjs';
+const { walkers } = await import(ROOT + 'engine/kernel/walkers.mjs');
+const TH = Math.PI / 24, cs = (t) => [Math.cos(t), Math.sin(t)], perms = { 2: [[0, 1], [1, 0]], 3: [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]] }, sgn = (p) => { let s = 1; for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (p[i] > p[j]) s = -s; return s; };
+function kindState(N, L, e, seed) { const V = L ** 3, D = 1 << N, n = V ** N * D, [a, b] = randomState(n, seed), A = new Float64Array(2 * n); let s = 0; // (sum over exchanges, each with its sign) of a random state
+  for (let p = 0; p < V ** N; p++) { const at = []; let x = p; for (let j = 0; j < N; j++) { at.push(x % V); x = Math.floor(x / V); } for (let c = 0; c < D; c++) { let r = 0, i = 0; for (const q of perms[N]) { const t = q.reduce((o, v, j) => o + at[v] * V ** j, 0) * D + q.reduce((o, v, j) => o | (((c >> (N - 1 - v)) & 1) << (N - 1 - j)), 0), g = e < 0 ? sgn(q) : 1; r += g * a[t]; i += g * b[t]; } A[2 * (p * D + c)] = r; A[2 * (p * D + c) + 1] = i; s += r * r + i * i; } }
+  s = 1 / Math.sqrt(s); for (let k = 0; k < 2 * n; k++) A[k] *= s; return A; }
+const law = (N, t) => Array.from({ length: 15 }, (_, h) => ({ read: Array.from({ length: N }, () => [1, 0]), meet: Array.from({ length: N }, () => Array.from({ length: N }, () => (h % 5 === 1 || h % 5 === 2 ? cs(t) : [1, 0]))) }));
+const d2 = (a, b) => { let s = 0; for (let k = 0; k < a.length; k++) s += (a[k] - b[k]) ** 2; return Math.sqrt(s); };
+for (const [N, L, Q] of [[2, 3, -1 / 3], [2, 4, 2 / 3], [3, 3, -1 / 3], [3, 3, 2 / 3], [3, 2, 1]]) { const W = await walkers({ N, L, theta: TH, q: Q }), out = []; for (const e of [1, -1]) { const A = kindState(N, L, e, 77 + N + L); W.state.set(A); await W.beat(); const a = W.state.slice(), r = {};
+    for (const [nm, t] of [['own', TH * (Q - (1 - e) / 2)], ['other', TH * (Q - (1 + e) / 2)], ['none', 0]]) { const K = await crew({ N, L, law: law(N, t) }); K.state.set(A); await K.beat(); r[nm] = d2(a, K.state); } out.push(`${e > 0 ? 'even' : 'signed'}: at its own strength ${r.own.toExponential(1)}, at the other kind's ${r.other.toExponential(2)}, no meeting ${r.none.toExponential(2)}`); } await W.close(); console.log(`N=${N} L=${L} charge ${Q.toFixed(3)}  ${out.join('   ')}`); }

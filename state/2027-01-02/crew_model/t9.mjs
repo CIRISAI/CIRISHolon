@@ -1,0 +1,5 @@
+// one case a process: node t9.mjs N L workers relative beats
+import { crew, ruled } from './crew.mjs';
+const [N, L, W, R, B] = process.argv.slice(2).map(Number), t0 = performance.now(), K = await crew({ N, L, evenSector: true, relative: !!R, marks: Array.from({ length: N }, (_, j) => j % 2), law: ruled(Array.from({ length: N }, (_, j) => (j % 2 ? -1 : 1))), workers: W }), S = K.state; let x = 1, n = 0; for (let k = 0; k < S.length; k++) { x = (x * 1103515245 + 12345) % 2147483648; S[k] = x / 2147483648 - 0.5; n += S[k] * S[k]; } const z = 1 / Math.sqrt(n); for (let k = 0; k < S.length; k++) S[k] *= z; const t1 = performance.now();
+await K.beat(); const ms = []; for (let b = 0; b < B; b++) { const t = performance.now(); await K.beat(); ms.push(performance.now() - t); } let m = 0; for (const v of K.state) m += v * v; ms.sort((a, b) => a - b); const md = ms[Math.floor(B / 2)], amp = K.count * K.lanes;
+console.log([N, L, R ? 'relative' : 'class', amp, W, (2 * K.size / 1048576).toFixed(1), (t1 - t0).toFixed(0), md.toFixed(2), (md * 1e6 / (15 * amp)).toFixed(2), (m - 1).toExponential(1)].join(' ')); await K.close();

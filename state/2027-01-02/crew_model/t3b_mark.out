@@ -1,0 +1,18 @@
+OVER T,0,PAIR,12 0 1.9999920953934347
+OVER T,0,PAIR,13 -2.220446049250313e-16 1.9999920953934351
+OVER T,0,SET,12 -2.220446049250313e-16 1.9999924890621907
+OVER T,0,SET,13 0 1.9999924890621903
+OVER T,1,PAIR,12 1.9999999999999836 1.9999981664528153
+rows of the record 940, remade 900, without a counterpart 40 (PAIR,ORDB ; PAIR,ORDC)
+largest difference from the committed doubles 2.000e+0, the record's own bar 2.665e-11, over the bar 80
+  D    80 rows  worst difference 6.73e-14  largest value 1.400e-3
+  S   120 rows  worst difference 9.90e-19  largest value 3.531e-6
+  P   120 rows  worst difference 6.05e-15  largest value 6.463e-5
+  R1   60 rows  worst difference 4.32e-19  largest value 2.172e-7
+  R2   60 rows  worst difference 6.96e-19  largest value 3.090e-7
+  R3   20 rows  worst difference 6.42e-19  largest value 2.813e-7
+  K    60 rows  worst difference 2.95e-18  largest value 1.060e-4
+  B   120 rows  worst difference 1.86e-18  largest value 7.018e-5
+  W   120 rows  worst difference 4.93e-14  largest value 9.215e-15
+  J2   20 rows  worst difference 2.33e-18  largest value 5.468e-5
+  T   120 rows  worst difference 2.00e+0  largest value 2.000e+0

@@ -1,0 +1,15 @@
+diff --git a/CAMPAIGNS.md b/CAMPAIGNS.md
+index 683a31276..78e494d0b 100644
+--- a/CAMPAIGNS.md
++++ b/CAMPAIGNS.md
+@@ -485,8 +485,8 @@ The sources are opened in
+   ratio keeps the frozen grid's read at NOT-PINNED, so deciding `32/9` at `1e-6` takes a new staked design: the split
+   cells first, then the leading term subtracted at the face points. PRICE-FORM-2's kernel is certified as
+   WebAssembly on the CPU (2026-12-30, amendment 3, branch `claude/price-form2-cpu`), and its owed P cells are run
+-  there, the queue pushing after each cell: W10_18, C12 and C15 are run, the two split cells follow them, C18
+-  and C21 are left, and its read waits on those two. Plant P5's second clause is struck (amendment 4, ruled by the
++  there, the queue pushing after each cell: W10_18, C12 and C15 are run, and the two split cells, which the stake
++  reports and no branch reads; C18 and C21 are left, and its read waits on those two. Plant P5's second clause is struck (amendment 4, ruled by the
+   research lead 2027-01-01).
+   **PRICE-FORM-3 is read (2026-12-31, `PRICE_FORM3_RESULTS.md`, branch `claude/price-form3`, `954520ed`; stake
+   frozen at `7e8293c9`, read before the split cells on the research lead's word):** the same integral on the

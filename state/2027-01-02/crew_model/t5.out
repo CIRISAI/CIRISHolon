@@ -1,0 +1,5 @@
+N=1 L=6 links: the law misses by at most 2.08e-17 at any place (largest current 2.59e-2); planted 2.50e-2; 7 ms
+N=2 L=3 links: the law misses by at most 8.59e-17 at any place (largest current 2.60e-2); planted 2.79e-2; 36 ms
+N=2 L=4: the law misses by at most 3.75e-17 at any place (largest current 4.12e-3); planted 5.46e-3; 124 ms
+N=3 L=3: the law misses by at most 4.24e-16 at any place (largest current 4.48e-3); planted 3.57e-3; 746 ms
+N=3 L=6 class: the law misses by at most 3.06e-16 at any place (largest current 1.34e-3); planted 1.13e-1; 791 ms

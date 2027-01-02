@@ -1,0 +1,29 @@
+import { model, randomState, lcg } from './crew_model.mjs';
+import { crew, ruled, BEAT, C60, S60, cm } from './crew.mjs';
+const T = Math.PI / 60, show = (x) => x.toExponential(2);
+const diff = (M, s) => { let d2 = 0; for (let k = 0; k < M.n; k++) { const x = s[2 * k] - M.re[k], y = s[2 * k + 1] - M.im[k]; d2 += x * x + y * y; } return Math.sqrt(d2); };
+const load = (s, a, b) => { for (let k = 0; k < a.length; k++) { s[2 * k] = a[k]; s[2 * k + 1] = b[k]; } };
+console.log('A. the ruled rule, one matrix a set, beside the model: full box, random starts');
+for (const c of [{ N: 1, L: 3, marks: [1] }, { N: 2, L: 3, marks: [0, 1] }, { N: 2, L: 4, marks: [1, 0], q: [2 / 3, -1 / 3] }, { N: 3, L: 2, marks: [0, 1, 0], q: [1, -1, 2 / 3] }, { N: 3, L: 3, marks: [0, 0, 1] }, { N: 4, L: 2, marks: [0, 1, 1, 0], q: [1, 2 / 3, -1 / 3, -1] }, { N: 5, L: 2, marks: [0, 1, 1, 0, 1], q: [1, 2 / 3, -1 / 3, -1, 1 / 3] }]) {
+  const q = c.q ?? Array(c.N).fill(1), M = model({ ...c, theta: T, g: (j, k) => T * q[j] * q[k], q: null }), K = await crew({ ...c, law: ruled(q) }), [a, b] = randomState(M.n, 5 + c.N); M.set(a, b); load(K.state, a, b); M.beat(); const t = Date.now(); await K.beat(); const ms = Date.now() - t;
+  console.log(`  N=${c.N} L=${c.L}  ${M.n} amplitudes  2-norm ${show(diff(M, K.state))}  ${ms} ms`); }
+console.log('B. any field on the links and in time, charges of each walker, full box');
+for (const c of [{ N: 1, L: 3 }, { N: 2, L: 3, marks: [0, 1], q: [1, -1] }, { N: 2, L: 4, marks: [1, 1], q: [2 / 3, -1 / 3] }, { N: 3, L: 3, marks: [0, 1, 0], q: [1, 1, -1] }]) { const { N, L } = c, q = c.q ?? [1], r = lcg(77), V = L ** 3, U = Array.from({ length: 3 }, () => Array.from({ length: V }, () => 3 * r()));
+  const M = model({ ...c, q, theta: T, g: (j, k) => T * q[j] * q[k], links: (a, s) => U[a][s] }), sh = M.shift;
+  const field = (h, j, s) => { const [a, w] = BEAT[h]; let u = 0, v = 0; for (let k = 1; k <= w; k++) u += U[a][sh(s, a, -k)]; for (let k = 0; k < w; k++) v -= U[a][sh(s, a, k)]; const P = [[Math.cos(q[j] * u), Math.sin(q[j] * u)], [Math.cos(q[j] * v), Math.sin(q[j] * v)]]; // P+ e^{iu} + P- e^{iv}
+    const A = [P[0], P[1]].map((z) => [z[0] / 2, z[1] / 2]), S = [A[0][0] + A[1][0], A[0][1] + A[1][1]], D = [A[0][0] - A[1][0], A[0][1] - A[1][1]];
+    return a === 0 ? [[S, D], [D, S]] : a === 1 ? [[S, [D[1], -D[0]]], [[-D[1], D[0]], S]] : [[[S[0] + D[0], S[1] + D[1]], [0, 0]], [[0, 0], [S[0] - D[0], S[1] - D[1]]]]; };
+  const K = await crew({ ...c, law: ruled(q), field }), [a, b] = randomState(M.n, 9 + N); M.set(a, b); load(K.state, a, b); M.beat(); const t = Date.now(); await K.beat(); const ms = Date.now() - t; const d = diff(M, K.state); await K.beat({ inv: true }); let back = 0; for (let k = 0; k < M.n; k++) back = Math.max(back, Math.abs(K.state[2 * k] - a[k]), Math.abs(K.state[2 * k + 1] - b[k]));
+  console.log(`  N=${N} L=${L}  2-norm ${show(d)}  there and back ${show(back)}  ${ms} ms, tables ${((K.tables[1] - K.tables[0]) / 1048576).toFixed(2)} MB`); }
+console.log('C. one parity class in place of the box: every walker on even places at the start');
+for (const c of [{ N: 1, L: 6 }, { N: 2, L: 4, marks: [0, 1], q: [1, -1] }, { N: 2, L: 6, marks: [0, 0], q: [2 / 3, -1 / 3] }, { N: 3, L: 4, marks: [0, 1, 0], q: [1, 1, -1] }]) { const { N, L } = c, q = c.q ?? [1], F = await crew({ ...c, law: ruled(q) }), K = await crew({ ...c, evenSector: true, law: ruled(q) }), [a, b] = randomState(K.count * K.lanes, 3 + N); load(K.state, a, b);
+  const up = (p) => { let o = 0, x = p; for (let j = 0; j < N; j++) { const s = x % K.V; x = Math.floor(x / K.V); const e = [s % K.side, Math.floor(s / K.side) % K.side, Math.floor(s / K.side ** 2)]; o += F.V ** j * (2 * e[0] + L * (2 * e[1] + L * 2 * e[2])); } return o; };
+  const at = Array.from({ length: K.count }, (_, p) => up(p)); for (let p = 0; p < K.count; p++) for (let l = 0; l < K.lanes; l++) { F.state[2 * (at[p] * K.lanes + l)] = a[p * K.lanes + l]; F.state[2 * (at[p] * K.lanes + l) + 1] = b[p * K.lanes + l]; }
+  await F.beat(); await K.beat(); let d = 0, on = 0, all = 0; for (const x of F.state) all += x * x; for (let p = 0; p < K.count; p++) for (let l = 0; l < 2 * K.lanes; l++) { const x = F.state[2 * at[p] * K.lanes + l], y = K.state[2 * p * K.lanes + l]; d = Math.max(d, Math.abs(x - y)); on += x * x; }
+  console.log(`  N=${N} L=${L}  full ${F.count * F.lanes}, class ${K.count * K.lanes}: largest difference ${show(d)}, weight off the class ${show(all - on)}`); }
+console.log('D. relative places at total momentum zero beside the full box');
+for (const c of [{ N: 2, L: 3, marks: [0, 1], q: [1, -1] }, { N: 3, L: 3, marks: [0, 1, 1], q: [1, 2 / 3, -1] }]) { const { N, L } = c, F = await crew({ ...c, law: ruled(c.q) }), K = await crew({ ...c, relative: true, law: ruled(c.q) }), [a, b] = randomState(K.count * K.lanes, 21); load(K.state, a, b); const V = K.V, z = Math.sqrt(V);
+  const xyz = (s) => [s % L, Math.floor(s / L) % L, Math.floor(s / L / L)], sub = (s, t) => { const x = xyz(s), y = xyz(t); return x.reduce((o, v, i) => o + (((v - y[i]) % L) + L) % L * L ** i, 0); };
+  const rel = Array.from({ length: F.count }, (_, p) => { const s = []; let x = p; for (let j = 0; j < N; j++) { s.push(x % V); x = Math.floor(x / V); } return s.slice(0, -1).reduce((o, v, j) => o + sub(v, s[N - 1]) * V ** j, 0); });
+  for (let p = 0; p < F.count; p++) for (let l = 0; l < 2 * F.lanes; l++) F.state[2 * p * F.lanes + l] = K.state[2 * rel[p] * F.lanes + l] / z; await F.beat(); await K.beat(); let d = 0; for (let p = 0; p < F.count; p++) for (let l = 0; l < 2 * F.lanes; l++) d = Math.max(d, Math.abs(F.state[2 * p * F.lanes + l] * z - K.state[2 * rel[p] * F.lanes + l]));
+  console.log(`  N=${N} L=${L}  ${F.count * F.lanes} amplitudes against ${K.count * K.lanes}: largest difference ${show(d)}`); }

@@ -1,0 +1,5 @@
+N=2 L=3 charge -0.333  even: at its own strength 3.9e-16, at the other kind's 8.23e-2, no meeting 2.76e-2   signed: at its own strength 3.6e-16, at the other kind's 4.60e-2, no meeting 6.13e-2
+N=2 L=4 charge 0.667  even: at its own strength 1.4e-16, at the other kind's 6.76e-2, no meeting 4.52e-2   signed: at its own strength 1.1e-16, at the other kind's 4.03e-2, no meeting 1.35e-2
+N=3 L=3 charge -0.333  even: at its own strength 5.4e-16, at the other kind's 1.43e-1, no meeting 4.79e-2   signed: at its own strength 5.0e-16, at the other kind's 8.56e-2, no meeting 1.14e-1
+N=3 L=3 charge 0.667  even: at its own strength 5.0e-16, at the other kind's 1.43e-1, no meeting 9.57e-2   signed: at its own strength 4.7e-16, at the other kind's 8.56e-2, no meeting 2.86e-2
+N=3 L=2 charge 1.000  even: at its own strength 6.9e-16, at the other kind's 5.81e-1, no meeting 5.81e-1   signed: at its own strength 6.2e-16, at the other kind's 3.35e-1, no meeting 6.21e-16

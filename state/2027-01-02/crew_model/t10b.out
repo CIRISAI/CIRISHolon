@@ -1,0 +1,7 @@
+norm less one at the end -1.81e-14
+like charges      1 - tr rho^2 after each frame: start 2.46e-14 (norm less one -1.34e-14)  4.10e-5  1.40e-4  3.09e-4  4.70e-4  6.01e-4  7.51e-4   mean x after two beats 6.37, -7.94
+norm less one at the end -1.81e-14
+opposite charges  1 - tr rho^2 after each frame: start 2.46e-14 (norm less one -1.34e-14)  4.08e-5  1.37e-4  3.04e-4  4.63e-4  5.93e-4  7.41e-4   mean x after two beats 6.36, -7.94
+norm less one at the end -1.81e-14
+no meeting        1 - tr rho^2 after each frame: start 2.46e-14 (norm less one -1.34e-14)  2.83e-14  3.00e-14  3.15e-14  3.31e-14  3.47e-14  3.63e-14   mean x after two beats 6.36, -7.94
+exit 0

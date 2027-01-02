@@ -278,5 +278,6 @@ import CIRISHolon.LastFill
 import CIRISHolon.LeastBalanced
 import CIRISHolon.MeetsNothing
 import CIRISHolon.LinkTime
+import CIRISHolon.LinkStill
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

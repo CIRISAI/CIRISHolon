@@ -1,0 +1,13 @@
+  P-ONE-1: NOT-READ 
+  H-ONE-1: NOT-READ 
+  N-ONE-1: NOT-READ 
+  P-ONE-star: NOT-READ 
+  H-ONE-star: NOT-READ 
+  N-ONE-star: NOT-READ 
+  P-FRAME-1: NOT-READ 
+  H-FRAME-1: NOT-READ 
+  N-FRAME-1: NOT-READ 
+  P-FRAME-star: NOT-READ 
+  H-FRAME-star: NOT-READ 
+  N-FRAME-star: NOT-READ 
+plant scope: CONVICTED

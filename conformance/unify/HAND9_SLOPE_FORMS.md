@@ -98,3 +98,27 @@ known answer green on it. Light's strength made again is made at order 5 and 2 g
 **The run stops at a red known answer.** After the two known answers, and before any strength, the run ends if either is over the bar.
 
 Everything else stands as written: the bar of a fiftieth, the rule and its tenth, the weight, the strengths, the plants.
+
+## Amendment 5, before the rerun it governs
+
+**What was seen.** On amendment 4's grid light's known answer is `-1.031237` against `-1.069868`, off by 3.61 % (433 boxes): RED, and the
+run ended there by its own gate. Its plant with one axis left out is off by 39 %. The electron's known answer is `-0.062845` against
+`-0.062377`, off by 0.75 %: green. No strength's line exists, and no slope of either price has been seen.
+
+**Why.** The floor at the far corner. Within 0.1 of `(pi, pi, pi)` the grid takes the gap no less than 0.01 a beat, because there the slope
+rises alone and the rule does not count it. The known answer counts it. On `f = 9` at full strength the corner stands at `1.2e-5` a
+frame, and the floored boxes step over the octaves below. The corner's own box, `t` from `7 pi / 8`, `u` and `v` from `7/8`, gives
+
+| | order 2 | order 3 | order 4 |
+|---|---|---|---|
+| with the floor, 29 boxes | `-0.050675` | `-0.058804` | `-0.064553` |
+| without it, 53 boxes | `-0.101769` | `-0.102817` | |
+
+So the floored grid leaves out about `-0.04`, four parts in a hundred of the known answer, and no order mends it. Amendments 2 and 4
+looked for the miss in the order.
+
+**The change.** The known answer's grid has no floor at the corner. The strengths' grid stands: what it leaves out there rises, and the
+rule does not count it.
+
+Everything else stands as written: order 4 and 2 gaps for light, the electron's grid, the bar of a fiftieth, the rule and its tenth, the
+weight, the strengths, the plants, the stop at a red known answer.

@@ -104,6 +104,7 @@ So there are two ways to lift a slow cone and keep the force whole.
 
 - A mirror that brings a word's own charges with the other hand, as the record's step has. A local one pays by the sum.
 - A meeting of at least four of the sixteen's own walkers. It acts only where there are others to meet, so on a filled sea.
+  At the ruled strength of a meeting it lifts none there (`LINK_STILL_NOTE.md`, "The second road").
   It pays as well, by section 5. How much over the least is a run on the many-walker kernel (A14).
 
 ## 5. On a filled sea

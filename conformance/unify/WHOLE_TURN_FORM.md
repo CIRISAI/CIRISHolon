@@ -89,3 +89,21 @@ is compared with the formula's, `|M|^2 sin^2(N D / 2) / sin^2(D / 2)`; worst dif
 sets of points agree within `3 %` at 64 beats.
 
 **R1 is stated over 64 beats**, with its growth a doubling beside it. The rule on it stands as written.
+
+## Amendment 2: a check for the meeting, and where the read stands
+
+Committed alone, before any number of R2 to R5. It adds a check and changes no rule.
+
+**Seen.** C1 to C5 green after one fault of mine was mended: the sum over light's two ways had the difference along a link
+where its conjugate belongs, and C5(a) convicted it (`0.70` of the larger). R1 at the places 0 and 3 is `12.2` a beat per
+`e^2` over 64 beats. Nothing of R2 to R5.
+
+**Where the read stands.** In R4 and R5 two walkers on one site are read by each other after every hop, by
+`exp(-i theta C C)` with `C` the spin along colour's axis.
+
+**C6.** Two walkers carried in a box of side 3 through one beat, at `theta = 1e-4` and `-1e-4`, every wave of the box: half
+the difference over `theta` is the first-order amplitude, and it agrees with the formula used for R4 and R5 to `1e-6` of the
+largest. Its planted fault: the read before every hop in place of after.
+
+**Errors.** Each of R1 to R5 is taken on three sets of points; its error is the spread of the three over the square root
+of three.

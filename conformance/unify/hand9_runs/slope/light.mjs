@@ -33,9 +33,10 @@ if (!isMainThread) {
   const [wasm, ...arg] = process.argv.slice(2), q = Number(arg[0]), n = Number(arg[1]), T = Number(arg[2]), known = arg[3] === 'known';
   const keep = new Map((known || arg[3] === 'none' ? [] : arg[3].split(',')).map((z) => z.split(':'))), lams = known ? [1] : arg.slice(4).map(Number), [x, w] = gl(n);
   // the simplex kx >= ky >= kz >= 0 as k = t (1, u, u v), measure t^2 u, and its inversion. A box is halved along the side that moves an
-  // image most, against that image's own least gap in the box, until no side moves one by more than q of it and no side is over 0.8.
+  // image most, against that image's own least gap in the box, until no side moves one by more than q of it and no side is over 0.8. The floor at
+  // the far corner is for the strengths, where what rises there is not counted; the known answer counts it (amendment 5).
   const grid = (form, lam) => { const out = [], go = (b) => { const [t0, t1, u0, u1, v0, v1] = b, lo = [t0, u0, v0], dx = [t1 - t0, u1 - u0, v1 - v0], far = Math.max(...[t0, t0 * u0, t0 * u0 * v0].map((z, a) => CORNER[a] - z));
-      const floor = t1 < 0.9 ? 0.3 : far < 0.1 ? 0.01 : 0; let worst = 1, cut = -1; const K = []; for (let i = 0; i < 27; i++) { const [t, u, v] = [Math.floor(i / 9), Math.floor(i / 3) % 3, i % 3].map((z, a) => lo[a] + dx[a] * z / 2); K.push([t, t * u, t * u * v]); }
+      const floor = t1 < 0.9 ? 0.3 : far < 0.1 && !known ? 0.01 : 0; let worst = 1, cut = -1; const K = []; for (let i = 0; i < 27; i++) { const [t, u, v] = [Math.floor(i / 9), Math.floor(i / 3) % 3, i % 3].map((z, a) => lo[a] + dx[a] * z / 2); K.push([t, t * u, t * u * v]); }
       for (const c of [1, -1]) for (const act of G24) { const P = K.map((k) => place(form, lam, act(k.map((z) => c * z)))), least = Math.max(floor, Math.min(...P.map(len)));
         for (let a = 0; a < 3; a++) { const s = [9, 3, 1][a], d = (A, B) => Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2], A[3] - B[3]); for (let i = 0; i < 27; i++) if (Math.floor(i / s) % 3 === 0) { const r = (d(P[i], P[i + s]) + d(P[i + s], P[i + 2 * s])) / (q * least); if (r > worst) { worst = r; cut = a; } } } }
       const side = [t1 - t0, t1 * (u1 - u0), t1 * u1 * (v1 - v0)], big = side.indexOf(Math.max(...side)), c = cut >= 0 ? cut : side[big] > 0.8 ? big : -1;

@@ -1,0 +1,20 @@
+light, at the whole strength: 0 of 800 points differ from kernel_h9.wasm in a bit
+the electron, at the whole strength: 0 of 600 points differ from kernel_h9e.wasm in a bit
+light, F3 at 0.003: the mass 2.0e-15, the first vertex 1.0e-12, the second 6.2e-9: green
+light, F5 at 0.003: the mass 1.6e-15, the first vertex 5.7e-13, the second 5.0e-9: green
+light, F3 at 0.2: the mass 1.3e-15, the first vertex 6.1e-13, the second 3.7e-9: green
+light, F5 at 0.2: the mass 2.2e-15, the first vertex 1.0e-12, the second 6.2e-9: green
+light, F3 at 0.55: the mass 1.8e-15, the first vertex 3.2e-13, the second 2.9e-9: green
+light, F5 at 0.55: the mass 4.4e-15, the first vertex 2.7e-12, the second 2.0e-8: green
+light, F3 at 0.9: the mass 7.8e-16, the first vertex 2.2e-13, the second 1.7e-9: green
+light, F5 at 0.9: the mass 5.3e-15, the first vertex 4.0e-12, the second 3.7e-8: green
+the electron, F3 at 0.003: the mass 1.7e-15, the first vertex 9.9e-13, the second 6.4e-9: green
+the electron, F5 at 0.003: the mass 1.7e-15, the first vertex 6.1e-13, the second 4.1e-9: green
+the electron, F3 at 0.2: the mass 1.4e-15, the first vertex 9.1e-13, the second 4.1e-9: green
+the electron, F5 at 0.2: the mass 2.0e-15, the first vertex 8.8e-13, the second 7.5e-9: green
+the electron, F3 at 0.55: the mass 1.3e-15, the first vertex 4.1e-13, the second 3.2e-9: green
+the electron, F5 at 0.55: the mass 3.6e-15, the first vertex 2.5e-12, the second 1.7e-8: green
+the electron, F3 at 0.9: the mass 1.1e-15, the first vertex 5.0e-13, the second 2.3e-9: green
+the electron, F5 at 0.9: the mass 5.3e-15, the first vertex 4.2e-12, the second 3.6e-8: green
+plant, the strength as a multiplier: the mass is off its closed form by 1.5e+0: convicted
+ALL AS WANTED

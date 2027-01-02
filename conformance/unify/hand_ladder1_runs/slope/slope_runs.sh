@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# The slope's bound, every run of it in order. usage: slope_runs.sh <folder of build_slope.sh's kernels> <output folder> [threads]
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+D="$(realpath "$1")"; O="$(realpath -m "$2")"; T="${3:-4}"; mkdir -p "$O"; cd "$HERE"
+S3="1 0.9 0.8 0.7 0.6 0.5 0.4 0.3 0.25 0.2 0.15 0.1 0.06 0.03 0.01 0.003"; S5="1 0.995 0.99 0.985 0.98 0.975 0.9737"
+F5="pipipi:3,1pi3e:3,2pi3e:3,pi2odd:3,theta:3"
+node --version > "$O/NODE_VERSION.txt"; (cd "$D" && sha256sum slope_light.wasm slope_electron.wasm) > "$O/KERNELS.txt"
+node slope_check.mjs "$D" > "$O/check.out"
+node slope_limit.mjs 1pi3e:3 48 32 > "$O/limit.out"
+node slope_electron.mjs "$D" known 3 2 "$T" > "$O/known.out"
+node slope_light.mjs "$D" known 1.5 3 "$T" >> "$O/known.out"
+: > "$O/light.out"; : > "$O/electron.out"; : > "$O/finer.out"
+node slope_light.mjs "$D" F3 1.5 3 "$T" 1pi3e:3 $S3 >> "$O/light.out"
+node slope_light.mjs "$D" F5 1.5 3 "$T" $F5 $S5 >> "$O/light.out"
+node slope_electron.mjs "$D" F3 4 2 "$T" 1 0.9 0.8 0.7 0.6 0.5 0.4 0.3 0.25 0.2 0.15 0.1 >> "$O/electron.out"
+node slope_electron.mjs "$D" F3 6 2 "$T" 0.06 0.03 0.01 0.003 >> "$O/electron.out"
+node slope_electron.mjs "$D" F5 4 2 "$T" $S5 >> "$O/electron.out"
+node slope_read.mjs "$O" > "$O/read.out"
+# finer, and on a plain grid: the quadrature's own error
+node slope_light.mjs "$D" F3 1 3 "$T" 1pi3e:3 1 0.4 0.15 >> "$O/finer.out"
+node slope_light.mjs "$D" F3 u48 0 "$T" 1pi3e:3 1 0.5 >> "$O/finer.out"
+node slope_light.mjs "$D" F5 1 3 "$T" $F5 1 0.975 >> "$O/finer.out"
+node slope_electron.mjs "$D" F3 4 3 "$T" 1 0.25 0.03 >> "$O/finer.out"
+node slope_electron.mjs "$D" F5 4 3 "$T" 1 0.975 >> "$O/finer.out"
+node slope_finer.mjs "$O" > "$O/finer_read.out"
+echo done > "$O/DONE"

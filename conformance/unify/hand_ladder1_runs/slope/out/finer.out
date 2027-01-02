@@ -1,0 +1,12 @@
+F3 at 1: N = 2.6987e-3, Pchi = 3.3908e-2; lam N = 0.00270, lam Pchi = 0.03391; 104 boxes of order 3, 134784 modes, 55 s
+F3 at 0.4: N = 7.2709e-2, Pchi = 3.2577e-1; lam N = 0.02908, lam Pchi = 0.13031; 146 boxes of order 3, 189216 modes, 77 s
+F3 at 0.15: N = 6.4681e-1, Pchi = 1.8696e+0; lam N = 0.09702, lam Pchi = 0.28044; 302 boxes of order 3, 391392 modes, 156 s
+F3 at 1: N = 2.6919e-3, Pchi = 3.3884e-2; lam N = 0.00269, lam Pchi = 0.03388; a plain grid of 48, 124800 modes, 49 s
+F3 at 0.5: N = 3.6119e-2, Pchi = 1.9765e-1; lam N = 0.01806, lam Pchi = 0.09882; a plain grid of 48, 124800 modes, 47 s
+F5 at 1: N = 5.4141e+0, Pchi = 4.8715e+0; lam N = 5.41411, lam Pchi = 4.87153; 855 boxes of order 3, 1108080 modes, 337 s
+F5 at 0.975: N = 5.8135e+0, Pchi = 1.1379e+1; lam N = 5.66819, lam Pchi = 11.09466; 835 boxes of order 3, 1082160 modes, 356 s
+F3 at 1: P = 9.7736e-4; lam P = 0.00098; 103680 points a strength, halvings 4, order 3, 136 s
+F3 at 0.25: P = 3.5086e-2; lam P = 0.00877; 103680 points a strength, halvings 4, order 3, 141 s
+F3 at 0.03: P = 5.2658e-2; lam P = 0.00158; 103680 points a strength, halvings 4, order 3, 149 s
+F5 at 1: P = 1.0568e-2; lam P = 0.01057; 103680 points a strength, halvings 4, order 3, 78 s
+F5 at 0.975: P = 1.0848e-2; lam P = 0.01058; 103680 points a strength, halvings 4, order 3, 76 s

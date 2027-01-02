@@ -3,8 +3,8 @@
 A proposal for the research lead, at the lead's direction "Derive all of those numbers from the lean". It edits no
 stake and no amendment; each section says what in each stake would change, and the lead rules. Branch
 `lean/derived-bars` from 1fff8951 (HAND-CARRIER-1 frozen with its amendment 1). The Lean is
-`lean/CIRISHolon/DerivedBars.lean`, unchecked here (Lean is not installed on this machine); owed:
-`lake env lean CIRISHolon/DerivedBars.lean` from `lean/` on a machine with Lean.
+`lean/CIRISHolon/DerivedBars.lean`, checked: it is in the library on main, and its theorems stand on the three standard
+axioms (Lean 4.37.1, 2027-01-01).
 
 ## Summary
 
@@ -14,13 +14,13 @@ stake and no amendment; each section says what in each stake would change, and t
 | # | number | class | derived value or rule | what changes |
 |---|---|---|---|---|
 | 1 | `b = 2e-5` | REPLACED BY A DERIVED RULE, on the hand model | `B = (16/3) nu / (2 * 21480) = 6.367e-5`, `3.18 b`; four cells carried with the read's error `e`; the gate `e <= B/2 = 3.18e-5` | HAND-6/8/9, HAND-CARRIER-1 line B, B1b: ONE-SPEED loosened `3.18` times, the error gates `2.39` times; no seen branch moves; line R's `w` (frozen) needs an amendment |
-| 2 | `17.5` in `N' = 32 ceil(17.5/(32 delta))` | REPLACED BY A DERIVED RULE | `N'' = 32 ceil(x*/(32 delta))`, `N = N'' + 64`; `x*` from light's exterior budget after the balls and `e_f` (section 2) | HAND-6 at `1`: `288` at `b`, `256` at `B`; HAND-9: `640 -> 608` at `b`, `544` at `B` |
+| 2 | `17.5` in `N' = 32 ceil(17.5/(32 delta))` | REPLACED BY A DERIVED RULE | `N''` the least multiple of 32 with `law(N'') + law(N'' + 64) <= (2/3)` light's exterior budget, `N = N'' + 64`; `law` from the nodes' cones in closed form (section 13). Section 2's first form of it was `N'' = 32 ceil(x*/(32 delta))` | at `B`: HAND-6 at `1`, `288` to `224`; HAND-8 F3 `128`, F5 `224` to `192`; HAND-9 `640` to `480` with 22 balls |
 | 3 | `0.95`, the ridge bound | REPLACED BY A DERIVED RULE | the ridge points' axis lines in G-Z0's strip family at every form (HAND-8 amendment 2's F3 ruling, made general) | G-Z0's ridge clause; P-Z0b restated as a strip pre-check |
-| 4 | `0.1`, the ball cut; G-BALL's `b/(12 n_b)` | NO PHYSICAL CONTENT, ruled together with A1 | cost only, once one gate on the total error replaces the per-ball bar and the exterior's strip takes every unballed node; the cost optimum is `g_n / v_max < delta_ext` | G-BALL's per-ball bar dropped into the total budget, in the same ruling |
+| 4 | `0.1`, the ball cut; G-BALL's `b/(12 n_b)` | DERIVED, ruled together with A1 | the cut: the set of balls of fewest points at which item 2's rule holds; no bar a ball, one gate on the total error; P-BALL the shell from `g/v` to `2g/v` left out (section 13) | G-BALL's per-ball bar dropped into the total budget, in the same ruling; HAND-9's P-BALL does not reach the gate on the total |
 | 5 | `0.01`, the located bracket | REPLACED BY A DERIVED RULE | a check rung at the interpolate reading `0` (`|r| + e <= B`) locates the zero; the curvature estimate `(8 |d'| w / |d''|)^(1/2)` (`0.011` on F0) places it; one end a closing: `D <= 2 w` (`3.86e-4` on F0) | L-F0, L-F5, L-F3, B1b's halving end |
 | 6 | `0.02` from a weight-0 closing | REPLACED BY A DERIVED RULE | no band: the node ball holds any half-gap above zero; the rung stays off `lambda_c`; a sign change across the closing is its own cell, STRADDLE | L-F0, L-F5: PART IN REACH loses the band and gains STRADDLE; B1b's rung rule |
 | 7 | `0.001`, line C's halving | REPLACED BY A DERIVED RULE | `2 w`, `3.86e-4` on F0 | never fired: read 1's three F0 stages all MINUS |
-| 8 | F3 rungs `0.9 ... 0.2`; the `0.99` rung | NOT DERIVABLE NOW | owed: a bound on `d_lambda d` on F3 and on `(0.9736, 1]` of F5, or a theorem that `d` rises on F3 | B-F3's NONE stays "on the ladder" |
+| 8 | F3 rungs `0.9 ... 0.2`; the `0.99` rung | DERIVED: no rung | `d_lambda d >= P_chi - N - P`, three one-sided integrals: `d` rises on F3 over `(0, 1]`, and `d <= -0.0869` above `0.9736` on F5 | B-F3 reads NONE; L-F3 has no line; no rung above `0.9736` on F5 |
 | A1 | the split `N_gamma <= b/3`, `e_f <= b/3` | NO PHYSICAL CONTENT | the total `e = N_gamma + balls + e_f <= B/2` | HAND-6/8/9, B1b |
 | A2 | TWO's `b` | REPLACED BY A DERIVED RULE | `|delta_plus - delta_minus| > 2B + e` | none read: amendment 4's axis mean |
 | A3 | RUNS' `b/3`; G-Z2 (iii)'s `b/10`; G-Z5's `b/30` | REPLACED BY A DERIVED RULE | RUNS at light's share of `e`; the two identities at the quadrature budget of one line, their residual being quadrature error and not rounding | identities green by `1e3` and more |
@@ -28,7 +28,7 @@ stake and no amendment; each section says what in each stake would change, and t
 | A5 | multiples of a floor: G-K1 `10x`; G-M1 `3x` at second order and `42x`, `267x` at first; G-Z1 `1e-7`; G-Z4 `4x` | REPLACED BY A DERIVED RULE | the floor itself (rounding plus truncation) | none read; f965259e and B1b keep G-M1's frozen bars |
 | A6 | separators: G-Z8 (ii) `500`, G-Z2 (i) `3`, G-K4 `1e-6`, G-K5 `0.5` | NO PHYSICAL CONTENT | any value strictly between the derived value and its plant's | none |
 | A7 | HAND-CARRIER-1 read 6, rungs down to `0.05` | REPLACED BY A DERIVED RULE | no floor: halving in `(0, pi/8)` with node balls | read 6 |
-| A8 | `P = 0.4` in G-Z3's forecast, which sets `N` | DERIVED IN FORM, ITS SCALE UNDERIVED | `8 (8/3)/(12 pi^2) ln(s/g)`; `0.4` needs `ln(s/g) = 2.22`, and `s` is named nowhere | sets `N` with `x*`, and so whether G-Z3 can read green |
+| A8 | `P = 0.4` in G-Z3's forecast, which sets `N` | REPLACED | no weight is left: the nodes' cones carry their own (section 13) | sets `N`, and so whether G-Z3 can read green |
 | A10 | `h_max = 2^-10`, `2^-11` | DERIVED | no stencil straddles `phi1`'s `1e-3` branch: `0.5 max|d_j m| h_max < 1e-3` (section 11, B6) | none |
 | A11 | B1b (HAND_LADDER1, 0d72c8e4): its `0.99`, `17.5`, `0.95` rows | as items 8, 2, 3 | as there | B1b's section 6 table |
 | A12 | B1b's G-SIGN | DERIVED | the four closing weights' signs from the beat's `U(k)` and the 4 by 3 velocity matrix; an exact match | none |
@@ -187,7 +187,7 @@ strip the rest of the exterior sets. Ball exactly those nodes. On HAND-9's surve
 `g_n / v_max >= 0.1077` against `delta = 0.02888`, and 18 of the 27 balled nodes have `g_n / v_max` above
 `0.0289` (all of `(pi/3) e_a`, `(2 pi/3) e_a` and `pi e_a` that are balled, five of `(pi/2)^3`, three of `theta eps`,
 one of `(pi - theta) eps`, two of `(pi, pi, 0)`); and the exterior's least half-gap sits on the cores' own spheres, so the
-cut and the strip are one fixed point. Evaluating it is a survey on the referee, owed.
+cut and the strip are one fixed point. Section 13 evaluates it from the cones, with no survey.
 
 **`b/(12 n_b)`**: a split of one budget between balls; the derived gate is the total (A1). The `12` carries no physical
 content. **The two are ruled together:** the cut has no physical content only once A1's one gate on the total error
@@ -249,27 +249,82 @@ line C read again at the new `lambda*`. It resolves which member the walk takes 
 **What was seen.** Read 1 took line C at `0.946455`, `0.90`, `0.95` and `0.9457`, all MINUS (`Delta` from
 `+1.195e-4` to `+1.266e-4` against `2 z_G = 6.65e-12`). The stages agree; the halving does not fire on F0.
 
-## 8. The F3 rungs `0.9, 0.8, 0.6, 0.4, 0.2`, and the rung at `0.99`
+## 8. F3, and F5 above `0.9736`: the slope's bound, and no rung
 
-**What they are for.** On F3 no zero is forced (`no_closing`, `d(0+) = -infinity`, `d(1) = -0.0597`), and on F5's
-`(0.9736, 1]` none is (`w = -2.6667` at `0.9736`, `d(1) = -0.1151`). A zero needs a rung reading `+`.
+**What the rungs were for.** On F3 no zero is forced (`no_closing`, `d(0+) = -infinity`, `d(1) = -0.0597278`), and on
+F5's `(0.9736, 1]` none is (`-infinity` at `0.9736`, `d(1) = -0.1150757`). A zero needs a strength where `d >= 0`. Rungs at
+chosen strengths steer that outcome, for a `+` region narrower than their spacing is missed. So the question goes to the
+slope of `d`, which covers every strength between.
 
-**They steer an outcome.** B-F3 is FOUND or NONE ON THE LADDER by them: a `+` region narrower than the spacing is
-missed. So they are not schedule alone.
+**The bound.** Light's price is the zone's mean of one integrand. The walk's 24 symmetries carry the zone onto itself
+(DISC-03, `Paid4.beat_signed_symmetry`), so the integrand is taken as its mean over a mode's 24 images, and `D(k)` is that
+mean's slope in the strength. For a weight `0 <= chi <= 1` of any shape, `N` the zone's mean of `max(-D, 0)` and `P_chi` of
+`chi max(D, 0)`:
+`d_lambda delta_gamma >= P_chi - N`.
+The electron's price is one integral over a region the 24 carry onto itself, so `d_lambda delta_f <= P`, the integral of
+the positive part of its own `D`. Together
+`d_lambda d >= P_chi - N - P`.
+What rises outside the weight is never formed, so no price and no `d` at a strength below `1` is known from the run.
 
-**Not derivable now.** A ladder that covers `(a, 1]` with certainty needs a bound `K >= |d_lambda d|` there: from a rung
-reading `d_i < -e`, `d < 0` on `(lambda_i - (|d_i| - e)/K, lambda_i]`, and the next rung stands at that edge. The spine
-has no such bound. What closes it, either one:
-- a theorem bounding `d_lambda d` by the least half-gap on a closing-free interval (the integrand's `lambda`
-  derivative has one more power of the gap's inverse, and `d_lambda K_b = sum_s p_s prod_{t != s}(1 - lambda p_t)` is
-  closed form in `CompoundKeep`);
-- or a theorem that `d` rises on F3 over `(0, 1]` (it is `-infinity` at `0+` and `-0.0597` at `1`), which settles B-F3
-  as NONE with no rung.
-Near `0` the record gives the slope already: `D0 ~ -1.845477 ln(1/lambda)` (`HAND6_STAKE.md`:256), and light's
-`delta_gamma = D0 / 2` (`HAND6_STAKE.md`:77, per block and per frame), so `d_lambda d -> 0.9227 / lambda` with
-`delta_f` continuous at `0`. `CONE_COUNT.md`'s `L = -1.845477` is the coefficient in `D0`, before the halving that
-makes `delta`; `1.845 / lambda` is `d_lambda D0`. There the derived ladder is geometric in `lambda`. Until then B-F3's NONE ON THE LADDER states exactly what was read,
-its rungs named.
+**The weight.** `chi` is `1` to half of three gaps from a named slow place and falls to `0` at three gaps, the distance in
+the place's own metric (section 13's cones). On F3 the six places `+-(pi/3) e_a` carry it alone. On F5 five families do:
+`(pi, pi, pi)`, `(pi/3) e_a`, `(2 pi/3) e_a`, `(pi/2) eps` and `theta eps`, `eps` the four odd corners.
+
+**F3.** `N`, `P` and `P_chi` per unit of strength:
+
+| `lambda` | `N` | `P` | `P_chi` | `P_chi / (N + P)` |
+|---|---|---|---|---|
+| `1` | `0.00271` | `0.00105` | `0.03384` | `9.01` |
+| `0.9` | `0.00395` | `0.00242` | `0.04481` | `7.04` |
+| `0.8` | `0.00623` | `0.00439` | `0.06098` | `5.74` |
+| `0.7` | `0.01054` | `0.00711` | `0.08599` | `4.87` |
+| `0.6` | `0.01894` | `0.01056` | `0.12677` | `4.30` |
+| `0.5` | `0.03606` | `0.01486` | `0.19701` | `3.87` |
+| `0.4` | `0.07271` | `0.02070` | `0.32393` | `3.47` |
+| `0.3` | `0.15651` | `0.02918` | `0.57911` | `3.12` |
+| `0.25` | `0.23861` | `0.03486` | `0.80515` | `2.94` |
+| `0.2` | `0.38081` | `0.04286` | `1.18160` | `2.79` |
+| `0.15` | `0.64657` | `0.05103` | `1.86820` | `2.68` |
+| `0.1` | `1.22150` | `0.05491` | `3.41860` | `2.68` |
+| `0.06` | `2.38100` | `0.06272` | `6.77710` | `2.77` |
+| `0.03` | `5.18460` | `0.06570` | `15.29000` | `2.91` |
+| `0.01` | `16.06000` | `0.07739` | `49.32200` | `3.06` |
+| `0.003` | `52.60500` | `0.08054` | `166.24000` | `3.16` |
+| to `0`, each times `lambda` | `0.1623` | `0` | `0.4995` | `3.08` |
+
+The last row is the slow places' cones in closed form, with no kernel in it; the same cones give the whole of light's
+slope near `0` as `0.922738 / lambda`, the record's `0.922739` (`HAND6_STAKE.md`:256, `D0 ~ -1.845477 ln(1/lambda)`,
+halved for `delta_gamma`). Times `lambda`, `N + P` and `P_chi` each move one way down to `0.01`, and from there both
+stand within 3 % of their limits. Between every two neighbours the lesser `P_chi` stands at `2.20` times the greater `N
++ P` or more. So `d` rises on `(0, 1]` and `d(lambda) <= d(1) = -0.0597278`: on F3 light's price is under the
+electron's at every strength. B-F3 reads NONE.
+
+**F5 above its last closing.**
+
+| `lambda` | `N` | `P` | `P_chi` | `N + P - P_chi` |
+|---|---|---|---|---|
+| `1` | `5.4060` | `0.0105` | `4.8651` | `0.5514` |
+| `0.995` | `5.2533` | `0.0106` | `4.8899` | `0.3740` |
+| `0.99` | `5.1702` | `0.0106` | `5.0140` | `0.1668` |
+| `0.985` | `5.1519` | `0.0107` | `5.2828` | `-0.1202` |
+| `0.98` | `5.2519` | `0.0107` | `5.9961` | `-0.7335` |
+| `0.975` | `5.8127` | `0.0108` | `11.3890` | `-5.5655` |
+| `0.9737` | `7.3079` | `0.0108` | `119.8700` | `-112.5513` |
+
+Each integral taken a twentieth the wrong way, `d(lambda) <= d(1) + (1 - lambda) max(N + P - P_chi) <= -0.0869` on
+`(0.97362, 1]`. No zero stands there, and no rung is needed.
+
+**Checks** (`hand_ladder1_runs/slope/`; `slope_runs.sh` makes every output in order). The two kernels are HAND-9's with the
+strength placed inside each hop's keep: at the whole strength they give HAND-9's two certified kernels' bits at 1,400 of
+1,400 points, and below it the mass and both link vertices meet `CompoundKeep`'s closed forms. On answers the record holds:
+light's price on F0 from `0.90` to `0.95` comes within `0.12 %` of HAND-6's, on F5 less F3 at the whole strength within
+`0.10 %` of HAND-8's; the electron's within `0.02 %` and `0.20 %`. Plants: light's link loops left out are off by `36 %` and
+`6 %`, one axis of the electron's left out by `32 %`, the strength as a multiplier of the mass by `1.5`; and with the
+weight on no place neither reading stands. Finer passes and a plain grid move `N + P` and `P_chi` by `1.85 %` at most
+(`slope/finer.out`, `slope/finer_read.out`), inside the twentieth; the electron's part alone moves by `19.8 %` at
+`0.03`, where it is a hundredth of the sum and the run's value is the greater.
+
+**Standing.** Computed at 16 strengths on F3 and 7 on F5, in closed form at `0`; the signs carry no Lean proof.
 
 ## 9. Further bare numbers in the stakes and specs
 
@@ -317,7 +372,7 @@ scale over their gap, `0.05` each, no cancellation counted (`SURVEY_HAND6.md` se
 weight over a log range); `0.05` a region needs `ln(s/g) = 2.22`, and the scale `s` is named nowhere: underived. `P`
 sets `N` through `x*` (section 2), and so whether G-Z3 can read green: a `P` too small gives a grid that G-Z3 reads
 red, NOT READ; G-Z3's third grid keeps an alias at a coincidence of phase from passing. It decides no cell of `d`.
-The derived replacement is section 11's trapezoid bound, whose `M` comes from the node cones.
+The replacement is section 13's law, which takes the cones whole and needs no weight.
 
 **A10. `h_max`.** `2^-10` (HAND-6) and `2^-11` (HAND-9 amendment 2 on forms 9 to 11): derived from the stencil's
 `|z| <= 0.5 max|d_j m| h_max < 1e-3`, `phi1`'s branch (section 11, B6).
@@ -540,7 +595,7 @@ Stated, not proved (no `sorry` written):
   `Real.exp` at these points; the numbers above are from double arithmetic.
 - **Interpolation.** For `d` twice differentiable on `[a, a + D]` with `|d''| <= M`, `|d'| >= s > 0` and a zero inside,
   the linear interpolate's root lies within `M D^2 / (8 s)` of it.
-- **Owed for section 8.** A bound on `d_lambda d` on F3 over a closing-free interval, or `d` increasing there.
+- **Section 8.** The signs of its three integrals are computed on the kernel and in closed form, not proved.
 
 The regime of every number here: the beat of `beat_list()`; HAND-5's four-band carrier on forms F0, F3, F5 and K9 at
 the strengths named; `d` at zero external momentum as HAND-6 reads it; light's share `3/16` at and above the breaking
@@ -710,3 +765,76 @@ Findings, with the evidence each rests on:
 - **B7:** `N = 4,392` was not on the grid rule's multiples of 32. The threshold-free quadrature has no balls, so
   `x* = 12.93` (section 2's "`B`, no balls" row, target `(2/3)(B/2 - e_f) = 2.08e-5`). It gives
   `N'' = 32 ceil(x*/(32 x 0.00299)) = 4,352` and `N = N'' + 64 = 4,416` a direction, `8.6e10` points.
+
+## 13. The grid and the balls, from the nodes' cones
+
+**What was owed.** Items 4 and A8: the weight `P` in the grid's rule, and the ball cut with G-BALL's bar and its plant.
+Both come from one object, the cone at each of the 35 gapped nodes. The programs and their outputs are in
+`hand_ladder1_runs/`: `cone_law.mjs` (the formulas), `grid_law.mjs`, `ball_law.mjs`, `outside_check.mjs`, each with its
+`.out`. They take the nodes' places, velocity matrices, masses and mass gradients, form no zone integral and read no
+price.
+
+**A node's cone.** Near a node `E^2 = g^2 + p^T G p`, `p = k - c`, `G = V^T V / 9` with `V = (J; grad m^T)` the beat's 4
+by 3 velocity matrix, `g` the least gap a frame, `c` its place, `s` the sign of the node. With `A = G_aa`, `J = G_jj`,
+`M = G_ja`, `u = (G p)_a` and `w = (G p)_j`, light's line `(j, a)` has there the static response
+
+`S = (s / E^5) ((A E^2 - u^2)/4 - J A E^2/2 + (3/4)(J u^2 + A w^2) - (5/2) u^2 w^2 / E^2 + (3/2) M u w)`
+
+and its transform is closed, with `y^2 = x^T G^-1 x` and `z = g y`:
+
+`S^(x) = (s / (12 pi^2 (det G)^(1/2))) ((A - A J + M^2) K_0(z) + (x_a^2 - A x_j^2 - J x_a^2 + 2 M x_j x_a)(g/2y) K_1(z) - x_a^2 x_j^2 (g/y)^2 K_2(z))`.
+
+Checked without it, on a cone with a full matrix: two grids a half step apart differ by twice the odd aliases, and the
+formula gives that difference to `6.7e-11` on values of `2.0e-3` (`grid_law.out`).
+
+**The law.** A grid of `N` points an axis reads a periodic function's mean with the error `sum_(m != 0) +- f^(N m)`. So
+
+`law(N) = sum_nodes sum_(m != 0) |S^(N m)| + the origin's edge`,
+
+every phase dropped, the largest of the six lines. The edge is the partition `1 - psi`, `psi = erfc((r - r_0)/sigma)/2`:
+its leading stationary phase at `x = N m` is `|r_0^3 S(r_0 x/|x|)| / (2 pi^2 x^2 r_0^2) e^(-(sigma x)^2/4)`. Nothing in the
+law is a weight to choose: `P` is gone. Near a slow corner, `v = 1/3` on every axis, the log's coefficient is
+`(A - A J) / (12 pi^2 (det G)^(1/2)) = (8/3) / (12 pi^2)`, A8's number; at a node of speed one on every axis it is zero.
+
+**Against the record.** Fourteen grid differences are on record (HAND-6 at five strengths, HAND-8 on F3 and F5). The law
+stands above all fourteen, by `2.17` to `145` times (`grid_law.out`).
+
+**The rule.** G-Z3 holds `N_gamma = (3/2)` of the largest grid difference, and that difference is at most
+`law(N'') + law(N)`. So `N''` is the least multiple of 32 with `law(N'') + law(N'' + 64) <= (2/3) X`, `X` the gate `B/2`
+less the electron's step and the balls' readings.
+
+**What the law does not hold.** It is the leading term at each node, not a bound on the integrand between them, and the
+ridges carry no cone. G-Z3 measures the whole error at every rung; a red G-Z3 takes the rung to `N'' + 32`, before the
+electron's read and so before any `d`.
+
+**The balls.** A ball takes its node's cone out of the grid's sum and leaves what lies outside it: the cones of gap
+`(g^2 + (v_min r)^2)^(1/2)` over the partition's radii `r`, and the partition's own edge at `R/2` with width `R/9`. Two
+grids a half step apart on that remainder, eight nodes at four grids each: the law over the sum is `0.74` to `4.36`
+(`outside_check.out`). So a ball's share is known before it is laid, and the cut is a count of cost: for each `N''` ball
+the nodes one after another, the largest share first, until the rule holds; the `N''` of fewest points stands. A ball is
+taken only where the shell from `g/v` to `2g/v` lies in its inner half, `4 g <= v R`, where the partition is one.
+
+| form, strength | `N''`, `N` | `law(N'') + law(N)` | balls | points, three grids and both rules |
+|---|---|---|---|---|
+| F3 `1`; `0.8` | 64, 128 | `1.10e-5`; `1.87e-5` | none | `3.24e6` |
+| F3 `0.6` | 96, 160 | `5.84e-7` | none | `7.08e6` |
+| F3 `0.4` | 128, 192 | `5.65e-7` | none | `1.33e7` |
+| F3 `0.2` | 192, 256 | `8.49e-6` | none | `3.51e7` |
+| F5 `1` | 128, 192 | `4.44e-6` | none | `1.33e7` |
+| F5 `0.9735` | 192, 256 | `1.37e-5` | `(pi, pi, pi)` | `4.09e7` |
+| F5 `0.9533` | 320, 384 | `1.03e-5` | the six `(2 pi/3) e_a` | `1.59e8` |
+| F5 `0.9` | 224, 288 | `1.98e-5` | four `(2 pi/3) e_a` | `6.75e7` |
+| F5 `0.75` | 96, 160 | `3.11e-6` | none | `7.08e6` |
+| F5 `0.5` | 128, 192 | `9.17e-7` | none | `1.33e7` |
+| the kept reader (HAND-9's form) `1` | 416, 480 | `1.64e-5` | 22 of the 35 | `3.84e8` |
+
+**G-BALL and its plant.** With one gate on the total (A1) no ball has a bar of its own: each ball's reading, `(3/2)` of
+the largest difference between its rule and its step-halved rule, goes into `e <= B/2`. HAND-9's P-BALL takes the core to
+`4 g/v`; on the cones that moves a ball by `7.9e-8` to `7.0e-5` and stays under `B/2` at 47 of 54 balls, so the gate on
+the total does not catch it. The plant that stands is the shell from `g/v` to `2g/v` left out of one ball's rule and kept
+in its halved rule: it moves a ball by at least `1.17e-3`, 37 times the gate, at all 54 (`ball_law.out`: F3 and F5 from
+`0.02` to `1`, the kept reader's form at `1`).
+
+**HAND-9, read beside, its frozen stake untouched.** At its own bar, `b / (12 x 27) = 6.17e-8` a ball, HAND-9's P-BALL
+convicts at every ball, and 26 of its 27 balls read under the bar on their cones; one `theta eps` ball reads `8.8e-8`,
+over it. The 27 together read `1.56e-7`, `0.005` of `B/2`.

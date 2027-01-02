@@ -1,0 +1,14 @@
+F3 at 1, light, boxes of one gap: N + P off by 0.26 %; Pchi by 0.21 %
+F3 at 0.4, light, boxes of one gap: N + P off by 0.00 %; Pchi by 0.57 %
+F3 at 0.15, light, boxes of one gap: N + P off by 0.03 %; Pchi by 0.07 %
+F3 at 1, light, a plain grid of 48: N + P off by 0.44 %; Pchi by 0.14 %
+F3 at 0.5, light, a plain grid of 48: N + P off by 0.11 %; Pchi by 0.32 %
+F5 at 1, light, boxes of one gap: N + P off by 0.15 %; Pchi by 0.13 %
+F5 at 0.975, light, boxes of one gap: N + P off by 0.01 %; Pchi by 0.09 %
+F3 at 1, the electron, order 3: N + P off by 1.85 %; P alone -6.6 %, a part 0.2787 of N + P
+F3 at 0.25, the electron, order 3: N + P off by 0.08 %; P alone 0.7 %, a part 0.1275 of N + P
+F3 at 0.03, the electron, order 3: N + P off by 0.25 %; P alone -19.8 %, a part 0.0125 of N + P
+F5 at 1, the electron, order 3: N + P off by 0.00 %; P alone 0.6 %, a part 0.0019 of N + P
+F5 at 0.975, the electron, order 3: N + P off by 0.00 %; P alone 0.4 %, a part 0.0019 of N + P
+FINER: every pass within 1.85 % of the run, the most at F3 at 1, against 5 %: green; the electron's part alone within 19.8 %, the run's the greater there
+P-NEXT: the same passes against the next strength of the run, the least off by 24 %: convicted

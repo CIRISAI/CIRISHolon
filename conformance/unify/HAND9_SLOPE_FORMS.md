@@ -71,3 +71,12 @@ boxes): `-0.080879` against `-0.062377`. No slope of either price had been forme
 
 Everything else stands as written: the bar of a fiftieth on the known answers, the rule and its tenth, the weight, the strengths, the
 plants.
+
+## Amendment 3, before the rerun it governs
+
+**What was seen.** In the line amendment 2 quotes, light's number without the links' loops is `-1.028600` against the whole `-1.047281`: on this
+carrier the links carry 1.8 % of it, where on `f = 5` less `f = 3` they carry a third. So leaving them out can land inside the bar of
+a fiftieth, and a plant that can pass convicts nothing.
+
+**One plant more.** One axis left out of light's integrand, the scalar's and the links' differences along `x`, as the electron's plant
+leaves one out. It must miss. The links' plant stays and is printed.

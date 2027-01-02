@@ -1912,6 +1912,45 @@ assert_no_sorry CIRISHolon.ExcessSum.two_directions
 assert_standard_axioms CIRISHolon.ExcessSum.two_directions
 assert_no_sorry CIRISHolon.ExcessSum.ceiling
 assert_standard_axioms CIRISHolon.ExcessSum.ceiling
+assert_no_sorry CIRISHolon.ExcessSum.shared_nothing
+assert_standard_axioms CIRISHolon.ExcessSum.shared_nothing
+assert_no_sorry CIRISHolon.ExcessSum.steady_read_shared
+assert_standard_axioms CIRISHolon.ExcessSum.steady_read_shared
+assert_no_sorry CIRISHolon.ExcessSum.no_change_no_matter_shared
+assert_standard_axioms CIRISHolon.ExcessSum.no_change_no_matter_shared
+assert_no_sorry CIRISHolon.ExcessSum.gap_step_shared
+assert_standard_axioms CIRISHolon.ExcessSum.gap_step_shared
+assert_no_sorry CIRISHolon.ExcessSum.higgs_is_net
+assert_standard_axioms CIRISHolon.ExcessSum.higgs_is_net
+-- ActShift: what the act makes of a thing, its turning with its fading, stands whole in the two orders of the frame
+assert_no_sorry CIRISHolon.ActShift.acts_one_frame_on
+assert_standard_axioms CIRISHolon.ActShift.acts_one_frame_on
+assert_no_sorry CIRISHolon.ActShift.one_strength_no_matter
+assert_standard_axioms CIRISHolon.ActShift.one_strength_no_matter
+assert_no_sorry CIRISHolon.ActShift.own_travel
+assert_standard_axioms CIRISHolon.ActShift.own_travel
+assert_no_sorry CIRISHolon.ActShift.own_rest
+assert_standard_axioms CIRISHolon.ActShift.own_rest
+assert_no_sorry CIRISHolon.ActShift.act_apply
+assert_standard_axioms CIRISHolon.ActShift.act_apply
+assert_no_sorry CIRISHolon.ActShift.own_act
+assert_standard_axioms CIRISHolon.ActShift.own_act
+assert_no_sorry CIRISHolon.ActShift.act_keeps
+assert_standard_axioms CIRISHolon.ActShift.act_keeps
+assert_no_sorry CIRISHolon.ActShift.act_cross
+assert_standard_axioms CIRISHolon.ActShift.act_cross
+assert_no_sorry CIRISHolon.ActShift.one_act_fades
+assert_standard_axioms CIRISHolon.ActShift.one_act_fades
+assert_no_sorry CIRISHolon.ActShift.two_acts_turn
+assert_standard_axioms CIRISHolon.ActShift.two_acts_turn
+assert_no_sorry CIRISHolon.ActShift.turnRead_trace
+assert_standard_axioms CIRISHolon.ActShift.turnRead_trace
+assert_no_sorry CIRISHolon.ActShift.turnRead_change
+assert_standard_axioms CIRISHolon.ActShift.turnRead_change
+assert_no_sorry CIRISHolon.ActShift.turnRead_real
+assert_standard_axioms CIRISHolon.ActShift.turnRead_real
+assert_no_sorry CIRISHolon.ActShift.turnRead_mul
+assert_standard_axioms CIRISHolon.ActShift.turnRead_mul
 
 -- ReadCharge: a reader no balanced set turns reads each word by its charge (conformance/unify/READ_CHARGE_NOTE.md)
 assert_no_sorry CIRISHolon.ReadCharge.load_of_angles

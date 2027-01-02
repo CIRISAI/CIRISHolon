@@ -1849,6 +1849,44 @@ assert_standard_axioms CIRISHolon.LightStep.fastest_is_one
 assert_no_sorry CIRISHolon.LightStep.written_not_a_read
 assert_standard_axioms CIRISHolon.LightStep.written_not_a_read
 
+-- WholeTurn: a thing at rest and a pair look the same to the clock, and no light of one link a step gets round it
+assert_no_sorry CIRISHolon.WholeTurn.beat_on_axis
+assert_standard_axioms CIRISHolon.WholeTurn.beat_on_axis
+assert_no_sorry CIRISHolon.WholeTurn.light_on_axis
+assert_standard_axioms CIRISHolon.WholeTurn.light_on_axis
+assert_no_sorry CIRISHolon.WholeTurn.at_rest
+assert_standard_axioms CIRISHolon.WholeTurn.at_rest
+assert_no_sorry CIRISHolon.WholeTurn.fold_back
+assert_standard_axioms CIRISHolon.WholeTurn.fold_back
+assert_no_sorry CIRISHolon.WholeTurn.whole_turn_on_axis
+assert_standard_axioms CIRISHolon.WholeTurn.whole_turn_on_axis
+assert_no_sorry CIRISHolon.WholeTurn.same_to_the_clock
+assert_standard_axioms CIRISHolon.WholeTurn.same_to_the_clock
+assert_no_sorry CIRISHolon.WholeTurn.band_shuts
+assert_standard_axioms CIRISHolon.WholeTurn.band_shuts
+assert_no_sorry CIRISHolon.WholeTurn.half_turn_is_node
+assert_standard_axioms CIRISHolon.WholeTurn.half_turn_is_node
+assert_no_sorry CIRISHolon.WholeTurn.shut_but_on_nodes
+assert_standard_axioms CIRISHolon.WholeTurn.shut_but_on_nodes
+assert_no_sorry CIRISHolon.WholeTurn.one_link_trace
+assert_standard_axioms CIRISHolon.WholeTurn.one_link_trace
+assert_no_sorry CIRISHolon.WholeTurn.front_is_the_wave
+assert_standard_axioms CIRISHolon.WholeTurn.front_is_the_wave
+assert_no_sorry CIRISHolon.WholeTurn.none_escapes
+assert_standard_axioms CIRISHolon.WholeTurn.none_escapes
+assert_no_sorry CIRISHolon.WholeTurn.two_make_a_turn
+assert_standard_axioms CIRISHolon.WholeTurn.two_make_a_turn
+assert_no_sorry CIRISHolon.WholeTurn.edges_match
+assert_standard_axioms CIRISHolon.WholeTurn.edges_match
+assert_no_sorry CIRISHolon.WholeTurn.pushed_is_first
+assert_standard_axioms CIRISHolon.WholeTurn.pushed_is_first
+assert_no_sorry CIRISHolon.WholeTurn.same_phase
+assert_standard_axioms CIRISHolon.WholeTurn.same_phase
+assert_no_sorry CIRISHolon.WholeTurn.other_phase
+assert_standard_axioms CIRISHolon.WholeTurn.other_phase
+assert_no_sorry CIRISHolon.WholeTurn.other_phase_bound
+assert_standard_axioms CIRISHolon.WholeTurn.other_phase_bound
+
 -- ReadCharge: a reader no balanced set turns reads each word by its charge (conformance/unify/READ_CHARGE_NOTE.md)
 assert_no_sorry CIRISHolon.ReadCharge.load_of_angles
 assert_standard_axioms CIRISHolon.ReadCharge.load_of_angles

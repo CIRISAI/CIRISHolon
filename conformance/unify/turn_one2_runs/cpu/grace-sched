@@ -1,0 +1,10 @@
+#!/bin/bash
+# A stand-in for the lead's scheduler on a machine that has none (TURN_ONE2_AMEND5.md item 1): it runs the command after `--` under
+# the job's own time limit, one at a time as the driver calls it, and returns the command's own code. It changes no argument.
+# usage, as the scheduler's: grace-sched run --owner <o> --kind <k> --peak <GB> --priority <p> --wait <s> --timeout <s> -- <command>
+to=86400
+while [ $# -gt 0 ] && [ "$1" != "--" ]; do if [ "$1" = "--timeout" ]; then to="$2"; shift; fi; shift; done
+[ $# -gt 1 ] || { echo "grace-sched stand-in: no command" >&2; exit 2; }
+shift; s0=$(date +%s); timeout "$to" "$@"; rc=$?
+echo "grace-sched stand-in: done: rc $rc, $(($(date +%s) - s0)) s" >&2
+exit $rc

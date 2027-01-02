@@ -6,7 +6,7 @@
 set -u
 STAGE="$1"; BIN="$2"; ROOT="$3"; LG="$4"; L="${5:-}"
 HERE=$(cd "$(dirname "$0")" && pwd); TL="$HERE/../break_rank_one1_run/tools"; HOST="$HERE/tools/two_host.mjs"; FORM="$HERE/../six_spin/sixspin_one.mjs"
-TH=3; M1="${M1_DATA:-$ROOT/../data-mirror1}"; REC="${REC_DATA:-$ROOT/../data-tone}"
+TH="${TO2_THREADS:-3}"; M1="${M1_DATA:-$ROOT/../data-mirror1}"; REC="${REC_DATA:-$ROOT/../data-tone}"
 mkdir -p "$ROOT" "$LG"
 sched() { local kind="$1" peak="$2" to="$3"; shift 3; ~/.local/bin/grace-sched run --owner holon --kind "c131 turn-one2 $kind" --peak "$peak" --priority low --wait 86400 --timeout "$to" -- nice -n 19 "$@"; }
 bits() { node -e 'const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, eval(process.argv[1])); console.log(d.getBigUint64(0).toString(16));' "$1"; }
@@ -42,17 +42,23 @@ zero)
   { for s in 34 12 14; do sched "form zero L$L $s" 0.5 3600 node "$FORM" zero "$D" "$s" "$(tof $s)" "$L" 54 "$D/W$s.txt"; done; host gheavy "$D" "$L"; } > "$LG/gheavy_L$L.txt" 2>&1
   need "gheavy_L$L" "GREEN; P-HEAVY CONVICTED"; echo "DONE G-ZERO and G-HEAVY green on L$L" ;;
 replay)
-  L=21; D="$ROOT/L21"; RP="$D/rep"; mkdir -p "$RP"; schedfile "$RP" 21 4096; GBB=$(awk '$1 == "1/2" { print $2 }' "$D/gamma.txt")
+  # amendment 5: the record's digests are read off the committed log of the first run, not off a file made again here
+  rec() { awk -v t="$1" '$1 == t { print $3 }' "$HERE/logs/replay_raw.txt"; }; RSO=$(rec SO); RSF=$(rec SF)
+  L=21; D="$ROOT/L21"; RP="$D/rep"; mkdir -p "$RP"; rm -f "${RP:?}/digests.txt.new"; schedfile "$RP" 21 4096; GBB=$(awk '$1 == "1/2" { print $2 }' "$D/gamma.txt")
   { for car in O F; do mir "$RP" "$HS" "$GBB" "$(bits 0)" "S$car" "$RP/S$car.req" own=1 "subv=$(host vec $car 1 1 bits)"
-      echo "S$car $(sha256sum < "$RP/S$car.req" | cut -d' ' -f1) $(sha256sum < "$REC/L21/S/S$car.req" | cut -d' ' -f1)" >> "$RP/digests.txt.new"; done
+      rc=RS$car; echo "S$car $(sha256sum < "$RP/S$car.req" | cut -d' ' -f1) ${!rc}" >> "$RP/digests.txt.new"; done
     mir "$RP" "$HS" "$GBB" "$(bits 0)" SO "$RP/PSO.req" own=1 "subv=$(node -e 'const v = JSON.parse(process.argv[1]); console.log(v.map((x) => { const d = new DataView(new ArrayBuffer(8)); d.setFloat64(0, 2 * x); return d.getBigUint64(0).toString(16); }).join(","))' "$(host vec O 1 1)")"
-    echo "PSO $(sha256sum < "$RP/PSO.req" | cut -d' ' -f1) $(sha256sum < "$REC/L21/S/SO.req" | cut -d' ' -f1)" >> "$RP/digests.txt.new"
+    echo "PSO $(sha256sum < "$RP/PSO.req" | cut -d' ' -f1) $RSO" >> "$RP/digests.txt.new"
     mv "$RP/digests.txt.new" "$LG/replay_raw.txt"; host greplay "$LG/replay_raw.txt"; } > "$LG/greplay.txt" 2>&1
   rm -f "$RP"/*.req "$RP"/*.req.ref
   need greplay "G-REPLAY GREEN:"; need greplay "P-REPLAY CONVICTED"; echo "DONE G-REPLAY green, P-REPLAY convicted" ;;
 pin)
   S="$ROOT/pin"; mkdir -p "$S"
-  sched "G-FORM-PIN" 0.5 7200 bash -c "for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- \$r; node '$FORM' form '$M1' \$1 \$2 \$3 C 21 54; done > '$S/form.out'; for r in '0 0.0009765625 0.5' '2 0.00390625 0.5'; do set -- \$r; node '$FORM' kept '$M1' \$1 \$2 \$3 21 54; done > '$S/kept.out'; for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- \$r; node '$FORM' form '$M1' \$1 \$2 \$3 C 21 54 plant=nq; done > '$S/form_nq.out'; for r in '0 0.0009765625 0.5' '2 0.00390625 0.5'; do set -- \$r; node '$FORM' kept '$M1' \$1 \$2 \$3 21 54 plant=nq; done > '$S/kept_nq.out'" > "$LG/pin_jobs.txt" 2>&1
+  # amendment 5: with 2L + 1 momenta the 43rd is a multiple of L/3 past the six copies, and the form reads a seventh copy that is not
+  # there and stops; the planted job runs on a copy in which that momentum is a regular point
+  sed 's|if (m % TH3 === 0) {|if (m % TH3 === 0 \&\& m < 6 * TH3) {|' "$FORM" > "$S/form_nq.mjs"; [ "$(grep -c 'm < 6 \* TH3' "$S/form_nq.mjs")" = 2 ] || { echo "FAILED at pin: the planted copy"; exit 1; }
+  sched "G-FORM-PIN" 0.5 7200 bash -c "for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- \$r; node '$FORM' form '$M1' \$1 \$2 \$3 C 21 54; done > '$S/form.out'; for r in '0 0.0009765625 0.5' '2 0.00390625 0.5'; do set -- \$r; node '$FORM' kept '$M1' \$1 \$2 \$3 21 54; done > '$S/kept.out'; for r in '0 0.0009765625 0.5' '1 0.001953125 0.5' '2 0.00390625 0.5' '34 0.001953125 0.75' '14 0.001953125 0.25'; do set -- \$r; node '$S/form_nq.mjs' form '$M1' \$1 \$2 \$3 C 21 54 plant=nq; done > '$S/form_nq.out'; for r in '0 0.0009765625 0.5' '2 0.00390625 0.5'; do set -- \$r; node '$FORM' kept '$M1' \$1 \$2 \$3 21 54 plant=nq; done > '$S/kept_nq.out'" > "$LG/pin_jobs.txt" 2>&1
+  for k in form kept form_nq kept_nq; do echo "$k: $(grep -c '^table' "$S/$k.out") tables printed"; done > "$LG/pin_tables.txt"; cat "$LG/pin_tables.txt"
   for k in form kept form_nq kept_nq; do echo "$k $(grep -v '^[0-9]' "$S/$k.out" | sha256sum | cut -d' ' -f1)"; done > "$LG/pin_raw.txt"
   host gpin "$LG/pin_raw.txt" > "$LG/gpin.txt" 2>&1; need gpin "G-FORM-PIN GREEN; P-FORM-PIN CONVICTED"; echo "DONE G-FORM-PIN green" ;;
 form)
@@ -101,26 +107,28 @@ gvec)
   D="$ROOT/L21"; sched "form P-DISTINCT" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PD "$(host vec O 1 1)" "$TS" 21 54 "$D/PD.flev" vec=1 plant=dup > "$LG/pdist_job.txt" 2>&1
   host gvec "$ROOT" > "$LG/gvec.txt" 2>&1; need gvec "gvec plants CONVICTED"; grep "^G-VEC, G-DISTINCT" "$LG/gvec.txt"; echo "DONE G-VEC, G-DISTINCT, G-ASSIGN read, P-VEC, P-DISTINCT, P-ASSIGN convicted" ;;
 gcells)
-  host gcells "$ROOT" > "$LG/gcells.txt" 2>&1; need gcells "GCELLS GREEN"
+  rm -f "${ROOT:?}/GATES_GREEN"; host gcells "$ROOT" > "$LG/gcells.txt" 2>&1; need gcells "GCELLS GREEN"
   host gcells "$ROOT" --plant one > "$LG/plant_one.txt" 2>&1; need plant_one ": CONVICTED"
   host gcells "$ROOT" --plant start "$REC/L21/S/SO.tab" > "$LG/plant_start.txt" 2>&1; need plant_start ": CONVICTED"
   D="$ROOT/L21"; sched "form P-FORM" 0.5 7200 node "$FORM" lev "$D/Z34.req.ref" PFORM "$(host vec O 1 1)" "$TS" 21 54 "$D/PFORM.flev" plant=pole vec=1 > "$LG/plant_form_job.txt" 2>&1
   host gcells "$ROOT" --plant form > "$LG/plant_form.txt" 2>&1; need plant_form ": CONVICTED"
   touch "$ROOT/GATES_GREEN"; echo "DONE G-ONE-P, G-FORM-P green; P-ONE, P-START, P-FORM convicted" ;;
 lines)
-  [ -e "$ROOT/GATES_GREEN" ] || { echo "FAILED: the gates are not green"; exit 1; }
-  host lines "$ROOT" > "$LG/lines.txt" 2>&1; cat "$LG/lines.txt"
-  for p in box hit cross scope; do host lines "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; tail -1 "$LG/plant_$p.txt"; done; echo "DONE lines" ;;
+  # amendment 5: every gate before a line is printed, G-SECOND with them, and the line plants convicted first
+  for g in GATES_GREEN SECOND_GREEN; do [ -e "$ROOT/$g" ] || { echo "FAILED: the gates are not green ($g)"; exit 1; }; done
+  host lines "$ROOT" > "$LG/lines.txt" 2>&1
+  for p in box hit cross scope; do host lines "$ROOT" --plant $p > "$LG/plant_$p.txt" 2>&1; tail -1 "$LG/plant_$p.txt"; need "plant_$p" ": CONVICTED"; done
+  cat "$LG/lines.txt"; echo "DONE lines" ;;
 beside)
   host beside "$ROOT" > "$LG/beside.txt" 2>&1; cat "$LG/beside.txt"; echo "DONE beside" ;;
 second)
-  R2="${ROOT}_2"; : > "$LG/second.txt"; : > "$LG/second_lanes.txt"
+  rm -f "${ROOT:?}/SECOND_GREEN"; R2="${ROOT}_2"; : > "$LG/second.txt"; : > "$LG/second_lanes.txt"
   for LL in 15 21 27; do L=$LL; D2="$R2/L$L/S"; mkdir -p "$D2"; for c in $XCELLS; do cp "$ROOT/L$L/S/X$c.req" "$D2/"; done
     { for c in $XCELLS; do lane "$D2" "X$c"; done; } >> "$LG/second_lanes.txt" 2>&1
     host canon "$ROOT/L$L/S" | grep -E '^X(O|F)(1|s)\.tab' > "$LG/canon1_L$L.txt"; host canon "$D2" | grep -E '^X(O|F)(1|s)\.tab' > "$LG/canon2_L$L.txt"
     join "$LG/canon1_L$L.txt" "$LG/canon2_L$L.txt" | awk -v L="$L" '{ n++; if ($2 == $3) s++ } END { print "second read box " L ": " s+0 " of " n+0 " tables equal on their canonical digests" }' >> "$LG/second.txt"; done
   PS="$R2/psecond"; mkdir -p "$PS"; cp "$R2/L21/S/XO1.tab" "$PS/XO1.tab"; node -e 'const fs = require("fs"); const p = process.argv[1]; const s = fs.readFileSync(p, "utf8"); const i = s.indexOf(" ") + 3; const c = s[i] === "0" ? "1" : "0"; fs.writeFileSync(p, s.slice(0, i) + c + s.slice(i + 1));' "$PS/XO1.tab"
   a=$(host canon "$PS" | awk '{ print $2 }'); b=$(awk '$1 == "XO1.tab" { print $2 }' "$LG/canon1_L21.txt"); [ "$a" = "$b" ] && echo "P-SECOND same" >> "$LG/second.txt" || echo "P-SECOND differs" >> "$LG/second.txt"
-  host gsecond "$LG/second.txt" >> "$LG/second.txt" 2>&1; cat "$LG/second.txt"; need second "G-SECOND GREEN; P-SECOND CONVICTED"; echo "DONE second" ;;
+  host gsecond "$LG/second.txt" >> "$LG/second.txt" 2>&1; cat "$LG/second.txt"; need second "G-SECOND GREEN; P-SECOND CONVICTED"; touch "$ROOT/SECOND_GREEN"; echo "DONE second" ;;
 *) echo "unknown stage $STAGE"; exit 2 ;;
 esac

@@ -38,3 +38,23 @@ weight on no place: the rule must read NOT SETTLED.
 **Seen before this text.** `d(1)` and where in the zone light's number comes from (`HAND9_RESULTS.md`). The limit at 0, made with no
 kernel: `lambda N -> 0.3206`, `lambda P_chi -> 1.6269`, the whole slope `1.86795`; the far corner's share of it `0.04503`, its falling
 part `0.00000`. No slope at any strength above 0 had been formed.
+
+## Amendment 1, before the rerun it governs
+
+**What was seen.** The electron's known answer at the first program's points (its `f = 3` panels: 21,504 points a strength, halved
+toward the origin and the fold along every direction alike): `+0.031177` against `-0.060942`, off by 151 %. No slope of either
+price had been formed. Light's known answer on a coarse grid (a box for every 6 gaps in place of 1.5, 117 boxes): `-0.958280` against
+`-1.069868`.
+
+**Why.** On `f = 3` the slow places stand far from closed (`0.77` a beat at `theta`). On `f = 9` the ten of step `-1` that lie on the
+fold, `theta` and `(pi/3) e`, stand at `1.7e-2` to `1.4e-1`, and panels blind to them step over the cones. At no strength the same
+cones are closed, so a difference with no strength has no smooth part there on any grid.
+
+**The electron's grid.** `k = s R(n) n`, `n` along `(1, u, u v)` and `R` the fold, `s`, `u`, `v` in `[0, 1]`. A box is split by light's
+rule, on each of its 24 images, the gap taken no less than 0.3 a beat inside `|k| = 0.5`; the first cuts in `s` are halvings toward
+the origin, to a sixteenth. Gauss points of order 2 a side.
+
+**The electron's known answer.** `f = 9` less `f = 5` at full strength, as light's: `-0.040427893 - 0.021948741 = -0.062376634`. The
+band's volume must come within a thousandth of the record's `4.959683`.
+
+The rule, the weight, the strengths, the bars and the plants stand as written.

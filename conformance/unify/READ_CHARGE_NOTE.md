@@ -1,6 +1,6 @@
 # READ-CHARGE: what the shared reader reads, when nothing reads a balanced set
 
-Campaign 44, tasks A10 and A14. Lean: `lean/CIRISHolon/ReadCharge.lean`, 41 theorems, sixteen planted false forms refused. Checks:
+Campaign 44, tasks A10 and A14. Lean: `lean/CIRISHolon/ReadCharge.lean`, 43 theorems, seventeen planted false forms refused. Checks:
 `read_charge/beat.mjs`, `read_charge/RUN.txt`. No kernel run. It changes no root document. Statements 1 to 4 were set down in the draft
 READ-WHOLE of 2 January 2027. This note proves them, mends six of its lines, and adds the rule frame by frame.
 
@@ -40,6 +40,15 @@ the means for two ups, two downs, and an up with a down.
 two downs are read in no frame (`one_of_each_colour`). With a colour twice they are read within the beat, though their charge adds up to
 nothing (`colour_twice_is_read`). Over a beat the one reader sees three numbers: their sum is the electric charge, their differences are
 colour.
+
+**Seen over frames apart, the charges are the thirds.** A colour on is a frame on (`colour_is_the_frame`). Over the three delays two words'
+frames add up to the product of the two charges, for each colour by itself (`frames_over_delays`). So the whole charges belong to two
+things on one cell in one frame. Anything that joins frames of every delay alike sees `2/3` and `-1/3`.
+
+These whole charges are Han and Nambu's of 1965, colour by colour, with the frame in the colour's place: an up quark `1, 1, 0` and a down
+quark `0, 0, -1`, whose means are the thirds. A convergent finding, credited to them. As fixed charges of a quark they are held against
+experiment: two-photon production is the test that parts them from the thirds. Here they are not fixed. That light carried on the links
+joins the delays alike, and so gives the thirds there, is owed.
 
 ## What the two sentences do not settle
 
@@ -98,12 +107,16 @@ turn with a sign. No new angle comes in.
 ## What is owed
 
 - Which charges the reader reads. It decides whether the many-walker walk can move the neutrino's rows.
+- Light carried on the links: that two reads joined by it take every delay alike, so that a two-photon process sees the thirds.
 - The record's contact beside this rule: `CrewContact.no_one_strength` has two strengths for one word, and TRIPLE-CELL-1 takes a quark's
   contact at a third of the turn on every hop, where this rule has the whole turn in one frame of three. Not read here.
 
 ## Credit
 
 Silence as a form in the charges: `CrewCharge.lean`. The charge as the time of the read: `StraightLine.charge6`, with the credits there
-(J. Baez and J. Huerta; A. Hamilton and T. McMaken). Characters of a lattice's quotient: L. S. Pontryagin (1934). One bath between several
+(J. Baez and J. Huerta; A. Hamilton and T. McMaken). Whole charges that go with the colour and have the thirds for
+their mean: M. Y. Han and Y. Nambu, Phys. Rev. 139, B1006 (1965). The two-photon test: the reviews arXiv:hep-ph/0210054 and arXiv:0805.0289,
+read in extract. Characters of a lattice's quotient: L. S. Pontryagin (1934). One bath between several
 parts, and a part it does not see: G. M. Palma, K.-A. Suominen and A. K. Ekert (1996), P. Zanardi and M. Rasetti (1997). A coupling as the
-square of one sum: D. C. Mattis (1976), as the draft credits it. No search for prior art was made for this note.
+square of one sum: D. C. Mattis (1976), as the draft credits it. Prior art was searched for the whole charges and for
+a charge as the mean over three frames; no walk with such a read was found.

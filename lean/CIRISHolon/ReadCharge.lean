@@ -31,9 +31,10 @@ a balanced set of words, all with the same value of the line, turns it by nothin
    the frames of the beat in which a word is read (`charge_counts_frames`). In a frame a word is read whole or not at
    all (`whole_or_none`), so in every frame every word meets its own at the strength of its own read
    (`meets_at_its_read`). No set balanced in the five signs is read in any frame (`frame_silent`). Over the three
-   colours the frames' meetings add up to the product of the two charges (`frames_over_colours`). Two ups and a down
-   in the three colours are read in every frame as one whole charge, and an up and two downs in no frame
-   (`one_of_each_colour`); with a colour twice they are read within the beat (`colour_twice_is_read`).
+   colours the frames' meetings add up to the product of the two charges (`frames_over_colours`), and so they do over
+   the three delays for every colour (`frames_over_delays`). Two ups and a down in the three colours are read in every
+   frame as one whole charge, and an up and two downs in no frame (`one_of_each_colour`); with a colour twice they are
+   read within the beat (`colour_twice_is_read`).
 8. EVERY WORD ALIKE. A reader that turns alike for every word and that no set balanced in the five signs turns reads
    one of the five signs and no charge (`one_turn_one_sign`). Words that all meet their own at one strength meet by
    the five signs, with weights that add up to it (`own_at_one_strength`).
@@ -55,10 +56,11 @@ sign of its walker along the line. A sum of nothing leaves no mark.
 
 ## CREDIT
 
-Silence as a form in the charges: `CrewCharge.lean`. The statements of 1 to 4 were set down in the draft READ-WHOLE of
-2 January 2027. A function of a lattice that is blind to its relations is a character of what is left: L. S.
-Pontryagin (1934). One bath between several parts, and a part of them it does not see: G. M. Palma, K.-A. Suominen and
-A. K. Ekert (1996), P. Zanardi and M. Rasetti (1997).
+Silence as a form in the charges: `CrewCharge.lean`. Whole charges that go with the colour and have the thirds for
+their mean: M. Y. Han and Y. Nambu (1965), whose numbers colour by colour are those of 7 frame by frame. The
+statements of 1 to 4 were set down in the draft READ-WHOLE of 2 January 2027. A function of a lattice that is blind to
+its relations is a character of what is left: L. S. Pontryagin (1934). One bath between several parts, and a part of
+them it does not see: G. M. Palma, K.-A. Suominen and A. K. Ekert (1996), P. Zanardi and M. Rasetti (1997).
 -/
 import Mathlib
 import CIRISHolon.CrewCharge
@@ -484,6 +486,17 @@ theorem frames_over_colours : ∀ w v : Word,
       + (∑ f, inFrame f w * inFrame f (nextColour (nextColour v))) = (∑ f, inFrame f w) * ∑ f, inFrame f v := by
   decide +kernel
 
+/-- **COLOUR IS WHICH FRAME**: a colour on is a frame on. -/
+theorem colour_is_the_frame : ∀ (f : Fin 3) (w : Word), inFrame (f + 1) (nextColour w) = inFrame f w := by decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 4000000 in
+/-- **SEEN OVER FRAMES APART THE CHARGES ARE THE THIRDS**: over the three delays two words' frames add up to the
+product of the two charges, for each colour. -/
+theorem frames_over_delays : ∀ w v : Word,
+    ∑ d : Fin 3, ∑ f, inFrame f w * inFrame (f + d) v = (∑ f, inFrame f w) * ∑ f, inFrame f v := by
+  decide +kernel
+
 /-- An up quark and a down quark of colour `c`, the frame after the read, and the electron and its neutrino. -/
 def upAt (c : Fin 3) : Word := (c != 0, c != 1, c != 2, true, false)
 def downAt (c : Fin 3) : Word := (c != 0, c != 1, c != 2, false, true)
@@ -737,6 +750,12 @@ theorem charge_counts_planted : ∀ (f : Fin 3) (w : Word), charge6 w = 6 * inFr
 theorem frames_one_colour_planted : ∀ w v : Word,
     3 * ∑ f, inFrame f w * inFrame f v = (∑ f, inFrame f w) * ∑ f, inFrame f v := by
   with_reducible exact frames_over_colours
+-/
+
+/- PLANTED FALSE (must fail): two words at no delay see the product of the two charges.
+theorem no_delay_planted : ∀ w v : Word,
+    3 * ∑ f, inFrame f w * inFrame (f + 0) v = (∑ f, inFrame f w) * ∑ f, inFrame f v := by
+  with_reducible exact frames_over_delays
 -/
 
 /- PLANTED FALSE (must fail): an up and two downs are read in no frame, whatever their colours.

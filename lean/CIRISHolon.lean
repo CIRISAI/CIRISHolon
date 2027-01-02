@@ -263,6 +263,7 @@ import CIRISHolon.CrewRest
 import CIRISHolon.CrewSignal
 import CIRISHolon.CrewCurrent
 import CIRISHolon.CrewContact
+import CIRISHolon.CrewTables
 import CIRISHolon.NeverFaster
 import CIRISHolon.SteadySpeed
 import CIRISHolon.SlowCones

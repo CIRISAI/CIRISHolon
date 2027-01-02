@@ -2225,6 +2225,12 @@ assert_no_sorry CIRISHolon.CrewTables.hop_then_turn
 assert_standard_axioms CIRISHolon.CrewTables.hop_then_turn
 assert_no_sorry CIRISHolon.CrewTables.program_is_walk
 assert_standard_axioms CIRISHolon.CrewTables.program_is_walk
+assert_no_sorry CIRISHolon.CrewTables.program_step
+assert_standard_axioms CIRISHolon.CrewTables.program_step
+assert_no_sorry CIRISHolon.CrewTables.program_each_law
+assert_standard_axioms CIRISHolon.CrewTables.program_each_law
+assert_no_sorry CIRISHolon.CrewTables.each_law_one
+assert_standard_axioms CIRISHolon.CrewTables.each_law_one
 assert_no_sorry CIRISHolon.CrewTables.freeBack_undoes
 assert_standard_axioms CIRISHolon.CrewTables.freeBack_undoes
 assert_no_sorry CIRISHolon.CrewTables.linkTurn_back
@@ -2237,6 +2243,10 @@ assert_no_sorry CIRISHolon.CrewTables.tables_back
 assert_standard_axioms CIRISHolon.CrewTables.tables_back
 assert_no_sorry CIRISHolon.CrewTables.back_returns
 assert_standard_axioms CIRISHolon.CrewTables.back_returns
+assert_no_sorry CIRISHolon.CrewTables.step_back
+assert_standard_axioms CIRISHolon.CrewTables.step_back
+assert_no_sorry CIRISHolon.CrewTables.back_each_law
+assert_standard_axioms CIRISHolon.CrewTables.back_each_law
 assert_no_sorry CIRISHolon.CrewTables.few_places
 assert_standard_axioms CIRISHolon.CrewTables.few_places
 assert_no_sorry CIRISHolon.CrewTables.record_program

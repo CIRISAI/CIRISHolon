@@ -104,10 +104,12 @@ does not rest with it: `0.0387`.
 
 **What keeps a thing at rest for good, once things meet.** A small chance does not do. An electron is measured to last
 over `6.6e28` years, which is about `1e79` beats. So it asks for a law that holds exactly, a count beside the clock's
-own that a whole turn cannot pay. None is on record. Two places to look, neither of them worked out: walks along one
-line that meet and still keep an endless list of counts, with a filled sea that rests exactly at the front speed (the
-light-cone lattice of Destri and de Vega, 1987); and a clock whose steps are one of the walk's own things, so that what
-it gives it loses (T. D. Lee 1983).
+own that a whole turn cannot pay. None is on record. For a thing alone, steps 1 and 7 of the straight line stand side
+by side. Once things meet they pull against each other: light at the top speed runs through every phase the clock has
+(`front_is_the_wave`), and a thing that lasts asks that none of them be its own. Two places to look, neither of them
+worked out: walks along one line that meet and still keep an endless list of counts, with a filled sea that rests
+exactly at the front speed (the light-cone lattice of Destri and de Vega, 1987); and a clock whose steps are one of
+the walk's own things, so that what it gives it loses (T. D. Lee 1983).
 
 ## Checks
 

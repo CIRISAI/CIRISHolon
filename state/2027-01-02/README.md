@@ -22,6 +22,7 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | The 35 slow places of the beat, and what lifting them costs light | `SLOW_CONES_RULED_NOTE.md`, `LIGHT_LINE_NOTE.md`, `LOCAL_MIRROR_NOTE.md`, with `SlowCones.lean`, `LightLine.lean`, `LeastBalanced.lean`, `MeetsNothing.lean`, `LightOnSea.lean`, `LocalMirror.lean` |
 | **The links.** No hop, read or meeting of the ruled walk reads what stands on a link, so every link's angle is a constant of the walk | `LINK_STILL_NOTE.md`, `LinkStill.lean` |
 | **Light's own step, proved.** A strictly local step of the links, taken twice a frame, sends light one cell a frame along each axis, no faster in any direction, and keeps the charge at every site. Three asks leave no other. It is close to the light that the price campaigns write in by hand, and rounder. The ruled walk does not hold it | `LIGHT_STEP_NOTE.md`, `LightStep.lean`, `light_step/` |
+| **What a whole turn of the clock gives away.** A walk that repeats once a beat keeps its phases only up to whole turns. With light's own step in the walk a thing at rest gives off light about once a beat, at all 21 places the step can stand. With the ruled meeting alone it lasts `337` beats above a filled sea, and the sea itself does not rest. With light held to its first band, as the price is read, a thing at rest gives off none at first order | `WHOLE_TURN_NOTE.md`, `WHOLE_TURN_FORM.md`, `whole_turn/` |
 | **Massless for good.** No read of up to a bit and three quarters a beat gives a mass to a thing of one hand, whatever stands beside it; a mass asks for the mirror partner | `NODE_STAYS_NOTE.md`, `NodeStays.lean` |
 | The families' five light copies: one exact equation for how each wears, which TURN-ONE-2's kernel read stands on | `LIGHT_LEVELS_NOTE.md`, `LightLevels.lean` |
 | The neutrino row: the third tie's side carries no debt, and the link is the last frame written whole | `REST_EDGE_NOTE.md`, `LAST_FILL_NOTE.md`, `RestEdge.lean`, `LastFill.lean` |
@@ -39,7 +40,9 @@ Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no 
 4. The last frame, written whole as the first is: the neutrino link's one premise.
 5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
 6. Plan rows B6, B7a and B7b: proposed text in `NODE_STAYS_NOTE.md` and `LINK_STILL_NOTE.md`. A crowd at the ruled strength gives light no step (`LINK_STILL_NOTE.md`, "The second road").
-7. Whether the walk takes light's own step, the one in `LIGHT_STEP_NOTE.md`. The proof that was asked for first is in: `LightStep.lean`, 101 theorems. With the step in the walk light is no longer written in by hand, and the electron's price with it is the next stake.
+7. Light's own step, the one in `LIGHT_STEP_NOTE.md`. It is proved, and the advice that the walk take it is withdrawn: a charge at rest does not last a beat beside it (`WHOLE_TURN_NOTE.md`).
+8. The words of row 1's end in `STEELMAN.md`, as applied on 2 January: a read of both prices "with both in it". With light's own step in the walk there is no electron at rest to read. The end asks for a light that moves by itself and leaves a thing at rest alone, and none is on record.
+9. What keeps a thing at rest for good once things meet. It is owed by every row read on a filled sea, and it has no campaign of its own.
 
 ## Not on this branch
 

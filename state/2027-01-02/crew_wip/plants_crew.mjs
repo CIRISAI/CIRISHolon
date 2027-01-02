@@ -39,7 +39,7 @@ const PLANTS = [
     'if (workers === 1) continue;', 'if (workers) continue;'],
   ["a script's workers left running", ['G1'],
     '  await crew.close();\n  return pins;', '  return pins;'],
-  ["a worker's scratch one byte further for each worker before it", ['G1'],
+  ["the workers' scratches 1,025 bytes apart", ['G1'],
     'SCRATCH + 1024 * id', 'SCRATCH + 1025 * id'],
   ['the states on a multiple of 8 in the place of 64', ['G1'],
     'const states = upTo64(groupsEnd);', 'const states = Math.ceil(groupsEnd / 8) * 8;'],

@@ -1161,9 +1161,9 @@ async function refusals() {
   } finally { rmSync(folder, { recursive: true }); }
 
   // Beside the refusals: a crew takes one run at a time and none once it is closed, and a worker that fails ends the run and closes it.
-  const answers = [], ask = async (...runs) => {
-    for (const { reason } of await Promise.allSettled(runs)) answers.push(reason ? reason.message : 'it ran');
-  };
+  const answers = [], ask = async (...runs) => answers.push(...await Promise.all(runs.map((run) => Promise.race([
+    run.then(() => 'it ran', ({ message }) => message), new Promise((done) => setTimeout(done, 20000, 'no answer in 20 s')),
+  ]))));
   const two = crewOf(2, { workers: 2 }), crew = await host.makeCrew(two), failing = await host.makeCrew(two);
   await ask(crew.beat(), crew.beat());
   await crew.close();
@@ -1319,13 +1319,15 @@ async function gate() {
     for (const row of verdicts) if (row[2].later) row[2] = await row[2].later();
     return firstRed && verdicts.find(([, , { ok }]) => !ok);
   };
+  // a test that waits without end, for a worker that never comes, is red
+  const late = () => new Promise((_, fail) => { setTimeout(fail, 600000, new Error('no end in ten minutes')); });
   for (const [id, name, test] of wanted) {
     if (noCost && id === 'G13') continue;
     if (id === 'G13' && await settle()) break;
     const from = performance.now();
     let verdict;
     try {
-      verdict = await test({ quick: firstRed });
+      verdict = await Promise.race([test({ quick: firstRed }), late()]);
     } catch (error) {
       verdict = { ok: false, read: 'not to its end', number: `${error.name}: ${error.message}`, bar: 'none' };
     }

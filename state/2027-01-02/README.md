@@ -34,7 +34,7 @@ Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no 
 ## What waits on the research lead's word
 
 1. The pending lines of the root documents: `drafts/root_text/`. Two versions, `page_every.md` if no weaker strength gives one speed and `page_full.md` if that stays open. `state_text.py` applies either. One line more for `claude/price-form3` is in `drafts/bundle_price.patch`, and the list of 30 December is in `drafts/PROPOSED_TEXT_2026-12-30.md`.
-2. What stands in place of "the reader is forced". HAND-9 met that claim's own stop condition. The line proposed is in `drafts/root_text/page_full.md`, under `CLAUDE.md`. This session holds no ruling on it, so the root documents still say "forced".
+2. What stands in place of "the reader is forced". **Answered, 2027-01-02: yes to the proposed line.** The HAND-9 group of `drafts/root_text/state_text.py`, at `full`, is applied on this branch: 19 replacements, each matched once, in `CLAUDE.md`, `STEELMAN.md`, `GANTT.md`, `CAMPAIGNS.md`, `papers/III.md`, `V.md`, `VI.md` and `CLAIMS.tsv`; the declaration checker reads 0 failures. The other groups of that file still wait. Ruled with it: light's own step is proved in Lean before the walk takes it (item 7).
 3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes each as a table, so A14's reads can be made on all three and compared.
 4. The last frame, written whole as the first is: the neutrino link's one premise.
 5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).

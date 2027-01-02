@@ -210,9 +210,11 @@ fn gates(plant: &str) -> Out {
     if run("G-PHI") {
         use holon_unify::join_rate2_gl::*;
         let keep = OUTER.lock().unwrap().0;
-        let cb = gamma_phi(1.0, 0.0, false) * if plant == "P-PHIB" { 1.0 + 1e-5 } else { 1.0 };
+        // P-PHIB's factor stands on the instrument's value at both levels (amendment 5)
+        let fault = if plant == "P-PHIB" { 1.0 + 1e-5 } else { 1.0 };
+        let cb = gamma_phi(1.0, 0.0, false) * fault;
         OUTER.lock().unwrap().0 = 3;
-        let cb3 = gamma_phi(1.0, 0.0, false);
+        let cb3 = gamma_phi(1.0, 0.0, false) * fault;
         OUTER.lock().unwrap().0 = keep;
         let fb = |s: f64, p: f64, kk: f64, k0: f64| phi_point(1.0, 0.0, false, s, p, kk, k0);
         let r16 = referee("phi16", || -nested_gl(-1.0, &fb, Rule { order: 16, levels: 10 }, None, 8));

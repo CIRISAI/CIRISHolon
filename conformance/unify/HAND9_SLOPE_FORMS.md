@@ -122,3 +122,29 @@ rule does not count it.
 
 Everything else stands as written: order 4 and 2 gaps for light, the electron's grid, the bar of a fiftieth, the rule and its tenth, the
 weight, the strengths, the plants, the stop at a red known answer.
+
+## Amendment 6, before the rerun it governs
+
+**What was seen.** The run is made and its read is NONE (`hand9_runs/slope/out/READ.txt`). The strength made again, 0.35 at order 5, gives
+`lambda N = 0.31662` against `0.30865`, `lambda P = 0.00924` against `0.00945`, and `lambda P_chi = 1.00282` against `1.97909`. The
+first two move by under 3 %, inside the tenth the rule allows. The third moves by 49 %. Split by place at 0.35 on the run's own grid:
+the six `(pi/3) e` give `1.00286`, and one point of the grid that fell inside `theta` gives `0.97622`.
+
+**Why.** The floor near the origin. Boxes with `kx` under 0.9 take the gap no less than 0.3 a beat, and `theta` stands at
+`kx = 0.666`. On `f = 3`, where the floor comes from, `theta` is `0.77` a beat from closed and the floor is right. On this carrier it is
+closed to `1e-3` a frame at 0.35, and the grid steps over it: `theta`'s share of the weight is missed or hit by chance, and its falling
+part, `0.01303` in the limit, is left out of `N`. The `1.0576` at 0.1 is the six places alone (`1.0554` in the limit). No other slow place
+has `kx` under 0.9, and the electron's floor ends at `|k| = 0.5`, short of `theta`.
+
+**What the read rests on without `theta`.** The bound holds with a weight of any shape. With the six places alone and `theta`'s falling
+part added to `N`, the ratio at 0.35 is `3.0` where the rule asks `1.22`.
+
+**The change.** The floor of 0.3 a beat holds for boxes with `kx` under 0.5. Only the boxes with `kx` under 0.9 differ, and the two grids
+cover the same part of the zone with them. That part is made on both grids, at each strength and for light's known answer; each of
+light's lines is the line on record, less the old grid's part, with the new grid's part in its place. The same is done at order 5 for
+the strength made again.
+
+**What is then asked of the strength made again.** `N`, `P` and `P_chi` each within the tenth the rule allows. If one is not, its
+line says so beside the read.
+
+Everything else stands as written: the rule and its tenth, the weight, the strengths, the bars, the plants, the electron's lines, the limit.

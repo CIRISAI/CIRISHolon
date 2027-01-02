@@ -261,6 +261,7 @@ import CIRISHolon.CrewCPT
 import CIRISHolon.CrewSectors
 import CIRISHolon.CrewCharge
 import CIRISHolon.ReadWhole
+import CIRISHolon.LightStepWave
 import CIRISHolon.LightStep
 import CIRISHolon.ReadCharge
 import CIRISHolon.CrewReader
@@ -282,5 +283,8 @@ import CIRISHolon.MeetsNothing
 import CIRISHolon.LinkTime
 import CIRISHolon.LinkStill
 import CIRISHolon.NodeStays
+import CIRISHolon.WholeTurn
+import CIRISHolon.ExcessSum
+import CIRISHolon.ActShift
 import CIRISHolon.CornerRead
 import CIRISHolon.RowRead

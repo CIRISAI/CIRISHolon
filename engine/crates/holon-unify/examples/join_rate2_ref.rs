@@ -183,12 +183,13 @@ fn gates(plant: &str) -> Out {
         for g in [1e-3, 1e-4] {
             let (d4, h4) = (inst(g, false, 4), inst(g, true, 4));
             let (d3, h3) = (inst(g, false, 3), inst(g, true, 3));
-            let fd = move |s: f64, p: f64, kk: f64, k0: f64| fe_point_flt(g, s, p, kk, k0, &FeFault::default());
-            let fh = move |s: f64, p: f64, kk: f64, k0: f64| fe_point_flt(g, s, p, kk, k0, &FeFault { htl_only: true, ..FeFault::default() });
-            let rd16 = referee(&format!("d16{g}"), || nested_gl(1.0, &fd, Rule { order: 16, levels: 10 }, Some(g), 8));
-            let rd12 = referee(&format!("d12{g}"), || nested_gl(1.0, &fd, Rule { order: 12, levels: 8 }, Some(g), 8));
-            let rh16 = referee(&format!("h16{g}"), || nested_gl(1.0, &fh, Rule { order: 16, levels: 10 }, Some(g), 8));
-            let rh12 = referee(&format!("h12{g}"), || nested_gl(1.0, &fh, Rule { order: 12, levels: 8 }, Some(g), 8));
+            // amendment 4: the referee's own fermion exchange, the part above the light cone in the distance from the cone
+            let (fd, fh) = (FeFault::default(), FeFault { htl_only: true, ..FeFault::default() });
+            let (r16, r12) = (Rule { order: 16, levels: 10 }, Rule { order: 12, levels: 8 });
+            let rd16 = referee(&format!("a4 d16{g}"), || fe_gl(g, &fd, r16, 8));
+            let rd12 = referee(&format!("a4 d12{g}"), || fe_gl(g, &fd, r12, 8));
+            let rh16 = referee(&format!("a4 h16{g}"), || fe_gl(g, &fh, r16, 8));
+            let rh12 = referee(&format!("a4 h12{g}"), || fe_gl(g, &fh, r12, 8));
             let (ni, nr) = (d4 - h4, rd16 - rh16);
             let tol = (d4 - d3).abs() + (h4 - h3).abs() + (rd16 - rd12).abs() + (rh16 - rh12).abs();
             okiii &= (ni - nr).abs() <= tol;
@@ -209,9 +210,11 @@ fn gates(plant: &str) -> Out {
     if run("G-PHI") {
         use holon_unify::join_rate2_gl::*;
         let keep = OUTER.lock().unwrap().0;
-        let cb = gamma_phi(1.0, 0.0, false) * if plant == "P-PHIB" { 1.0 + 1e-5 } else { 1.0 };
+        // P-PHIB's factor stands on the instrument's value at both levels (amendment 5)
+        let fault = if plant == "P-PHIB" { 1.0 + 1e-5 } else { 1.0 };
+        let cb = gamma_phi(1.0, 0.0, false) * fault;
         OUTER.lock().unwrap().0 = 3;
-        let cb3 = gamma_phi(1.0, 0.0, false);
+        let cb3 = gamma_phi(1.0, 0.0, false) * fault;
         OUTER.lock().unwrap().0 = keep;
         let fb = |s: f64, p: f64, kk: f64, k0: f64| phi_point(1.0, 0.0, false, s, p, kk, k0);
         let r16 = referee("phi16", || -nested_gl(-1.0, &fb, Rule { order: 16, levels: 10 }, None, 8));
@@ -508,11 +511,10 @@ fn main() {
                     // the referee's cost and convergence off the gate points: the direct fermion exchange at G = 0.01
                     use holon_unify::join_rate2_gl::*;
                     let g = 0.01;
-                    let f = move |s: f64, p: f64, kk: f64, k0: f64| fe_point_flt(g, s, p, kk, k0, &FeFault::default());
                     let mut last = 0.0;
                     for (o, l) in [(8usize, 6usize), (12, 8), (16, 10)] {
                         let t0 = std::time::Instant::now();
-                        let v = nested_gl(1.0, &f, Rule { order: o, levels: l }, Some(g), 8);
+                        let v = fe_gl(g, &FeFault::default(), Rule { order: o, levels: l }, 8);
                         println!("reftime G = 0.01 order {o} levels {l}: {v:.10e}  change {:.2e}  seconds {:.1}", if last != 0.0 { (v - last) / last } else { 0.0 }, t0.elapsed().as_secs_f64());
                         last = v;
                     }

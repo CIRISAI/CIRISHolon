@@ -181,7 +181,7 @@ const WG: [f64; 4] = [
     0.381830050505118944950369775488975,
     0.417959183673469387755102040816327,
 ];
-fn gk15(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64) -> (f64, f64) {
+pub(crate) fn gk15(f: &mut dyn FnMut(f64) -> f64, a: f64, b: f64) -> (f64, f64) {
     let c = 0.5 * (a + b);
     let h = 0.5 * (b - a);
     let fc = f(c);
@@ -284,56 +284,59 @@ pub fn tanh_sinh(a: f64, b: f64, level: u32) -> Vec<(f64, f64)> {
 /// The order of the outer two integrals (tanh-sinh level) and the threads used: `(level, threads)`.
 pub static OUTER: std::sync::Mutex<(u32, usize)> = std::sync::Mutex::new((4, 8));
 
-/// `sum_s s / (32 pi^4) int dp w(s p) int K dK int dk0 F(s, p, K, k0)` over the two `k0` intervals with centres
-/// `kc(s, p) = s p` (fermion exchange) or `-s p` (Higgs exchange), cuts at `k0 = +-K`; `p` on `[0, 30]` cut at `0.5, 2, 6`;
-/// `K` on `[0, 40]` cut at `p, 2p, 1, 4`; the `k0` integral by adaptive Gauss-Kronrod (relative `1e-7`), the outer two
-/// by tanh-sinh. The outer `p` nodes are shared over threads and summed in their own order.
-pub fn nested(centre_sign: f64, f: &(dyn Fn(f64, f64, f64, f64) -> f64 + Sync)) -> f64 {
+/// `int_0^30 dp w(p) int_0^40 K dK inner(p, K)`: `p` cut at `0.5, 2, 6`, `K` at `p, 2p, 1, 4`, both by tanh-sinh at `OUTER`'s level. The
+/// outer `p` nodes are shared over threads and summed in their own order.
+fn outer(inner: &(dyn Fn(f64, f64) -> f64 + Sync)) -> f64 {
     let (level, threads) = *OUTER.lock().unwrap();
+    let mut pn: Vec<(f64, f64)> = vec![];
+    for w in [0.0, 0.5, 2.0, 6.0, 30.0].windows(2) {
+        pn.extend(tanh_sinh(w[0], w[1], level));
+    }
+    let per = |p: f64| -> f64 {
+        let mut cuts = vec![0.0, 40.0, 1.0, 4.0];
+        for c in [p, 2.0 * p] {
+            if c > 0.0 && c < 40.0 {
+                cuts.push(c);
+            }
+        }
+        cuts.sort_by(|x, y| x.partial_cmp(y).unwrap());
+        cuts.dedup_by(|x, y| (*x - *y).abs() < 1e-12);
+        let mut sum = 0.0;
+        for w in cuts.windows(2) {
+            for (kk, wk) in tanh_sinh(w[0], w[1], level) {
+                sum += wk * kk * inner(p, kk);
+            }
+        }
+        w6(p) * sum
+    };
+    let chunk = (pn.len() + threads - 1) / threads.max(1);
+    let parts: Vec<f64> = std::thread::scope(|sc| {
+        let hs: Vec<_> = pn.chunks(chunk.max(1)).map(|ch| sc.spawn(move || ch.iter().map(|&(p, wp)| wp * per(p)).collect::<Vec<f64>>())).collect();
+        hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    parts.iter().sum()
+}
+/// An integrand's value, `0` (and counted) where it is not finite.
+fn finite(v: f64) -> f64 {
+    if v.is_finite() {
+        v
+    } else {
+        ZEROED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        0.0
+    }
+}
+/// `sum_s s / (32 pi^4) int dp w(s p) int K dK int dk0 F(s, p, K, k0)` over the two `k0` intervals with centres
+/// `kc(s, p) = s p` (fermion exchange) or `-s p` (Higgs exchange), cuts at `k0 = +-K`; the `k0` integral by adaptive Gauss-Kronrod (relative
+/// `1e-7`), the outer two by `outer`.
+pub fn nested(centre_sign: f64, f: &(dyn Fn(f64, f64, f64, f64) -> f64 + Sync)) -> f64 {
     let mut tot = 0.0;
     for &s in &[1.0f64, -1.0] {
-        let mut pn: Vec<(f64, f64)> = vec![];
-        for w in [0.0, 0.5, 2.0, 6.0, 30.0].windows(2) {
-            pn.extend(tanh_sinh(w[0], w[1], level));
-        }
-        let per = |p: f64| -> f64 {
-            let mut cuts = vec![0.0, 40.0, 1.0, 4.0];
-            for c in [p, 2.0 * p] {
-                if c > 0.0 && c < 40.0 {
-                    cuts.push(c);
-                }
-            }
-            cuts.sort_by(|x, y| x.partial_cmp(y).unwrap());
-            cuts.dedup_by(|x, y| (*x - *y).abs() < 1e-12);
-            let kc = centre_sign * s * p;
-            let mut sum = 0.0;
-            for w in cuts.windows(2) {
-                for (kk, wk) in tanh_sinh(w[0], w[1], level) {
-                    let lo = (kk - p).abs();
-                    let mut inner = |k0: f64| -> f64 {
-                        let v = f(s, p, kk, k0);
-                        if v.is_finite() {
-                            v
-                        } else {
-                            ZEROED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                            0.0
-                        }
-                    };
-                    let cs = [kk, -kk];
-                    let er = *INNER_EREL.lock().unwrap();
-                    let a = adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, er)
-                        + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, er);
-                    sum += wk * kk * a;
-                }
-            }
-            w6(s * p) * sum
-        };
-        let chunk = (pn.len() + threads - 1) / threads.max(1);
-        let parts: Vec<f64> = std::thread::scope(|sc| {
-            let hs: Vec<_> = pn.chunks(chunk.max(1)).map(|ch| sc.spawn(move || ch.iter().map(|&(p, wp)| wp * per(p)).collect::<Vec<f64>>())).collect();
-            hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+        let v = outer(&|p, kk| {
+            let (lo, kc) = ((kk - p).abs(), centre_sign * s * p);
+            let mut inner = |k0: f64| finite(f(s, p, kk, k0));
+            let (cs, er) = ([kk, -kk], *INNER_EREL.lock().unwrap());
+            adapt_split(&mut inner, kc - kk - p, kc - lo, &cs, 1e-14, er) + adapt_split(&mut inner, kc + lo, kc + kk + p, &cs, 1e-14, er)
         });
-        let v: f64 = parts.iter().sum();
         tot += s * v / (32.0 * PI.powi(4));
     }
     tot
@@ -347,14 +350,17 @@ pub fn fe_full(g: f64, flt: &FeFault, timelike: bool) -> f64 {
 }
 fn fe_full_now(g: f64, flt: &FeFault, timelike: bool) -> f64 {
     let flt = *flt;
-    nested(1.0, &move |s, p, kk, k0| {
-        if timelike && k0.abs() <= kk {
-            return 0.0;
-        }
-        let q0 = k0 - s * p;
-        let sg = if q0 > 0.0 { 1.0 } else { -1.0 };
-        sg * fe_kernel(g, k0, kk, s, p, &flt) * (n_f(k0) + n_b(q0))
-    })
+    if flt.bar {
+        // the diagnosis's linearised form has no spike: amendment 2's rule
+        return nested(1.0, &move |s, p, kk, k0| if timelike && k0.abs() <= kk { 0.0 } else { fe_point_flt(g, s, p, kk, k0, &flt) });
+    }
+    // amendment 4: `k0` in `(-K, p - |K - p|)` below the light cone by the rule above, and the part above the cone by `join_rate2_cone`; the
+    // two signs of `s` are one number. The HTL self-energy has no width above the cone, and nothing stands there
+    let v = outer(&|p, kk| {
+        let below = if timelike { 0.0 } else { adapt_split(&mut |k0| finite(fe_point_flt(g, 1.0, p, kk, k0, &flt)), -kk, p - (kk - p).abs(), &[], 1e-14, *INNER_EREL.lock().unwrap()) };
+        below + if flt.htl_only { 0.0 } else { crate::join_rate2_cone::above(g, p, kk, &flt) }
+    });
+    2.0 * v / (32.0 * PI.powi(4))
 }
 /// Fit (60) and the semi-analytic (58).
 pub fn fe60(g: f64) -> f64 {

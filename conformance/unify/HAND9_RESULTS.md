@@ -17,6 +17,9 @@ beat's 35 slow places are lifted, but by so little that light still feels them: 
 light's own place gives `-0.006`. So light is the cheaper by `1.1226` for each unit of coupling, `0.2105` at light's share
 `3/16`. On the first-order carrier the same number is `+0.0024`.
 
+**No weaker strength mends it.** With less strength the slow places close, light feels them more, and the gap between the two
+prices grows. At every strength in `(0, 1]` light is the cheaper by at least `1.1226` ("The other strengths", below).
+
 The stake's own line (section 5): at full strength the ruled carrier does not give one price, light the cheaper. This is a
 read against the ruled carrier at full strength; one price then needs another strength (the ladder, next stake) or another
 read. The forecast (section 6) was LIGHT-FASTER, from the same cause. No outcome moves a row of the fair table by itself
@@ -117,6 +120,57 @@ add to the line's own sum within `1e-12`; `near.mjs` for the cones).
   `-0.093`.
 - `(pi, pi, pi)`'s gap goes as the fourth power of the strength, so its near-logarithm moves by `0.045 ln lambda`.
 
+## The other strengths
+
+**On this reader the two prices are one at no strength.** `d` rises with the strength all the way up to its value at full
+strength, so it is at most `-1.1226` everywhere in `(0, 1]`: NONE, by the rule of `HAND9_SLOPE_FORMS.md` (committed before the
+run, amendments 1 to 5 each before the rerun it governs). Read on 2027-01-02, `hand9_runs/slope/out/`.
+
+The rule bounds how fast `d` changes with the strength `lambda`. `P_chi` is what pushes light's price up near ten named slow
+places, `N` what pulls it down anywhere, `P` what pushes the electron's up. The slope of `d` is at least `P_chi - N - P`.
+
+| strength | `lambda P_chi` | `lambda N` | `lambda P` | `P_chi` over `N + P` |
+|---|---|---|---|---|
+| `1` | `1.1981` | `0.2936` | `0.0493` | `3.49` |
+| `0.7` | `1.8174` | `0.3067` | `0.0302` | `5.39` |
+| `0.5` | `2.2901` | `0.3085` | `0.0174` | `7.03` |
+| `0.35` | `1.9791` | `0.3087` | `0.0095` | `6.22` |
+| `0.25` | `1.0361` | `0.3085` | `0.0050` | `3.30` |
+| `0.15` | `1.0530` | `0.3082` | `0.0018` | `3.40` |
+| `0.1` | `1.0576` | `0.3079` | `0.0008` | `3.43` |
+| to `0`, in closed form | `1.6269` | `0.3206` | `0` | `5.07` |
+
+Between two neighbours the rule takes the worse of the two ends, and each quantity a tenth the wrong way, so it asks `1.22`.
+The least it found is `3.26`.
+
+| check | reads | asked | planted fault | reads |
+|---|---|---|---|---|
+| light's known answer, this carrier less HAND-8's at full strength | off by `0.04 %` | `2 %` | one axis left out | off by `37 %` |
+| the electron's | off by `0.75 %` | `2 %` | one axis left out | off by `33 %` |
+| the limit at `0` against the record's cone weights | `1.86795`, `1.86799` | `2 %` | the weight on no place | not settled |
+| the electron's region | `4.959741`, `4.959683` | a thousandth | | |
+
+Light's known answer came back red three times, off by `2.1`, `2.8` and `3.6 %`, and the run stopped there each time before
+any strength was formed. The cause was a floor on the grid at the far corner, which the known answer counts and the rule
+does not (amendment 5). By its design the run gives no price and no `d` at any strength below full.
+
+## Where the five readers stand
+
+`HAND_CARRIER1_STAKE.md` asks three things of a reader at one strength: light is its only massless thing, its two prices are
+one, and the walk takes the neutrinos' third pattern on it.
+
+| reader | light alone massless | one price | the pattern | |
+|---|---|---|---|---|
+| F0, fresh after every hop, first order | yes | at `0.946455` (HAND-6) | yes | holds |
+| F5, fresh, compounded | yes, off its closings | at four strengths, derived to lie in four stretches | owed at each | open |
+| F3, fresh, compounded | yes | at none (the same bound, `HAND_LADDER1_STAKE.md` section 3, a draft) | | fails |
+| K3, kept, turned once a frame | no, seven corners stay | | | fails |
+| K15, kept, turned at every hop (this read) | yes | at none | yes (HOP-READ-1) | fails |
+
+So the stake's decision lies between ONE and MANY, and F5 alone decides it (B1b). The reader that holds, F0, starts fresh after
+every hop, fifteen reads a beat, where full strength is a whole bit at each (the stake's section 2). The one whose full strength
+is a single bit a beat holds at no strength.
+
 ## What the two numbers are
 
 They are two pieces of the row, not the row (`ONE_SPEED_ASKS_NOTE.md`, on the branch `claude/one-speed-asks`, committed at
@@ -155,8 +209,7 @@ beyond three cells after one beat. A step that stays within three cells and open
   hold other forms; a build for `f = 9` starts from a brief.
 - **What a carrier has to do for one price.** The 35 places' pushes must add to nothing, or their gaps must open to the
   size of the zone. Less strength does the reverse: the gaps close, and with the cone weights the record holds at no
-  strength (`HAND1_AMEND1.md`; their sum `-0.923`) light's number goes down without end. Light is the cheaper at both ends,
-  so no strength between is forced to give one price.
+  strength (`HAND1_AMEND1.md`; their sum `-0.923`) light's number goes down without end.
 - On the first two counts the record holds: hops two and three read alone leave two places under the meeting scale with
   opposite pushes (`SLOW_CONES_RULED_NOTE.md`, section 2, on `claude/one-speed-asks`); and a rule within the walk's three
   cells a beat that lifts all 35 (`LOCAL_MIRROR_NOTE.md`, same branch), its strengths free. Each needs a stake before a price

@@ -1,4 +1,4 @@
-The two controls of TURN-ONE-2's amendment 6, on box 21, standing read, strength 1 (form: six_spin/sixspin_one.mjs; gate: turn_one2_runs/tools/two_host.mjs gplace).
+The two controls of TURN-ONE-2's amendment 6, on box 21, standing read (its strength 0.0038986305298824853), lambda = 1 (form: six_spin/sixspin_one.mjs; gate: turn_one2_runs/tools/two_host.mjs gplace).
 
 1. The record's solve on both sides, at the staked turn 0.021411882388725895: O11 and F11 by 'lev ... 21 54' with no vec=1; GPO1, GPO2, GPF1, GPF2, PP1 as stage place left them.
 G-PLACE T-ONE, p = 1: 108 of 108 modes within 7.748e-14 (largest 4.441e-16)

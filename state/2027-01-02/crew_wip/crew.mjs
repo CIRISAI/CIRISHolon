@@ -120,7 +120,7 @@ const meetingOf = ({ reads: { length: n }, meets }, k, l) => meets[k * n - (k * 
 const COUNTERS = 0xa00000; // two words the workers wait on
 const SCRATCH = 0xa01000;  // a worker's scratch, 1,024 bytes each
 const TABLES = 0xa04000;   // the rule's blocks, then the links' tables; the groups and the two states follow
-const PAGE = 65536, LEAST_PAGES = 160, MOST_PAGES = 65536;
+const PAGE = 65536, LEAST_PAGES = 160, MOST_PAGES = 49152; // the kernel takes a memory of 10 MiB up to 3 GiB
 const MOST_WORKERS = (TABLES - SCRATCH) / 1024;
 
 const INDEX = 1024; // an index is 256 words: word b is the address of the record of byte b
@@ -195,7 +195,8 @@ function blocksOf(laws, lists) {
 
 // ---- the crew ------------------------------------------------------------------------------------------------------
 
-// What the host refuses, before a byte is written. `what` is one of kernel, walkers, side, field, count, turn, size.
+// What the host refuses, before a byte is written. `what` is one of eight: kernel, walkers, class, side, field, count,
+// turn, size.
 export class Refusal extends RangeError {
   constructor(what, why) {
     super(why);
@@ -218,8 +219,8 @@ export async function makeCrew({
 
   const N = (words ?? [law].flat()[0]?.reads ?? []).length;
   if (N < 1 || N > 6) throw new Refusal('walkers', `a crew is one to six walkers, and this one is ${N}`);
-  if (!(Number.isInteger(side) && side >= 2)) throw new Refusal('side', 'a side is a whole number, two or more');
-  if (parityClass && side % 2) throw new Refusal('side', 'a box of odd side has no parity class');
+  if (parityClass && side % 2) throw new Refusal('class', 'a box of odd side has no parity class');
+  if (!(Number.isInteger(side) && side >= 2)) throw new Refusal('side', 'a side is two places or more: a hop of two leaves a box of side 1');
   if (field && relative) throw new Refusal('field', 'a field needs the place of every walker');
 
   const laws = [law ?? lawOfWords(words)].flat();
@@ -245,7 +246,7 @@ export async function makeCrew({
   const groupsEnd = groups + 4 * count * (passes + N * runs);
   const states = upTo64(groupsEnd);
   const pages = Math.max(LEAST_PAGES, Math.ceil((states + 2 * size) / PAGE));
-  if (!(pages <= MOST_PAGES)) throw new Refusal('size', 'the two states and their tables do not fit in 4 GB');
+  if (!(pages <= MOST_PAGES)) throw new Refusal('size', 'the two states and their tables do not fit in 3 GiB');
   if (!(Number.isInteger(workers) && workers >= 1 && workers <= MOST_WORKERS)) {
     throw new RangeError(`one to ${MOST_WORKERS} workers`);
   }
@@ -277,9 +278,10 @@ export async function makeCrew({
     const [axis, weight] = BEAT[hop];
     if (kind === 'hop') {
       const last = relative && walker === N - 1; // it has no place of its own: its hop moves all the others'
+      const angle = last ? (back ? 1 : -1) * relative[axis] * weight : 0; // and turns the state by its momentum
       const [low, high] = parityClass ? classOffsets(hop, back) : [weight, weight];
       const call = ['nw_shift', at, other, (last ? 1 : V ** walker) * S ** axis, S, axis, low, high, back ? 1 : 0,
-        bytes, 16 * 2 ** (N - 1 - walker), last ? N : 0, last ? -relative[axis] * weight : 0];
+        bytes, 16 * 2 ** (N - 1 - walker), last ? N : 0, angle];
       [at, other] = [other, at];
       return call;
     }
@@ -533,19 +535,22 @@ export function fillFrom(seed, doubles) {
   for (let i = 0; i < doubles.length; i++) doubles[i] = next() / MODULUS - 0.5;
 }
 
-// What a script pins: the sha256 of its tables, its groups and its start, and of its state after every operation, or
-// after every hop for five and six walkers. Each state has the operation it stands after.
-export async function pinsOf({ seed, crew: what }, { workers = 1 } = {}) {
+// What a script pins: the sha256 of its tables, its groups and its start, and of its state after every operation out and
+// back, or after every hop for five and six walkers.
+export async function pinsOf({ name, seed, crew: what }, { workers = 1 } = {}) {
   const crew = await makeCrew({ ...what, workers });
-  const bytesOf = ([from, to]) => sha256(new Uint8Array(crew.memory.buffer, from, to - from));
-  const pins = { tables: await bytesOf(crew.tables), groups: await bytesOf(crew.groups), states: [] };
+  const between = ([from, to]) => sha256(new Uint8Array(crew.memory.buffer, from, to - from));
+  const pins = { name, tables: await between(crew.tables), groups: await between(crew.groups) };
   fillFrom(seed, crew.state);
   pins.start = await sha256(crew.state);
-  for (const back of [false, true]) for (let i = 0; i < BEAT.length; i++) {
-    const list = crew.operations(back ? BEAT.length - 1 - i : i, { back });
-    for (const step of crew.N < 5 ? list.map((operation) => [operation]) : [list]) {
-      await crew.run(step);
-      pins.states.push({ after: step.at(-1), sha256: await sha256(crew.state) });
+  for (const back of [false, true]) {
+    const states = pins[back ? 'back' : 'out'] = [];
+    for (let i = 0; i < BEAT.length; i++) {
+      const list = crew.operations(back ? BEAT.length - 1 - i : i, { back });
+      for (const step of crew.N < 5 ? list.map((operation) => [operation]) : [list]) {
+        await crew.run(step);
+        states.push(await sha256(crew.state));
+      }
     }
   }
   await crew.close();

@@ -1,0 +1,58 @@
+JOIN-RATE-2, amendment 4: the stretch of the fermion-exchange integral above the light cone. No line of the stake's read is here.
+
+1. Nine cells, by the amended program, by the amended separate rule at (16, 10), and by the two rules of before (join_rate2_pole point <G> <p> <K>)
+
+G = 1e-3, p = 1, K = 1.5: spikes (distance above the cone, half-width) (4.166020e-5, 6.353e-10)
+  the program 1.9020387549e-4   the separate rule 1.9020387549e-4
+  before the amendment: the program 1.9020387574e-4   the separate rule 1.9020385704e-4
+G = 1e-5, p = 1, K = 1.5: spikes (distance above the cone, half-width) (4.166658e-7, 6.356e-14)
+  the program 1.9024309941e-6   the separate rule 1.9024309944e-6
+  before the amendment: the program 1.8937774684e-6   the separate rule 1.1535678520e-6
+G = 1e-6, p = 1, K = 1.5: spikes (distance above the cone, half-width) (4.166666e-8, 6.356e-16)
+  the program 1.9024356374e-7   the separate rule 1.9024356380e-7
+  before the amendment: the program 5.0061717866e-8   the separate rule 9.7135729473e-8
+G = 1e-6, p = 1, K = 3: spikes (distance above the cone, half-width) (2.083333e-8, 2.135e-16)
+  the program 2.1789234600e-8   the separate rule 2.1789234587e-8
+  before the amendment: the program 4.0675499706e-9   the separate rule 4.9760974216e-9
+G = 1e-6, p = 4, K = 6: spikes (distance above the cone, half-width) (1.041667e-8, 9.377e-17)
+  the program 7.1113073953e-9   the separate rule 7.1113073856e-9
+  before the amendment: the program 3.6440982305e-9   the separate rule 1.2408193177e-8
+G = 1e-6, p = 10, K = 12: spikes (distance above the cone, half-width) (5.208333e-9, 4.760e-17)
+  the program 4.2680867548e-9   the separate rule 4.2680867524e-9
+  before the amendment: the program 3.4144714512e-9   the separate rule 3.4191056246e-9
+G = 1e-5, p = 0.3, K = 0.31: spikes (distance above the cone, half-width) (2.016046e-6, 1.302e-12)
+  the program 5.0445141818e-5   the separate rule 5.0445141816e-5
+  before the amendment: the program 5.0445110268e-5   the separate rule 3.5270704995e-5
+G = 2e-1, p = 1, K = 1.5: spikes (distance above the cone, half-width) (8.199183e-3, 2.436e-5)
+  the program 3.7062474967e-2   the separate rule 3.7062474967e-2
+  before the amendment: the program 3.7062474967e-2   the separate rule 3.7062474967e-2
+G = 1e-6, p = 0.0001250785772524, K = 0.0000003700430100756: spikes (distance above the cone, half-width) (2.495064e-4, 9.957e-9) (2.497539e-4, 9.938e-9)
+  the program 8.0664223022e0   the separate rule 8.0664219707e0
+  before the amendment: the program 7.2574930174e0   the separate rule 8.0664221633e0
+
+2. The new form against the frozen integrand in sixty figures (join_rate2_pole form, spike_form.gp)
+
+837 points: the new form is the frozen integrand to 1.76e-9 of the cell's part, against 1e-7 (worst at fault none, G = 1.00e-6, p = 1.00, K = 1.50, u = 4.167e-8); with p moved by a part in a million, 4.34e-5
+agree, the planted fault convicted
+
+3. What the rules of before leave out, in f, summed over their own outer nodes: by the last build, then by the tool's first form, which took the
+   spike as a width of its own (K > p and K < p apart) or as no width at all (the spike at no width). "Instrument" is the program and
+   "referee" the separate rule, both as they were before the amendment.
+
+G = 1e-5, the program's outer nodes, level 4: above the cone 1.2551374355e-3; its rule of before leaves out 5.909202e-6; 368 s
+G = 1e-3 level 4: above the cone, K > p 1.1429000e-3 (by the instrument's inner rule 1.1428963e-3), K < p 1.0322972e-4 (1.0322854e-4); missed 4.856093e-9; 109 s
+G = 1e-4 level 4: above the cone, K > p 1.1503359e-3 (by the instrument's inner rule 1.1502199e-3), K < p 1.0258452e-4 (1.0258468e-4); missed 1.158367e-7; 193 s
+G = 1e-5 level 4: above the cone, K > p 1.1527431e-3 (by the instrument's inner rule 1.1474357e-3), K < p 1.0239468e-4 (1.0239438e-4); missed 5.307662e-6; 173 s
+G = 1e-6 level 4: above the cone, K > p 1.1535187e-3 (by the instrument's inner rule 1.1495984e-3), K < p 1.0233255e-4 (1.0233275e-4); missed 3.920099e-6; 113 s
+G = 1e-4 referee (12, 8): above the cone, K > p 1.1503327e-3 (by the referee's inner rule 7.8402103e-4), K < p 1.0258419e-4 (1.0258354e-4); missed 3.663123e-4; 152 s
+G = 1e-4 referee (16, 10): above the cone, K > p 1.1503270e-3 (by the referee's inner rule 9.8674881e-4), K < p 1.0258581e-4 (1.0258613e-4); missed 1.635779e-4; 480 s
+G = 1e-3 referee (12, 8): above the cone, K > p 1.1429223e-3 (by the referee's inner rule 9.9559214e-4), K < p 1.0319064e-4 (1.0319090e-4); missed 1.473299e-4; 171 s
+G = 1e-3 level 4: the strip 1.143090e-3, by the instrument's inner rule 1.142896e-3, missed 1.940753e-7; the spike at no width 9.031607e-4; 73 s
+G = 1e-4 level 4: the strip 1.150442e-3, by the instrument's inner rule 1.150220e-3, missed 2.221171e-7; the spike at no width 9.031607e-4; 106 s
+G = 1e-5 level 4: the strip 1.152788e-3, by the instrument's inner rule 1.147436e-3, missed 5.351803e-6; the spike at no width 9.031607e-4; 118 s
+G = 1e-6 level 4: the strip 1.153545e-3, by the instrument's inner rule 1.149598e-3, missed 3.946933e-6; the spike at no width 9.031607e-4; 96 s
+G = 1e-2 level 4: the strip 1.120888e-3, by the instrument's inner rule 1.121031e-3, missed -1.432627e-7; the spike at no width 9.031607e-4; 42 s
+G = 3e-2 level 4: the strip 1.099337e-3, by the instrument's inner rule 1.099576e-3, missed -2.394273e-7; the spike at no width 9.031607e-4; 38 s
+G = 1e-1 level 4: the strip 1.062266e-3, by the instrument's inner rule 1.061815e-3, missed 4.508821e-7; the spike at no width 9.031607e-4; 41 s
+G = 3e-1 level 4: the strip 1.008500e-3, by the instrument's inner rule 1.008893e-3, missed -3.923601e-7; the spike at no width 9.031607e-4; 27 s
+G = 1e0 level 4: the strip 9.230004e-4, by the instrument's inner rule 9.228867e-4, missed 1.136970e-7; the spike at no width 9.031607e-4; 24 s

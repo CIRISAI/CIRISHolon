@@ -196,7 +196,7 @@ r("GANTT.md", "B6, a mass asks for the mirror partner",
 
 r("GANTT.md", "B7b, the links' own step",
   "**Blocked** on B7a and A13a; the one joint gauge-cone run was NOT-READ, so nothing says whether the link has dynamics of its own.",
-  "**Half paid in Lean.** On the ruled walk the links have no step of their own: no hop, read or meeting reads what stands on a link, so every link's angle is a constant of the walk (`LinkStill.walk_stands`, `beat_chance`), and what a step has to read to move one is named (`keeps_iff`, `square_reads`). Owed: light's own step, from a read of the links' field; a filled sea gives none at the ruled strength of a meeting (`LINK_STILL_NOTE.md`, \"The second road\"). Then the quadratic action `K_μν(Ω, q)` with its transverse part, which B8 and B10 read. Its second half waits on A13a; the one joint gauge-cone run was NOT-READ.")
+  "**Half paid in Lean.** On the ruled walk the links have no step of their own: no hop, read or meeting reads what stands on a link, so every link's angle is a constant of the walk (`LinkStill.walk_stands`, `beat_chance`), and what a step has to read to move one is named (`keeps_iff`, `square_reads`). **A step that moves them is proved, and that the walk takes it is owed:** each square and each link read with its two neighbours, twice a frame, sends light one cell a frame along each axis, no faster in any direction, and keeps the charge at every site; light's two ways alike, no wave that grows by a factor and nothing faster leave no other read of a site's six links (`LightStep.one_cell_a_frame`, `speed_bound`, `step_keepsGauss`, `none_faster`, `LIGHT_STEP_NOTE.md`). A filled sea gives no such step at the ruled strength of a meeting (`LINK_STILL_NOTE.md`, \"The second road\"). Owed: that the walk takes it, then the electron's price with it, staked; the quadratic action `K_μν(Ω, q)` with its transverse part, which B8 and B10 read. Its second half waits on A13a; the one joint gauge-cone run was NOT-READ.")
 
 r("GANTT.md", "C3, the elimination the plan asks for",
   "Determine the family turn and both light scales. Import `SixSpin.lean` at the root and prove the second-order elimination `LightFamilies.lean`'s header states.",
@@ -208,11 +208,11 @@ r("GANTT.md", "B1c, a new row: the step from a read's loss to a mass",
 
 r("STEELMAN.md", "B7b's question, answered in half",
   "electric and magnetic terms (proved); whether the walk's link carries such terms or only what matter\ninduces is B7b's question, so the gauge measurement is needed unless B7b shows the action is induced.",
-  "electric and magnetic terms (proved); the ruled walk reads nothing that stands on its links, so their angles move by no term of their own\n(`LinkStill.walk_stands`), and light's own step is B7b's owed half, so the gauge measurement is needed unless B7b shows the action is induced.")
+  "electric and magnetic terms (proved); the ruled walk reads nothing that stands on its links, so their angles move by no term of their own\n(`LinkStill.walk_stands`); a step of light's own is proved (`LightStep.lean`) and whether the walk holds it is B7b's, so the gauge measurement is needed unless B7b shows the action is induced.")
 
 r("papers/V.md", "B7b's question, answered in half",
   "Whether the walk's link carries such terms or only what matter induces is B7b's question, so M4 measures the independent transverse pole unless B7b shows the action is induced.",
-  "The ruled walk reads nothing that stands on its links, so their angles move by no term of their own (`LinkStill.walk_stands`); light's own step is B7b's owed half, so M4 measures the independent transverse pole unless B7b shows the action is induced.")
+  "The ruled walk reads nothing that stands on its links, so their angles move by no term of their own (`LinkStill.walk_stands`); a step of light's own is proved (`LightStep.lean`) and whether the walk holds it is B7b's, so M4 measures the independent transverse pole unless B7b shows the action is induced.")
 
 CREDITS = [
     ("C140",
@@ -251,10 +251,14 @@ CREDITS = [
      "The ruled meeting of many walkers on the walk, its charge current, its signal bound and the record's contact as that meeting (`CrewMeet.lean`, `CrewReader.lean`, `CrewCharge.lean`, `CrewCurrent.lean`, `CrewSignal.lean`, `CrewContact.lean`, `CrewRest.lean`, `CrewTables.lean`)",
      "Two walkers that meet at a place: Ahlbrecht et al., arXiv:1105.1051; Bisio, D'Ariano, Perinotti and Tosini, arXiv:1711.03920. A walk's current: Arnault and Debbasch, arXiv:1508.00038; Arnault and Cedzich, arXiv:2208.14997. No signal past the reach: Schumacher and Werner, arXiv:quant-ph/0405174; Arrighi, Nesme and Werner, arXiv:0711.3975. What rests under a unital channel: Kribs, arXiv:math/0309390. One bath between several: Palma, Suominen and Ekert (1996); Zanardi and Rasetti (1997)",
      "**The laws are theirs; the rule that runs is the ruled one**"),
+    ("C149",
+     "A strictly local step of the links' own that sends light one link a step along each axis, no faster in any direction, keeps the charge at every site, and is the only read of a site's six links that does so with light's two ways alike, no wave that grows by a factor and nothing faster (`lean/CIRISHolon/LightStep.lean`; `conformance/unify/LIGHT_STEP_NOTE.md`)",
+     "An angle on each link and a count beside it, moved in turn: K. S. Yee (1966); J. Kogut and L. Susskind (1975). One cell a step in one direction at the largest strength: textbook (A. Taflove). A grid light that goes one cell a step along an axis by reading neighbours in its curl: J. B. Cole (1997); A. Pukhov (1999) and arXiv:1510.01071; M. Kärkkäinen, E. Gjonaj, T. Lau and T. Weiland (2006); B. M. Cowan and co-authors (2013), OSTI 1091916. The choice of such weights as a least problem: A. Blinne and co-authors, arXiv:1710.06829. Light as a walk at each square, with charges on the links: N. Eon and co-authors, arXiv:2205.03148",
+     "**Convergent finding on the grid light, credited; not found in the search of 2027-01-02:** both reads one symmetric read of one field, and that one law is left of all that a site can read on its six links"),
 ]
 _READ = {"C144*": "S. Lee's preprint read in part; the others as search extracts, the papers not opened"}
 _ROW = lambda c: f"| {c[0].rstrip('*')} | {c[1]} | {c[2]} | {c[3]} | {_READ.get(c[0], 'read as search extracts, the papers not opened')} |"
-r("PRIOR_ART.md", "Nine new rows of credit, C140 to C148",
+r("PRIOR_ART.md", "Ten new rows of credit, C140 to C149",
   "| not read: the makers' pages and the abstract as a web search on 2026-12-30 showed them; none was played |\n\n### The exact simulator, circuits and closure",
   "| not read: the makers' pages and the abstract as a web search on 2026-12-30 showed them; none was played |\n" + "\n".join(_ROW(c) for c in CREDITS) + "\n\n### The exact simulator, circuits and closure")
 
@@ -283,7 +287,7 @@ def again(where, old, new):
 again("A11: no ruling is asked", "**Blocked** on A14 and on the research lead's ruling of where the reader goes at the beat's end for the state at rest. Next, after both: the state,",
       "**Blocked** on A14. Next, after it: the state,")
 again("A14: what the ruling of 2 January settles", "Owed: the meeting's strength and its charge dependence (A9b), whether walkers of two words share a reader, brief 52's host with its referee, gate and pins, its tables as the rule in Lean, and the four operators' reads at the ruled table.",
-      "Its tables are the rule, in Lean (`CrewTables.program_is_walk`). Where one charge is read, one reader reads every word and two words meet at the read's own turn, frame by frame (`ReadCharge.lean`, on the ruling of 2027-01-02). Owed: which charge the reader reads, brief 52's host with its referee, gate and pins, and the four operators' reads at the ruled table.")
+      "Its tables are the rule, in Lean (`CrewTables.program_is_walk`). Where one charge is read, one reader reads every word and two words meet at the read's own turn, frame by frame (`ReadCharge.lean`, on the ruling of 2027-01-02). **The program runs (brief 52):** a Rust referee and a host written apart from it agree in every bit on 1,432 digests, 13 of 13 gates are green and 54 of 54 planted faults are caught. Owed: which charge the reader reads, and the four operators' reads at the ruled table.")
 again("153: the meeting's strength", "Owed: the meeting's strength and its charge dependence; a density; a run that reads the rule\n  against a measured value.",
       "The meeting's strength and its charge dependence follow from the ruling that nothing reads a balanced set (2027-01-02,\n  `SILENCE_RULING_2027-01-02.md`, `ReadCharge.lean`): the read's own turn, in the frames in which both words are read.\n  Owed: which charge the reader reads; a density; a run that reads the rule against a measured value.")
 
@@ -308,6 +312,10 @@ def swap(tree, path, pairs):
     return len(pairs)
 
 
+# the HAND-9 group is applied on claude/state-2027-01-02 since e28cb1632: `SKIP=HAND9` leaves it out
+import os
+if os.environ.get("SKIP") == "HAND9":
+    HAND9 = []
 ALL = HAND9 + SILENCE + FAMILIES + PROOFS + [(p, "1 January", o, n) for p, o, n in EARLIER]
 
 if ACT == "apply":

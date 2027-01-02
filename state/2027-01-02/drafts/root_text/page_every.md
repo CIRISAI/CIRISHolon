@@ -346,7 +346,7 @@ Now:
 
 Proposed:
 
-> **Half paid in Lean.** On the ruled walk the links have no step of their own: no hop, read or meeting reads what stands on a link, so every link's angle is a constant of the walk (`LinkStill.walk_stands`, `beat_chance`), and what a step has to read to move one is named (`keeps_iff`, `square_reads`). Owed: light's own step, from a read of the links' field; a filled sea gives none at the ruled strength of a meeting (`LINK_STILL_NOTE.md`, "The second road"). Then the quadratic action `K_μν(Ω, q)` with its transverse part, which B8 and B10 read. Its second half waits on A13a; the one joint gauge-cone run was NOT-READ.
+> **Half paid in Lean.** On the ruled walk the links have no step of their own: no hop, read or meeting reads what stands on a link, so every link's angle is a constant of the walk (`LinkStill.walk_stands`, `beat_chance`), and what a step has to read to move one is named (`keeps_iff`, `square_reads`). **A step that moves them is proved, and that the walk takes it is owed:** each square and each link read with its two neighbours, twice a frame, sends light one cell a frame along each axis, no faster in any direction, and keeps the charge at every site; light's two ways alike, no wave that grows by a factor and nothing faster leave no other read of a site's six links (`LightStep.one_cell_a_frame`, `speed_bound`, `step_keepsGauss`, `none_faster`, `LIGHT_STEP_NOTE.md`). A filled sea gives no such step at the ruled strength of a meeting (`LINK_STILL_NOTE.md`, "The second road"). Owed: that the walk takes it, then the electron's price with it, staked; the quadratic action `K_μν(Ω, q)` with its transverse part, which B8 and B10 read. Its second half waits on A13a; the one joint gauge-cone run was NOT-READ.
 
 **C3, the elimination the plan asks for**
 
@@ -381,7 +381,7 @@ Now:
 Proposed:
 
 > electric and magnetic terms (proved); the ruled walk reads nothing that stands on its links, so their angles move by no term of their own
-> (`LinkStill.walk_stands`), and light's own step is B7b's owed half, so the gauge measurement is needed unless B7b shows the action is induced.
+> (`LinkStill.walk_stands`); a step of light's own is proved (`LightStep.lean`) and whether the walk holds it is B7b's, so the gauge measurement is needed unless B7b shows the action is induced.
 
 ### `papers/V.md`
 
@@ -393,11 +393,11 @@ Now:
 
 Proposed:
 
-> The ruled walk reads nothing that stands on its links, so their angles move by no term of their own (`LinkStill.walk_stands`); light's own step is B7b's owed half, so M4 measures the independent transverse pole unless B7b shows the action is induced.
+> The ruled walk reads nothing that stands on its links, so their angles move by no term of their own (`LinkStill.walk_stands`); a step of light's own is proved (`LightStep.lean`) and whether the walk holds it is B7b's, so M4 measures the independent transverse pole unless B7b shows the action is induced.
 
 ### `PRIOR_ART.md`
 
-**Nine new rows of credit, C140 to C148**
+**Ten new rows of credit, C140 to C149**
 
 Now:
 
@@ -417,6 +417,7 @@ Proposed:
 > | C146 | The lightest neutrino's link to the dark energy is one sentence: the last frame is written whole by the lightest thing, one in each of its own cells (`lean/CIRISHolon/LastFill.lean`; `conformance/unify/LAST_FILL_NOTE.md`) | The bound whose edge this is: Cohen, Kaplan and Nelson, arXiv:hep-th/9803132. The vacuum's scale as the mean of the Planck length and the horizon: Hsu and Zee, arXiv:hep-th/0406142. The neutrino near the dark energy's fourth root: Fardon, Nelson and Weiner, arXiv:astro-ph/0309800; Nam, arXiv:2306.16491; Addazi and Meluccio, arXiv:2604.26982. A lightest state from a smallest length: Carneiro, arXiv:1811.08731 | **The coincidence is known, credited; the count is the frame's.** The extracts hold no count of one neutrino a cell against the horizon's nats | read as search extracts, the papers not opened |
 > | C147 | What slows a thing is a sum of squares, the part of it that its meetings leave behind, so no meeting of finitely many walkers makes it faster; at first order, where no speed runs every speed is light's (`lean/CIRISHolon/NeverFaster.lean`, `SteadySpeed.lean`; `conformance/unify/ONE_SPEED_ASKS_NOTE.md`) | Speeds that run against each other: Chadha and Nielsen, Nucl. Phys. B 217, 125 (1983); Anber and Donoghue, arXiv:1102.0789; light's speed summed over every charged species, arXiv:hep-th/0412295; one charged cone under light, Isobe and Nagaosa, arXiv:1205.2427, arXiv:1303.2822. Why a cut-off gives speeds apart: Collins, Perez, Sudarsky, Urrutia and Vucetich, row C14. A step's flow as a sum of squares: Kitaev (2006); Gross, Nesme, Vogts and Werner, arXiv:0910.3675 | **Convergent finding on the flows; the sum of squares as the price was not found in the search of 2027-01-01** | read as search extracts, the papers not opened |
 > | C148 | The ruled meeting of many walkers on the walk, its charge current, its signal bound and the record's contact as that meeting (`CrewMeet.lean`, `CrewReader.lean`, `CrewCharge.lean`, `CrewCurrent.lean`, `CrewSignal.lean`, `CrewContact.lean`, `CrewRest.lean`, `CrewTables.lean`) | Two walkers that meet at a place: Ahlbrecht et al., arXiv:1105.1051; Bisio, D'Ariano, Perinotti and Tosini, arXiv:1711.03920. A walk's current: Arnault and Debbasch, arXiv:1508.00038; Arnault and Cedzich, arXiv:2208.14997. No signal past the reach: Schumacher and Werner, arXiv:quant-ph/0405174; Arrighi, Nesme and Werner, arXiv:0711.3975. What rests under a unital channel: Kribs, arXiv:math/0309390. One bath between several: Palma, Suominen and Ekert (1996); Zanardi and Rasetti (1997) | **The laws are theirs; the rule that runs is the ruled one** | read as search extracts, the papers not opened |
+> | C149 | A strictly local step of the links' own that sends light one link a step along each axis, no faster in any direction, keeps the charge at every site, and is the only read of a site's six links that does so with light's two ways alike, no wave that grows by a factor and nothing faster (`lean/CIRISHolon/LightStep.lean`; `conformance/unify/LIGHT_STEP_NOTE.md`) | An angle on each link and a count beside it, moved in turn: K. S. Yee (1966); J. Kogut and L. Susskind (1975). One cell a step in one direction at the largest strength: textbook (A. Taflove). A grid light that goes one cell a step along an axis by reading neighbours in its curl: J. B. Cole (1997); A. Pukhov (1999) and arXiv:1510.01071; M. Kärkkäinen, E. Gjonaj, T. Lau and T. Weiland (2006); B. M. Cowan and co-authors (2013), OSTI 1091916. The choice of such weights as a least problem: A. Blinne and co-authors, arXiv:1710.06829. Light as a walk at each square, with charges on the links: N. Eon and co-authors, arXiv:2205.03148 | **Convergent finding on the grid light, credited; not found in the search of 2027-01-02:** both reads one symmetric read of one field, and that one law is left of all that a site can read on its six links | read as search extracts, the papers not opened |
 >
 > ### The exact simulator, circuits and closure
 
@@ -440,7 +441,7 @@ As shown on 1 January:
 
 Now proposed:
 
-> Its tables are the rule, in Lean (`CrewTables.program_is_walk`). Where one charge is read, one reader reads every word and two words meet at the read's own turn, frame by frame (`ReadCharge.lean`, on the ruling of 2027-01-02). Owed: which charge the reader reads, brief 52's host with its referee, gate and pins, and the four operators' reads at the ruled table.
+> Its tables are the rule, in Lean (`CrewTables.program_is_walk`). Where one charge is read, one reader reads every word and two words meet at the read's own turn, frame by frame (`ReadCharge.lean`, on the ruling of 2027-01-02). **The program runs (brief 52):** a Rust referee and a host written apart from it agree in every bit on 1,432 digests, 13 of 13 gates are green and 54 of 54 planted faults are caught. Owed: which charge the reader reads, and the four operators' reads at the ruled table.
 
 **153: the meeting's strength**
 

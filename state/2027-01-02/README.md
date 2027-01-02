@@ -21,7 +21,7 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | What one speed for light and the electron asks: meeting only slows a thing | `ONE_SPEED_ASKS_NOTE.md`, `NeverFaster.lean`, `SteadySpeed.lean` |
 | The 35 slow places of the beat, and what lifting them costs light | `SLOW_CONES_RULED_NOTE.md`, `LIGHT_LINE_NOTE.md`, `LOCAL_MIRROR_NOTE.md`, with `SlowCones.lean`, `LightLine.lean`, `LeastBalanced.lean`, `MeetsNothing.lean`, `LightOnSea.lean`, `LocalMirror.lean` |
 | **The links.** No hop, read or meeting of the ruled walk reads what stands on a link, so every link's angle is a constant of the walk | `LINK_STILL_NOTE.md`, `LinkStill.lean` |
-| **Light's own step.** A strictly local step of the links, taken twice a frame, sends light one cell a frame along each axis and keeps charge. Three asks force its law. It is close to the light that the price campaigns write in by hand, and rounder. The ruled walk does not hold it | `LIGHT_STEP_NOTE.md`, `light_step/` |
+| **Light's own step, proved.** A strictly local step of the links, taken twice a frame, sends light one cell a frame along each axis, no faster in any direction, and keeps the charge at every site. Three asks leave no other. It is close to the light that the price campaigns write in by hand, and rounder. The ruled walk does not hold it | `LIGHT_STEP_NOTE.md`, `LightStep.lean`, `light_step/` |
 | **Massless for good.** No read of up to a bit and three quarters a beat gives a mass to a thing of one hand, whatever stands beside it; a mass asks for the mirror partner | `NODE_STAYS_NOTE.md`, `NodeStays.lean` |
 | The families' five light copies: one exact equation for how each wears, which TURN-ONE-2's kernel read stands on | `LIGHT_LEVELS_NOTE.md`, `LightLevels.lean` |
 | The neutrino row: the third tie's side carries no debt, and the link is the last frame written whole | `REST_EDGE_NOTE.md`, `LAST_FILL_NOTE.md`, `RestEdge.lean`, `LastFill.lean` |
@@ -29,17 +29,17 @@ This branch holds the work of the cloud session of 30 December to 2 January, so 
 | The price's value, the note of 31 December with its programs and logs | `PRICE_VALUE_NOTE_2026-12-31.md`, `price_value/` |
 | Three small tools for planted false forms in Lean: open them, check that each is refused, wrap comments | `tools/` |
 
-Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 14,984 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
+Notes are in `conformance/unify/` and Lean files in `lean/CIRISHolon/` where no folder is named. The library builds and the axiom audit is green at 15,145 declarations. The merge checks of `CLAUDE.md` belong to a pull request and have not been run on the joined tree.
 
 ## What waits on the research lead's word
 
-1. The pending lines of the root documents: `drafts/root_text/`. Two versions, `page_every.md` if no weaker strength gives one speed and `page_full.md` if that stays open. `state_text.py` applies either. One line more for `claude/price-form3` is in `drafts/bundle_price.patch`, and the list of 30 December is in `drafts/PROPOSED_TEXT_2026-12-30.md`.
+1. The pending lines of the root documents: `drafts/root_text/`, all groups but HAND-9's, which is applied (item 2). `SKIP=HAND9 python3 state_text.py apply full <folder>` applies them. Two versions of HAND-9's group stand there, `page_every.md` if no weaker strength gives one speed and `page_full.md`, the one applied. One line more for `claude/price-form3` is in `drafts/bundle_price.patch`, and the list of 30 December is in `drafts/PROPOSED_TEXT_2026-12-30.md`.
 2. What stands in place of "the reader is forced". **Answered, 2027-01-02: yes to the proposed line.** The HAND-9 group of `drafts/root_text/state_text.py`, at `full`, is applied on this branch: 19 replacements, each matched once, in `CLAUDE.md`, `STEELMAN.md`, `GANTT.md`, `CAMPAIGNS.md`, `papers/III.md`, `V.md`, `VI.md` and `CLAIMS.tsv`; the declaration checker reads 0 failures. The other groups of that file still wait. Ruled with it: light's own step is proved in Lean before the walk takes it (item 7).
 3. Which charge the reader reads: the electric one, the electric and the weak one, or the beat bit. The build takes each as a table, so A14's reads can be made on all three and compared.
 4. The last frame, written whole as the first is: the neutrino link's one premise.
 5. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).
 6. Plan rows B6, B7a and B7b: proposed text in `NODE_STAYS_NOTE.md` and `LINK_STILL_NOTE.md`. A crowd at the ruled strength gives light no step (`LINK_STILL_NOTE.md`, "The second road").
-7. Whether the links have a step of their own, the one in `LIGHT_STEP_NOTE.md`. With it light is no longer written in by hand, and the electron's price with it is the next stake.
+7. Whether the walk takes light's own step, the one in `LIGHT_STEP_NOTE.md`. The proof that was asked for first is in: `LightStep.lean`, 101 theorems. With the step in the walk light is no longer written in by hand, and the electron's price with it is the next stake.
 
 ## Not on this branch
 

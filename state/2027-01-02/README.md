@@ -48,8 +48,8 @@ The library builds and the axiom audit is green at 14,540 declarations on the Le
 ## What waits on the research lead's word
 
 1. The pending lines of the root documents (`drafts/PROPOSED_TEXT_ALL.md` and its three patches). The A11 line in it asks where the reader goes at the beat's end; that question is withdrawn, and the line is reworded before anything is applied.
-2. The meeting rule: a meeting reads the electric charge alone, nothing reads a set whose charges cancel, and the strength is the read's own, plus `pi/60` a hop.
-3. One reader for all things, or one for each kind of word.
+2. The meeting rule. **Answered, 2027-01-02:** silence covers the reader and every balanced set, so a pair meets at the read's own turn times its two charges, `pi/60` a hop (`conformance/unify/READ_WHOLE_RULING_2027-01-02.md`, `READ_WHOLE_NOTE.md`, `lean/CIRISHolon/ReadWhole.lean`; branch `claude/read-whole`).
+3. One reader for all things, or one for each kind of word. **Answered with 2: one reader.**
 4. The many-walker build, `drafts/CREW.md`. Its Lean task is done (`CrewTables.lean`).
 5. The last frame, written whole as the first is: the neutrino link's one premise.
 6. A row in the plan for the step that turns the read's loss into a mass, campaign 100b (`LIGHT_LINE_NOTE.md`, section 6).

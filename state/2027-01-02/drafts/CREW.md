@@ -92,13 +92,16 @@ Each is the research lead's to overrule.
 1. **No new module.** The kernel's bytes stand. `U_RCA` is two digests: the kernel's, and the tables' of part 4.
 2. **One matrix for each set of walkers on a place**, and not one factor after another. The reads and the pairs commute,
    so the product has no order in the rule; one matrix leaves it none in the arithmetic.
-3. **The readers are marks.** The host runs marks and takes means. One reader for all or one for each word is a choice
-   of which means are taken, and it changes no table.
+3. **The readers are marks.** The host runs marks and takes means. There is one reader for all the words
+   (`ReadWhole.one_reader`; ruling of 2027-01-02), so the crew's record is the mean of two runs, every mark one way and
+   every mark the other (`CrewReader.as_one_mean`). A reader for each word is another choice of means and no other table;
+   it is run only as a planted fault.
 4. **Turns come in as pairs of doubles**, a cosine and a sine, pinned. The host forms no sine, so the tables have the
    same bits on every engine. The nearest doubles of `π/60` are `0.9986295347545738` and `0.052335956242943835`; Node's
    own sine returns the double beside the second.
-5. **The strength of a pair is a table that comes in.** Its default is the read's own turn times the two charges. The
-   ruling on the strength changes that table and no line of code.
+5. **The strength of a pair is a table that comes in.** It is the read's own turn times the two charges
+   (`ReadWhole.meeting_forced`, `record_number`; ruling of 2027-01-02). Another strength is another table and no line
+   of code.
 6. **The links act at the walker's new place**, as one matrix of its own spin. A field at every link costs one pass more
    a walker for each 255 places.
 7. **The referee is in Rust**, for the two operations and for the tables' arithmetic.
@@ -183,6 +186,7 @@ side 4; six on relative places of the class of side 4.
 | G11 whole | the norm is kept and the reverse beat returns the start within its rounding terms, `1.9e-17` | one pass left out of the reverse beat, `7.8e-4` |
 | G12 refusals | each refusal of part 4 stops its call and leaves every byte; the model refuses before it makes its memory | each refusal taken out: six of six caught |
 | G13 cost | three walkers on the class of side 8, four workers: a beat within 700 ms, the median of five processes; the model's is 475 ms | one worker, 1,934 ms |
+| G14 silent | one call of the rule on one site: a set of walkers in a sign string in which its charges add up to nothing, beside one or two other walkers. The others' lanes and the reader's mark hold, double for double, what they hold with the set absent, times the set's one number, minus half the sum of its squares in turns (`ReadWhole.site_whole`, `part_adds_nothing`) | a reader for each word; one strength for every pair; the strength as the sum of the two charges; a set that does not add up to nothing. The model has not run it |
 
 Other misfits and what stops each: M-VACUOUS-SUCCESS, every test prints how many rows it read and G1 to G3 fail on fewer
 than named; M-CONTROL-CANNOT-FAIL, every row above has its plant; M-LEGS-SHARE-A-FOOT, the second writing calls no

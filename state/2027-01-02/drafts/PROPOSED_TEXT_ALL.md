@@ -1,6 +1,6 @@
 # Every pending line of the root documents, in one file
 
-2027-01-01. For your word. Nothing here is applied. One word applies all of it, on three branches:
+2027-01-01, brought up to the ruling of 2027-01-02 on what silence covers (`conformance/unify/READ_WHOLE_RULING_2027-01-02.md`): entry 153 and row A14. For your word. Nothing here is applied. One word applies all of it, on three branches:
 
 | Branch | Files |
 |---|---|
@@ -175,7 +175,7 @@ Now:
 
 Proposed:
 
-> the contact tier, the RRA1 return algebra, the effective-cone operator and the collective kernel. **Next.** The rule is written, in Lean, at every number of walkers (`CrewSectors.theWalk`: the hops, each walker's read, the pairs' meeting), and its sectors are A10's. With one reader between the walkers, what it leaves of them is the mean of two walks with no reader (`CrewReader.as_one_mean`). The certified many-walker kernel carries it with no byte changed, by the tables its host writes (`engine/kernel/briefs/CREW.md`): 1,124 committed rows of ENCOUNTER-1 and ENCOUNTER-2 come back inside their bars. The contact that the contact tier, RRA1, the effective-cone operator and the collective kernel hold is this meeting at one strength where exchanging the walkers keeps the state and at another where it turns the sign (`CrewContact.contact_walk_two`, `contact_walk_kind`), and no one strength serves both (`no_one_strength`). The six-component field is no sector of it (`CrewSectors.six_moves_copy`). Owed: the meeting's strength and its charge dependence (A9b), whether walkers of two words share a reader, brief 52's host with its referee, gate and pins, its tables as the rule in Lean, and the four operators' reads at the ruled table. |
+> the contact tier, the RRA1 return algebra, the effective-cone operator and the collective kernel. **Next.** The rule is written, in Lean, at every number of walkers (`CrewSectors.theWalk`: the hops, each walker's read, the pairs' meeting), and its sectors are A10's. With one reader between the walkers, what it leaves of them is the mean of two walks with no reader (`CrewReader.as_one_mean`). The certified many-walker kernel carries it with no byte changed, by the tables its host writes (`engine/kernel/briefs/CREW.md`): 1,124 committed rows of ENCOUNTER-1 and ENCOUNTER-2 come back inside their bars. The contact that the contact tier, RRA1, the effective-cone operator and the collective kernel hold is this meeting at one strength where exchanging the walkers keeps the state and at another where it turns the sign (`CrewContact.contact_walk_two`, `contact_walk_kind`), and no one strength serves both (`no_one_strength`). The six-component field is no sector of it (`CrewSectors.six_moves_copy`). A pair meets at the read's own turn times its two charges, `π/60` a hop, and every word has the one reader (`ReadWhole.meeting_forced`, `one_reader`; ruling of 2027-01-02, `conformance/unify/READ_WHOLE_RULING_2027-01-02.md`). Owed: brief 52's host with its referee, gate and pins, its tables as the rule in Lean, and the four operators' reads at the ruled table, the first run that reads the rule against a measured value. |
 
 **A11**
 
@@ -297,8 +297,10 @@ Proposed:
 
 Now:
 
-> `claude/a9b-encounter2`. Owed: the meeting's strength and its charge dependence; a density; a run that reads the rule
->   against a measured value.
+> `claude/a9b-encounter2`. The meeting's strength and its charge dependence are paid: one reader reads the site whole, and
+>   a pair meets at the read's own turn times its two charges, `π/60` a hop (ruling of 2027-01-02,
+>   `conformance/unify/READ_WHOLE_RULING_2027-01-02.md`; `ReadWhole.lean`; branch `claude/read-whole`). Owed: a density; a
+>   run that reads the rule against a measured value.
 
 Proposed:
 
@@ -306,8 +308,10 @@ Proposed:
 >   (`CrewSectors.lean`), one reader for walkers that are alike (`CrewReader.lean`), no signal faster than one cell a frame
 >   (`CrewSignal.lean`), what charge it carries through each link (`CrewCurrent.lean`) and what rests on its beat
 >   (`CrewRest.lean`). The record's contact is this meeting at one strength a kind (`CrewContact.lean`), and the certified
->   many-walker kernel carries the rule by its tables (`engine/kernel/briefs/CREW.md`). Owed: the meeting's strength and its charge dependence; a density; a run that reads the rule
->   against a measured value.
+>   many-walker kernel carries the rule by its tables (`engine/kernel/briefs/CREW.md`). The meeting's strength and its charge dependence are paid: one reader reads the site whole, and
+>   a pair meets at the read's own turn times its two charges, `π/60` a hop (ruling of 2027-01-02,
+>   `conformance/unify/READ_WHOLE_RULING_2027-01-02.md`; `ReadWhole.lean`; branch `claude/read-whole`). Owed: a density; a
+>   run that reads the rule against a measured value.
 
 ### `CAMPAIGNS.md`, on `claude/price-form3`
 

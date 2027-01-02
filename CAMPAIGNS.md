@@ -945,8 +945,10 @@ The sources are opened in
   2027-01-01: a meeting is a read, at one strength for a thing and its antiparticle, so three on one site are three pairs
   (`conformance/unify/A9B_RULING_2027-01-01.md`; `CrewCPT.lean`). Records: `conformance/unify/A9B_ENCOUNTER1_RESULTS.md`,
   `conformance/unify/A9B_ENCOUNTER2_RESULTS.md`, `conformance/unify/A9B_ENCOUNTER2_READ.md`; the branch is
-  `claude/a9b-encounter2`. Owed: the meeting's strength and its charge dependence; a density; a run that reads the rule
-  against a measured value.
+  `claude/a9b-encounter2`. The meeting's strength and its charge dependence are paid: one reader reads the site whole, and
+  a pair meets at the read's own turn times its two charges, `π/60` a hop (ruling of 2027-01-02,
+  `conformance/unify/READ_WHOLE_RULING_2027-01-02.md`; `ReadWhole.lean`; branch `claude/read-whole`). Owed: a density; a
+  run that reads the rule against a measured value.
 
 ### The speed of light
 

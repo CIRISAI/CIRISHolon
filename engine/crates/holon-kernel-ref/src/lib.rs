@@ -138,6 +138,8 @@ pub mod goldworm;
 pub mod kernel3;
 // LADDER (kernel/SPEC_LADDER.md): the walk on copies and the meeting.
 pub mod ladder;
+// The crew's walk (kernel/briefs/CREW.md, part 4): one to six walkers as one state, its tables and its pins.
+pub mod crew;
 pub mod links2;
 // L1 (kernel/SPEC_L1.md) uses atom4's exponential, so it is under the same cfg.
 #[cfg(not(target_arch = "wasm32"))]

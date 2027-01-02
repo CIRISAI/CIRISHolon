@@ -1170,8 +1170,11 @@ The sources are opened in
   The reads after every hop (2026-12-15, `lean/CIRISHolon/ReadStack.lean`, `conformance/unify/READ_STACK.md`): the hand's reads take a
   whole read after every hop on a fresh reader. KEPT-HAND (`conformance/unify/KEPT_HAND_NOTE.md`,
   `lean/CIRISHolon/KeptLeak.lean`): on one kept reader turned once a frame the seven other corners stay massless and
-  light's speed runs from the electron's, `W(1) = -32/9`; the forced reader is turned at every hop, light alone massless.
-  HAND-9 frozen (`conformance/unify/HAND9_STAKE.md`, on `unify/one-speed`); its instrument on branch `hand1/hand9`.
+  light's speed runs from the electron's, `W(1) = -32/9`; with the reader turned at every hop light alone is massless.
+  HAND-9 (2027-01-02, `conformance/unify/HAND9_RESULTS.md`, stake `HAND9_STAKE.md` with amendments 1 to 4): at full
+  strength on that reader light's price is `-1.162995` and the electron's `-0.040428`, LIGHT-FASTER, the forecast met; the
+  beat's 35 slow places give `-1.157` of light's. Owed: one price with one bit written a
+  beat, from light's own step on the links and the step that lifts the 35 slow places (GANTT B7b, B1c).
   **Relational closure update (2026-12-15, `RelationalEndToEnd.lean`, `ASTRA_SCREEN1_RESULTS_2026-12-15.md`,
   `STEELMAN_RCA_END_TO_END_2026-12-15.md`):** HAND-9's uniform 15-hop schedule (`STEP`) sits next to the exact
   first-order far-corner cancellation surface (`eta_111 = (4 w_5 - 1)/3 = -1/15`), leaving `(pi, pi, pi)` at `3.60e-5`.
@@ -2355,4 +2358,4 @@ below for campaigns 110 to 113, 117, 126, 129 to 131, 133 and 136 are on the rem
 | L1, amendment 1 | The kernel's photon takes `e^{i w}` from the product of cosines, bit for bit with the referee | `engine/kernel/L1_AMEND1_RESULTS.md` |
 | 137 | The reading of the sixteen, forced by the walk: colour from the corners of the eight nodes (6 of 96), the second weak bit the beat against the quasi-energy (1 of 65,536), the parity an identity of the walk | `conformance/omega/SIXTEEN_FORCED1_RESULTS.md` |
 | 138 | Antileptons take the other order: derived from CPT within a frame (Lean `antiparticle_frame`) and run with the bath explicit, reproducing the two-sector walk to `1.6e-9` | `conformance/omega/ANTIPARTICLE_FRAME1_NOTE.md`, `ANTIPARTICLE_FRAME1_RUN.md` |
-| WATER-WALK-1 | The water cube's water computed by the walk, read as a lattice Boltzmann fluid: mass and momentum kept to rounding, sound and weight as derived, the viscosity at the forced reader's floor and anisotropic at one read a beat (C-ANISO), which kills the claim that the beat-step carrier computes water's viscous stress | `conformance/water_observatory/WATER_WALK1_RESULTS.md` |
+| WATER-WALK-1 | The water cube's water computed by the walk, read as a lattice Boltzmann fluid: mass and momentum kept to rounding, sound and weight as derived, the viscosity at the kept reader's floor and anisotropic at one read a beat (C-ANISO), which kills the claim that the beat-step carrier computes water's viscous stress | `conformance/water_observatory/WATER_WALK1_RESULTS.md` |

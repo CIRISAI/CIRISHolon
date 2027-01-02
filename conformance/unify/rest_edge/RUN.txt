@@ -1,0 +1,42 @@
+1. One thing alone: a half-turn of the walk about one of its axes takes each turn of the row to its negative
+ok      (0.5, 0.0, 0.5) pi: three frames and the beat, off by at most: 7.9e-17
+ok      (-0.5, 0.0, 0.5) pi: three frames and the beat, off by at most: 7.9e-17
+ok      (0.5, 0.0, -0.5) pi: three frames and the beat, off by at most: 7.9e-17
+ok      (-0.5, 0.0, -0.5) pi: three frames and the beat, off by at most: 7.9e-17
+
+2. The neighbours: the sign of the frame's cosine on a ball round the row
+ok      even and odd points: 3604 and 3604
+
+3. The thing and its reader, at 1 x pi/60 a hop: half the trace on the branches + and -, and their mean
+     (0.5, 0.0, 0.5) pi: frames -0.018875 +0.040677 (mean +0.010901) | -0.082733 +0.097242 (mean +0.007254) | -0.082280 +0.096815 (mean +0.007267); beat +0.039342 -0.138831: SPLIT
+     (-0.5, 0.0, 0.5) pi: frames -0.040677 +0.018875 (mean -0.010901) | +0.082733 -0.097242 (mean -0.007254) | -0.040994 +0.019218 (mean -0.010888); beat -0.019532 +0.041507: SPLIT
+     (0.5, 0.0, -0.5) pi: frames +0.018875 -0.040677 (mean -0.010901) | -0.097242 +0.082733 (mean -0.007254) | +0.019218 -0.040994 (mean -0.010888); beat -0.082995 +0.097465: SPLIT
+     (-0.5, 0.0, -0.5) pi: frames +0.040677 -0.018875 (mean +0.010901) | +0.097242 -0.082733 (mean +0.007254) | +0.096815 -0.082280 (mean +0.007267); beat -0.018692 -0.073320: SPLIT
+ok      in all: SPLIT SPLIT SPLIT SPLIT
+     first order, over theta / sqrt 3: -1.0000 -3.0000 -3.0000 | -1.0000 3.0000 -1.0000 | 1.0000 -3.0000 1.0000 | 1.0000 3.0000 3.0000
+
+4. The count: the rule's light rows the weak force reads, by the side of the tie
+ok      at the rows' own momenta, the tie even: 3 light rows: 1, 4, 12 + 6 sqrt 3
+ok      at the rows' own momenta, the tie odd: 2 light rows: 1, 12 + 6 sqrt 3
+     the kept term at the middle row's four images: -3.000000 1.000000 3.000000 -1.000000
+ok      the tie even: the row is read at 2 of its four images, a momentum and its opposite: true: (0.5, 0.0, 0.5) pi (-0.5, 0.0, -0.5) pi
+ok      the tie odd: the row is read at 2 of its four images, a momentum and its opposite: true: (-0.5, 0.0, 0.5) pi (0.5, 0.0, -0.5) pi
+     beside, no tie: 12 + 6 sqrt 3 is read at 2 of 4 images, 12 - 6 sqrt 3 at 0
+
+every line holds
+
+planted faults
+   planted half: 4 lines miss
+MISS    (0.5, 0.0, 0.5) pi: three frames and the beat, off by at most: 2.0e+0
+   planted order: 4 lines miss
+MISS    at the rows' own momenta, the tie even: 2 light rows: 1, 4
+   planted ball: 1 lines miss
+MISS    even and odd points: 2134 and 2034
+   planted theta: 1 lines miss
+MISS    in all: MIXED MIXED MIXED MIXED
+   planted axis: 1 lines miss
+MISS    in all: MIXED MIXED MIXED MIXED
+   planted count: 1 lines miss
+MISS    at the rows' own momenta, the tie odd: 2 light rows: 1, 12 + 6 sqrt 3
+   planted pair: 2 lines miss
+MISS    the tie even: the row is read at 2 of its four images, a momentum and its opposite: true: (0.5, 0.0, 0.5) pi (-0.5, 0.0, -0.5) pi

@@ -269,6 +269,7 @@ import CIRISHolon.SlowCones
 import CIRISHolon.LightLine
 import CIRISHolon.LightOnSea
 import CIRISHolon.LocalMirror
+import CIRISHolon.RestEdge
 import CIRISHolon.LeastBalanced
 import CIRISHolon.MeetsNothing
 import CIRISHolon.LinkTime

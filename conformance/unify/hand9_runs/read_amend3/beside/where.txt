@@ -1,0 +1,10 @@
+boxes -1.158990993 (the line's -1.158990993: green), the origin's ball -0.002737149, constant -0.001266515: light's price -1.162994657
+half-gap a beat under 0.02: adds -0.07047 from 0.000 % of the zone; of it at the turn +1 0.04586, at the turn -1 -0.11633
+half-gap a beat under 0.05: adds -0.11759 from 0.004 % of the zone; of it at the turn +1 0.06827, at the turn -1 -0.18586
+half-gap a beat under 0.1: adds -0.25432 from 0.044 % of the zone; of it at the turn +1 0.04957, at the turn -1 -0.30389
+half-gap a beat under 0.2: adds -0.43151 from 0.408 % of the zone; of it at the turn +1 0.06375, at the turn -1 -0.49526
+half-gap a beat under 0.4: adds -0.21256 from 2.482 % of the zone; of it at the turn +1 0.07432, at the turn -1 -0.28688
+half-gap a beat under 0.8: adds -0.04569 from 14.355 % of the zone; of it at the turn +1 0.07385, at the turn -1 -0.11954
+half-gap a beat under 1.6: adds -0.02685 from 82.703 % of the zone; of it at the turn +1 0.03821, at the turn -1 -0.06506
+by the nearest of the 36 places: (pi,pi,pi) -0.1151; pi-theta -0.1882; pi/2 odd -0.1708; (pi,pi,0) 0.1189; pi/2 even 0.2085; pi e -0.0748; (2pi/3)e 0.0803; theta -0.6202; (1pi/3)e -0.3960; 0 -0.0016
+by the distance to it: under 0.1: -0.2346; under 0.25: -0.3086; under 0.5: -0.4525; under 0.8: -0.1526; under 9: -0.0106

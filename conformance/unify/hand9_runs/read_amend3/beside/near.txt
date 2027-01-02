@@ -1,0 +1,12 @@
+(pi,pi,pi) n 1 step -1 gap a beat 3.603e-5 3.603e-5 weight -0.01126 near-log -0.0996
+(1pi/3)e n 6 step -1 gap a beat 9.637e-2 1.399e-1 weight -0.55773 near-log -0.1577
+(2pi/3)e n 6 step 1 gap a beat 7.153e-2 2.216e-1 weight 0.06535 near-log 0.0378
+pi e n 3 step -1 gap a beat 7.538e-2 8.410e-2 weight -0.03656 near-log -0.0415
+(pi,pi,0) n 3 step 1 gap a beat 9.585e-3 9.844e-3 weight 0.03375 near-log 0.1097
+pi/2 even n 4 step 1 gap a beat 2.799e-3 5.873e-2 weight 0.04496 near-log 0.1457
+pi/2 odd n 4 step -1 gap a beat 1.665e-2 2.119e-2 weight -0.04502 near-log -0.1166
+theta n 4 step -1 gap a beat 1.710e-2 3.682e-2 weight -0.28490 near-log -0.6361
+pi-theta n 4 step -1 gap a beat 3.160e-3 1.946e-2 weight -0.04237 near-log -0.1565
+sum of near-logs -0.9148 sum of weights -0.8338
+weights at no strength (HAND1_AMEND1 table): -218.569 over 24 pi^2 -0.9227
+far corner weight -0.011258 its move with the strength: 4 ln lam times 0.011258

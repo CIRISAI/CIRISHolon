@@ -1,0 +1,7 @@
+light at 1: N = 2.9358e-1, Pchi = 1.1981e+0; lam N = 0.29358, lam Pchi = 1.19811; 433 boxes of order 4, 1330176 modes, 2521 s
+light at 0.7: N = 4.3812e-1, Pchi = 2.5963e+0; lam N = 0.30668, lam Pchi = 1.81744; 511 boxes of order 4, 1569792 modes, 3068 s
+light at 0.5: N = 6.1693e-1, Pchi = 4.5803e+0; lam N = 0.30847, lam Pchi = 2.29014; 568 boxes of order 4, 1744896 modes, 5150 s
+light at 0.35: N = 8.8185e-1, Pchi = 5.6545e+0; lam N = 0.30865, lam Pchi = 1.97909; 623 boxes of order 4, 1913856 modes, 2107 s
+light at 0.25: N = 1.2341e+0, Pchi = 4.1442e+0; lam N = 0.30854, lam Pchi = 1.03605; 683 boxes of order 4, 2098176 modes, 2255 s
+light at 0.15: N = 2.0543e+0, Pchi = 7.0199e+0; lam N = 0.30815, lam Pchi = 1.05299; 752 boxes of order 4, 2310144 modes, 1493 s
+light at 0.1: N = 3.0788e+0, Pchi = 1.0576e+1; lam N = 0.30788, lam Pchi = 1.05763; 809 boxes of order 4, 2485248 modes, 1844 s

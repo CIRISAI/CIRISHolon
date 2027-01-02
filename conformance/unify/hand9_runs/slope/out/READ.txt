@@ -1,0 +1,13 @@
+the strength, N, P, Pchi, Pchi / (N + P)
+   1  0.29358  0.04930  1.19810  3.49
+   0.7  0.43812  0.04315  2.59630  5.39
+   0.5  0.61693  0.03477  4.58030  7.03
+   0.35  0.88185  0.02700  5.65450  6.22
+   0.25  1.23410  0.02011  4.14420  3.30
+   0.15  2.05430  0.01197  7.01990  3.40
+   0.1  3.07880  0.00808  10.57600  3.43
+   0+, times the strength  0.32060  0.00000  1.62690  5.07
+between neighbours the least Pchi over the greatest N + P: 3.49, 5.39, 6.07, 3.26, 3.30, 3.40, 3.30; asked 1.22
+READ: d rises on (0, 1] and is at most -1.122566764: NONE, no strength of one price
+P-CHI: not settled: convicted
+known answers off by 0.04 and 0.75 %, asked 2: green; their plants by 37 and 33 %: convicted; the band's volume 4.959741: green; the limit's whole slope 1.86795 against 1.86799: green

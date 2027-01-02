@@ -1,17 +1,18 @@
 A. In the box
-green  A1 what leaves each site is kept, charges and all, 50 frames: worst 1.9e-15
+green  A1 what leaves each site is kept, charges and all, 50 steps: worst 1.9e-15
 green  A2 an angle added at each site passes the step: worst 0.0e+0
-green  A3 a pulse of any shape along axis 0 goes one cell a frame and keeps its shape, 100 frames: worst 0.0e+0
-green  A3 a pulse of any shape along axis 1 goes one cell a frame and keeps its shape, 100 frames: worst 0.0e+0
-green  A3 a pulse of any shape along axis 2 goes one cell a frame and keeps its shape, 100 frames: worst 0.0e+0
-green  A4 one link turned: after n frames no count has changed beyond n cells on any axis, n to 5: most beyond 0.0e+0
-green  A5 from counts at random with no charge, side 7, 3,000 frames: the largest count stays under 5.8 times the start's
+green  A3 a pulse of any shape along axis 0 goes one link a step and keeps its shape, 100 steps: worst 0.0e+0
+green  A3 a pulse of any shape along axis 1 goes one link a step and keeps its shape, 100 steps: worst 0.0e+0
+green  A3 a pulse of any shape along axis 2 goes one link a step and keeps its shape, 100 steps: worst 0.0e+0
+green  A4 one link turned: after n steps no count has changed beyond n links on any axis, n to 5: most beyond 0.0e+0
+green  A5 from counts at random with no charge, side 7, 3,000 steps: the largest count stays under 5.8 times the start's
 B. On waves
-green  B1 both ways of light turn by w a frame, sin^2(w/2) = S1 - S2 + (3/4) S3, 20,000 waves: worst 8.3e-16
+green  B1 both ways of light turn by w a step, sin^2(w/2) = S1 - S2 + (3/4) S3, 20,000 waves: worst 8.3e-16
 green  B2 200,000 waves: sin^2(w/2) at most 0.999999, and at least 0.250123 of S1, so only the still wave stands
-green  B3 the light the record writes in, sin^2(w/2) = S1 - S2 + S3, is this plus s1 s2 s3 / 4, one on every plane: worst 8.0e-16
+green  B3 the light the record writes in, sin^2(w/2) = S1 - S2 + S3, on links a cell long is this plus s1 s2 s3 / 4, one on every plane: worst 8.0e-16
 green  B4 a site that reads its six links in any steady way, 20,000 draws: three numbers fix the law: worst 3.6e-15
 green  B5 of 200000 laws steady on the three planes none is above the step's at any wave: most above 0.0e+0
+green  B6 on links half a cell long with two steps a frame, W^2 = l^2 - (l1^2 l2^2 + l1^2 l3^2 + l2^2 l3^2) / 48 at long waves: worst miss 3.1e-7 of l^4
    sin^2(w/2) at the corners (1,0,0) (1,1,0) (1,1,1), times 4:
      q = 0/4: 4 8 12
      q = 1/4: 4 4 3
@@ -22,5 +23,5 @@ green  caught: the neighbours read at 1/5 and not 1/4: the counts run away
 green  caught: links read with their neighbours and squares without: the two ways of light part
 green  caught: a law that is off by a twentieth
 green  caught: a count moved on one link alone: what leaves its sites changes
-green  caught: the same pulse at nine tenths of the strength: it does not go a whole cell
+green  caught: the same pulse at nine tenths of the strength: it does not go a whole link
 all green

@@ -1,0 +1,5 @@
+points 60000; chance a beat per e^2 after 8, 64 beats
+two steps a frame, places 0 and 3 (the record's): 11.118, 11.667; by whole turn 0 to 3: 0.000, 2.074, 1.749, 7.843; light's mean share of half a turn a step there: 0.050, 0.212, 0.587, 0.919
+even over the half-cells hopped, at each hop's middle: 11.431, 12.329; by whole turn 0 to 3: 0.000, 2.153, 2.331, 7.845; light's mean share of half a turn a step there: 0.050, 0.213, 0.585, 0.918
+even over the half-cells hopped, before each hop: 11.240, 12.091; by whole turn 0 to 3: 0.000, 2.156, 2.286, 7.649; light's mean share of half a turn a step there: 0.050, 0.213, 0.585, 0.917
+even over the fifteen hops: 11.759, 12.617; by whole turn 0 to 3: 0.000, 2.145, 2.283, 8.189; light's mean share of half a turn a step there: 0.050, 0.213, 0.584, 0.918

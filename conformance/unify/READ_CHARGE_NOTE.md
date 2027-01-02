@@ -7,8 +7,8 @@ READ-WHOLE of 2 January 2027. This note proves them, mends six of its lines, and
 ## The finding
 
 The record has two sentences. The sixteen together are balanced in every charge, so nothing reads them. And a meeting is a read. Take the
-first of every balanced set, and of the shared reader as well as of the meetings: that is the one premise here. Then the reader and the
-meeting have one rule with one size, the read's own turn.
+first of every balanced set, and of the shared reader as well as of the meetings: ruled so on 2 January 2027
+(`SILENCE_RULING_2027-01-02.md`). Then the reader and the meeting have one rule with one size, the read's own turn.
 
 **In each frame of the beat a word is read whole or not at all. Two words meet in the frames in which both are read, at the read's own
 turn.**

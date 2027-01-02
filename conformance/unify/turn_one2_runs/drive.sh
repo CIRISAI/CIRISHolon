@@ -93,7 +93,7 @@ place)
       mir "$D" "$HS" "$GBB" "$(bits 0)" "GPO$p" "$D/GPO$p.req" own=1 "place=$p" "modes=$D/pre$p.txt" "subv=$(host vecaxis $p 1 1 bits)"
       mir "$D" "$HS" "$GBB" "$(bits 0)" "GPF$p" "$D/GPF$p.req" own=1 "place=$p" "modes=$D/pre$p.txt" "subv=$(host vec F 1 1 bits)"; done
     mir "$D" "$HS" "$GBB" "$(bits 0)" PP1 "$D/PP1.req" own=1 place=1 "modes=$D/pre1.txt" "subv=$(host vec O 1 1 bits)"
-    sched "form G-PLACE" 0.5 7200 bash -c "node '$FORM' lev '$D/GPO1.req.ref' GPO1 '$(host vecaxis 1 1 1)' $TS 21 54 '$D/GPO1.flev' place=1; node '$FORM' lev '$D/GPO2.req.ref' GPO2 '$(host vecaxis 2 1 1)' $TS 21 54 '$D/GPO2.flev' place=2; node '$FORM' lev '$D/GPF1.req.ref' GPF1 '$(host vec F 1 1)' $TS 21 54 '$D/GPF1.flev' place=1; node '$FORM' lev '$D/GPF2.req.ref' GPF2 '$(host vec F 1 1)' $TS 21 54 '$D/GPF2.flev' place=2; node '$FORM' lev '$D/PP1.req.ref' PP1 '$(host vec O 1 1)' $TS 21 54 '$D/PP1.flev' place=1"
+    sched "form G-PLACE" 0.5 7200 bash -c "node '$FORM' lev '$D/GPO1.req.ref' GPO1 '$(host vecaxis 1 1 1)' $TS 21 54 '$D/GPO1.flev' place=1 vec=1; node '$FORM' lev '$D/GPO2.req.ref' GPO2 '$(host vecaxis 2 1 1)' $TS 21 54 '$D/GPO2.flev' place=2 vec=1; node '$FORM' lev '$D/GPF1.req.ref' GPF1 '$(host vec F 1 1)' $TS 21 54 '$D/GPF1.flev' place=1 vec=1; node '$FORM' lev '$D/GPF2.req.ref' GPF2 '$(host vec F 1 1)' $TS 21 54 '$D/GPF2.flev' place=2 vec=1; node '$FORM' lev '$D/PP1.req.ref' PP1 '$(host vec O 1 1)' $TS 21 54 '$D/PP1.flev' place=1 vec=1"
     host gplace "$D"; } > "$LG/gplace.txt" 2>&1
   rm -f "$D"/GP*.req "$D"/PP1.req
   need gplace "G-PLACE GREEN; P-PLACE CONVICTED"; echo "DONE G-PLACE green" ;;

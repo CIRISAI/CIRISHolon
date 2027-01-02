@@ -146,13 +146,13 @@ if (cmd === 'gcount') {
   // P-ASSIGN on box 21 T-ONE (PD.flev: plant=dup); writes VEC_O and VEC_F, GREEN or RED
   const R = A[3]; const bar = (L) => 2 * bP(L); const st = { O: true, F: true }; let pvec = false, pdist = false, passg = false;
   for (const car of ['O', 'F']) for (const L of BOXES) for (const c of FORMS36(car)) { const V = fvec(`${R}/L${L}/${c.tag}.flev`), F = flev(`${R}/L${L}/${c.tag}.flev`); const kern = c.sg === '1';
-    let vbad = 0, dbad = 0, abad = 0, worst = 0, ppass = 0, n = 0; const gaps = [], badl = [];
+    let vbad = 0, dbad = 0, abad = 0, worst = 0, ppass = 0, n = 0; const gaps = [], badl = [], dl = [], al = []; // amendment 6: dl, al hold what fails G-DISTINCT (mode:level's root:vector's level:residual) and G-ASSIGN (mode:level:record's level:residual)
     for (const [key, v] of V) { n++; const r = F.get(key).rates; for (let k = 0; k < 5; k++) gaps.push((r[k + 1] - r[k]) / r[k + 1]);
       if (kern) { worst = Math.max(worst, ...v.res); if (v.res.some((x) => !(x <= bar(L)))) { vbad++; v.res.forEach((x, k) => { if (!(x <= bar(L))) badl.push(`${key}:${k + 1}:${e(x, 2)}`); }); } if ([0, 1, 2, 3, 4, 5].every((k) => crossAt(v, k, (k + 1) % 6) <= bar(L))) ppass++; }
-      let dOk = true; for (let k = 0; k < 6; k++) for (let j = 0; j < 6; j++) if (j !== k && !(crossAt(v, k, j) > bar(L))) dOk = false; if (!dOk) dbad++;
-      if (v.assign.some((j, k) => j !== k)) abad++; }
+      let dOk = true; for (let k = 0; k < 6; k++) for (let j = 0; j < 6; j++) if (j !== k && !(crossAt(v, k, j) > bar(L))) { dOk = false; dl.push(`${key}:${k + 1}:${j + 1}:${e(crossAt(v, k, j), 2)}`); } if (!dOk) dbad++;
+      if (v.assign.some((j, k) => j !== k)) { abad++; v.assign.forEach((j, k) => { if (j !== k) al.push(`${key}:${k + 1}:${j + 1}:${e(v.res[k], 2)}`); }); } }
     gaps.sort((a, b) => a - b);
-    say(`box ${L} ${c.tag}: ${kern ? `G-VEC ${n - vbad} of ${n} modes within 2 b_P = ${e(bar(L), 3)} (largest ${e(worst, 3)})${badl.length ? ' [' + badl.join(' ') + ']' : ''}; ` : ''}G-DISTINCT ${n - dbad} of ${n}; G-ASSIGN ${n - abad} of ${n}; smallest neighbour gap ${e(gaps[0], 3)}`);
+    say(`box ${L} ${c.tag}: ${kern ? `G-VEC ${n - vbad} of ${n} modes within 2 b_P = ${e(bar(L), 3)} (largest ${e(worst, 3)})${badl.length ? ' [' + badl.join(' ') + ']' : ''}; ` : ''}G-DISTINCT ${n - dbad} of ${n}${dl.length ? ' [' + dl.join(' ') + ']' : ''}; G-ASSIGN ${n - abad} of ${n}${al.length ? ' [' + al.join(' ') + ']' : ''}; smallest neighbour gap ${e(gaps[0], 3)}`);
     if (vbad || dbad || abad || n !== NMODES[L]) st[car] = false;
     if (L === 21 && c.tag === 'O11') pvec = ppass * 2 <= n; }
   { const V = fvec(`${R}/L21/PD.flev`); let dfail = 0, afail = 0, n = 0; for (const v of V.values()) { n++; let dOk = true; for (let k = 0; k < 6; k++) for (let j = 0; j < 6; j++) if (j !== k && !(crossAt(v, k, j) > bar(21))) dOk = false; if (!dOk) dfail++; if (v.assign.some((j, k) => j !== k)) afail++; }
@@ -193,10 +193,12 @@ if (cmd === 'gcount') {
   const R = A[3]; const out = [];
   const gatesGreen = existsSync(`${R}/GATES_GREEN`) || plant !== null; // line plants are read with the gates taken as green
   // amendment 3: G-VEC, G-DISTINCT, G-ASSIGN and G-CONV gate their own carrier's lines; P-SCOPE reads T-ONE's G-CONV with P-CONV's planted cell
-  const carrierGreen = (car) => { if (plant === 'scope' && car === 'O') return false; if (plant !== null && plant !== 'scope') return true; return ['VEC', 'CONV'].every((g) => existsSync(`${R}/${g}_${car}`) && readFileSync(`${R}/${g}_${car}`, 'utf8').trim() === 'GREEN'); };
+  // amendment 6: the planted cell is read, and T-ONE is red when it holds a level over 2 b_P
+  const scopeRed = plant === 'scope' && [...fvec(`${R}/L21/PC.flev`).values()].some((v) => v.res.some((x) => !(x <= 2 * bP(21))));
+  const carrierGreen = (car) => { if (plant === 'scope' && car === 'O') return !scopeRed; if (plant !== null && plant !== 'scope') return true; return ['VEC', 'CONV'].every((g) => existsSync(`${R}/${g}_${car}`) && readFileSync(`${R}/${g}_${car}`, 'utf8').trim() === 'GREEN'); };
   const wb = (v, j) => v.w[j][6];
   for (const car of ['O', 'F']) for (const lam of ['1', 's']) {
-    const Fs = {}, K = {}; for (const L of BOXES) { Fs[L] = Object.fromEntries(['h', '1', '2'].map((sg) => [sg, flev(`${R}/L${L}/${car}${sg}${lam}.flev`)])); K[L] = levelRates(`${R}/L${L}/S/X${car}${lam}.tab`, L, false); }
+    const Fs = {}, K = {}; for (const L of BOXES) { Fs[L] = Object.fromEntries(['h', '1', '2'].map((sg) => [sg, flev(plant === 'scope' && L === 21 && `${car}${sg}${lam}` === 'O11' ? `${R}/L21/PC.flev` : `${R}/L${L}/${car}${sg}${lam}.flev`)])); K[L] = levelRates(`${R}/L${L}/S/X${car}${lam}.tab`, L, false); }
     if (plant === 'cross') for (const L of BOXES) for (const v of Fs[L]['2'].values()) { const sw = [1, 0, 3, 2, 5, 4]; const w = v.w.map((_, j) => v.w[sw[j]].slice(0, 6).concat([v.w[j][6]])); v.w = w; }
     for (const ratio of ['P', 'H', 'N']) {
       let notRead = !gatesGreen || !carrierGreen(car); const box = {}, fbox = {}, crossedBy = {}, enter = {}, expo = {};

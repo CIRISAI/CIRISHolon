@@ -1,0 +1,17 @@
+HAND-9's read, form 9 at lambda = 1, under amendments 3 and 4 and the ruling of 2027-01-01
+started 2027-01-01 19:04 UTC at commit 029b70d3c7; v22.24.0; 4 cores
+the kernels, the layouts of the lines and the two programs, sha256:
+caac018ac3d4a489495f6b557089ca7952b6a04be47a782abe9cb354cfaca049  kernel_h9.wasm
+e9f92e299b413170eeb82f7f517a42195bbe09d1faa1bc8ab0e55f2ab85990c6  kernel_h9e.wasm
+f5ba90aa3977087fbcc64f5c696b00fd0fe0bf9e26d918984b571230b259a867  hand6_drive.mjs
+f851c60a02dfcab1964dab63615faab2fffb7adb62d24bd93d7a742d838a11ff  hand9_rays.mjs
+c73c528d1c8ce48d7eeab9f41bb4fb13007b2da950ef3514092d7b10b68be342  gate_hand9_known.mjs
+87ebf050e72f21559dd6cec907cb93af80f948fce616a6ec6bc052879c41a68c  run_hand9_read.sh
+266374ebdeefe47de6fb4163cb3ef031d3ce112bbedc9bc24e96e82aa511abb9  A.txt
+8b64a098f40d26a67021fe40affb93566b0b4ef64731bb2a4d0dacaca5000847  B.txt
+f226c3569e14e2b452a4485d2e03bc7768a022e782cb50a947a88ef3b539f5f4  E.txt
+450434d65b19dde89a71674c3bf23b08f8e373b655d881640964d9e979d0996c  E1.txt
+8f83bb5b86a458c61ca5065e298f44e5bbd20a2dd3ebd9d7382d0cb0dcf52ae4  U.txt
+845ac4b02d8372e411d3783e8e64970972c3200b2ba56e52e3219f1b5835ede9  RU.txt
+70772feffef6f26be4de0336aabaf7ddf4c3fb15bd1a6c8c0e9071d710af854b  hand6_read
+dd886031ec37778031dc69baadbccaf9f551f81571e1b69cdec4bc7c9fb034b1  hand9_rays_ref

@@ -84,7 +84,7 @@ does not have.
 | 2, 24 | class | 11,943,936 | 365 MB | | 1,926 ms |
 | 3, 24 | relative | 23,887,872 | 729 MB | | 5,891 ms |
 
-Three walkers on the class of side 12 hold 80,621,568 amplitudes and both states fit the 4 GB a module can address. An
+Three walkers on the class of side 12 hold 80,621,568 amplitudes and both states fit the 3 GiB the module's memory is bounded at. An
 odd side `M` is the even class of side `2M`.
 
 ## 3. Choices made here
@@ -161,7 +161,7 @@ set of byte `b`, and 0 where there is none.
 in rising order, `d` entries of 32 bytes. Entry `j` of lane `l` is one word, `16 l'`; twelve bytes of 0; and two doubles. `i`
 is what `l` has on the set's bits and `l'` is `l` with the set's bits made `j`, the set's first walker the high bit of `i`
 and of `j`. Out, the doubles are the matrix's at row `i`, column `j`. Back, they are its doubles at row `j`, column `i`, the
-imaginary part with its sign changed.
+imaginary part with its sign changed, a zero's too.
 
 **The matrix of a set** of `n` walkers, in rising order, the first the high bit. `R = 0.5773502691896257` is the nearest double to
 `1/√3`, and with `k = R` for `+`, `k = −R` for `−`, the half of the line `A = (σx + σy + σz)/√3` is
@@ -194,8 +194,9 @@ where the walker's place is in the run, and 0 where it is not.
    `nw_collide` with that hop's and walker's tables, run by run.
 2. `nw_collide` with the tables of the hop's law and marks, pass by pass.
 
-**A hop, back**: step 2 with the indices for the way back, pass by pass; then the walkers last to first, the links'
-`nw_collide` with the indices for the way back and then `nw_shift` with `inv = 1`. A beat back takes the hops last to first.
+**A hop, back**: step 2 with the indices for the way back, pass by pass, first to last; then the walkers last to first, the
+links' `nw_collide` with the indices for the way back, run by run, first to last, and then `nw_shift` with `inv = 1`. A beat
+back takes the hops last to first. **An operation** is one call of the module: a shift, a run of links or a pass.
 
 **The two calls**, as `src_contact_simd/walkers.wat` has them, `bytes = 16 · 2^N`:
 
@@ -203,16 +204,18 @@ where the walker's place is in the run, and 0 where it is not.
   V^(j−1) S^a`. On a box `lo = hi = w`. On a class a weight of two has `lo = hi = 1`; a weight of one has `lo = p_a` and
   `hi = 1 − p_a`, where `p_a` is 0 when a beat starts, out or back, and turns over after each hop of weight one along `a`.
   `relative` and `angle` are 0, except for the last walker on relative places: there `stride = S^a`, `relative = N` and
-  `angle = −K_a · w`, `K` the total momentum an axis, with the cosine and sine the kernel's own text forms.
+  `angle = −K_a · w` on the way out and `+K_a · w` on the way back, `K` the total momentum an axis: with `inv = 1` the call
+  exchanges its two sources and keeps the phase it is given. The cosine and sine are the kernel's own text's.
 - `nw_collide(src, first, last, bytes, groups, index, scratch)`.
 
 **The digest of the rule.** One `sha256` over the bytes of the rule's blocks from `0xa04000`, of these crews one after another,
-each built as if alone: `N` electrons for `N` from 1 to 6, with all marks 0 and then with each walker's mark set alone, in
-order; then up 0, up 1, down 2, electron, neutrino, positron with marks `0 1 0 1 0 1`, which has three blocks.
+each built as if alone: for each `N` from 1 to 6, `N` electrons with all marks 0 and then with each walker's mark set alone,
+in order; then up 0, up 1, down 2, electron, neutrino, positron with marks `0 1 0 1 0 1`, which has three blocks.
 
-**Refusals**, before a byte is written: another digest of the kernel; fewer than one or more than six walkers; a class of
-an odd side; a field on relative places; a number of laws that is not one, three or fifteen, or of lists of marks that is
-not one or fifteen; a turn whose squares do not sum to one within `1e-15`; a state with its tables past 4 GB.
+**Refusals**, eight, before a byte is written: another digest of the kernel; fewer than one or more than six walkers; a class
+of an odd side; a box of side 1, which a hop of two places leaves; a field on relative places; a number of laws that is not
+one, three or fifteen, or of lists of marks that is not one or fifteen; a turn whose squares do not sum to one within
+`1e-15`; two states with their tables past 3 GiB, the 49,152 pages the module's own memory is bounded at.
 
 **Scripts for the pins.** The generator is `x ← (1103515245 x + 12345) mod 2^31`, and it gives `x / 2^31 − 1/2` after each step. A
 start is the state's doubles in order, one step each, from its seed. A script runs one beat out and one back. Its pins are
@@ -256,8 +259,8 @@ faults; `--first-red` ends at the first red test; `--no-cost` leaves G13 out and
 | G8 reach | every double outside six half-cells a beat on each axis is 0: 0 of 1,751,552 are not | a reach of five: 816,192 are not |
 | G9 unfelt | with the second walker out of reach the first is what it is alone, `1.2e-16` | the second in reach, `3.6e-5` |
 | G10 alike | exchanging two alike walkers before the beat or after it is one thing, `7.4e-18` | two marks made unlike, `6.8e-3` |
-| G11 whole | the norm is kept and the reverse beat returns the start within its rounding terms, `1.9e-17` | one pass left out of the reverse beat, `7.8e-4` |
-| G12 refusals | each of the seven refusals of part 4 stops its call and leaves every byte; the host refuses before it makes its memory | each refusal taken out: in the model six of six caught; the count of laws and of lists is the seventh |
+| G11 whole | the norm is kept and the reverse beat returns the start within its rounding terms, `1.9e-17`; a crew on relative places at a momentum too | one pass left out of the reverse beat, `7.8e-4`; the way out's angle on the way back, `1.36` |
+| G12 refusals | each of the eight refusals of part 4 stops its call and leaves every byte; the host refuses before it makes its memory | each refusal taken out: in the model six of six caught; the count of laws and of lists, and a box of side 1, are the seventh and the eighth |
 | G13 cost | three walkers on the class of side 8, four workers: a beat within 700 ms, the median of five processes; the model's is 475 ms | one worker, 1,934 ms |
 | G14 words | the law of the words, for all 32 words and the three frames, is the table the gate forms from the bits; the frames two words meet in are `ReadCharge.frames_met`'s; the reads of two ups and a down, one of each colour, add up to a positron's in every frame, and those of an up and two downs to nothing (`one_of_each_colour`) | the frame after in the frame's place; `2/3` of the turn in every frame in an up quark's place |
 

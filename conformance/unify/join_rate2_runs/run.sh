@@ -27,7 +27,7 @@ grep -q "^P-CM on G-CM: convicts" "$O/GATES4.txt" || { echo "STOPPED at gates: P
 cp "$K/$D.txt" "$K/$D.plants5.txt" || exit 1
 stage plants "$B5" plants "$D.plants5.txt" PLANTS5.txt "^PLANTS all convict"
 cmp -s "$K/$D.txt" "$K/$D.plants5.txt" || { echo "STOPPED at plants: an integral was computed"; exit 1; }
-[ "$(paste -d '\001' "$O/PLANTS4.txt" "$O/PLANTS5.txt" | awk -F '\001' '$1 != $2 {printf "%d ", NR}')" = "29 30 43 " ] || { echo "STOPPED at plants: another line than P-PHIB's differs"; exit 1; }
+[ "$(awk 'NR == FNR {a[NR] = $0; n = NR; next} {m = FNR; if (a[FNR] != $0) printf "%d ", FNR} END {if (n != m) printf "length "}' "$O/PLANTS4.txt" "$O/PLANTS5.txt")" = "29 30 43 " ] || { echo "STOPPED at plants: another line than P-PHIB's differs"; exit 1; }
 stage read "$B" read "$D.txt" READ.txt "^LINE P: "
 stage "the read again" "$B" read "$D.again.txt" READ_AGAIN.txt "^LINE P: "
 cmp "$O/READ.txt" "$O/READ_AGAIN.txt" && date -u "+%Y-%m-%d %H:%M:%S UTC DONE: the two reads are the same bytes" || { echo "STOPPED: the two reads differ"; exit 1; }

@@ -1887,6 +1887,32 @@ assert_standard_axioms CIRISHolon.WholeTurn.other_phase
 assert_no_sorry CIRISHolon.WholeTurn.other_phase_bound
 assert_standard_axioms CIRISHolon.WholeTurn.other_phase_bound
 
+-- ExcessSum: with matter and antimatter in one bath, the excess is made by the change of the read alone
+assert_no_sorry CIRISHolon.ExcessSum.apart_is_step5
+assert_standard_axioms CIRISHolon.ExcessSum.apart_is_step5
+assert_no_sorry CIRISHolon.ExcessSum.steady_read
+assert_standard_axioms CIRISHolon.ExcessSum.steady_read
+assert_no_sorry CIRISHolon.ExcessSum.no_change_no_matter_together
+assert_standard_axioms CIRISHolon.ExcessSum.no_change_no_matter_together
+assert_no_sorry CIRISHolon.ExcessSum.unread_no_matter
+assert_standard_axioms CIRISHolon.ExcessSum.unread_no_matter
+assert_no_sorry CIRISHolon.ExcessSum.excess_is_gap
+assert_standard_axioms CIRISHolon.ExcessSum.excess_is_gap
+assert_no_sorry CIRISHolon.ExcessSum.gap_step
+assert_standard_axioms CIRISHolon.ExcessSum.gap_step
+assert_no_sorry CIRISHolon.ExcessSum.trace_vec
+assert_standard_axioms CIRISHolon.ExcessSum.trace_vec
+assert_no_sorry CIRISHolon.ExcessSum.taken_trace
+assert_standard_axioms CIRISHolon.ExcessSum.taken_trace
+assert_no_sorry CIRISHolon.ExcessSum.taken_pairing
+assert_standard_axioms CIRISHolon.ExcessSum.taken_pairing
+assert_no_sorry CIRISHolon.ExcessSum.one_filled
+assert_standard_axioms CIRISHolon.ExcessSum.one_filled
+assert_no_sorry CIRISHolon.ExcessSum.two_directions
+assert_standard_axioms CIRISHolon.ExcessSum.two_directions
+assert_no_sorry CIRISHolon.ExcessSum.ceiling
+assert_standard_axioms CIRISHolon.ExcessSum.ceiling
+
 -- ReadCharge: a reader no balanced set turns reads each word by its charge (conformance/unify/READ_CHARGE_NOTE.md)
 assert_no_sorry CIRISHolon.ReadCharge.load_of_angles
 assert_standard_axioms CIRISHolon.ReadCharge.load_of_angles

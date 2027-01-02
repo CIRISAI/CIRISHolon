@@ -1,4 +1,4 @@
-// A step of the links' own: each site reads its links, each cell reads its squares, once a frame each.
+// A step of the links' own: each site reads its links, each cell reads its squares, once a step each. Lengths are links.
 // Prints RUN.txt. Doubles throughout; the corner table is in whole numbers. `run.sh` runs it.
 const AX = [0, 1, 2];
 let red = 0;
@@ -25,7 +25,7 @@ const copy = (F) => F.map((f) => f.slice());
 const along = (B, q, c, f) => f.map((v, i) => (1 - q) * v + (q / 2) * (f[B.go[c][0][i]] + f[B.go[c][1][i]]));
 // The angle round each square with sides a, b.
 const round = (B, u, a, b) => u[a].map((v, i) => v + u[b][B.go[a][0][i]] - u[a][B.go[b][0][i]] - u[b][i]);
-// One frame: the squares' read moves the counts, then the links' read moves the angles. qS and qT are the two reads'.
+// One step: the squares' read moves the counts, then the links' read moves the angles. qS and qT are the two reads'.
 const frame = (B, S, qS, qT = qS, strength = 1) => {
   const E = copy(S.E), u = copy(S.u);
   for (const a of AX) for (const b of AX) if (a !== b) {
@@ -49,7 +49,7 @@ console.log('A. In the box');
 {
   const B = box([6, 5, 7]); let S = { u: some(B), E: some(B) }; const d0 = div(B, S.E); let w = 0;
   for (let n = 0; n < 50; n++) { S = frame(B, S, Q); w = Math.max(w, far(div(B, S.E), d0) / Math.max(1, size(S.E))); }
-  line(w < 1e-12, `A1 what leaves each site is kept, charges and all, 50 frames: worst ${e(w)}`);
+  line(w < 1e-12, `A1 what leaves each site is kept, charges and all, 50 steps: worst ${e(w)}`);
   const g = Float64Array.from({ length: B.V }, rnd), S0 = { u: some(B), E: some(B) };
   const turned = (X) => ({ E: X.E, u: AX.map((a) => X.u[a].map((v, i) => v + g[B.go[a][0][i]] - g[i])) });
   const a = frame(B, turned(S0), Q), b = turned(frame(B, S0, Q));
@@ -65,7 +65,7 @@ for (const a of AX) {
     for (let i = 0; i < B.V; i++) { const m = ((at(i) - n) % 24 + 24) % 24; S.E[b][i] = phi[m]; S.u[b][i] = psi[m]; } return S; };
   let S = pulse(0), w = 0;
   for (let n = 1; n <= 100; n++) { S = frame(B, S, Q); const P = pulse(n); w = Math.max(w, farF(S.E, P.E), farF(S.u, P.u)); }
-  line(w < 1e-11, `A3 a pulse of any shape along axis ${a} goes one cell a frame and keeps its shape, 100 frames: worst ${e(w)}`);
+  line(w < 1e-11, `A3 a pulse of any shape along axis ${a} goes one link a step and keeps its shape, 100 steps: worst ${e(w)}`);
 }
 {
   const B = box([15, 15, 15]), c = 7, S = { u: zero(B), E: zero(B) }; S.u[0][B.id(c, c, c)] = 1; let X = S, over = 0, edge = 0;
@@ -76,13 +76,13 @@ for (const a of AX) {
       if (r > n) over = Math.max(over, Math.abs(X.E[a][i])); if (r === n) edge = Math.max(edge, Math.abs(X.E[a][i]));
     }
   }
-  line(over < 1e-15 && edge > 1e-3, `A4 one link turned: after n frames no count has changed beyond n cells on any axis, n to 5: most beyond ${e(over)}`);
+  line(over < 1e-15 && edge > 1e-3, `A4 one link turned: after n steps no count has changed beyond n links on any axis, n to 5: most beyond ${e(over)}`);
 }
 const grows = (q, strength, L, N) => { const B = box([L, L, L]); let S = quiet(B); const s0 = size(S.E); let m = 0;
   for (let n = 0; n < N; n++) { S = frame(B, S, q, q, strength); m = Math.max(m, size(S.E) / s0); if (m > 1e9) return Infinity; } return m; };
 {
   const m = grows(Q, 1, 7, 3000);
-  line(m < 100, `A5 from counts at random with no charge, side 7, 3,000 frames: the largest count stays under ${m.toFixed(1)} times the start's`);
+  line(m < 100, `A5 from counts at random with no charge, side 7, 3,000 steps: the largest count stays under ${m.toFixed(1)} times the start's`);
 }
 
 console.log('B. On waves');
@@ -103,9 +103,9 @@ const diag = (q, s) => AX.map((i) => AX.map((j) => (i === j ? 1 - 2 * q * s[i] :
     hi = Math.max(hi, y); lo = Math.min(lo, y / (s[0] + s[1] + s[2]));
     off = Math.max(off, Math.abs(1 - (1 - s[0]) * (1 - s[1]) * (1 - s[2]) - y - s[0] * s[1] * s[2] / 4));
   }
-  line(w < 1e-13, `B1 both ways of light turn by w a frame, sin^2(w/2) = S1 - S2 + (3/4) S3, 20,000 waves: worst ${e(w)}`);
+  line(w < 1e-13, `B1 both ways of light turn by w a step, sin^2(w/2) = S1 - S2 + (3/4) S3, 20,000 waves: worst ${e(w)}`);
   line(hi <= 1 && lo >= 0.25, `B2 200,000 waves: sin^2(w/2) at most ${hi.toFixed(6)}, and at least ${lo.toFixed(6)} of S1, so only the still wave stands`);
-  line(off < 1e-15, `B3 the light the record writes in, sin^2(w/2) = S1 - S2 + S3, is this plus s1 s2 s3 / 4, one on every plane: worst ${e(off)}`);
+  line(off < 1e-15, `B3 the light the record writes in, sin^2(w/2) = S1 - S2 + S3, on links a cell long is this plus s1 s2 s3 / 4, one on every plane: worst ${e(off)}`);
 }
 {
   let w = 0, beat = 0, n1 = 0;
@@ -126,6 +126,15 @@ const diag = (q, s) => AX.map((i) => AX.map((j) => (i === j ? 1 - 2 * q * s[i] :
   line(w < 1e-12, `B4 a site that reads its six links in any steady way, 20,000 draws: three numbers fix the law: worst ${e(w)}`);
   line(beat <= 1e-15, `B5 of ${n1} laws steady on the three planes none is above the step's at any wave: most above ${e(Math.max(0, beat))}`);
 }
+{
+  let w = 0;
+  for (let n = 0; n < 2000; n++) { // cells and frames: links half a cell long, two steps a frame
+    const l = AX.map(() => rnd() * 0.05), s = l.map((x) => Math.sin(x / 4) ** 2), W = 4 * Math.asin(Math.sqrt(law(Q, s)));
+    const l2 = l.reduce((t, x) => t + x * x, 0), p = l[0] ** 2 * l[1] ** 2 + l[0] ** 2 * l[2] ** 2 + l[1] ** 2 * l[2] ** 2;
+    w = Math.max(w, Math.abs(W * W - l2 + p / 48) / l2 ** 2);
+  }
+  line(w < 1e-4, `B6 on links half a cell long with two steps a frame, W^2 = l^2 - (l1^2 l2^2 + l1^2 l3^2 + l2^2 l3^2) / 48 at long waves: worst miss ${e(w)} of l^4`);
+}
 console.log('   sin^2(w/2) at the corners (1,0,0) (1,1,0) (1,1,1), times 4:');
 for (const q4 of [0, 1, 2]) console.log(`     q = ${q4}/4: ${[[1, 0, 0], [1, 1, 0], [1, 1, 1]].map((c) => 4 * law(q4 / 4, c)).join(' ')}`);
 
@@ -142,7 +151,7 @@ caught(grows(0.2, 1, 7, 3000) === Infinity, 'the neighbours read at 1/5 and not 
   const B2 = box([24, 4, 4]); let P = { u: zero(B2), E: zero(B2) };
   for (let i = 0; i < B2.V; i++) { const m = i % 24; P.E[1][i] = m === 5 ? 1 : m === 6 ? -1 : 0; P.u[1][i] = m === 6 ? -1 : 0; }
   const X = frame(B2, P, Q, Q, 0.9);
-  caught(Math.abs(X.E[1][7] + 1) > 0.05, 'the same pulse at nine tenths of the strength: it does not go a whole cell');
+  caught(Math.abs(X.E[1][7] + 1) > 0.05, 'the same pulse at nine tenths of the strength: it does not go a whole link');
 }
 console.log(red ? `${red} RED` : 'all green');
 process.exit(red ? 1 : 0);

@@ -4,19 +4,21 @@
 
 ## The finding
 
-There is a strictly local step of the links that sends light one cell a frame along each axis, whatever the shape of the wave. It keeps the charge at every site exactly. It lets no wave grow, and nothing but the still wave stands.
+There is a strictly local step of the links that sends light one link a step along each axis, whatever the shape of the wave. It keeps the charge at every site exactly. It lets no wave grow, and nothing but the still wave stands.
+
+The walk's links are half a cell long (`LinkField.lean`, and brief 48's kernel). So the step taken twice a frame sends light one cell a frame.
 
 If the links have a step of their own, made of what a site reads on its six links and a cell on its six faces, then light's law is forced by three asks:
 
 | Ask | What it fixes |
 |---|---|
 | Light's two ways (its polarizations) go alike | the squares are read as the links are |
-| One cell a frame along each axis, and no wave grows | a thing's two neighbours on its line are read with a weight between `1/8` and `1/4` each |
+| One link a step along each axis, and no wave grows | a thing's two neighbours on its line are read with a weight between `1/8` and `1/4` each |
 | Nothing is faster | that weight is `1/8`, and the law is the one below |
 
 ## The step
 
-Each link holds an angle and a count: the charge that has gone through it. Once a frame there are two reads.
+Each link holds an angle and a count: the charge that has gone through it. A step is two reads.
 
 1. **The squares' read.** Each square has an angle round it. Take `3/4` of it and `1/8` of each of the two squares straight across from it. Every link of the square has its count changed by that much, up on one side and down on the other.
 2. **The links' read.** Take `3/4` of each link's count and `1/8` of each of its two neighbours on its own line. The link's angle is turned by that much, times `e^2`.
@@ -25,44 +27,47 @@ The first read is over `e^2`, so one number, `e^2`, is left. Each read is one th
 
 ## What it gives
 
-Write `s_a = sin^2(l_a / 2)` for a wave that turns by `l_a` from cell to cell along axis `a`, and `S1`, `S2`, `S3` for the sums of their products one, two and three at a time. Light turns by `w` a frame, and both its ways alike:
+Write `s_a = sin^2(l_a / 2)` for a wave that turns by `l_a` from link to link along axis `a`, and `S1`, `S2`, `S3` for the sums of their products one, two and three at a time. Light turns by `w` a step, and both its ways alike:
 
     sin^2(w / 2) = S1 - S2 + (3/4) S3
 
-- **One cell a frame.** Along an axis this is `w = l` at every wave. A pulse of any shape goes one cell a frame and keeps its shape: 100 frames on each of the three axes, no difference in any bit.
-- **The front.** One link turned changes no count beyond `n` cells on any axis after `n` frames.
+- **One link a step.** Along an axis this is `w = l` at every wave. A pulse of any shape goes one link a step and keeps its shape: 100 steps on each of the three axes, no difference in any bit.
+- **The front.** One link turned changes no count beyond `n` links on any axis after `n` steps.
 - **Charge.** What leaves each site is kept, with charges there and without.
-- **The angle added at each site.** The step passes the local transformation.
+- **The angle added at each site.** The step passes the local transformation. So it can stand anywhere between the walk's hops, and where in the frame its two turns stand is open.
 - **No wave grows.** `S1 / 4 <= sin^2(w / 2) <= 1` at every wave. So light has one massless place, the still wave, where the beat's matter has 36.
 
-**It is the record's light on every plane.** The price campaigns write light in by hand as `sin^2(w / 2) = S1 - S2 + S3` (`LORENTZ1_STAKE.md`, section 3, "PUT IN"). The two are one wherever a wave has no part along some axis. Elsewhere this one is lower by `s1 s2 s3 / 4`, which at long waves is the sixth order in the wave.
+**Beside the light on record.** The price campaigns write light in by hand as `sin^2(W / 2) = S1 - S2 + S3`, in cells and frames (`LORENTZ1_STAKE.md`, section 3, "PUT IN").
+
+- On links a cell long, with one step a frame, this step's light is that light on every plane, and lower by `s1 s2 s3 / 4` off the planes.
+- On the walk's own links, half a cell long with two steps a frame, the same holds at half the wave. So it is a rounder light than the one written in. At long waves `W^2 = l^2 - (l1^2 l2^2 + l1^2 l3^2 + l2^2 l3^2) / 48`, where the one written in has `12` in place of `48`.
 
 ## Why this one
 
-- **Read alone, links and squares are too slow.** With no neighbour read, `sin^2(w / 2) = k S1` at strength `k`. That is steady only for `k <= 1/3`, where light goes at most `1 / sqrt 3` of a cell a frame. At one cell a frame the counts run away.
-- **The weight.** With `q / 2` read from each neighbour and `1 - q` from the thing itself, `sin^2(w / 2) = S1 - 4 q S2 + 12 q^2 S3`. Its corners are `1`, `2 - 4 q` and `3 (1 - 2 q)^2`, and the law is one degree in each `s`, so it lies in `[0, 1]` at every wave exactly when `1/4 <= q <= 1/2`. At `q = 1/2` every wave with half a turn a cell on two axes stands too. No steady weight gives a faster light at any wave than `q = 1/4`.
-- **Any read a site makes of its six links.** Take every table of weights that is alike under the mirror of each axis and sends light one cell a frame along each. Three numbers, one for each plane, fix the law:
+- **Read alone, links and squares are too slow.** With no neighbour read, `sin^2(w / 2) = k S1` at strength `k`. That is steady only for `k <= 1/3`, where light goes at most `1 / sqrt 3` of a link a step. At one link a step the counts run away.
+- **The weight.** With `q / 2` read from each neighbour and `1 - q` from the thing itself, `sin^2(w / 2) = S1 - 4 q S2 + 12 q^2 S3`. Its corners are `1`, `2 - 4 q` and `3 (1 - 2 q)^2`, and the law is one degree in each `s`, so it lies in `[0, 1]` at every wave exactly when `1/4 <= q <= 1/2`. At `q = 1/2` every wave with half a turn a link on two axes stands too. No steady weight gives a faster light at any wave than `q = 1/4`.
+- **Any read a site makes of its six links.** Take every table of weights that is alike under the mirror of each axis and sends light one link a step along each. Three numbers, one for each plane, fix the law:
   `S1 + D12 s1 s2 + D13 s1 s3 + D23 s2 s3 + C s1 s2 s3` with `4 C = 2 (D12 D13 + D12 D23 + D13 D23) - D12^2 - D13^2 - D23^2`. On the planes it is steady only for each `D` in `[-2, -1]`, and then no such law is above this step's at any wave. So `D12 = D13 = D23 = -1`, and `C = 3/4`. The record's light has the same three numbers and `C = 1`, so it is no read of this kind.
 
 ## What it does not give
 
 - **That the walk takes it.** The ruled rule holds no step that reads the links' field. Whether the walk has one is the research lead's to rule.
-- **The size `e^2`.** One cell a frame fixes the product of the two reads' strengths at one. Light's share stays the record's.
-- **The electron's price with this light.** The price on record is read with the light written in. With this one it is a new number, and it asks for a stake first.
+- **The size `e^2`.** One link a step fixes the product of the two reads' strengths at one. Light's share stays the record's.
+- **The electron's price with this light.** The price on record is read with the light written in, one wave for each in the zone of a cell. With this one, on half-cell links, it is a new number, and it asks for a stake first.
 - **One speed.** That asks for this step, for the step that lifts the beat's 35 slow places (`LOCAL_MIRROR_NOTE.md`), and for what holds the strength.
 - **A read that reaches past a site's own links.** Whether one has the record's `C = 1` is open.
 - **Angles whose turns do not add:** colour's and the weak pair's.
 
-On the still wave the angles grow by the same amount every frame, as they do under a steady field. So they do on a wave with half a turn a cell on one axis and none on another.
+On the still wave the angles grow by the same amount every step, as they do under a steady field. So they do on a wave with half a turn a link on one axis and none on another.
 
 ## For the research lead's word
 
-`GANTT.md`, B7b, after the text proposed in `LINK_STILL_NOTE.md`: "A strictly local step of the links' own exists, and three asks force its law: light's two ways alike, one cell a frame with no wave that grows, and nothing faster (`LIGHT_STEP_NOTE.md`). Owed: that the walk takes it, and the electron's price with it, staked."
+`GANTT.md`, B7b, after the text proposed in `LINK_STILL_NOTE.md`: "A strictly local step of the links' own exists, and three asks force its law: light's two ways alike, one link a step with no wave that grows, and nothing faster (`LIGHT_STEP_NOTE.md`). Owed: that the walk takes it, and the electron's price with it, staked."
 
 ## Checks
 
-`bash conformance/unify/light_step/run.sh`. In a box: charge, the added angle, the pulse on each axis, the front, 3,000 frames from random counts. On waves: the law for both ways, its bounds, the record's light, the site's six links, and that nothing steady is above it. Planted faults: links and squares read alone at full strength, the weight `1/5`, squares read without their neighbours, a law off by a twentieth, a count moved on one link alone, the pulse at nine tenths of the strength. The Lean file is owed.
+`bash conformance/unify/light_step/run.sh`. In a box: charge, the added angle, the pulse on each axis, the front, 3,000 steps from random counts. On waves: the law for both ways, its bounds, the record's light, the site's six links, and that nothing steady is above it. Planted faults: links and squares read alone at full strength, the weight `1/5`, squares read without their neighbours, a law off by a twentieth, a count moved on one link alone, the pulse at nine tenths of the strength. The Lean file is owed.
 
 ## Credit
 
-Angles on links and squares, a count beside each angle, and the two halves of the step: K. S. Yee (1966); J. Kogut and L. Susskind (1975). CONVERGENT FINDINGS: a grid light that goes one cell a step along an axis by reading neighbours in its curl, A. Pukhov (1999, and the review [arXiv:1510.01071](https://arxiv.org/pdf/1510.01071)); J. B. Cole (1997); M. Kärkkäinen, E. Gjonaj, T. Lau and T. Weiland (2006); [B. M. Cowan, D. L. Bruhwiler, J. R. Cary, E. Cormier-Michel and C. G. R. Geddes (2013)](https://www.osti.gov/pages/biblio/1091916-generalized-algorithm-control-numerical-dispersion-explicit-time-domain-electromagnetic-simulations); the choice of such weights as a least problem, [A. Blinne and co-authors (2018)](https://arxiv.org/pdf/1710.06829). Light as a walk at each square, with charges on the links: [N. Eon, G. Di Molfetta, G. Magnifico and P. Arrighi (2023)](https://arxiv.org/html/2205.03148v4). Ours: both reads the same symmetric read of one field, so that the step is a reversible step of the links and light's two ways go alike; that a site's read of its six links leaves one law; that it is the record's light on every plane. The linked sources were read in extracts and the others are cited from memory; a full reading is owed before the note leaves the repository.
+Angles on links and squares, a count beside each angle, and the two halves of the step: K. S. Yee (1966); J. Kogut and L. Susskind (1975). CONVERGENT FINDINGS: a grid light that goes one cell a step along an axis by reading neighbours in its curl, A. Pukhov (1999, and the review [arXiv:1510.01071](https://arxiv.org/pdf/1510.01071)); J. B. Cole (1997); M. Kärkkäinen, E. Gjonaj, T. Lau and T. Weiland (2006); [B. M. Cowan, D. L. Bruhwiler, J. R. Cary, E. Cormier-Michel and C. G. R. Geddes (2013)](https://www.osti.gov/pages/biblio/1091916-generalized-algorithm-control-numerical-dispersion-explicit-time-domain-electromagnetic-simulations); the choice of such weights as a least problem, [A. Blinne and co-authors (2018)](https://arxiv.org/pdf/1710.06829). Light as a walk at each square, with charges on the links: [N. Eon, G. Di Molfetta, G. Magnifico and P. Arrighi (2023)](https://arxiv.org/html/2205.03148v4). Ours: both reads the same symmetric read of one field, so that the step is a reversible step of the links and light's two ways go alike; that a site's read of its six links leaves one law; that on links a cell long it is the record's light on every plane. The linked sources were read in extracts and the others are cited from memory; a full reading is owed before the note leaves the repository.

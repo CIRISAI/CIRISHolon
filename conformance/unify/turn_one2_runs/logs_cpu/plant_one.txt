@@ -1,0 +1,15 @@
+  box 15 XO1: one rate at 0 0 0 0 0 0 of 72; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 15 XOs: one rate at 0 0 0 0 0 0 of 72; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 15 XF1: one rate at 0 0 0 0 0 0 of 72; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 15 XFs: one rate at 0 0 0 0 0 0 of 72; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 21 XO1: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 21 XOs: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 21 XF1: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 21 XFs: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 27 XO1: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 27 XOs: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 27 XF1: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+  box 27 XFs: one rate at 0 0 0 0 0 0 of 108; G_k / g_k by level NaN NaN NaN NaN NaN NaN
+G-ONE-P RED: 12 of 12 cells with a start one rate at not more than half of the modes
+G-FORM-P RED: G_k / g_k medians from Infinity to -Infinity; 12 of 12 cells outside [0.875, 1.125]
+plant one: CONVICTED

@@ -1,0 +1,10 @@
+G-CONV: L15 Fhs 2 levels not converged (mode:level:residual:steps) 9:6:4.77e-4:40 135:1:1.14e-4:40
+G-CONV: L15 F1s 1 levels not converged (mode:level:residual:steps) 161:1:4.95e-5:40
+G-CONV: L15 F2s 1 levels not converged (mode:level:residual:steps) 215:1:7.27e-5:40
+G-CONV: L27 Fh1 2 levels not converged (mode:level:residual:steps) 262:1:5.65e-6:40 497:6:3.13e-5:40
+G-CONV: L27 Fhs 1 levels not converged (mode:level:residual:steps) 603:6:1.84e-6:40
+G-CONV: L27 F11 2 levels not converged (mode:level:residual:steps) 263:1:9.68e-5:40 488:6:8.64e-9:40
+G-CONV: L27 F1s 2 levels not converged (mode:level:residual:steps) 10:1:1.85e-5:40 270:1:1.65e-5:40
+G-CONV: L27 F2s 1 levels not converged (mode:level:residual:steps) 488:6:7.64e-5:40
+P-CONV (box 21 O11, no level polished): 108 levels not converged: CONVICTED
+G-CONV: T-ONE GREEN, T-FRAME RED; P-CONV CONVICTED

@@ -54,7 +54,7 @@ Write `s_a = sin^2(l_a / 2)` for a wave that turns by `l_a` from link to link al
 
 ## What it does not give
 
-- **That the walk takes it.** The ruled rule holds no step that reads the links' field. Whether the walk has one is the research lead's to rule.
+- **That the walk takes it.** The ruled rule holds no step that reads the links' field. Whether the walk has one is the research lead's to rule. A charge at rest does not last beside it: with the step in the walk it gives off light about once a beat, wherever in the frame the step stands (`WHOLE_TURN_NOTE.md`). So this note does not ask for it.
 - **The size `e^2`.** One link a step fixes the product of the two reads' strengths at one. Light's share stays the record's.
 - **The electron's price with this light.** The price on record is read with the light written in, one wave for each in the zone of a cell. With this one, on half-cell links, it is a new number, and it asks for a stake first.
 - **One speed.** That asks for this step, for the step that lifts the beat's 35 slow places (`LOCAL_MIRROR_NOTE.md`), and for what holds the strength.

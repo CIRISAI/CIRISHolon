@@ -1,0 +1,67 @@
+== the checks
+green  C1 an angle added at the sites leaves only the end states' difference, every hop, 200 waves: worst 6.7e-16
+green  C2 one beat keeps the whole chance at second order, wave by wave, 200 waves: worst 3.5e-15
+green  C3 light's modes: the pair's product is one (worst 1.9e-15) and the step only turns them (worst 5.3e-15)
+green  C4 on a line clock a thing at rest gives nothing off: after 64 beats 0.0784 in all, 0.0849 after 32
+green  C5a the walker and one light carried hop by hop, 50 waves, 1, 2 and 7 beats, against the formula: worst 5.8e-12
+green  C5b a thing at rest, two sets of 800,000 points: 12.2462 and 12.1698 a beat over 64 beats
+green  C6 two walkers in a box of side 3, every wave, against the meeting's formula: worst 1.3e-8 of the largest, 0.2310
+all green
+== planted fault: path
+RED    C1 an angle added at the sites leaves only the end states' difference, every hop, 200 waves: worst 4.6e+0
+1 RED
+== planted fault: late
+RED    C2 one beat keeps the whole chance at second order, wave by wave, 200 waves: worst 1.1e+1
+1 RED
+== planted fault: weight
+RED    C3 light's modes: the pair's product is one (worst 9.9e-1) and the step only turns them (worst 1.4e-15)
+1 RED
+== planted fault: line
+RED    C4 on a line clock a thing at rest gives nothing off: after 64 beats 702.4960 in all, 357.4197 after 32
+1 RED
+== planted fault: five
+RED    C5a the walker and one light carried hop by hop, 50 waves, 1, 2 and 7 beats, against the formula: worst 3.6e+1
+1 RED
+== planted fault: few
+RED    C5b a thing at rest, two sets of 800,000 points: 12.2462 and 15.5362 a beat over 64 beats
+1 RED
+== planted fault: before
+RED    C6 two walkers in a box of side 3, every wave, against the meeting's formula: worst 2.1e-1 of the largest, 0.2415
+1 RED
+== rest
+R1 a thing at rest gives one light off and ends in the upper levels: chance a beat per e^2, over 64 beats
+   light's two steps before hops i, j of every frame, counted from 0 (5: after the last)
+   0 0   14.7631 +- 0.39   over ten times its error
+   0 1   15.9727 +- 0.49   over ten times its error
+   0 2   14.2670 +- 0.50   over ten times its error
+   0 3   12.0823 +- 0.32   over ten times its error
+   0 4   11.6270 +- 0.23   over ten times its error
+   0 5   14.7631 +- 0.39   over ten times its error
+   1 1   14.7967 +- 0.38   over ten times its error
+   1 2   11.3026 +- 0.33   over ten times its error
+   1 3   9.6459 +- 0.14   over ten times its error
+   1 4   12.8012 +- 0.27   over ten times its error
+   1 5   15.9727 +- 0.49   over ten times its error
+   2 2   15.3242 +- 0.39   over ten times its error
+   2 3   12.0507 +- 0.19   over ten times its error
+   2 4   13.7808 +- 0.37   over ten times its error
+   2 5   14.2670 +- 0.50   over ten times its error
+   3 3   14.9955 +- 0.39   over ten times its error
+   3 4   13.2424 +- 0.36   over ten times its error
+   3 5   12.0823 +- 0.32   over ten times its error
+   4 4   14.5705 +- 0.39   over ten times its error
+   4 5   11.6270 +- 0.23   over ten times its error
+   5 5   14.7631 +- 0.39   over ten times its error
+== grow
+R1 at the places 0 3 over 8, 16, 32, 64 beats: 11.265, 11.636, 11.948, 12.302
+R3 the same with light held to its first band, in all over 8, 16, 32, 64 beats: 1.28e-1, 1.38e-1, 1.28e-1, 1.31e-1
+== sea
+R2 light's own step, the whole of it: chance a beat and cell per e^2 that the filled sea gives one light off, over 16, 32, 64 beats: 6.7985 +- 0.01, 6.7084 +- 0.04, 6.6433 +- 0.08   over ten times its error
+R3 light held to its first band: chance a beat and cell per e^2 that the filled sea gives one light off, over 16, 32, 64 beats: 0.0381 +- 1.4e-4, 0.0385 +- 1.8e-4, 0.0387 +- 5.2e-4   over ten times its error
+== meet
+R4 a thing at rest lifts one walker out of the filled sea by one meeting: chance a beat per theta^2, over 16, 32, 64 beats: 1.1400 +- 1.5e-3, 1.1004 +- 5.2e-3, 1.0814 +- 5.2e-3   over ten times its error
+R5 the filled sea lifts two walkers by one meeting: chance a beat and cell per theta^2, over 16, 32, 64 beats: 2.0987 +- 1.8e-3, 2.1529 +- 3.7e-3, 2.1780 +- 5.9e-3   over ten times its error
+beside: the same amplitude from the one state two alike walkers on a site can share, 2,000 sets of waves: worst 4.5e-15
+== beside
+R1 at the places 0 3 over 64 beats by the nearest whole turn, 0, 1, 2, 3: 0.00, 2.01, 1.70, 8.53
+a thing at rest and two lights of the first band: the phases pass a whole turn on 81.15 % of the pairs of waves, and reach 1.489 whole turns
